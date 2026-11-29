@@ -71,6 +71,21 @@ jobs:
           set -o pipefail
           "$SDKMANAGER" --install 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0'
 
+      - name: Run Android unit tests
+        shell: bash
+        run: |
+          chmod +x ./gradlew
+          set +e
+          ./gradlew --no-daemon testDebugUnitTest --stacktrace --console=plain > gradle-test.log 2>&1
+          result=$?
+          cat gradle-test.log
+          if [ "$result" -ne 0 ]; then
+            grep -E '^(e: |error:|FAILURE:|Execution failed)' gradle-test.log | tail -30 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit "$result"
+          fi
+
       - name: Build debug APK
         run: |
           chmod +x ./gradlew
