@@ -89,7 +89,10 @@ class NumbersTest {
         }
         assertEquals(31, Numbers.daysInMonth(1403, 1))
         assertEquals(30, Numbers.daysInMonth(1403, 7))
-        assertEquals(29, Numbers.daysInMonth(1403, 13))
+        // JS `rn` falls through to the leap rule for out-of-range months:
+        // daysInMonth(1403, 13) === 30 (leap year), daysInMonth(1404, 13) === 29.
+        assertEquals(30, Numbers.daysInMonth(1403, 13))
+        assertEquals(29, Numbers.daysInMonth(1404, 13))
     }
 
     @Test
