@@ -10,21 +10,39 @@ const rangePicker = doc => doc.querySelector('[data-hesabno-range-picker="true"]
 const rangeDay = (doc, label) => [...rangePicker(doc).querySelectorAll('button')]
   .find(button => normalize(button.textContent) === label);
 
-async function pickRangeEndpoint(doc, label) {
+// Poll for the UI state a step produces instead of sleeping a fixed time.
+// On a loaded CI runner jsdom timers and close animations can take longer than
+// a fixed sleep; the assertions below stay exactly the same.
+// minMs keeps the original fixed delay as a floor, so a step never waits less
+// than before (pending app timers such as saves still settle before close).
+async function waitUntil(predicate, minMs = 0, timeoutMs = 10000, stepMs = 25) {
+  await wait(minMs);
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try { if (predicate()) return true; } catch (_) { /* DOM not ready yet */ }
+    await wait(stepMs);
+  }
+  return false;
+}
+
+async function pickRangeEndpoint(doc, label, settled) {
+  await waitUntil(() => rangeDay(doc, label));
   const button = rangeDay(doc, label);
   assert.ok(button, `روز ${label} در تقویم بازه پیدا شود`);
   button.click();
-  await wait(100);
+  await waitUntil(settled, 100);
 }
 
 test('new fiscal period and fiscal year use one from-to range calendar', { timeout: 180000 }, async () => {
   const dom = await bootApp({ storage: { 'hesabno:first_run_intro_done': '1', 'hesabno:first_run_profile_done': '1' } });
   try {
     const w = dom.window, d = w.document;
-    buttonByText(d, 'بیشتر').click(); await wait(250);
-    const entry = [...d.querySelectorAll('button')].find(button => normalize(button.textContent).includes('سال مالی و دوره‌های مالی'));
-    assert.ok(entry); entry.click(); await wait(350);
-    d.querySelector('button[title="تعریف دوره مالی جدید"]').click(); await wait(200);
+    const fiscalEntry = () => [...d.querySelectorAll('button')].find(button => normalize(button.textContent).includes('سال مالی و دوره‌های مالی'));
+    const newPeriodButton = () => d.querySelector('button[title="تعریف دوره مالی جدید"]');
+    buttonByText(d, 'بیشتر').click(); await waitUntil(fiscalEntry, 250);
+    const entry = fiscalEntry();
+    assert.ok(entry); entry.click(); await waitUntil(newPeriodButton, 350);
+    newPeriodButton().click(); await waitUntil(() => rangeButton(d, 'manual'), 200);
 
     const range = rangeButton(d, 'manual');
     assert.ok(range, 'فرم دوره مالی یک دکمهٔ بازهٔ شروع تا پایان دارد');
@@ -36,20 +54,21 @@ test('new fiscal period and fiscal year use one from-to range calendar', { timeo
     assert.ok(initial, 'تاریخ شروع بازه روی دکمه نمایش داده شود');
     const [, year, month] = initial;
 
-    range.click(); await wait(180);
+    range.click(); await waitUntil(() => rangePicker(d), 180);
     assert.ok(rangePicker(d), 'با لمس بازه، تقویم دو مرحله‌ای از-تا باز شود');
     assert.match(normalize(rangePicker(d).textContent), /از تاریخ/);
-    await pickRangeEndpoint(d, '۲');
+    await pickRangeEndpoint(d, '۲', () => /تا تاریخ/.test(normalize(rangePicker(d).textContent)));
     assert.ok(rangePicker(d), 'پس از انتخاب تاریخ شروع، تقویم برای انتخاب پایان باز بماند');
     assert.match(normalize(rangePicker(d).textContent), /تا تاریخ/);
-    await pickRangeEndpoint(d, '۲۰');
+    await pickRangeEndpoint(d, '۲۰', () => rangePicker(d) === null);
     assert.equal(rangePicker(d), null, 'با انتخاب تاریخ پایان، بازه ثبت و تقویم بسته شود');
 
     const updatedRange = normalize(rangeButton(d, 'manual').textContent);
     assert.ok(updatedRange.includes(`${year}/${month}/02`));
     assert.ok(updatedRange.includes(`${year}/${month}/20`));
-    buttonByText(d, 'ثبت دوره مالی').click(); await wait(250);
-    const saved = JSON.parse(w.localStorage.getItem('hesabno:fiscal_years')).find(row => row.title === `سال مالی ${year}`);
+    const savedRow = () => JSON.parse(w.localStorage.getItem('hesabno:fiscal_years') || '[]').find(row => row.title === `سال مالی ${year}`);
+    buttonByText(d, 'ثبت دوره مالی').click(); await waitUntil(savedRow, 250);
+    const saved = savedRow();
     assert.ok(saved); assert.equal(saved.startDate, `${year}/${month}/02`); assert.equal(saved.endDate, `${year}/${month}/20`);
   } finally { closeApp(dom); }
 });
