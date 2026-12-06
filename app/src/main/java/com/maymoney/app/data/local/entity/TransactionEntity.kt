@@ -5,7 +5,23 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /** سطر Room برای [com.maymoney.app.domain.model.Transaction]؛ شناسه‌های عدد/رشته با ستون `...IsNumber` نوعشان را نگه می‌دارند. */
-@Entity(tableName = "transactions", indices = [Index("position"), Index("jsId"), Index("date")])
+/**
+ * ردیف‌های سند مرکب (`compoundSources`/`compoundDestinations`) در جدول جدای `transaction_legs` نگه داشته
+ * می‌شوند و ستون‌های `compound...Json` فقط وقتی پر می‌شوند که مقدار قابل تفکیک نبود (مثلاً آرایه‌ای که قلم
+ * غیرشیء دارد)؛ `compound...LegCount` غیر null یعنی آرایه به تعداد آن ردیف در جدول ردیف‌ها تفکیک شده است.
+ */
+@Entity(
+    tableName = "transactions",
+    indices = [
+        Index("position"),
+        Index("jsId"),
+        Index("date"),
+        Index("account"),
+        Index("destinationAccount"),
+        Index("type"),
+        Index(value = ["type", "date"]),
+    ],
+)
 data class TransactionEntity(
     @PrimaryKey(autoGenerate = true) val rowId: Long = 0,
     val position: Int,
@@ -31,6 +47,10 @@ data class TransactionEntity(
     val isCompound: Boolean?,
     val compoundSourcesJson: String?,
     val compoundDestinationsJson: String?,
+    /** تعداد ردیف‌های مبدأ در `transaction_legs`؛ null یعنی ردیف تفکیک‌شده‌ای نیست. */
+    val compoundSourcesLegCount: Int?,
+    /** تعداد ردیف‌های مقصد در `transaction_legs`؛ null یعنی ردیف تفکیک‌شده‌ای نیست. */
+    val compoundDestinationsLegCount: Int?,
     val isReversal: Boolean?,
     val reversalOfDocNumber: String?,
     val reversalOfDocNumberIsNumber: Boolean?,

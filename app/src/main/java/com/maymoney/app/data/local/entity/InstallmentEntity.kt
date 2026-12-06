@@ -5,7 +5,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /** سطر Room برای [com.maymoney.app.domain.model.Installment]؛ شناسه‌های عدد/رشته با ستون `...IsNumber` نوعشان را نگه می‌دارند. */
-@Entity(tableName = "installments", indices = [Index("position"), Index("loanId"), Index("dueDate")])
+@Entity(tableName = "installments", indices = [Index("position"), Index(value = ["loanId", "dueDate"]), Index("dueDate")])
 data class InstallmentEntity(
     @PrimaryKey(autoGenerate = true) val rowId: Long = 0,
     val position: Int,

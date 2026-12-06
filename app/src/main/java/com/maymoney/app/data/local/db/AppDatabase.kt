@@ -15,6 +15,7 @@ import com.maymoney.app.data.local.dao.RecurringRuleDao
 import com.maymoney.app.data.local.dao.ShortcutDao
 import com.maymoney.app.data.local.dao.StoredValueDao
 import com.maymoney.app.data.local.dao.TransactionDao
+import com.maymoney.app.data.local.dao.TransactionLegDao
 import com.maymoney.app.data.local.dao.UserProfileDao
 import com.maymoney.app.data.local.entity.AccountEntity
 import com.maymoney.app.data.local.entity.BankSmsEntity
@@ -29,6 +30,7 @@ import com.maymoney.app.data.local.entity.RecurringRuleEntity
 import com.maymoney.app.data.local.entity.ShortcutEntity
 import com.maymoney.app.data.local.entity.StoredValueEntity
 import com.maymoney.app.data.local.entity.TransactionEntity
+import com.maymoney.app.data.local.entity.TransactionLegEntity
 import com.maymoney.app.data.local.entity.UserProfileEntity
 
 /**
@@ -36,12 +38,17 @@ import com.maymoney.app.data.local.entity.UserProfileEntity
  *
  * عمداً فایل جداگانهٔ [DATABASE_NAME] دارد و هرگز [LEGACY_WEBVIEW_DATABASE_NAME] (SQLite فعلی WebView با
  * جدول‌های kv_store/attachments_store) را باز یا تغییر نمی‌دهد. ساخت نمونه فقط در `di.AppContainer` است و
- * هنوز هیچ Activity آن را نمی‌سازد؛ مهاجرت یک‌باره و قابل rollback مرحلهٔ بعدی است.
+ * هنوز هیچ Activity آن را نمی‌سازد.
+ *
+ * نسخهٔ ۱ هنوز منتشر نشده است (هیچ نصبی این فایل را نساخته)، پس تغییرات مرحلهٔ ۳ (جدول `transaction_legs` و
+ * ایندکس‌ها) در همان نسخهٔ ۱ مانده‌اند. از این پس شِما در `app/schemas` export می‌شود و هر تغییر بعدی باید
+ * نسخه را بالا ببرد و `Migration` صریح داشته باشد.
  */
 @Database(
     entities = [
         AccountEntity::class,
         TransactionEntity::class,
+        TransactionLegEntity::class,
         ChequeEntity::class,
         LoanEntity::class,
         InstallmentEntity::class,
@@ -56,11 +63,12 @@ import com.maymoney.app.data.local.entity.UserProfileEntity
         StoredValueEntity::class,
     ],
     version = 1,
-    exportSchema = false,
+    exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun accountDao(): AccountDao
     abstract fun transactionDao(): TransactionDao
+    abstract fun transactionLegDao(): TransactionLegDao
     abstract fun chequeDao(): ChequeDao
     abstract fun loanDao(): LoanDao
     abstract fun installmentDao(): InstallmentDao

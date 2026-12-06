@@ -17,4 +17,10 @@ interface CatalogItemDao {
 
     @Query("DELETE FROM catalog_items WHERE sourceKey = :sourceKey")
     suspend fun deleteBySource(sourceKey: String)
+
+    @Query("SELECT COUNT(*) FROM catalog_items")
+    suspend fun count(): Int
+
+    @Query("DELETE FROM catalog_items")
+    suspend fun deleteAll()
 }

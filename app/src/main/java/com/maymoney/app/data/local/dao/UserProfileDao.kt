@@ -16,4 +16,7 @@ interface UserProfileDao {
 
     @Query("DELETE FROM user_profile")
     suspend fun deleteAll()
+
+    @Query("SELECT COUNT(*) FROM user_profile")
+    suspend fun count(): Int
 }

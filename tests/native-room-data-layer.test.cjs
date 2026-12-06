@@ -63,7 +63,8 @@ test('clean architecture: domain is pure Kotlin and dependencies point inward', 
 });
 
 test('one top-level type per file in the new layers, named after the file', () => {
-  const dirs = ['domain/model', 'domain/repository', 'data/local/entity', 'data/local/dao', 'data/local/db', 'data/repository', 'di'];
+  const dirs = ['domain/model', 'domain/repository', 'domain/migration', 'data/local/entity', 'data/local/dao', 'data/local/db',
+    'data/local/legacy', 'data/migration', 'data/repository', 'di'];
   for (const dir of dirs) {
     for (const file of listKt(`${appSrc}/${dir}`)) {
       const types = [...read(file).matchAll(/^(?:data |abstract |sealed |enum )?(?:class|interface|object) (\w+)/gm)].map((m) => m[1]);
@@ -84,5 +85,43 @@ test('every Room entity keeps an extraJson column (or a raw value) so legacy fie
     assert.match(text, /@Entity\(/, `${file} must be a Room entity`);
     if (/StoredValueEntity|CatalogItemEntity/.test(file)) assert.match(text, /val (rawValue|valueJson): String/);
     else assert.match(text, /val extraJson: String\?/, `${file} must keep extraJson`);
+  }
+});
+
+test('Room schema is exported and compound document legs live in their own indexed table', () => {
+  const appGradle = read('app/build.gradle');
+  const database = read(`${appSrc}/data/local/db/AppDatabase.kt`);
+  const legs = read(`${appSrc}/data/local/entity/TransactionLegEntity.kt`);
+  const transactions = read(`${appSrc}/data/local/entity/TransactionEntity.kt`);
+  assert.match(appGradle, /arg\('room\.schemaLocation', "\$projectDir\/schemas"\)/);
+  assert.match(database, /exportSchema = true/);
+  assert.match(database, /TransactionLegEntity::class/);
+  assert.match(legs, /tableName = "transaction_legs"/);
+  assert.match(legs, /ForeignKey\([\s\S]*entity = TransactionEntity::class[\s\S]*childColumns = \["transactionId"\]/);
+  assert.match(legs, /Index\("transactionId"\)/);
+  assert.match(legs, /Index\("account"\)/);
+  for (const column of ['date', 'account', 'destinationAccount', 'type']) {
+    assert.match(transactions, new RegExp(`Index\\("${column}"\\)`), `transactions must index ${column}`);
+  }
+  assert.match(read(`${appSrc}/data/local/entity/InstallmentEntity.kt`), /Index\(value = \["loanId", "dueDate"\]\)/);
+  assert.match(read(`${appSrc}/data/local/entity/ChequeEntity.kt`), /Index\("dueDate"\)/);
+  assert.match(read(`${appSrc}/data/local/entity/BankSmsEntity.kt`), /Index\("date"\)/);
+});
+
+test('legacy migration reads the WebView store read-only and is not wired into any Activity, UI or DI yet', () => {
+  const sourceFile = read(`${appSrc}/data/local/legacy/SqliteLegacyKeyValueSource.kt`);
+  assert.match(sourceFile, /SQLiteDatabase\.OPEN_READONLY/);
+  assert.doesNotMatch(sourceFile, /OPEN_READWRITE|CREATE_IF_NECESSARY|execSQL|\.insert|\.update|\.delete|\.replace|DROP|DELETE|INSERT|UPDATE/);
+  assert.match(read(`${appSrc}/domain/migration/LegacyKeyValueSource.kt`), /^interface LegacyKeyValueSource/m);
+  assert.match(read(`${appSrc}/domain/migration/LegacyDataMigrator.kt`), /^interface LegacyDataMigrator/m);
+  const consumers = [
+    `${appSrc}/MainActivity.java`,
+    `${appSrc}/di/AppContainer.kt`,
+    'app/src/debug/java/com/maymoney/app/nativepreview/NativeMigrationPreviewActivity.kt',
+    ...listKt(`${appSrc}/ui`),
+  ];
+  for (const file of consumers) {
+    assert.doesNotMatch(read(file), /LegacyDataMigrator|SqliteLegacyKeyValueSource|RoomNativeSnapshotWriter/,
+      `${file} must not run the legacy migration yet`);
   }
 });

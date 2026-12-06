@@ -9,8 +9,9 @@ import com.maymoney.app.data.local.entity.TransactionEntity
 /** دسترسی Room به جدول `transactions`؛ خروجی به ترتیب اصلی آرایهٔ JS است. */
 @Dao
 interface TransactionDao {
+    /** rowIdهای تازه را به همان ترتیب [items] برمی‌گرداند (برای وصل کردن ردیف‌های سند مرکب). */
     @Insert(onConflict = OnConflictStrategy.ABORT)
-    suspend fun insertAll(items: List<TransactionEntity>)
+    suspend fun insertAll(items: List<TransactionEntity>): List<Long>
 
     @Query("SELECT * FROM transactions ORDER BY position")
     suspend fun getAll(): List<TransactionEntity>

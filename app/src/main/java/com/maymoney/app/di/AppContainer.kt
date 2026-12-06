@@ -48,7 +48,7 @@ class AppContainer(context: Context) {
     private val transactionRunner: TransactionRunner by lazy { RoomTransactionRunner(database) }
 
     val accountRepository: AccountRepository by lazy { AccountRepositoryImpl(database.accountDao(), transactionRunner) }
-    val transactionRepository: TransactionRepository by lazy { TransactionRepositoryImpl(database.transactionDao(), transactionRunner) }
+    val transactionRepository: TransactionRepository by lazy { TransactionRepositoryImpl(database.transactionDao(), database.transactionLegDao(), transactionRunner) }
     val chequeRepository: ChequeRepository by lazy { ChequeRepositoryImpl(database.chequeDao(), transactionRunner) }
     val loanRepository: LoanRepository by lazy { LoanRepositoryImpl(database.loanDao(), transactionRunner) }
     val installmentRepository: InstallmentRepository by lazy { InstallmentRepositoryImpl(database.installmentDao(), transactionRunner) }

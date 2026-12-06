@@ -17,4 +17,10 @@ interface CatalogMetaDao {
 
     @Query("DELETE FROM catalog_meta WHERE sourceKey = :sourceKey")
     suspend fun deleteBySource(sourceKey: String)
+
+    @Query("SELECT COUNT(*) FROM catalog_meta")
+    suspend fun count(): Int
+
+    @Query("DELETE FROM catalog_meta")
+    suspend fun deleteAll()
 }

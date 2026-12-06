@@ -1,11 +1,15 @@
 package com.maymoney.app.data.mapper
 
 import com.maymoney.app.data.local.entity.TransactionEntity
+import com.maymoney.app.data.local.entity.TransactionLegEntity
 import com.maymoney.app.domain.model.EmbeddedCheck
 import com.maymoney.app.domain.model.Transaction
 
-/** تبدیل سطر Room به مدل دامنه. */
-fun TransactionEntity.toDomain(): Transaction = Transaction(
+/**
+ * تبدیل سطر Room به مدل دامنه. [legs] ردیف‌های همین سند در `transaction_legs` است؛ وقتی شمارندهٔ ردیف یک طرف
+ * غیر null باشد، آرایهٔ JSON آن طرف از همین سطرها بازسازی می‌شود.
+ */
+fun TransactionEntity.toDomain(legs: List<TransactionLegEntity> = emptyList()): Transaction = Transaction(
     position = position,
     id = legacyIdOf(jsId, jsIdIsNumber),
     documentNumber = legacyIdOf(documentNumber, documentNumberIsNumber),
@@ -25,8 +29,16 @@ fun TransactionEntity.toDomain(): Transaction = Transaction(
     hasManualDescription = hasManualDescription,
     attachment = attachment,
     isCompound = isCompound,
-    compoundSourcesJson = compoundSourcesJson,
-    compoundDestinationsJson = compoundDestinationsJson,
+    compoundSourcesJson = if (compoundSourcesLegCount != null) {
+        TransactionLegMapper.toJson(legs.filter { it.side == TransactionLegEntity.SIDE_SOURCE })
+    } else {
+        compoundSourcesJson
+    },
+    compoundDestinationsJson = if (compoundDestinationsLegCount != null) {
+        TransactionLegMapper.toJson(legs.filter { it.side == TransactionLegEntity.SIDE_DESTINATION })
+    } else {
+        compoundDestinationsJson
+    },
     isReversal = isReversal,
     reversalOfDocNumber = legacyIdOf(reversalOfDocNumber, reversalOfDocNumberIsNumber),
     reversedByDocNumber = legacyIdOf(reversedByDocNumber, reversedByDocNumberIsNumber),
@@ -51,7 +63,10 @@ fun TransactionEntity.toDomain(): Transaction = Transaction(
     extraJson = extraJson,
 )
 
-/** تبدیل مدل دامنه به سطر Room (rowId تازه؛ برای جایگزینی کامل جدول). */
+/**
+ * تبدیل مدل دامنه به سطر Room (rowId تازه؛ برای جایگزینی کامل جدول). آرایه‌های تفکیک‌پذیر سند مرکب در این سطر
+ * نمی‌مانند و با [toLegEntities] در جدول ردیف‌ها نوشته می‌شوند.
+ */
 fun Transaction.toEntity(): TransactionEntity = TransactionEntity(
     position = position,
     jsId = id?.text,
@@ -74,8 +89,10 @@ fun Transaction.toEntity(): TransactionEntity = TransactionEntity(
     hasManualDescription = hasManualDescription,
     attachment = attachment,
     isCompound = isCompound,
-    compoundSourcesJson = compoundSourcesJson,
-    compoundDestinationsJson = compoundDestinationsJson,
+    compoundSourcesJson = compoundSourcesJson.takeIf { TransactionLegMapper.countOf(it) == null },
+    compoundDestinationsJson = compoundDestinationsJson.takeIf { TransactionLegMapper.countOf(it) == null },
+    compoundSourcesLegCount = TransactionLegMapper.countOf(compoundSourcesJson),
+    compoundDestinationsLegCount = TransactionLegMapper.countOf(compoundDestinationsJson),
     isReversal = isReversal,
     reversalOfDocNumber = reversalOfDocNumber?.text,
     reversalOfDocNumberIsNumber = reversalOfDocNumber?.isNumber,
@@ -96,3 +113,8 @@ fun Transaction.toEntity(): TransactionEntity = TransactionEntity(
     checkExtraJson = check?.extraJson,
     extraJson = extraJson,
 )
+
+/** سطرهای `transaction_legs` این سند برای سطر والد با [transactionRowId]. */
+fun Transaction.toLegEntities(transactionRowId: Long): List<TransactionLegEntity> =
+    TransactionLegMapper.toEntities(compoundSourcesJson, TransactionLegEntity.SIDE_SOURCE, transactionRowId) +
+        TransactionLegMapper.toEntities(compoundDestinationsJson, TransactionLegEntity.SIDE_DESTINATION, transactionRowId)

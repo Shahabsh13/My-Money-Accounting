@@ -11,9 +11,18 @@ interface StoredValueDao {
     @Upsert
     suspend fun upsert(value: StoredValueEntity)
 
+    @Upsert
+    suspend fun upsertAll(values: List<StoredValueEntity>)
+
     @Query("SELECT * FROM stored_values WHERE storageKey = :storageKey")
     suspend fun get(storageKey: String): StoredValueEntity?
 
     @Query("SELECT * FROM stored_values ORDER BY storageKey")
     suspend fun getAll(): List<StoredValueEntity>
+
+    @Query("SELECT COUNT(*) FROM stored_values")
+    suspend fun count(): Int
+
+    @Query("DELETE FROM stored_values")
+    suspend fun deleteAll()
 }
