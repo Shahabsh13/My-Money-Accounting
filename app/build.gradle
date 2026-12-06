@@ -98,6 +98,8 @@ dependencies {
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2'
+    // آزمون JVM کوئری‌های تجمیعی دفترکل روی SQLite واقعی (همان متن LedgerSql، بدون دستگاه)
+    testImplementation 'org.xerial:sqlite-jdbc:3.46.1.3'
 }
 
 // منبع‌های جاوااسکریپت/جاوا حاوی متن فارسی‌اند؛ کامپایل همیشه با UTF-8

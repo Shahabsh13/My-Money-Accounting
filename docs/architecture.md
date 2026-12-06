@@ -18,10 +18,11 @@
 - `domain/model/`: مدل‌های ساده (`Account`، `Transaction`، `EmbeddedCheck`، `Cheque`، `Loan`، `Installment`، `Budget`، `FiscalYear`، `Shortcut`، `RecurringRule`، `BankSms`، `UserProfile`، `CatalogItem`، `CatalogMeta`، `StoredValue`) و `LegacyId` برای شناسه‌هایی که در JS گاهی عدد و گاهی رشته‌اند.
 - `domain/repository/`: فقط interface (`ListRepository<T>` پایه و یک مخزن برای هر مدل).
 - `domain/JalaliDate.kt` و `JalaliDatePickerRules.kt`: منطق تاریخ شمسی، بدون تغییر.
-- `domain/usecase/`: بعداً، وقتی منطق مالی به Kotlin منتقل شود.
+- `domain/usecase/`: use caseهای دفترکل (`Get*UseCase`) و محاسبه‌گرهای خالص مرجع در `domain/usecase/ledger/` (مرحلهٔ ۴؛ GUIDE بخش ۵.۱).
 - `data/local/db/`: `AppDatabase` (فایل جدید `maymoney_native.db`)، `TransactionRunner` و `RoomTransactionRunner`.
 - `data/local/entity/`: موجودیت‌های Room با پسوند `Entity`.
 - `data/local/dao/`: DAOها با پسوند `Dao`.
+- `data/local/query/`: متن کوئری‌های تجمیعی (`LedgerSql`) و سطرهای نتیجه (`*Row`)؛ DAO و آزمون JVM همان ثابت‌ها را اجرا می‌کنند.
 - `data/mapper/`: `*EntityMapper` (Entity ⇄ دامنه، به‌صورت extension) و `*JsonMapper` (JSON نسخهٔ WebView ⇄ دامنه)؛ ابزار مشترک JSON در `data/mapper/json/`.
 - `data/repository/`: `*RepositoryImpl` که interfaceهای دامنه را پیاده می‌کنند.
 - `di/AppContainer.kt`: همه‌چیز lazy؛ هنوز هیچ Activity آن را نمی‌سازد.

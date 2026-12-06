@@ -28,8 +28,8 @@
 
 | لایه | پکیج | محتوا | وابستگی مجاز |
 |---|---|---|---|
-| دامنه | `domain/` | Kotlin خالص: `model/`، `repository/` (فقط interface)، `usecase/`، `JalaliDate` | هیچ؛ بدون Android/Room/serialization |
-| داده | `data/` | `local/db` (AppDatabase)، `local/entity` (*Entity)، `local/dao` (*Dao)، `mapper/` (*EntityMapper و *JsonMapper)، `repository/` (*RepositoryImpl) | domain |
+| دامنه | `domain/` | Kotlin خالص: `model/`، `repository/` (فقط interface)، `usecase/` (`*UseCase` + محاسبه‌گرهای خالص در `usecase/ledger`)، `JalaliDate` | هیچ؛ بدون Android/Room/serialization |
+| داده | `data/` | `local/db` (AppDatabase)، `local/entity` (*Entity)، `local/dao` (*Dao)، `local/query` (متن SQL و سطرهای تجمیعی)، `mapper/` (*EntityMapper و *JsonMapper)، `repository/` (*RepositoryImpl) | domain |
 | تزریق وابستگی | `di/` | `AppContainer` دستی و lazy (فعلاً بدون Hilt) | domain، data |
 | رابط کاربری | `ui/` | `ui/theme`، `ui/components`، `ui/feature/<صفحه>/` با `XxxScreen` + `XxxViewModel` + `XxxUiState` | domain (از طریق di) |
 | کمکی | `core/` | ابزار عمومی مثل `core/format/Numbers.kt` | — |
@@ -59,6 +59,39 @@
 - `exportSchema = true` و شِما در `app/schemas` (آرگومان KSP `room.schemaLocation`). نسخهٔ دیتابیس هنوز **۱** است چون هیچ نصبی آن را نساخته؛ از این پس هر تغییر شِما = بالا بردن `version` + `Migration` صریح + commit فایل شِمای جدید.
 - مهاجرت یک‌باره: `domain/migration` (`LegacyKeyValueSource`، `LegacyDataMigrator`، `LegacyMigrationReport`) و `data/migration` (`LegacyDataMigratorImpl`، `LegacySnapshotParser`، `RoomNativeSnapshotWriter`) + `data/local/legacy/SqliteLegacyKeyValueSource` (فقط `OPEN_READONLY`). نشانگر و گزارش در `stored_values` با کلید `native:legacy_migration:v1`. هنوز به هیچ Activity/UI/`AppContainer` وصل نیست.
 
+## ۵.۱ دفترکل، مانده‌ها و جمع‌ها (مرحلهٔ ۴)
+مرجع قواعد: `src/domain/ledger.js` (+ `accounts.js`)، `reporting.js` (`statement`، `monthly`) و `reports.js` (`splitTransaction`). نسخهٔ Kotlin خط‌به‌خط همان است و با آزمون تفاضلی قفل شده؛ هیچ قاعده‌ای «اصلاح» نشده است.
+
+**use caseها** (`domain/usecase`، هنوز به UI وصل نیستند؛ فقط در `AppContainer` ساخته می‌شوند):
+| use case | خروجی | معادل JS |
+|---|---|---|
+| `GetAccountBalancesUseCase` | مانده، مانده‌ی اولیه، بدهکار، بستانکار و تعداد سند همهٔ سرفصل‌ها (با roll-up والد/فرزند) | `ledger.balancesForAll` |
+| `GetAccountBalanceUseCase` | ردیف یک حساب با شناسه | `ledger.balanceOf` |
+| `GetAccountStatementUseCase` | صورت‌حساب با مانده‌ی روان، مانده‌ی ابتدا/انتهای بازه | `reporting.statement` |
+| `GetMonthlyTotalsUseCase` | درآمد/هزینه/کارمزد/خالص هر ماه (`YYYY/MM`) | `reporting.monthly` |
+| `GetPeriodTotalsUseCase` | همان جمع برای یک بازه یا سال مالی (`startDate..endDate`) | `splitTransaction` روی اسناد بازه |
+
+**محاسبه‌گرهای خالص** (`domain/usecase/ledger`، پیاده‌سازی مرجع): `JsText` (trim و `nameKey` دقیق JS)، `AccountTree`، `AccountContext`، `LedgerStep` (گام سند = `applyTransaction`)، `LedgerBalanceCalculator`، `AccountStatementCalculator`، `TransactionSplitter`، `LedgerTotalsCalculator`، `LedgerAccountsSource` (سرفصل‌های `hesabno:accounts_v5`) و `RefundSourceResolver`.
+
+قواعد و رفتارهای عجیبِ عمداً بازتولیدشده:
+- تطبیق حساب با `nameKey` = trim + lowercase؛ مجموعهٔ نام حساب والد شامل همهٔ نوادگان؛ مانده‌ی اولیه = جمع حساب و نوادگان (و هر حساب با همان شناسه). حساب بی‌نام والد می‌شود ولی فرزند/نام‌دار نیست. برای نام تکراری، `accountGroup` آخرین حساب را برمی‌گرداند (مثلاً بانکی هم‌نام یک حساب درآمد در تفکیک «درآمد» حساب می‌شود).
+- چک: bank/cash/asset فقط سند بدون چک یا `cleared` را می‌بینند؛ حساب bank/cash/asset که نامش «اسناد دریافتنی» دارد با **هر** چک درآمدی و liability با «اسناد پرداختنی» با **هر** چک هزینه‌ای لمس می‌شود؛ چک برگشتی/مسترد (`debtCanceled` یا متن/وضعیت برگشتی) اصل سند را خنثی می‌کند ولی کارمزد می‌ماند؛ در تفکیک فقط `bounced` حذف می‌شود.
+- کارمزد: bank/cash/asset (غیربرگشتی: حساب سند یا بانک چک؛ برگشتی: `feeAccount`)، هزینه‌ها با `feeAccount` یا نام‌های ثابت کارمزد؛ سند مرکب با `feeAccount || account`. در تفکیک `fee = feeAmount × علامت` حتی اگر منفی باشد.
+- برش بازه و تاریخ: مقایسهٔ **رشته‌ای**؛ تاریخ بی‌صفر مثل `1405/1/7` کلید ماه `1405/1/` می‌گیرد و در بازهٔ `1405/01/01..` نمی‌افتد (همان JS). ترتیب مانده‌ی روان = ترتیب ثبت (`position`) نه تاریخ.
+- مبلغ‌ها Long ریالی‌اند (تبدیل ریال/تومان فقط نمایش است). مبلغ غیرعددی (رشته‌ای یا گم‌شده) که JS با آن NaN یا رشتهٔ چسبیده می‌سازد، در Kotlin پرچم `invalidAmount` را روشن می‌کند.
+- تفاوت‌های مستندشده با JS (فقط دادهٔ خرابی که اپ هرگز نمی‌نویسد): مبلغ کسری/رشته‌ای در `feeAmount`، `initialBalance` یا ردیف‌های مرکب، و `Number("123")` در رسید برگشت وجه؛ نام حساب یا `isCompound` غیررشته/غیربولی؛ چرخهٔ والد/فرزند (JS سرریز پشته می‌دهد، Kotlin قطع می‌کند).
+
+**کوئری‌های تجمیعی** (`data/local/query/LedgerSql` ← `LedgerDao` ← `LedgerRepositoryImpl` روی `Dispatchers.IO`): چون اثر هر سند خطیِ مبلغ است و «لمس حساب» فقط به امضای سند بستگی دارد، اسناد با `GROUP BY` روی امضا (حساب، طرف، مقصد، کارمزد، نوع، روش، وضعیت چک، برگشتی، کارمزد مثبت) و `SUM(amount)` جمع می‌شوند و همان `LedgerStep` با وزن تعداد سند اعمال می‌شود:
+- `BALANCE_BUCKETS` (اسناد ساده)، `BALANCE_LEG_SUMS` (جمع `transaction_legs` بر حساب/طرف/برگشتی)، `COMPOUND_SIGNATURES` (`group_concat` حساب‌های ردیف برای شمارش و کارمزد سند مرکب)؛
+- `SPLIT_BUCKETS[_BETWEEN]` و `SPLIT_LEG_SUMS[_BETWEEN]` (با تاریخ؛ بازه با `date BETWEEN` روی ایندکس `date`)؛
+- سند مرکب نامنظم (JSON تفکیک‌نشده) تک‌به‌تک؛ صورت‌حساب فقط اسنادی را می‌خواند که نام خامشان به حساب می‌خورد (`REFERENCED_NAMES` ← `DOCUMENTS_REFERENCING` تکه‌های ۱۵۰تایی) + سندهای چکی/کارمزددار در صورت نیاز؛ `REFUND_SOURCE_CATEGORY` فقط برای رسیدهای برگشت وجه بی‌گروه.
+- هیچ کوئری‌ای کل جدول اسناد را لود نمی‌کند (آزمون ساختاری قفل می‌کند). شِما تغییری نکرد (نسخه همچنان ۱).
+
+**گردش کار آزمون:**
+- `node tools/js/native-ledger-fixtures.cjs --write` با کد واقعی JS فایل `app/src/test/resources/ledger/js-ledger-fixtures.json` را می‌سازد (۵ مجموعه: دو بذر corpus گزارش‌ها، حساب‌های بسط‌یافته، هر ۱۹۷ سرفصل پیش‌فرض با انتقال/مرکب/چک/کارمزد، و حالت‌های لبه). `tests/native-ledger-fixtures.test.cjs` در CI بررسی می‌کند فایل commit‌شده با خروجی تازه یکی است؛ هر تغییر قاعدهٔ JS ⇒ بازتولید fixture و هم‌گام کردن Kotlin.
+- JVM: `LedgerJsDifferentialTest` (مرجع خالص Kotlin = خروجی JS) و `LedgerSqlAggregatesTest` (کوئری‌های واقعی `LedgerSql` روی SQLite با sqlite-jdbc و جدول‌های ساخته‌شده از شِمای exportشده + `LedgerRepositoryImpl` + use caseها = مرجع خالص = JS).
+- اجرای محلی بدون Android SDK ممکن است: JDK 17 + `kotlinc` و jarهای coroutines، serialization، room-common، junit و sqlite-jdbc (فقط فایل‌های domain و data غیر Android).
+
 ## ۶. روش کار (بخش‌به‌بخش)
 برای هر بخش:
 1. رفتار و ظاهر همان بخش را در نسخهٔ WebView بررسی کن (اسکریپت‌ها، CSS، کلیدهای داده).
@@ -75,8 +108,8 @@
 | 1 | پایهٔ Kotlin/Compose، تاریخ شمسی، انتخابگر تاریخ، اعداد، تم | ✅ انجام شد |
 | 2 | رفع CI (`allowBackup`) + لایهٔ Room با معماری تمیز | ✅ انجام شد (CI سبز، run 47624971948) |
 | 3 | مهاجرت یک‌باره و برگشت‌پذیر دادهٔ `kv_store` به Room + جدا کردن ردیف‌های سند مرکب + exportSchema | ✅ انجام شد (وصل‌نشده؛ اجرا با UI در مراحل بعد) |
-| 4 | use caseهای حساب‌ها، دفترکل و مانده‌ها با آزمون تفاضلی | ⏳ بعدی |
-| 5 | صفحه‌های اصلی: خانه، تراکنش‌ها، ثبت تراکنش | ⬜ |
+| 4 | use caseهای حساب‌ها، دفترکل و مانده‌ها با آزمون تفاضلی | ✅ انجام شد (وصل‌نشده؛ بخش ۵.۱) |
+| 5 | صفحه‌های اصلی: خانه، تراکنش‌ها، ثبت تراکنش | ⏳ بعدی |
 | 6 | چک، وام و اقساط، بودجه، گزارش‌ها، سال مالی | ⬜ |
 | 7 | امکانات اندروید: پیامک بانکی، اعلان، اثر انگشت، پشتیبان و Google Drive، ویجت | ⬜ |
 | 8 | حذف WebView پس از برابری کامل | ⬜ |
@@ -84,8 +117,9 @@
 ## ۸. CI و آزمون‌ها
 - workflow `.github/workflows/build-debug-apk.yml` روی شاخهٔ `kotlin`: `npm test` (آزمون‌های JS) + `testDebugUnitTest` (JVM) + `assembleDebug` و آپلود artifact با نام `my-money-debug-apk`.
 - اجرای محلی آزمون‌های JS: `npm ci && npm test`.
+- fixture تفاضلی دفترکل: `node tools/js/native-ledger-fixtures.cjs --write` (بخش ۵.۱)؛ آزمون JVM کوئری‌ها به `testImplementation 'org.xerial:sqlite-jdbc'` نیاز دارد.
 - artifact دوم `room-schema` محتوای `app/schemas` را از CI بیرون می‌دهد تا فایل شِما commit شود (محیط محلی JDK ندارد).
-- مشکل شناخته‌شده: `tests/fiscal-datepicker.test.cjs` گاهی روی CI بی‌دلیل قرمز می‌شود (flaky)؛ بررسی جداگانه لازم دارد.
+- مشکل شناخته‌شده: `tests/fiscal-datepicker.test.cjs` گاهی روی CI بی‌دلیل قرمز می‌شود (flaky)؛ بررسی جداگانه لازم دارد. resolve افزونهٔ KSP هم گاهی گذرا شکست می‌خورد؛ یک rerun کافی است.
 
 ## ۹. اسناد مرتبط
 - `docs/architecture.md` — قواعد معماری

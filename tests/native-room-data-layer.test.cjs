@@ -63,8 +63,8 @@ test('clean architecture: domain is pure Kotlin and dependencies point inward', 
 });
 
 test('one top-level type per file in the new layers, named after the file', () => {
-  const dirs = ['domain/model', 'domain/repository', 'domain/migration', 'data/local/entity', 'data/local/dao', 'data/local/db',
-    'data/local/legacy', 'data/migration', 'data/repository', 'di'];
+  const dirs = ['domain/model', 'domain/repository', 'domain/migration', 'domain/usecase', 'data/local/entity', 'data/local/dao',
+    'data/local/db', 'data/local/query', 'data/local/legacy', 'data/migration', 'data/repository', 'di'];
   for (const dir of dirs) {
     for (const file of listKt(`${appSrc}/${dir}`)) {
       const types = [...read(file).matchAll(/^(?:data |abstract |sealed |enum )?(?:class|interface|object) (\w+)/gm)].map((m) => m[1]);
@@ -75,6 +75,10 @@ test('one top-level type per file in the new layers, named after the file', () =
   for (const file of listKt(`${appSrc}/data/local/entity`)) assert.match(path.basename(file), /Entity\.kt$/);
   for (const file of listKt(`${appSrc}/data/local/dao`)) assert.match(path.basename(file), /Dao\.kt$/);
   for (const file of listKt(`${appSrc}/data/repository`)) assert.match(path.basename(file), /RepositoryImpl\.kt$/);
+  const useCaseRoot = path.join(root, appSrc, 'domain/usecase');
+  for (const entry of fs.readdirSync(useCaseRoot, { withFileTypes: true })) {
+    if (entry.isFile()) assert.match(entry.name, /UseCase\.kt$/, `domain/usecase/${entry.name} must be a *UseCase`);
+  }
 });
 
 test('every Room entity keeps an extraJson column (or a raw value) so legacy fields survive', () => {
@@ -123,5 +127,50 @@ test('legacy migration reads the WebView store read-only and is not wired into a
   for (const file of consumers) {
     assert.doesNotMatch(read(file), /LegacyDataMigrator|SqliteLegacyKeyValueSource|RoomNativeSnapshotWriter/,
       `${file} must not run the legacy migration yet`);
+  }
+});
+
+test('ledger use cases: pure domain calculators, SQL aggregates behind a repository, background dispatchers, not wired to UI', () => {
+  const ledgerDir = `${appSrc}/domain/usecase/ledger`;
+  for (const name of ['JsText', 'AccountTree', 'AccountContext', 'LedgerState', 'LedgerStep', 'LedgerBalanceCalculator',
+    'AccountStatementCalculator', 'TransactionSplitter', 'LedgerTotalsCalculator']) {
+    assert.ok(fs.existsSync(path.join(root, ledgerDir, `${name}.kt`)), `${name}.kt must exist in domain/usecase/ledger`);
+  }
+  for (const file of listKt(ledgerDir)) {
+    assert.doesNotMatch(read(file), /^import kotlinx\.coroutines\.Dispatchers\.(Main|IO)/m, `${file} must stay dispatcher-free`);
+  }
+  for (const name of ['GetAccountBalancesUseCase', 'GetAccountBalanceUseCase', 'GetAccountStatementUseCase',
+    'GetMonthlyTotalsUseCase', 'GetPeriodTotalsUseCase']) {
+    const text = read(`${appSrc}/domain/usecase/${name}.kt`);
+    assert.match(text, new RegExp(`^class ${name}\\(`, 'm'));
+    assert.doesNotMatch(text, /TransactionRepository|getAll\(\)/, `${name} must not load the full transaction list`);
+  }
+  assert.match(read(`${appSrc}/domain/repository/LedgerRepository.kt`), /^interface LedgerRepository/m);
+
+  const sql = read(`${appSrc}/data/local/query/LedgerSql.kt`);
+  for (const name of ['BALANCE_BUCKETS', 'BALANCE_LEG_SUMS', 'COMPOUND_SIGNATURES', 'SPLIT_SELECT', 'SPLIT_LEG_SELECT']) {
+    assert.match(sql, new RegExp(`const val ${name} =[\\s\\S]*?SUM\\(`), `${name} must aggregate in SQL`);
+  }
+  assert.match(sql, /GROUP BY account, category/);
+  assert.match(sql, /date BETWEEN :fromDate AND :toDate/);
+  for (const match of sql.matchAll(/SELECT \* FROM (transactions|transaction_legs)([^"]*)"/g)) {
+    assert.match(match[2], /WHERE/, `row query must be targeted, not a full-table load: ${match[0]}`);
+  }
+  const dao = read(`${appSrc}/data/local/dao/LedgerDao.kt`);
+  assert.doesNotMatch(dao, /@Query\("/, 'LedgerDao query text lives in LedgerSql (the JVM SQL test runs the same constants)');
+  const impl = read(`${appSrc}/data/repository/LedgerRepositoryImpl.kt`);
+  assert.match(impl, /Dispatchers\.IO/);
+  assert.match(impl, /withContext\(ioDispatcher\)/);
+  assert.ok(fs.existsSync(path.join(root, 'app/src/test/java/com/maymoney/app/ledger/LedgerJsDifferentialTest.kt')));
+  assert.ok(fs.existsSync(path.join(root, 'app/src/test/java/com/maymoney/app/ledger/LedgerSqlAggregatesTest.kt')));
+  assert.match(read('app/build.gradle'), /testImplementation 'org\.xerial:sqlite-jdbc:/);
+
+  const consumers = [
+    `${appSrc}/MainActivity.java`,
+    'app/src/debug/java/com/maymoney/app/nativepreview/NativeMigrationPreviewActivity.kt',
+    ...listKt(`${appSrc}/ui`),
+  ];
+  for (const file of consumers) {
+    assert.doesNotMatch(read(file), /UseCase|LedgerRepository|LedgerDao|domain\.usecase/, `${file} must not use the ledger use cases yet`);
   }
 });

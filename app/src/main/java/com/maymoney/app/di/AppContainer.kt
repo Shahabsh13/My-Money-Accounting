@@ -12,6 +12,7 @@ import com.maymoney.app.data.repository.CatalogRepositoryImpl
 import com.maymoney.app.data.repository.ChequeRepositoryImpl
 import com.maymoney.app.data.repository.FiscalYearRepositoryImpl
 import com.maymoney.app.data.repository.InstallmentRepositoryImpl
+import com.maymoney.app.data.repository.LedgerRepositoryImpl
 import com.maymoney.app.data.repository.LoanRepositoryImpl
 import com.maymoney.app.data.repository.RecurringRuleRepositoryImpl
 import com.maymoney.app.data.repository.ShortcutRepositoryImpl
@@ -25,12 +26,19 @@ import com.maymoney.app.domain.repository.CatalogRepository
 import com.maymoney.app.domain.repository.ChequeRepository
 import com.maymoney.app.domain.repository.FiscalYearRepository
 import com.maymoney.app.domain.repository.InstallmentRepository
+import com.maymoney.app.domain.repository.LedgerRepository
 import com.maymoney.app.domain.repository.LoanRepository
 import com.maymoney.app.domain.repository.RecurringRuleRepository
 import com.maymoney.app.domain.repository.ShortcutRepository
 import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.repository.TransactionRepository
 import com.maymoney.app.domain.repository.UserProfileRepository
+import com.maymoney.app.domain.usecase.GetAccountBalanceUseCase
+import com.maymoney.app.domain.usecase.GetAccountBalancesUseCase
+import com.maymoney.app.domain.usecase.GetAccountStatementUseCase
+import com.maymoney.app.domain.usecase.GetMonthlyTotalsUseCase
+import com.maymoney.app.domain.usecase.GetPeriodTotalsUseCase
+import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
 
 /**
  * ظرف ساده و دستی وابستگی‌ها (بدون Hilt). یک نمونه برای کل برنامه کافی است و همه‌چیز lazy ساخته می‌شود،
@@ -62,4 +70,13 @@ class AppContainer(context: Context) {
     val catalogRepository: CatalogRepository by lazy {
         CatalogRepositoryImpl(database.catalogItemDao(), database.catalogMetaDao(), transactionRunner)
     }
+
+    // دفترکل و مانده‌ها (مرحلهٔ ۴): تجمیع در SQL روی Dispatchers.IO؛ هنوز هیچ ViewModelی از آن‌ها استفاده نمی‌کند.
+    val ledgerRepository: LedgerRepository by lazy { LedgerRepositoryImpl(database.ledgerDao()) }
+    private val ledgerAccounts: LedgerAccountsSource by lazy { LedgerAccountsSource(accountRepository) }
+    val getAccountBalances: GetAccountBalancesUseCase by lazy { GetAccountBalancesUseCase(ledgerAccounts, ledgerRepository) }
+    val getAccountBalance: GetAccountBalanceUseCase by lazy { GetAccountBalanceUseCase(getAccountBalances) }
+    val getAccountStatement: GetAccountStatementUseCase by lazy { GetAccountStatementUseCase(ledgerAccounts, ledgerRepository) }
+    val getMonthlyTotals: GetMonthlyTotalsUseCase by lazy { GetMonthlyTotalsUseCase(ledgerAccounts, ledgerRepository) }
+    val getPeriodTotals: GetPeriodTotalsUseCase by lazy { GetPeriodTotalsUseCase(ledgerAccounts, ledgerRepository) }
 }

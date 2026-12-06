@@ -10,6 +10,7 @@ import com.maymoney.app.data.local.dao.CatalogMetaDao
 import com.maymoney.app.data.local.dao.ChequeDao
 import com.maymoney.app.data.local.dao.FiscalYearDao
 import com.maymoney.app.data.local.dao.InstallmentDao
+import com.maymoney.app.data.local.dao.LedgerDao
 import com.maymoney.app.data.local.dao.LoanDao
 import com.maymoney.app.data.local.dao.RecurringRuleDao
 import com.maymoney.app.data.local.dao.ShortcutDao
@@ -69,6 +70,9 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun accountDao(): AccountDao
     abstract fun transactionDao(): TransactionDao
     abstract fun transactionLegDao(): TransactionLegDao
+
+    /** کوئری‌های تجمیعی دفترکل (بدون تغییر شِما). */
+    abstract fun ledgerDao(): LedgerDao
     abstract fun chequeDao(): ChequeDao
     abstract fun loanDao(): LoanDao
     abstract fun installmentDao(): InstallmentDao
