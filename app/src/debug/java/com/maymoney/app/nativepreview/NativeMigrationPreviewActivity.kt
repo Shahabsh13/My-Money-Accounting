@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -20,6 +22,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,7 +33,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.maymoney.app.di.AppContainer
 import com.maymoney.app.domain.JalaliCalendar
+import com.maymoney.app.ui.feature.nativemigration.NativeMigrationScreen
+import com.maymoney.app.ui.feature.nativemigration.NativeMigrationViewModel
 import com.maymoney.app.ui.datepicker.JalaliDatePickerSheet
 import com.maymoney.app.ui.datepicker.PersianToday
 import com.maymoney.app.ui.theme.MayMoneyTheme
@@ -42,14 +51,22 @@ import com.maymoney.app.ui.theme.MayMoneyTheme
 class NativeMigrationPreviewActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // مرحلهٔ ۵الف: فقط این پیش‌نمایش debug ظرف وابستگی را می‌سازد؛ MainActivity (WebView) دست‌نخورده است.
+        val migrationViewModel = ViewModelProvider(
+            this,
+            viewModelFactory {
+                initializer { NativeMigrationViewModel(AppContainer(applicationContext).legacyDataMigrator) }
+            },
+        )[NativeMigrationViewModel::class.java]
         setContent {
-            NativeMigrationPreviewScreen(onClose = ::finish)
+            NativeMigrationPreviewScreen(migrationViewModel = migrationViewModel, onClose = ::finish)
         }
     }
 }
 
 @Composable
-private fun NativeMigrationPreviewScreen(onClose: () -> Unit) {
+private fun NativeMigrationPreviewScreen(migrationViewModel: NativeMigrationViewModel, onClose: () -> Unit) {
+    val migrationState by migrationViewModel.state.collectAsState()
     val today = remember { PersianToday.current() }
     var selectedDate by remember { mutableStateOf(today) }
     var datePickerOpen by remember { mutableStateOf(false) }
@@ -63,6 +80,7 @@ private fun NativeMigrationPreviewScreen(onClose: () -> Unit) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
                         .padding(horizontal = 20.dp, vertical = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
@@ -143,7 +161,14 @@ private fun NativeMigrationPreviewScreen(onClose: () -> Unit) {
                         }
                     }
 
-                    Spacer(modifier = Modifier.weight(1f))
+                    NativeMigrationScreen(
+                        state = migrationState,
+                        onMigrate = { migrationViewModel.migrate() },
+                        onForceMigrate = { migrationViewModel.migrate(force = true) },
+                        onClear = migrationViewModel::clearNativeData,
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
 
                     Button(
                         onClick = onClose,

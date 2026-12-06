@@ -5,6 +5,7 @@ import androidx.room.Room
 import com.maymoney.app.data.local.db.AppDatabase
 import com.maymoney.app.data.local.db.RoomTransactionRunner
 import com.maymoney.app.data.local.db.TransactionRunner
+import com.maymoney.app.data.migration.LegacyDataMigratorFactory
 import com.maymoney.app.data.repository.AccountRepositoryImpl
 import com.maymoney.app.data.repository.BankSmsRepositoryImpl
 import com.maymoney.app.data.repository.BudgetRepositoryImpl
@@ -19,6 +20,7 @@ import com.maymoney.app.data.repository.ShortcutRepositoryImpl
 import com.maymoney.app.data.repository.StoredValueRepositoryImpl
 import com.maymoney.app.data.repository.TransactionRepositoryImpl
 import com.maymoney.app.data.repository.UserProfileRepositoryImpl
+import com.maymoney.app.domain.migration.LegacyDataMigrator
 import com.maymoney.app.domain.repository.AccountRepository
 import com.maymoney.app.domain.repository.BankSmsRepository
 import com.maymoney.app.domain.repository.BudgetRepository
@@ -44,7 +46,7 @@ import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
  * ظرف ساده و دستی وابستگی‌ها (بدون Hilt). یک نمونه برای کل برنامه کافی است و همه‌چیز lazy ساخته می‌شود،
  * پس تا وقتی کسی مخزنی نخواهد، فایل دیتابیس هم ساخته نمی‌شود.
  *
- * فعلاً هیچ Activity یا ViewModel از آن استفاده نمی‌کند؛ لایهٔ ui در مراحل بعد مخزن‌ها را از همین‌جا می‌گیرد.
+ * launcher تولیدی (MainActivity) از آن استفاده نمی‌کند؛ فعلاً فقط پیش‌نمایش debug آن را می‌سازد (مرحلهٔ ۵الف).
  */
 class AppContainer(context: Context) {
     private val appContext: Context = context.applicationContext
@@ -79,4 +81,9 @@ class AppContainer(context: Context) {
     val getAccountStatement: GetAccountStatementUseCase by lazy { GetAccountStatementUseCase(ledgerAccounts, ledgerRepository) }
     val getMonthlyTotals: GetMonthlyTotalsUseCase by lazy { GetMonthlyTotalsUseCase(ledgerAccounts, ledgerRepository) }
     val getPeriodTotals: GetPeriodTotalsUseCase by lazy { GetPeriodTotalsUseCase(ledgerAccounts, ledgerRepository) }
+
+    // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
+    val legacyDataMigrator: LegacyDataMigrator by lazy {
+        LegacyDataMigratorFactory.create(appContext, database, transactionRunner)
+    }
 }

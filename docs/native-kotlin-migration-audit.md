@@ -107,3 +107,13 @@
 - **تأیید محلی:** زیر همان بار، نسخهٔ قدیم ۳ از ۳ قرمز و نسخهٔ جدید ۳ از ۳ سبز.
 - **باز:** آزمون‌های زمانی پایداری تب/پنل (تلاش اول run 47680549888) هم همین الگوی انتظار ثابت را دارند و در صورت تکرار باید به همین روش اصلاح شوند.
 - GUIDE: شمارهٔ run مرحلهٔ ۴ اصلاح شد (run 47682383414 هر دو job سبز).
+
+## مرحلهٔ ۵الف: اتصال مهاجر یک‌باره به پیش‌نمایش debug
+
+- **هدف:** اولین بار دادهٔ واقعی گوشی از WebView به Room منتقل و گزارش تعداد/هش دیده شود، بدون هیچ تغییری در launcher تولیدی.
+- **مسیر:** `data/migration/LegacyDataMigratorFactory` (منبع `SqliteLegacyKeyValueSource` روی `getDatabasePath(AppDatabase.LEGACY_WEBVIEW_DATABASE_NAME)` فقط-خواندنی + `RoomNativeSnapshotWriter`) ← `AppContainer.legacyDataMigrator` (lazy) ← `ui/feature/nativemigration/` (`NativeMigrationUiState`، `NativeMigrationViewModel` با `StateFlow`، `NativeMigrationScreen`) ← کارت تازه در `NativeMigrationPreviewActivity` (فقط debug). ستون پیش‌نمایش اسکرول‌پذیر شد.
+- **رفتار:** ساخت ViewModel فقط `lastReport()` را می‌خواند؛ «انتقال داده» = `migrate()` (اگر قبلاً انجام شده، چیزی نوشته نمی‌شود)، «انتقال دوباره» = `migrate(force = true)` و «پاک کردن Native» = `clearNativeData()`، هر دو با دیالوگ تأیید. هم‌زمان فقط یک عمل. خطا نمایش داده می‌شود و چون مهاجرت در یک تراکنش است، چیزی نیمه‌کاره نوشته نمی‌شود. گزارش: وضعیت، زمان (تهران)، تعداد کلید منبع، ۱۶ نویسهٔ اول هش، تعداد ردیف هر جدول و کلیدهای خام.
+- **وابستگی:** `androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7`؛ آزمون: `kotlinx-coroutines-test:1.10.2`.
+- **آزمون‌ها:** JVM تازه `NativeMigrationViewModelTest` (4: ساخت فقط گزارش می‌خواند و مهاجرت نمی‌کند؛ مهاجرت/تکرار/force؛ خطا گزارش قبلی را نگه می‌دارد؛ پاک کردن). آزمون‌های ساختاری `native-room-data-layer.test.cjs` که «هنوز وصل نیست» را قفل می‌کردند، به قرارداد مرحلهٔ جدید تبدیل شدند (هیچ‌کدام حذف نشد): MainActivity، manifest تولیدی و لایهٔ ui همچنان هیچ ارجاعی به Room/data/di ندارند؛ پیش‌نمایش debug فقط از راه `AppContainer`؛ ui فقط interface `LegacyDataMigrator`؛ نام فایل WebView فقط در factory؛ بلوک `init` ViewModel هرگز `migrate`/`clearNativeData` صدا نمی‌زند.
+- **تست روی گوشی (Poco X7 Pro):** APK دیباگ را نصب کنید، اپ WebView را یک بار باز و ببندید، سپس آیکون جدای «پیش‌نمایش Native» را باز کنید (فقط در نسخهٔ debug؛ manifest تولیدی تغییری نکرد) و «انتقال داده» را بزنید؛ تعداد ردیف جدول‌ها باید با دادهٔ اپ بخواند (۱۹۷ سرفصل پیش‌فرض + حساب‌های شما، تعداد تراکنش‌ها و ...).
+- **باز:** بررسی دو رقمی بودن تاریخ‌ها و fallback از `accounts_v5` به `accounts` روی دادهٔ واقعی؛ پیوست‌ها هنوز منتقل نمی‌شوند.

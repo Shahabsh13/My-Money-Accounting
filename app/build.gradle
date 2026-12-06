@@ -84,12 +84,13 @@ dependencies {
 
     implementation platform('androidx.compose:compose-bom:2024.12.01')
     implementation 'androidx.activity:activity-compose:1.9.3'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7'
     implementation 'androidx.compose.ui:ui'
     implementation 'androidx.compose.ui:ui-tooling-preview'
     implementation 'androidx.compose.material3:material3'
     debugImplementation 'androidx.compose.ui:ui-tooling'
 
-    // لایهٔ دادهٔ Native (Room)؛ additive و هنوز به هیچ Activity/UI وصل نیست.
+    // لایهٔ دادهٔ Native (Room)؛ additive؛ فقط پیش‌نمایش debug به آن وصل است (launcher تولیدی WebView می‌ماند).
     implementation 'androidx.room:room-runtime:2.7.2'
     implementation 'androidx.room:room-ktx:2.7.2'
     ksp 'androidx.room:room-compiler:2.7.2'
@@ -98,6 +99,7 @@ dependencies {
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2'
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2'
     // آزمون JVM کوئری‌های تجمیعی دفترکل روی SQLite واقعی (همان متن LedgerSql، بدون دستگاه)
     testImplementation 'org.xerial:sqlite-jdbc:3.46.1.3'
 }

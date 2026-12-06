@@ -35,17 +35,21 @@ test('Native Room database uses its own file and never the WebView SQLite store'
   assert.match(mainActivity, /NATIVE_SQL_DB = "hesabno_native_store\.db"/);
 });
 
-test('Room data layer and DI container are not wired into any Activity or UI yet', () => {
+test('Room data layer is wired only into the debug preview, never the WebView launcher or the ui layer', () => {
+  // مرحلهٔ ۵الف: فقط پیش‌نمایش debug ظرف وابستگی (AppContainer) را می‌سازد؛ MainActivity، manifest تولیدی و ui
+  // همچنان هیچ ارجاعی به Room/data/di ندارند.
   const sources = [
     `${appSrc}/MainActivity.java`,
-    'app/src/debug/java/com/maymoney/app/nativepreview/NativeMigrationPreviewActivity.kt',
     ...listKt(`${appSrc}/ui`),
   ];
   for (const file of sources) {
     assert.doesNotMatch(read(file), /AppDatabase|AppContainer|com\.maymoney\.app\.data\b|com\.maymoney\.app\.di\b/,
-      `${file} must not use the Room layer yet`);
+      `${file} must not use the Room layer`);
   }
-  assert.doesNotMatch(read('app/src/main/AndroidManifest.xml'), /maymoney_native|AppContainer/);
+  const preview = read('app/src/debug/java/com/maymoney/app/nativepreview/NativeMigrationPreviewActivity.kt');
+  assert.match(preview, /^import com\.maymoney\.app\.di\.AppContainer$/m, 'the debug preview reaches the data layer only through AppContainer');
+  assert.doesNotMatch(preview, /AppDatabase|com\.maymoney\.app\.data\b/, 'the debug preview must not touch Room or data classes directly');
+  assert.doesNotMatch(read('app/src/main/AndroidManifest.xml'), /maymoney_native|AppContainer|nativepreview/);
 });
 
 test('clean architecture: domain is pure Kotlin and dependencies point inward', () => {
@@ -112,22 +116,42 @@ test('Room schema is exported and compound document legs live in their own index
   assert.match(read(`${appSrc}/data/local/entity/BankSmsEntity.kt`), /Index\("date"\)/);
 });
 
-test('legacy migration reads the WebView store read-only and is not wired into any Activity, UI or DI yet', () => {
+test('legacy migration reads the WebView store read-only and runs only from the debug preview on request', () => {
   const sourceFile = read(`${appSrc}/data/local/legacy/SqliteLegacyKeyValueSource.kt`);
   assert.match(sourceFile, /SQLiteDatabase\.OPEN_READONLY/);
   assert.doesNotMatch(sourceFile, /OPEN_READWRITE|CREATE_IF_NECESSARY|execSQL|\.insert|\.update|\.delete|\.replace|DROP|DELETE|INSERT|UPDATE/);
   assert.match(read(`${appSrc}/domain/migration/LegacyKeyValueSource.kt`), /^interface LegacyKeyValueSource/m);
   assert.match(read(`${appSrc}/domain/migration/LegacyDataMigrator.kt`), /^interface LegacyDataMigrator/m);
-  const consumers = [
-    `${appSrc}/MainActivity.java`,
-    `${appSrc}/di/AppContainer.kt`,
-    'app/src/debug/java/com/maymoney/app/nativepreview/NativeMigrationPreviewActivity.kt',
+
+  // The WebView launcher never runs the migration.
+  assert.doesNotMatch(read(`${appSrc}/MainActivity.java`), /LegacyDataMigrator|SqliteLegacyKeyValueSource|RoomNativeSnapshotWriter|LegacyDataMigratorFactory/,
+    'MainActivity must not run the legacy migration');
+
+  // The only place that knows the WebView file name builds the read-only source; DI uses the factory.
+  const factory = read(`${appSrc}/data/migration/LegacyDataMigratorFactory.kt`);
+  assert.match(factory, /SqliteLegacyKeyValueSource\(context\.getDatabasePath\(AppDatabase\.LEGACY_WEBVIEW_DATABASE_NAME\)\)/);
+  assert.match(factory, /RoomNativeSnapshotWriter\(database, transactionRunner\)/);
+  const container = read(`${appSrc}/di/AppContainer.kt`);
+  assert.match(container, /val legacyDataMigrator: LegacyDataMigrator by lazy \{\s*LegacyDataMigratorFactory\.create\(appContext, database, transactionRunner\)/);
+  assert.doesNotMatch(container, /SqliteLegacyKeyValueSource|RoomNativeSnapshotWriter|LegacyDataMigratorImpl/);
+
+  // ui depends only on the domain interface; concrete classes stay in data.
+  const uiAndPreview = [
     ...listKt(`${appSrc}/ui`),
+    'app/src/debug/java/com/maymoney/app/nativepreview/NativeMigrationPreviewActivity.kt',
   ];
-  for (const file of consumers) {
-    assert.doesNotMatch(read(file), /LegacyDataMigrator|SqliteLegacyKeyValueSource|RoomNativeSnapshotWriter/,
-      `${file} must not run the legacy migration yet`);
+  for (const file of uiAndPreview) {
+    assert.doesNotMatch(read(file), /SqliteLegacyKeyValueSource|RoomNativeSnapshotWriter|LegacyDataMigratorImpl|LegacyDataMigratorFactory/,
+      `${file} must use the LegacyDataMigrator interface only`);
   }
+
+  // Migration runs only on an explicit request: creating the ViewModel only reads the last report.
+  const viewModel = read(`${appSrc}/ui/feature/nativemigration/NativeMigrationViewModel.kt`);
+  const initBlock = viewModel.match(/init \{([\s\S]*?)\n {4}\}/);
+  assert.ok(initBlock, 'NativeMigrationViewModel has an init block');
+  assert.match(initBlock[1], /migrator\.lastReport\(\)/);
+  assert.doesNotMatch(initBlock[1], /migrate\(|clearNativeData\(/, 'opening the screen must never migrate or clear');
+  assert.ok(fs.existsSync(path.join(root, 'app/src/test/java/com/maymoney/app/ui/feature/nativemigration/NativeMigrationViewModelTest.kt')));
 });
 
 test('ledger use cases: pure domain calculators, SQL aggregates behind a repository, background dispatchers, not wired to UI', () => {

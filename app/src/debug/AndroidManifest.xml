@@ -5,6 +5,12 @@
             android:name=".nativepreview.NativeMigrationPreviewActivity"
             android:exported="true"
             android:label="پیش‌نمایش Native"
-            android:theme="@style/AppTheme" />
+            android:theme="@style/AppTheme">
+            <!-- فقط نسخهٔ debug: آیکون جدای «پیش‌نمایش Native» برای تست روی گوشی بدون adb. launcher اصلی همان MainActivity است. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

@@ -57,7 +57,7 @@
 - `transaction_legs`: ردیف‌های سند مرکب (`compoundSources`/`compoundDestinations`) با FK به `transactions.rowId` (حذف آبشاری)، ستون `side` (`source`/`destination`)، `position`، `account`، `amount` و `extraJson`. در `transactions` ستون‌های `compound...LegCount` می‌گویند آرایه تفکیک شده؛ ستون `compound...Json` فقط برای مقدار تفکیک‌ناپذیر (مثلاً آرایهٔ دارای null) پر می‌شود. بازسازی JSON از نظر محتوا بی‌اتلاف است.
 - ایندکس‌های کارایی: `transactions(date)`، `(account)`، `(destinationAccount)`، `(type)`، `(type, date)`؛ `transaction_legs(transactionId)`، `(account)`؛ `installments(loanId, dueDate)`؛ `cheques(dueDate)`؛ `bank_sms(date)`.
 - `exportSchema = true` و شِما در `app/schemas` (آرگومان KSP `room.schemaLocation`). نسخهٔ دیتابیس هنوز **۱** است چون هیچ نصبی آن را نساخته؛ از این پس هر تغییر شِما = بالا بردن `version` + `Migration` صریح + commit فایل شِمای جدید.
-- مهاجرت یک‌باره: `domain/migration` (`LegacyKeyValueSource`، `LegacyDataMigrator`، `LegacyMigrationReport`) و `data/migration` (`LegacyDataMigratorImpl`، `LegacySnapshotParser`، `RoomNativeSnapshotWriter`) + `data/local/legacy/SqliteLegacyKeyValueSource` (فقط `OPEN_READONLY`). نشانگر و گزارش در `stored_values` با کلید `native:legacy_migration:v1`. هنوز به هیچ Activity/UI/`AppContainer` وصل نیست.
+- مهاجرت یک‌باره: `domain/migration` (`LegacyKeyValueSource`، `LegacyDataMigrator`، `LegacyMigrationReport`) و `data/migration` (`LegacyDataMigratorImpl`، `LegacySnapshotParser`، `RoomNativeSnapshotWriter`) + `data/local/legacy/SqliteLegacyKeyValueSource` (فقط `OPEN_READONLY`). نشانگر و گزارش در `stored_values` با کلید `native:legacy_migration:v1`. از مرحلهٔ ۵الف: `data/migration/LegacyDataMigratorFactory` (تنها جایی که مسیر دیتابیس WebView را می‌سازد) ← `AppContainer.legacyDataMigrator` ← `ui/feature/nativemigration` (`NativeMigrationViewModel` فقط interface دامنه را می‌شناسد) ← کارت «مهاجرت داده به Native» در پیش‌نمایش debug. باز کردن صفحه فقط گزارش قبلی را می‌خواند؛ مهاجرت، انتقال دوباره (`force`) و پاک کردن دادهٔ Native فقط با دکمه (دو مورد آخر با تأیید). `MainActivity` و manifest تولیدی هیچ ارجاعی ندارند.
 
 ## ۵.۱ دفترکل، مانده‌ها و جمع‌ها (مرحلهٔ ۴)
 مرجع قواعد: `src/domain/ledger.js` (+ `accounts.js`)، `reporting.js` (`statement`، `monthly`) و `reports.js` (`splitTransaction`). نسخهٔ Kotlin خط‌به‌خط همان است و با آزمون تفاضلی قفل شده؛ هیچ قاعده‌ای «اصلاح» نشده است.
@@ -109,7 +109,7 @@
 | 2 | رفع CI (`allowBackup`) + لایهٔ Room با معماری تمیز | ✅ انجام شد (CI سبز، run 47624971948) |
 | 3 | مهاجرت یک‌باره و برگشت‌پذیر دادهٔ `kv_store` به Room + جدا کردن ردیف‌های سند مرکب + exportSchema | ✅ انجام شد (وصل‌نشده؛ اجرا با UI در مراحل بعد) |
 | 4 | use caseهای حساب‌ها، دفترکل و مانده‌ها با آزمون تفاضلی | ✅ انجام شد (وصل‌نشده؛ بخش ۵.۱؛ build و JVM در run 47680549888 سبز، ولی job آزمون JS آن run فقط با آزمون‌های زمانی UI قرمز بود؛ هر دو job سبز: run 47682383414) |
-| 5 | صفحه‌های اصلی: خانه، تراکنش‌ها، ثبت تراکنش | ⏳ بعدی |
+| 5 | صفحه‌های اصلی: خانه، تراکنش‌ها، ثبت تراکنش | ⏳ در حال انجام: ۰ (پایدارسازی آزمون fiscal-datepicker) ✅؛ ۵الف (اتصال مهاجر به پیش‌نمایش debug) ✅ کد، منتظر تأیید روی گوشی؛ ۵ب خانه، ۵ج لیست تراکنش‌ها، ۵د ثبت تراکنش |
 | 6 | چک، وام و اقساط، بودجه، گزارش‌ها، سال مالی | ⬜ |
 | 7 | امکانات اندروید: پیامک بانکی، اعلان، اثر انگشت، پشتیبان و Google Drive، ویجت | ⬜ |
 | 8 | حذف WebView پس از برابری کامل | ⬜ |
