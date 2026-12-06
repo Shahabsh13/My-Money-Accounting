@@ -1,0 +1,1911 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "627ae2fed4da070a59b62fed00ab632c",
+    "entities": [
+      {
+        "tableName": "accounts",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rowId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `sourceKey` TEXT NOT NULL, `position` INTEGER NOT NULL, `jsId` TEXT, `jsIdIsNumber` INTEGER, `accountGroup` TEXT, `code` TEXT, `name` TEXT, `picture` TEXT, `parentId` TEXT, `parentIdIsNumber` INTEGER, `active` INTEGER, `pinned` INTEGER, `system` INTEGER, `locked` INTEGER, `initialBalance` INTEGER, `nature` TEXT, `extraJson` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "rowId",
+            "columnName": "rowId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceKey",
+            "columnName": "sourceKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jsId",
+            "columnName": "jsId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "jsIdIsNumber",
+            "columnName": "jsIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "group",
+            "columnName": "accountGroup",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "code",
+            "columnName": "code",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "picture",
+            "columnName": "picture",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "parentId",
+            "columnName": "parentId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "parentIdIsNumber",
+            "columnName": "parentIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "active",
+            "columnName": "active",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "pinned",
+            "columnName": "pinned",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "system",
+            "columnName": "system",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "locked",
+            "columnName": "locked",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "initialBalance",
+            "columnName": "initialBalance",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "nature",
+            "columnName": "nature",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "extraJson",
+            "columnName": "extraJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "rowId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_accounts_sourceKey_position",
+            "unique": false,
+            "columnNames": [
+              "sourceKey",
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_accounts_sourceKey_position` ON `${TABLE_NAME}` (`sourceKey`, `position`)"
+          },
+          {
+            "name": "index_accounts_jsId",
+            "unique": false,
+            "columnNames": [
+              "jsId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_accounts_jsId` ON `${TABLE_NAME}` (`jsId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "transactions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rowId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `position` INTEGER NOT NULL, `jsId` TEXT, `jsIdIsNumber` INTEGER, `documentNumber` TEXT, `documentNumberIsNumber` INTEGER, `title` TEXT, `category` TEXT, `amount` INTEGER, `date` TEXT, `time` TEXT, `type` TEXT, `method` TEXT, `account` TEXT, `destinationAccount` TEXT, `project` TEXT, `familyMember` TEXT, `notes` TEXT, `description` TEXT, `hasManualDescription` INTEGER, `attachment` TEXT, `isCompound` INTEGER, `compoundSourcesJson` TEXT, `compoundDestinationsJson` TEXT, `compoundSourcesLegCount` INTEGER, `compoundDestinationsLegCount` INTEGER, `isReversal` INTEGER, `reversalOfDocNumber` TEXT, `reversalOfDocNumberIsNumber` INTEGER, `reversedByDocNumber` TEXT, `reversedByDocNumberIsNumber` INTEGER, `feeAmount` INTEGER, `feeAccount` TEXT, `isRefundReceipt` INTEGER, `refundCategoryGroup` TEXT, `hasCheck` INTEGER NOT NULL, `checkNumber` TEXT, `checkSayadiId` TEXT, `checkDueDate` TEXT, `checkBank` TEXT, `checkLinkedBank` TEXT, `checkStatus` TEXT, `checkDebtCanceled` INTEGER, `checkExtraJson` TEXT, `extraJson` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "rowId",
+            "columnName": "rowId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jsId",
+            "columnName": "jsId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "jsIdIsNumber",
+            "columnName": "jsIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "documentNumber",
+            "columnName": "documentNumber",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "documentNumberIsNumber",
+            "columnName": "documentNumberIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "amount",
+            "columnName": "amount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "time",
+            "columnName": "time",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "method",
+            "columnName": "method",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "account",
+            "columnName": "account",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "destinationAccount",
+            "columnName": "destinationAccount",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "project",
+            "columnName": "project",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "familyMember",
+            "columnName": "familyMember",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "hasManualDescription",
+            "columnName": "hasManualDescription",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "attachment",
+            "columnName": "attachment",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isCompound",
+            "columnName": "isCompound",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "compoundSourcesJson",
+            "columnName": "compoundSourcesJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "compoundDestinationsJson",
+            "columnName": "compoundDestinationsJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "compoundSourcesLegCount",
+            "columnName": "compoundSourcesLegCount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "compoundDestinationsLegCount",
+            "columnName": "compoundDestinationsLegCount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "isReversal",
+            "columnName": "isReversal",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "reversalOfDocNumber",
+            "columnName": "reversalOfDocNumber",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "reversalOfDocNumberIsNumber",
+            "columnName": "reversalOfDocNumberIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "reversedByDocNumber",
+            "columnName": "reversedByDocNumber",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "reversedByDocNumberIsNumber",
+            "columnName": "reversedByDocNumberIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "feeAmount",
+            "columnName": "feeAmount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "feeAccount",
+            "columnName": "feeAccount",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isRefundReceipt",
+            "columnName": "isRefundReceipt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "refundCategoryGroup",
+            "columnName": "refundCategoryGroup",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "hasCheck",
+            "columnName": "hasCheck",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "checkNumber",
+            "columnName": "checkNumber",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "checkSayadiId",
+            "columnName": "checkSayadiId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "checkDueDate",
+            "columnName": "checkDueDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "checkBank",
+            "columnName": "checkBank",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "checkLinkedBank",
+            "columnName": "checkLinkedBank",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "checkStatus",
+            "columnName": "checkStatus",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "checkDebtCanceled",
+            "columnName": "checkDebtCanceled",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "checkExtraJson",
+            "columnName": "checkExtraJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "extraJson",
+            "columnName": "extraJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "rowId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_transactions_position",
+            "unique": false,
+            "columnNames": [
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_transactions_position` ON `${TABLE_NAME}` (`position`)"
+          },
+          {
+            "name": "index_transactions_jsId",
+            "unique": false,
+            "columnNames": [
+              "jsId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_transactions_jsId` ON `${TABLE_NAME}` (`jsId`)"
+          },
+          {
+            "name": "index_transactions_date",
+            "unique": false,
+            "columnNames": [
+              "date"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_transactions_date` ON `${TABLE_NAME}` (`date`)"
+          },
+          {
+            "name": "index_transactions_account",
+            "unique": false,
+            "columnNames": [
+              "account"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_transactions_account` ON `${TABLE_NAME}` (`account`)"
+          },
+          {
+            "name": "index_transactions_destinationAccount",
+            "unique": false,
+            "columnNames": [
+              "destinationAccount"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_transactions_destinationAccount` ON `${TABLE_NAME}` (`destinationAccount`)"
+          },
+          {
+            "name": "index_transactions_type",
+            "unique": false,
+            "columnNames": [
+              "type"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_transactions_type` ON `${TABLE_NAME}` (`type`)"
+          },
+          {
+            "name": "index_transactions_type_date",
+            "unique": false,
+            "columnNames": [
+              "type",
+              "date"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_transactions_type_date` ON `${TABLE_NAME}` (`type`, `date`)"
+          }
+        ]
+      },
+      {
+        "tableName": "transaction_legs",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rowId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `transactionId` INTEGER NOT NULL, `side` TEXT NOT NULL, `position` INTEGER NOT NULL, `jsId` TEXT, `jsIdIsNumber` INTEGER, `account` TEXT, `amount` INTEGER, `description` TEXT, `extraJson` TEXT, FOREIGN KEY(`transactionId`) REFERENCES `transactions`(`rowId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "rowId",
+            "columnName": "rowId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "transactionId",
+            "columnName": "transactionId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "side",
+            "columnName": "side",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jsId",
+            "columnName": "jsId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "jsIdIsNumber",
+            "columnName": "jsIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "account",
+            "columnName": "account",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "amount",
+            "columnName": "amount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "extraJson",
+            "columnName": "extraJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "rowId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_transaction_legs_transactionId",
+            "unique": false,
+            "columnNames": [
+              "transactionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_transaction_legs_transactionId` ON `${TABLE_NAME}` (`transactionId`)"
+          },
+          {
+            "name": "index_transaction_legs_account",
+            "unique": false,
+            "columnNames": [
+              "account"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_transaction_legs_account` ON `${TABLE_NAME}` (`account`)"
+          },
+          {
+            "name": "index_transaction_legs_transactionId_side_position",
+            "unique": false,
+            "columnNames": [
+              "transactionId",
+              "side",
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_transaction_legs_transactionId_side_position` ON `${TABLE_NAME}` (`transactionId`, `side`, `position`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "transactions",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "transactionId"
+            ],
+            "referencedColumns": [
+              "rowId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "cheques",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rowId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `position` INTEGER NOT NULL, `jsId` TEXT, `jsIdIsNumber` INTEGER, `type` TEXT, `sayadNumber` TEXT, `checkNumber` TEXT, `person` TEXT, `issuer` TEXT, `bank` TEXT, `amount` INTEGER, `dueDate` TEXT, `status` TEXT, `extraJson` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "rowId",
+            "columnName": "rowId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jsId",
+            "columnName": "jsId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "jsIdIsNumber",
+            "columnName": "jsIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sayadNumber",
+            "columnName": "sayadNumber",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "checkNumber",
+            "columnName": "checkNumber",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "person",
+            "columnName": "person",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "issuer",
+            "columnName": "issuer",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "bank",
+            "columnName": "bank",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "amount",
+            "columnName": "amount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "dueDate",
+            "columnName": "dueDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "extraJson",
+            "columnName": "extraJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "rowId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_cheques_position",
+            "unique": false,
+            "columnNames": [
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cheques_position` ON `${TABLE_NAME}` (`position`)"
+          },
+          {
+            "name": "index_cheques_jsId",
+            "unique": false,
+            "columnNames": [
+              "jsId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cheques_jsId` ON `${TABLE_NAME}` (`jsId`)"
+          },
+          {
+            "name": "index_cheques_dueDate",
+            "unique": false,
+            "columnNames": [
+              "dueDate"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cheques_dueDate` ON `${TABLE_NAME}` (`dueDate`)"
+          }
+        ]
+      },
+      {
+        "tableName": "loans",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rowId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `position` INTEGER NOT NULL, `jsId` TEXT, `jsIdIsNumber` INTEGER, `type` TEXT, `name` TEXT, `amount` INTEGER, `receiveDate` TEXT, `icon` TEXT, `alreadySpent` INTEGER, `destinationAccount` TEXT, `hasDownPayment` INTEGER, `downPaymentAmount` INTEGER, `downPaymentAccount` TEXT, `downPaymentDate` TEXT, `sellerOrProvider` TEXT, `isLotteryReceived` INTEGER, `lotteryReceivedDate` TEXT, `lotteryReceivedAccount` TEXT, `lotteryRoundNote` TEXT, `hasUpfrontFee` INTEGER, `upfrontFeeAmount` INTEGER, `upfrontFeeAccount` TEXT, `totalRepaymentAmount` INTEGER, `installmentsCount` INTEGER, `installmentAmount` INTEGER, `firstDueDate` TEXT, `periodInterval` INTEGER, `description` TEXT, `reminder` INTEGER, `reminderDaysBefore` INTEGER, `status` TEXT, `createdAt` TEXT, `extraJson` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "rowId",
+            "columnName": "rowId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jsId",
+            "columnName": "jsId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "jsIdIsNumber",
+            "columnName": "jsIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "amount",
+            "columnName": "amount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "receiveDate",
+            "columnName": "receiveDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "icon",
+            "columnName": "icon",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "alreadySpent",
+            "columnName": "alreadySpent",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "destinationAccount",
+            "columnName": "destinationAccount",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "hasDownPayment",
+            "columnName": "hasDownPayment",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "downPaymentAmount",
+            "columnName": "downPaymentAmount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "downPaymentAccount",
+            "columnName": "downPaymentAccount",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "downPaymentDate",
+            "columnName": "downPaymentDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sellerOrProvider",
+            "columnName": "sellerOrProvider",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isLotteryReceived",
+            "columnName": "isLotteryReceived",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lotteryReceivedDate",
+            "columnName": "lotteryReceivedDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lotteryReceivedAccount",
+            "columnName": "lotteryReceivedAccount",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lotteryRoundNote",
+            "columnName": "lotteryRoundNote",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "hasUpfrontFee",
+            "columnName": "hasUpfrontFee",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "upfrontFeeAmount",
+            "columnName": "upfrontFeeAmount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "upfrontFeeAccount",
+            "columnName": "upfrontFeeAccount",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "totalRepaymentAmount",
+            "columnName": "totalRepaymentAmount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "installmentsCount",
+            "columnName": "installmentsCount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "installmentAmount",
+            "columnName": "installmentAmount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "firstDueDate",
+            "columnName": "firstDueDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "periodInterval",
+            "columnName": "periodInterval",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "reminder",
+            "columnName": "reminder",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "reminderDaysBefore",
+            "columnName": "reminderDaysBefore",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "extraJson",
+            "columnName": "extraJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "rowId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_loans_position",
+            "unique": false,
+            "columnNames": [
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_loans_position` ON `${TABLE_NAME}` (`position`)"
+          },
+          {
+            "name": "index_loans_jsId",
+            "unique": false,
+            "columnNames": [
+              "jsId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_loans_jsId` ON `${TABLE_NAME}` (`jsId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "installments",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rowId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `position` INTEGER NOT NULL, `jsId` TEXT, `jsIdIsNumber` INTEGER, `loanId` TEXT, `loanIdIsNumber` INTEGER, `loanName` TEXT, `loanType` TEXT, `installmentNumber` INTEGER, `totalInstallments` INTEGER, `amount` INTEGER, `dueDate` TEXT, `status` TEXT, `paidDate` TEXT, `paidFromAccount` TEXT, `transactionId` TEXT, `transactionIdIsNumber` INTEGER, `notes` TEXT, `extraJson` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "rowId",
+            "columnName": "rowId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jsId",
+            "columnName": "jsId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "jsIdIsNumber",
+            "columnName": "jsIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "loanId",
+            "columnName": "loanId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "loanIdIsNumber",
+            "columnName": "loanIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "loanName",
+            "columnName": "loanName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "loanType",
+            "columnName": "loanType",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "installmentNumber",
+            "columnName": "installmentNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "totalInstallments",
+            "columnName": "totalInstallments",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "amount",
+            "columnName": "amount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "dueDate",
+            "columnName": "dueDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "paidDate",
+            "columnName": "paidDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "paidFromAccount",
+            "columnName": "paidFromAccount",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "transactionId",
+            "columnName": "transactionId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "transactionIdIsNumber",
+            "columnName": "transactionIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "extraJson",
+            "columnName": "extraJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "rowId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_installments_position",
+            "unique": false,
+            "columnNames": [
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_installments_position` ON `${TABLE_NAME}` (`position`)"
+          },
+          {
+            "name": "index_installments_loanId_dueDate",
+            "unique": false,
+            "columnNames": [
+              "loanId",
+              "dueDate"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_installments_loanId_dueDate` ON `${TABLE_NAME}` (`loanId`, `dueDate`)"
+          },
+          {
+            "name": "index_installments_dueDate",
+            "unique": false,
+            "columnNames": [
+              "dueDate"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_installments_dueDate` ON `${TABLE_NAME}` (`dueDate`)"
+          }
+        ]
+      },
+      {
+        "tableName": "budgets",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rowId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `position` INTEGER NOT NULL, `jsId` TEXT, `jsIdIsNumber` INTEGER, `title` TEXT, `category` TEXT, `period` TEXT, `periodYear` INTEGER, `periodMonth` INTEGER, `periodLabel` TEXT, `limitAmount` INTEGER, `alertThresholdPercent` INTEGER, `rollover` INTEGER, `notes` TEXT, `status` TEXT, `createdAt` TEXT, `extraJson` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "rowId",
+            "columnName": "rowId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jsId",
+            "columnName": "jsId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "jsIdIsNumber",
+            "columnName": "jsIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "period",
+            "columnName": "period",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "periodYear",
+            "columnName": "periodYear",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "periodMonth",
+            "columnName": "periodMonth",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "periodLabel",
+            "columnName": "periodLabel",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "limitAmount",
+            "columnName": "limitAmount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "alertThresholdPercent",
+            "columnName": "alertThresholdPercent",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "rollover",
+            "columnName": "rollover",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "extraJson",
+            "columnName": "extraJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "rowId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_budgets_position",
+            "unique": false,
+            "columnNames": [
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_budgets_position` ON `${TABLE_NAME}` (`position`)"
+          },
+          {
+            "name": "index_budgets_jsId",
+            "unique": false,
+            "columnNames": [
+              "jsId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_budgets_jsId` ON `${TABLE_NAME}` (`jsId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "fiscal_years",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rowId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `position` INTEGER NOT NULL, `jsId` TEXT, `jsIdIsNumber` INTEGER, `title` TEXT, `startDate` TEXT, `endDate` TEXT, `isClosed` INTEGER, `status` TEXT, `previousFiscalYearId` TEXT, `previousFiscalYearIdIsNumber` INTEGER, `closedBy` TEXT, `closingDocNumber` TEXT, `closingDocNumberIsNumber` INTEGER, `summaryJson` TEXT, `archivedTransactionsJson` TEXT, `extraJson` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "rowId",
+            "columnName": "rowId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jsId",
+            "columnName": "jsId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "jsIdIsNumber",
+            "columnName": "jsIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "startDate",
+            "columnName": "startDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "endDate",
+            "columnName": "endDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isClosed",
+            "columnName": "isClosed",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "previousFiscalYearId",
+            "columnName": "previousFiscalYearId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "previousFiscalYearIdIsNumber",
+            "columnName": "previousFiscalYearIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "closedBy",
+            "columnName": "closedBy",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "closingDocNumber",
+            "columnName": "closingDocNumber",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "closingDocNumberIsNumber",
+            "columnName": "closingDocNumberIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "summaryJson",
+            "columnName": "summaryJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "archivedTransactionsJson",
+            "columnName": "archivedTransactionsJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "extraJson",
+            "columnName": "extraJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "rowId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_fiscal_years_position",
+            "unique": false,
+            "columnNames": [
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_fiscal_years_position` ON `${TABLE_NAME}` (`position`)"
+          },
+          {
+            "name": "index_fiscal_years_jsId",
+            "unique": false,
+            "columnNames": [
+              "jsId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_fiscal_years_jsId` ON `${TABLE_NAME}` (`jsId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "shortcuts",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rowId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `position` INTEGER NOT NULL, `jsId` TEXT, `jsIdIsNumber` INTEGER, `name` TEXT, `type` TEXT, `amount` TEXT, `fromAccount` TEXT, `toAccount` TEXT, `project` TEXT, `familyMember` TEXT, `description` TEXT, `enabled` INTEGER, `extraJson` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "rowId",
+            "columnName": "rowId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jsId",
+            "columnName": "jsId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "jsIdIsNumber",
+            "columnName": "jsIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "amount",
+            "columnName": "amount",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "fromAccount",
+            "columnName": "fromAccount",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "toAccount",
+            "columnName": "toAccount",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "project",
+            "columnName": "project",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "familyMember",
+            "columnName": "familyMember",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "enabled",
+            "columnName": "enabled",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "extraJson",
+            "columnName": "extraJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "rowId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_shortcuts_position",
+            "unique": false,
+            "columnNames": [
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_shortcuts_position` ON `${TABLE_NAME}` (`position`)"
+          },
+          {
+            "name": "index_shortcuts_jsId",
+            "unique": false,
+            "columnNames": [
+              "jsId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_shortcuts_jsId` ON `${TABLE_NAME}` (`jsId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "catalog_items",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rowId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `sourceKey` TEXT NOT NULL, `position` INTEGER NOT NULL, `name` TEXT, `valueJson` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "rowId",
+            "columnName": "rowId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceKey",
+            "columnName": "sourceKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "valueJson",
+            "columnName": "valueJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "rowId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_catalog_items_sourceKey_position",
+            "unique": false,
+            "columnNames": [
+              "sourceKey",
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_catalog_items_sourceKey_position` ON `${TABLE_NAME}` (`sourceKey`, `position`)"
+          }
+        ]
+      },
+      {
+        "tableName": "catalog_meta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rowId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `sourceKey` TEXT NOT NULL, `position` INTEGER NOT NULL, `name` TEXT NOT NULL, `icon` TEXT, `description` TEXT, `valueJson` TEXT, `extraJson` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "rowId",
+            "columnName": "rowId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceKey",
+            "columnName": "sourceKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "icon",
+            "columnName": "icon",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "valueJson",
+            "columnName": "valueJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "extraJson",
+            "columnName": "extraJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "rowId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_catalog_meta_sourceKey_name",
+            "unique": true,
+            "columnNames": [
+              "sourceKey",
+              "name"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_catalog_meta_sourceKey_name` ON `${TABLE_NAME}` (`sourceKey`, `name`)"
+          }
+        ]
+      },
+      {
+        "tableName": "recurring_rules",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rowId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `position` INTEGER NOT NULL, `jsId` TEXT, `jsIdIsNumber` INTEGER, `title` TEXT, `type` TEXT, `amount` INTEGER, `category` TEXT, `fromAccount` TEXT, `toAccount` TEXT, `project` TEXT, `frequency` TEXT, `intervalValue` INTEGER, `dayOfMonth` INTEGER, `startDate` TEXT, `endDate` TEXT, `nextDueDate` TEXT, `lastExecutionDate` TEXT, `totalExecutions` INTEGER, `maxExecutions` INTEGER, `autoCreate` INTEGER, `remindDaysBefore` INTEGER, `status` TEXT, `description` TEXT, `createdAt` TEXT, `extraJson` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "rowId",
+            "columnName": "rowId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jsId",
+            "columnName": "jsId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "jsIdIsNumber",
+            "columnName": "jsIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "amount",
+            "columnName": "amount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "fromAccount",
+            "columnName": "fromAccount",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "toAccount",
+            "columnName": "toAccount",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "project",
+            "columnName": "project",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "frequency",
+            "columnName": "frequency",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "intervalValue",
+            "columnName": "intervalValue",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "dayOfMonth",
+            "columnName": "dayOfMonth",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "startDate",
+            "columnName": "startDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "endDate",
+            "columnName": "endDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "nextDueDate",
+            "columnName": "nextDueDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lastExecutionDate",
+            "columnName": "lastExecutionDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "totalExecutions",
+            "columnName": "totalExecutions",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "maxExecutions",
+            "columnName": "maxExecutions",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "autoCreate",
+            "columnName": "autoCreate",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "remindDaysBefore",
+            "columnName": "remindDaysBefore",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "extraJson",
+            "columnName": "extraJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "rowId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_recurring_rules_position",
+            "unique": false,
+            "columnNames": [
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_recurring_rules_position` ON `${TABLE_NAME}` (`position`)"
+          },
+          {
+            "name": "index_recurring_rules_jsId",
+            "unique": false,
+            "columnNames": [
+              "jsId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_recurring_rules_jsId` ON `${TABLE_NAME}` (`jsId`)"
+          },
+          {
+            "name": "index_recurring_rules_nextDueDate",
+            "unique": false,
+            "columnNames": [
+              "nextDueDate"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_recurring_rules_nextDueDate` ON `${TABLE_NAME}` (`nextDueDate`)"
+          }
+        ]
+      },
+      {
+        "tableName": "bank_sms",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rowId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `position` INTEGER NOT NULL, `jsId` TEXT, `jsIdIsNumber` INTEGER, `rawText` TEXT, `type` TEXT, `amount` INTEGER, `bankName` TEXT, `balance` INTEGER, `accountNumber` TEXT, `description` TEXT, `receivedAt` TEXT, `date` TEXT, `isRegistered` INTEGER, `registeredDocNumber` TEXT, `registeredDocNumberIsNumber` INTEGER, `extraJson` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "rowId",
+            "columnName": "rowId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jsId",
+            "columnName": "jsId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "jsIdIsNumber",
+            "columnName": "jsIdIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "rawText",
+            "columnName": "rawText",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "amount",
+            "columnName": "amount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "bankName",
+            "columnName": "bankName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "balance",
+            "columnName": "balance",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "accountNumber",
+            "columnName": "accountNumber",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "receivedAt",
+            "columnName": "receivedAt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isRegistered",
+            "columnName": "isRegistered",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "registeredDocNumber",
+            "columnName": "registeredDocNumber",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "registeredDocNumberIsNumber",
+            "columnName": "registeredDocNumberIsNumber",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "extraJson",
+            "columnName": "extraJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "rowId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_bank_sms_position",
+            "unique": false,
+            "columnNames": [
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_bank_sms_position` ON `${TABLE_NAME}` (`position`)"
+          },
+          {
+            "name": "index_bank_sms_jsId",
+            "unique": false,
+            "columnNames": [
+              "jsId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_bank_sms_jsId` ON `${TABLE_NAME}` (`jsId`)"
+          },
+          {
+            "name": "index_bank_sms_date",
+            "unique": false,
+            "columnNames": [
+              "date"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_bank_sms_date` ON `${TABLE_NAME}` (`date`)"
+          }
+        ]
+      },
+      {
+        "tableName": "user_profile",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `fullName` TEXT, `firstName` TEXT, `lastName` TEXT, `mobile` TEXT, `email` TEXT, `accountType` TEXT, `businessName` TEXT, `nationalId` TEXT, `businessPhone` TEXT, `jobTitle` TEXT, `avatarColor` TEXT, `avatarEmoji` TEXT, `joinDate` TEXT, `userCode` TEXT, `plan` TEXT, `bio` TEXT, `syncStatus` TEXT, `lastBackupDate` TEXT, `extraJson` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fullName",
+            "columnName": "fullName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "firstName",
+            "columnName": "firstName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lastName",
+            "columnName": "lastName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "mobile",
+            "columnName": "mobile",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "email",
+            "columnName": "email",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "accountType",
+            "columnName": "accountType",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "businessName",
+            "columnName": "businessName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "nationalId",
+            "columnName": "nationalId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "businessPhone",
+            "columnName": "businessPhone",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "jobTitle",
+            "columnName": "jobTitle",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "avatarColor",
+            "columnName": "avatarColor",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "avatarEmoji",
+            "columnName": "avatarEmoji",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "joinDate",
+            "columnName": "joinDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "userCode",
+            "columnName": "userCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "plan",
+            "columnName": "plan",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "bio",
+            "columnName": "bio",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "syncStatus",
+            "columnName": "syncStatus",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lastBackupDate",
+            "columnName": "lastBackupDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "extraJson",
+            "columnName": "extraJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "stored_values",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`storageKey` TEXT NOT NULL, `rawValue` TEXT NOT NULL, PRIMARY KEY(`storageKey`))",
+        "fields": [
+          {
+            "fieldPath": "storageKey",
+            "columnName": "storageKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rawValue",
+            "columnName": "rawValue",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "storageKey"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '627ae2fed4da070a59b62fed00ab632c')"
+    ]
+  }
+}

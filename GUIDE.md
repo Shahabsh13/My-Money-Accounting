@@ -52,9 +52,12 @@
 
 ## ۵. پایگاه داده (Room 2.7.2)
 - فایل جدید `maymoney_native.db`؛ هرگز به `hesabno_native_store.db` دست نزنید.
-- ۱۴ جدول: `accounts`، `transactions`، `cheques`، `loans`، `installments`، `budgets`، `fiscal_years`، `shortcuts`، `recurring_rules`، `bank_sms`، `user_profile`، `catalog_items`، `catalog_meta`، `stored_values`.
+- ۱۵ جدول: `accounts`، `transactions`، `transaction_legs`، `cheques`، `loans`، `installments`، `budgets`، `fiscal_years`، `shortcuts`، `recurring_rules`، `bank_sms`، `user_profile`، `catalog_items`، `catalog_meta`، `stored_values`.
 - ترتیب ردیف‌ها و نوع شناسه (عدد/رشته، `LegacyId`) حفظ می‌شود.
-- پیش از اولین مهاجرت دادهٔ واقعی، `exportSchema` باید روشن شود.
+- `transaction_legs`: ردیف‌های سند مرکب (`compoundSources`/`compoundDestinations`) با FK به `transactions.rowId` (حذف آبشاری)، ستون `side` (`source`/`destination`)، `position`، `account`، `amount` و `extraJson`. در `transactions` ستون‌های `compound...LegCount` می‌گویند آرایه تفکیک شده؛ ستون `compound...Json` فقط برای مقدار تفکیک‌ناپذیر (مثلاً آرایهٔ دارای null) پر می‌شود. بازسازی JSON از نظر محتوا بی‌اتلاف است.
+- ایندکس‌های کارایی: `transactions(date)`، `(account)`، `(destinationAccount)`، `(type)`، `(type, date)`؛ `transaction_legs(transactionId)`، `(account)`؛ `installments(loanId, dueDate)`؛ `cheques(dueDate)`؛ `bank_sms(date)`.
+- `exportSchema = true` و شِما در `app/schemas` (آرگومان KSP `room.schemaLocation`). نسخهٔ دیتابیس هنوز **۱** است چون هیچ نصبی آن را نساخته؛ از این پس هر تغییر شِما = بالا بردن `version` + `Migration` صریح + commit فایل شِمای جدید.
+- مهاجرت یک‌باره: `domain/migration` (`LegacyKeyValueSource`، `LegacyDataMigrator`، `LegacyMigrationReport`) و `data/migration` (`LegacyDataMigratorImpl`، `LegacySnapshotParser`، `RoomNativeSnapshotWriter`) + `data/local/legacy/SqliteLegacyKeyValueSource` (فقط `OPEN_READONLY`). نشانگر و گزارش در `stored_values` با کلید `native:legacy_migration:v1`. هنوز به هیچ Activity/UI/`AppContainer` وصل نیست.
 
 ## ۶. روش کار (بخش‌به‌بخش)
 برای هر بخش:
@@ -71,8 +74,8 @@
 |---|---|---|
 | 1 | پایهٔ Kotlin/Compose، تاریخ شمسی، انتخابگر تاریخ، اعداد، تم | ✅ انجام شد |
 | 2 | رفع CI (`allowBackup`) + لایهٔ Room با معماری تمیز | ✅ انجام شد (CI سبز، run 47624971948) |
-| 3 | مهاجرت یک‌باره و برگشت‌پذیر دادهٔ `kv_store` به Room + جدا کردن ردیف‌های سند مرکب + exportSchema | ⏳ بعدی |
-| 4 | use caseهای حساب‌ها، دفترکل و مانده‌ها با آزمون تفاضلی | ⬜ |
+| 3 | مهاجرت یک‌باره و برگشت‌پذیر دادهٔ `kv_store` به Room + جدا کردن ردیف‌های سند مرکب + exportSchema | ✅ انجام شد (وصل‌نشده؛ اجرا با UI در مراحل بعد) |
+| 4 | use caseهای حساب‌ها، دفترکل و مانده‌ها با آزمون تفاضلی | ⏳ بعدی |
 | 5 | صفحه‌های اصلی: خانه، تراکنش‌ها، ثبت تراکنش | ⬜ |
 | 6 | چک، وام و اقساط، بودجه، گزارش‌ها، سال مالی | ⬜ |
 | 7 | امکانات اندروید: پیامک بانکی، اعلان، اثر انگشت، پشتیبان و Google Drive، ویجت | ⬜ |
@@ -81,6 +84,7 @@
 ## ۸. CI و آزمون‌ها
 - workflow `.github/workflows/build-debug-apk.yml` روی شاخهٔ `kotlin`: `npm test` (آزمون‌های JS) + `testDebugUnitTest` (JVM) + `assembleDebug` و آپلود artifact با نام `my-money-debug-apk`.
 - اجرای محلی آزمون‌های JS: `npm ci && npm test`.
+- artifact دوم `room-schema` محتوای `app/schemas` را از CI بیرون می‌دهد تا فایل شِما commit شود (محیط محلی JDK ندارد).
 - مشکل شناخته‌شده: `tests/fiscal-datepicker.test.cjs` گاهی روی CI بی‌دلیل قرمز می‌شود (flaky)؛ بررسی جداگانه لازم دارد.
 
 ## ۹. اسناد مرتبط
