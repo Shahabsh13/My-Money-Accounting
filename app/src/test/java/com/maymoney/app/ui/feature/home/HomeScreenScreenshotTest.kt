@@ -4,6 +4,8 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import java.io.File
@@ -54,7 +56,9 @@ class HomeScreenScreenshotTest {
     @Test
     fun homeDarkMatchesTheWebViewReference() {
         var hiddenToggles = 0
-        compose.setContent { HomeScreen(state = state, onToggleHidden = { hiddenToggles++ }) }
+        var opened: HomeAction? = null
+        // ComposeTestRule فقط یک setContent در هر آزمون می‌پذیرد.
+        compose.setContent { HomeScreen(state = state, onToggleHidden = { hiddenToggles++ }, onAction = { opened = it }) }
         compose.onNodeWithText("درآمد این ماه").assertExists()
         compose.onNodeWithText("۲۵،۰۰۰،۰۰۰").assertExists()
         compose.onNodeWithText("یکشنبه ۱۵ آذر ۱۴۰۵").assertExists()
@@ -70,9 +74,7 @@ class HomeScreenScreenshotTest {
         save("home-dark", bitmap)
         compose.onNodeWithText("دریافت").performClick()
         assertTrue(hiddenToggles == 0)
-        var opened: HomeAction? = null
-        compose.setContent { HomeScreen(state = state, onToggleHidden = {}, onAction = { opened = it }) }
-        compose.onNodeWithText("پیامبانک").performClick()
+        compose.onAllNodesWithText("پیامبانک").onFirst().performClick()
         assertTrue(opened == HomeAction.PayamBank)
     }
 
