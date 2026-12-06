@@ -70,7 +70,11 @@ class JsonEntityMappersTest {
         val mapped = mapArray(defaults) { o, i -> AccountMapper.fromJson(o, i) }
         assertEquals(197, mapped.items.size)
         assertTrue(mapped.skipped.isEmpty())
-        assertTrue(mapped.items.all { it.extraJson == null && it.locked == true && it.jsIdIsNumber == true })
+        assertTrue(mapped.items.all { it.locked == true && it.jsIdIsNumber == true })
+        // سرفصل‌های ریشه `parentId: null` صریح دارند؛ این null عمداً در extraJson می‌ماند تا
+        // «کلید با مقدار null» از «کلید ناموجود» قابل‌تشخیص بماند. هیچ کلید دیگری نباید آن‌جا برود.
+        assertTrue(mapped.items.all { it.extraJson == null || it.extraJson == """{"parentId":null}""" })
+        assertTrue(mapped.items.any { it.extraJson == """{"parentId":null}""" && it.parentId == null })
         assertEquals(
             DataJson.parseToJsonElement(defaults),
             DataJson.parseToJsonElement(toArrayJson(mapped.items.map(AccountMapper::toJson))),
