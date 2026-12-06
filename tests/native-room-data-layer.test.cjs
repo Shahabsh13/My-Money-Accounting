@@ -189,12 +189,17 @@ test('ledger use cases: pure domain calculators, SQL aggregates behind a reposit
   assert.ok(fs.existsSync(path.join(root, 'app/src/test/java/com/maymoney/app/ledger/LedgerSqlAggregatesTest.kt')));
   assert.match(read('app/build.gradle'), /testImplementation 'org\.xerial:sqlite-jdbc:/);
 
-  const consumers = [
-    `${appSrc}/MainActivity.java`,
-    'app/src/debug/java/com/maymoney/app/nativepreview/NativeMigrationPreviewActivity.kt',
-    ...listKt(`${appSrc}/ui`),
-  ];
-  for (const file of consumers) {
-    assert.doesNotMatch(read(file), /UseCase|LedgerRepository|LedgerDao|domain\.usecase/, `${file} must not use the ledger use cases yet`);
+  // مرحلهٔ ۵ب: WebView launcher هرگز؛ لایهٔ ui فقط از راه ViewModel و فقط use caseهای دامنه (نه مخزن/DAO دفترکل)؛
+  // پیش‌نمایش debug فقط use case را از AppContainer به ViewModel می‌دهد.
+  assert.doesNotMatch(read(`${appSrc}/MainActivity.java`), /UseCase|LedgerRepository|LedgerDao|domain\.usecase/,
+    'MainActivity must not use the ledger use cases');
+  for (const file of listKt(`${appSrc}/ui`)) {
+    const text = read(file);
+    assert.doesNotMatch(text, /LedgerRepository|LedgerDao/, `${file} must not reach the ledger repository or DAO`);
+    if (/domain\.usecase/.test(text)) {
+      assert.match(path.basename(file), /ViewModel\.kt$/, `${file}: only ViewModels may depend on use cases`);
+    }
   }
+  const preview = read('app/src/debug/java/com/maymoney/app/nativepreview/NativeMigrationPreviewActivity.kt');
+  assert.doesNotMatch(preview, /LedgerRepository|LedgerDao|domain\.usecase/, 'the debug preview must not call use cases itself');
 });

@@ -38,6 +38,9 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.maymoney.app.di.AppContainer
 import com.maymoney.app.domain.JalaliCalendar
+import androidx.activity.compose.BackHandler
+import com.maymoney.app.ui.feature.home.HomeScreen
+import com.maymoney.app.ui.feature.home.HomeViewModel
 import com.maymoney.app.ui.feature.nativemigration.NativeMigrationScreen
 import com.maymoney.app.ui.feature.nativemigration.NativeMigrationViewModel
 import com.maymoney.app.ui.datepicker.JalaliDatePickerSheet
@@ -51,21 +54,44 @@ import com.maymoney.app.ui.theme.MayMoneyTheme
 class NativeMigrationPreviewActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // مرحلهٔ ۵الف: فقط این پیش‌نمایش debug ظرف وابستگی را می‌سازد؛ MainActivity (WebView) دست‌نخورده است.
-        val migrationViewModel = ViewModelProvider(
-            this,
-            viewModelFactory {
-                initializer { NativeMigrationViewModel(AppContainer(applicationContext).legacyDataMigrator) }
-            },
-        )[NativeMigrationViewModel::class.java]
+        // مرحلهٔ ۵الف/۵ب: فقط این پیش‌نمایش debug ظرف وابستگی را می‌سازد (یک نمونه)؛ MainActivity (WebView) دست‌نخورده است.
+        val container = AppContainer(applicationContext)
+        val factory = viewModelFactory {
+            initializer { NativeMigrationViewModel(container.legacyDataMigrator) }
+            initializer {
+                HomeViewModel(
+                    getHomeSummary = container.getHomeSummary,
+                    storedValues = container.storedValueRepository,
+                    userProfiles = container.userProfileRepository,
+                    today = PersianToday::current,
+                )
+            }
+        }
+        val provider = ViewModelProvider(this, factory)
+        val migrationViewModel = provider[NativeMigrationViewModel::class.java]
+        val homeViewModel = provider[HomeViewModel::class.java]
         setContent {
-            NativeMigrationPreviewScreen(migrationViewModel = migrationViewModel, onClose = ::finish)
+            var homeOpen by remember { mutableStateOf(false) }
+            if (homeOpen) {
+                val homeState by homeViewModel.state.collectAsState()
+                BackHandler { homeOpen = false }
+                HomeScreen(state = homeState, onToggleHidden = homeViewModel::toggleHidden)
+            } else {
+                NativeMigrationPreviewScreen(
+                    migrationViewModel = migrationViewModel,
+                    onOpenHome = {
+                        homeViewModel.refresh()
+                        homeOpen = true
+                    },
+                    onClose = ::finish,
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun NativeMigrationPreviewScreen(migrationViewModel: NativeMigrationViewModel, onClose: () -> Unit) {
+private fun NativeMigrationPreviewScreen(migrationViewModel: NativeMigrationViewModel, onOpenHome: () -> Unit, onClose: () -> Unit) {
     val migrationState by migrationViewModel.state.collectAsState()
     val today = remember { PersianToday.current() }
     var selectedDate by remember { mutableStateOf(today) }
@@ -114,7 +140,15 @@ private fun NativeMigrationPreviewScreen(migrationViewModel: NativeMigrationView
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.SemiBold,
                             )
-                            Spacer(modifier = Modifier.height(8.dp))
+                            Button(
+                        onClick = onOpenHome,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp),
+                    ) {
+                        Text(text = "صفحهٔ خانهٔ Native (۵ب)")
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = "این پیش‌نمایش فقط در نسخهٔ debug در دسترس است. مسیر اصلی برنامه و داده‌های موجود همچنان در WebView باقی مانده‌اند.",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -167,6 +201,14 @@ private fun NativeMigrationPreviewScreen(migrationViewModel: NativeMigrationView
                         onForceMigrate = { migrationViewModel.migrate(force = true) },
                         onClear = migrationViewModel::clearNativeData,
                     )
+
+                    Button(
+                        onClick = onOpenHome,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp),
+                    ) {
+                        Text(text = "صفحهٔ خانهٔ Native (۵ب)")
+                    }
 
                     Spacer(modifier = Modifier.height(8.dp))
 

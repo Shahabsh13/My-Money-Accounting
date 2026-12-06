@@ -71,6 +71,13 @@ android {
     }
 
     buildFeatures { compose true }
+
+    // آزمون‌های Robolectric (رندر Compose روی JVM برای مقایسهٔ تصویری با WebView) به منابع اندروید نیاز دارند.
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
 }
 
 // شِمای Room برای هر نسخهٔ دیتابیس در app/schemas export و commit می‌شود (پیش‌نیاز Migrationهای آینده).
@@ -100,6 +107,10 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2'
     testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2'
+    // عکس صفحه‌های Compose روی JVM (Robolectric، گرافیک native) برای مقایسه با عکس مرجع WebView
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+    testImplementation 'androidx.compose.ui:ui-test-junit4'
+    debugImplementation 'androidx.compose.ui:ui-test-manifest'
     // آزمون JVM کوئری‌های تجمیعی دفترکل روی SQLite واقعی (همان متن LedgerSql، بدون دستگاه)
     testImplementation 'org.xerial:sqlite-jdbc:3.46.1.3'
 }

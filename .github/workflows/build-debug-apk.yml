@@ -173,6 +173,15 @@ jobs:
           unzip -p "$APK" assets/src/scripts/067-inline.js | grep -Fq 'id:"field-check-number-input",type:"text",inputMode:"numeric","data-hesabno-amount-keyboard-field":"false"'
           unzip -p "$APK" assets/src/scripts/225-hesabno-colorful-keypad.js | grep -Fq 'var isExcluded = /شماره|سریال|شناسه|'
 
+      - name: Upload Native screen screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: native-screenshots
+          path: app/build/home-screenshots
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Upload Room schema
         if: always()
         uses: actions/upload-artifact@v7

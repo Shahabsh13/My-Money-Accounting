@@ -117,3 +117,19 @@
 - **آزمون‌ها:** JVM تازه `NativeMigrationViewModelTest` (4: ساخت فقط گزارش می‌خواند و مهاجرت نمی‌کند؛ مهاجرت/تکرار/force؛ خطا گزارش قبلی را نگه می‌دارد؛ پاک کردن). آزمون‌های ساختاری `native-room-data-layer.test.cjs` که «هنوز وصل نیست» را قفل می‌کردند، به قرارداد مرحلهٔ جدید تبدیل شدند (هیچ‌کدام حذف نشد): MainActivity، manifest تولیدی و لایهٔ ui همچنان هیچ ارجاعی به Room/data/di ندارند؛ پیش‌نمایش debug فقط از راه `AppContainer`؛ ui فقط interface `LegacyDataMigrator`؛ نام فایل WebView فقط در factory؛ بلوک `init` ViewModel هرگز `migrate`/`clearNativeData` صدا نمی‌زند.
 - **تست روی گوشی (Poco X7 Pro):** APK دیباگ را نصب کنید، اپ WebView را یک بار باز و ببندید، سپس آیکون جدای «پیش‌نمایش Native» را باز کنید (فقط در نسخهٔ debug؛ manifest تولیدی تغییری نکرد) و «انتقال داده» را بزنید؛ تعداد ردیف جدول‌ها باید با دادهٔ اپ بخواند (۱۹۷ سرفصل پیش‌فرض + حساب‌های شما، تعداد تراکنش‌ها و ...).
 - **باز:** بررسی دو رقمی بودن تاریخ‌ها و fallback از `accounts_v5` به `accounts` روی دادهٔ واقعی؛ پیوست‌ها هنوز منتقل نمی‌شوند.
+
+## مرحلهٔ ۵ب-۱: بالای صفحهٔ خانه (تم تیره)
+
+- **منبع رفتار:** کامپوننت داشبورد `M9` در `067-inline.js` + اسکریپت‌های `010-hesabno-rial-default`، `090-hesabno-fixed-dashboard` و `154-hesabno-global-currency-and-signed-money`.
+- **قواعد بازتولیدشده:**
+  - درآمد/هزینهٔ ماه: `Cs` روی اسنادی که تاریخشان با `YYYY/MM` امروز شروع می‌شود → `GetPeriodTotalsUseCase(prefix, prefix + "/\uFFFF")` (همان splitTransaction مرحلهٔ ۴، SUM در SQL). امروز: بازهٔ یک‌روزه.
+  - موجودی کل: جمع مانده‌ی سرفصل‌های `group == "bank"` و `active !== false`؛ با `hesabno:includeCashInDashboard` (پیش‌فرض true) به‌علاوهٔ `group == "cash" || type == "cash"`. `type` در مدل دامنه نیست؛ `AccountExtraFields.isCashType` از extraJson می‌خواند و از DI تزریق می‌شود.
+  - ارز: هر مقدار غیر از rial/toman = rial (اسکریپت 010). در حالت toman، `me` مقدار را ×۱۰ می‌کند و اسکریپت 154 برچسب «ریال» را «تومان» می‌کند — همین رفتار عیناً بازتولید شد (ثبت برای بررسی جداگانه، چون ظاهراً نمایش ریالی با برچسب تومان است).
+  - جداکنندهٔ ارقام: `hesabno:numFormat` یا `hesabno:number_format` (`uk`). دورهٔ «امروز/ماه»: `hesabno:dashboardPeriod`. نام: `firstName || fullName.split(" ")[0] || "کاربر"`. تاریخ: «روزهفته روز ماه سال» با ارقام فارسی.
+  - اندازهٔ قلم موجودی برحسب طول متن (کلاس‌ها و clampهای کامپوننت با vw واقعی صفحه).
+  - چشم: فقط در همین نشست (مثل `useState(false)` در WebView).
+- **محدودیت شناخته‌شده:** WebView پیش از مقایسهٔ تاریخ، ارقام فارسی و `-` را نرمال می‌کند؛ مقایسهٔ Native روی رشتهٔ ذخیره‌شده است (همان مورد باز «تاریخ دو رقمی/نرمال»).
+- **فایل‌ها:** `domain/model/HomeSummary`، `domain/usecase/GetHomeSummaryUseCase`، `data/mapper/AccountExtraFields`، `ui/components/LucideIcon`، `ui/feature/home/` (`HomeSettings`، `HomeFormatter`، `HomeHeroUi`، `HomeUiState`، `HomeViewModel`، `HomeColors`، `HomeScreen`). دکمهٔ «صفحهٔ خانهٔ Native (۵ب)» در پیش‌نمایش debug.
+- **آزمون‌ها:** `GetHomeSummaryUseCaseTest` (SQLite واقعی: جمع ماهانه برای همهٔ ماه‌های fixtureها برابر مرجع ماهانهٔ JS؛ روزانه و فیلتر بانک/صندوق؛ خواندن دقیق `type`)، `HomeFormatterTest` (نام، تاریخ، ریال/تومان، امروز/فقط بانک‌ها/پنهان، اندازهٔ قلم)، `HomeScreenScreenshotTest` (رندر Robolectric + عکس برای مقایسه). آزمون ساختاری: فقط ViewModelها در ui به use case وابسته‌اند؛ ui و پیش‌نمایش هرگز به مخزن/DAO دفترکل.
+- **وابستگی‌های آزمون:** `robolectric:4.14.1`، `compose ui-test-junit4`، `ui-test-manifest` (فقط debug)؛ `includeAndroidResources = true`.
+- **بعدی:** ۵ب-۲ کارت‌های چک/پیامبانک (شمارش‌های `getCheckCounts`/`getSmsCounts` در 090)، طلب و بدهی اشخاص، هزینه‌ها/درآمدهای امروز.

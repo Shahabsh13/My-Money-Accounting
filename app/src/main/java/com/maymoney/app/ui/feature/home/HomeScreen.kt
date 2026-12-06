@@ -1,0 +1,393 @@
+package com.maymoney.app.ui.feature.home
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.maymoney.app.ui.components.Lucide
+import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.theme.Vazirmatn
+import androidx.compose.material3.Text
+
+/**
+ * صفحهٔ خانه (مرحلهٔ ۵ب-۱): سربرگ، خوشامد و تاریخ، کارت hero، سه دکمهٔ ثبت و نوار پایین؛ اندازه‌ها از
+ * چیدمان واقعی WebView (CSS px = dp، rem = 15px). کارت‌های پایین‌تر در زیرمرحله‌های بعد اضافه می‌شوند.
+ *
+ * مثل WebView که textZoom ثابت دارد، اندازهٔ قلم با بزرگ‌نمایی متن سیستم تغییر نمی‌کند.
+ */
+@Composable
+fun HomeScreen(
+    state: HomeUiState,
+    onToggleHidden: () -> Unit,
+    modifier: Modifier = Modifier,
+    onAction: (HomeAction) -> Unit = {},
+) {
+    val density = LocalDensity.current
+    CompositionLocalProvider(
+        LocalLayoutDirection provides LayoutDirection.Rtl,
+        LocalDensity provides Density(density.density, fontScale = 1f),
+    ) {
+        Box(modifier = modifier.fillMaxSize().background(HomeColors.ShellBackground)) {
+            Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
+                HomeHeader(hidden = state.hidden, onToggleHidden = onToggleHidden, onAction = onAction)
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .background(HomeColors.MainBackground)
+                        .verticalScroll(rememberScrollState())
+                        .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
+                    verticalArrangement = Arrangement.spacedBy(13.125.dp),
+                ) {
+                    GreetingRow(name = state.greetingName, dateLabel = state.dateLabel, onAction = onAction)
+                    state.hero?.let { HeroCard(it, onAction) }
+                    ActionButtons(onAction)
+                    state.errorMessage?.let { WebText(it, 11.25f, Color(0xFFFF637E)) }
+                }
+            }
+            HomeBottomNav(modifier = Modifier.align(Alignment.BottomCenter), onAction = onAction)
+        }
+    }
+}
+
+/** کارهایی که از خانه درخواست می‌شوند؛ تا بومی شدن صفحه‌های مقصد، میزبان تصمیم می‌گیرد چه کند. */
+enum class HomeAction { Income, Expense, Transfer, Calendar, Notifications, Theme, HeroIncome, HeroExpense, HeroBalance, TabTransactions, TabReports, TabMore }
+
+@Composable
+private fun HomeHeader(hidden: Boolean, onToggleHidden: () -> Unit, onAction: (HomeAction) -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(HomeColors.ShellBackground)
+            .padding(start = 15.dp, end = 15.dp, top = 11.25.dp, bottom = 9.375.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.25.dp)) {
+            Box(modifier = Modifier.size(37.5.dp)) {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .clip(RoundedCornerShape(15.dp))
+                        // to right top در LTR: از پایین‌چپ به بالاراست
+                        .background(Brush.linearGradient(listOf(HomeColors.Emerald600, HomeColors.Teal500), start = androidx.compose.ui.geometry.Offset(0f, Float.POSITIVE_INFINITY), end = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f))),
+                    contentAlignment = Alignment.Center,
+                ) { WebText("👤", 16.875f, HomeColors.White, FontWeight.Bold, lineHeight = 26.25f) }
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .offset(x = (-3.75).dp, y = 3.75.dp)
+                        .size(15.dp)
+                        .clip(CircleShape)
+                        .background(HomeColors.Emerald500)
+                        .border(2.dp, HomeColors.Border, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) { WebText("✓", 8f, HomeColors.Stone900, FontWeight.Bold, lineHeight = 12f) }
+            }
+            Column {
+                WebText("My Money", 13.125f, HomeColors.TextPrimary, FontWeight.Bold, lineHeight = 16.4f)
+                Spacer(Modifier.height(1.875.dp))
+                WebText("مدیریت حسابداری شخصی", 9f, HomeColors.TextMuted, FontWeight.Medium, lineHeight = 13.5f)
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
+            HeaderButton(Lucide.Sun, HomeColors.Amber) { onAction(HomeAction.Theme) }
+            HeaderButton(if (hidden) Lucide.EyeOff else Lucide.Eye, HomeColors.TextMuted, onToggleHidden)
+            HeaderButton(Lucide.Bell, HomeColors.TextMuted) { onAction(HomeAction.Notifications) }
+        }
+    }
+}
+
+@Composable
+private fun HeaderButton(icon: Lucide, tint: Color, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .size(33.75.dp)
+            .clip(RoundedCornerShape(11.25.dp))
+            .background(HomeColors.Chip)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { LucideIcon(icon, 18.75.dp, tint) }
+}
+
+@Composable
+private fun GreetingRow(name: String, dateLabel: String, onAction: (HomeAction) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 3.75.dp, vertical = 3.75.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(1.875.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
+                WebText("سلام $name", 13.125f, HomeColors.TextPrimary, FontWeight.Bold, lineHeight = 18.75f)
+                WebText("👋", 15f, HomeColors.TextPrimary, lineHeight = 22.5f)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                WebText("امیدوارم امروز روز خوبی داشته باشی\u00a0", 10.5f, HomeColors.TextMuted, FontWeight.Medium, lineHeight = 15.75f)
+                WebText("♡", 11.25f, HomeColors.TextMuted, FontWeight.Medium, lineHeight = 11.25f)
+            }
+        }
+        Column(
+            modifier = Modifier
+                .clip(RoundedCornerShape(11.25.dp))
+                .background(HomeColors.Chip)
+                .clickable { onAction(HomeAction.Calendar) }
+                .padding(horizontal = 7.5.dp, vertical = 3.75.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
+                LucideIcon(Lucide.Calendar, 13.dp, HomeColors.TextMuted)
+                WebText(dateLabel, 11f, HomeColors.DateGold, FontWeight.Bold, lineHeight = 14.67f)
+            }
+            Spacer(Modifier.height(1.875.dp))
+            Row(
+                modifier = Modifier.align(Alignment.End),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(3.75.dp),
+            ) {
+                WebText("امروز", 10f, HomeColors.TextMuted, lineHeight = 15f)
+                LucideIcon(Lucide.ChevronLeft, 11.dp, HomeColors.TextFaint)
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeroCard(hero: HomeHeroUi, onAction: (HomeAction) -> Unit) {
+    val shape = RoundedCornerShape(22.5.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            // bg-gradient-to-l: از راست (from) به چپ (to)
+            .background(Brush.horizontalGradient(listOf(HomeColors.HeroEnd, HomeColors.HeroMiddle, HomeColors.HeroStart)))
+            .border(BorderStroke(1.dp, HomeColors.Teal500.copy(alpha = 0.35f)), shape)
+            .padding(15.dp)
+            .height(IntrinsicSize.Min),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(9.375.dp),
+    ) {
+        Column(modifier = Modifier.padding(end = 1.875.dp), verticalArrangement = Arrangement.spacedBy(9.375.dp)) {
+            HeroFlowRow(hero.incomeLabel, hero.incomeText, HomeColors.TextPrimary, hero.currencyLabel, HomeColors.TextMuted,
+                HomeColors.Emerald500, HomeColors.Emerald400, Lucide.ArrowUp) { onAction(HomeAction.HeroIncome) }
+            HeroFlowRow(hero.expenseLabel, hero.expenseText, HomeColors.Rose400, hero.currencyLabel, HomeColors.Rose300a80,
+                HomeColors.Rose500, HomeColors.Rose400, Lucide.ArrowDown) { onAction(HomeAction.HeroExpense) }
+        }
+        Box(
+            modifier = Modifier
+                .padding(horizontal = 1.875.dp, vertical = 9.375.dp)
+                .width(1.dp)
+                .fillMaxHeight()
+                .background(Brush.verticalGradient(listOf(Color.Transparent, HomeColors.Teal500.copy(alpha = 0.35f), Color.Transparent))),
+        )
+        HeroBalance(hero, Modifier.weight(1f)) { onAction(HomeAction.HeroBalance) }
+    }
+}
+
+@Composable
+private fun HeroFlowRow(
+    label: String,
+    value: String,
+    valueColor: Color,
+    currency: String,
+    currencyColor: Color,
+    circleColor: Color,
+    iconColor: Color,
+    icon: Lucide,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.5.dp),
+    ) {
+        Column(horizontalAlignment = Alignment.End) {
+            WebText(label, 11f, HomeColors.TextSecondary, FontWeight.Medium, lineHeight = 13.75f)
+            Spacer(Modifier.height(1.875.dp))
+            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
+                WebText(value, 11.25f, valueColor, FontWeight.Bold, lineHeight = 15f, ltr = true)
+                WebText(currency, 10f, currencyColor, FontWeight.Medium, lineHeight = 15f)
+            }
+        }
+        Box(
+            modifier = Modifier
+                .size(26.25.dp)
+                .clip(CircleShape)
+                .background(circleColor.copy(alpha = 0.2f))
+                .border(1.dp, circleColor.copy(alpha = 0.35f), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) { LucideIcon(icon, 15.dp, iconColor, strokeWidth = 2.5f) }
+    }
+}
+
+@Composable
+private fun HeroBalance(hero: HomeHeroUi, modifier: Modifier, onClick: () -> Unit) {
+    val viewport = LocalConfiguration.current.screenWidthDp.toFloat()
+    val valueSize = HomeFormatter.balanceFontSize(hero.balanceText, viewport)
+    // بلوک dir=ltr و justify-start: آیکون کیف پول در چپ، متن‌ها کنارش.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(
+            modifier = modifier
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+                .padding(start = 1.875.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(9.375.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(28.125.dp)
+                    .clip(RoundedCornerShape(11.25.dp))
+                    .background(HomeColors.Emerald500.copy(alpha = 0.2f))
+                    .border(1.dp, HomeColors.Emerald500.copy(alpha = 0.35f), RoundedCornerShape(11.25.dp)),
+                contentAlignment = Alignment.Center,
+            ) { LucideIcon(Lucide.Wallet, 16.dp, HomeColors.Emerald400) }
+            Column(modifier = Modifier.width(IntrinsicSize.Max), horizontalAlignment = Alignment.Start) {
+                WebText("موجودی کل", 11f, HomeColors.TextSecondary, FontWeight.Medium, lineHeight = 13.75f)
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 1.875.dp),
+                        verticalAlignment = Alignment.Bottom,
+                        horizontalArrangement = Arrangement.spacedBy(3.75.dp),
+                    ) {
+                        WebText(hero.currencyLabel, 10f, HomeColors.Emerald300a80, FontWeight.Medium, lineHeight = 15f)
+                        WebText(hero.balanceText, valueSize, HomeColors.White, FontWeight.Bold, lineHeight = valueSize * 1.4f, ltr = true)
+                    }
+                }
+                WebText(hero.balanceKind, 10.2f, HomeColors.BalanceKind, FontWeight.Bold, lineHeight = 14.28f)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ActionButtons(onAction: (HomeAction) -> Unit) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
+        ActionButton("دریافت", Lucide.ArrowDownRight, 26.dp, HomeColors.Emerald500, HomeColors.Emerald400, Modifier.weight(1f)) { onAction(HomeAction.Income) }
+        ActionButton("پرداخت", Lucide.ArrowUpLeft, 26.dp, HomeColors.Rose500, HomeColors.Rose400, Modifier.weight(1f)) { onAction(HomeAction.Expense) }
+        ActionButton("انتقال", Lucide.ArrowLeftRight, 24.dp, HomeColors.Sky500, HomeColors.Sky400, Modifier.weight(1f)) { onAction(HomeAction.Transfer) }
+    }
+}
+
+@Composable
+private fun ActionButton(label: String, icon: Lucide, iconSize: Dp, color: Color, labelColor: Color, modifier: Modifier, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(15.dp)
+    Column(
+        modifier = modifier
+            .clip(shape)
+            .background(color.copy(alpha = 0.1f))
+            .border(1.dp, color.copy(alpha = 0.25f), shape)
+            .clickable(onClick = onClick)
+            .padding(11.25.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(5.625.dp),
+    ) {
+        Box(
+            modifier = Modifier.size(41.25.dp).clip(RoundedCornerShape(11.25.dp)).background(color),
+            contentAlignment = Alignment.Center,
+        ) { LucideIcon(icon, iconSize, HomeColors.IconOnSolid, strokeWidth = 2.7f) }
+        WebText(label, 11.25f, labelColor, FontWeight.Bold, lineHeight = 15f)
+    }
+}
+
+@Composable
+private fun HomeBottomNav(modifier: Modifier, onAction: (HomeAction) -> Unit) {
+    Column(modifier = modifier.fillMaxWidth().background(HomeColors.ShellBackground).windowInsetsPadding(WindowInsets.navigationBars)) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.Border))
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(7.5.dp),
+            horizontalArrangement = Arrangement.spacedBy(3.75.dp),
+        ) {
+            NavItem("خانه", Lucide.House, active = true, Modifier.weight(1f)) {}
+            NavItem("تراکنش‌ها", Lucide.ReceiptText, active = false, Modifier.weight(1f)) { onAction(HomeAction.TabTransactions) }
+            NavItem("گزارش‌ها", Lucide.ChartPie, active = false, Modifier.weight(1f)) { onAction(HomeAction.TabReports) }
+            NavItem("بیشتر", Lucide.LayoutGrid, active = false, Modifier.weight(1f)) { onAction(HomeAction.TabMore) }
+        }
+    }
+}
+
+@Composable
+private fun NavItem(label: String, icon: Lucide, active: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val tint = if (active) HomeColors.Emerald400 else HomeColors.TextMuted
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(11.25.dp))
+            .background(if (active) HomeColors.Emerald500.copy(alpha = 0.1f) else HomeColors.Chip)
+            .clickable(onClick = onClick)
+            .padding(vertical = 5.625.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(3.75.dp),
+    ) {
+        LucideIcon(icon, 20.dp, tint, strokeWidth = if (active) 2.5f else 1.8f)
+        WebText(label, 11f, tint, if (active) FontWeight.Bold else FontWeight.Normal, lineHeight = 11f)
+    }
+}
+
+/** متن با اندازه/ارتفاع خط به px وب (dp)، قلم وزیرمتن و بدون padding اضافهٔ فونت. */
+@Composable
+internal fun WebText(
+    text: String,
+    sizePx: Float,
+    color: Color,
+    weight: FontWeight = FontWeight.Normal,
+    lineHeight: Float = sizePx * 1.5f,
+    ltr: Boolean = false,
+    modifier: Modifier = Modifier,
+) {
+    Text(
+        text = text,
+        modifier = modifier,
+        maxLines = 1,
+        softWrap = false,
+        style = TextStyle(
+            fontFamily = Vazirmatn,
+            fontWeight = weight,
+            fontSize = sizePx.sp,
+            lineHeight = lineHeight.sp,
+            color = color,
+            textDirection = if (ltr) TextDirection.Ltr else TextDirection.Rtl,
+            lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+        ),
+    )
+}

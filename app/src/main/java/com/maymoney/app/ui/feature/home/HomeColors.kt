@@ -1,0 +1,39 @@
+package com.maymoney.app.ui.feature.home
+
+import androidx.compose.ui.graphics.Color
+
+/**
+ * رنگ‌های خانه در تم تیره، از مقادیر محاسبه‌شدهٔ (computed style) صفحهٔ واقعی WebView در Chromium
+ * (oklch/oklab رنگ‌های Tailwind v4 به sRGB تبدیل شده‌اند). تم روشن در زیرمرحلهٔ بعد اضافه می‌شود.
+ */
+object HomeColors {
+    val ShellBackground = Color(0xFF181B20)
+    val MainBackground = Color(0xFF0B111A)
+    val Chip = Color(0xFF252A32)
+    val Border = Color(0xFF39414D)
+    val TextPrimary = Color(0xFFF8FAFC)
+    val TextSecondary = Color(0xFFCBD5E1)
+    val TextMuted = Color(0xFF94A3B8)
+    val TextFaint = Color(0xFF64748B)
+    val DateGold = Color(0xFFF2D18A)
+    val Amber = Color(0xFFFFB900)
+    val White = Color(0xFFFFFFFF)
+    val IconOnSolid = Color(0xFF0C0A09)
+    val Stone900 = Color(0xFF1C1917)
+
+    val Emerald500 = Color(0xFF00BC7D)
+    val Emerald400 = Color(0xFF00D492)
+    val Emerald300a80 = Color(0xCC5EE9B5)
+    val Emerald600 = Color(0xFF009966)
+    val Teal500 = Color(0xFF00BBA7)
+    val Rose500 = Color(0xFFFF2056)
+    val Rose400 = Color(0xFFFF637E)
+    val Rose300a80 = Color(0xCCFFA1AD)
+    val Sky500 = Color(0xFF00A6F4)
+    val Sky400 = Color(0xFF00BCFF)
+    val BalanceKind = Color(0xFF9AC8B6)
+
+    val HeroStart = Color(0xFF072428)
+    val HeroMiddle = Color(0xFF092D34)
+    val HeroEnd = Color(0xFF072126)
+}
