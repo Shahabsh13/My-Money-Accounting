@@ -1,0 +1,84 @@
+package com.maymoney.app.data.local.db
+
+import androidx.room.Database
+import androidx.room.RoomDatabase
+import com.maymoney.app.data.local.dao.AccountDao
+import com.maymoney.app.data.local.dao.BankSmsDao
+import com.maymoney.app.data.local.dao.BudgetDao
+import com.maymoney.app.data.local.dao.CatalogItemDao
+import com.maymoney.app.data.local.dao.CatalogMetaDao
+import com.maymoney.app.data.local.dao.ChequeDao
+import com.maymoney.app.data.local.dao.FiscalYearDao
+import com.maymoney.app.data.local.dao.InstallmentDao
+import com.maymoney.app.data.local.dao.LoanDao
+import com.maymoney.app.data.local.dao.RecurringRuleDao
+import com.maymoney.app.data.local.dao.ShortcutDao
+import com.maymoney.app.data.local.dao.StoredValueDao
+import com.maymoney.app.data.local.dao.TransactionDao
+import com.maymoney.app.data.local.dao.UserProfileDao
+import com.maymoney.app.data.local.entity.AccountEntity
+import com.maymoney.app.data.local.entity.BankSmsEntity
+import com.maymoney.app.data.local.entity.BudgetEntity
+import com.maymoney.app.data.local.entity.CatalogItemEntity
+import com.maymoney.app.data.local.entity.CatalogMetaEntity
+import com.maymoney.app.data.local.entity.ChequeEntity
+import com.maymoney.app.data.local.entity.FiscalYearEntity
+import com.maymoney.app.data.local.entity.InstallmentEntity
+import com.maymoney.app.data.local.entity.LoanEntity
+import com.maymoney.app.data.local.entity.RecurringRuleEntity
+import com.maymoney.app.data.local.entity.ShortcutEntity
+import com.maymoney.app.data.local.entity.StoredValueEntity
+import com.maymoney.app.data.local.entity.TransactionEntity
+import com.maymoney.app.data.local.entity.UserProfileEntity
+
+/**
+ * دیتابیس Room لایهٔ Native.
+ *
+ * عمداً فایل جداگانهٔ [DATABASE_NAME] دارد و هرگز [LEGACY_WEBVIEW_DATABASE_NAME] (SQLite فعلی WebView با
+ * جدول‌های kv_store/attachments_store) را باز یا تغییر نمی‌دهد. ساخت نمونه فقط در `di.AppContainer` است و
+ * هنوز هیچ Activity آن را نمی‌سازد؛ مهاجرت یک‌باره و قابل rollback مرحلهٔ بعدی است.
+ */
+@Database(
+    entities = [
+        AccountEntity::class,
+        TransactionEntity::class,
+        ChequeEntity::class,
+        LoanEntity::class,
+        InstallmentEntity::class,
+        BudgetEntity::class,
+        FiscalYearEntity::class,
+        ShortcutEntity::class,
+        CatalogItemEntity::class,
+        CatalogMetaEntity::class,
+        RecurringRuleEntity::class,
+        BankSmsEntity::class,
+        UserProfileEntity::class,
+        StoredValueEntity::class,
+    ],
+    version = 1,
+    exportSchema = false,
+)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun accountDao(): AccountDao
+    abstract fun transactionDao(): TransactionDao
+    abstract fun chequeDao(): ChequeDao
+    abstract fun loanDao(): LoanDao
+    abstract fun installmentDao(): InstallmentDao
+    abstract fun budgetDao(): BudgetDao
+    abstract fun fiscalYearDao(): FiscalYearDao
+    abstract fun shortcutDao(): ShortcutDao
+    abstract fun catalogItemDao(): CatalogItemDao
+    abstract fun catalogMetaDao(): CatalogMetaDao
+    abstract fun recurringRuleDao(): RecurringRuleDao
+    abstract fun bankSmsDao(): BankSmsDao
+    abstract fun userProfileDao(): UserProfileDao
+    abstract fun storedValueDao(): StoredValueDao
+
+    companion object {
+        /** نام فایل جدید؛ با دیتابیس نسخهٔ WebView هیچ اشتراکی ندارد. */
+        const val DATABASE_NAME = "maymoney_native.db"
+
+        /** نام دیتابیس فعلی WebView؛ فقط برای سند/آزمونِ «تداخل نداشتن». */
+        const val LEGACY_WEBVIEW_DATABASE_NAME = "hesabno_native_store.db"
+    }
+}

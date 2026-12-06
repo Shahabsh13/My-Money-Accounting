@@ -1,0 +1,6 @@
+package com.maymoney.app.domain.repository
+
+import com.maymoney.app.domain.model.Loan
+
+/** مخزن [Loan]؛ قرارداد دامنه که لایهٔ داده پیاده می‌کند. */
+interface LoanRepository : ListRepository<Loan> {}

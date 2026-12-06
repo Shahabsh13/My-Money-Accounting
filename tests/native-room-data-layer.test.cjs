@@ -5,7 +5,16 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
-const dataDir = 'app/src/main/java/com/maymoney/app/data';
+const appSrc = 'app/src/main/java/com/maymoney/app';
+const listKt = (dir) => {
+  const abs = path.join(root, dir);
+  if (!fs.existsSync(abs)) return [];
+  return fs.readdirSync(abs, { withFileTypes: true }).flatMap((entry) => {
+    const rel = path.join(dir, entry.name);
+    if (entry.isDirectory()) return listKt(rel);
+    return entry.name.endsWith('.kt') ? [rel] : [];
+  });
+};
 
 test('Room data layer is configured additively with KSP', () => {
   const rootGradle = read('build.gradle');
@@ -17,36 +26,63 @@ test('Room data layer is configured additively with KSP', () => {
 });
 
 test('Native Room database uses its own file and never the WebView SQLite store', () => {
-  const database = read(`${dataDir}/AppDatabase.kt`);
-  const mainActivity = read('app/src/main/java/com/maymoney/app/MainActivity.java');
+  const database = read(`${appSrc}/data/local/db/AppDatabase.kt`);
+  const container = read(`${appSrc}/di/AppContainer.kt`);
+  const mainActivity = read(`${appSrc}/MainActivity.java`);
   assert.match(database, /const val DATABASE_NAME = "maymoney_native\.db"/);
-  assert.doesNotMatch(database, /databaseBuilder\([^)]*LEGACY_WEBVIEW_DATABASE_NAME/);
+  assert.match(container, /AppDatabase\.DATABASE_NAME/);
+  assert.doesNotMatch(container, /LEGACY_WEBVIEW_DATABASE_NAME|hesabno_native_store/);
   assert.match(mainActivity, /NATIVE_SQL_DB = "hesabno_native_store\.db"/);
 });
 
-test('Room data layer is not wired into any Activity or production UI yet', () => {
+test('Room data layer and DI container are not wired into any Activity or UI yet', () => {
   const sources = [
-    'app/src/main/java/com/maymoney/app/MainActivity.java',
+    `${appSrc}/MainActivity.java`,
     'app/src/debug/java/com/maymoney/app/nativepreview/NativeMigrationPreviewActivity.kt',
+    ...listKt(`${appSrc}/ui`),
   ];
   for (const file of sources) {
-    const text = read(file);
-    assert.doesNotMatch(text, /AppDatabase|com\.maymoney\.app\.data/, `${file} must not use the Room layer yet`);
+    assert.doesNotMatch(read(file), /AppDatabase|AppContainer|com\.maymoney\.app\.data\b|com\.maymoney\.app\.di\b/,
+      `${file} must not use the Room layer yet`);
   }
-  const manifest = read('app/src/main/AndroidManifest.xml');
-  assert.doesNotMatch(manifest, /maymoney_native/);
+  assert.doesNotMatch(read('app/src/main/AndroidManifest.xml'), /maymoney_native|AppContainer/);
 });
 
-test('every Room entity keeps an extraJson column (or is a verbatim value/list table) so legacy fields survive', () => {
-  const entities = read(`${dataDir}/entity/Entities.kt`);
-  const blocks = entities.split('@Entity(').slice(1);
-  assert.ok(blocks.length >= 14, 'expected at least 14 entities');
-  for (const block of blocks) {
-    const name = /data class (\w+)/.exec(block)[1];
-    if (name === 'StoredValueEntity' || name === 'CatalogItemEntity') {
-      assert.match(block, /val (rawValue|valueJson): String/, `${name} must keep the raw value`);
-    } else {
-      assert.match(block, /val extraJson: String\?/, `${name} must keep extraJson`);
+test('clean architecture: domain is pure Kotlin and dependencies point inward', () => {
+  for (const file of listKt(`${appSrc}/domain`)) {
+    const text = read(file);
+    assert.doesNotMatch(text, /^import (android|androidx|kotlinx\.serialization|com\.maymoney\.app\.(data|di|ui))\b/m,
+      `${file} must not depend on Android, Room, serialization or outer layers`);
+  }
+  for (const file of listKt(`${appSrc}/data`)) {
+    assert.doesNotMatch(read(file), /^import com\.maymoney\.app\.(ui|di)\b/m, `${file} must not depend on ui/di`);
+  }
+  for (const file of listKt(`${appSrc}/domain/repository`)) {
+    assert.match(read(file), /^interface \w+/m, `${file} must only declare an interface`);
+  }
+});
+
+test('one top-level type per file in the new layers, named after the file', () => {
+  const dirs = ['domain/model', 'domain/repository', 'data/local/entity', 'data/local/dao', 'data/local/db', 'data/repository', 'di'];
+  for (const dir of dirs) {
+    for (const file of listKt(`${appSrc}/${dir}`)) {
+      const types = [...read(file).matchAll(/^(?:data |abstract |sealed |enum )?(?:class|interface|object) (\w+)/gm)].map((m) => m[1]);
+      assert.equal(types.length, 1, `${file} must declare exactly one top-level type`);
+      assert.equal(`${types[0]}.kt`, path.basename(file), `${file} must be named after its type`);
     }
+  }
+  for (const file of listKt(`${appSrc}/data/local/entity`)) assert.match(path.basename(file), /Entity\.kt$/);
+  for (const file of listKt(`${appSrc}/data/local/dao`)) assert.match(path.basename(file), /Dao\.kt$/);
+  for (const file of listKt(`${appSrc}/data/repository`)) assert.match(path.basename(file), /RepositoryImpl\.kt$/);
+});
+
+test('every Room entity keeps an extraJson column (or a raw value) so legacy fields survive', () => {
+  const files = listKt(`${appSrc}/data/local/entity`);
+  assert.ok(files.length >= 14, 'expected at least 14 entities');
+  for (const file of files) {
+    const text = read(file);
+    assert.match(text, /@Entity\(/, `${file} must be a Room entity`);
+    if (/StoredValueEntity|CatalogItemEntity/.test(file)) assert.match(text, /val (rawValue|valueJson): String/);
+    else assert.match(text, /val extraJson: String\?/, `${file} must keep extraJson`);
   }
 });

@@ -1,0 +1,27 @@
+package com.maymoney.app.data.local.dao
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import com.maymoney.app.data.local.entity.TransactionEntity
+
+/** دسترسی Room به جدول `transactions`؛ خروجی به ترتیب اصلی آرایهٔ JS است. */
+@Dao
+interface TransactionDao {
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertAll(items: List<TransactionEntity>)
+
+    @Query("SELECT * FROM transactions ORDER BY position")
+    suspend fun getAll(): List<TransactionEntity>
+
+    @Query("SELECT COUNT(*) FROM transactions")
+    suspend fun count(): Int
+
+    @Query("DELETE FROM transactions")
+    suspend fun deleteAll()
+
+    /** مقایسهٔ رشته‌ای؛ فقط وقتی درست است که تاریخ‌ها دو رقمی (yyyy/MM/dd) باشند. */
+    @Query("SELECT * FROM transactions WHERE date BETWEEN :fromDate AND :toDate ORDER BY position")
+    suspend fun getBetweenDates(fromDate: String, toDate: String): List<TransactionEntity>
+}

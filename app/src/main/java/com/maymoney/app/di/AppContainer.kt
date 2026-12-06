@@ -1,0 +1,65 @@
+package com.maymoney.app.di
+
+import android.content.Context
+import androidx.room.Room
+import com.maymoney.app.data.local.db.AppDatabase
+import com.maymoney.app.data.local.db.RoomTransactionRunner
+import com.maymoney.app.data.local.db.TransactionRunner
+import com.maymoney.app.data.repository.AccountRepositoryImpl
+import com.maymoney.app.data.repository.BankSmsRepositoryImpl
+import com.maymoney.app.data.repository.BudgetRepositoryImpl
+import com.maymoney.app.data.repository.CatalogRepositoryImpl
+import com.maymoney.app.data.repository.ChequeRepositoryImpl
+import com.maymoney.app.data.repository.FiscalYearRepositoryImpl
+import com.maymoney.app.data.repository.InstallmentRepositoryImpl
+import com.maymoney.app.data.repository.LoanRepositoryImpl
+import com.maymoney.app.data.repository.RecurringRuleRepositoryImpl
+import com.maymoney.app.data.repository.ShortcutRepositoryImpl
+import com.maymoney.app.data.repository.StoredValueRepositoryImpl
+import com.maymoney.app.data.repository.TransactionRepositoryImpl
+import com.maymoney.app.data.repository.UserProfileRepositoryImpl
+import com.maymoney.app.domain.repository.AccountRepository
+import com.maymoney.app.domain.repository.BankSmsRepository
+import com.maymoney.app.domain.repository.BudgetRepository
+import com.maymoney.app.domain.repository.CatalogRepository
+import com.maymoney.app.domain.repository.ChequeRepository
+import com.maymoney.app.domain.repository.FiscalYearRepository
+import com.maymoney.app.domain.repository.InstallmentRepository
+import com.maymoney.app.domain.repository.LoanRepository
+import com.maymoney.app.domain.repository.RecurringRuleRepository
+import com.maymoney.app.domain.repository.ShortcutRepository
+import com.maymoney.app.domain.repository.StoredValueRepository
+import com.maymoney.app.domain.repository.TransactionRepository
+import com.maymoney.app.domain.repository.UserProfileRepository
+
+/**
+ * ظرف ساده و دستی وابستگی‌ها (بدون Hilt). یک نمونه برای کل برنامه کافی است و همه‌چیز lazy ساخته می‌شود،
+ * پس تا وقتی کسی مخزنی نخواهد، فایل دیتابیس هم ساخته نمی‌شود.
+ *
+ * فعلاً هیچ Activity یا ViewModel از آن استفاده نمی‌کند؛ لایهٔ ui در مراحل بعد مخزن‌ها را از همین‌جا می‌گیرد.
+ */
+class AppContainer(context: Context) {
+    private val appContext: Context = context.applicationContext
+
+    private val database: AppDatabase by lazy {
+        Room.databaseBuilder(appContext, AppDatabase::class.java, AppDatabase.DATABASE_NAME).build()
+    }
+
+    private val transactionRunner: TransactionRunner by lazy { RoomTransactionRunner(database) }
+
+    val accountRepository: AccountRepository by lazy { AccountRepositoryImpl(database.accountDao(), transactionRunner) }
+    val transactionRepository: TransactionRepository by lazy { TransactionRepositoryImpl(database.transactionDao(), transactionRunner) }
+    val chequeRepository: ChequeRepository by lazy { ChequeRepositoryImpl(database.chequeDao(), transactionRunner) }
+    val loanRepository: LoanRepository by lazy { LoanRepositoryImpl(database.loanDao(), transactionRunner) }
+    val installmentRepository: InstallmentRepository by lazy { InstallmentRepositoryImpl(database.installmentDao(), transactionRunner) }
+    val budgetRepository: BudgetRepository by lazy { BudgetRepositoryImpl(database.budgetDao(), transactionRunner) }
+    val fiscalYearRepository: FiscalYearRepository by lazy { FiscalYearRepositoryImpl(database.fiscalYearDao(), transactionRunner) }
+    val shortcutRepository: ShortcutRepository by lazy { ShortcutRepositoryImpl(database.shortcutDao(), transactionRunner) }
+    val recurringRuleRepository: RecurringRuleRepository by lazy { RecurringRuleRepositoryImpl(database.recurringRuleDao(), transactionRunner) }
+    val bankSmsRepository: BankSmsRepository by lazy { BankSmsRepositoryImpl(database.bankSmsDao(), transactionRunner) }
+    val userProfileRepository: UserProfileRepository by lazy { UserProfileRepositoryImpl(database.userProfileDao()) }
+    val storedValueRepository: StoredValueRepository by lazy { StoredValueRepositoryImpl(database.storedValueDao()) }
+    val catalogRepository: CatalogRepository by lazy {
+        CatalogRepositoryImpl(database.catalogItemDao(), database.catalogMetaDao(), transactionRunner)
+    }
+}

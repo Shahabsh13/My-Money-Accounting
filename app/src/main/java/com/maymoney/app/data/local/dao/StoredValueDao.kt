@@ -1,0 +1,19 @@
+package com.maymoney.app.data.local.dao
+
+import androidx.room.Dao
+import androidx.room.Query
+import androidx.room.Upsert
+import com.maymoney.app.data.local.entity.StoredValueEntity
+
+/** دسترسی Room به جدول `stored_values`. */
+@Dao
+interface StoredValueDao {
+    @Upsert
+    suspend fun upsert(value: StoredValueEntity)
+
+    @Query("SELECT * FROM stored_values WHERE storageKey = :storageKey")
+    suspend fun get(storageKey: String): StoredValueEntity?
+
+    @Query("SELECT * FROM stored_values ORDER BY storageKey")
+    suspend fun getAll(): List<StoredValueEntity>
+}
