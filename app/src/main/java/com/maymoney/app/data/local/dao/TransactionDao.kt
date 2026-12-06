@@ -25,4 +25,8 @@ interface TransactionDao {
     /** مقایسهٔ رشته‌ای؛ فقط وقتی درست است که تاریخ‌ها دو رقمی (yyyy/MM/dd) باشند. */
     @Query("SELECT * FROM transactions WHERE date BETWEEN :fromDate AND :toDate ORDER BY position")
     suspend fun getBetweenDates(fromDate: String, toDate: String): List<TransactionEntity>
+
+    /** اسناد دارای شیء چک (`hasCheck`)؛ برای کارت‌های خانه. */
+    @Query("SELECT * FROM transactions WHERE hasCheck = 1 ORDER BY position")
+    suspend fun getWithEmbeddedCheck(): List<TransactionEntity>
 }

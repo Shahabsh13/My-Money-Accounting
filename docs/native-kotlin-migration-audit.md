@@ -132,4 +132,21 @@
 - **فایل‌ها:** `domain/model/HomeSummary`، `domain/usecase/GetHomeSummaryUseCase`، `data/mapper/AccountExtraFields`، `ui/components/LucideIcon`، `ui/feature/home/` (`HomeSettings`، `HomeFormatter`، `HomeHeroUi`، `HomeUiState`، `HomeViewModel`، `HomeColors`، `HomeScreen`). دکمهٔ «صفحهٔ خانهٔ Native (۵ب)» در پیش‌نمایش debug.
 - **آزمون‌ها:** `GetHomeSummaryUseCaseTest` (SQLite واقعی: جمع ماهانه برای همهٔ ماه‌های fixtureها برابر مرجع ماهانهٔ JS؛ روزانه و فیلتر بانک/صندوق؛ خواندن دقیق `type`)، `HomeFormatterTest` (نام، تاریخ، ریال/تومان، امروز/فقط بانک‌ها/پنهان، اندازهٔ قلم)، `HomeScreenScreenshotTest` (رندر Robolectric + عکس برای مقایسه). آزمون ساختاری: فقط ViewModelها در ui به use case وابسته‌اند؛ ui و پیش‌نمایش هرگز به مخزن/DAO دفترکل.
 - **وابستگی‌های آزمون:** `robolectric:4.14.1`، `compose ui-test-junit4`، `ui-test-manifest` (فقط debug)؛ `includeAndroidResources = true`.
-- **بعدی:** ۵ب-۲ کارت‌های چک/پیامبانک (شمارش‌های `getCheckCounts`/`getSmsCounts` در 090)، طلب و بدهی اشخاص، هزینه‌ها/درآمدهای امروز.
+- **بعدی (انجام‌شده در ۵ب-۲الف، پایین):** ۵ب-۲ کارت‌های چک/پیامبانک (شمارش‌های `getCheckCounts`/`getSmsCounts` در 090)، طلب و بدهی اشخاص، هزینه‌ها/درآمدهای امروز.
+- **اصلاح در ۵ب-۲:** در CSS، padding داخل border است؛ hero و سه دکمه در ۵ب-۱ یک dp از هر طرف کم داشتند (دکمه ۸۴٫۴ به‌جای ۸۶). padding آن‌ها ۱ dp بیشتر شد.
+
+## مرحلهٔ ۵ب-۲الف: کارت‌های ثابت چک/پیامبانک و نوار «طلب و بدهی اشخاص»
+
+- **منبع رفتار:** اسکریپت `090-hesabno-fixed-dashboard` (`getCheckCounts`، `getSmsCounts`، `checkDueDate`، `jalaliToGregorian`، `isOpenCheck`، `isReceivedCheck`)، تابع `gk` و ویجت `receivablesPayables` در `067-inline.js`، اسکریپت‌های `000b`/`095` (خاموش‌کردن payamBank/checksCard/quickAccess) و تنظیم `hesabno:homeWidgets`.
+- **قواعد بازتولیدشده:**
+  - چک باز: شیء `check` و وضعیت غیر از cleared/bounced/refunded (بدون وضعیت = باز). سررسید نزدیک: `daysUntil <= 4` (گذشته هم حساب). پرداختی پیش‌رو: باز و `type == expense`. دریافتنی: باز و (income یا غیرهزینه با وضعیت received).
+  - سررسید: `check.dueDate || check.date` (رشتهٔ خالی = نبود)، فقط ارقام فارسی نرمال و `-`→`/`، regex `^\d{4}/\d{1,2}/\d{1,2}$`؛ سال > ۱۷۰۰ میلادی، بقیه با `jalaliToGregorian` خود اسکریپت؛ سرریز ماه/روز مثل `new Date`. «امروز» تاریخ میلادی محلی دستگاه است (نه Rt تهران). جدول ۳۰ ورودی از اجرای خود تابع‌ها در Node در `HomeCardRulesTest` قفل شد.
+  - پیامبانک: کل صندوق، نیازمند ثبت (`!isRegistered` با truthiness JS، مقدار غیربولی از extraJson)، ثبت‌شده.
+  - طلب از اشخاص = مانده‌های مثبت سرفصل‌های person با `active` درست (truthy، نه `!== false`) + مبلغ چک‌های درآمدی با `method == check` و وضعیت in_progress/received/issued/in_bank. بدهی و اقساط = قدرمطلق مانده‌های منفی همان سرفصل‌ها + چک‌های هزینه‌ای همان وضعیت‌ها + اقساط pending/overdue.
+  - مبلغ نوار اشخاص `Ze(value)` است: **بدون ضریب ×۱۰ تومان** (برخلاف hero) و با برچسب واحد اسکریپت 154؛ نبود `amount` در JS به NaN و نمایش «۰» می‌رسد؛ Native همین را با null بازتولید می‌کند. هر دو مورد برای بررسی جداگانه ثبت شد.
+  - ترتیب ویجت‌ها: `K.order || cl` بدون تکرار + کلیدهای جاافتادهٔ `cl`، پرچم‌ها با truthiness و پیش‌فرض true، todayExpenses/todayIncomes یک بلوک. فعلاً فقط `receivablesPayables` بومی رسم می‌شود؛ بقیه در زیرمرحله‌های بعد.
+- **داده:** فقط اسناد دارای چک خوانده می‌شوند (`TransactionDao.getWithEmbeddedCheck`، `WHERE hasCheck = 1`)، نه کل اسناد. مانده‌ی اشخاص در همان پیمایش `GetHomeSummaryUseCase` حساب می‌شود (یک‌بار `balancesForAll`).
+- **محدودیت‌های شناخته‌شده:** چکی که `check` آن شیء نیست (مثلاً رشته) در JS truthy و «باز» شمرده می‌شود ولی Native آن را بدون چک می‌بیند؛ قلم غیرشیء (null) در آرایهٔ صندوق پیامک در JS در «کل» شمرده می‌شود. هر دو در دادهٔ واقعی دیده نشده‌اند. سایهٔ کارت‌ها (روی پس‌زمینهٔ تقریباً سیاه نامحسوس) رسم نشده است.
+- **فایل‌ها:** `domain/model/{ChequeCounts,SmsCounts,HomeCards,ReceivablesPayables}`، `domain/usecase/home/{HomeCardRules,GetHomeCardsUseCase}`، `data/mapper/HomeExtraFields`، `TransactionRepository.getWithEmbeddedCheck`، `ui/feature/home/{HomeWidgetConfig,HomeCardsUi,HomeCardWidgets}`؛ آیکون‌های Users/CreditCard/Ellipsis.
+- **آزمون‌ها:** `HomeCardRulesTest`، `GetHomeCardsUseCaseTest` (همان سناریوی مرجع WebView: ۱/۱/۱، ۳/۲/۱، ۱۲ و ۳ میلیون؛ NaN؛ اقساط؛ عدم لود کل اسناد)، `HomeWidgetConfigTest`، افزوده‌های `HomeFormatterTest`، `GetHomeSummaryUseCaseTest` (اشخاص) و `HomeScreenScreenshotTest`.
+- **بعدی:** ۵ب-۲ب هزینه‌ها/درآمدهای امروز (`w9` + اسکریپت‌های 150 و 208).

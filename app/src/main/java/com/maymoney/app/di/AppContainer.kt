@@ -6,6 +6,7 @@ import com.maymoney.app.data.local.db.AppDatabase
 import com.maymoney.app.data.local.db.RoomTransactionRunner
 import com.maymoney.app.data.local.db.TransactionRunner
 import com.maymoney.app.data.mapper.AccountExtraFields
+import com.maymoney.app.data.mapper.HomeExtraFields
 import com.maymoney.app.data.migration.LegacyDataMigratorFactory
 import com.maymoney.app.data.repository.AccountRepositoryImpl
 import com.maymoney.app.data.repository.BankSmsRepositoryImpl
@@ -40,6 +41,7 @@ import com.maymoney.app.domain.usecase.GetAccountBalanceUseCase
 import com.maymoney.app.domain.usecase.GetAccountBalancesUseCase
 import com.maymoney.app.domain.usecase.GetAccountStatementUseCase
 import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
+import com.maymoney.app.domain.usecase.home.GetHomeCardsUseCase
 import com.maymoney.app.domain.usecase.GetMonthlyTotalsUseCase
 import com.maymoney.app.domain.usecase.GetPeriodTotalsUseCase
 import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
@@ -87,6 +89,12 @@ class AppContainer(context: Context) {
     // خانه (مرحلهٔ ۵ب): فقط پیش‌نمایش debug از آن استفاده می‌کند.
     val getHomeSummary: GetHomeSummaryUseCase by lazy {
         GetHomeSummaryUseCase(ledgerAccounts, getPeriodTotals, getAccountBalances, AccountExtraFields::isCashType)
+    }
+    val getHomeCards: GetHomeCardsUseCase by lazy {
+        GetHomeCardsUseCase(
+            transactionRepository, bankSmsRepository, installmentRepository,
+            HomeExtraFields::checkDateFallback, HomeExtraFields::isSmsRegistered,
+        )
     }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.

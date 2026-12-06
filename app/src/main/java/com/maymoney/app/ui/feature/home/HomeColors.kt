@@ -33,6 +33,29 @@ object HomeColors {
     val Sky400 = Color(0xFF00BCFF)
     val BalanceKind = Color(0xFF9AC8B6)
 
+    val Emerald300 = Color(0xFF5EE9B5)
+    val Rose300 = Color(0xFFFFA1AD)
+
+    // کارت‌های ثابت «چک‌ها»/«پیامبانک» (استایل اسکریپت 090، مقادیر computed).
+    val FixedCardStart = Color(0xFF14232B)
+    val FixedCardEnd = Color(0xFF101A21)
+    val FixedCardBorder = Color(0xFF2B414B)
+    val FixedCardHeaderLine = Color(0x2994A3B8)
+    val FixedCardTitle = Color(0xFFE2EDF1)
+    val FixedCardArrow = Color(0xFF91A8B3)
+    val FixedCardLabel = Color(0xFFB8C8CF)
+    val BadgeRoseBg = Color(0xFF7A3452)
+    val BadgeRoseText = Color(0xFFFFD9E5)
+    val BadgeAmberBg = Color(0xFF8B571B)
+    val BadgeAmberText = Color(0xFFFFE6B0)
+    val BadgeGreenBg = Color(0xFF176D59)
+    val BadgeGreenText = Color(0xFFC4F7E4)
+
+    // پوستهٔ ویجت‌ها (`Ji`) و نوار اشخاص.
+    val WidgetSurface = Color(0xFF181B20)
+    val WidgetIconBorder = Color(0xFF46515F)
+    val WidgetMenuButton = Color(0xFF2C323B)
+
     val HeroStart = Color(0xFF072428)
     val HeroMiddle = Color(0xFF092D34)
     val HeroEnd = Color(0xFF072126)

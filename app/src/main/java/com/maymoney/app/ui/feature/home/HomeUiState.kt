@@ -9,5 +9,9 @@ data class HomeUiState(
     val dateLabel: String = "",
     val hidden: Boolean = false,
     val hero: HomeHeroUi? = null,
+    /** کارت‌های ثابت و نوار اشخاص؛ تا پایان بارگذاری null. */
+    val cards: HomeCardsUi? = null,
+    /** ویجت‌های قابل‌تنظیم به ترتیب `hesabno:homeWidgets` (فعلاً فقط نوار اشخاص بومی رسم می‌شود). */
+    val widgets: List<HomeWidget> = emptyList(),
     val errorMessage: String? = null,
 )

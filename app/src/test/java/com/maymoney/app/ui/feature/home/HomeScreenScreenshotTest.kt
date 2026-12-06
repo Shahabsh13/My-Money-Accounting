@@ -37,6 +37,18 @@ class HomeScreenScreenshotTest {
             HomeSettings(currencyRaw = "rial"),
             hidden = false,
         ),
+        // همان سناریوی seed2 که در WebView «۱/۱/۱»، «۳/۲/۱» و طلب ۱۲ و بدهی ۳ میلیون نشان داد.
+        cards = HomeFormatter.cards(
+            com.maymoney.app.domain.model.HomeCards(
+                com.maymoney.app.domain.model.ChequeCounts(1, 1, 1),
+                com.maymoney.app.domain.model.SmsCounts(3, 2, 1),
+                12_000_000, 3_000_000, 0,
+            ),
+            com.maymoney.app.domain.model.ReceivablesPayables(12_000_000, 3_000_000),
+            HomeSettings(currencyRaw = "rial"),
+            hidden = false,
+        ),
+        widgets = HomeWidgetConfig.parse(null).visibleWidgets(),
     )
 
     @Test
@@ -46,6 +58,10 @@ class HomeScreenScreenshotTest {
         compose.onNodeWithText("درآمد این ماه").assertExists()
         compose.onNodeWithText("۲۵،۰۰۰،۰۰۰").assertExists()
         compose.onNodeWithText("یکشنبه ۱۵ آذر ۱۴۰۵").assertExists()
+        compose.onNodeWithText("چک سررسید نزدیک").assertExists()
+        compose.onNodeWithText("نیازمند ثبت").assertExists()
+        compose.onNodeWithText("طلب و بدهی اشخاص").assertExists()
+        compose.onNodeWithText("۱۲،۰۰۰،۰۰۰ ریال").assertExists()
         // captureToImage در Robolectric به PixelCopy وابسته است و منتظر می‌ماند؛ نمای ریشه مستقیم روی Canvas نرم‌افزاری رسم می‌شود.
         compose.waitForIdle()
         val root = compose.activity.window.decorView.rootView
@@ -54,6 +70,10 @@ class HomeScreenScreenshotTest {
         save("home-dark", bitmap)
         compose.onNodeWithText("دریافت").performClick()
         assertTrue(hiddenToggles == 0)
+        var opened: HomeAction? = null
+        compose.setContent { HomeScreen(state = state, onToggleHidden = {}, onAction = { opened = it }) }
+        compose.onNodeWithText("پیامبانک").performClick()
+        assertTrue(opened == HomeAction.PayamBank)
     }
 
     private fun save(name: String, bitmap: Bitmap) {

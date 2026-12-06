@@ -53,8 +53,9 @@ import com.maymoney.app.ui.theme.Vazirmatn
 import androidx.compose.material3.Text
 
 /**
- * صفحهٔ خانه (مرحلهٔ ۵ب-۱): سربرگ، خوشامد و تاریخ، کارت hero، سه دکمهٔ ثبت و نوار پایین؛ اندازه‌ها از
- * چیدمان واقعی WebView (CSS px = dp، rem = 15px). کارت‌های پایین‌تر در زیرمرحله‌های بعد اضافه می‌شوند.
+ * صفحهٔ خانه (مرحلهٔ ۵ب): سربرگ، خوشامد و تاریخ، کارت hero، سه دکمهٔ ثبت، کارت‌های ثابت چک/پیامبانک
+ * (۵ب-۲) و ویجت‌ها به ترتیب `hesabno:homeWidgets`، و نوار پایین؛ اندازه‌ها از چیدمان واقعی WebView
+ * (CSS px = dp، rem = 15px). ویجت‌های هنوز بومی‌نشده رسم نمی‌شوند.
  *
  * مثل WebView که textZoom ثابت دارد، اندازهٔ قلم با بزرگ‌نمایی متن سیستم تغییر نمی‌کند.
  */
@@ -85,6 +86,16 @@ fun HomeScreen(
                     GreetingRow(name = state.greetingName, dateLabel = state.dateLabel, onAction = onAction)
                     state.hero?.let { HeroCard(it, onAction) }
                     ActionButtons(onAction)
+                    state.cards?.let { cards ->
+                        FixedDashboardCards(cards, onAction)
+                        state.widgets.forEach { widget ->
+                            when (widget) {
+                                HomeWidget.ReceivablesPayables -> ReceivablesPayablesWidget(cards, onAction)
+                                // بقیهٔ ویجت‌ها در زیرمرحله‌های بعدی ۵ب بومی می‌شوند.
+                                else -> Unit
+                            }
+                        }
+                    }
                     state.errorMessage?.let { WebText(it, 11.25f, Color(0xFFFF637E)) }
                 }
             }
@@ -94,7 +105,7 @@ fun HomeScreen(
 }
 
 /** کارهایی که از خانه درخواست می‌شوند؛ تا بومی شدن صفحه‌های مقصد، میزبان تصمیم می‌گیرد چه کند. */
-enum class HomeAction { Income, Expense, Transfer, Calendar, Notifications, Theme, HeroIncome, HeroExpense, HeroBalance, TabTransactions, TabReports, TabMore }
+enum class HomeAction { Income, Expense, Transfer, Calendar, Notifications, Theme, HeroIncome, HeroExpense, HeroBalance, Checks, PayamBank, Accounts, TabTransactions, TabReports, TabMore }
 
 @Composable
 private fun HomeHeader(hidden: Boolean, onToggleHidden: () -> Unit, onAction: (HomeAction) -> Unit) {
@@ -204,7 +215,8 @@ private fun HeroCard(hero: HomeHeroUi, onAction: (HomeAction) -> Unit) {
             // bg-gradient-to-l: از راست (from) به چپ (to)
             .background(Brush.horizontalGradient(listOf(HomeColors.HeroEnd, HomeColors.HeroMiddle, HomeColors.HeroStart)))
             .border(BorderStroke(1.dp, HomeColors.Teal500.copy(alpha = 0.35f)), shape)
-            .padding(15.dp)
+            // padding در CSS داخل border است: ۱۵ + ۱.
+            .padding(16.dp)
             .height(IntrinsicSize.Min),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.375.dp),
@@ -319,7 +331,8 @@ private fun ActionButton(label: String, icon: Lucide, iconSize: Dp, color: Color
             .background(color.copy(alpha = 0.1f))
             .border(1.dp, color.copy(alpha = 0.25f), shape)
             .clickable(onClick = onClick)
-            .padding(11.25.dp),
+            // p-3 داخل border یک‌پیکسلی (۱۱٫۲۵ + ۱) تا ارتفاع ۸۶ مثل WebView شود.
+            .padding(12.25.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(5.625.dp),
     ) {

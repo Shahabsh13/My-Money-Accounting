@@ -76,6 +76,17 @@ class GetHomeSummaryUseCaseTest {
             }
             assertEquals("${case.name} bank", bank, home.bankBalance)
             assertEquals("${case.name} cash", cash, home.cashBalance)
+
+            // gk: سرفصل‌های person با active درست؛ مثبت طلب و منفی بدهی.
+            var receivables = 0L
+            var payables = 0L
+            case.accounts.forEachIndexed { i, account ->
+                if (account.group != "person" || account.active != true) return@forEachIndexed
+                val balance = balances[i].balance
+                if (balance > 0) receivables += balance else if (balance < 0) payables += -balance
+            }
+            assertEquals("${case.name} person receivables", receivables, home.personReceivables)
+            assertEquals("${case.name} person payables", payables, home.personPayables)
         }
     }
 

@@ -3,7 +3,9 @@ package com.maymoney.app.ui.feature.home
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.JalaliCalendar
 import com.maymoney.app.domain.JalaliDate
+import com.maymoney.app.domain.model.HomeCards
 import com.maymoney.app.domain.model.HomeSummary
+import com.maymoney.app.domain.model.ReceivablesPayables
 import com.maymoney.app.domain.model.UserProfile
 import kotlin.math.floor
 
@@ -82,6 +84,31 @@ object HomeFormatter {
             currencyLabel = currencyLabel(settings),
         )
     }
+
+    /** متن پنهان نوار اشخاص (`•••`). */
+    const val HIDDEN_PEOPLE = "•••"
+
+    /** `fa` اسکریپت 090: `Math.max(0, n)` با ارقام فارسی. */
+    fun count(value: Int): String = Numbers.toPersianDigits(maxOf(0, value).toString())
+
+    /**
+     * `Ze(value)` کامپوننت داشبورد (بدون ضریب ×۱۰ تومان، برخلاف hero) و سپس برچسب واحد اسکریپت 154.
+     * null یعنی NaN در JS که `F0` آن را «۰» می‌نویسد.
+     */
+    fun money(value: Long?, settings: HomeSettings): String =
+        Numbers.formatAmount(value?.toDouble(), settings.numberFormatRaw) + " " + currencyLabel(settings)
+
+    /** متن‌های کارت‌های ثابت و نوار اشخاص. */
+    fun cards(cards: HomeCards, people: ReceivablesPayables, settings: HomeSettings, hidden: Boolean) = HomeCardsUi(
+        checkNear = count(cards.cheques.near),
+        checkOutgoing = count(cards.cheques.outgoing),
+        checkReceived = count(cards.cheques.received),
+        smsInbox = count(cards.sms.inbox),
+        smsPending = count(cards.sms.pending),
+        smsRegistered = count(cards.sms.registered),
+        receivablesText = if (hidden) HIDDEN_PEOPLE else money(people.receivables, settings),
+        payablesText = if (hidden) HIDDEN_PEOPLE else money(people.payablesAndInstallments, settings),
+    )
 
     /** Math.round جاوااسکریپت (نیم به سمت +∞). */
     private fun jsRound(value: Double): Double = if (value.isNaN()) value else floor(value + 0.5)

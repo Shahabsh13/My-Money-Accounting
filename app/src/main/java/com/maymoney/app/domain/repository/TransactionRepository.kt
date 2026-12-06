@@ -6,4 +6,7 @@ import com.maymoney.app.domain.model.Transaction
 interface TransactionRepository : ListRepository<Transaction> {
     /** اسناد بین دو تاریخ شمسی `yyyy/MM/dd` (شامل دو سر)، به ترتیب اصلی. */
     suspend fun getBetweenDates(fromDate: String, toDate: String): List<Transaction>
+
+    /** اسنادی که شیء `check` دارند (هر روشی)، به ترتیب اصلی و با ردیف‌ها. */
+    suspend fun getWithEmbeddedCheck(): List<Transaction>
 }

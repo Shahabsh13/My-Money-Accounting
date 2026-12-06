@@ -30,8 +30,12 @@ class TransactionRepositoryImpl(
 
     override suspend fun count(): Int = dao.count()
 
-    override suspend fun getBetweenDates(fromDate: String, toDate: String): List<Transaction> {
-        val rows = dao.getBetweenDates(fromDate, toDate)
+    override suspend fun getBetweenDates(fromDate: String, toDate: String): List<Transaction> =
+        withLegsFor(dao.getBetweenDates(fromDate, toDate))
+
+    override suspend fun getWithEmbeddedCheck(): List<Transaction> = withLegsFor(dao.getWithEmbeddedCheck())
+
+    private suspend fun withLegsFor(rows: List<TransactionEntity>): List<Transaction> {
         val ids = rows.filter { it.compoundSourcesLegCount != null || it.compoundDestinationsLegCount != null }.map { it.rowId }
         val legs = ids.chunked(SQLITE_MAX_ARGS).flatMap { legDao.getForTransactions(it) }
         return withLegs(rows, legs)

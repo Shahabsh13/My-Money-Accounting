@@ -10,7 +10,8 @@ import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
  * - درآمد/هزینهٔ ماه: `splitTransaction` روی اسنادی که تاریخشان با `YYYY/MM` امروز شروع می‌شود؛
  * - درآمد/هزینهٔ امروز: اسنادی که تاریخشان دقیقاً امروز است؛
  * - مانده‌ی بانک: جمع مانده‌ی سرفصل‌های `group == "bank"` که `active !== false`؛
- * - مانده‌ی صندوق: جمع مانده‌ی سرفصل‌های `group == "cash"` یا `type == "cash"` که `active !== false`.
+ * - مانده‌ی صندوق: جمع مانده‌ی سرفصل‌های `group == "cash"` یا `type == "cash"` که `active !== false`؛
+ * - طلب/بدهی اشخاص (`gk`): مانده‌ی مثبت/منفی سرفصل‌های `group == "person"` که `active` درست است.
  *
  * فیلد `type` در مدل دامنه نیست (در extraJson می‌ماند)؛ تشخیصش با [isCashType] از لایهٔ data تزریق می‌شود.
  * همهٔ جمع‌ها در SQL انجام می‌شوند (همان use caseهای مرحلهٔ ۴)؛ هیچ‌وقت کل اسناد لود نمی‌شود.
@@ -37,8 +38,14 @@ class GetHomeSummaryUseCase(
         val balances = getAccountBalances()
         var bank = 0L
         var cash = 0L
+        var receivables = 0L
+        var payables = 0L
         list.forEachIndexed { index, account ->
             val balance = balances.getOrNull(index)?.balance ?: return@forEachIndexed
+            // gk: `group === "person" && active` (truthy، نه `!== false`).
+            if (account.group == "person" && account.active == true) {
+                if (balance > 0) receivables += balance else if (balance < 0) payables += -balance
+            }
             if (account.active == false) return@forEachIndexed
             if (account.group == "bank") bank += balance
             if (account.group == "cash" || isCashType(account)) cash += balance
@@ -50,6 +57,8 @@ class GetHomeSummaryUseCase(
             todayExpense = day.expense,
             bankBalance = bank,
             cashBalance = cash,
+            personReceivables = receivables,
+            personPayables = payables,
         )
     }
 

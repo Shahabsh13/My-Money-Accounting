@@ -1,7 +1,11 @@
 package com.maymoney.app.ui.feature.home
 
 import com.maymoney.app.domain.JalaliDate
+import com.maymoney.app.domain.model.ChequeCounts
+import com.maymoney.app.domain.model.HomeCards
 import com.maymoney.app.domain.model.HomeSummary
+import com.maymoney.app.domain.model.ReceivablesPayables
+import com.maymoney.app.domain.model.SmsCounts
 import com.maymoney.app.domain.model.UserProfile
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -68,5 +72,34 @@ class HomeFormatterTest {
         assertEquals(18.75f, HomeFormatter.balanceFontSize("۰", 393f), 0.001f)
         assertEquals(12.969f, HomeFormatter.balanceFontSize("۲۵،۰۰۰،۰۰۰", 393f), 0.01f) // ۱۰ نویسه
         assertEquals(8.7f, HomeFormatter.balanceFontSize("۱".repeat(19), 393f), 0.001f)
+    }
+
+    @Test
+    fun cardsTextMatchesTheWebViewDump() {
+        val cards = HomeCards(ChequeCounts(1, 12, 0), SmsCounts(3, 2, 1), 12_000_000, 3_000_000, 0)
+        val people = ReceivablesPayables(12_000_000, 3_000_000)
+        val ui = HomeFormatter.cards(cards, people, HomeSettings(currencyRaw = "rial"), hidden = false)
+        assertEquals("۱", ui.checkNear)
+        assertEquals("۱۲", ui.checkOutgoing)
+        assertEquals("۰", ui.checkReceived)
+        assertEquals("۳", ui.smsInbox)
+        assertEquals("۲", ui.smsPending)
+        assertEquals("۱", ui.smsRegistered)
+        assertEquals("۱۲،۰۰۰،۰۰۰ ریال", ui.receivablesText)
+        assertEquals("۳،۰۰۰،۰۰۰ ریال", ui.payablesText)
+
+        val hidden = HomeFormatter.cards(cards, people, HomeSettings(), hidden = true)
+        assertEquals("•••", hidden.receivablesText)
+        assertEquals("•••", hidden.payablesText)
+        assertEquals("۱۲", hidden.checkOutgoing)
+    }
+
+    @Test
+    fun peopleAmountsSkipTheTomanMultiplierAndNaNShowsZero() {
+        // Ze(value) برخلاف hero ضریب ×۱۰ ندارد؛ فقط برچسب واحد (اسکریپت 154) عوض می‌شود.
+        assertEquals("1,500 تومان", HomeFormatter.money(1_500, HomeSettings(currencyRaw = "toman", numberFormatRaw = "standard"))
+            .replace(Regex("[۰-۹]")) { (it.value[0] - '۰').toString() })
+        assertEquals("۰ ریال", HomeFormatter.money(null, HomeSettings()))
+        assertEquals("۰", HomeFormatter.count(-3))
     }
 }

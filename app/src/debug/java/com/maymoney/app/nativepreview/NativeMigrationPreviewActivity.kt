@@ -64,6 +64,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     storedValues = container.storedValueRepository,
                     userProfiles = container.userProfileRepository,
                     today = PersianToday::current,
+                    getHomeCards = container.getHomeCards,
                 )
             }
         }
