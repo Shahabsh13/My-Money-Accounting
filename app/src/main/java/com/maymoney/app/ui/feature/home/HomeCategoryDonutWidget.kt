@@ -66,10 +66,10 @@ internal fun CategoryDonutWidget(
                         modifier = Modifier
                             .size(30.dp)
                             .clip(RoundedCornerShape(11.25.dp))
-                            .background(HomeColors.Cyan500.copy(alpha = 0.15f))
-                            .border(1.dp, HomeColors.Cyan500.copy(alpha = 0.25f), RoundedCornerShape(11.25.dp)),
+                            .background(HomeColors.Cyan.soft(0.15f))
+                            .border(1.dp, HomeColors.Cyan.softBorder(0.25f), RoundedCornerShape(11.25.dp)),
                         contentAlignment = Alignment.Center,
-                    ) { LucideIcon(Lucide.ChartPie, 16.dp, HomeColors.Cyan300) }
+                    ) { LucideIcon(Lucide.ChartPie, 16.dp, HomeColors.Cyan.icon) }
                     WebText("نمودار دایره‌ای دسته‌ها", 13.125f, HomeColors.TextPrimary, FontWeight.Bold, lineHeight = 18.75f)
                 }
                 ChartPeriodTabs(ui.period, onPeriod, Modifier.align(Alignment.End), includeToday = true)
@@ -83,7 +83,7 @@ internal fun CategoryDonutWidget(
             ) {
                 ChartModeTabs(ui.expense, onMode, "توزیع هزینه‌ها", "توزیع درآمدها", horizontalPadding = 11.25.dp)
                 Column(horizontalAlignment = Alignment.End) {
-                    WebText("جمع کل", 10f, HomeColors.TextMuted, lineHeight = 15f)
+                    WebText("جمع کل", 10f, HomeColors.TextMuted, HomeColors.InheritedWeight, lineHeight = 15f)
                     WebText(ui.totalText, 11.25f, HomeColors.TextPrimary, FontWeight.Black, lineHeight = 15f, modifier = Modifier.padding(top = 3.5.dp, bottom = 4.dp))
                 }
             }
@@ -126,13 +126,14 @@ internal fun CategoryDonutWidget(
 
 @Composable
 private fun Donut(ui: CategoryDonutUi, modifier: Modifier) {
+    val trackColor = HomeColors.DonutTrack
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val unit = size.minDimension / 140f
             val radius = 52f * unit
             val topLeft = Offset(center.x - radius, center.y - radius)
             val arcSize = Size(radius * 2, radius * 2)
-            drawCircle(HomeColors.DonutTrack, radius, style = Stroke(width = 15f * unit))
+            drawCircle(trackColor, radius, style = Stroke(width = 15f * unit))
             ui.slices.forEachIndexed { index, slice ->
                 val width = (if (index == ui.selected) 19f else 15f) * unit
                 val sweep = slice.sweep
@@ -158,12 +159,12 @@ private fun Donut(ui: CategoryDonutUi, modifier: Modifier) {
             val selected = ui.selected?.let { ui.slices.getOrNull(it) }
             if (selected != null) {
                 WebText(selected.name, 10f, HomeColors.CategoryName, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 86.dp))
-                WebText(selected.percentText, 11.25f, HomeColors.Amber300, FontWeight.Black, lineHeight = 14.0625f, modifier = Modifier.padding(top = 1.875.dp))
+                WebText(selected.percentText, 11.25f, HomeColors.DonutSelectedPercent, FontWeight.Black, lineHeight = 14.0625f, modifier = Modifier.padding(top = 1.875.dp))
                 WebText(selected.centerAmountText, 9f, HomeColors.TextMuted, lineHeight = 13.5f, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 1.875.dp).widthIn(max = 86.dp))
             } else {
                 WebText(ui.centerLabel, 9f, HomeColors.TextMuted, FontWeight.Medium, lineHeight = 13.5f)
                 WebText(ui.centerAmount, 10f, HomeColors.TextPrimary, FontWeight.Black, lineHeight = 12.5f, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 1.875.dp).widthIn(max = 86.dp))
-                WebText(ui.centerCount, 8f, HomeColors.TextFaint, FontWeight.Bold, lineHeight = 12f, modifier = Modifier.padding(top = 1.875.dp))
+                WebText(ui.centerCount, 8f, HomeColors.DonutCount, FontWeight.Bold, lineHeight = 12f, modifier = Modifier.padding(top = 1.875.dp))
             }
         }
     }
@@ -177,7 +178,7 @@ private fun SliceRow(slice: DonutSliceUi, selected: Boolean, onClick: () -> Unit
             .fillMaxWidth()
             .height(26.25.dp)
             .clip(shape)
-            .background(if (selected) HomeColors.WidgetMenuButton else HomeColors.DonutRow)
+            .background(if (selected) HomeColors.DonutSelectedRow else HomeColors.DonutRow)
             .then(if (selected) Modifier.border(1.dp, HomeColors.Border, shape) else Modifier)
             .clickable(onClick = onClick)
             .padding(horizontal = 5.625.dp),
@@ -209,7 +210,7 @@ private fun SliceRow(slice: DonutSliceUi, selected: Boolean, onClick: () -> Unit
             WebText(slice.name, 11f, HomeColors.CategoryName, FontWeight.Medium, lineHeight = 14.6667f, overflow = TextOverflow.Ellipsis)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
-            WebText(slice.amountText, 10f, HomeColors.TextMuted, lineHeight = 13.3333f)
+            WebText(slice.amountText, 10f, HomeColors.TextMuted, HomeColors.InheritedWeight, lineHeight = 13.3333f)
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(3.75.dp))

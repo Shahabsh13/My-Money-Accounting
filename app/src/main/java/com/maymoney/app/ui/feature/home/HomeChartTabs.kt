@@ -38,7 +38,7 @@ internal fun ChartPeriodTabs(selected: CategoryPeriod, onPeriod: (CategoryPeriod
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(7.5.dp))
-                    .then(if (active) Modifier.background(HomeColors.Purple600) else Modifier)
+                    .then(if (active) Modifier.background(HomeColors.TabActive) else Modifier)
                     .clickable { onPeriod(period) }
                     .padding(horizontal = 7.5.dp, vertical = 1.875.dp),
             ) {
@@ -62,25 +62,28 @@ internal fun ChartModeTabs(expense: Boolean, onMode: (Boolean) -> Unit, expenseL
             .padding(2.875.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ModeTab(expenseLabel, HomeColors.Rose500, HomeColors.Rose300, expense, horizontalPadding) { onMode(true) }
-        ModeTab(incomeLabel, HomeColors.Emerald500, HomeColors.Emerald300, !expense, horizontalPadding) { onMode(false) }
+        ModeTab(expenseLabel, HomeColors.Rose, expense, horizontalPadding) { onMode(true) }
+        ModeTab(incomeLabel, HomeColors.Emerald, !expense, horizontalPadding) { onMode(false) }
     }
 }
 
 @Composable
-private fun ModeTab(label: String, base: Color, activeText: Color, active: Boolean, horizontalPadding: Dp, onClick: () -> Unit) {
+private fun ModeTab(label: String, tone: HomeTone, active: Boolean, horizontalPadding: Dp, onClick: () -> Unit) {
     val shape = RoundedCornerShape(7.5.dp)
     Row(
         modifier = Modifier
             .clip(shape)
-            .then(if (active) Modifier.background(base.copy(alpha = 0.2f)).border(1.dp, base.copy(alpha = 0.3f), shape) else Modifier)
+            .then(if (active) Modifier.background(tone.soft(0.2f)).border(1.dp, tone.softBorder(0.3f), shape) else Modifier)
             .clickable(onClick = onClick)
             .padding(horizontal = if (active) horizontalPadding + 1.dp else horizontalPadding, vertical = if (active) 4.75.dp else 3.75.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.625.dp),
     ) {
-        Box(Modifier.size(7.5.dp).clip(RoundedCornerShape(50)).background(base))
-        WebText(label, 11.25f, if (active) activeText else HomeColors.TextMuted, if (active) FontWeight.Black else FontWeight.Bold, lineHeight = 15f)
+        Box(Modifier.size(7.5.dp).clip(RoundedCornerShape(50)).background(tone.solid))
+        WebText(
+            label, 11.25f, if (active) tone.text else HomeColors.ModeTabInactiveText,
+            if (active) HomeColors.ModeTabActiveWeight else HomeColors.ModeTabInactiveWeight, lineHeight = 15f,
+        )
     }
 }
 

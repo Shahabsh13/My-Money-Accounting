@@ -42,11 +42,11 @@ internal fun LoansWidget(ui: LoansUi, onAction: (HomeAction) -> Unit) {
     WidgetCard(
         title = "کارت اقساط و وام‌های بانکی",
         icon = Lucide.CreditCard,
-        iconTint = HomeColors.Purple400,
+        iconTint = HomeColors.Purple.icon,
         onHeaderClick = open,
         badge = ui.badgeText,
         badgeStyle = if (ui.hasLoans) WidgetBadgeStyle.Purple else WidgetBadgeStyle.Muted,
-        action = WidgetHeaderAction("مشاهده وام‌ها", HomeColors.Purple300, HomeColors.Purple500.copy(alpha = 0.2f), open),
+        action = WidgetHeaderAction("مشاهده وام‌ها", HomeColors.Purple.text, HomeColors.Purple.soft(0.2f), onClick = open),
         compact = true,
         iconContent = { LoanLogo(Modifier.size(20.dp)) },
     ) {
@@ -67,12 +67,12 @@ internal fun LoansWidget(ui: LoansUi, onAction: (HomeAction) -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(9.375.dp),
             ) {
-                IconBox(30.dp, HomeColors.White, HomeColors.LoanLogoBorder) { LoanLogo(Modifier.size(22.dp)) }
+                IconBox(30.dp, HomeColors.LoanIconBg, HomeColors.LoanIconBorder) { LoanLogo(Modifier.size(22.dp)) }
                 Column {
                     WebText(ui.titleText, 11.25f, HomeColors.TextPrimary, FontWeight.Bold, lineHeight = 15f)
                     Row(modifier = Modifier.padding(top = 1.875.dp), verticalAlignment = Alignment.CenterVertically) {
                         WebText("مانده کل بدهی: ", 11f, HomeColors.TextMuted, lineHeight = 14.6667f)
-                        WebText(ui.remainingText, 11f, HomeColors.Purple300, FontWeight.Bold, lineHeight = 14.6667f)
+                        WebText(ui.remainingText, 11f, HomeColors.Purple.amount, FontWeight.Bold, lineHeight = 14.6667f)
                     }
                 }
             }
@@ -87,7 +87,7 @@ internal fun BanksWidget(rows: List<BankRowUi>, onAction: (HomeAction) -> Unit) 
     WidgetCard(
         title = "حساب‌های بانکی",
         icon = Lucide.Landmark,
-        iconTint = HomeColors.Sky400,
+        iconTint = HomeColors.Sky.icon,
         onHeaderClick = null,
         badge = rows.takeIf { it.isNotEmpty() }?.let { HomeFormatter.count(it.size) + " بانک" },
     ) {
@@ -101,7 +101,7 @@ internal fun BanksWidget(rows: List<BankRowUi>, onAction: (HomeAction) -> Unit) 
                     .border(1.dp, HomeColors.Border, shape)
                     .padding(vertical = 23.5.dp),
                 contentAlignment = Alignment.Center,
-            ) { WebText("حساب بانکی فعالی ثبت نشده است.", 11.25f, HomeColors.TextMuted, lineHeight = 15f) }
+            ) { WebText("حساب بانکی فعالی ثبت نشده است.", 11.25f, HomeColors.EmptyStrongText, HomeColors.InheritedWeight, lineHeight = 15f) }
         } else {
             Column(
                 modifier = Modifier
@@ -112,7 +112,7 @@ internal fun BanksWidget(rows: List<BankRowUi>, onAction: (HomeAction) -> Unit) 
                     .padding(1.dp),
             ) {
                 rows.forEachIndexed { index, row ->
-                    if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.BankDivider))
+                    if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.ListDivider))
                     BankRow(row) { onAction(HomeAction.BankStatement) }
                 }
             }
@@ -125,7 +125,7 @@ private fun BankRow(row: BankRowUi, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(HomeColors.DonutRow)
+            .background(HomeColors.ListRowBackground)
             .clickable(onClick = onClick)
             .padding(13.125.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -144,14 +144,14 @@ private fun BankRow(row: BankRowUi, onClick: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(3.75.dp),
                 ) {
-                    WebText("صورتحساب تفصیلی", 10f, HomeColors.TextMuted, lineHeight = 15f)
+                    WebText("صورتحساب تفصیلی", 10f, HomeColors.TextMuted, HomeColors.InheritedWeight, lineHeight = 15f)
                     LucideIcon(Lucide.ChevronLeft, 11.dp, HomeColors.TextFaint)
                 }
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
-            WebText(row.amountText, 11.25f, if (row.negative) HomeColors.Rose400 else HomeColors.Emerald400, FontWeight.Black, lineHeight = 15f)
-            LucideIcon(Lucide.ChevronLeft, 16.dp, HomeColors.TextFaint)
+            WebText(row.amountText, 11.25f, if (row.negative) HomeColors.Rose.amount else HomeColors.Emerald.amount, FontWeight.Black, lineHeight = 15f)
+            LucideIcon(Lucide.ChevronLeft, 16.dp, HomeColors.RowChevron)
         }
     }
 }
@@ -176,9 +176,10 @@ private fun BankLogo(row: BankRowUi) {
             Image(bitmap, contentDescription = row.name, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(1.875.dp))
         } else {
             val path = remember { PathParser().parsePathString(DEFAULT_BANK_ICON).toPath() }
+            val iconColor = HomeColors.BankDefaultIcon
             Canvas(Modifier.fillMaxSize().padding(3.75.dp)) {
                 val factor = size.minDimension / 48f
-                scale(factor, factor, pivot = androidx.compose.ui.geometry.Offset.Zero) { drawPath(path, HomeColors.BankDefaultIcon) }
+                scale(factor, factor, pivot = androidx.compose.ui.geometry.Offset.Zero) { drawPath(path, iconColor) }
             }
         }
     }

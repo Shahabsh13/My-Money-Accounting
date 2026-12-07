@@ -156,6 +156,8 @@ class HomeScreenScreenshotTest {
         val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
         compose.runOnUiThread { root.draw(Canvas(bitmap)) }
         save("home-dark", bitmap)
+        // زمینهٔ main در حاشیهٔ چپ (x=۳dp، y=۲۰۰dp) همان #0B111A صفحهٔ WebView تیره است.
+        assertPixel(bitmap, 3f, 200f, 0xFF0B111A.toInt())
         compose.onNodeWithText("دریافت").performClick()
         assertTrue(hiddenToggles == 0)
         compose.onAllNodesWithText("پیامبانک").onFirst().performClick()
@@ -189,6 +191,41 @@ class HomeScreenScreenshotTest {
         assertTrue(opened == HomeAction.AllTransactions)
         compose.onNodeWithText("برگشت تاکسی").performSemanticsAction(SemanticsActions.OnClick)
         assertTrue(openedTransaction == 501)
+    }
+
+    /**
+     * تم روشن (۵ب-۵): همان داده با `hesabno:theme` = "light". رنگ‌ها از computed صفحهٔ WebView روشن (seed8/seed9)؛
+     * تصویر `home-light.png` کنار `home-dark.png` منتشر می‌شود.
+     */
+    @Test
+    fun homeLightMatchesTheWebViewReference() {
+        var opened: HomeAction? = null
+        compose.setContent {
+            HomeScreen(state = state.copy(themeRaw = "light"), onToggleHidden = {}, onAction = { opened = it })
+        }
+        compose.onNodeWithText("درآمد این ماه").assertExists()
+        compose.onNodeWithText("طلب و بدهی اشخاص").assertExists()
+        compose.onNodeWithText("هزینه‌های امروز").assertExists()
+        compose.onNodeWithText("نمودار افقی سرفصل‌ها").assertExists()
+        compose.waitForIdle()
+        val root = compose.activity.window.decorView.rootView
+        val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+        compose.runOnUiThread { root.draw(Canvas(bitmap)) }
+        save("home-light", bitmap)
+        // زمینهٔ main روشن WebView (#DFE8EE) به‌جای #0B111A.
+        assertPixel(bitmap, 3f, 200f, 0xFFDFE8EE.toInt())
+        // تم فقط ظاهر را عوض می‌کند؛ رفتار دکمه‌ها همان است.
+        compose.onAllNodesWithText("پیامبانک").onFirst().performClick()
+        assertTrue(opened == HomeAction.PayamBank)
+        compose.onNodeWithText("مشاهده همه").performSemanticsAction(SemanticsActions.OnClick)
+        assertTrue(opened == HomeAction.AllTransactions)
+    }
+
+    private fun assertPixel(bitmap: Bitmap, xDp: Float, yDp: Float, expected: Int) {
+        val density = compose.activity.resources.displayMetrics.density
+        val actual = bitmap.getPixel((xDp * density).toInt(), (yDp * density).toInt())
+        val close = listOf(16, 8, 0).all { shift -> kotlin.math.abs(((actual shr shift) and 0xFF) - ((expected shr shift) and 0xFF)) <= 2 }
+        assertTrue("pixel ${Integer.toHexString(actual)} != ${Integer.toHexString(expected)}", close)
     }
 
     private fun save(name: String, bitmap: Bitmap) {

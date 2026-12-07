@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -61,11 +62,13 @@ internal fun FixedDashboardCards(cards: HomeCardsUi, onAction: (HomeAction) -> U
     }
 }
 
-private val badgeColors = listOf(
-    HomeColors.BadgeRoseBg to HomeColors.BadgeRoseText,
-    HomeColors.BadgeAmberBg to HomeColors.BadgeAmberText,
-    HomeColors.BadgeGreenBg to HomeColors.BadgeGreenText,
-)
+@Composable
+@ReadOnlyComposable
+private fun badgeColors(index: Int): Pair<Color, Color> = when (index) {
+    0 -> HomeColors.BadgeRoseBg to HomeColors.BadgeRoseText
+    1 -> HomeColors.BadgeAmberBg to HomeColors.BadgeAmberText
+    else -> HomeColors.BadgeGreenBg to HomeColors.BadgeGreenText
+}
 
 @Composable
 private fun FixedCard(title: String, rows: List<Pair<String, String>>, modifier: Modifier, onClick: () -> Unit) {
@@ -83,18 +86,18 @@ private fun FixedCard(title: String, rows: List<Pair<String, String>>, modifier:
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            WebText(title, 12.3f, HomeColors.FixedCardTitle, FontWeight.Black, lineHeight = 18.45f)
-            WebText("‹", 18.75f, HomeColors.FixedCardArrow, FontWeight.Black, lineHeight = 18.75f)
+            WebText(title, 12.3f, HomeColors.FixedCardTitle, HomeColors.FixedCardTitleWeight, lineHeight = 18.45f)
+            WebText("‹", 18.75f, HomeColors.FixedCardArrow, HomeColors.FixedCardTitleWeight, lineHeight = 18.75f)
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.FixedCardHeaderLine))
         rows.forEachIndexed { index, (label, count) ->
-            val (badgeBg, badgeText) = badgeColors[index]
+            val (badgeBg, badgeText) = badgeColors(index)
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 9.3.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.25.dp),
             ) {
-                WebText(label, 10.8f, HomeColors.FixedCardLabel, FontWeight.Bold, lineHeight = 16.2f, modifier = Modifier.weight(1f))
+                WebText(label, 10.8f, HomeColors.FixedCardLabel, HomeColors.FixedCardLabelWeight, lineHeight = 16.2f, modifier = Modifier.weight(1f))
                 Box(
                     modifier = Modifier
                         .defaultMinSize(minWidth = 23.25.dp)
@@ -103,7 +106,7 @@ private fun FixedCard(title: String, rows: List<Pair<String, String>>, modifier:
                         .background(badgeBg)
                         .padding(horizontal = 5.25.dp),
                     contentAlignment = Alignment.Center,
-                ) { WebText(count, 10.8f, badgeText, FontWeight.Black, lineHeight = 16.2f) }
+                ) { WebText(count, 10.8f, badgeText, HomeColors.FixedCardTitleWeight, lineHeight = 16.2f) }
             }
         }
     }
@@ -174,10 +177,10 @@ internal fun WidgetCard(
                                 modifier = Modifier
                                     .then(if (compact) Modifier else Modifier.align(Alignment.CenterVertically))
                                     .clip(RoundedCornerShape(50))
-                                    .background(badgeStyle.background)
+                                    .background(badgeStyle.background())
                                     .padding(horizontal = 5.625.dp),
                             ) {
-                                WebText(badge, 10f, badgeStyle.text, if (badgeStyle.bold) FontWeight.Bold else FontWeight.Normal, lineHeight = 15f)
+                                WebText(badge, 10f, badgeStyle.text(), if (badgeStyle.bold) FontWeight.Bold else FontWeight.Normal, lineHeight = 15f)
                             }
                         }
                     }
@@ -206,7 +209,7 @@ private fun WidgetActionButton(action: WidgetHeaderAction, compact: Boolean) {
     Row(
         modifier = Modifier
             .clip(shape)
-            .background(action.background ?: HomeColors.WidgetMenuButton)
+            .background(action.background ?: HomeColors.WidgetActionBg)
             .then(if (action.background == null) Modifier.border(1.dp, HomeColors.WidgetActionBorder, shape) else Modifier)
             .clickable(onClick = action.onClick)
             .padding(
@@ -216,11 +219,14 @@ private fun WidgetActionButton(action: WidgetHeaderAction, compact: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 1.875.dp),
     ) {
+        // دکمهٔ خاکستری: برچسب در span بی‌کلاس است (تم روشن ۵۰۰ و رنگ اصلاح‌شدهٔ کنتراست)؛ دکمهٔ رنگی وزن خودش را دارد.
+        val labelWeight = if (action.background == null) HomeColors.WidgetActionWeight else FontWeight.Bold
+        val labelColor = action.labelColor ?: action.color
         if (compact) {
-            WebText(action.label, 10f, action.color, FontWeight.Bold, lineHeight = 12.5f)
+            WebText(action.label, 10f, labelColor, labelWeight, lineHeight = 12.5f)
             if (action.background == null) LucideIcon(Lucide.ChevronLeft, 11.dp, action.color)
         } else {
-            WebText(action.label, 11.25f, action.color, FontWeight.Bold, lineHeight = 15f)
+            WebText(action.label, 11.25f, labelColor, labelWeight, lineHeight = 15f)
             LucideIcon(Lucide.ChevronLeft, 13.dp, action.color)
         }
     }
@@ -230,7 +236,7 @@ private fun WidgetActionButton(action: WidgetHeaderAction, compact: Boolean) {
 @Composable
 internal fun ReceivablesPayablesWidget(cards: HomeCardsUi, onAction: (HomeAction) -> Unit) {
     val open = { onAction(HomeAction.Accounts) }
-    WidgetCard(title = "طلب و بدهی اشخاص", icon = Lucide.Users, iconTint = HomeColors.Emerald400, onHeaderClick = open) {
+    WidgetCard(title = "طلب و بدهی اشخاص", icon = Lucide.Users, iconTint = HomeColors.EmeraldStrong, onHeaderClick = open) {
         val shape = RoundedCornerShape(15.dp)
         Row(
             modifier = Modifier
@@ -243,22 +249,22 @@ internal fun ReceivablesPayablesWidget(cards: HomeCardsUi, onAction: (HomeAction
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            PeopleAmount(Lucide.Users, HomeColors.Emerald500, HomeColors.Emerald400, "طلب از اشخاص", cards.receivablesText, HomeColors.Emerald300,
+            PeopleAmount(Lucide.Users, HomeColors.Emerald, "طلب از اشخاص", cards.receivablesText, HomeColors.PeopleReceivable,
                 Modifier.weight(1f, fill = false))
-            Box(Modifier.padding(horizontal = 7.5.dp).width(1.dp).height(22.5.dp).background(HomeColors.WidgetMenuButton))
-            PeopleAmount(Lucide.CreditCard, HomeColors.Rose500, HomeColors.Rose400, "بدهی و اقساط", cards.payablesText, HomeColors.Rose300,
+            Box(Modifier.padding(horizontal = 7.5.dp).width(1.dp).height(22.5.dp).background(HomeColors.PeopleDivider))
+            PeopleAmount(Lucide.CreditCard, HomeColors.Rose, "بدهی و اقساط", cards.payablesText, HomeColors.PeoplePayable,
                 Modifier.weight(1f, fill = false))
-            LucideIcon(Lucide.ChevronLeft, 16.dp, HomeColors.TextFaint, modifier = Modifier.padding(start = 3.75.dp))
+            LucideIcon(Lucide.ChevronLeft, 16.dp, HomeColors.RowChevron, modifier = Modifier.padding(start = 3.75.dp))
         }
     }
 }
 
 @Composable
-private fun PeopleAmount(icon: Lucide, base: Color, tint: Color, label: String, value: String, valueColor: Color, modifier: Modifier) {
+private fun PeopleAmount(icon: Lucide, tone: HomeTone, label: String, value: String, valueColor: Color, modifier: Modifier) {
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
-        IconBox(30.dp, base.copy(alpha = 0.15f), null) { LucideIcon(icon, 16.dp, tint) }
+        IconBox(30.dp, tone.soft(0.15f), null) { LucideIcon(icon, 16.dp, tone.icon) }
         Column {
-            WebText(label, 10f, HomeColors.TextMuted, lineHeight = 13.33f)
+            WebText(label, 10f, HomeColors.TextMuted, HomeColors.InheritedWeight, lineHeight = 13.33f)
             WebText(value, 11.25f, valueColor, FontWeight.Bold, lineHeight = 15f)
         }
     }

@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,9 +47,11 @@ internal fun RecentTransactionsWidget(rows: List<RecentRowUi>, onAction: (HomeAc
     WidgetCard(
         title = "آخرین تراکنش‌ها",
         icon = Lucide.ArrowLeftRight,
-        iconTint = HomeColors.Emerald400,
+        iconTint = HomeColors.EmeraldStrong,
         onHeaderClick = null,
-        action = WidgetHeaderAction("مشاهده همه", HomeColors.Emerald400) { onAction(HomeAction.AllTransactions) },
+        action = WidgetHeaderAction("مشاهده همه", HomeColors.EmeraldStrong, labelColor = HomeColors.RecentActionLabel) {
+            onAction(HomeAction.AllTransactions)
+        },
     ) {
         val shape = RoundedCornerShape(15.dp)
         Column(
@@ -68,7 +71,7 @@ internal fun RecentTransactionsWidget(rows: List<RecentRowUi>, onAction: (HomeAc
                 )
             } else {
                 rows.forEachIndexed { index, row ->
-                    if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.BankDivider))
+                    if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.ListDivider))
                     RecentRow(row) { onOpenTransaction(row.position) }
                 }
             }
@@ -76,11 +79,13 @@ internal fun RecentTransactionsWidget(rows: List<RecentRowUi>, onAction: (HomeAc
     }
 }
 
+@Composable
+@ReadOnlyComposable
 private fun kindColor(kind: RecentKind): Color = when (kind) {
-    RecentKind.Income -> HomeColors.Emerald400
-    RecentKind.Expense -> HomeColors.Rose400
-    RecentKind.Transfer -> HomeColors.Sky400
-    RecentKind.Reversal -> HomeColors.Amber
+    RecentKind.Income -> HomeColors.Emerald.amount
+    RecentKind.Expense -> HomeColors.Rose.amount
+    RecentKind.Transfer -> HomeColors.Sky.amount
+    RecentKind.Reversal -> HomeColors.Amber.amount
     RecentKind.Other -> HomeColors.TextMuted
 }
 
@@ -90,6 +95,7 @@ private fun RecentRow(row: RecentRowUi, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .background(HomeColors.ListRowBackground)
             .clickable(onClick = onClick)
             .padding(13.125.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -110,14 +116,14 @@ private fun RecentRow(row: RecentRowUi, onClick: () -> Unit) {
                     )
                 }
                 row.reversalNumber?.let { number ->
-                    RowBadge(HomeColors.Amber500, HomeColors.Amber300, Lucide.RotateCcw, "عطف به #", number, Modifier.align(Alignment.CenterVertically))
+                    RowBadge(HomeColors.Amber, Lucide.RotateCcw, "عطف به #", number, Modifier.align(Alignment.CenterVertically))
                 }
                 if (row.corrected) {
-                    RowBadge(HomeColors.Rose500, HomeColors.Rose300, Lucide.CircleAlert, "اصلاح‌شده", null, Modifier.align(Alignment.CenterVertically))
+                    RowBadge(HomeColors.Rose, Lucide.CircleAlert, "اصلاح‌شده", null, Modifier.align(Alignment.CenterVertically))
                 }
             }
             WebText(
-                row.account, 10f, HomeColors.TextMuted, lineHeight = 15f,
+                row.account, 10f, HomeColors.TextMuted, HomeColors.InheritedWeight, lineHeight = 15f,
                 modifier = Modifier.padding(top = 3.75.dp), overflow = TextOverflow.Ellipsis,
             )
         }
@@ -154,7 +160,7 @@ private fun RecentIconBox(icon: RecentIcon) {
                         .size(28.dp)
                         .clip(markShape)
                         .background(HomeColors.BankMarkBg)
-                        .border(1.dp, HomeColors.LoanLogoBorder, markShape)
+                        .border(1.dp, HomeColors.BankMarkBorder, markShape)
                         .padding(2.dp),
                 ) {
                     if (bitmap != null) Image(bitmap, icon.shortName, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)

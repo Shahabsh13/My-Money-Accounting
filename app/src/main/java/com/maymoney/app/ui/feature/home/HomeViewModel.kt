@@ -86,6 +86,7 @@ class HomeViewModel(
                     numberFormatRaw = raw(HomeSettings.KEY_NUM_FORMAT) ?: raw(HomeSettings.KEY_NUMBER_FORMAT),
                     includeCashRaw = raw(HomeSettings.KEY_INCLUDE_CASH),
                     dashboardPeriodRaw = raw(HomeSettings.KEY_DASHBOARD_PERIOD),
+                    themeRaw = raw(HomeSettings.KEY_THEME),
                 )
                 val profile = userProfiles.get()
                 widgetConfig = HomeWidgetConfig.parse(raw(HomeWidgetConfig.KEY))
@@ -108,6 +109,7 @@ class HomeViewModel(
                 todayItems = loadedToday
                 _state.update {
                     it.copy(
+                        themeRaw = settings.themeRaw,
                         greetingName = HomeFormatter.greetingName(profile),
                         dateLabel = HomeFormatter.dateLabel(date),
                         hero = HomeFormatter.hero(loaded, settings, it.hidden),

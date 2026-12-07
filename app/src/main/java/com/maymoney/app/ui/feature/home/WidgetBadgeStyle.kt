@@ -1,13 +1,32 @@
 package com.maymoney.app.ui.feature.home
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 
-/** رنگ و وزن نشان کنار عنوان ویجت. */
-enum class WidgetBadgeStyle(val background: Color, val text: Color, val bold: Boolean) {
+/** رنگ و وزن نشان کنار عنوان ویجت؛ رنگ‌ها از پالت تم فعلی خوانده می‌شوند. */
+enum class WidgetBadgeStyle(val bold: Boolean) {
     /** `bg-stone-900 text-stone-400` (میانبرها، دوره‌ای، بانک‌ها). */
-    Plain(HomeColors.WidgetSurface, HomeColors.TextMuted, false),
+    Plain(false),
     /** `bg-purple-500/20 text-purple-300 font-bold` («N وام فعال»). */
-    Purple(HomeColors.Purple500.copy(alpha = 0.2f), HomeColors.Purple300, true),
+    Purple(true),
     /** `bg-stone-700/60 text-stone-400 font-bold` («بدون وام»). */
-    Muted(HomeColors.Stone700a60, HomeColors.TextMuted, true),
+    Muted(true);
+
+    /** زمینهٔ نشان در تم فعلی. */
+    @Composable
+    @ReadOnlyComposable
+    fun background(): Color = when (this) {
+        Plain -> HomeColors.BadgePlainBg
+        Purple -> HomeColors.Purple.soft(0.2f)
+        Muted -> HomeColors.BadgeMutedBg
+    }
+
+    /** رنگ متن نشان در تم فعلی. */
+    @Composable
+    @ReadOnlyComposable
+    fun text(): Color = when (this) {
+        Plain, Muted -> HomeColors.TextMuted
+        Purple -> HomeColors.Purple.text
+    }
 }

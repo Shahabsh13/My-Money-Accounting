@@ -55,9 +55,7 @@ internal fun TodayTransactionsWidget(today: HomeTodayUi, onOpenTransaction: (Int
 
 @Composable
 private fun TodaySection(title: String, emptyText: String, section: TodaySectionUi, expense: Boolean, onOpen: (Int) -> Unit) {
-    val base = if (expense) HomeColors.Rose500 else HomeColors.Emerald500
-    val tint = if (expense) HomeColors.Rose400 else HomeColors.Emerald400
-    val light = if (expense) HomeColors.Rose300 else HomeColors.Emerald300
+    val tone = if (expense) HomeColors.Rose else HomeColors.Emerald
     val icon = if (expense) Lucide.ArrowUpLeft else Lucide.ArrowDownRight
     val shape = RoundedCornerShape(22.5.dp)
     Box(
@@ -77,20 +75,20 @@ private fun TodaySection(title: String, emptyText: String, section: TodaySection
                     modifier = Modifier
                         .size(30.dp)
                         .clip(RoundedCornerShape(11.25.dp))
-                        .background(base.copy(alpha = 0.15f))
-                        .border(1.dp, base.copy(alpha = 0.25f), RoundedCornerShape(11.25.dp)),
+                        .background(tone.soft(0.15f))
+                        .border(1.dp, tone.softBorder(0.25f), RoundedCornerShape(11.25.dp)),
                     contentAlignment = Alignment.Center,
-                ) { LucideIcon(icon, 16.dp, tint) }
+                ) { LucideIcon(icon, 16.dp, tone.icon) }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
                     WebText(title, 13.125f, HomeColors.TextPrimary, FontWeight.Bold, lineHeight = 18.75f)
-                    section.badge?.let { CountBadge(it, base, light) }
+                    section.badge?.let { CountBadge(it, tone) }
                 }
             }
             Box(Modifier.height(11.25.dp))
             when (section.empty) {
                 TodayEmpty.Compact -> EmptyBox(emptyText, RoundedCornerShape(14.dp), horizontal = 13f, vertical = 10f)
                 TodayEmpty.Filtered -> EmptyBox(emptyText, RoundedCornerShape(15.dp), horizontal = 16f, vertical = 16f)
-                null -> RowsList(section.rows, expense, base, tint, onOpen)
+                null -> RowsList(section.rows, expense, tone, onOpen)
             }
         }
         Box(
@@ -106,16 +104,16 @@ private fun TodaySection(title: String, emptyText: String, section: TodaySection
 }
 
 @Composable
-private fun CountBadge(text: String, base: Color, color: Color) {
+private fun CountBadge(text: String, tone: HomeTone) {
     val shape = RoundedCornerShape(50)
     Box(
         modifier = Modifier
             .clip(shape)
-            .background(base.copy(alpha = 0.15f))
-            .border(1.dp, base.copy(alpha = 0.25f), shape)
+            .background(tone.soft(0.15f))
+            .border(1.dp, tone.softBorder(0.25f), shape)
             .padding(horizontal = 6.625.dp, vertical = 1.dp),
         contentAlignment = Alignment.Center,
-    ) { WebText(text, 10f, color, FontWeight.Bold, lineHeight = 14.2857f) }
+    ) { WebText(text, 10f, tone.text, FontWeight.Bold, lineHeight = 14.2857f) }
 }
 
 @Composable
@@ -128,11 +126,11 @@ private fun EmptyBox(text: String, shape: RoundedCornerShape, horizontal: Float,
             .border(1.dp, HomeColors.Border, shape)
             .padding(horizontal = horizontal.dp, vertical = vertical.dp),
         contentAlignment = Alignment.Center,
-    ) { WebText(text, 11.25f, HomeColors.TextMuted, lineHeight = 15f) }
+    ) { WebText(text, 11.25f, HomeColors.TodayEmptyText, HomeColors.InheritedWeight, lineHeight = 15f) }
 }
 
 @Composable
-private fun RowsList(rows: List<TodayRowUi>, expense: Boolean, base: Color, tint: Color, onOpen: (Int) -> Unit) {
+private fun RowsList(rows: List<TodayRowUi>, expense: Boolean, tone: HomeTone, onOpen: (Int) -> Unit) {
     val shape = RoundedCornerShape(14.dp)
     Column(
         modifier = Modifier
@@ -142,14 +140,14 @@ private fun RowsList(rows: List<TodayRowUi>, expense: Boolean, base: Color, tint
             .border(1.dp, HomeColors.Border, shape)
             .padding(1.dp),
     ) {
-        rows.forEach { row -> TodayRow(row, expense, base, tint, onOpen) }
+        rows.forEach { row -> TodayRow(row, expense, tone, onOpen) }
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TodayRow(row: TodayRowUi, expense: Boolean, base: Color, tint: Color, onOpen: (Int) -> Unit) {
-    Column(modifier = Modifier.fillMaxWidth().background(HomeColors.WidgetMenuButton).clickable { onOpen(row.position) }) {
+private fun TodayRow(row: TodayRowUi, expense: Boolean, tone: HomeTone, onOpen: (Int) -> Unit) {
+    Column(modifier = Modifier.fillMaxWidth().background(HomeColors.TodayRowBackground).clickable { onOpen(row.position) }) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -160,14 +158,14 @@ private fun TodayRow(row: TodayRowUi, expense: Boolean, base: Color, tint: Color
                 modifier = Modifier
                     .size(34.dp)
                     .clip(iconShape)
-                    .background(base.copy(alpha = 0.15f))
-                    .border(1.dp, base.copy(alpha = 0.3f), iconShape),
+                    .background(tone.soft(0.15f))
+                    .border(1.dp, tone.softBorder(0.3f), iconShape),
                 contentAlignment = Alignment.Center,
             ) {
                 if (row.picture != null) {
                     Text(row.picture, style = TextStyle(fontSize = 18.sp, lineHeight = 18.sp, textAlign = TextAlign.Center))
                 } else {
-                    LucideIcon(if (expense) Lucide.ArrowUpLeft else Lucide.ArrowDownRight, 16.dp, tint)
+                    LucideIcon(if (expense) Lucide.ArrowUpLeft else Lucide.ArrowDownRight, 16.dp, tone.icon)
                 }
             }
             Column(modifier = Modifier.weight(1f)) {
@@ -185,15 +183,15 @@ private fun TodayRow(row: TodayRowUi, expense: Boolean, base: Color, tint: Color
                         )
                     }
                     row.reversalNumber?.let { number ->
-                        RowBadge(HomeColors.Amber500, HomeColors.Amber300, Lucide.RotateCcw, "عطف به #", number, Modifier.align(Alignment.CenterVertically))
+                        RowBadge(HomeColors.Amber, Lucide.RotateCcw, "عطف به #", number, Modifier.align(Alignment.CenterVertically))
                     }
                     if (row.corrected) {
-                        RowBadge(HomeColors.Rose500, HomeColors.Rose300, Lucide.CircleAlert, "اصلاح‌شده", null, Modifier.align(Alignment.CenterVertically))
+                        RowBadge(HomeColors.Rose, Lucide.CircleAlert, "اصلاح‌شده", null, Modifier.align(Alignment.CenterVertically))
                     }
                 }
                 Text(
                     text = buildAnnotatedString {
-                        withStyle(SpanStyle(color = HomeColors.TextMuted, fontWeight = FontWeight.Normal)) {
+                        withStyle(SpanStyle(color = HomeColors.TextMuted, fontWeight = HomeColors.InheritedWeight)) {
                             append(if (expense) "از " else "به ")
                         }
                         withStyle(SpanStyle(color = HomeColors.TextSecondary, fontWeight = FontWeight.Medium)) { append(row.account) }
@@ -212,8 +210,8 @@ private fun TodayRow(row: TodayRowUi, expense: Boolean, base: Color, tint: Color
                 )
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                WebText(row.amountText, 11.25f, tint, FontWeight.Black, lineHeight = 15f)
-                row.feeText?.let { WebText(it, 10f, HomeColors.Amber, lineHeight = 15f) }
+                WebText(row.amountText, 11.25f, tone.amount, FontWeight.Black, lineHeight = 15f)
+                row.feeText?.let { WebText(it, 10f, HomeColors.Amber.amount, lineHeight = 15f) }
             }
         }
         if (row.divider) Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.TodayDivider))
@@ -221,13 +219,14 @@ private fun TodayRow(row: TodayRowUi, expense: Boolean, base: Color, tint: Color
 }
 
 @Composable
-internal fun RowBadge(base: Color, color: Color, icon: Lucide, label: String, number: String?, modifier: Modifier) {
+internal fun RowBadge(tone: HomeTone, icon: Lucide, label: String, number: String?, modifier: Modifier) {
+    val color = tone.text
     val shape = RoundedCornerShape(5.625.dp)
     Row(
         modifier = modifier
             .clip(shape)
-            .background(base.copy(alpha = 0.15f))
-            .border(1.dp, base.copy(alpha = 0.3f), shape)
+            .background(tone.soft(0.15f))
+            .border(1.dp, tone.softBorder(0.3f), shape)
             .padding(horizontal = 6.625.dp, vertical = 1.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(1.875.dp),

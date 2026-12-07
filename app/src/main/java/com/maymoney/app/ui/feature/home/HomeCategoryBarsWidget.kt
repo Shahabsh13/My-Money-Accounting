@@ -66,10 +66,10 @@ internal fun CategoryBarsWidget(ui: CategoryBarsUi, onPeriod: (CategoryPeriod) -
                         modifier = Modifier
                             .size(26.25.dp)
                             .clip(RoundedCornerShape(11.25.dp))
-                            .background(HomeColors.Amber500.copy(alpha = 0.15f))
-                            .border(1.dp, HomeColors.Amber500.copy(alpha = 0.25f), RoundedCornerShape(11.25.dp)),
+                            .background(HomeColors.Amber.soft(0.15f))
+                            .border(1.dp, HomeColors.Amber.softBorder(0.25f), RoundedCornerShape(11.25.dp)),
                         contentAlignment = Alignment.Center,
-                    ) { LucideIcon(Lucide.ChartColumn, 16.dp, HomeColors.Amber300) }
+                    ) { LucideIcon(Lucide.ChartColumn, 16.dp, HomeColors.BarsHeaderIcon) }
                     WebText("نمودار افقی سرفصل‌ها", 13.125f, HomeColors.TextPrimary, FontWeight.Bold, lineHeight = 18.75f)
                 }
                 ChartPeriodTabs(ui.period, onPeriod, Modifier.align(Alignment.End), includeToday = false)
@@ -83,7 +83,7 @@ internal fun CategoryBarsWidget(ui: CategoryBarsUi, onPeriod: (CategoryPeriod) -
             ) {
                 ChartModeTabs(ui.expense, onMode, "سرفصل‌های هزینه", "سرفصل‌های درآمد", horizontalPadding = 7.5.dp)
                 Column(horizontalAlignment = Alignment.End) {
-                    WebText(ui.totalLabel, 10f, HomeColors.TextMuted, lineHeight = 15f)
+                    WebText(ui.totalLabel, 10f, HomeColors.TextMuted, HomeColors.InheritedWeight, lineHeight = 15f)
                     WebText(ui.totalText, 11.25f, HomeColors.TextPrimary, FontWeight.Black, lineHeight = 15f, modifier = Modifier.padding(top = 3.5.dp, bottom = 4.dp))
                 }
             }
@@ -108,6 +108,7 @@ internal fun CategoryBarsWidget(ui: CategoryBarsUi, onPeriod: (CategoryPeriod) -
 
 @Composable
 internal fun EmptyDashed(text: String) {
+    val dashColor = HomeColors.Border
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -116,7 +117,7 @@ internal fun EmptyDashed(text: String) {
             .drawBehind {
                 val stroke = 1.dp.toPx()
                 drawRoundRect(
-                    color = HomeColors.Border,
+                    color = dashColor,
                     topLeft = Offset(stroke / 2, stroke / 2),
                     size = Size(size.width - stroke, size.height - stroke),
                     cornerRadius = CornerRadius(15.dp.toPx() - stroke / 2),
@@ -130,8 +131,7 @@ internal fun EmptyDashed(text: String) {
 
 @Composable
 private fun BarRow(row: CategoryBarRowUi, expense: Boolean) {
-    val base = if (expense) HomeColors.Rose500 else HomeColors.Emerald500
-    val light = if (expense) HomeColors.Rose300 else HomeColors.Emerald300
+    val tone = if (expense) HomeColors.Rose else HomeColors.Emerald
     val shape = RoundedCornerShape(11.25.dp)
     Column(
         modifier = Modifier
@@ -178,9 +178,9 @@ private fun BarRow(row: CategoryBarRowUi, expense: Boolean) {
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(5.625.dp))
-                        .background(base.copy(alpha = 0.2f))
+                        .background(tone.soft(0.2f))
                         .padding(horizontal = 5.625.dp, vertical = 2.7.dp),
-                ) { WebText(row.percentText, 10f, light, FontWeight.Bold, lineHeight = 13.3333f) }
+                ) { WebText(row.percentText, 10f, tone.text, FontWeight.Bold, lineHeight = 13.3333f) }
             }
         }
         Box(Modifier.height(5.625.dp))
@@ -189,10 +189,10 @@ private fun BarRow(row: CategoryBarRowUi, expense: Boolean) {
                 .fillMaxWidth()
                 .height(7.5.dp)
                 .clip(RoundedCornerShape(50))
-                .background(base.copy(alpha = 0.1f)),
+                .background(tone.soft(0.1f)),
         ) {
             // در RTL، شروع (راست) میله.
-            Box(Modifier.fillMaxWidth(row.fraction).fillMaxHeight().clip(RoundedCornerShape(50)).background(base))
+            Box(Modifier.fillMaxWidth(row.fraction).fillMaxHeight().clip(RoundedCornerShape(50)).background(tone.solid))
         }
     }
 }

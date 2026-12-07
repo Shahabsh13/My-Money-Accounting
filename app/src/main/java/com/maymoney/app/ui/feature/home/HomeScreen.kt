@@ -80,10 +80,13 @@ fun HomeScreen(
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
+        LocalHomePalette provides HomePalette.forTheme(state.themeRaw),
     ) {
         Box(modifier = modifier.fillMaxSize().background(HomeColors.ShellBackground)) {
             Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
                 HomeHeader(hidden = state.hidden, onToggleHidden = onToggleHidden, onAction = onAction)
+                // border-b سربرگ (۱px داخل ارتفاع ۵۹٫۱ WebView).
+                Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.HeaderBorder))
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -130,7 +133,7 @@ private fun HomeHeader(hidden: Boolean, onToggleHidden: () -> Unit, onAction: (H
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(HomeColors.ShellBackground)
+            .background(HomeColors.HeaderBackground)
             .padding(start = 15.dp, end = 15.dp, top = 11.25.dp, bottom = 9.375.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -151,21 +154,22 @@ private fun HomeHeader(hidden: Boolean, onToggleHidden: () -> Unit, onAction: (H
                         .offset(x = (-3.75).dp, y = 3.75.dp)
                         .size(15.dp)
                         .clip(CircleShape)
-                        .background(HomeColors.Emerald500)
+                        .background(HomeColors.AvatarBadgeBg)
                         .border(2.dp, HomeColors.Border, CircleShape),
                     contentAlignment = Alignment.Center,
-                ) { WebText("✓", 8f, HomeColors.Stone900, FontWeight.Bold, lineHeight = 12f) }
+                ) { WebText("✓", 8f, HomeColors.AvatarBadgeCheck, FontWeight.Bold, lineHeight = 12f) }
             }
             Column {
                 WebText("My Money", 13.125f, HomeColors.TextPrimary, FontWeight.Bold, lineHeight = 16.4f)
                 Spacer(Modifier.height(1.875.dp))
-                WebText("مدیریت حسابداری شخصی", 9f, HomeColors.TextMuted, FontWeight.Medium, lineHeight = 13.5f)
+                WebText("مدیریت حسابداری شخصی", 9f, HomeColors.AppSubtitle, FontWeight.Medium, lineHeight = 13.5f)
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
-            HeaderButton(Lucide.Sun, HomeColors.Amber) { onAction(HomeAction.Theme) }
-            HeaderButton(if (hidden) Lucide.EyeOff else Lucide.Eye, HomeColors.TextMuted, onToggleHidden)
-            HeaderButton(Lucide.Bell, HomeColors.TextMuted) { onAction(HomeAction.Notifications) }
+            // در تم روشن WebView آیکون ماه نشان داده می‌شود (رفتن به تیره).
+            HeaderButton(if (HomeColors.isLight) Lucide.Moon else Lucide.Sun, HomeColors.ThemeIcon) { onAction(HomeAction.Theme) }
+            HeaderButton(if (hidden) Lucide.EyeOff else Lucide.Eye, HomeColors.HeaderButtonIcon, onToggleHidden)
+            HeaderButton(Lucide.Bell, HomeColors.HeaderButtonIcon) { onAction(HomeAction.Notifications) }
         }
     }
 }
@@ -176,7 +180,7 @@ private fun HeaderButton(icon: Lucide, tint: Color, onClick: () -> Unit) {
         modifier = Modifier
             .size(33.75.dp)
             .clip(RoundedCornerShape(11.25.dp))
-            .background(HomeColors.Chip)
+            .background(HomeColors.HeaderButtonBg)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { LucideIcon(icon, 18.75.dp, tint) }
@@ -195,7 +199,7 @@ private fun GreetingRow(name: String, dateLabel: String, onAction: (HomeAction) 
                 WebText("👋", 15f, HomeColors.TextPrimary, lineHeight = 22.5f)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                WebText("امیدوارم امروز روز خوبی داشته باشی\u00a0", 10.5f, HomeColors.TextMuted, FontWeight.Medium, lineHeight = 15.75f)
+                WebText("امیدوارم امروز روز خوبی داشته باشی\u00a0", 10.5f, HomeColors.GreetingText, FontWeight.Medium, lineHeight = 15.75f)
                 WebText("♡", 11.25f, HomeColors.TextMuted, FontWeight.Medium, lineHeight = 11.25f)
             }
         }
@@ -208,7 +212,7 @@ private fun GreetingRow(name: String, dateLabel: String, onAction: (HomeAction) 
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
                 LucideIcon(Lucide.Calendar, 13.dp, HomeColors.TextMuted)
-                WebText(dateLabel, 11f, HomeColors.DateGold, FontWeight.Bold, lineHeight = 14.67f)
+                WebText(dateLabel, 11f, HomeColors.DateText, FontWeight.Bold, lineHeight = 14.67f)
             }
             Spacer(Modifier.height(1.875.dp))
             Row(
@@ -216,7 +220,7 @@ private fun GreetingRow(name: String, dateLabel: String, onAction: (HomeAction) 
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(3.75.dp),
             ) {
-                WebText("امروز", 10f, HomeColors.TextMuted, lineHeight = 15f)
+                WebText("امروز", 10f, HomeColors.DateToday, HomeColors.InheritedWeight, lineHeight = 15f)
                 LucideIcon(Lucide.ChevronLeft, 11.dp, HomeColors.TextFaint)
             }
         }
@@ -231,8 +235,8 @@ private fun HeroCard(hero: HomeHeroUi, onAction: (HomeAction) -> Unit) {
             .fillMaxWidth()
             .clip(shape)
             // bg-gradient-to-l: از راست (from) به چپ (to)
-            .background(Brush.horizontalGradient(listOf(HomeColors.HeroEnd, HomeColors.HeroMiddle, HomeColors.HeroStart)))
-            .border(BorderStroke(1.dp, HomeColors.Teal500.copy(alpha = 0.35f)), shape)
+            .background(Brush.horizontalGradient(HomeColors.HeroGradient))
+            .border(BorderStroke(1.dp, HomeColors.HeroBorder), shape)
             // padding در CSS داخل border است: ۱۵ + ۱.
             .padding(16.dp)
             .height(IntrinsicSize.Min),
@@ -240,17 +244,17 @@ private fun HeroCard(hero: HomeHeroUi, onAction: (HomeAction) -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(9.375.dp),
     ) {
         Column(modifier = Modifier.padding(end = 1.875.dp), verticalArrangement = Arrangement.spacedBy(9.375.dp)) {
-            HeroFlowRow(hero.incomeLabel, hero.incomeText, HomeColors.TextPrimary, hero.currencyLabel, HomeColors.TextMuted,
-                HomeColors.Emerald500, HomeColors.Emerald400, Lucide.ArrowUp) { onAction(HomeAction.HeroIncome) }
-            HeroFlowRow(hero.expenseLabel, hero.expenseText, HomeColors.Rose400, hero.currencyLabel, HomeColors.Rose300a80,
-                HomeColors.Rose500, HomeColors.Rose400, Lucide.ArrowDown) { onAction(HomeAction.HeroExpense) }
+            HeroFlowRow(hero.incomeLabel, hero.incomeText, HomeColors.HeroIncomeValue, hero.currencyLabel, HomeColors.HeroIncomeCurrency,
+                HomeColors.HeroIncomeCircle, HomeColors.HeroIncomeCircleBorder, HomeColors.HeroIncomeIcon, Lucide.ArrowUp) { onAction(HomeAction.HeroIncome) }
+            HeroFlowRow(hero.expenseLabel, hero.expenseText, HomeColors.HeroExpenseValue, hero.currencyLabel, HomeColors.HeroExpenseCurrency,
+                HomeColors.HeroExpenseCircle, HomeColors.HeroExpenseCircleBorder, HomeColors.HeroExpenseIcon, Lucide.ArrowDown) { onAction(HomeAction.HeroExpense) }
         }
         Box(
             modifier = Modifier
                 .padding(horizontal = 1.875.dp, vertical = 9.375.dp)
                 .width(1.dp)
                 .fillMaxHeight()
-                .background(Brush.verticalGradient(listOf(Color.Transparent, HomeColors.Teal500.copy(alpha = 0.35f), Color.Transparent))),
+                .background(Brush.verticalGradient(listOf(Color.Transparent, HomeColors.HeroDivider, Color.Transparent))),
         )
         HeroBalance(hero, Modifier.weight(1f)) { onAction(HomeAction.HeroBalance) }
     }
@@ -264,6 +268,7 @@ private fun HeroFlowRow(
     currency: String,
     currencyColor: Color,
     circleColor: Color,
+    circleBorder: Color,
     iconColor: Color,
     icon: Lucide,
     onClick: () -> Unit,
@@ -274,7 +279,7 @@ private fun HeroFlowRow(
         horizontalArrangement = Arrangement.spacedBy(7.5.dp),
     ) {
         Column(horizontalAlignment = Alignment.End) {
-            WebText(label, 11f, HomeColors.TextSecondary, FontWeight.Medium, lineHeight = 13.75f)
+            WebText(label, 11f, HomeColors.HeroLabel, FontWeight.Medium, lineHeight = 13.75f)
             Spacer(Modifier.height(1.875.dp))
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
                 WebText(value, 11.25f, valueColor, FontWeight.Bold, lineHeight = 15f, ltr = true)
@@ -285,8 +290,8 @@ private fun HeroFlowRow(
             modifier = Modifier
                 .size(26.25.dp)
                 .clip(CircleShape)
-                .background(circleColor.copy(alpha = 0.2f))
-                .border(1.dp, circleColor.copy(alpha = 0.35f), CircleShape),
+                .background(circleColor)
+                .border(1.dp, circleBorder, CircleShape),
             contentAlignment = Alignment.Center,
         ) { LucideIcon(icon, 15.dp, iconColor, strokeWidth = 2.5f) }
     }
@@ -309,23 +314,23 @@ private fun HeroBalance(hero: HomeHeroUi, modifier: Modifier, onClick: () -> Uni
                 modifier = Modifier
                     .size(28.125.dp)
                     .clip(RoundedCornerShape(11.25.dp))
-                    .background(HomeColors.Emerald500.copy(alpha = 0.2f))
-                    .border(1.dp, HomeColors.Emerald500.copy(alpha = 0.35f), RoundedCornerShape(11.25.dp)),
+                    .background(HomeColors.HeroIncomeCircle)
+                    .border(1.dp, HomeColors.HeroIncomeCircleBorder, RoundedCornerShape(11.25.dp)),
                 contentAlignment = Alignment.Center,
-            ) { LucideIcon(Lucide.Wallet, 16.dp, HomeColors.Emerald400) }
+            ) { LucideIcon(Lucide.Wallet, 16.dp, HomeColors.HeroIncomeIcon) }
             Column(modifier = Modifier.width(IntrinsicSize.Max), horizontalAlignment = Alignment.Start) {
-                WebText("موجودی کل", 11f, HomeColors.TextSecondary, FontWeight.Medium, lineHeight = 13.75f)
+                WebText("موجودی کل", 11f, HomeColors.HeroLabel, FontWeight.Medium, lineHeight = 13.75f)
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(vertical = 1.875.dp),
                         verticalAlignment = Alignment.Bottom,
                         horizontalArrangement = Arrangement.spacedBy(3.75.dp),
                     ) {
-                        WebText(hero.currencyLabel, 10f, HomeColors.Emerald300a80, FontWeight.Medium, lineHeight = 15f)
-                        WebText(hero.balanceText, valueSize, HomeColors.White, FontWeight.Bold, lineHeight = valueSize * 1.4f, ltr = true)
+                        WebText(hero.currencyLabel, 10f, HomeColors.HeroBalanceCurrency, FontWeight.Medium, lineHeight = 15f)
+                        WebText(hero.balanceText, valueSize, HomeColors.HeroBalanceValue, FontWeight.Bold, lineHeight = valueSize * 1.4f, ltr = true)
                     }
                 }
-                WebText(hero.balanceKind, 10.2f, HomeColors.BalanceKind, FontWeight.Bold, lineHeight = 14.28f)
+                WebText(hero.balanceKind, 10.2f, HomeColors.HeroBalanceKind, FontWeight.Bold, lineHeight = 14.28f)
             }
         }
     }
@@ -334,20 +339,20 @@ private fun HeroBalance(hero: HomeHeroUi, modifier: Modifier, onClick: () -> Uni
 @Composable
 private fun ActionButtons(onAction: (HomeAction) -> Unit) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
-        ActionButton("دریافت", Lucide.ArrowDownRight, 26.dp, HomeColors.Emerald500, HomeColors.Emerald400, Modifier.weight(1f)) { onAction(HomeAction.Income) }
-        ActionButton("پرداخت", Lucide.ArrowUpLeft, 26.dp, HomeColors.Rose500, HomeColors.Rose400, Modifier.weight(1f)) { onAction(HomeAction.Expense) }
-        ActionButton("انتقال", Lucide.ArrowLeftRight, 24.dp, HomeColors.Sky500, HomeColors.Sky400, Modifier.weight(1f)) { onAction(HomeAction.Transfer) }
+        ActionButton("دریافت", Lucide.ArrowDownRight, 26.dp, HomeColors.ActionIncome, Modifier.weight(1f)) { onAction(HomeAction.Income) }
+        ActionButton("پرداخت", Lucide.ArrowUpLeft, 26.dp, HomeColors.ActionExpense, Modifier.weight(1f)) { onAction(HomeAction.Expense) }
+        ActionButton("انتقال", Lucide.ArrowLeftRight, 24.dp, HomeColors.ActionTransfer, Modifier.weight(1f)) { onAction(HomeAction.Transfer) }
     }
 }
 
 @Composable
-private fun ActionButton(label: String, icon: Lucide, iconSize: Dp, color: Color, labelColor: Color, modifier: Modifier, onClick: () -> Unit) {
+private fun ActionButton(label: String, icon: Lucide, iconSize: Dp, style: HomeActionStyle, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(15.dp)
     Column(
         modifier = modifier
             .clip(shape)
-            .background(color.copy(alpha = 0.1f))
-            .border(1.dp, color.copy(alpha = 0.25f), shape)
+            .background(style.background)
+            .border(1.dp, style.border, shape)
             .clickable(onClick = onClick)
             // p-3 داخل border یک‌پیکسلی (۱۱٫۲۵ + ۱) تا ارتفاع ۸۶ مثل WebView شود.
             .padding(12.25.dp),
@@ -355,19 +360,31 @@ private fun ActionButton(label: String, icon: Lucide, iconSize: Dp, color: Color
         verticalArrangement = Arrangement.spacedBy(5.625.dp),
     ) {
         Box(
-            modifier = Modifier.size(41.25.dp).clip(RoundedCornerShape(11.25.dp)).background(color),
+            // linear-gradient(135deg, …) در تم روشن؛ در تم تیره هر دو سر یک رنگ است.
+            modifier = Modifier
+                .size(41.25.dp)
+                .clip(RoundedCornerShape(11.25.dp))
+                .background(Brush.linearGradient(listOf(style.boxStart, style.boxEnd), start = androidx.compose.ui.geometry.Offset.Zero, end = androidx.compose.ui.geometry.Offset.Infinite)),
             contentAlignment = Alignment.Center,
-        ) { LucideIcon(icon, iconSize, HomeColors.IconOnSolid, strokeWidth = 2.7f) }
-        WebText(label, 11.25f, labelColor, FontWeight.Bold, lineHeight = 15f)
+        ) { LucideIcon(icon, iconSize, style.icon, strokeWidth = 2.7f) }
+        WebText(label, 11.25f, style.label, FontWeight.Bold, lineHeight = 15f)
     }
 }
 
 @Composable
 private fun HomeBottomNav(modifier: Modifier, onAction: (HomeAction) -> Unit) {
-    Column(modifier = modifier.fillMaxWidth().background(HomeColors.ShellBackground).windowInsetsPadding(WindowInsets.navigationBars)) {
-        Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.Border))
+    val framed = HomeColors.NavFramed
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(HomeColors.NavBackground)
+            // تم روشن: حاشیهٔ یک‌پیکسلی دورتادور نوار (در تیره فقط خط بالا).
+            .then(if (framed) Modifier.border(1.dp, HomeColors.NavBorder) else Modifier)
+            .windowInsetsPadding(WindowInsets.navigationBars),
+    ) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.NavBorder))
         Row(
-            modifier = Modifier.fillMaxWidth().padding(7.5.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = if (framed) 8.5.dp else 7.5.dp, end = if (framed) 8.5.dp else 7.5.dp, top = 7.5.dp, bottom = if (framed) 8.5.dp else 7.5.dp),
             horizontalArrangement = Arrangement.spacedBy(3.75.dp),
         ) {
             NavItem("خانه", Lucide.House, active = true, Modifier.weight(1f)) {}
@@ -380,18 +397,22 @@ private fun HomeBottomNav(modifier: Modifier, onAction: (HomeAction) -> Unit) {
 
 @Composable
 private fun NavItem(label: String, icon: Lucide, active: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val tint = if (active) HomeColors.Emerald400 else HomeColors.TextMuted
+    val tint = if (active) HomeColors.NavActiveIcon else HomeColors.NavItemIcon
+    val labelColor = if (active) HomeColors.NavActiveLabel else HomeColors.NavItemLabel
+    val itemBorder = if (active) HomeColors.NavActiveBorder else HomeColors.NavItemBorder
+    val shape = RoundedCornerShape(11.25.dp)
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(11.25.dp))
-            .background(if (active) HomeColors.Emerald500.copy(alpha = 0.1f) else HomeColors.Chip)
+            .clip(shape)
+            .background(if (active) HomeColors.NavActiveBg else HomeColors.NavItemBg)
+            .then(if (itemBorder != null) Modifier.border(1.dp, itemBorder, shape) else Modifier)
             .clickable(onClick = onClick)
-            .padding(vertical = 5.625.dp),
+            .padding(vertical = if (itemBorder != null) 6.625.dp else 5.625.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.75.dp),
     ) {
         LucideIcon(icon, 20.dp, tint, strokeWidth = if (active) 2.5f else 1.8f)
-        WebText(label, 11f, tint, if (active) FontWeight.Bold else FontWeight.Normal, lineHeight = 11f)
+        WebText(label, 11f, labelColor, if (active) FontWeight.Bold else FontWeight.Normal, lineHeight = 11f)
     }
 }
 

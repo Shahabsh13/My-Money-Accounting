@@ -44,10 +44,12 @@ internal fun ShortcutsWidget(items: List<ShortcutUi>, onAction: (HomeAction) -> 
     WidgetCard(
         title = "میانبرهای سریع",
         icon = Lucide.Zap,
-        iconTint = HomeColors.Amber,
+        iconTint = HomeColors.Amber.icon,
         onHeaderClick = null,
         badge = items.takeIf { it.isNotEmpty() }?.let { HomeFormatter.count(it.size) },
-        action = WidgetHeaderAction("تنظیم میانبرها", HomeColors.Amber) { onAction(HomeAction.ShortcutSettings) },
+        action = WidgetHeaderAction("تنظیم میانبرها", HomeColors.Amber.icon, labelColor = HomeColors.ShortcutsActionLabel) {
+            onAction(HomeAction.ShortcutSettings)
+        },
     ) {
         if (items.isEmpty()) {
             WidgetEmptyBox(
@@ -81,34 +83,38 @@ internal fun ShortcutsWidget(items: List<ShortcutUi>, onAction: (HomeAction) -> 
 
 @Composable
 private fun ShortcutTile(item: ShortcutUi, onClick: () -> Unit) {
-    val (base, tint, icon) = when (item.kind) {
-        ShortcutKind.Expense -> Triple(HomeColors.Rose500, HomeColors.Rose400, Lucide.ArrowUpLeft)
-        ShortcutKind.Income -> Triple(HomeColors.Emerald500, HomeColors.Emerald400, Lucide.ArrowDownRight)
-        ShortcutKind.Transfer -> Triple(HomeColors.Sky500, HomeColors.Sky400, Lucide.ArrowLeftRight)
-        ShortcutKind.Other -> Triple(HomeColors.Amber500, HomeColors.Amber, Lucide.Zap)
+    val (tone, icon) = when (item.kind) {
+        ShortcutKind.Expense -> HomeColors.Rose to Lucide.ArrowUpLeft
+        ShortcutKind.Income -> HomeColors.Emerald to Lucide.ArrowDownRight
+        ShortcutKind.Transfer -> HomeColors.Sky to Lucide.ArrowLeftRight
+        ShortcutKind.Other -> HomeColors.Amber to Lucide.Zap
     }
+    val light = HomeColors.isLight
     val shape = RoundedCornerShape(15.dp)
     Column(
         modifier = Modifier
             .width(75.dp)
             .height(94.25.dp)
             .clip(shape)
-            .background(base.copy(alpha = 0.1f))
-            .border(1.dp, base.copy(alpha = 0.2f), shape)
+            .background(tone.soft(0.1f))
+            .border(1.dp, tone.softBorder(0.2f), shape)
             .clickable(onClick = onClick)
             .padding(10.375.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Box(
-            modifier = Modifier.size(37.5.dp).clip(RoundedCornerShape(11.25.dp)).background(base),
+            modifier = Modifier.size(37.5.dp).clip(RoundedCornerShape(11.25.dp)).background(tone.solid),
             contentAlignment = Alignment.Center,
         ) { LucideIcon(icon, 20.dp, HomeColors.IconOnSolid, strokeWidth = 2.4f) }
         Box(Modifier.height(5.625.dp))
-        WebText(item.name, 11.25f, tint, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
+        WebText(item.name, 11.25f, tone.icon, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
+        // تم روشن: اسکریپت 901 زیرنویس را مات (opacity 1) و تیره‌تر می‌کند؛ برچسب بدون مبلغ وزن ۵۰۰ می‌گیرد.
         WebText(
-            item.subText, 9f, tint, lineHeight = 13.5f, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(top = 1.875.dp).alpha(if (item.amountShown) 0.8f else 0.7f),
+            item.subText, 9f, if (light) tone.text else tone.icon,
+            if (item.amountShown) FontWeight.Normal else HomeColors.InheritedWeight,
+            lineHeight = 13.5f, overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 1.875.dp).alpha(if (light) 1f else if (item.amountShown) 0.8f else 0.7f),
         )
     }
 }
@@ -123,10 +129,10 @@ internal fun RecurringWidget(items: List<RecurringCardUi>, onAction: (HomeAction
     WidgetCard(
         title = "تراکنش‌های دوره‌ای و سررسیدها",
         icon = Lucide.Repeat,
-        iconTint = HomeColors.Purple400,
+        iconTint = HomeColors.Purple.icon,
         onHeaderClick = null,
         badge = items.takeIf { it.isNotEmpty() }?.let { HomeFormatter.count(it.size) },
-        action = WidgetHeaderAction("مشاهده سررسیدها", HomeColors.Purple400, onClick = open),
+        action = WidgetHeaderAction("مشاهده سررسیدها", HomeColors.Purple.icon, labelColor = HomeColors.RecurringActionLabel, onClick = open),
         compact = true,
     ) {
         if (items.isEmpty()) {
@@ -146,6 +152,7 @@ internal fun RecurringWidget(items: List<RecurringCardUi>, onAction: (HomeAction
 @Composable
 private fun RecurringCard(item: RecurringCardUi, onClick: () -> Unit) {
     val shape = RoundedCornerShape(15.dp)
+    val lineColor = HomeColors.Border
     Column(
         modifier = Modifier
             .width(IntrinsicSize.Max)
@@ -164,21 +171,21 @@ private fun RecurringCard(item: RecurringCardUi, onClick: () -> Unit) {
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(5.625.dp))
-                    .background(HomeColors.Purple500.copy(alpha = 0.15f))
+                    .background(HomeColors.Purple.soft(0.15f))
                     .padding(horizontal = 5.625.dp, vertical = 1.875.dp),
-            ) { WebText(item.frequencyText, 10f, HomeColors.Purple300, FontWeight.Bold, lineHeight = 15f) }
+            ) { WebText(item.frequencyText, 10f, HomeColors.Purple.text, FontWeight.Bold, lineHeight = 15f) }
             Box(Modifier.weight(1f))
             WebText(item.dueText, 9f, HomeColors.TextMuted, lineHeight = 13.5f)
         }
         Column(modifier = Modifier.fillMaxWidth().padding(top = 5.625.dp + 3.75.dp, bottom = 3.75.dp).height(37.5.dp)) {
             WebText(item.title, 11.25f, HomeColors.TextPrimary, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
-            WebText(item.amountText, 11f, HomeColors.Purple300, FontWeight.Black, lineHeight = 16.5f, modifier = Modifier.padding(top = 4.dp))
+            WebText(item.amountText, 11f, HomeColors.Purple.amount, FontWeight.Black, lineHeight = 16.5f, modifier = Modifier.padding(top = 4.dp))
         }
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 7.5.dp)
-                .drawBehind { drawLine(HomeColors.Border, Offset(0f, 0.5.dp.toPx()), Offset(size.width, 0.5.dp.toPx()), 1.dp.toPx()) }
+                .drawBehind { drawLine(lineColor, Offset(0f, 0.5.dp.toPx()), Offset(size.width, 0.5.dp.toPx()), 1.dp.toPx()) }
                 .padding(top = 6.625.dp),
         ) {
             Row(
@@ -187,8 +194,8 @@ private fun RecurringCard(item: RecurringCardUi, onClick: () -> Unit) {
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
-                    LucideIcon(Lucide.Clock, 11.dp, HomeColors.Purple400)
-                    WebText("زمان‌بندی‌شده", 10f, HomeColors.TextMuted, lineHeight = 15f)
+                    LucideIcon(Lucide.Clock, 11.dp, HomeColors.Purple.icon)
+                    WebText("زمان‌بندی‌شده", 10f, HomeColors.EmptyStrongText, HomeColors.InheritedWeight, lineHeight = 15f)
                 }
                 LucideIcon(Lucide.ChevronLeft, 12.dp, HomeColors.TextFaint)
             }
@@ -200,6 +207,7 @@ private fun RecurringCard(item: RecurringCardUi, onClick: () -> Unit) {
 @Composable
 internal fun WidgetEmptyBox(title: String, subtitle: String?, dashed: Boolean, modifier: Modifier) {
     val shape = RoundedCornerShape(15.dp)
+    val dashColor = HomeColors.Border
     Column(
         modifier = modifier
             .clip(shape)
@@ -209,7 +217,7 @@ internal fun WidgetEmptyBox(title: String, subtitle: String?, dashed: Boolean, m
                     Modifier.drawBehind {
                         val stroke = 1.dp.toPx()
                         drawRoundRect(
-                            color = HomeColors.Border,
+                            color = dashColor,
                             topLeft = Offset(stroke / 2, stroke / 2),
                             size = Size(size.width - stroke, size.height - stroke),
                             cornerRadius = CornerRadius(15.dp.toPx() - stroke / 2),
@@ -223,9 +231,9 @@ internal fun WidgetEmptyBox(title: String, subtitle: String?, dashed: Boolean, m
             .padding(horizontal = 12.25.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        WebText(title, 11.25f, HomeColors.TextMuted, FontWeight.Medium, lineHeight = 15f)
+        WebText(title, 11.25f, HomeColors.EmptyStrongText, FontWeight.Medium, lineHeight = 15f)
         if (subtitle != null) {
-            WebText(subtitle, 10f, HomeColors.TextFaint, FontWeight.Medium, lineHeight = 13.3333f, modifier = Modifier.padding(top = 3.75.dp))
+            WebText(subtitle, 10f, HomeColors.EmptySubText, FontWeight.Medium, lineHeight = 13.3333f, modifier = Modifier.padding(top = 3.75.dp))
         }
     }
 }

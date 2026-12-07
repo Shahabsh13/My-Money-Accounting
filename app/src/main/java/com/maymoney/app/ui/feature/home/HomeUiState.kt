@@ -8,6 +8,8 @@ data class HomeUiState(
     val greetingName: String = "کاربر",
     val dateLabel: String = "",
     val hidden: Boolean = false,
+    /** مقدار خام `hesabno:theme`؛ پالت با [HomePalette.forTheme] انتخاب می‌شود (null = تیره). */
+    val themeRaw: String? = null,
     val hero: HomeHeroUi? = null,
     /** کارت‌های ثابت و نوار اشخاص؛ تا پایان بارگذاری null. */
     val cards: HomeCardsUi? = null,
