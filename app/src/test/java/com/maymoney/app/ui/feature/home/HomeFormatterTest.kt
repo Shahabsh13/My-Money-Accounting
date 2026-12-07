@@ -15,6 +15,7 @@ import com.maymoney.app.domain.model.TodayTransaction
 import com.maymoney.app.domain.model.TodayTransactions
 import com.maymoney.app.domain.model.UserProfile
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** متن‌های خانه باید دقیقاً همان خروجی WebView باشند (مقادیر از اجرای واقعی صفحه در Chromium). */
