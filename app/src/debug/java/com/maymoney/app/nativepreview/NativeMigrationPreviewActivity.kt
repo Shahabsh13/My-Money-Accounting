@@ -67,6 +67,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     getHomeCards = container.getHomeCards,
                     getTodayTransactions = container.getTodayTransactions,
                     getCategoryBars = container.getCategoryBars,
+                    getCategoryDonut = container.getCategoryDonut,
                     localToday = PersianToday::currentLocal,
                 )
             }
@@ -84,6 +85,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onToggleHidden = homeViewModel::toggleHidden,
                     onBarsPeriod = homeViewModel::selectBarsPeriod,
                     onBarsMode = homeViewModel::selectBarsMode,
+                    onDonutPeriod = homeViewModel::selectDonutPeriod,
+                    onDonutMode = homeViewModel::selectDonutMode,
+                    onDonutSlice = homeViewModel::toggleDonutSlice,
                 )
             } else {
                 NativeMigrationPreviewScreen(

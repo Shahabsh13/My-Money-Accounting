@@ -66,6 +66,12 @@ object HomeColors {
     val Purple600 = Color(0xFF9810FA)
     val CategoryName = Color(0xFFE5E7EB)
 
+    // نمودار دایره‌ای (`N9`).
+    val Cyan500 = Color(0xFF00B8DB)
+    val Cyan300 = Color(0xFF53EAFD)
+    val DonutTrack = Color(0xFF292524)
+    val DonutRow = Color(0xFF20242B)
+
     val HeroStart = Color(0xFF072428)
     val HeroMiddle = Color(0xFF092D34)
     val HeroEnd = Color(0xFF072126)

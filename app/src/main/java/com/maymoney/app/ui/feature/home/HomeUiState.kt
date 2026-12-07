@@ -17,5 +17,7 @@ data class HomeUiState(
     val today: HomeTodayUi? = null,
     /** نمودار افقی سرفصل‌ها؛ null تا بارگذاری. */
     val categoryBars: CategoryBarsUi? = null,
+    /** نمودار دایره‌ای دسته‌ها؛ null تا بارگذاری. */
+    val categoryDonut: CategoryDonutUi? = null,
     val errorMessage: String? = null,
 )

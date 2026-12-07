@@ -7,6 +7,9 @@ import com.maymoney.app.domain.model.HomeSummary
 import com.maymoney.app.domain.model.ReceivablesPayables
 import com.maymoney.app.domain.model.SmsCounts
 import com.maymoney.app.domain.model.CategoryBarItem
+import com.maymoney.app.domain.model.CategoryDonut
+import com.maymoney.app.domain.model.DonutSide
+import com.maymoney.app.domain.model.DonutSlice
 import com.maymoney.app.domain.model.CategoryBars
 import com.maymoney.app.domain.model.CategoryBarsSide
 import com.maymoney.app.domain.model.CategoryPeriod
@@ -198,5 +201,40 @@ class HomeFormatterTest {
         assertEquals("۰ ریال", emptyUi.totalText)
         assertEquals("۰/۲٪", HomeFormatter.scriptPercent(700.0 / 464_700 * 100))
         assertEquals("۶۴/۶٪", HomeFormatter.scriptPercent(300_000.0 / 464_700 * 100))
+    }
+
+    @Test
+    fun categoryDonutGeometryAndTexts() {
+        val donut = CategoryDonut(
+            CategoryPeriod.Days30,
+            expense = DonutSide(
+                534_700,
+                listOf(
+                    DonutSlice("اجاره", 300_000, 56, "🏠", false),
+                    DonutSlice("قسط وام مسکن", 150_000, 28, null, true),
+                    DonutSlice("سایر هزینه‌ها", 12_000, 2, null, false),
+                    DonutSlice("بد", 1, null, null, false),
+                    DonutSlice("بعدی", 1, 1, null, false),
+                ),
+            ),
+            income = DonutSide(0, emptyList()),
+        )
+        val ui = HomeFormatter.categoryDonut(donut, expense = true, selected = 1, HomeSettings(currencyRaw = "rial"), hidden = false)
+        assertEquals("۵۳۴،۷۰۰ ریال", ui.totalText)
+        assertEquals("۵ سرفصل", ui.centerCount)
+        assertEquals(listOf("۵۶٪", "۲۸٪", "۲٪", "NaN٪", "۱٪"), ui.slices.map { it.percentText })
+        assertEquals(listOf(0f, 0.56f, 0.84f, 0.86f, 0f), ui.slices.map { it.start })
+        assertEquals(listOf(0.56f, 0.28f, 0.02f, null, 0.01f), ui.slices.map { it.sweep })
+        assertEquals(listOf("🏠", null, "🧾", "🧾", "🧾"), ui.slices.map { it.icon })
+        assertEquals(1, ui.selected)
+        assertEquals("۱۵۰،۰۰۰ ریال", ui.slices[1].centerAmountText)
+        val hidden = HomeFormatter.categoryDonut(donut, true, selected = 9, HomeSettings(), hidden = true)
+        assertEquals(null, hidden.selected)
+        assertEquals("•••", hidden.slices[0].amountText)
+        assertEquals("••••", hidden.centerAmount)
+        assertEquals("••••••", hidden.totalText)
+        val income = HomeFormatter.categoryDonut(donut, false, null, HomeSettings(), hidden = false)
+        assertEquals("در بازه انتخابی هیچ درآمدی ثبت نشده است.", income.emptyText)
+        assertEquals("کل درآمدها", income.centerLabel)
     }
 }

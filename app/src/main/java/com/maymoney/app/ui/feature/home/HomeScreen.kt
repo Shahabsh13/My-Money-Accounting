@@ -71,6 +71,10 @@ fun HomeScreen(
     /** زبانه‌های نمودار افقی سرفصل‌ها. */
     onBarsPeriod: (com.maymoney.app.domain.model.CategoryPeriod) -> Unit = {},
     onBarsMode: (Boolean) -> Unit = {},
+    /** زبانه‌ها و برش‌های نمودار دایره‌ای. */
+    onDonutPeriod: (com.maymoney.app.domain.model.CategoryPeriod) -> Unit = {},
+    onDonutMode: (Boolean) -> Unit = {},
+    onDonutSlice: (Int) -> Unit = {},
 ) {
     val density = LocalDensity.current
     CompositionLocalProvider(
@@ -99,6 +103,7 @@ fun HomeScreen(
                                 HomeWidget.ReceivablesPayables -> ReceivablesPayablesWidget(cards, onAction)
                                 HomeWidget.TodayTransactions -> state.today?.let { TodayTransactionsWidget(it, onOpenTransaction) }
                                 HomeWidget.ChartCategoryBars -> state.categoryBars?.let { CategoryBarsWidget(it, onBarsPeriod, onBarsMode) }
+                                HomeWidget.ChartDonut -> state.categoryDonut?.let { CategoryDonutWidget(it, onDonutPeriod, onDonutMode, onDonutSlice) }
                                 // بقیهٔ ویجت‌ها در زیرمرحله‌های بعدی ۵ب بومی می‌شوند.
                                 else -> Unit
                             }

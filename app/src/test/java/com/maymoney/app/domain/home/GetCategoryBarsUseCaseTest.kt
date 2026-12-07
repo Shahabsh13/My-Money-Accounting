@@ -16,7 +16,10 @@ import com.maymoney.app.domain.model.Transaction
 import com.maymoney.app.domain.repository.AccountRepository
 import com.maymoney.app.domain.repository.LedgerRepository
 import com.maymoney.app.domain.repository.TransactionRepository
+import com.maymoney.app.domain.usecase.home.DonutPictureRules
 import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
+import com.maymoney.app.domain.usecase.home.GetCategoryDonutUseCase
+import com.maymoney.app.domain.model.DonutSlice
 import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -161,5 +164,40 @@ class GetCategoryBarsUseCaseTest {
         assertEquals(JalaliDate(1405, 1, 1), JalaliDays.shift(JalaliDate(1404, 12, 29), 1))
         assertEquals(JalaliDate(1403, 12, 30), JalaliDays.shift(JalaliDate(1404, 1, 1), -1))
         assertEquals(listOf("1405/09/14", "1405/09/15", "1405/09/16"), JalaliDays.lastDays(today, 3))
+    }
+
+    /** مرجع WebView (seed4، یک ماهه): ۵۳۴٬۷۰۰ و برش‌های ۵۶/۲۸/۱۳/۲/۰/۰٪ با آیکون‌های 191. */
+    @Test
+    fun donutMatchesWebView() = runBlocking {
+        val repo = FakeTransactions(seed4)
+        val useCase = GetCategoryDonutUseCase(repo, LedgerAccountsSource(FakeAccounts(accounts)), FakeLedger(), LedgerDocumentMapper::fromTransaction)
+        val donut = useCase(CategoryPeriod.Days30, today)
+        assertEquals(0, repo.fullLoads)
+        assertEquals(534_700L, donut.expense.total)
+        assertEquals(
+            listOf(
+                DonutSlice("اجاره", 300_000, 56, "🏠", false),
+                DonutSlice("قسط وام مسکن", 150_000, 28, null, true),
+                DonutSlice("خوراک", 70_000, 13, "🍔", false),
+                DonutSlice("سایر هزینه‌ها", 12_000, 2, null, false),
+                DonutSlice("کارمزد بانکی", 2_000, 0, null, false),
+                DonutSlice("هزینه کارمزد و بهره", 700, 0, null, false),
+            ),
+            donut.expense.slices,
+        )
+        assertEquals(listOf(DonutSlice("فروش", 700_000, 100, null, false)), donut.income.slices)
+        val todayOnly = useCase(CategoryPeriod.Today, today)
+        assertEquals(0L, todayOnly.expense.total)
+        assertTrue(todayOnly.expense.slices.isEmpty())
+    }
+
+    @Test
+    fun donutPictureMatchesScript191() {
+        // نام نزدیک (۴+ نویسه، شامل) و یکسان‌سازی «ي/ك» و نیم‌فاصله.
+        assertEquals("🍔", DonutPictureRules.pictureFor("خوراك", "expense", accounts))
+        assertEquals("🏠", DonutPictureRules.pictureFor("اجاره دفتر", "expense", accounts))
+        assertEquals(null, DonutPictureRules.pictureFor("حقوق", "expense", accounts))
+        assertEquals("💰", DonutPictureRules.pictureFor("حقوق", "income", accounts))
+        assertTrue(DonutPictureRules.isLoan("قسط تسهیلات"))
     }
 }

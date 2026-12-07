@@ -72,7 +72,7 @@ internal fun CategoryBarsWidget(ui: CategoryBarsUi, onPeriod: (CategoryPeriod) -
                     ) { LucideIcon(Lucide.ChartColumn, 16.dp, HomeColors.Amber300) }
                     WebText("نمودار افقی سرفصل‌ها", 13.125f, HomeColors.TextPrimary, FontWeight.Bold, lineHeight = 18.75f)
                 }
-                PeriodTabs(ui.period, onPeriod, Modifier.align(Alignment.End))
+                ChartPeriodTabs(ui.period, onPeriod, Modifier.align(Alignment.End), includeToday = false)
             }
             Box(Modifier.height(7.5.dp))
             Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.Border))
@@ -81,7 +81,7 @@ internal fun CategoryBarsWidget(ui: CategoryBarsUi, onPeriod: (CategoryPeriod) -
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                ModeTabs(ui.expense, onMode)
+                ChartModeTabs(ui.expense, onMode, "سرفصل‌های هزینه", "سرفصل‌های درآمد", horizontalPadding = 7.5.dp)
                 Column(horizontalAlignment = Alignment.End) {
                     WebText(ui.totalLabel, 10f, HomeColors.TextMuted, lineHeight = 15f)
                     WebText(ui.totalText, 11.25f, HomeColors.TextPrimary, FontWeight.Black, lineHeight = 15f, modifier = Modifier.padding(top = 3.5.dp, bottom = 4.dp))
@@ -106,72 +106,8 @@ internal fun CategoryBarsWidget(ui: CategoryBarsUi, onPeriod: (CategoryPeriod) -
     }
 }
 
-private val periodLabels = listOf(CategoryPeriod.Days7 to "۷ روزه", CategoryPeriod.Days14 to "۱۴ روزه", CategoryPeriod.Days30 to "یک ماهه")
-
 @Composable
-private fun PeriodTabs(selected: CategoryPeriod, onPeriod: (CategoryPeriod) -> Unit, modifier: Modifier) {
-    val shape = RoundedCornerShape(11.25.dp)
-    Row(
-        modifier = modifier
-            .clip(shape)
-            .background(HomeColors.WidgetSurface)
-            .border(1.dp, HomeColors.Border, shape)
-            .padding(2.875.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        periodLabels.forEach { (period, label) ->
-            val active = period == selected
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(7.5.dp))
-                    .then(if (active) Modifier.background(HomeColors.Purple600) else Modifier)
-                    .clickable { onPeriod(period) }
-                    .padding(horizontal = 7.5.dp, vertical = 1.875.dp),
-            ) {
-                WebText(
-                    label, 10f, if (active) HomeColors.White else HomeColors.TextMuted,
-                    if (active) FontWeight.Black else FontWeight.Bold, lineHeight = 15f,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ModeTabs(expense: Boolean, onMode: (Boolean) -> Unit) {
-    val shape = RoundedCornerShape(11.25.dp)
-    Row(
-        modifier = Modifier
-            .clip(shape)
-            .background(HomeColors.WidgetSurface)
-            .border(1.dp, HomeColors.Border, shape)
-            .padding(2.875.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        ModeTab("سرفصل‌های هزینه", HomeColors.Rose500, HomeColors.Rose300, active = expense) { onMode(true) }
-        ModeTab("سرفصل‌های درآمد", HomeColors.Emerald500, HomeColors.Emerald300, active = !expense) { onMode(false) }
-    }
-}
-
-@Composable
-private fun ModeTab(label: String, base: Color, activeText: Color, active: Boolean, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(7.5.dp)
-    Row(
-        modifier = Modifier
-            .clip(shape)
-            .then(if (active) Modifier.background(base.copy(alpha = 0.2f)).border(1.dp, base.copy(alpha = 0.3f), shape) else Modifier)
-            .clickable(onClick = onClick)
-            .padding(horizontal = if (active) 8.5.dp else 7.5.dp, vertical = if (active) 4.75.dp else 3.75.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.625.dp),
-    ) {
-        Box(Modifier.size(7.5.dp).clip(RoundedCornerShape(50)).background(base))
-        WebText(label, 11.25f, if (active) activeText else HomeColors.TextMuted, if (active) FontWeight.Black else FontWeight.Bold, lineHeight = 15f)
-    }
-}
-
-@Composable
-private fun EmptyDashed(text: String) {
+internal fun EmptyDashed(text: String) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -270,7 +206,7 @@ private val loanPaths = listOf(
 
 /** لوگوی «وام» (`068-hesabno-loan-logo-asset`، viewBox ۶۴). */
 @Composable
-private fun LoanLogo(modifier: Modifier) {
+internal fun LoanLogo(modifier: Modifier) {
     val paths = androidx.compose.runtime.remember { loanPaths.map { (d, fill, stroke) -> Triple(PathParser().parsePathString(d).toPath(), fill, stroke) } }
     Canvas(modifier = modifier) {
         val factor = size.minDimension / 64f

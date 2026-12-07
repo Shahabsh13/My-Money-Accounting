@@ -179,3 +179,17 @@
 - **فایل‌ها:** `domain/JalaliDays`، `domain/model/{CategoryPeriod,CategoryBars,CategoryBarsSide,CategoryBarItem,CoreCategoryItem}`، `domain/usecase/home/{GetCategoryBarsUseCase,CategoryScriptRules,CoreCategoryRules,SplitSides}`، `TransactionDao/Repository.findFirstNonReversalByDocumentKey`، `ui/feature/home/{HomeCategoryBarsWidget,CategoryBarsUi,CategoryBarRowUi}`، `PersianToday.currentLocal`، آیکون ChartColumn.
 - **آزمون‌ها:** `GetCategoryBarsUseCaseTest` (هر دو داده‌ی مرجع، بازهٔ ۷ روزه، جابه‌جایی روز `ns` در مرز سال و کبیسه)، افزوده‌های `HomeFormatterTest` (متن‌ها، درصد، واحد 159، NaN) و `HomeScreenScreenshotTest` (زبانه‌ها).
 - **بعدی:** ۵ب-۳ب نمودار دایره‌ای دسته‌ها (`N9` + اسکریپت 191).
+
+## مرحلهٔ ۵ب-۳ب: «نمودار دایره‌ای دسته‌ها»
+
+- **منبع رفتار:** `N9`/`gg`/`bg`/`aN` در `067-inline.js` و اسکریپت `191-hesabno-donut-category-icons`. مرجع: اجرای واقعی صفحه با seed4 (۵۳۴٬۷۰۰ ریال؛ ۵۶/۲۸/۱۳/۲/۰/۰٪).
+- **داده:** فقط سرفصل‌های `bg` هسته با «امروز» تهران (بازه‌های امروز/۷/۱۴/۳۰ روزه، پیش‌فرض یک ماهه)، ۷ سرفصل اول با درصد گرد؛ نمودار فقط وقتی جمع مثبت و فهرست ناخالی است. آیکون ردیف‌ها از 191 (نام برابر یا شامل ۴+ نویسه در همان گروه، فعال؛ پیش‌فرض 🧾/💰؛ لوگوی وام).
+- **دایره:** viewBox ۱۴۰ در ۱۵۰dp، شعاع ۵۲، ضخامت ۱۵ و برش انتخاب‌شده ۱۹، از بالا ساعتگرد، طول هر برش از درصد **گرد‌شده** (مثل WebView، جمع می‌تواند کمتر از ۱۰۰ باشد). درصد منفی/NaN مثل dasharray نامعتبر کل دایره را می‌کشد.
+- **انتخاب برش:** لمس ردیف مرکز دایره را به نام/درصد/مبلغ آن عوض می‌کند و برش ضخیم می‌شود؛ تعویض هزینه/درآمد انتخاب را پاک می‌کند و تعویض بازه نه (مثل `useState` در `N9`).
+- **اصلاح‌های عمدی نسبت به WebView (به درخواست کاربر، WebView دست نخورد):**
+  - در WebView لمس هر ردیف یا برش، صفحه را سفید می‌کند (خطای React `removeChild`، چون اسکریپت‌های 238/240 ارقام متن مرکز را در span می‌پیچند). در Native انتخاب برش طبق طراحی `N9` کار می‌کند؛ ظاهر حالت انتخاب از اجرای WebView با غیرفعال کردن 191/238/240 گرفته شد.
+  - مبلغ مرکز دایره در WebView با اسکریپت 240 به ۷px و ۱۰٫۵px عرض فشرده و عملاً ناخوانا می‌شود؛ در Native کامل با ۱۰px (حداکثر ۸۶dp، بریده با «…»).
+- **محدودیت‌ها:** `icon`/`emoji` سرفصل (در extraJson) خوانده نمی‌شود و تصویر نشانی‌دار هنوز رسم نمی‌شود؛ تاریخ‌های غیراستاندارد مثل ۵ب-۳الف.
+- **فایل‌ها:** `domain/model/{CategoryDonut,DonutSide,DonutSlice}`، `CategoryPeriod.Today`، `domain/usecase/home/{GetCategoryDonutUseCase,DonutPictureRules}`، `ui/feature/home/{HomeCategoryDonutWidget,HomeChartTabs,CategoryDonutUi,DonutSliceUi}`.
+- **آزمون‌ها:** `GetCategoryBarsUseCaseTest.donutMatchesWebView` و `donutPictureMatchesScript191`، `HomeFormatterTest.categoryDonutGeometryAndTexts`، افزوده‌های `HomeScreenScreenshotTest`.
+- **بعدی:** ۵ب-۴ میانبرها، تکرارشونده‌ها، وام‌ها، کارت بانک‌ها، تراکنش‌های اخیر.

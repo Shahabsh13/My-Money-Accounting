@@ -83,6 +83,21 @@ class HomeScreenScreenshotTest {
             ),
             expense = true, HomeSettings(currencyRaw = "rial"), hidden = false,
         ),
+        categoryDonut = HomeFormatter.categoryDonut(
+            com.maymoney.app.domain.model.CategoryDonut(
+                com.maymoney.app.domain.model.CategoryPeriod.Days30,
+                expense = com.maymoney.app.domain.model.DonutSide(
+                    375_000,
+                    listOf(
+                        com.maymoney.app.domain.model.DonutSlice("خوراک", 290_000, 77, "🍔", false),
+                        com.maymoney.app.domain.model.DonutSlice("حمل و نقل", 80_000, 21, null, false),
+                        com.maymoney.app.domain.model.DonutSlice("هزینه کارمزد و بهره", 5_000, 1, null, false),
+                    ),
+                ),
+                income = com.maymoney.app.domain.model.DonutSide(0, emptyList()),
+            ),
+            expense = true, selected = null, HomeSettings(currencyRaw = "rial"), hidden = false,
+        ),
     )
 
     private fun todayItem(
@@ -101,10 +116,13 @@ class HomeScreenScreenshotTest {
         var openedTransaction: Int? = null
         var barsPeriod: com.maymoney.app.domain.model.CategoryPeriod? = null
         var barsExpense: Boolean? = null
+        var donutSlice: Int? = null
+        var donutPeriod: com.maymoney.app.domain.model.CategoryPeriod? = null
         compose.setContent {
             HomeScreen(
                 state = state, onToggleHidden = { hiddenToggles++ }, onAction = { opened = it }, onOpenTransaction = { openedTransaction = it },
                 onBarsPeriod = { barsPeriod = it }, onBarsMode = { barsExpense = it },
+                onDonutSlice = { donutSlice = it }, onDonutPeriod = { donutPeriod = it },
             )
         }
         compose.onNodeWithText("درآمد این ماه").assertExists()
@@ -134,10 +152,16 @@ class HomeScreenScreenshotTest {
         // لمس با اکشن معنایی (ردیف ممکن است زیر نوار پایین باشد).
         compose.onNodeWithText("تاکسی").performSemanticsAction(SemanticsActions.OnClick)
         assertTrue(openedTransaction == 102)
-        compose.onNodeWithText("۷ روزه").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onAllNodesWithText("۷ روزه").onFirst().performSemanticsAction(SemanticsActions.OnClick)
         assertTrue(barsPeriod == com.maymoney.app.domain.model.CategoryPeriod.Days7)
         compose.onNodeWithText("سرفصل‌های درآمد").performSemanticsAction(SemanticsActions.OnClick)
         assertTrue(barsExpense == false)
+        compose.onNodeWithText("نمودار دایره‌ای دسته‌ها").assertExists()
+        compose.onNodeWithText("۳ سرفصل").assertExists()
+        compose.onNodeWithText("۲۱٪").performSemanticsAction(SemanticsActions.OnClick)
+        assertTrue(donutSlice == 1)
+        compose.onNodeWithText("امروز (ساعتی)").performSemanticsAction(SemanticsActions.OnClick)
+        assertTrue(donutPeriod == com.maymoney.app.domain.model.CategoryPeriod.Today)
     }
 
     private fun save(name: String, bitmap: Bitmap) {

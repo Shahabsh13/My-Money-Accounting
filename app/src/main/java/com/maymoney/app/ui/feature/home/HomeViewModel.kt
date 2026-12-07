@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.CategoryBars
+import com.maymoney.app.domain.model.CategoryDonut
 import com.maymoney.app.domain.model.CategoryPeriod
 import com.maymoney.app.domain.model.HomeCards
 import com.maymoney.app.domain.model.HomeSummary
@@ -13,6 +14,7 @@ import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.repository.UserProfileRepository
 import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
+import com.maymoney.app.domain.usecase.home.GetCategoryDonutUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeCardsUseCase
 import com.maymoney.app.domain.usecase.home.GetTodayTransactionsUseCase
 import java.time.LocalDate
@@ -35,6 +37,7 @@ class HomeViewModel(
     private val getHomeCards: GetHomeCardsUseCase,
     private val getTodayTransactions: GetTodayTransactionsUseCase,
     private val getCategoryBars: GetCategoryBarsUseCase,
+    private val getCategoryDonut: GetCategoryDonutUseCase,
     /** «امروز» شمسی در منطقهٔ زمانی دستگاه (اسکریپت 159 با `new Date()`). */
     private val localToday: () -> JalaliDate = today,
     /** تاریخ میلادی محلی دستگاه برای «سررسید نزدیک» (`new Date()` در اسکریپت 090). */
@@ -49,6 +52,10 @@ class HomeViewModel(
     private var bars: CategoryBars? = null
     private var barsPeriod = CategoryPeriod.Days30
     private var barsExpense = true
+    private var donut: CategoryDonut? = null
+    private var donutPeriod = CategoryPeriod.Days30
+    private var donutExpense = true
+    private var donutSelected: Int? = null
 
     /** وضعیت فعلی صفحه. */
     val state: StateFlow<HomeUiState> = _state.asStateFlow()
@@ -76,6 +83,8 @@ class HomeViewModel(
                 val loadedToday = getTodayTransactions(date.toStorageString())
                 val loadedBars = getCategoryBars(barsPeriod, date, localToday())
                 bars = loadedBars
+                val loadedDonut = getCategoryDonut(donutPeriod, date)
+                donut = loadedDonut
                 summary = loaded
                 cards = loadedCards
                 todayItems = loadedToday
@@ -88,6 +97,7 @@ class HomeViewModel(
                         widgets = widgets,
                         today = todayUi(loadedToday, it.hidden),
                         categoryBars = HomeFormatter.categoryBars(loadedBars, barsExpense, settings, it.hidden),
+                        categoryDonut = donutUi(loadedDonut, it.hidden),
                         errorMessage = null,
                     )
                 }
@@ -109,6 +119,7 @@ class HomeViewModel(
                 cards = summary?.let { s -> cards?.let { c -> cardsUi(s, c, hidden) } },
                 today = todayItems?.let { todayUi(it, hidden) },
                 categoryBars = bars?.let { HomeFormatter.categoryBars(it, barsExpense, settings, hidden) },
+                categoryDonut = donut?.let { donutUi(it, hidden) },
             )
         }
     }
@@ -129,6 +140,40 @@ class HomeViewModel(
                 _state.update { it.copy(errorMessage = error.message ?: error::class.java.simpleName) }
             }
         }
+    }
+
+    private fun donutUi(data: CategoryDonut, hidden: Boolean) =
+        HomeFormatter.categoryDonut(data, donutExpense, donutSelected, settings, hidden)
+
+    /** زبانهٔ بازهٔ نمودار دایره‌ای (برش انتخاب‌شده می‌ماند، مثل `N9`). */
+    fun selectDonutPeriod(period: CategoryPeriod) {
+        if (period == donutPeriod && donut?.period == period) return
+        donutPeriod = period
+        viewModelScope.launch {
+            try {
+                val loaded = getCategoryDonut(period, today())
+                if (period != donutPeriod) return@launch
+                donut = loaded
+                _state.update { it.copy(categoryDonut = donutUi(loaded, it.hidden)) }
+            } catch (cancel: CancellationException) {
+                throw cancel
+            } catch (error: Exception) {
+                _state.update { it.copy(errorMessage = error.message ?: error::class.java.simpleName) }
+            }
+        }
+    }
+
+    /** زبانهٔ هزینه/درآمد نمودار دایره‌ای؛ انتخاب برش پاک می‌شود. */
+    fun selectDonutMode(expense: Boolean) {
+        donutExpense = expense
+        donutSelected = null
+        _state.update { current -> current.copy(categoryDonut = donut?.let { donutUi(it, current.hidden) }) }
+    }
+
+    /** لمس برش یا ردیف: انتخاب یا لغو انتخاب. */
+    fun toggleDonutSlice(index: Int) {
+        donutSelected = if (donutSelected == index) null else index
+        _state.update { current -> current.copy(categoryDonut = donut?.let { donutUi(it, current.hidden) }) }
     }
 
     /** زبانهٔ هزینه/درآمد نمودار افقی سرفصل‌ها. */

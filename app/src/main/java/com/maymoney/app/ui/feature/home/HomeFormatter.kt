@@ -7,6 +7,7 @@ import com.maymoney.app.domain.model.HomeCards
 import com.maymoney.app.domain.model.HomeSummary
 import com.maymoney.app.domain.model.ReceivablesPayables
 import com.maymoney.app.domain.model.CategoryBars
+import com.maymoney.app.domain.model.CategoryDonut
 import com.maymoney.app.domain.model.TodayTransaction
 import com.maymoney.app.domain.model.TodayTransactions
 import com.maymoney.app.domain.model.UserProfile
@@ -196,6 +197,53 @@ object HomeFormatter {
             emptyText = if (rows.isEmpty()) "در بازه انتخابی هیچ ${if (expense) "هزینه‌ای" else "درآمدی"} ثبت نشده است." else null,
         )
     }
+
+    /** رنگ‌های `aN` هسته به ترتیب برش. */
+    val donutColors = listOf(
+        0xFF10B981, 0xFFF43F5E, 0xFF8B5CF6, 0xFF0EA5E9, 0xFFF59E0B,
+        0xFFEC4899, 0xFF14B8A6, 0xFF6366F1, 0xFF84CC16, 0xFFD97706,
+    ).map { androidx.compose.ui.graphics.Color(it) }
+
+    /**
+     * نمودار دایره‌ای (`N9` + 191). مبالغ با `Ze` و تنظیمات؛ مبلغ مرکز به‌جای فشرده‌سازی خراب اسکریپت 240 در
+     * WebView کامل نوشته می‌شود (اصلاح عمدی). [selected] شمارهٔ برش انتخاب‌شده (state محلی).
+     */
+    fun categoryDonut(donut: CategoryDonut, expense: Boolean, selected: Int?, settings: HomeSettings, hidden: Boolean): CategoryDonutUi {
+        val side = if (expense) donut.expense else donut.income
+        var cumulative = 0L
+        var cumulativeNaN = false
+        val slices = side.slices.mapIndexed { index, slice ->
+            val percent = slice.percent
+            val start = if (cumulativeNaN) 0f else cumulative / 100f
+            if (percent == null) cumulativeNaN = true else cumulative += percent
+            DonutSliceUi(
+                name = slice.name,
+                color = donutColors[index % donutColors.size],
+                icon = if (slice.loanLogo) null else (slice.picture ?: if (expense) "🧾" else "💰").takeUnless { isImageLike(it) },
+                loanLogo = slice.loanLogo,
+                amountText = if (hidden) "•••" else money(slice.amount, settings),
+                percentText = (percent?.let { Numbers.toPersianDigits(it.toString()) } ?: "NaN") + "٪",
+                centerAmountText = if (hidden) HIDDEN_TODAY_AMOUNT else money(slice.amount, settings),
+                sweep = percent?.takeIf { it >= 0 }?.let { it / 100f },
+                start = start,
+            )
+        }
+        return CategoryDonutUi(
+            period = donut.period,
+            expense = expense,
+            totalText = if (hidden) HIDDEN_SHORT else money(side.total, settings),
+            centerLabel = if (expense) "کل هزینه‌ها" else "کل درآمدها",
+            centerAmount = if (hidden) HIDDEN_TODAY_AMOUNT else money(side.total, settings),
+            centerCount = Numbers.toPersianDigits(slices.size.toString()) + " سرفصل",
+            slices = slices,
+            selected = selected?.takeIf { it in slices.indices },
+            emptyText = if (slices.isEmpty()) "در بازه انتخابی هیچ ${if (expense) "هزینه‌ای" else "درآمدی"} ثبت نشده است." else null,
+        )
+    }
+
+    private fun isImageLike(picture: String): Boolean =
+        Regex("^(https?:|data:image/|blob:|/|\\.\\.?/)", RegexOption.IGNORE_CASE).containsMatchIn(picture) ||
+            Regex("\\.(png|jpe?g|svg|webp)(?:[?#]|$)", RegexOption.IGNORE_CASE).containsMatchIn(picture)
 
     /** `percent` اسکریپت 159: `toFixed(1)`، عدد صحیح بدون اعشار و «.» به «/». */
     fun scriptPercent(value: Double): String {
