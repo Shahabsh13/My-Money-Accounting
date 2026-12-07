@@ -371,8 +371,9 @@ private fun ActionButton(label: String, icon: Lucide, iconSize: Dp, style: HomeA
     }
 }
 
+/** نوار پایین مشترک؛ [activeIndex] زبانهٔ فعال (۰ خانه، ۱ تراکنش‌ها، ۲ گزارش‌ها، ۳ بیشتر). */
 @Composable
-private fun HomeBottomNav(modifier: Modifier, onAction: (HomeAction) -> Unit) {
+internal fun HomeBottomNav(modifier: Modifier, onAction: (HomeAction) -> Unit, activeIndex: Int = 0, onHome: () -> Unit = {}) {
     val framed = HomeColors.NavFramed
     Column(
         modifier = modifier
@@ -387,10 +388,10 @@ private fun HomeBottomNav(modifier: Modifier, onAction: (HomeAction) -> Unit) {
             modifier = Modifier.fillMaxWidth().padding(start = if (framed) 8.5.dp else 7.5.dp, end = if (framed) 8.5.dp else 7.5.dp, top = 7.5.dp, bottom = if (framed) 8.5.dp else 7.5.dp),
             horizontalArrangement = Arrangement.spacedBy(3.75.dp),
         ) {
-            NavItem("خانه", Lucide.House, active = true, Modifier.weight(1f)) {}
-            NavItem("تراکنش‌ها", Lucide.ReceiptText, active = false, Modifier.weight(1f)) { onAction(HomeAction.TabTransactions) }
-            NavItem("گزارش‌ها", Lucide.ChartPie, active = false, Modifier.weight(1f)) { onAction(HomeAction.TabReports) }
-            NavItem("بیشتر", Lucide.LayoutGrid, active = false, Modifier.weight(1f)) { onAction(HomeAction.TabMore) }
+            NavItem("خانه", Lucide.House, active = activeIndex == 0, Modifier.weight(1f), onHome)
+            NavItem("تراکنش‌ها", Lucide.ReceiptText, active = activeIndex == 1, Modifier.weight(1f)) { onAction(HomeAction.TabTransactions) }
+            NavItem("گزارش‌ها", Lucide.ChartPie, active = activeIndex == 2, Modifier.weight(1f)) { onAction(HomeAction.TabReports) }
+            NavItem("بیشتر", Lucide.LayoutGrid, active = activeIndex == 3, Modifier.weight(1f)) { onAction(HomeAction.TabMore) }
         }
     }
 }

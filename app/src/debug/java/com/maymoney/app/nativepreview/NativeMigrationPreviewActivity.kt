@@ -39,10 +39,14 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.maymoney.app.di.AppContainer
 import com.maymoney.app.domain.JalaliCalendar
 import androidx.activity.compose.BackHandler
+import androidx.paging.compose.collectAsLazyPagingItems
+import com.maymoney.app.ui.feature.home.HomeAction
 import com.maymoney.app.ui.feature.home.HomeScreen
 import com.maymoney.app.ui.feature.home.HomeViewModel
 import com.maymoney.app.ui.feature.nativemigration.NativeMigrationScreen
 import com.maymoney.app.ui.feature.nativemigration.NativeMigrationViewModel
+import com.maymoney.app.ui.feature.transactions.TransactionsScreen
+import com.maymoney.app.ui.feature.transactions.TransactionsViewModel
 import com.maymoney.app.ui.datepicker.JalaliDatePickerSheet
 import com.maymoney.app.ui.datepicker.PersianToday
 import com.maymoney.app.ui.theme.MayMoneyTheme
@@ -74,15 +78,44 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     localToday = PersianToday::currentLocal,
                 )
             }
+            // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
+            initializer {
+                TransactionsViewModel(
+                    getTransactionList = container.getTransactionList,
+                    storedValues = container.storedValueRepository,
+                    localToday = PersianToday::currentLocal,
+                )
+            }
         }
         val provider = ViewModelProvider(this, factory)
         val migrationViewModel = provider[NativeMigrationViewModel::class.java]
         val homeViewModel = provider[HomeViewModel::class.java]
+        val transactionsViewModel = provider[TransactionsViewModel::class.java]
         setContent {
-            var homeOpen by remember { mutableStateOf(false) }
-            if (homeOpen) {
+            // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
+            var screen by remember { mutableStateOf(SCREEN_MENU) }
+            val openTransactions = {
+                transactionsViewModel.refresh()
+                screen = SCREEN_TRANSACTIONS
+            }
+            val openHome = {
+                homeViewModel.refresh()
+                screen = SCREEN_HOME
+            }
+            if (screen == SCREEN_TRANSACTIONS) {
+                val transactionsState by transactionsViewModel.state.collectAsState()
+                val rows = transactionsViewModel.rows.collectAsLazyPagingItems()
+                BackHandler { openHome() }
+                TransactionsScreen(
+                    state = transactionsState,
+                    rows = rows,
+                    onFilter = transactionsViewModel::selectFilter,
+                    onQuery = transactionsViewModel::search,
+                    onHome = openHome,
+                )
+            } else if (screen == SCREEN_HOME) {
                 val homeState by homeViewModel.state.collectAsState()
-                BackHandler { homeOpen = false }
+                BackHandler { screen = SCREEN_MENU }
                 HomeScreen(
                     state = homeState,
                     onToggleHidden = homeViewModel::toggleHidden,
@@ -91,18 +124,25 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onDonutPeriod = homeViewModel::selectDonutPeriod,
                     onDonutMode = homeViewModel::selectDonutMode,
                     onDonutSlice = homeViewModel::toggleDonutSlice,
+                    onAction = { action ->
+                        // «مشاهده همه» و زبانهٔ «تراکنش‌ها» به فهرست بومی می‌روند؛ بقیه هنوز بومی نشده‌اند.
+                        if (action == HomeAction.AllTransactions || action == HomeAction.TabTransactions) openTransactions()
+                    },
                 )
             } else {
                 NativeMigrationPreviewScreen(
                     migrationViewModel = migrationViewModel,
-                    onOpenHome = {
-                        homeViewModel.refresh()
-                        homeOpen = true
-                    },
+                    onOpenHome = openHome,
                     onClose = ::finish,
                 )
             }
         }
+    }
+
+    private companion object {
+        const val SCREEN_MENU = 0
+        const val SCREEN_HOME = 1
+        const val SCREEN_TRANSACTIONS = 2
     }
 }
 
