@@ -8,7 +8,9 @@ import com.maymoney.app.data.local.entity.TransactionLegEntity
 import com.maymoney.app.data.mapper.toDomain
 import com.maymoney.app.data.mapper.toEntity
 import com.maymoney.app.data.mapper.toLegEntities
+import com.maymoney.app.data.mapper.legacyIdOf
 import com.maymoney.app.domain.model.Transaction
+import com.maymoney.app.domain.model.TransactionSortKey
 import com.maymoney.app.domain.repository.TransactionRepository
 
 /** پیاده‌سازی Room برای [TransactionRepository]؛ ردیف‌های سند مرکب در `transaction_legs` نوشته و خوانده می‌شوند. */
@@ -34,6 +36,13 @@ class TransactionRepositoryImpl(
         withLegsFor(dao.getBetweenDates(fromDate, toDate))
 
     override suspend fun getWithEmbeddedCheck(): List<Transaction> = withLegsFor(dao.getWithEmbeddedCheck())
+
+    override suspend fun getSortKeys(): List<TransactionSortKey> = dao.getSortKeys().map {
+        TransactionSortKey(it.position, legacyIdOf(it.jsId, it.jsIdIsNumber), legacyIdOf(it.documentNumber, it.documentNumberIsNumber), it.date, it.time)
+    }
+
+    override suspend fun getByPositions(positions: List<Int>): List<Transaction> =
+        withLegsFor(positions.distinct().chunked(SQLITE_MAX_ARGS).flatMap { dao.getByPositions(it) }.sortedBy { it.position })
 
     override suspend fun findFirstNonReversalByDocumentKey(key: String): Transaction? =
         dao.findFirstNonReversalByDocumentKey(key)?.let { withLegsFor(listOf(it)).single() }

@@ -27,5 +27,7 @@ data class HomeUiState(
     val loans: LoansUi? = null,
     /** ردیف‌های «حساب‌های بانکی»؛ null تا بارگذاری. */
     val banks: List<BankRowUi>? = null,
+    /** ردیف‌های «آخرین تراکنش‌ها»؛ null تا بارگذاری. */
+    val recent: List<RecentRowUi>? = null,
     val errorMessage: String? = null,
 )

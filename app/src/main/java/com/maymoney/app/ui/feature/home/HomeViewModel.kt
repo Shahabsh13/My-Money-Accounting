@@ -7,6 +7,7 @@ import com.maymoney.app.domain.model.CategoryBars
 import com.maymoney.app.domain.model.CategoryDonut
 import com.maymoney.app.domain.model.CategoryPeriod
 import com.maymoney.app.domain.model.HomeBank
+import com.maymoney.app.domain.model.RecentTransaction
 import com.maymoney.app.domain.model.HomeCards
 import com.maymoney.app.domain.model.HomeQuickLists
 import com.maymoney.app.domain.model.HomeSummary
@@ -18,6 +19,7 @@ import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryDonutUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeBanksUseCase
+import com.maymoney.app.domain.usecase.home.GetRecentTransactionsUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeCardsUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeQuickListsUseCase
 import com.maymoney.app.domain.usecase.home.GetTodayTransactionsUseCase
@@ -44,6 +46,7 @@ class HomeViewModel(
     private val getCategoryDonut: GetCategoryDonutUseCase,
     private val getQuickLists: GetHomeQuickListsUseCase,
     private val getHomeBanks: GetHomeBanksUseCase,
+    private val getRecentTransactions: GetRecentTransactionsUseCase,
     /** «امروز» شمسی در منطقهٔ زمانی دستگاه (اسکریپت 159 با `new Date()`). */
     private val localToday: () -> JalaliDate = today,
     /** تاریخ میلادی محلی دستگاه برای «سررسید نزدیک» (`new Date()` در اسکریپت 090). */
@@ -64,6 +67,7 @@ class HomeViewModel(
     private var donutSelected: Int? = null
     private var quickLists: HomeQuickLists? = null
     private var homeBanks: List<HomeBank>? = null
+    private var recentItems: List<RecentTransaction>? = null
 
     /** وضعیت فعلی صفحه. */
     val state: StateFlow<HomeUiState> = _state.asStateFlow()
@@ -97,6 +101,8 @@ class HomeViewModel(
                 quickLists = loadedLists
                 val loadedBanks = getHomeBanks(loaded.banks)
                 homeBanks = loadedBanks
+                val loadedRecent = getRecentTransactions()
+                recentItems = loadedRecent
                 summary = loaded
                 cards = loadedCards
                 todayItems = loadedToday
@@ -114,6 +120,7 @@ class HomeViewModel(
                         recurring = HomeFormatter.recurring(loadedLists.recurring, settings, it.hidden),
                         loans = HomeFormatter.loans(loadedLists.activeLoans, loadedCards.remainingInstallments, settings, it.hidden),
                         banks = HomeFormatter.banks(loadedBanks, settings, it.hidden),
+                        recent = HomeFormatter.recent(loadedRecent, localToday(), settings, it.hidden),
                         errorMessage = null,
                     )
                 }
@@ -140,6 +147,7 @@ class HomeViewModel(
                 recurring = quickLists?.let { HomeFormatter.recurring(it.recurring, settings, hidden) },
                 loans = quickLists?.let { q -> cards?.let { c -> HomeFormatter.loans(q.activeLoans, c.remainingInstallments, settings, hidden) } },
                 banks = homeBanks?.let { HomeFormatter.banks(it, settings, hidden) },
+                recent = recentItems?.let { HomeFormatter.recent(it, localToday(), settings, hidden) },
             )
         }
     }

@@ -216,3 +216,15 @@
 - **محدودیت‌ها:** نمادهای SVG اختصاصی `Pa` برای بانک‌های بدون تصویر («توسعه صادرات»، «بانک مرکزی») پیاده نشده و آیکون پیش‌فرض رسم می‌شود؛ `logo` سفارشی حساب نادیده؛ سایه‌ها رسم نمی‌شوند.
 - **آزمون‌ها:** `BankCatalogTest` (هم‌خوان با اجرای `yk` در Node)، `BankLogoRepositoryImplTest`، `GetHomeQuickListsUseCaseTest.countsActiveLoans`، ردیف‌های بانک در `GetHomeSummaryUseCaseTest`، `HomeFormatterTest.{loansWidgetMatchesWebView,bankRowsMatchWebView}`، افزوده‌های `HomeScreenScreenshotTest`.
 - **بعدی:** ۵ب-۴ج آخرین تراکنش‌ها، سپس ۵ب-۵ تم روشن.
+
+## مرحلهٔ ۵ب-۴ج: «آخرین تراکنش‌ها»
+
+- **منبع رفتار:** مورد `recentTransactions` داشبورد `067-inline.js` (`Qr`، `qe`)، نشانهٔ حساب اسکریپت 189، نشانهٔ وام 069، لوگوی بانک 106، برچسب تاریخ 105 (`__hesabnoDateLabel`)، حالت خالی 107، ظاهر 235. مرجع: seed7 در Chromium (۱۶ آذر ۱۴۰۵).
+- **داده:** فقط ستون‌های مرتب‌سازی همهٔ اسناد خوانده می‌شود (`TransactionDao.getSortKeys`)، با همان `Qr` و الگوریتم V8 مرتب و پنج سند اول کامل خوانده می‌شود (`getByPositions`)؛ کل اسناد بارگذاری نمی‌شود.
+- **ردیف:** عنوان (سند مرکب: «سند مرکب»)، نشان «عطف به #» و «اصلاح‌شده»، `account || "حساب مبدأ"`، مبلغ «علامت + مبلغ» با رنگ `qe` (درآمد زمردی +، هزینه رز −، انتقال آسمانی ⇄، برگشتی کهربایی ↺)، پنهان «••••»، و «امروز، …»/«دیروز، …»/«شنبه، …» با منطقهٔ زمانی دستگاه.
+- **نشانه:** وام (`isLoanTransaction`/`loanId`/`installmentId` یا متن قسط/وام/تسهیلات) → لوگوی وام یا 🛍️ برای خرید اقساطی؛ سند مرکب → `picture`/`icon` یا 📑؛ وگرنه سرفصل/حساب پیدا شده با `findAccount` (نام برابر یا شمول نام ≥۴ حرف): `picture`، یا 🏦/💵/📄.
+- **انحراف‌های ثبت‌شده (اصلاح سمت Native):** (۱) اسکریپت 106 لوگوی بانک را از متن کل ردیف حدس می‌زند و مثلاً برای «انتقال به ملی» از حساب ملت لوگوی «ملی» می‌گذارد؛ Native لوگوی همان حساب بانکی پیداشده را نشان می‌دهد. (۲) نوعی جز income/expense/transfer (بدون برگشتی) در WebView باعث خطای `ft.icon` و از کار افتادن داشبورد می‌شود؛ Native ردیف را با رنگ خنثی و بدون علامت نشان می‌دهد.
+- **ناوبری:** «مشاهده همه» → `AllTransactions`، ردیف → باز کردن سند با `position` (هنوز صفحهٔ Native ندارند).
+- **محدودیت‌ها:** `bankName`/`alias`/`logo`/`icon` حساب‌ها در extraJson خوانده نمی‌شود؛ `findTransaction` اسکریپت 189 که با عنوان تکراری ممکن است سند دیگری را بگیرد پیاده نشده؛ تصویر URL حساب رسم نمی‌شود.
+- **آزمون‌ها:** `GetRecentTransactionsUseCaseTest` (seed7 و نشانه‌ها)، `RelativeDateLabelTest` (هم‌خوان با اجرای 105 در Node)، `TransactionExtraFieldsTest`، `HomeFormatterTest.recentRowsMatchWebView`، افزوده‌های `HomeScreenScreenshotTest`.
+- **بعدی:** ۵ب-۵ تم روشن.

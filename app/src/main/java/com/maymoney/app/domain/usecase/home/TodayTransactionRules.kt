@@ -4,6 +4,7 @@ import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.EmbeddedCheck
 import com.maymoney.app.domain.model.LegacyId
 import com.maymoney.app.domain.model.Transaction
+import com.maymoney.app.domain.model.TransactionSortKey
 import java.util.Locale
 
 /**
@@ -107,7 +108,12 @@ object TodayTransactionRules {
     }
 
     /** `Qr(t, s, "desc")`: منفی یعنی [t] قبل از [s]. */
-    fun compareDesc(t: Transaction, s: Transaction): Double {
+    fun compareDesc(t: Transaction, s: Transaction): Double = compareKeysDesc(key(t), key(s))
+
+    private fun key(t: Transaction) = TransactionSortKey(t.position, t.id, t.documentNumber, t.date, t.time)
+
+    /** همان `Qr(t, s, "desc")` روی کلیدهای مرتب‌سازی. */
+    fun compareKeysDesc(t: TransactionSortKey, s: TransactionSortKey): Double {
         val l = normalizedDate(t.date)
         val c = normalizedDate(s.date)
         if (l != c) return sign(c.compareTo(l))

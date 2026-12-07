@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import com.maymoney.app.data.local.query.TransactionSortKeyRow
 import com.maymoney.app.data.local.entity.TransactionEntity
 
 /** دسترسی Room به جدول `transactions`؛ خروجی به ترتیب اصلی آرایهٔ JS است. */
@@ -37,4 +38,11 @@ interface TransactionDao {
             "ORDER BY position LIMIT 1",
     )
     suspend fun findFirstNonReversalByDocumentKey(key: String): TransactionEntity?
+
+    /** ستون‌هایی که مرتب‌سازی `Qr` لازم دارد. */
+    @Query("SELECT position, jsId, jsIdIsNumber, documentNumber, documentNumberIsNumber, date, time FROM transactions ORDER BY position")
+    suspend fun getSortKeys(): List<TransactionSortKeyRow>
+
+    @Query("SELECT * FROM transactions WHERE position IN (:positions) ORDER BY position")
+    suspend fun getByPositions(positions: List<Int>): List<TransactionEntity>
 }

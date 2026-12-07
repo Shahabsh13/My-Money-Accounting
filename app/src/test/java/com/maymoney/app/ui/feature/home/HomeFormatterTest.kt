@@ -9,6 +9,10 @@ import com.maymoney.app.domain.model.SmsCounts
 import com.maymoney.app.domain.model.CategoryBarItem
 import com.maymoney.app.domain.model.CategoryDonut
 import com.maymoney.app.domain.model.HomeBank
+import com.maymoney.app.domain.model.RecentIcon
+import com.maymoney.app.domain.model.RecentKind
+import com.maymoney.app.domain.model.RecentTransaction
+import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.RecurringRule
 import com.maymoney.app.domain.model.Shortcut
 import com.maymoney.app.domain.model.DonutSide
@@ -293,5 +297,25 @@ class HomeFormatterTest {
         assertEquals(listOf("۵۰،۱۲۱،۳۰۱ ریال", "-۲،۵۰۰،۰۰۰ ریال", "۰ ریال"), rows.map { it.amountText })
         assertEquals(listOf(false, true, false), rows.map { it.negative })
         assertEquals(listOf("••••••"), HomeFormatter.banks(items.take(1), rial, true).map { it.amountText })
+    }
+
+    /** مرجع WebView (seed7): «↺ ۱۲۰،۰۰۰ ریال»، «− ۳۵۰،۰۰۰ ریال»، «⇄ ۲،۰۰۰،۰۰۰ ریال»، «+ ۵۰،۰۰۰،۰۰۰ ریال». */
+    @Test
+    fun recentRowsMatchWebView() {
+        val rial = HomeSettings(currencyRaw = "rial")
+        fun item(kind: RecentKind, amount: Long, date: String, reversal: String? = null) =
+            RecentTransaction(0, "t", kind, "ملت", amount, reversal, false, date, RecentIcon.Glyph("📄"))
+        val rows = HomeFormatter.recent(
+            listOf(
+                item(RecentKind.Reversal, 120_000, "1405/09/16", "4"), item(RecentKind.Expense, 350_000, "1405/09/15"),
+                item(RecentKind.Transfer, 2_000_000, "1405/09/16"), item(RecentKind.Income, 50_000_000, "1405/09/14"),
+            ),
+            JalaliDate(1405, 9, 16), rial, false,
+        )
+        assertEquals(listOf("↺ ۱۲۰،۰۰۰ ریال", "− ۳۵۰،۰۰۰ ریال", "⇄ ۲،۰۰۰،۰۰۰ ریال", "+ ۵۰،۰۰۰،۰۰۰ ریال"), rows.map { it.amountText })
+        assertEquals(listOf("امروز، ۱۶ آذر ۱۴۰۵", "دیروز، ۱۵ آذر ۱۴۰۵", "امروز، ۱۶ آذر ۱۴۰۵", "شنبه، ۱۴ آذر ۱۴۰۵"), rows.map { it.dateText })
+        assertEquals("۴", rows[0].reversalNumber)
+        val hidden = HomeFormatter.recent(listOf(item(RecentKind.Expense, 1, "x")), JalaliDate(1405, 9, 16), rial, true)
+        assertEquals("− ••••", hidden.single().amountText)
     }
 }

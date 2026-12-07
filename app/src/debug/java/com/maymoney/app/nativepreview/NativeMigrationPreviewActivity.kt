@@ -70,6 +70,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     getCategoryDonut = container.getCategoryDonut,
                     getQuickLists = container.getHomeQuickLists,
                     getHomeBanks = container.getHomeBanks,
+                    getRecentTransactions = container.getRecentTransactions,
                     localToday = PersianToday::currentLocal,
                 )
             }

@@ -84,6 +84,12 @@ class HomeScreenScreenshotTest {
             expense = true, HomeSettings(currencyRaw = "rial"), hidden = false,
         ),
         shortcuts = listOf(ShortcutUi("قهوه", ShortcutKind.Expense, "۴۵،۰۰۰ ریال", true), ShortcutUi("حقوق ماهانه", ShortcutKind.Income, "۳۰۰ ریال", true)),
+        recent = listOf(
+            RecentRowUi(
+                501, "برگشت تاکسی", com.maymoney.app.domain.model.RecentKind.Reversal, "صندوق", "↺ ۱۲۰،۰۰۰ ریال",
+                "امروز، ۱۶ آذر ۱۴۰۵", "۴", false, com.maymoney.app.domain.model.RecentIcon.Glyph("📄"),
+            ),
+        ),
         loans = LoansUi(true, "۱ وام فعال", "۱ تسهیلات بانکی جاری", "۱۰،۰۰۰،۰۰۰ ریال"),
         banks = listOf(BankRowUi("بانک ملی", "-۲،۵۰۰،۰۰۰ ریال", true, 0xFFFEF9E7, null)),
         recurring = listOf(RecurringCardUi("ماهانه", "سررسید: ۱۴۰۵/۱۰/۰۱", "اجاره خانه", "۱۵،۰۰۰،۰۰۰ ریال")),
@@ -178,6 +184,11 @@ class HomeScreenScreenshotTest {
         compose.onNodeWithText("بانک ملی").performSemanticsAction(SemanticsActions.OnClick)
         assertTrue(opened == HomeAction.BankStatement)
         compose.onNodeWithText("-۲،۵۰۰،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("↺ ۱۲۰،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("مشاهده همه").performSemanticsAction(SemanticsActions.OnClick)
+        assertTrue(opened == HomeAction.AllTransactions)
+        compose.onNodeWithText("برگشت تاکسی").performSemanticsAction(SemanticsActions.OnClick)
+        assertTrue(openedTransaction == 501)
     }
 
     private fun save(name: String, bitmap: Bitmap) {

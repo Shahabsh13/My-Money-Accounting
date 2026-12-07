@@ -41,6 +41,8 @@ class GetCategoryBarsUseCaseTest {
         override suspend fun getBetweenDates(fromDate: String, toDate: String) =
             items.filter { (it.date ?: "") >= fromDate && (it.date ?: "") <= toDate }
         override suspend fun getWithEmbeddedCheck() = items.filter { it.check != null }
+        override suspend fun getSortKeys() = items.map { com.maymoney.app.domain.model.TransactionSortKey(it.position, it.id, it.documentNumber, it.date, it.time) }
+        override suspend fun getByPositions(positions: List<Int>) = items.filter { it.position in positions }
         override suspend fun findFirstNonReversalByDocumentKey(key: String) =
             items.firstOrNull { it.isReversal != true && (it.documentNumber?.text ?: it.id?.text) == key }
     }

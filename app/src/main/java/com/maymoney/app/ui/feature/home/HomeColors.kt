@@ -84,6 +84,11 @@ object HomeColors {
     val LoanLogoBorder = Color(0x7394A3B8)
     /** `divide-stone-800/80`. */
     val BankDivider = Color(0xCC292524)
+    /** `.hesabno-recent-account-logo` تیره (235). */
+    val RecentLogoBg = Color(0x1F94A3B8)
+    val RecentLogoBorder = Color(0x5294A3B8)
+    /** زمینهٔ `.hesabno-bank-mark` در تم تیره. */
+    val BankMarkBg = Color(0xFFD9EEF7)
     /** رنگ آیکون پیش‌فرض بانک (`Pa`). */
     val BankDefaultIcon = Color(0xFF0288D1)
 

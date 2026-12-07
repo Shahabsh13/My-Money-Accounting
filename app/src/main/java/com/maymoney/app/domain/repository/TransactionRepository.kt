@@ -1,6 +1,7 @@
 package com.maymoney.app.domain.repository
 
 import com.maymoney.app.domain.model.Transaction
+import com.maymoney.app.domain.model.TransactionSortKey
 
 /** مخزن [Transaction]؛ قرارداد دامنه که لایهٔ داده پیاده می‌کند. */
 interface TransactionRepository : ListRepository<Transaction> {
@@ -15,4 +16,10 @@ interface TransactionRepository : ListRepository<Transaction> {
      * سند اصلی برگشتی در اسکریپت‌های خانه.
      */
     suspend fun findFirstNonReversalByDocumentKey(key: String): Transaction?
+
+    /** کلیدهای مرتب‌سازی (`Qr`) همهٔ اسناد، به ترتیب اصلی؛ بدون خواندن کل سطرها. */
+    suspend fun getSortKeys(): List<TransactionSortKey>
+
+    /** اسناد با این ترتیب‌های اصلی (`position`)، به ترتیب اصلی و با ردیف‌ها. */
+    suspend fun getByPositions(positions: List<Int>): List<Transaction>
 }

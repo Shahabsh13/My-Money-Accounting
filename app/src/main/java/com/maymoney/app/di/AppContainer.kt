@@ -7,6 +7,7 @@ import com.maymoney.app.data.local.db.RoomTransactionRunner
 import com.maymoney.app.data.local.db.TransactionRunner
 import com.maymoney.app.data.mapper.AccountExtraFields
 import com.maymoney.app.data.mapper.HomeExtraFields
+import com.maymoney.app.data.mapper.TransactionExtraFields
 import com.maymoney.app.data.mapper.LedgerDocumentMapper
 import com.maymoney.app.data.migration.LegacyDataMigratorFactory
 import com.maymoney.app.data.repository.AccountRepositoryImpl
@@ -46,6 +47,7 @@ import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryDonutUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeBanksUseCase
+import com.maymoney.app.domain.usecase.home.GetRecentTransactionsUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeQuickListsUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeCardsUseCase
 import com.maymoney.app.domain.usecase.home.GetTodayTransactionsUseCase
@@ -119,8 +121,14 @@ class AppContainer(context: Context) {
         GetHomeQuickListsUseCase(shortcutRepository, recurringRuleRepository, loanRepository)
     }
 
-    val getHomeBanks: GetHomeBanksUseCase by lazy {
-        GetHomeBanksUseCase(BankLogoRepositoryImpl { appContext.assets.open(BankLogoRepositoryImpl.ASSET_PATH) })
+    private val bankLogos: BankLogoRepositoryImpl by lazy {
+        BankLogoRepositoryImpl { appContext.assets.open(BankLogoRepositoryImpl.ASSET_PATH) }
+    }
+
+    val getHomeBanks: GetHomeBanksUseCase by lazy { GetHomeBanksUseCase(bankLogos) }
+
+    val getRecentTransactions: GetRecentTransactionsUseCase by lazy {
+        GetRecentTransactionsUseCase(transactionRepository, ledgerAccounts, loanRepository, bankLogos, TransactionExtraFields::extras)
     }
 
     val getCategoryDonut: GetCategoryDonutUseCase by lazy {

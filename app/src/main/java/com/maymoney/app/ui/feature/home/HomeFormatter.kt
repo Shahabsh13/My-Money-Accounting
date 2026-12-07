@@ -9,6 +9,8 @@ import com.maymoney.app.domain.model.ReceivablesPayables
 import com.maymoney.app.domain.model.CategoryBars
 import com.maymoney.app.domain.model.CategoryDonut
 import com.maymoney.app.domain.model.HomeBank
+import com.maymoney.app.domain.model.RecentKind
+import com.maymoney.app.domain.model.RecentTransaction
 import com.maymoney.app.domain.model.RecurringRule
 import com.maymoney.app.domain.model.Shortcut
 import com.maymoney.app.domain.model.TodayTransaction
@@ -299,6 +301,29 @@ object HomeFormatter {
             negative = it.balance < 0,
             background = it.background,
             logo = it.logo,
+        )
+    }
+
+    /** ردیف‌های «آخرین تراکنش‌ها»: `${ft.sign} ${t ? "••••" : Ze(amount)}` و برچسب تاریخ 105. */
+    fun recent(items: List<RecentTransaction>, today: JalaliDate, settings: HomeSettings, hidden: Boolean): List<RecentRowUi> = items.map {
+        val sign = when (it.kind) {
+            RecentKind.Income -> "+"
+            RecentKind.Expense -> "−"
+            RecentKind.Transfer -> "⇄"
+            RecentKind.Reversal -> "↺"
+            RecentKind.Other -> ""
+        }
+        val amount = if (hidden) HIDDEN_TODAY_AMOUNT else money(it.amount, settings)
+        RecentRowUi(
+            position = it.position,
+            title = it.title,
+            kind = it.kind,
+            account = it.accountLabel,
+            amountText = if (sign.isEmpty()) amount else "$sign $amount",
+            dateText = RelativeDateLabel.label(it.date, today),
+            reversalNumber = it.reversalOf?.let(Numbers::toPersianDigits),
+            corrected = it.corrected,
+            icon = it.icon,
         )
     }
 

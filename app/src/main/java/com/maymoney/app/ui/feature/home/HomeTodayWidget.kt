@@ -221,7 +221,7 @@ private fun TodayRow(row: TodayRowUi, expense: Boolean, base: Color, tint: Color
 }
 
 @Composable
-private fun RowBadge(base: Color, color: Color, icon: Lucide, label: String, number: String?, modifier: Modifier) {
+internal fun RowBadge(base: Color, color: Color, icon: Lucide, label: String, number: String?, modifier: Modifier) {
     val shape = RoundedCornerShape(5.625.dp)
     Row(
         modifier = modifier
