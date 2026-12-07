@@ -12,7 +12,6 @@ import com.maymoney.app.domain.model.HomeBank
 import com.maymoney.app.domain.model.RecentIcon
 import com.maymoney.app.domain.model.RecentKind
 import com.maymoney.app.domain.model.RecentTransaction
-import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.RecurringRule
 import com.maymoney.app.domain.model.Shortcut
 import com.maymoney.app.domain.model.DonutSide
