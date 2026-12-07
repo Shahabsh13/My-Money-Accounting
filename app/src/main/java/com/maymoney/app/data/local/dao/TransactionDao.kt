@@ -29,4 +29,12 @@ interface TransactionDao {
     /** اسناد دارای شیء چک (`hasCheck`)؛ برای کارت‌های خانه. */
     @Query("SELECT * FROM transactions WHERE hasCheck = 1 ORDER BY position")
     suspend fun getWithEmbeddedCheck(): List<TransactionEntity>
+
+    /** اولین سند غیربرگشتی با `documentNumber ?? jsId` برابر [key] (به ترتیب اصلی). */
+    @Query(
+        "SELECT * FROM transactions WHERE (isReversal IS NULL OR isReversal = 0) AND " +
+            "((documentNumber IS NOT NULL AND documentNumber = :key) OR (documentNumber IS NULL AND jsId = :key)) " +
+            "ORDER BY position LIMIT 1",
+    )
+    suspend fun findFirstNonReversalByDocumentKey(key: String): TransactionEntity?
 }

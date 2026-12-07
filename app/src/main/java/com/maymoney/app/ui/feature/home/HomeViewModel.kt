@@ -3,6 +3,8 @@ package com.maymoney.app.ui.feature.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.maymoney.app.domain.JalaliDate
+import com.maymoney.app.domain.model.CategoryBars
+import com.maymoney.app.domain.model.CategoryPeriod
 import com.maymoney.app.domain.model.HomeCards
 import com.maymoney.app.domain.model.HomeSummary
 import com.maymoney.app.domain.model.ReceivablesPayables
@@ -10,6 +12,7 @@ import com.maymoney.app.domain.model.TodayTransactions
 import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.repository.UserProfileRepository
 import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
+import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeCardsUseCase
 import com.maymoney.app.domain.usecase.home.GetTodayTransactionsUseCase
 import java.time.LocalDate
@@ -31,6 +34,9 @@ class HomeViewModel(
     private val today: () -> JalaliDate,
     private val getHomeCards: GetHomeCardsUseCase,
     private val getTodayTransactions: GetTodayTransactionsUseCase,
+    private val getCategoryBars: GetCategoryBarsUseCase,
+    /** «امروز» شمسی در منطقهٔ زمانی دستگاه (اسکریپت 159 با `new Date()`). */
+    private val localToday: () -> JalaliDate = today,
     /** تاریخ میلادی محلی دستگاه برای «سررسید نزدیک» (`new Date()` در اسکریپت 090). */
     private val gregorianToday: () -> LocalDate = { LocalDate.now() },
 ) : ViewModel() {
@@ -40,6 +46,9 @@ class HomeViewModel(
     private var settings = HomeSettings()
     private var todayItems: TodayTransactions? = null
     private var widgetConfig = HomeWidgetConfig.parse(null)
+    private var bars: CategoryBars? = null
+    private var barsPeriod = CategoryPeriod.Days30
+    private var barsExpense = true
 
     /** وضعیت فعلی صفحه. */
     val state: StateFlow<HomeUiState> = _state.asStateFlow()
@@ -65,6 +74,8 @@ class HomeViewModel(
                 val loaded = getHomeSummary(date.toStorageString())
                 val loadedCards = getHomeCards(gregorianToday())
                 val loadedToday = getTodayTransactions(date.toStorageString())
+                val loadedBars = getCategoryBars(barsPeriod, date, localToday())
+                bars = loadedBars
                 summary = loaded
                 cards = loadedCards
                 todayItems = loadedToday
@@ -76,6 +87,7 @@ class HomeViewModel(
                         cards = cardsUi(loaded, loadedCards, it.hidden),
                         widgets = widgets,
                         today = todayUi(loadedToday, it.hidden),
+                        categoryBars = HomeFormatter.categoryBars(loadedBars, barsExpense, settings, it.hidden),
                         errorMessage = null,
                     )
                 }
@@ -96,8 +108,33 @@ class HomeViewModel(
                 hero = summary?.let { HomeFormatter.hero(it, settings, hidden) },
                 cards = summary?.let { s -> cards?.let { c -> cardsUi(s, c, hidden) } },
                 today = todayItems?.let { todayUi(it, hidden) },
+                categoryBars = bars?.let { HomeFormatter.categoryBars(it, barsExpense, settings, hidden) },
             )
         }
+    }
+
+    /** زبانهٔ بازهٔ نمودار افقی سرفصل‌ها (state محلی کامپوننت در WebView؛ ذخیره نمی‌شود). */
+    fun selectBarsPeriod(period: CategoryPeriod) {
+        if (period == barsPeriod && bars?.period == period) return
+        barsPeriod = period
+        viewModelScope.launch {
+            try {
+                val loaded = getCategoryBars(period, today(), localToday())
+                if (period != barsPeriod) return@launch
+                bars = loaded
+                _state.update { it.copy(categoryBars = HomeFormatter.categoryBars(loaded, barsExpense, settings, it.hidden)) }
+            } catch (cancel: CancellationException) {
+                throw cancel
+            } catch (error: Exception) {
+                _state.update { it.copy(errorMessage = error.message ?: error::class.java.simpleName) }
+            }
+        }
+    }
+
+    /** زبانهٔ هزینه/درآمد نمودار افقی سرفصل‌ها. */
+    fun selectBarsMode(expense: Boolean) {
+        barsExpense = expense
+        _state.update { current -> current.copy(categoryBars = bars?.let { HomeFormatter.categoryBars(it, expense, settings, current.hidden) }) }
     }
 
     private fun cardsUi(summary: HomeSummary, cards: HomeCards, hidden: Boolean): HomeCardsUi =

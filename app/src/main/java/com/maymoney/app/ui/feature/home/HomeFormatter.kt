@@ -6,6 +6,7 @@ import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.HomeCards
 import com.maymoney.app.domain.model.HomeSummary
 import com.maymoney.app.domain.model.ReceivablesPayables
+import com.maymoney.app.domain.model.CategoryBars
 import com.maymoney.app.domain.model.TodayTransaction
 import com.maymoney.app.domain.model.TodayTransactions
 import com.maymoney.app.domain.model.UserProfile
@@ -150,6 +151,75 @@ object HomeFormatter {
         val count = if (expense) faLocale(rows.size) else Numbers.toPersianDigits(rows.size.toString())
         return TodaySectionUi(badge = "$count سند", rows = rows, empty = null)
     }
+
+    /**
+     * نمودار افقی سرفصل‌ها. جمع بالای فهرست `Ze` هسته است (با پنهان‌سازی)؛ ردیف‌های 159 مبلغ را با جداکنندهٔ
+     * «,» و واحد پیش‌فرض ریال می‌نویسند و دکمهٔ چشم را نادیده می‌گیرند (مثل WebView).
+     */
+    fun categoryBars(bars: CategoryBars, expense: Boolean, settings: HomeSettings, hidden: Boolean): CategoryBarsUi {
+        val side = if (expense) bars.expense else bars.income
+        val rows = if (side.items.isNotEmpty()) {
+            val unit = scriptCurrencyLabel(settings.currencyRaw)
+            side.items.map { item ->
+                val pct = if (side.itemsTotal > 0) item.amount.toDouble() / side.itemsTotal * 100 else 0.0
+                val picture = item.picture ?: "📁"
+                CategoryBarRowUi(
+                    name = item.name,
+                    icon = if (item.loanLogo || isImageUrl(picture)) null else picture,
+                    indexIcon = false,
+                    loanLogo = item.loanLogo,
+                    amountText = Numbers.toPersianDigits(groupEnUs(item.amount)) + " " + unit,
+                    percentText = scriptPercent(pct),
+                    fraction = (maxOf(3.0, minOf(100.0, pct)) / 100).toFloat(),
+                )
+            }
+        } else {
+            side.fallback.mapIndexed { index, item ->
+                val percent = item.percent
+                CategoryBarRowUi(
+                    name = item.name,
+                    icon = Numbers.toPersianDigits((index + 1).toString()),
+                    indexIcon = true,
+                    loanLogo = false,
+                    amountText = if (hidden) HIDDEN_TODAY_AMOUNT else money(item.amount, settings),
+                    percentText = (percent?.let { Numbers.toPersianDigits(it.toString()) } ?: "NaN") + "٪",
+                    // width: max(percent, 3)% — بیش از ۱۰۰ با overflow بریده می‌شود و NaN پهنای کامل است.
+                    fraction = percent?.let { (maxOf(it, 3L).coerceAtMost(100L) / 100f) } ?: 1f,
+                )
+            }
+        }
+        return CategoryBarsUi(
+            period = bars.period,
+            expense = expense,
+            totalLabel = if (expense) "مجموع هزینه‌ها" else "مجموع درآمدها",
+            totalText = if (hidden) HIDDEN_SHORT else money(side.periodTotal, settings),
+            rows = rows,
+            emptyText = if (rows.isEmpty()) "در بازه انتخابی هیچ ${if (expense) "هزینه‌ای" else "درآمدی"} ثبت نشده است." else null,
+        )
+    }
+
+    /** `currencyUnit` اسکریپت 159: پیش‌فرض ریال، فقط «toman» (بی‌حساسیت به حروف، بدون «"») تومان است. */
+    fun scriptCurrencyLabel(raw: String?): String =
+        if ((raw?.takeIf { it.isNotEmpty() } ?: "rial").replace("\"", "").lowercase() == "toman") "تومان" else "ریال"
+
+    /** `Intl.NumberFormat("en-US")` برای عدد صحیح. */
+    fun groupEnUs(value: Long): String {
+        val digits = kotlin.math.abs(value).toString().reversed().chunked(3).joinToString(",").reversed()
+        return if (value < 0) "-$digits" else digits
+    }
+
+    /** `percent` اسکریپت 159: `toFixed(1)`، عدد صحیح بدون اعشار و «.» به «/». */
+    fun scriptPercent(value: Double): String {
+        val rounded = java.math.BigDecimal(value).setScale(1, java.math.RoundingMode.HALF_UP)
+        val text = if (rounded.signum() == 0 || rounded.stripTrailingZeros().scale() <= 0) {
+            rounded.setScale(0, java.math.RoundingMode.UNNECESSARY).toPlainString()
+        } else {
+            rounded.toPlainString().replace('.', '/')
+        }
+        return Numbers.toPersianDigits(text) + "٪"
+    }
+
+    private fun isImageUrl(picture: String): Boolean = Regex("^(https?:|data:image/)", RegexOption.IGNORE_CASE).containsMatchIn(picture)
 
     /** `Number.prototype.toLocaleString("fa-IR")` برای عدد صحیح نامنفی (جداکنندهٔ «٬»). */
     fun faLocale(value: Int): String =

@@ -164,4 +164,18 @@
 - **محدودیت‌های شناخته‌شده:** سندی که رشتهٔ تاریخش فاصلهٔ اضافه دارد در JS امروز حساب می‌شود ولی کوئری Native (`date BETWEEN`) آن را نمی‌بیند (مثل ۵ب-۱). `localeCompare` با مقایسهٔ ترتیبی جایگزین شد (رشته‌ها فقط رقم و `/`/`:`). برای بیش از ۶۴ سند در یک روز، V8 ادغام هم انجام می‌دهد؛ Native درج دودویی را ادامه می‌دهد (فقط با مقایسه‌گر غیرتراگذر تفاوت دارد). `isReversal` غیربولی truthy در JS «برگشتی» است ولی Native فقط `true` را می‌بیند. منوی «…» و لمس ردیف هنوز به صفحهٔ مقصد وصل نیستند (ردیف ترتیب سند را به میزبان می‌دهد).
 - **فایل‌ها:** `domain/model/{TodayTransaction,TodayTransactions}`، `domain/usecase/home/{GetTodayTransactionsUseCase,TodayTransactionRules,JsArraySort}`، `HomeExtraFields.checkReturnedWithCorrection`، `ui/feature/home/{HomeTodayWidget,HomeTodayUi,TodaySectionUi,TodayRowUi,TodayEmpty}`؛ آیکون‌های RotateCcw/CircleAlert.
 - **آزمون‌ها:** `TodayTransactionRulesTest` (ترتیب مرجع V8، توابع کمکی JS، شکلک، فیلتر 208)، `GetTodayTransactionsUseCaseTest` (سناریوی مرجع WebView، درآمد با کارمزد، تطبیق عنوان و ارقام فارسی، عدم لود کل اسناد)، افزوده‌های `HomeFormatterTest` و `HomeScreenScreenshotTest`.
-- **بعدی:** ۵ب-۳ نمودار افقی سرفصل‌ها و نمودار دایره‌ای.
+- **بعدی (۵ب-۳الف انجام شد، پایین):** ۵ب-۳ نمودار افقی سرفصل‌ها و نمودار دایره‌ای.
+
+## مرحلهٔ ۵ب-۳الف: «نمودار افقی سرفصل‌ها»
+
+- **منبع رفتار:** `bg` و `j9`/`gg` در `067-inline.js`، اسکریپت `159-hesabno-horizontal-category-compound-split`، لوگوی وام `068`، CSS 070 (بخش فشرده). مرجع عددی و ابعاد از اجرای واقعی صفحه با دو داده (seed3 و seed4 با سند مرکب، برگشتی با سند اصلی، انتقال با کارمزد، سند بی‌سرفصل و سرفصل «وام»).
+- **دو منبع در یک ویجت (عیناً مثل WebView):**
+  - جمع بالای فهرست («مجموع هزینه‌ها/درآمدها») از `bg` هسته: «امروز» تهران (`Rt`)، روزها با `ns`، `Cs` مرحلهٔ ۴، و پنهان‌سازی با دکمهٔ چشم.
+  - ردیف‌های دیدنی از اسکریپت 159: «امروز» محلی دستگاه، `totalsFor` خودش (فقط چک «bounced» حذف می‌شود، نه لغو/برگشت دیگر)، سند برگشتی با **منفی کردن کل سند اصلی** (نه مبلغ خودش)، تقسیم سند مرکب بین ردیف‌ها + کارمزد + «سایر …»، ۷ سرفصل مثبت بزرگ‌تر، درصد با `toFixed(1)` و «/»، مبلغ با جداکنندهٔ «,» و واحد پیش‌فرض **ریال**، و **بی‌اعتنا به دکمهٔ چشم**. شکلک از `picture` اولین سرفصل هم‌نام یا هم‌شناسه (هر گروه)، وگرنه «📁»؛ نام دارای «وام/تسهیلات» لوگوی وام.
+  - اگر 159 ردیفی نداشت، فهرست هسته (شمارهٔ ردیف، درصد گرد، مبلغ `Ze`) و اگر آن هم خالی بود، جعبهٔ خط‌چین «در بازه انتخابی هیچ … ثبت نشده است.».
+- **زبانه‌ها:** بازه ۷/۱۴/۳۰ روزه (پیش‌فرض یک ماهه؛ «امروز (ساعتی)» با CSS پنهان است) و هزینه/درآمد؛ state محلی ViewModel و ذخیره نمی‌شود (مثل `useState`).
+- **داده:** فقط اسناد بازه (`date BETWEEN`) و برای اسناد برگشتی، سند اصلی با کوئری تازهٔ `findFirstNonReversalByDocumentKey` (`documentNumber ?? jsId`، غیربرگشتی، اولین به ترتیب اصلی).
+- **محدودیت‌های شناخته‌شده:** تاریخ‌های غیراستاندارد (تک‌رقمی، `-`، ارقام فارسی) که هسته/159 نرمال می‌کنند با `BETWEEN` دیده نمی‌شوند. مبلغ متنی (مثل «1,000») که 159 با `number()` می‌خواند در مدل Native null است و صفر حساب می‌شود. تصویر نشانی‌دار سرفصل (http/data:image) هنوز بومی رسم نمی‌شود (جعبهٔ خالی). مقدار غیربولی truthy برای `isReversal`/`isCompound` فقط `true` دیده می‌شود. ستون `documentNumber` هنوز ایندکس ندارد (کوئری فقط برای اسناد برگشتی بازه اجرا می‌شود).
+- **فایل‌ها:** `domain/JalaliDays`، `domain/model/{CategoryPeriod,CategoryBars,CategoryBarsSide,CategoryBarItem,CoreCategoryItem}`، `domain/usecase/home/{GetCategoryBarsUseCase,CategoryScriptRules,CoreCategoryRules,SplitSides}`، `TransactionDao/Repository.findFirstNonReversalByDocumentKey`، `ui/feature/home/{HomeCategoryBarsWidget,CategoryBarsUi,CategoryBarRowUi}`، `PersianToday.currentLocal`، آیکون ChartColumn.
+- **آزمون‌ها:** `GetCategoryBarsUseCaseTest` (هر دو داده‌ی مرجع، بازهٔ ۷ روزه، جابه‌جایی روز `ns` در مرز سال و کبیسه)، افزوده‌های `HomeFormatterTest` (متن‌ها، درصد، واحد 159، NaN) و `HomeScreenScreenshotTest` (زبانه‌ها).
+- **بعدی:** ۵ب-۳ب نمودار دایره‌ای دسته‌ها (`N9` + اسکریپت 191).

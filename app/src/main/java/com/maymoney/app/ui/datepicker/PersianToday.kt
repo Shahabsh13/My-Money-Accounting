@@ -18,4 +18,14 @@ object PersianToday {
             day = calendar.get(Calendar.DAY_OF_MONTH),
         )
     }
+
+    /** «امروز» شمسی در منطقهٔ زمانی دستگاه (همان `new Date()` با `Intl` بدون timeZone در اسکریپت‌ها). */
+    fun currentLocal(): JalaliDate {
+        val calendar = Calendar.getInstance(TimeZone.getDefault(), ULocale.forLanguageTag("fa-IR-u-ca-persian"))
+        return JalaliDate(
+            year = calendar.get(Calendar.YEAR),
+            month = calendar.get(Calendar.MONTH) + 1,
+            day = calendar.get(Calendar.DAY_OF_MONTH),
+        )
+    }
 }

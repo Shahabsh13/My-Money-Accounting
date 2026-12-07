@@ -35,6 +35,8 @@ class GetTodayTransactionsUseCaseTest {
         override suspend fun getBetweenDates(fromDate: String, toDate: String) =
             items.filter { (it.date ?: "") >= fromDate && (it.date ?: "") <= toDate }
         override suspend fun getWithEmbeddedCheck() = items.filter { it.check != null }
+        override suspend fun findFirstNonReversalByDocumentKey(key: String) =
+            items.firstOrNull { it.isReversal != true && (it.documentNumber?.text ?: it.id?.text) == key }
     }
 
     private class FakeAccounts(private val items: List<Account>) : AccountRepository {

@@ -9,4 +9,10 @@ interface TransactionRepository : ListRepository<Transaction> {
 
     /** اسنادی که شیء `check` دارند (هر روشی)، به ترتیب اصلی و با ردیف‌ها. */
     suspend fun getWithEmbeddedCheck(): List<Transaction>
+
+    /**
+     * اولین سند غیربرگشتی (به ترتیب اصلی) که `String(documentNumber ?? id)` آن برابر [key] است؛ همان جست‌وجوی
+     * سند اصلی برگشتی در اسکریپت‌های خانه.
+     */
+    suspend fun findFirstNonReversalByDocumentKey(key: String): Transaction?
 }

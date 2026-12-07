@@ -68,6 +68,9 @@ fun HomeScreen(
     onAction: (HomeAction) -> Unit = {},
     /** لمس ردیف فهرست امروز (ویرایش سند در WebView)؛ ورودی ترتیب سند در آرایهٔ اصلی است. */
     onOpenTransaction: (Int) -> Unit = {},
+    /** زبانه‌های نمودار افقی سرفصل‌ها. */
+    onBarsPeriod: (com.maymoney.app.domain.model.CategoryPeriod) -> Unit = {},
+    onBarsMode: (Boolean) -> Unit = {},
 ) {
     val density = LocalDensity.current
     CompositionLocalProvider(
@@ -95,6 +98,7 @@ fun HomeScreen(
                             when (widget) {
                                 HomeWidget.ReceivablesPayables -> ReceivablesPayablesWidget(cards, onAction)
                                 HomeWidget.TodayTransactions -> state.today?.let { TodayTransactionsWidget(it, onOpenTransaction) }
+                                HomeWidget.ChartCategoryBars -> state.categoryBars?.let { CategoryBarsWidget(it, onBarsPeriod, onBarsMode) }
                                 // بقیهٔ ویجت‌ها در زیرمرحله‌های بعدی ۵ب بومی می‌شوند.
                                 else -> Unit
                             }

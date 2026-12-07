@@ -66,6 +66,23 @@ class HomeScreenScreenshotTest {
             ),
             showExpenses = true, showIncomes = true, HomeSettings(currencyRaw = "rial"), hidden = false,
         ),
+        categoryBars = HomeFormatter.categoryBars(
+            com.maymoney.app.domain.model.CategoryBars(
+                period = com.maymoney.app.domain.model.CategoryPeriod.Days30,
+                expense = com.maymoney.app.domain.model.CategoryBarsSide(
+                    periodTotal = 375_000,
+                    items = listOf(
+                        com.maymoney.app.domain.model.CategoryBarItem("خوراک", 290_000, "🍔", false),
+                        com.maymoney.app.domain.model.CategoryBarItem("حمل و نقل", 80_000, null, false),
+                        com.maymoney.app.domain.model.CategoryBarItem("هزینه کارمزد و بهره", 5_000, null, false),
+                    ),
+                    itemsTotal = 375_000,
+                    fallback = emptyList(),
+                ),
+                income = com.maymoney.app.domain.model.CategoryBarsSide(0, emptyList(), 0, emptyList()),
+            ),
+            expense = true, HomeSettings(currencyRaw = "rial"), hidden = false,
+        ),
     )
 
     private fun todayItem(
@@ -82,8 +99,13 @@ class HomeScreenScreenshotTest {
         var opened: HomeAction? = null
         // ComposeTestRule فقط یک setContent در هر آزمون می‌پذیرد.
         var openedTransaction: Int? = null
+        var barsPeriod: com.maymoney.app.domain.model.CategoryPeriod? = null
+        var barsExpense: Boolean? = null
         compose.setContent {
-            HomeScreen(state = state, onToggleHidden = { hiddenToggles++ }, onAction = { opened = it }, onOpenTransaction = { openedTransaction = it })
+            HomeScreen(
+                state = state, onToggleHidden = { hiddenToggles++ }, onAction = { opened = it }, onOpenTransaction = { openedTransaction = it },
+                onBarsPeriod = { barsPeriod = it }, onBarsMode = { barsExpense = it },
+            )
         }
         compose.onNodeWithText("درآمد این ماه").assertExists()
         compose.onNodeWithText("۲۵،۰۰۰،۰۰۰").assertExists()
@@ -97,6 +119,8 @@ class HomeScreenScreenshotTest {
         compose.onNodeWithText("+ ۵،۰۰۰ ریال کارمزد").assertExists()
         compose.onNodeWithText("اصلاح‌شده").assertExists()
         compose.onNodeWithText("چک برگشتی").assertDoesNotExist()
+        compose.onNodeWithText("نمودار افقی سرفصل‌ها").assertExists()
+        compose.onNodeWithText("۷۷/۳٪").assertExists()
         // captureToImage در Robolectric به PixelCopy وابسته است و منتظر می‌ماند؛ نمای ریشه مستقیم روی Canvas نرم‌افزاری رسم می‌شود.
         compose.waitForIdle()
         val root = compose.activity.window.decorView.rootView
@@ -110,6 +134,10 @@ class HomeScreenScreenshotTest {
         // لمس با اکشن معنایی (ردیف ممکن است زیر نوار پایین باشد).
         compose.onNodeWithText("تاکسی").performSemanticsAction(SemanticsActions.OnClick)
         assertTrue(openedTransaction == 102)
+        compose.onNodeWithText("۷ روزه").performSemanticsAction(SemanticsActions.OnClick)
+        assertTrue(barsPeriod == com.maymoney.app.domain.model.CategoryPeriod.Days7)
+        compose.onNodeWithText("سرفصل‌های درآمد").performSemanticsAction(SemanticsActions.OnClick)
+        assertTrue(barsExpense == false)
     }
 
     private fun save(name: String, bitmap: Bitmap) {

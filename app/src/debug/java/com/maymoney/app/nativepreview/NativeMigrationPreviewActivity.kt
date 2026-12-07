@@ -66,6 +66,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     today = PersianToday::current,
                     getHomeCards = container.getHomeCards,
                     getTodayTransactions = container.getTodayTransactions,
+                    getCategoryBars = container.getCategoryBars,
+                    localToday = PersianToday::currentLocal,
                 )
             }
         }
@@ -77,7 +79,12 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             if (homeOpen) {
                 val homeState by homeViewModel.state.collectAsState()
                 BackHandler { homeOpen = false }
-                HomeScreen(state = homeState, onToggleHidden = homeViewModel::toggleHidden)
+                HomeScreen(
+                    state = homeState,
+                    onToggleHidden = homeViewModel::toggleHidden,
+                    onBarsPeriod = homeViewModel::selectBarsPeriod,
+                    onBarsMode = homeViewModel::selectBarsMode,
+                )
             } else {
                 NativeMigrationPreviewScreen(
                     migrationViewModel = migrationViewModel,

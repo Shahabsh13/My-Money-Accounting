@@ -42,6 +42,7 @@ import com.maymoney.app.domain.usecase.GetAccountBalanceUseCase
 import com.maymoney.app.domain.usecase.GetAccountBalancesUseCase
 import com.maymoney.app.domain.usecase.GetAccountStatementUseCase
 import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
+import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeCardsUseCase
 import com.maymoney.app.domain.usecase.home.GetTodayTransactionsUseCase
 import com.maymoney.app.domain.usecase.GetMonthlyTotalsUseCase
@@ -104,6 +105,10 @@ class AppContainer(context: Context) {
             transactionRepository, ledgerAccounts, ledgerRepository,
             LedgerDocumentMapper::fromTransaction, HomeExtraFields::checkReturnedWithCorrection,
         )
+    }
+
+    val getCategoryBars: GetCategoryBarsUseCase by lazy {
+        GetCategoryBarsUseCase(transactionRepository, ledgerAccounts, ledgerRepository, LedgerDocumentMapper::fromTransaction)
     }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.

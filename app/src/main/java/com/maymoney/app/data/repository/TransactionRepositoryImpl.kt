@@ -35,6 +35,9 @@ class TransactionRepositoryImpl(
 
     override suspend fun getWithEmbeddedCheck(): List<Transaction> = withLegsFor(dao.getWithEmbeddedCheck())
 
+    override suspend fun findFirstNonReversalByDocumentKey(key: String): Transaction? =
+        dao.findFirstNonReversalByDocumentKey(key)?.let { withLegsFor(listOf(it)).single() }
+
     private suspend fun withLegsFor(rows: List<TransactionEntity>): List<Transaction> {
         val ids = rows.filter { it.compoundSourcesLegCount != null || it.compoundDestinationsLegCount != null }.map { it.rowId }
         val legs = ids.chunked(SQLITE_MAX_ARGS).flatMap { legDao.getForTransactions(it) }

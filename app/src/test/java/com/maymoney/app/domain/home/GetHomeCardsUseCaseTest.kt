@@ -31,6 +31,8 @@ class GetHomeCardsUseCaseTest {
         override suspend fun count() = items.size
         override suspend fun getBetweenDates(fromDate: String, toDate: String) = error("not used")
         override suspend fun getWithEmbeddedCheck() = items.filter { it.check != null }
+        override suspend fun findFirstNonReversalByDocumentKey(key: String) =
+            items.firstOrNull { it.isReversal != true && (it.documentNumber?.text ?: it.id?.text) == key }
     }
 
     private class FakeSms(private val items: List<BankSms>) : BankSmsRepository {

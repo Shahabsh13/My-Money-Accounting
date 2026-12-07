@@ -6,6 +6,11 @@ import com.maymoney.app.domain.model.HomeCards
 import com.maymoney.app.domain.model.HomeSummary
 import com.maymoney.app.domain.model.ReceivablesPayables
 import com.maymoney.app.domain.model.SmsCounts
+import com.maymoney.app.domain.model.CategoryBarItem
+import com.maymoney.app.domain.model.CategoryBars
+import com.maymoney.app.domain.model.CategoryBarsSide
+import com.maymoney.app.domain.model.CategoryPeriod
+import com.maymoney.app.domain.model.CoreCategoryItem
 import com.maymoney.app.domain.model.TodayTransaction
 import com.maymoney.app.domain.model.TodayTransactions
 import com.maymoney.app.domain.model.UserProfile
@@ -146,5 +151,51 @@ class HomeFormatterTest {
         assertEquals(null, HomeFormatter.today(allHidden, showExpenses = false, showIncomes = true, HomeSettings(), false)!!.expenses)
         assertEquals("۱٬۲۳۴", HomeFormatter.faLocale(1234))
         assertEquals("۹۹۹", HomeFormatter.faLocale(999))
+    }
+
+    @Test
+    fun categoryBarsTextsMatchWebView() {
+        val bars = CategoryBars(
+            period = CategoryPeriod.Days30,
+            expense = CategoryBarsSide(
+                periodTotal = 375_000,
+                items = listOf(
+                    CategoryBarItem("خوراک", 290_000, "🍔", false),
+                    CategoryBarItem("حمل و نقل", 80_000, null, false),
+                    CategoryBarItem("هزینه کارمزد و بهره", 5_000, null, false),
+                    CategoryBarItem("قسط وام", 1, null, true),
+                ),
+                itemsTotal = 375_000,
+                fallback = emptyList(),
+            ),
+            income = CategoryBarsSide(0, emptyList(), 0, listOf(CoreCategoryItem("حقوق", -5, 100), CoreCategoryItem("x", 7, null))),
+        )
+        val ui = HomeFormatter.categoryBars(bars, expense = true, HomeSettings(currencyRaw = "rial"), hidden = true)
+        assertEquals("مجموع هزینه‌ها", ui.totalLabel)
+        assertEquals("••••••", ui.totalText)
+        // ردیف‌های 159 چشم را نادیده می‌گیرند.
+        assertEquals(listOf("۲۹۰,۰۰۰ ریال", "۸۰,۰۰۰ ریال", "۵,۰۰۰ ریال", "۱ ریال"), ui.rows.map { it.amountText })
+        assertEquals(listOf("۷۷/۳٪", "۲۱/۳٪", "۱/۳٪", "۰٪"), ui.rows.map { it.percentText })
+        assertEquals(listOf("🍔", "📁", "📁", null), ui.rows.map { it.icon })
+        assertTrue(ui.rows[3].loanLogo)
+        assertEquals(0.03f, ui.rows[3].fraction, 0.0001f)
+        assertEquals(290_000f / 375_000f, ui.rows[0].fraction, 0.0001f)
+        assertEquals(null, ui.emptyText)
+        assertEquals("۳۷۵،۰۰۰ ریال", HomeFormatter.categoryBars(bars, true, HomeSettings(currencyRaw = "rial"), false).totalText)
+
+        val income = HomeFormatter.categoryBars(bars, expense = false, HomeSettings(), hidden = false)
+        assertEquals(listOf("۱", "۲"), income.rows.map { it.icon })
+        assertEquals(listOf("۱۰۰٪", "NaN٪"), income.rows.map { it.percentText })
+        assertEquals(listOf(1f, 1f), income.rows.map { it.fraction })
+        assertEquals("-۵ ریال", income.rows[0].amountText)
+
+        val empty = CategoryBars(CategoryPeriod.Days7, CategoryBarsSide(0, emptyList(), 0, emptyList()), CategoryBarsSide(null, emptyList(), 0, emptyList()))
+        val emptyUi = HomeFormatter.categoryBars(empty, expense = false, HomeSettings(), hidden = false)
+        assertEquals("در بازه انتخابی هیچ درآمدی ثبت نشده است.", emptyUi.emptyText)
+        assertEquals("۰ ریال", emptyUi.totalText)
+        assertEquals("ریال", HomeFormatter.scriptCurrencyLabel(null))
+        assertEquals("تومان", HomeFormatter.scriptCurrencyLabel("\"TOMAN\""))
+        assertEquals("۰/۲٪", HomeFormatter.scriptPercent(700.0 / 464_700 * 100))
+        assertEquals("۶۴/۶٪", HomeFormatter.scriptPercent(300_000.0 / 464_700 * 100))
     }
 }

@@ -15,5 +15,7 @@ data class HomeUiState(
     val widgets: List<HomeWidget> = emptyList(),
     /** ویجت «هزینه‌ها/درآمدهای امروز»؛ null تا بارگذاری یا وقتی هر دو بخش خاموش‌اند. */
     val today: HomeTodayUi? = null,
+    /** نمودار افقی سرفصل‌ها؛ null تا بارگذاری. */
+    val categoryBars: CategoryBarsUi? = null,
     val errorMessage: String? = null,
 )

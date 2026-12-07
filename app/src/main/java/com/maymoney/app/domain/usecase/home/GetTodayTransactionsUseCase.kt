@@ -45,9 +45,10 @@ class GetTodayTransactionsUseCase(
         val incomes = ArrayList<Transaction>()
         docs.forEachIndexed { index, z ->
             val document = ledgerDocs[index]
-            val split = splitter.split(document, document.amount == null) { refunds[it] }
-            val nanInExpense = split.invalid && nanLandsInExpense(document, splitter)
-            val nanInIncome = split.invalid && !nanInExpense
+            val sides = SplitSides.of(document, splitter) { refunds[it] }
+            val split = sides.split
+            val nanInExpense = sides.expenseNaN
+            val nanInIncome = sides.incomeNaN
             val fee = z.feeAmount ?: 0L
             if (z.type == "expense" || split.expense != 0L || nanInExpense) expenses.add(z)
             else if (fee > 0L) expenses.add(z)
@@ -89,16 +90,5 @@ class GetTodayTransactionsUseCase(
             expenses = JsArraySort.sorted(expenses, TodayTransactionRules::compareDesc).map { row(it, expense = true) },
             incomes = JsArraySort.sorted(incomes, TodayTransactionRules::compareDesc).map { row(it, expense = false) },
         )
-    }
-
-    /** در `Cs`، NaN مبلغ در کدام طرف می‌نشیند (همان شاخه‌های درآمد/هزینهٔ [TransactionSplitter]). */
-    private fun nanLandsInExpense(t: LedgerDocument, splitter: TransactionSplitter): Boolean {
-        val group = if (!t.category.isNullOrEmpty()) splitter.groupOf(t.category) else null
-        val person = splitter.groupOf(t.category ?: "") == "person"
-        return when (t.type) {
-            "income" -> !(group == "income" || (group.isNullOrEmpty() && !person && !t.isReversal))
-            "expense" -> group == "expense" || (group.isNullOrEmpty() && !person && !t.isReversal)
-            else -> false
-        }
     }
 }

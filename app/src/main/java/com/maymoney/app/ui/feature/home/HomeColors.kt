@@ -62,6 +62,10 @@ object HomeColors {
     /** `divide-stone-800/70` روی پس‌زمینهٔ ردیف. */
     val TodayDivider = Color(0xB3292524)
 
+    // نمودار افقی سرفصل‌ها (`j9` + اسکریپت 159 + CSS 070).
+    val Purple600 = Color(0xFF9810FA)
+    val CategoryName = Color(0xFFE5E7EB)
+
     val HeroStart = Color(0xFF072428)
     val HeroMiddle = Color(0xFF092D34)
     val HeroEnd = Color(0xFF072126)
