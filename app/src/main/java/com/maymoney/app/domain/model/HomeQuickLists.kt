@@ -4,4 +4,6 @@ package com.maymoney.app.domain.model
 data class HomeQuickLists(
     val shortcuts: List<Shortcut>,
     val recurring: List<RecurringRule>,
+    /** تعداد وام‌های فعال (`De`: `status === "active" || !status`). */
+    val activeLoans: Int = 0,
 )

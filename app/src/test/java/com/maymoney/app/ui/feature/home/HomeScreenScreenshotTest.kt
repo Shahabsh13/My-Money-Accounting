@@ -84,6 +84,8 @@ class HomeScreenScreenshotTest {
             expense = true, HomeSettings(currencyRaw = "rial"), hidden = false,
         ),
         shortcuts = listOf(ShortcutUi("قهوه", ShortcutKind.Expense, "۴۵،۰۰۰ ریال", true), ShortcutUi("حقوق ماهانه", ShortcutKind.Income, "۳۰۰ ریال", true)),
+        loans = LoansUi(true, "۱ وام فعال", "۱ تسهیلات بانکی جاری", "۱۰،۰۰۰،۰۰۰ ریال"),
+        banks = listOf(BankRowUi("بانک ملی", "-۲،۵۰۰،۰۰۰ ریال", true, 0xFFFEF9E7, null)),
         recurring = listOf(RecurringCardUi("ماهانه", "سررسید: ۱۴۰۵/۱۰/۰۱", "اجاره خانه", "۱۵،۰۰۰،۰۰۰ ریال")),
         categoryDonut = HomeFormatter.categoryDonut(
             com.maymoney.app.domain.model.CategoryDonut(
@@ -170,6 +172,12 @@ class HomeScreenScreenshotTest {
         compose.onNodeWithText("اجاره خانه").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("مشاهده سررسیدها").performSemanticsAction(SemanticsActions.OnClick)
         assertTrue(actions.takeLast(4) == listOf(HomeAction.Income, HomeAction.ShortcutSettings, HomeAction.Recurring, HomeAction.Recurring))
+        compose.onNodeWithText("۱ وام فعال").assertExists()
+        compose.onNodeWithText("مشاهده وام‌ها").performSemanticsAction(SemanticsActions.OnClick)
+        assertTrue(opened == HomeAction.Loans)
+        compose.onNodeWithText("بانک ملی").performSemanticsAction(SemanticsActions.OnClick)
+        assertTrue(opened == HomeAction.BankStatement)
+        compose.onNodeWithText("-۲،۵۰۰،۰۰۰ ریال").assertExists()
     }
 
     private fun save(name: String, bitmap: Bitmap) {

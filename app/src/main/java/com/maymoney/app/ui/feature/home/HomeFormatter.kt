@@ -8,6 +8,7 @@ import com.maymoney.app.domain.model.HomeSummary
 import com.maymoney.app.domain.model.ReceivablesPayables
 import com.maymoney.app.domain.model.CategoryBars
 import com.maymoney.app.domain.model.CategoryDonut
+import com.maymoney.app.domain.model.HomeBank
 import com.maymoney.app.domain.model.RecurringRule
 import com.maymoney.app.domain.model.Shortcut
 import com.maymoney.app.domain.model.TodayTransaction
@@ -281,6 +282,28 @@ object HomeFormatter {
             amountText = if (hidden) HIDDEN_TODAY_AMOUNT else money(rule.amount, settings),
         )
     }
+
+    /** ویجت وام‌ها: `De.length` وام فعال و `ne` (= `totalRemainingInstallments`، null یعنی NaN). */
+    fun loans(activeLoans: Int, remaining: Long?, settings: HomeSettings, hidden: Boolean): LoansUi = LoansUi(
+        hasLoans = activeLoans > 0,
+        badgeText = if (activeLoans > 0) count(activeLoans) + " وام فعال" else "بدون وام",
+        titleText = if (activeLoans > 0) count(activeLoans) + " تسهیلات بانکی جاری" else "بدون بدهی اقساطی فعال",
+        remainingText = if (hidden) HIDDEN_TODAY_AMOUNT else money(remaining, settings),
+    )
+
+    /** ردیف‌های بانک‌ها: مبلغ `Ze(balance)` و پنهان «••••••». */
+    fun banks(items: List<HomeBank>, settings: HomeSettings, hidden: Boolean): List<BankRowUi> = items.map {
+        BankRowUi(
+            name = it.name,
+            amountText = if (hidden) HIDDEN_BANK_AMOUNT else money(it.balance, settings),
+            negative = it.balance < 0,
+            background = it.background,
+            logo = it.logo,
+        )
+    }
+
+    /** متن پنهان مبلغ بانک‌ها. */
+    const val HIDDEN_BANK_AMOUNT = "••••••"
 
     /** `hk` هسته. */
     fun frequencyLabel(frequency: String?): String = when (frequency) {

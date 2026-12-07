@@ -23,5 +23,9 @@ data class HomeUiState(
     val shortcuts: List<ShortcutUi>? = null,
     /** تراکنش‌های دوره‌ای فعال؛ null تا بارگذاری. */
     val recurring: List<RecurringCardUi>? = null,
+    /** ویجت «کارت اقساط و وام‌های بانکی»؛ null تا بارگذاری. */
+    val loans: LoansUi? = null,
+    /** ردیف‌های «حساب‌های بانکی»؛ null تا بارگذاری. */
+    val banks: List<BankRowUi>? = null,
     val errorMessage: String? = null,
 )

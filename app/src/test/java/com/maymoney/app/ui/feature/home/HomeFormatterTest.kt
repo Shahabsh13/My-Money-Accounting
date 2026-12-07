@@ -8,6 +8,7 @@ import com.maymoney.app.domain.model.ReceivablesPayables
 import com.maymoney.app.domain.model.SmsCounts
 import com.maymoney.app.domain.model.CategoryBarItem
 import com.maymoney.app.domain.model.CategoryDonut
+import com.maymoney.app.domain.model.HomeBank
 import com.maymoney.app.domain.model.RecurringRule
 import com.maymoney.app.domain.model.Shortcut
 import com.maymoney.app.domain.model.DonutSide
@@ -272,5 +273,25 @@ class HomeFormatterTest {
         assertEquals("ماهانه", ui[2].frequencyText)
         assertEquals("سررسید: ", ui[2].dueText)
         assertEquals("••••", HomeFormatter.recurring(listOf(rule("x", null, null, 1)), HomeSettings(), true)[0].amountText)
+    }
+
+    /** مرجع WebView (seed6): «۱ وام فعال»، «۱ تسهیلات بانکی جاری»، «۱۰،۰۰۰،۰۰۰ ریال»؛ بدون وام: «بدون وام»/«بدون بدهی اقساطی فعال»/«۰ ریال». */
+    @Test
+    fun loansWidgetMatchesWebView() {
+        val rial = HomeSettings(currencyRaw = "rial")
+        assertEquals(LoansUi(true, "۱ وام فعال", "۱ تسهیلات بانکی جاری", "۱۰،۰۰۰،۰۰۰ ریال"), HomeFormatter.loans(1, 10_000_000, rial, false))
+        assertEquals(LoansUi(false, "بدون وام", "بدون بدهی اقساطی فعال", "۰ ریال"), HomeFormatter.loans(0, 0, rial, false))
+        assertEquals("••••", HomeFormatter.loans(2, 5, rial, true).remainingText)
+    }
+
+    /** مرجع WebView (seed6): «۵۰،۱۲۱،۳۰۱ ریال» زمردی، «-۲،۵۰۰،۰۰۰ ریال» رز، «۰ ریال» زمردی؛ پنهان «••••••». */
+    @Test
+    fun bankRowsMatchWebView() {
+        val rial = HomeSettings(currencyRaw = "rial")
+        val items = listOf(HomeBank("ملت", 50_121_301, 0xFFFDECEF, null), HomeBank("بانک ملی", -2_500_000, 0xFFFEF9E7, null), HomeBank("بلوبانک", 0, 0xFFE1F5FE, null))
+        val rows = HomeFormatter.banks(items, rial, false)
+        assertEquals(listOf("۵۰،۱۲۱،۳۰۱ ریال", "-۲،۵۰۰،۰۰۰ ریال", "۰ ریال"), rows.map { it.amountText })
+        assertEquals(listOf(false, true, false), rows.map { it.negative })
+        assertEquals(listOf("••••••"), HomeFormatter.banks(items.take(1), rial, true).map { it.amountText })
     }
 }

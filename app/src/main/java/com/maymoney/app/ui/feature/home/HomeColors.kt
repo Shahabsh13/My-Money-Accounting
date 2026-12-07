@@ -78,6 +78,14 @@ object HomeColors {
     val Purple300 = Color(0xFFDAB2FF)
     /** `border-stone-700/70` دکمهٔ عنوان ویجت. */
     val WidgetActionBorder = Color(0xFF596575)
+    /** `bg-stone-700/60`. */
+    val Stone700a60 = Color(0x9944403B)
+    /** حاشیهٔ مربع سفید لوگوی وام (`rgba(148,163,184,.45)` اسکریپت 069). */
+    val LoanLogoBorder = Color(0x7394A3B8)
+    /** `divide-stone-800/80`. */
+    val BankDivider = Color(0xCC292524)
+    /** رنگ آیکون پیش‌فرض بانک (`Pa`). */
+    val BankDefaultIcon = Color(0xFF0288D1)
 
     val HeroStart = Color(0xFF072428)
     val HeroMiddle = Color(0xFF092D34)

@@ -1,6 +1,7 @@
 package com.maymoney.app.domain.usecase
 
 import com.maymoney.app.domain.model.Account
+import com.maymoney.app.domain.model.BankBalance
 import com.maymoney.app.domain.model.HomeSummary
 import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
 
@@ -40,6 +41,7 @@ class GetHomeSummaryUseCase(
         var cash = 0L
         var receivables = 0L
         var payables = 0L
+        val banks = mutableListOf<BankBalance>()
         list.forEachIndexed { index, account ->
             val balance = balances.getOrNull(index)?.balance ?: return@forEachIndexed
             // gk: `group === "person" && active` (truthy، نه `!== false`).
@@ -47,7 +49,10 @@ class GetHomeSummaryUseCase(
                 if (balance > 0) receivables += balance else if (balance < 0) payables += -balance
             }
             if (account.active == false) return@forEachIndexed
-            if (account.group == "bank") bank += balance
+            if (account.group == "bank") {
+                bank += balance
+                banks += BankBalance(account.name.orEmpty(), balance)
+            }
             if (account.group == "cash" || isCashType(account)) cash += balance
         }
         return HomeSummary(
@@ -59,6 +64,7 @@ class GetHomeSummaryUseCase(
             cashBalance = cash,
             personReceivables = receivables,
             personPayables = payables,
+            banks = banks,
         )
     }
 

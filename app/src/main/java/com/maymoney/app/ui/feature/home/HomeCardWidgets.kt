@@ -123,6 +123,8 @@ internal fun WidgetCard(
     badge: String? = null,
     action: WidgetHeaderAction? = null,
     compact: Boolean = false,
+    badgeStyle: WidgetBadgeStyle = WidgetBadgeStyle.Plain,
+    iconContent: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     val shape = RoundedCornerShape(22.5.dp)
@@ -147,7 +149,7 @@ internal fun WidgetCard(
                     verticalAlignment = if (compact) Alignment.Top else Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(9.375.dp),
                 ) {
-                    IconBox(30.dp, HomeColors.Chip, HomeColors.WidgetIconBorder) { LucideIcon(icon, 16.dp, iconTint) }
+                    IconBox(30.dp, HomeColors.Chip, HomeColors.WidgetIconBorder) { iconContent?.invoke() ?: LucideIcon(icon, 16.dp, iconTint) }
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(7.5.dp),
                         verticalArrangement = Arrangement.spacedBy(7.5.dp),
@@ -172,9 +174,11 @@ internal fun WidgetCard(
                                 modifier = Modifier
                                     .then(if (compact) Modifier else Modifier.align(Alignment.CenterVertically))
                                     .clip(RoundedCornerShape(50))
-                                    .background(HomeColors.WidgetSurface)
+                                    .background(badgeStyle.background)
                                     .padding(horizontal = 5.625.dp),
-                            ) { WebText(badge, 10f, HomeColors.TextMuted, lineHeight = 15f) }
+                            ) {
+                                WebText(badge, 10f, badgeStyle.text, if (badgeStyle.bold) FontWeight.Bold else FontWeight.Normal, lineHeight = 15f)
+                            }
                         }
                     }
                 }
@@ -202,8 +206,8 @@ private fun WidgetActionButton(action: WidgetHeaderAction, compact: Boolean) {
     Row(
         modifier = Modifier
             .clip(shape)
-            .background(HomeColors.WidgetMenuButton)
-            .border(1.dp, HomeColors.WidgetActionBorder, shape)
+            .background(action.background ?: HomeColors.WidgetMenuButton)
+            .then(if (action.background == null) Modifier.border(1.dp, HomeColors.WidgetActionBorder, shape) else Modifier)
             .clickable(onClick = action.onClick)
             .padding(
                 horizontal = if (compact) 8.dp else 10.375.dp,
@@ -214,7 +218,7 @@ private fun WidgetActionButton(action: WidgetHeaderAction, compact: Boolean) {
     ) {
         if (compact) {
             WebText(action.label, 10f, action.color, FontWeight.Bold, lineHeight = 12.5f)
-            LucideIcon(Lucide.ChevronLeft, 11.dp, action.color)
+            if (action.background == null) LucideIcon(Lucide.ChevronLeft, 11.dp, action.color)
         } else {
             WebText(action.label, 11.25f, action.color, FontWeight.Bold, lineHeight = 15f)
             LucideIcon(Lucide.ChevronLeft, 13.dp, action.color)

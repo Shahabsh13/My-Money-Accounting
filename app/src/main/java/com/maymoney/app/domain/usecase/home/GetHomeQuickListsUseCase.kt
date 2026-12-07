@@ -1,6 +1,7 @@
 package com.maymoney.app.domain.usecase.home
 
 import com.maymoney.app.domain.model.HomeQuickLists
+import com.maymoney.app.domain.repository.LoanRepository
 import com.maymoney.app.domain.repository.RecurringRuleRepository
 import com.maymoney.app.domain.repository.ShortcutRepository
 
@@ -12,9 +13,11 @@ import com.maymoney.app.domain.repository.ShortcutRepository
 class GetHomeQuickListsUseCase(
     private val shortcuts: ShortcutRepository,
     private val recurring: RecurringRuleRepository,
+    private val loans: LoanRepository? = null,
 ) {
     suspend operator fun invoke(): HomeQuickLists = HomeQuickLists(
         shortcuts = shortcuts.getAll().filter { it.enabled == true },
         recurring = recurring.getAll().filter { it.status.isNullOrEmpty() || it.status == "active" },
+        activeLoans = loans?.getAll()?.count { it.status.isNullOrEmpty() || it.status == "active" } ?: 0,
     )
 }

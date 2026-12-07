@@ -105,6 +105,8 @@ fun HomeScreen(
                                 HomeWidget.ChartCategoryBars -> state.categoryBars?.let { CategoryBarsWidget(it, onBarsPeriod, onBarsMode) }
                                 HomeWidget.Shortcuts -> state.shortcuts?.let { ShortcutsWidget(it, onAction) }
                                 HomeWidget.Recurring -> state.recurring?.let { RecurringWidget(it, onAction) }
+                                HomeWidget.LoansCard -> state.loans?.let { LoansWidget(it, onAction) }
+                                HomeWidget.BanksCard -> state.banks?.let { BanksWidget(it, onAction) }
                                 HomeWidget.ChartDonut -> state.categoryDonut?.let { CategoryDonutWidget(it, onDonutPeriod, onDonutMode, onDonutSlice) }
                                 // بقیهٔ ویجت‌ها در زیرمرحله‌های بعدی ۵ب بومی می‌شوند.
                                 else -> Unit
@@ -120,7 +122,7 @@ fun HomeScreen(
 }
 
 /** کارهایی که از خانه درخواست می‌شوند؛ تا بومی شدن صفحه‌های مقصد، میزبان تصمیم می‌گیرد چه کند. */
-enum class HomeAction { Income, Expense, Transfer, Calendar, Notifications, Theme, HeroIncome, HeroExpense, HeroBalance, Checks, PayamBank, Accounts, TabTransactions, TabReports, TabMore, ShortcutSettings, Recurring }
+enum class HomeAction { Income, Expense, Transfer, Calendar, Notifications, Theme, HeroIncome, HeroExpense, HeroBalance, Checks, PayamBank, Accounts, TabTransactions, TabReports, TabMore, ShortcutSettings, Recurring, Loans, BankStatement }
 
 @Composable
 private fun HomeHeader(hidden: Boolean, onToggleHidden: () -> Unit, onAction: (HomeAction) -> Unit) {

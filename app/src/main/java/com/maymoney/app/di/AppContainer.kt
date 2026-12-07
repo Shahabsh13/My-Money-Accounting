@@ -18,6 +18,7 @@ import com.maymoney.app.data.repository.FiscalYearRepositoryImpl
 import com.maymoney.app.data.repository.InstallmentRepositoryImpl
 import com.maymoney.app.data.repository.LedgerRepositoryImpl
 import com.maymoney.app.data.repository.LoanRepositoryImpl
+import com.maymoney.app.data.repository.BankLogoRepositoryImpl
 import com.maymoney.app.data.repository.RecurringRuleRepositoryImpl
 import com.maymoney.app.data.repository.ShortcutRepositoryImpl
 import com.maymoney.app.data.repository.StoredValueRepositoryImpl
@@ -44,6 +45,7 @@ import com.maymoney.app.domain.usecase.GetAccountStatementUseCase
 import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryDonutUseCase
+import com.maymoney.app.domain.usecase.home.GetHomeBanksUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeQuickListsUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeCardsUseCase
 import com.maymoney.app.domain.usecase.home.GetTodayTransactionsUseCase
@@ -113,7 +115,13 @@ class AppContainer(context: Context) {
         GetCategoryBarsUseCase(transactionRepository, ledgerAccounts, ledgerRepository, LedgerDocumentMapper::fromTransaction)
     }
 
-    val getHomeQuickLists: GetHomeQuickListsUseCase by lazy { GetHomeQuickListsUseCase(shortcutRepository, recurringRuleRepository) }
+    val getHomeQuickLists: GetHomeQuickListsUseCase by lazy {
+        GetHomeQuickListsUseCase(shortcutRepository, recurringRuleRepository, loanRepository)
+    }
+
+    val getHomeBanks: GetHomeBanksUseCase by lazy {
+        GetHomeBanksUseCase(BankLogoRepositoryImpl { appContext.assets.open(BankLogoRepositoryImpl.ASSET_PATH) })
+    }
 
     val getCategoryDonut: GetCategoryDonutUseCase by lazy {
         GetCategoryDonutUseCase(transactionRepository, ledgerAccounts, ledgerRepository, LedgerDocumentMapper::fromTransaction)

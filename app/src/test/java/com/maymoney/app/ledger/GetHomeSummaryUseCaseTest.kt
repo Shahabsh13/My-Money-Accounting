@@ -75,6 +75,11 @@ class GetHomeSummaryUseCaseTest {
                 if (account.group == "cash" || AccountExtraFields.isCashType(account)) cash += balances[i].balance
             }
             assertEquals("${case.name} bank", bank, home.bankBalance)
+            // ze: هر سرفصل بانکی فعال یک ردیف، به ترتیب، و جمعشان همان مانده‌ی بانک.
+            val banks = case.accounts.indices.filter { case.accounts[it].active != false && case.accounts[it].group == "bank" }
+            assertEquals("${case.name} bank rows", banks.map { balances[it].balance }, home.banks.map { it.balance })
+            assertEquals("${case.name} bank names", banks.map { case.accounts[it].name.orEmpty() }, home.banks.map { it.name })
+            assertEquals("${case.name} bank rows total", bank, home.banks.sumOf { it.balance })
             assertEquals("${case.name} cash", cash, home.cashBalance)
 
             // gk: سرفصل‌های person با active درست؛ مثبت طلب و منفی بدهی.

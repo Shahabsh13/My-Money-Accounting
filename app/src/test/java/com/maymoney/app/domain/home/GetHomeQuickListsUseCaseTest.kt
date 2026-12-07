@@ -1,7 +1,9 @@
 package com.maymoney.app.domain.home
 
+import com.maymoney.app.domain.model.Loan
 import com.maymoney.app.domain.model.RecurringRule
 import com.maymoney.app.domain.model.Shortcut
+import com.maymoney.app.domain.repository.LoanRepository
 import com.maymoney.app.domain.repository.RecurringRuleRepository
 import com.maymoney.app.domain.repository.ShortcutRepository
 import com.maymoney.app.domain.usecase.home.GetHomeQuickListsUseCase
@@ -39,5 +41,21 @@ class GetHomeQuickListsUseCaseTest {
         )()
         assertEquals(listOf("a", "d"), lists.shortcuts.map { it.name })
         assertEquals(listOf("x", "y", "w"), lists.recurring.map { it.title })
+    }
+
+    private class Loans(private val items: List<Loan>) : LoanRepository {
+        override suspend fun getAll() = items
+        override suspend fun replaceAll(items: List<Loan>) = error("read-only")
+        override suspend fun count() = items.size
+    }
+
+    /** `De = l.filter(status === "active" || !status)`. */
+    @Test
+    fun countsActiveLoans() = runBlocking {
+        val template = Loan(position = 0, id = null, type = null, name = null, amount = null, receiveDate = null, icon = null, alreadySpent = null, destinationAccount = null, hasDownPayment = null, downPaymentAmount = null, downPaymentAccount = null, downPaymentDate = null, sellerOrProvider = null, isLotteryReceived = null, lotteryReceivedDate = null, lotteryReceivedAccount = null, lotteryRoundNote = null, hasUpfrontFee = null, upfrontFeeAmount = null, upfrontFeeAccount = null, totalRepaymentAmount = null, installmentsCount = null, installmentAmount = null, firstDueDate = null, periodInterval = null, description = null, reminder = null, reminderDaysBefore = null, status = null, createdAt = null, extraJson = null)
+        val loans = listOf("active", null, "", "completed", "paused").map { template.copy(status = it) }
+        val lists = GetHomeQuickListsUseCase(Shortcuts(emptyList()), Rules(emptyList()), Loans(loans))()
+        assertEquals(3, lists.activeLoans)
+        assertEquals(0, GetHomeQuickListsUseCase(Shortcuts(emptyList()), Rules(emptyList()))().activeLoans)
     }
 }

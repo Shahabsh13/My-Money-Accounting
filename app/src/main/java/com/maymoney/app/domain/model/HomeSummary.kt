@@ -17,4 +17,6 @@ data class HomeSummary(
     val personReceivables: Long = 0,
     /** جمع قدرمطلق مانده‌های منفی همان سرفصل‌ها (بخش مانده‌ای `totalPayables`). */
     val personPayables: Long = 0,
+    /** سرفصل‌های بانکی فعال با مانده، به ترتیب (`ze`). */
+    val banks: List<BankBalance> = emptyList(),
 )

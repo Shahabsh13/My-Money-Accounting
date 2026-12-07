@@ -205,3 +205,14 @@
 - **فایل‌ها:** `domain/model/HomeQuickLists`، `domain/usecase/home/GetHomeQuickListsUseCase`، `ui/feature/home/{HomeQuickListWidgets,ShortcutUi,ShortcutKind,RecurringCardUi,WidgetHeaderAction}`، `WidgetCard` با نشان/دکمه/حالت فشرده، `Lucide.{Zap,Repeat,Clock}`.
 - **آزمون‌ها:** `GetHomeQuickListsUseCaseTest`، `HomeFormatterTest.{shortcutTilesMatchWebView,recurringCardsMatchWebView}`، افزوده‌های `HomeScreenScreenshotTest`.
 - **بعدی:** ۵ب-۴ب وام‌ها و حساب‌های بانکی، سپس آخرین تراکنش‌ها.
+
+## مرحلهٔ ۵ب-۴ب: «کارت اقساط و وام‌های بانکی» و «حساب‌های بانکی»
+
+- **منبع رفتار:** موارد `loansCard`/`banksCard` داشبورد `067-inline.js` (`De`، `ne`، `ze`، `Pa`، `yk`، `fs`)، لوگوی وام اسکریپت‌های 068/069، لوگوهای رسمی بانک `066-inline.js`، عنوان فشردهٔ 127. مرجع: seed6 (seed5 + بانک ملی با مانده منفی، بلوبانک، یک وام فعال و دو قسط).
+- **وام‌ها:** شمار وام‌های فعال (`status` تهی یا `active`) و `ne` = همان `totalRemainingInstallments` کارت‌ها. نشان «N وام فعال» (بنفش) یا «بدون وام» (خاکستری)، ردیف «N تسهیلات بانکی جاری» یا «بدون بدهی اقساطی فعال» و «مانده کل بدهی: …» (پنهان «••••»). لوگوی وام در عنوان (۲۰dp) و در مربع سفید ردیف (۲۲dp)، مثل 069.
+- **بانک‌ها:** سرفصل‌های `group == "bank"` با `active !== false` به ترتیب و مانده‌ی همان محاسبه‌گر مرحلهٔ ۴ (`HomeSummary.banks`). لوگو با `BankCatalog` (پورت `fs` + `yk` با همان ترتیب regexها) و تصویر رسمی که مستقیم از فایل `066-inline.js` خوانده می‌شود (`BankLogoRepositoryImpl`)؛ بانک ناشناخته: زمینهٔ `#F1F5F9` و آیکون پیش‌فرض. مبلغ منفی رز، بقیه زمردی، پنهان «••••••». خالی: «حساب بانکی فعالی ثبت نشده است.».
+- **انحراف ثبت‌شده (اصلاح سمت Native):** نشان «N وام فعال» در WebView با یک قانون CSS ناخواسته ۷px و بریده رسم می‌شود؛ Native آن را ۱۰px و کامل مثل «بدون وام» نشان می‌دهد.
+- **ناوبری:** ردیف/دکمهٔ وام → `Loans`، ردیف بانک → `BankStatement` (هنوز صفحهٔ Native ندارند).
+- **محدودیت‌ها:** نمادهای SVG اختصاصی `Pa` برای بانک‌های بدون تصویر («توسعه صادرات»، «بانک مرکزی») پیاده نشده و آیکون پیش‌فرض رسم می‌شود؛ `logo` سفارشی حساب نادیده؛ سایه‌ها رسم نمی‌شوند.
+- **آزمون‌ها:** `BankCatalogTest` (هم‌خوان با اجرای `yk` در Node)، `BankLogoRepositoryImplTest`، `GetHomeQuickListsUseCaseTest.countsActiveLoans`، ردیف‌های بانک در `GetHomeSummaryUseCaseTest`، `HomeFormatterTest.{loansWidgetMatchesWebView,bankRowsMatchWebView}`، افزوده‌های `HomeScreenScreenshotTest`.
+- **بعدی:** ۵ب-۴ج آخرین تراکنش‌ها، سپس ۵ب-۵ تم روشن.
