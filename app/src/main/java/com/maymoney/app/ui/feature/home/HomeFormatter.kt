@@ -153,13 +153,12 @@ object HomeFormatter {
     }
 
     /**
-     * نمودار افقی سرفصل‌ها. جمع بالای فهرست `Ze` هسته است (با پنهان‌سازی)؛ ردیف‌های 159 مبلغ را با جداکنندهٔ
-     * «,» و واحد پیش‌فرض ریال می‌نویسند و دکمهٔ چشم را نادیده می‌گیرند (مثل WebView).
+     * نمودار افقی سرفصل‌ها. همهٔ مبالغ (جمع و ردیف‌ها) با `Ze` و تنظیمات کاربر نوشته می‌شوند و با دکمهٔ چشم پنهان
+     * می‌شوند (اصلاح عمدی نسبت به اسکریپت 159 که «,» و ریال ثابت داشت و چشم را نادیده می‌گرفت؛ به درخواست کاربر).
      */
     fun categoryBars(bars: CategoryBars, expense: Boolean, settings: HomeSettings, hidden: Boolean): CategoryBarsUi {
         val side = if (expense) bars.expense else bars.income
         val rows = if (side.items.isNotEmpty()) {
-            val unit = scriptCurrencyLabel(settings.currencyRaw)
             side.items.map { item ->
                 val pct = if (side.itemsTotal > 0) item.amount.toDouble() / side.itemsTotal * 100 else 0.0
                 val picture = item.picture ?: "📁"
@@ -168,7 +167,7 @@ object HomeFormatter {
                     icon = if (item.loanLogo || isImageUrl(picture)) null else picture,
                     indexIcon = false,
                     loanLogo = item.loanLogo,
-                    amountText = Numbers.toPersianDigits(groupEnUs(item.amount)) + " " + unit,
+                    amountText = if (hidden) HIDDEN_TODAY_AMOUNT else money(item.amount, settings),
                     percentText = scriptPercent(pct),
                     fraction = (maxOf(3.0, minOf(100.0, pct)) / 100).toFloat(),
                 )
@@ -196,16 +195,6 @@ object HomeFormatter {
             rows = rows,
             emptyText = if (rows.isEmpty()) "در بازه انتخابی هیچ ${if (expense) "هزینه‌ای" else "درآمدی"} ثبت نشده است." else null,
         )
-    }
-
-    /** `currencyUnit` اسکریپت 159: پیش‌فرض ریال، فقط «toman» (بی‌حساسیت به حروف، بدون «"») تومان است. */
-    fun scriptCurrencyLabel(raw: String?): String =
-        if ((raw?.takeIf { it.isNotEmpty() } ?: "rial").replace("\"", "").lowercase() == "toman") "تومان" else "ریال"
-
-    /** `Intl.NumberFormat("en-US")` برای عدد صحیح. */
-    fun groupEnUs(value: Long): String {
-        val digits = kotlin.math.abs(value).toString().reversed().chunked(3).joinToString(",").reversed()
-        return if (value < 0) "-$digits" else digits
     }
 
     /** `percent` اسکریپت 159: `toFixed(1)`، عدد صحیح بدون اعشار و «.» به «/». */

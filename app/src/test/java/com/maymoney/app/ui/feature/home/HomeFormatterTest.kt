@@ -174,8 +174,10 @@ class HomeFormatterTest {
         val ui = HomeFormatter.categoryBars(bars, expense = true, HomeSettings(currencyRaw = "rial"), hidden = true)
         assertEquals("مجموع هزینه‌ها", ui.totalLabel)
         assertEquals("••••••", ui.totalText)
-        // ردیف‌های 159 چشم را نادیده می‌گیرند.
-        assertEquals(listOf("۲۹۰,۰۰۰ ریال", "۸۰,۰۰۰ ریال", "۵,۰۰۰ ریال", "۱ ریال"), ui.rows.map { it.amountText })
+        // ردیف‌ها هم با چشم پنهان می‌شوند.
+        assertEquals(listOf("••••", "••••", "••••", "••••"), ui.rows.map { it.amountText })
+        val shown = HomeFormatter.categoryBars(bars, true, HomeSettings(currencyRaw = "rial"), false)
+        assertEquals(listOf("۲۹۰،۰۰۰ ریال", "۸۰،۰۰۰ ریال", "۵،۰۰۰ ریال", "۱ ریال"), shown.rows.map { it.amountText })
         assertEquals(listOf("۷۷/۳٪", "۲۱/۳٪", "۱/۳٪", "۰٪"), ui.rows.map { it.percentText })
         assertEquals(listOf("🍔", "📁", "📁", null), ui.rows.map { it.icon })
         assertTrue(ui.rows[3].loanLogo)
@@ -194,8 +196,6 @@ class HomeFormatterTest {
         val emptyUi = HomeFormatter.categoryBars(empty, expense = false, HomeSettings(), hidden = false)
         assertEquals("در بازه انتخابی هیچ درآمدی ثبت نشده است.", emptyUi.emptyText)
         assertEquals("۰ ریال", emptyUi.totalText)
-        assertEquals("ریال", HomeFormatter.scriptCurrencyLabel(null))
-        assertEquals("تومان", HomeFormatter.scriptCurrencyLabel("\"TOMAN\""))
         assertEquals("۰/۲٪", HomeFormatter.scriptPercent(700.0 / 464_700 * 100))
         assertEquals("۶۴/۶٪", HomeFormatter.scriptPercent(300_000.0 / 464_700 * 100))
     }
