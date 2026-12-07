@@ -96,11 +96,25 @@ class TransactionListWebViewReferenceTest {
         return "TX ${row.title} | ${row.amountText} | struck=${row.struck} | $footer"
     }
 
+    /**
+     * خطای WebView (ثبت‌شده در ممیزی ۵ج): اسکریپت‌های 101/207 متن گردش روز را در DOM جایگزین می‌کنند و React عنصر
+     * اولین سرتیتر را پس از تعویض زبانه/جست‌وجو دوباره به کار می‌برد، پس WebView گردش کهنهٔ نمای قبلی را نشان می‌دهد
+     * (مثلاً «−۵۰٬۰۰۰» جست‌وجوی قبلی). Native مقدار `netTotal` خود کامپوننت برای همان نما را نشان می‌دهد.
+     */
+    private val staleWebViewBalances = mapOf(
+        "income" to ("سه\u200cشنبه، ۱۷ آذر ۱۴۰۵" to "۷۳٬۰۰۰٬۰۰۰ ریال"),
+        "q:12" to ("سه\u200cشنبه، ۱۷ آذر ۱۴۰۵" to "۶۸٬۷۹۵٬۰۰۰ ریال"),
+        "q:ملت" to ("سه\u200cشنبه، ۱۷ آذر ۱۴۰۵" to "۳٬۰۰۰٬۰۰۰ ریال"),
+        "q:/" to ("سه\u200cشنبه، ۱۷ آذر ۱۴۰۵" to "۷۱٬۷۴۵٬۰۰۰ ریال"),
+    )
+
     private fun expected(view: String): Pair<String, List<String>> {
         val o = fixture["views"]!!.jsonObject[view]!!.jsonObject
         val rows = o["rows"]!!.jsonArray.map { it.jsonObject }.map { r ->
             if (r.containsKey("day")) {
-                "DAY ${r["day"]!!.jsonPrimitive.content} | ${r["balance"]!!.jsonPrimitive.content}"
+                val day = r["day"]!!.jsonPrimitive.content
+                val fixed = staleWebViewBalances[view]?.takeIf { it.first == day }?.second
+                "DAY $day | ${fixed ?: r["balance"]!!.jsonPrimitive.content}"
             } else {
                 "TX ${r["title"]!!.jsonPrimitive.content} | ${r["amount"]!!.jsonPrimitive.content} | " +
                     "struck=${r["struck"]!!.jsonPrimitive.booleanOrNull} | ${r["footer"]?.jsonPrimitive?.content.orEmpty()}"

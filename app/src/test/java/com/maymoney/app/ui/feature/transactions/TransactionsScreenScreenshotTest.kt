@@ -102,7 +102,7 @@ class TransactionsScreenScreenshotTest {
             TransactionsScreen(state = state.copy(themeRaw = "light", filter = TransactionListFilter.Reversal), rows = items, onFilter = { filter = it }, onQuery = {})
         }
         compose.waitForIdle()
-        compose.onNodeWithText("چک اجاره").assertExists()
+        compose.onNodeWithText("هدیه").assertExists()
         val bitmap = capture()
         save("transactions-light", bitmap)
         // زمینهٔ main روشن WebView (#E7EFF5).
