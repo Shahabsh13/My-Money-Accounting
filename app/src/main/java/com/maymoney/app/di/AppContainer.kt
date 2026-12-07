@@ -44,6 +44,9 @@ import com.maymoney.app.domain.usecase.GetAccountBalanceUseCase
 import com.maymoney.app.domain.usecase.GetAccountBalancesUseCase
 import com.maymoney.app.domain.usecase.GetAccountStatementUseCase
 import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
+import com.maymoney.app.domain.usecase.transactions.GetTransactionListUseCase
+import com.maymoney.app.domain.repository.TransactionListRepository
+import com.maymoney.app.data.repository.TransactionListRepositoryImpl
 import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryDonutUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeBanksUseCase
@@ -133,6 +136,12 @@ class AppContainer(context: Context) {
 
     val getCategoryDonut: GetCategoryDonutUseCase by lazy {
         GetCategoryDonutUseCase(transactionRepository, ledgerAccounts, ledgerRepository, LedgerDocumentMapper::fromTransaction)
+    }
+
+    // فهرست تراکنش‌ها (مرحلهٔ ۵ج، فقط-خواندنی).
+    val transactionListRepository: TransactionListRepository by lazy { TransactionListRepositoryImpl(database.transactionDao()) }
+    val getTransactionList: GetTransactionListUseCase by lazy {
+        GetTransactionListUseCase(transactionListRepository, transactionRepository, ledgerAccounts, bankLogos)
     }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.

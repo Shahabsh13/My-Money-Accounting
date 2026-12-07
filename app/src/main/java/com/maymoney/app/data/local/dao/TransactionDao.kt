@@ -4,6 +4,8 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import com.maymoney.app.data.local.query.TransactionListKeyRow
+import com.maymoney.app.data.local.query.TransactionListSql
 import com.maymoney.app.data.local.query.TransactionSortKeyRow
 import com.maymoney.app.data.local.entity.TransactionEntity
 
@@ -45,4 +47,15 @@ interface TransactionDao {
 
     @Query("SELECT * FROM transactions WHERE position IN (:positions) ORDER BY position")
     suspend fun getByPositions(positions: List<Int>): List<TransactionEntity>
+
+    /** ستون‌های سبک فهرست تراکنش‌ها (بدون متن و JSON). */
+    @Query(TransactionListSql.LIST_KEYS)
+    suspend fun getListKeys(): List<TransactionListKeyRow>
+
+    /**
+     * جست‌وجوی سراسری صفحهٔ تراکنش‌ها؛ الگوها `%…%` با گریز `\` هستند ([TransactionListSql]).
+     * [num] همان `qNum` است.
+     */
+    @Query(TransactionListSql.SEARCH)
+    suspend fun searchPositions(raw: String, ascii: String, num: String): List<Int>
 }

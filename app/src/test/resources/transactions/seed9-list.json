@@ -1,0 +1,717 @@
+{
+ "_source": "WebView (067-inline.js + scripts 101/105/207) in Chromium 393x873, seed9, browser today 1405/09/16, currency rial",
+ "today": "1405/09/16",
+ "currency": "rial",
+ "transactions": [
+  {
+   "id": 1,
+   "documentNumber": 1,
+   "type": "income",
+   "title": "حقوق آذر",
+   "amount": 50000000,
+   "account": "ملت",
+   "category": "حقوق",
+   "date": "1405/09/14"
+  },
+  {
+   "id": 2,
+   "documentNumber": 2,
+   "type": "expense",
+   "title": "ناهار",
+   "amount": 350000,
+   "account": "ملت",
+   "category": "خوراک",
+   "date": "1405/09/15",
+   "time": "12:30"
+  },
+  {
+   "id": 3,
+   "documentNumber": 3,
+   "type": "transfer",
+   "title": "انتقال به ملی",
+   "amount": 2000000,
+   "account": "ملت",
+   "destinationAccount": "بانک ملی",
+   "date": "1405/09/16"
+  },
+  {
+   "id": 4,
+   "documentNumber": 4,
+   "type": "expense",
+   "title": "تاکسی",
+   "amount": 120000,
+   "account": "صندوق",
+   "category": "حمل و نقل",
+   "date": "1405/09/16",
+   "reversedByDocNumber": 5
+  },
+  {
+   "id": 5,
+   "documentNumber": 5,
+   "type": "income",
+   "isReversal": true,
+   "reversalOfDocNumber": 4,
+   "title": "برگشت تاکسی",
+   "amount": 120000,
+   "account": "صندوق",
+   "category": "حمل و نقل",
+   "date": "1405/09/16"
+  },
+  {
+   "id": 6,
+   "documentNumber": 6,
+   "type": "expense",
+   "title": "خرید",
+   "amount": 90000,
+   "account": "بانک ملی",
+   "category": "خوراک",
+   "date": "1405/08/01"
+  },
+  {
+   "id": 7,
+   "documentNumber": 7,
+   "type": "expense",
+   "title": "قبض برق",
+   "amount": 1200000,
+   "account": "صندوق",
+   "category": "خوراک",
+   "date": "1405/09/17",
+   "feeAmount": 5000
+  },
+  {
+   "id": 8,
+   "documentNumber": 8,
+   "type": "income",
+   "title": "فروش",
+   "amount": 3000000,
+   "account": "ملت",
+   "category": "حقوق",
+   "date": "1405/09/17"
+  },
+  {
+   "id": 9,
+   "documentNumber": 9,
+   "type": "transfer",
+   "title": "قرض به علی",
+   "amount": 800000,
+   "account": "ملت",
+   "destinationAccount": "علی",
+   "date": "1405/09/10"
+  },
+  {
+   "id": 10,
+   "documentNumber": 10,
+   "type": "expense",
+   "method": "check",
+   "title": "چک اجاره",
+   "amount": 3000000,
+   "account": "ملت",
+   "category": "خوراک",
+   "date": "1405/09/12",
+   "check": {
+    "status": "issued",
+    "dueDate": "1405/09/19"
+   }
+  },
+  {
+   "id": 11,
+   "documentNumber": 11,
+   "type": "expense",
+   "title": "نان",
+   "amount": 50000,
+   "account": "بانک ملی",
+   "category": "حمل و نقل",
+   "date": "1405/09/17"
+  },
+  {
+   "id": 12,
+   "documentNumber": 12,
+   "type": "income",
+   "title": "هدیه",
+   "amount": 70000000,
+   "account": "بانک ملی",
+   "category": "حقوق",
+   "date": "1405/09/17"
+  },
+  {
+   "id": 13,
+   "documentNumber": 13,
+   "type": "expense",
+   "title": "بزرگ",
+   "amount": 90000000,
+   "account": "ملت",
+   "category": "حمل و نقل",
+   "date": "1405/09/11"
+  }
+ ],
+ "accounts": [
+  {
+   "id": 1,
+   "name": "ملت",
+   "group": "bank",
+   "active": true
+  },
+  {
+   "id": 2,
+   "name": "بانک ملی",
+   "group": "bank",
+   "active": true
+  },
+  {
+   "id": 3,
+   "name": "صندوق",
+   "group": "cash",
+   "active": true
+  },
+  {
+   "id": 10,
+   "name": "خوراک",
+   "group": "expense",
+   "active": true,
+   "picture": "🍔"
+  },
+  {
+   "id": 11,
+   "name": "حقوق",
+   "group": "income",
+   "active": true
+  },
+  {
+   "id": 12,
+   "name": "حمل و نقل",
+   "group": "expense",
+   "active": true
+  },
+  {
+   "id": 20,
+   "name": "علی",
+   "group": "person",
+   "active": true
+  },
+  {
+   "id": 21,
+   "name": "رضا",
+   "group": "person",
+   "active": true,
+   "initialBalance": -500000
+  },
+  {
+   "id": 22,
+   "group": "asset",
+   "code": "106",
+   "name": "اسناد دریافتنی",
+   "picture": "📄",
+   "parentId": null,
+   "active": true,
+   "pinned": false,
+   "system": true
+  },
+  {
+   "id": 23,
+   "group": "liability",
+   "code": "206",
+   "name": "اسناد پرداختنی",
+   "picture": "🧾",
+   "parentId": null,
+   "active": true,
+   "pinned": false,
+   "system": true
+  }
+ ],
+ "views": {
+  "all": {
+   "count": "۱۳ سند مالی ثبت‌شده در سیستم",
+   "rows": [
+    {
+     "day": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "balance": "۷۱٬۷۴۵٬۰۰۰ ریال"
+    },
+    {
+     "title": "هدیه",
+     "struck": false,
+     "amount": "+ ۷۰،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "title": "نان",
+     "struck": false,
+     "amount": "− ۵۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "title": "فروش",
+     "struck": false,
+     "amount": "+ ۳،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "title": "قبض برق",
+     "struck": false,
+     "amount": "− ۱،۲۰۵،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "امروز، ۱۶ آذر ۱۴۰۵",
+     "balance": "۰ ریال"
+    },
+    {
+     "title": "برگشت تاکسی",
+     "struck": false,
+     "amount": "↺ ۱۲۰،۰۰۰ ریال",
+     "footer": "عطف به #۴"
+    },
+    {
+     "title": "تاکسی",
+     "struck": true,
+     "amount": "− ۱۲۰،۰۰۰ ریال",
+     "footer": "اصلاح در # ۵ ↗"
+    },
+    {
+     "title": "ملی",
+     "struck": false,
+     "amount": "⇄ ۲،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "دیروز، ۱۵ آذر ۱۴۰۵",
+     "balance": "−۳۵۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "ناهار",
+     "struck": false,
+     "amount": "− ۳۵۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "شنبه، ۱۴ آذر ۱۴۰۵",
+     "balance": "۵۰٬۰۰۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "حقوق آذر",
+     "struck": false,
+     "amount": "+ ۵۰،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "balance": "−۳٬۰۰۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "چک اجاره",
+     "struck": false,
+     "amount": "− ۳،۰۰۰،۰۰۰ ریال",
+     "footer": "وضعیت چک: در جریان"
+    },
+    {
+     "day": "چهارشنبه، ۱۱ آذر ۱۴۰۵",
+     "balance": "−۹۰٬۰۰۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "بزرگ",
+     "struck": false,
+     "amount": "− ۹۰،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "balance": "۰ ریال"
+    },
+    {
+     "title": "قرض به علی",
+     "struck": false,
+     "amount": "⇄ ۸۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "جمعه، ۱ آبان ۱۴۰۵",
+     "balance": "−۹۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "خرید",
+     "struck": false,
+     "amount": "− ۹۰،۰۰۰ ریال",
+     "footer": ""
+    }
+   ]
+  },
+  "q:تاکسی": {
+   "count": "۱۳ سند مالی ثبت‌شده در سیستم",
+   "rows": [
+    {
+     "day": "امروز، ۱۶ آذر ۱۴۰۵",
+     "balance": "۰ ریال"
+    },
+    {
+     "title": "برگشت تاکسی",
+     "struck": false,
+     "amount": "↺ ۱۲۰،۰۰۰ ریال",
+     "footer": "عطف به #۴"
+    },
+    {
+     "title": "تاکسی",
+     "struck": true,
+     "amount": "− ۱۲۰،۰۰۰ ریال",
+     "footer": "اصلاح در # ۵ ↗"
+    }
+   ]
+  },
+  "q:۵۰۰۰": {
+   "count": "۱۳ سند مالی ثبت‌شده در سیستم",
+   "rows": [
+    {
+     "day": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "balance": "−۵۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "نان",
+     "struck": false,
+     "amount": "− ۵۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "دیروز، ۱۵ آذر ۱۴۰۵",
+     "balance": "−۳۵۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "ناهار",
+     "struck": false,
+     "amount": "− ۳۵۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "شنبه، ۱۴ آذر ۱۴۰۵",
+     "balance": "۵۰٬۰۰۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "حقوق آذر",
+     "struck": false,
+     "amount": "+ ۵۰،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    }
+   ]
+  },
+  "q:12": {
+   "count": "۱۳ سند مالی ثبت‌شده در سیستم",
+   "rows": [
+    {
+     "day": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "balance": "−۵۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "هدیه",
+     "struck": false,
+     "amount": "+ ۷۰،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "title": "قبض برق",
+     "struck": false,
+     "amount": "− ۱،۲۰۵،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "امروز، ۱۶ آذر ۱۴۰۵",
+     "balance": "۰ ریال"
+    },
+    {
+     "title": "برگشت تاکسی",
+     "struck": false,
+     "amount": "↺ ۱۲۰،۰۰۰ ریال",
+     "footer": "عطف به #۴"
+    },
+    {
+     "title": "تاکسی",
+     "struck": true,
+     "amount": "− ۱۲۰،۰۰۰ ریال",
+     "footer": "اصلاح در # ۵ ↗"
+    }
+   ]
+  },
+  "q:ملت": {
+   "count": "۱۳ سند مالی ثبت‌شده در سیستم",
+   "rows": [
+    {
+     "day": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "balance": "−۵۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "فروش",
+     "struck": false,
+     "amount": "+ ۳،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "امروز، ۱۶ آذر ۱۴۰۵",
+     "balance": "۰ ریال"
+    },
+    {
+     "title": "ملی",
+     "struck": false,
+     "amount": "⇄ ۲،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "دیروز، ۱۵ آذر ۱۴۰۵",
+     "balance": "−۳۵۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "ناهار",
+     "struck": false,
+     "amount": "− ۳۵۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "شنبه، ۱۴ آذر ۱۴۰۵",
+     "balance": "۵۰٬۰۰۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "حقوق آذر",
+     "struck": false,
+     "amount": "+ ۵۰،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "balance": "−۳٬۰۰۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "چک اجاره",
+     "struck": false,
+     "amount": "− ۳،۰۰۰،۰۰۰ ریال",
+     "footer": "وضعیت چک: در جریان"
+    },
+    {
+     "day": "چهارشنبه، ۱۱ آذر ۱۴۰۵",
+     "balance": "−۹۰٬۰۰۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "بزرگ",
+     "struck": false,
+     "amount": "− ۹۰،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "balance": "۰ ریال"
+    },
+    {
+     "title": "قرض به علی",
+     "struck": false,
+     "amount": "⇄ ۸۰۰،۰۰۰ ریال",
+     "footer": ""
+    }
+   ]
+  },
+  "q:/": {
+   "count": "۱۳ سند مالی ثبت‌شده در سیستم",
+   "rows": [
+    {
+     "day": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "balance": "−۵۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "هدیه",
+     "struck": false,
+     "amount": "+ ۷۰،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "title": "نان",
+     "struck": false,
+     "amount": "− ۵۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "title": "فروش",
+     "struck": false,
+     "amount": "+ ۳،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "title": "قبض برق",
+     "struck": false,
+     "amount": "− ۱،۲۰۵،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "امروز، ۱۶ آذر ۱۴۰۵",
+     "balance": "۰ ریال"
+    },
+    {
+     "title": "برگشت تاکسی",
+     "struck": false,
+     "amount": "↺ ۱۲۰،۰۰۰ ریال",
+     "footer": "عطف به #۴"
+    },
+    {
+     "title": "تاکسی",
+     "struck": true,
+     "amount": "− ۱۲۰،۰۰۰ ریال",
+     "footer": "اصلاح در # ۵ ↗"
+    },
+    {
+     "title": "ملی",
+     "struck": false,
+     "amount": "⇄ ۲،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "دیروز، ۱۵ آذر ۱۴۰۵",
+     "balance": "−۳۵۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "ناهار",
+     "struck": false,
+     "amount": "− ۳۵۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "شنبه، ۱۴ آذر ۱۴۰۵",
+     "balance": "۵۰٬۰۰۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "حقوق آذر",
+     "struck": false,
+     "amount": "+ ۵۰،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "balance": "−۳٬۰۰۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "چک اجاره",
+     "struck": false,
+     "amount": "− ۳،۰۰۰،۰۰۰ ریال",
+     "footer": "وضعیت چک: در جریان"
+    },
+    {
+     "day": "چهارشنبه، ۱۱ آذر ۱۴۰۵",
+     "balance": "−۹۰٬۰۰۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "بزرگ",
+     "struck": false,
+     "amount": "− ۹۰،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "balance": "۰ ریال"
+    },
+    {
+     "title": "قرض به علی",
+     "struck": false,
+     "amount": "⇄ ۸۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "جمعه، ۱ آبان ۱۴۰۵",
+     "balance": "−۹۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "خرید",
+     "struck": false,
+     "amount": "− ۹۰،۰۰۰ ریال",
+     "footer": ""
+    }
+   ]
+  },
+  "income": {
+   "count": "۱۳ سند مالی ثبت‌شده در سیستم",
+   "rows": [
+    {
+     "day": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "balance": "۷۱٬۷۴۵٬۰۰۰ ریال"
+    },
+    {
+     "title": "هدیه",
+     "struck": false,
+     "amount": "+ ۷۰،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "title": "فروش",
+     "struck": false,
+     "amount": "+ ۳،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "امروز، ۱۶ آذر ۱۴۰۵",
+     "balance": "۱۲۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "برگشت تاکسی",
+     "struck": false,
+     "amount": "↺ ۱۲۰،۰۰۰ ریال",
+     "footer": "عطف به #۴"
+    },
+    {
+     "day": "شنبه، ۱۴ آذر ۱۴۰۵",
+     "balance": "۵۰٬۰۰۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "حقوق آذر",
+     "struck": false,
+     "amount": "+ ۵۰،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    }
+   ]
+  },
+  "check": {
+   "count": "۱۳ سند مالی ثبت‌شده در سیستم",
+   "rows": [
+    {
+     "day": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "balance": "−۳٬۰۰۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "چک اجاره",
+     "struck": false,
+     "amount": "− ۳،۰۰۰،۰۰۰ ریال",
+     "footer": "وضعیت چک: در جریان"
+    }
+   ]
+  },
+  "reversal": {
+   "count": "۱۳ سند مالی ثبت‌شده در سیستم",
+   "rows": [
+    {
+     "day": "امروز، ۱۶ آذر ۱۴۰۵",
+     "balance": "۱۲۰٬۰۰۰ ریال"
+    },
+    {
+     "title": "برگشت تاکسی",
+     "struck": false,
+     "amount": "↺ ۱۲۰،۰۰۰ ریال",
+     "footer": "عطف به #۴"
+    }
+   ]
+  },
+  "transfer": {
+   "count": "۱۳ سند مالی ثبت‌شده در سیستم",
+   "rows": [
+    {
+     "day": "امروز، ۱۶ آذر ۱۴۰۵",
+     "balance": "۰ ریال"
+    },
+    {
+     "title": "ملی",
+     "struck": false,
+     "amount": "⇄ ۲،۰۰۰،۰۰۰ ریال",
+     "footer": ""
+    },
+    {
+     "day": "سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "balance": "۰ ریال"
+    },
+    {
+     "title": "قرض به علی",
+     "struck": false,
+     "amount": "⇄ ۸۰۰،۰۰۰ ریال",
+     "footer": ""
+    }
+   ]
+  }
+ }
+}
