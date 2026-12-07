@@ -8,6 +8,8 @@ import com.maymoney.app.domain.model.HomeSummary
 import com.maymoney.app.domain.model.ReceivablesPayables
 import com.maymoney.app.domain.model.CategoryBars
 import com.maymoney.app.domain.model.CategoryDonut
+import com.maymoney.app.domain.model.RecurringRule
+import com.maymoney.app.domain.model.Shortcut
 import com.maymoney.app.domain.model.TodayTransaction
 import com.maymoney.app.domain.model.TodayTransactions
 import com.maymoney.app.domain.model.UserProfile
@@ -244,6 +246,60 @@ object HomeFormatter {
     private fun isImageLike(picture: String): Boolean =
         Regex("^(https?:|data:image/|blob:|/|\\.\\.?/)", RegexOption.IGNORE_CASE).containsMatchIn(picture) ||
             Regex("\\.(png|jpe?g|svg|webp)(?:[?#]|$)", RegexOption.IGNORE_CASE).containsMatchIn(picture)
+
+    /** کاشی‌های میانبر: `amount && Number(amount) > 0` مبلغ `Ze` (پنهان «•••») وگرنه برچسب نوع. */
+    fun shortcuts(items: List<Shortcut>, settings: HomeSettings, hidden: Boolean): List<ShortcutUi> = items.map { item ->
+        val kind = when (item.type) {
+            "expense" -> ShortcutKind.Expense
+            "income" -> ShortcutKind.Income
+            "transfer" -> ShortcutKind.Transfer
+            else -> ShortcutKind.Other
+        }
+        val amount = jsNumber(item.amount)
+        val shown = !item.amount.isNullOrEmpty() && amount != null && amount > 0
+        ShortcutUi(
+            name = item.name.orEmpty(),
+            kind = kind,
+            subText = when {
+                shown && hidden -> HIDDEN_PEOPLE
+                shown -> Numbers.formatAmount(amount, settings.numberFormatRaw) + " " + currencyLabel(settings)
+                kind == ShortcutKind.Expense -> "پرداخت"
+                kind == ShortcutKind.Income -> "دریافت"
+                kind == ShortcutKind.Transfer -> "انتقال"
+                else -> "میانبر"
+            },
+            amountShown = shown,
+        )
+    }
+
+    /** کارت‌های دوره‌ای: `hk(frequency)`، `te(nextDueDate)` و مبلغ `Ze` (پنهان «••••»). */
+    fun recurring(items: List<RecurringRule>, settings: HomeSettings, hidden: Boolean): List<RecurringCardUi> = items.map { rule ->
+        RecurringCardUi(
+            frequencyText = frequencyLabel(rule.frequency),
+            dueText = "سررسید: " + Numbers.toPersianDigits(rule.nextDueDate.orEmpty()),
+            title = rule.title.orEmpty(),
+            amountText = if (hidden) HIDDEN_TODAY_AMOUNT else money(rule.amount, settings),
+        )
+    }
+
+    /** `hk` هسته. */
+    fun frequencyLabel(frequency: String?): String = when (frequency) {
+        "daily" -> "روزانه"
+        "weekly" -> "هفتگی"
+        "biweekly" -> "دو هفته یک‌بار"
+        "quarterly" -> "سه ماه یک‌بار (فصلی)"
+        "semiannual" -> "شش ماه یک‌بار"
+        "yearly" -> "سالانه"
+        else -> "ماهانه"
+    }
+
+    /** `Number(string)` جاوااسکریپت برای رشتهٔ عددی ساده (فاصله‌های دو سر مجاز، تهی = ۰)؛ نامعتبر = null (NaN). */
+    private fun jsNumber(value: String?): Double? {
+        val text = value?.trim() ?: return null
+        if (text.isEmpty()) return 0.0
+        if (!Regex("^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$").matches(text)) return null
+        return text.toDoubleOrNull()
+    }
 
     /** `percent` اسکریپت 159: `toFixed(1)`، عدد صحیح بدون اعشار و «.» به «/». */
     fun scriptPercent(value: Double): String {

@@ -44,6 +44,7 @@ import com.maymoney.app.domain.usecase.GetAccountStatementUseCase
 import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryDonutUseCase
+import com.maymoney.app.domain.usecase.home.GetHomeQuickListsUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeCardsUseCase
 import com.maymoney.app.domain.usecase.home.GetTodayTransactionsUseCase
 import com.maymoney.app.domain.usecase.GetMonthlyTotalsUseCase
@@ -111,6 +112,8 @@ class AppContainer(context: Context) {
     val getCategoryBars: GetCategoryBarsUseCase by lazy {
         GetCategoryBarsUseCase(transactionRepository, ledgerAccounts, ledgerRepository, LedgerDocumentMapper::fromTransaction)
     }
+
+    val getHomeQuickLists: GetHomeQuickListsUseCase by lazy { GetHomeQuickListsUseCase(shortcutRepository, recurringRuleRepository) }
 
     val getCategoryDonut: GetCategoryDonutUseCase by lazy {
         GetCategoryDonutUseCase(transactionRepository, ledgerAccounts, ledgerRepository, LedgerDocumentMapper::fromTransaction)

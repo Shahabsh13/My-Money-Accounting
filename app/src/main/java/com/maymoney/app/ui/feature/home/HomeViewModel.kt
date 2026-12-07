@@ -7,6 +7,7 @@ import com.maymoney.app.domain.model.CategoryBars
 import com.maymoney.app.domain.model.CategoryDonut
 import com.maymoney.app.domain.model.CategoryPeriod
 import com.maymoney.app.domain.model.HomeCards
+import com.maymoney.app.domain.model.HomeQuickLists
 import com.maymoney.app.domain.model.HomeSummary
 import com.maymoney.app.domain.model.ReceivablesPayables
 import com.maymoney.app.domain.model.TodayTransactions
@@ -16,6 +17,7 @@ import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryDonutUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeCardsUseCase
+import com.maymoney.app.domain.usecase.home.GetHomeQuickListsUseCase
 import com.maymoney.app.domain.usecase.home.GetTodayTransactionsUseCase
 import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
@@ -38,6 +40,7 @@ class HomeViewModel(
     private val getTodayTransactions: GetTodayTransactionsUseCase,
     private val getCategoryBars: GetCategoryBarsUseCase,
     private val getCategoryDonut: GetCategoryDonutUseCase,
+    private val getQuickLists: GetHomeQuickListsUseCase,
     /** «امروز» شمسی در منطقهٔ زمانی دستگاه (اسکریپت 159 با `new Date()`). */
     private val localToday: () -> JalaliDate = today,
     /** تاریخ میلادی محلی دستگاه برای «سررسید نزدیک» (`new Date()` در اسکریپت 090). */
@@ -56,6 +59,7 @@ class HomeViewModel(
     private var donutPeriod = CategoryPeriod.Days30
     private var donutExpense = true
     private var donutSelected: Int? = null
+    private var quickLists: HomeQuickLists? = null
 
     /** وضعیت فعلی صفحه. */
     val state: StateFlow<HomeUiState> = _state.asStateFlow()
@@ -85,6 +89,8 @@ class HomeViewModel(
                 bars = loadedBars
                 val loadedDonut = getCategoryDonut(donutPeriod, date)
                 donut = loadedDonut
+                val loadedLists = getQuickLists()
+                quickLists = loadedLists
                 summary = loaded
                 cards = loadedCards
                 todayItems = loadedToday
@@ -98,6 +104,8 @@ class HomeViewModel(
                         today = todayUi(loadedToday, it.hidden),
                         categoryBars = HomeFormatter.categoryBars(loadedBars, barsExpense, settings, it.hidden),
                         categoryDonut = donutUi(loadedDonut, it.hidden),
+                        shortcuts = HomeFormatter.shortcuts(loadedLists.shortcuts, settings, it.hidden),
+                        recurring = HomeFormatter.recurring(loadedLists.recurring, settings, it.hidden),
                         errorMessage = null,
                     )
                 }
@@ -120,6 +128,8 @@ class HomeViewModel(
                 today = todayItems?.let { todayUi(it, hidden) },
                 categoryBars = bars?.let { HomeFormatter.categoryBars(it, barsExpense, settings, hidden) },
                 categoryDonut = donut?.let { donutUi(it, hidden) },
+                shortcuts = quickLists?.let { HomeFormatter.shortcuts(it.shortcuts, settings, hidden) },
+                recurring = quickLists?.let { HomeFormatter.recurring(it.recurring, settings, hidden) },
             )
         }
     }

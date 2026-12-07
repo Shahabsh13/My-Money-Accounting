@@ -68,6 +68,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     getTodayTransactions = container.getTodayTransactions,
                     getCategoryBars = container.getCategoryBars,
                     getCategoryDonut = container.getCategoryDonut,
+                    getQuickLists = container.getHomeQuickLists,
                     localToday = PersianToday::currentLocal,
                 )
             }

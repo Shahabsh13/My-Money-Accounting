@@ -19,5 +19,9 @@ data class HomeUiState(
     val categoryBars: CategoryBarsUi? = null,
     /** نمودار دایره‌ای دسته‌ها؛ null تا بارگذاری. */
     val categoryDonut: CategoryDonutUi? = null,
+    /** میانبرهای فعال؛ null تا بارگذاری. */
+    val shortcuts: List<ShortcutUi>? = null,
+    /** تراکنش‌های دوره‌ای فعال؛ null تا بارگذاری. */
+    val recurring: List<RecurringCardUi>? = null,
     val errorMessage: String? = null,
 )

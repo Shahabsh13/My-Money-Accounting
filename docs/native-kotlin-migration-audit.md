@@ -193,3 +193,15 @@
 - **فایل‌ها:** `domain/model/{CategoryDonut,DonutSide,DonutSlice}`، `CategoryPeriod.Today`، `domain/usecase/home/{GetCategoryDonutUseCase,DonutPictureRules}`، `ui/feature/home/{HomeCategoryDonutWidget,HomeChartTabs,CategoryDonutUi,DonutSliceUi}`.
 - **آزمون‌ها:** `GetCategoryBarsUseCaseTest.donutMatchesWebView` و `donutPictureMatchesScript191`، `HomeFormatterTest.categoryDonutGeometryAndTexts`، افزوده‌های `HomeScreenScreenshotTest`.
 - **بعدی:** ۵ب-۴ میانبرها، تکرارشونده‌ها، وام‌ها، کارت بانک‌ها، تراکنش‌های اخیر.
+
+## مرحلهٔ ۵ب-۴الف: «میانبرهای سریع» و «تراکنش‌های دوره‌ای و سررسیدها»
+
+- **منبع رفتار:** موارد `shortcuts`/`recurring` در داشبورد `067-inline.js` (`oe`، `Te`، `Ji`، `hk`)، خالی‌های اسکریپت 107، عنوان فشردهٔ اسکریپت 127 و CSS آن در 060. مرجع: اجرای واقعی صفحه با seed5 (seed4 + ۵ میانبر و ۳ قاعده).
+- **داده:** میانبرها `enabled === true` و قواعد با `status` تهی یا `active`، به ترتیب اصلی (`GetHomeQuickListsUseCase`). نشان تعداد با ارقام فارسی فقط وقتی فهرست ناخالی است.
+- **میانبر:** رنگ/آیکون بر اساس نوع (هزینه رز و ArrowUpLeft، درآمد زمردی و ArrowDownRight، انتقال آبی و ArrowLeftRight، بقیه کهربایی و Zap)؛ زیرنویس `Ze(Number(amount))` وقتی `amount && Number(amount) > 0` (پنهان «•••»)، وگرنه «پرداخت/دریافت/انتقال/میانبر». خالی: جعبهٔ نقطه‌چین 107.
+- **قاعدهٔ دوره‌ای:** کارت حداقل ۱۷۰dp با عرض محتوا، برچسب `hk(frequency)` (پیش‌فرض «ماهانه»)، «سررسید: » + `te(nextDueDate)`، مبلغ `Ze` (پنهان «••••»). عنوان ویجت چندخطی (line-height ۱٫۴) و دکمهٔ «مشاهده سررسیدها» کوچک، مثل 127. خالی: جعبهٔ ساده با «هیچ تراکنش دوره‌ای فعالی ثبت نشده است.».
+- **ناوبری:** «تنظیم میانبرها» → `ShortcutSettings`، کارت/دکمهٔ سررسید → `Recurring`، کاشی میانبر → فرم همان نوع (قالب میانبر در ۵د پر می‌شود). مقصدها هنوز به صفحهٔ Native وصل نیستند.
+- **محدودیت‌ها:** سایهٔ `shadow-md` مربع آیکون رسم نمی‌شود؛ `enabled` غیربولی در extraJson نادیده؛ عرض ۳۸۰dp و کمتر (فونت ۱۲ و دکمهٔ ۹px در 127) پیاده نشده.
+- **فایل‌ها:** `domain/model/HomeQuickLists`، `domain/usecase/home/GetHomeQuickListsUseCase`، `ui/feature/home/{HomeQuickListWidgets,ShortcutUi,ShortcutKind,RecurringCardUi,WidgetHeaderAction}`، `WidgetCard` با نشان/دکمه/حالت فشرده، `Lucide.{Zap,Repeat,Clock}`.
+- **آزمون‌ها:** `GetHomeQuickListsUseCaseTest`، `HomeFormatterTest.{shortcutTilesMatchWebView,recurringCardsMatchWebView}`، افزوده‌های `HomeScreenScreenshotTest`.
+- **بعدی:** ۵ب-۴ب وام‌ها و حساب‌های بانکی، سپس آخرین تراکنش‌ها.

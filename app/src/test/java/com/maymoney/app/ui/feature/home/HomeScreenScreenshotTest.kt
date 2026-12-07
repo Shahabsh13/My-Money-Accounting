@@ -83,6 +83,8 @@ class HomeScreenScreenshotTest {
             ),
             expense = true, HomeSettings(currencyRaw = "rial"), hidden = false,
         ),
+        shortcuts = listOf(ShortcutUi("قهوه", ShortcutKind.Expense, "۴۵،۰۰۰ ریال", true), ShortcutUi("حقوق ماهانه", ShortcutKind.Income, "۳۰۰ ریال", true)),
+        recurring = listOf(RecurringCardUi("ماهانه", "سررسید: ۱۴۰۵/۱۰/۰۱", "اجاره خانه", "۱۵،۰۰۰،۰۰۰ ریال")),
         categoryDonut = HomeFormatter.categoryDonut(
             com.maymoney.app.domain.model.CategoryDonut(
                 com.maymoney.app.domain.model.CategoryPeriod.Days30,
@@ -117,10 +119,11 @@ class HomeScreenScreenshotTest {
         var barsPeriod: com.maymoney.app.domain.model.CategoryPeriod? = null
         var barsExpense: Boolean? = null
         var donutSlice: Int? = null
+        val actions = mutableListOf<HomeAction>()
         var donutPeriod: com.maymoney.app.domain.model.CategoryPeriod? = null
         compose.setContent {
             HomeScreen(
-                state = state, onToggleHidden = { hiddenToggles++ }, onAction = { opened = it }, onOpenTransaction = { openedTransaction = it },
+                state = state, onToggleHidden = { hiddenToggles++ }, onAction = { opened = it; actions += it }, onOpenTransaction = { openedTransaction = it },
                 onBarsPeriod = { barsPeriod = it }, onBarsMode = { barsExpense = it },
                 onDonutSlice = { donutSlice = it }, onDonutPeriod = { donutPeriod = it },
             )
@@ -162,6 +165,11 @@ class HomeScreenScreenshotTest {
         assertTrue(donutSlice == 1)
         compose.onNodeWithText("امروز (ساعتی)").performSemanticsAction(SemanticsActions.OnClick)
         assertTrue(donutPeriod == com.maymoney.app.domain.model.CategoryPeriod.Today)
+        compose.onNodeWithText("حقوق ماهانه").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("تنظیم میانبرها").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("اجاره خانه").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("مشاهده سررسیدها").performSemanticsAction(SemanticsActions.OnClick)
+        assertTrue(actions.takeLast(4) == listOf(HomeAction.Income, HomeAction.ShortcutSettings, HomeAction.Recurring, HomeAction.Recurring))
     }
 
     private fun save(name: String, bitmap: Bitmap) {

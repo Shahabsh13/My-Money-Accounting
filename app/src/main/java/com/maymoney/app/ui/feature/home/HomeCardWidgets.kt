@@ -1,5 +1,11 @@
 package com.maymoney.app.ui.feature.home
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -103,13 +109,20 @@ private fun FixedCard(title: String, rows: List<Pair<String, String>>, modifier:
     }
 }
 
-/** پوستهٔ مشترک ویجت‌ها (`Ji`): دکمهٔ «…» در گوشهٔ چپ، آیکون و عنوان در راست، سپس بدنه. */
+/**
+ * پوستهٔ مشترک ویجت‌ها (`Ji`): دکمهٔ «…» در گوشهٔ چپ، آیکون و عنوان (و نشان) در راست، دکمهٔ عنوان در چپ، سپس بدنه.
+ * [compact] همان `hesabno-compact-widget-header` اسکریپت 127 (عنوان چندخطی با line-height ۱٫۴، تراز بالا، فاصلهٔ ۶).
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun WidgetCard(
     title: String,
     icon: Lucide,
     iconTint: Color,
     onHeaderClick: (() -> Unit)?,
+    badge: String? = null,
+    action: WidgetHeaderAction? = null,
+    compact: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val shape = RoundedCornerShape(22.5.dp)
@@ -126,11 +139,46 @@ internal fun WidgetCard(
                     .fillMaxWidth()
                     .then(if (onHeaderClick != null) Modifier.clickable(onClick = onHeaderClick) else Modifier)
                     .padding(end = 30.dp, bottom = 11.25.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(9.375.dp),
+                verticalAlignment = if (compact) Alignment.Top else Alignment.CenterVertically,
+                horizontalArrangement = if (compact) Arrangement.spacedBy(6.dp) else Arrangement.SpaceBetween,
             ) {
-                IconBox(30.dp, HomeColors.Chip, HomeColors.WidgetIconBorder) { LucideIcon(icon, 16.dp, iconTint) }
-                WebText(title, 13.125f, HomeColors.TextPrimary, FontWeight.Bold, lineHeight = 18.75f)
+                Row(
+                    modifier = if (compact) Modifier.weight(1f) else Modifier.weight(1f, fill = false),
+                    verticalAlignment = if (compact) Alignment.Top else Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(9.375.dp),
+                ) {
+                    IconBox(30.dp, HomeColors.Chip, HomeColors.WidgetIconBorder) { LucideIcon(icon, 16.dp, iconTint) }
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(7.5.dp),
+                        verticalArrangement = Arrangement.spacedBy(7.5.dp),
+                    ) {
+                        if (compact) {
+                            Text(
+                                title,
+                                style = TextStyle(
+                                    fontSize = 13.125.sp,
+                                    lineHeight = 18.375.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = HomeColors.TextPrimary,
+                                    lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+                                ),
+                            )
+                        } else {
+                            WebText(title, 13.125f, HomeColors.TextPrimary, FontWeight.Bold, lineHeight = 18.75f,
+                                modifier = Modifier.align(Alignment.CenterVertically))
+                        }
+                        if (badge != null) {
+                            Box(
+                                modifier = Modifier
+                                    .then(if (compact) Modifier else Modifier.align(Alignment.CenterVertically))
+                                    .clip(RoundedCornerShape(50))
+                                    .background(HomeColors.WidgetSurface)
+                                    .padding(horizontal = 5.625.dp),
+                            ) { WebText(badge, 10f, HomeColors.TextMuted, lineHeight = 15f) }
+                        }
+                    }
+                }
+                if (action != null) WidgetActionButton(action, compact)
             }
             content()
         }
@@ -144,6 +192,33 @@ internal fun WidgetCard(
                 .background(HomeColors.WidgetMenuButton),
             contentAlignment = Alignment.Center,
         ) { LucideIcon(Lucide.Ellipsis, 18.dp, HomeColors.TextMuted) }
+    }
+}
+
+/** دکمهٔ عنوان ویجت («تنظیم میانبرها»، «مشاهده سررسیدها»…)؛ فشرده با CSS اسکریپت 127. */
+@Composable
+private fun WidgetActionButton(action: WidgetHeaderAction, compact: Boolean) {
+    val shape = RoundedCornerShape(11.25.dp)
+    Row(
+        modifier = Modifier
+            .clip(shape)
+            .background(HomeColors.WidgetMenuButton)
+            .border(1.dp, HomeColors.WidgetActionBorder, shape)
+            .clickable(onClick = action.onClick)
+            .padding(
+                horizontal = if (compact) 8.dp else 10.375.dp,
+                vertical = if (compact) 4.dp else 4.75.dp,
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 1.875.dp),
+    ) {
+        if (compact) {
+            WebText(action.label, 10f, action.color, FontWeight.Bold, lineHeight = 12.5f)
+            LucideIcon(Lucide.ChevronLeft, 11.dp, action.color)
+        } else {
+            WebText(action.label, 11.25f, action.color, FontWeight.Bold, lineHeight = 15f)
+            LucideIcon(Lucide.ChevronLeft, 13.dp, action.color)
+        }
     }
 }
 
@@ -186,7 +261,7 @@ private fun PeopleAmount(icon: Lucide, base: Color, tint: Color, label: String, 
 }
 
 @Composable
-private fun IconBox(size: Dp, background: Color, border: Color?, content: @Composable () -> Unit) {
+internal fun IconBox(size: Dp, background: Color, border: Color?, content: @Composable () -> Unit) {
     val shape = RoundedCornerShape(11.25.dp)
     Box(
         modifier = Modifier

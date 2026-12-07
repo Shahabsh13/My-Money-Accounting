@@ -8,6 +8,8 @@ import com.maymoney.app.domain.model.ReceivablesPayables
 import com.maymoney.app.domain.model.SmsCounts
 import com.maymoney.app.domain.model.CategoryBarItem
 import com.maymoney.app.domain.model.CategoryDonut
+import com.maymoney.app.domain.model.RecurringRule
+import com.maymoney.app.domain.model.Shortcut
 import com.maymoney.app.domain.model.DonutSide
 import com.maymoney.app.domain.model.DonutSlice
 import com.maymoney.app.domain.model.CategoryBars
@@ -236,5 +238,39 @@ class HomeFormatterTest {
         val income = HomeFormatter.categoryDonut(donut, false, null, HomeSettings(), hidden = false)
         assertEquals("در بازه انتخابی هیچ درآمدی ثبت نشده است.", income.emptyText)
         assertEquals("کل درآمدها", income.centerLabel)
+    }
+
+    /** مرجع WebView (seed5): «۴۵،۰۰۰ ریال»، «دریافت»، «۱،۲۰۰،۰۰۰ ریال»، «میانبر». */
+    @Test
+    fun shortcutTilesMatchWebView() {
+        fun sc(name: String, type: String?, amount: String?) = Shortcut(0, null, name, type, amount, null, null, null, null, null, true, null)
+        val items = listOf(sc("قهوه", "expense", "45000"), sc("حقوق ماهانه", "income", ""), sc("انتقال", "transfer", "1200000"),
+            sc("بی‌نوع", null, "0"), sc("نامعتبر", "expense", "1,000"), sc("منفی", "income", "-5"))
+        val ui = HomeFormatter.shortcuts(items, HomeSettings(currencyRaw = "rial"), hidden = false)
+        assertEquals(listOf("۴۵،۰۰۰ ریال", "دریافت", "۱،۲۰۰،۰۰۰ ریال", "میانبر", "پرداخت", "دریافت"), ui.map { it.subText })
+        assertEquals(listOf(true, false, true, false, false, false), ui.map { it.amountShown })
+        assertEquals(
+            listOf(ShortcutKind.Expense, ShortcutKind.Income, ShortcutKind.Transfer, ShortcutKind.Other, ShortcutKind.Expense, ShortcutKind.Income),
+            ui.map { it.kind },
+        )
+        val hidden = HomeFormatter.shortcuts(items, HomeSettings(), hidden = true)
+        assertEquals(listOf("•••", "دریافت"), hidden.take(2).map { it.subText })
+    }
+
+    @Test
+    fun recurringCardsMatchWebView() {
+        fun rule(title: String, frequency: String?, due: String?, amount: Long?) = RecurringRule(
+            0, null, title, null, amount, null, null, null, null, frequency, null, null, null, null, due,
+            null, null, null, null, null, null, null, null, null,
+        )
+        val ui = HomeFormatter.recurring(
+            listOf(rule("اجاره خانه", "monthly", "1405/10/01", 15_000_000), rule("حقوق", "quarterly", "1405/09/30", 30_000_000), rule("؟", "odd", null, 1)),
+            HomeSettings(currencyRaw = "rial"), hidden = false,
+        )
+        assertEquals(RecurringCardUi("ماهانه", "سررسید: ۱۴۰۵/۱۰/۰۱", "اجاره خانه", "۱۵،۰۰۰،۰۰۰ ریال"), ui[0])
+        assertEquals(RecurringCardUi("سه ماه یک‌بار (فصلی)", "سررسید: ۱۴۰۵/۰۹/۳۰", "حقوق", "۳۰،۰۰۰،۰۰۰ ریال"), ui[1])
+        assertEquals("ماهانه", ui[2].frequencyText)
+        assertEquals("سررسید: ", ui[2].dueText)
+        assertEquals("••••", HomeFormatter.recurring(listOf(rule("x", null, null, 1)), HomeSettings(), true)[0].amountText)
     }
 }

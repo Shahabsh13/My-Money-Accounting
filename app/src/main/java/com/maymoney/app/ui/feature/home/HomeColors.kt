@@ -72,6 +72,13 @@ object HomeColors {
     val DonutTrack = Color(0xFF292524)
     val DonutRow = Color(0xFF20242B)
 
+    // میانبرها و تراکنش‌های دوره‌ای.
+    val Purple500 = Color(0xFFAD46FF)
+    val Purple400 = Color(0xFFC27AFF)
+    val Purple300 = Color(0xFFDAB2FF)
+    /** `border-stone-700/70` دکمهٔ عنوان ویجت. */
+    val WidgetActionBorder = Color(0xFF596575)
+
     val HeroStart = Color(0xFF072428)
     val HeroMiddle = Color(0xFF092D34)
     val HeroEnd = Color(0xFF072126)
