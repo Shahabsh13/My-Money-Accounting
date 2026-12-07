@@ -126,7 +126,7 @@ internal fun RecurringWidget(items: List<RecurringCardUi>, onAction: (HomeAction
         iconTint = HomeColors.Purple400,
         onHeaderClick = null,
         badge = items.takeIf { it.isNotEmpty() }?.let { HomeFormatter.count(it.size) },
-        action = WidgetHeaderAction("مشاهده سررسیدها", HomeColors.Purple400, open),
+        action = WidgetHeaderAction("مشاهده سررسیدها", HomeColors.Purple400, onClick = open),
         compact = true,
     ) {
         if (items.isEmpty()) {
