@@ -42,6 +42,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -65,6 +66,8 @@ fun HomeScreen(
     onToggleHidden: () -> Unit,
     modifier: Modifier = Modifier,
     onAction: (HomeAction) -> Unit = {},
+    /** لمس ردیف فهرست امروز (ویرایش سند در WebView)؛ ورودی ترتیب سند در آرایهٔ اصلی است. */
+    onOpenTransaction: (Int) -> Unit = {},
 ) {
     val density = LocalDensity.current
     CompositionLocalProvider(
@@ -91,6 +94,7 @@ fun HomeScreen(
                         state.widgets.forEach { widget ->
                             when (widget) {
                                 HomeWidget.ReceivablesPayables -> ReceivablesPayablesWidget(cards, onAction)
+                                HomeWidget.TodayTransactions -> state.today?.let { TodayTransactionsWidget(it, onOpenTransaction) }
                                 // بقیهٔ ویجت‌ها در زیرمرحله‌های بعدی ۵ب بومی می‌شوند.
                                 else -> Unit
                             }
@@ -387,12 +391,14 @@ internal fun WebText(
     lineHeight: Float = sizePx * 1.5f,
     ltr: Boolean = false,
     modifier: Modifier = Modifier,
+    overflow: TextOverflow = TextOverflow.Clip,
 ) {
     Text(
         text = text,
         modifier = modifier,
         maxLines = 1,
         softWrap = false,
+        overflow = overflow,
         style = TextStyle(
             fontFamily = Vazirmatn,
             fontWeight = weight,

@@ -6,6 +6,8 @@ import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.HomeCards
 import com.maymoney.app.domain.model.HomeSummary
 import com.maymoney.app.domain.model.ReceivablesPayables
+import com.maymoney.app.domain.model.TodayTransaction
+import com.maymoney.app.domain.model.TodayTransactions
 import com.maymoney.app.domain.model.UserProfile
 import kotlin.math.floor
 
@@ -109,6 +111,49 @@ object HomeFormatter {
         receivablesText = if (hidden) HIDDEN_PEOPLE else money(people.receivables, settings),
         payablesText = if (hidden) HIDDEN_PEOPLE else money(people.payablesAndInstallments, settings),
     )
+
+    /** متن پنهان مبلغ ردیف‌های امروز (`••••`) و کارمزد (`•••`). */
+    const val HIDDEN_TODAY_AMOUNT = "••••"
+    const val HIDDEN_TODAY_FEE = "•••"
+
+    /**
+     * ویجت امروز (`w9` + 150 + 208). [showExpenses]/[showIncomes] همان `K.todayExpenses`/`K.todayIncomes`.
+     * نشان بخش هزینه را اسکریپت 208 با `toLocaleString("fa-IR")` بازنویسی می‌کند و نشان درآمد `te(length)` است.
+     */
+    fun today(today: TodayTransactions, showExpenses: Boolean, showIncomes: Boolean, settings: HomeSettings, hidden: Boolean): HomeTodayUi? {
+        if (!showExpenses && !showIncomes) return null
+        return HomeTodayUi(
+            expenses = if (showExpenses) todaySection(today.expenses, expense = true, settings, hidden) else null,
+            incomes = if (showIncomes) todaySection(today.incomes, expense = false, settings, hidden) else null,
+        )
+    }
+
+    private fun todaySection(items: List<TodayTransaction>, expense: Boolean, settings: HomeSettings, hidden: Boolean): TodaySectionUi {
+        if (items.isEmpty()) return TodaySectionUi(badge = null, rows = emptyList(), empty = TodayEmpty.Compact)
+        val rows = items.mapIndexedNotNull { index, item ->
+            if (item.hiddenByCanceledCheck) return@mapIndexedNotNull null
+            TodayRowUi(
+                position = item.position,
+                title = item.title.orEmpty(),
+                account = item.accountLabel,
+                picture = item.categoryPicture,
+                amountText = (if (expense) "- " else "+ ") + if (hidden) HIDDEN_TODAY_AMOUNT else money(item.amount, settings),
+                feeText = if (expense && item.feeAmount != null) {
+                    "+ " + (if (hidden) HIDDEN_TODAY_FEE else money(item.feeAmount, settings)) + " کارمزد"
+                } else null,
+                reversalNumber = item.reversalOf?.let { Numbers.toPersianDigits(it) },
+                corrected = item.corrected,
+                divider = index != items.lastIndex,
+            )
+        }
+        if (rows.isEmpty()) return TodaySectionUi(badge = null, rows = emptyList(), empty = TodayEmpty.Filtered)
+        val count = if (expense) faLocale(rows.size) else Numbers.toPersianDigits(rows.size.toString())
+        return TodaySectionUi(badge = "$count سند", rows = rows, empty = null)
+    }
+
+    /** `Number.prototype.toLocaleString("fa-IR")` برای عدد صحیح نامنفی (جداکنندهٔ «٬»). */
+    fun faLocale(value: Int): String =
+        Numbers.toPersianDigits(value.toString().reversed().chunked(3).joinToString("٬").reversed())
 
     /** Math.round جاوااسکریپت (نیم به سمت +∞). */
     private fun jsRound(value: Double): Double = if (value.isNaN()) value else floor(value + 0.5)

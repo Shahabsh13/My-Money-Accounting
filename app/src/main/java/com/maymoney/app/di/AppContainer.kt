@@ -7,6 +7,7 @@ import com.maymoney.app.data.local.db.RoomTransactionRunner
 import com.maymoney.app.data.local.db.TransactionRunner
 import com.maymoney.app.data.mapper.AccountExtraFields
 import com.maymoney.app.data.mapper.HomeExtraFields
+import com.maymoney.app.data.mapper.LedgerDocumentMapper
 import com.maymoney.app.data.migration.LegacyDataMigratorFactory
 import com.maymoney.app.data.repository.AccountRepositoryImpl
 import com.maymoney.app.data.repository.BankSmsRepositoryImpl
@@ -42,6 +43,7 @@ import com.maymoney.app.domain.usecase.GetAccountBalancesUseCase
 import com.maymoney.app.domain.usecase.GetAccountStatementUseCase
 import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeCardsUseCase
+import com.maymoney.app.domain.usecase.home.GetTodayTransactionsUseCase
 import com.maymoney.app.domain.usecase.GetMonthlyTotalsUseCase
 import com.maymoney.app.domain.usecase.GetPeriodTotalsUseCase
 import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
@@ -94,6 +96,13 @@ class AppContainer(context: Context) {
         GetHomeCardsUseCase(
             transactionRepository, bankSmsRepository, installmentRepository,
             HomeExtraFields::checkDateFallback, HomeExtraFields::isSmsRegistered,
+        )
+    }
+
+    val getTodayTransactions: GetTodayTransactionsUseCase by lazy {
+        GetTodayTransactionsUseCase(
+            transactionRepository, ledgerAccounts, ledgerRepository,
+            LedgerDocumentMapper::fromTransaction, HomeExtraFields::checkReturnedWithCorrection,
         )
     }
 

@@ -30,6 +30,12 @@ object HomeExtraFields {
         return jsTruthy(extra(sms.extraJson, "isRegistered"))
     }
 
+    /** `check.returnedWithCorrection === true` (اسکریپت 208)؛ فقط بولی true. */
+    fun checkReturnedWithCorrection(check: EmbeddedCheck): Boolean {
+        val value = extra(check.extraJson, "returnedWithCorrection") as? JsonPrimitive ?: return false
+        return !value.isString && value.booleanOrNull == true
+    }
+
     private fun extra(raw: String?, key: String): JsonElement? {
         if (raw == null || !raw.contains("\"$key\"")) return null
         return try {

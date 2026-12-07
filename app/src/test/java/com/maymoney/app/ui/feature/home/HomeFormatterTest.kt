@@ -6,6 +6,8 @@ import com.maymoney.app.domain.model.HomeCards
 import com.maymoney.app.domain.model.HomeSummary
 import com.maymoney.app.domain.model.ReceivablesPayables
 import com.maymoney.app.domain.model.SmsCounts
+import com.maymoney.app.domain.model.TodayTransaction
+import com.maymoney.app.domain.model.TodayTransactions
 import com.maymoney.app.domain.model.UserProfile
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -101,5 +103,48 @@ class HomeFormatterTest {
             .replace(Regex("[۰-۹]")) { (it.value[0] - '۰').toString() })
         assertEquals("۰ ریال", HomeFormatter.money(null, HomeSettings()))
         assertEquals("۰", HomeFormatter.count(-3))
+    }
+
+    private fun item(position: Int, amount: Long?, fee: Long? = null, hidden: Boolean = false, reversal: String? = null) = TodayTransaction(
+        position = position, title = "t$position", accountLabel = "ملت", categoryLabel = "خوراک", categoryPicture = null,
+        amount = amount, feeAmount = fee, reversalOf = reversal, corrected = false, hiddenByCanceledCheck = hidden,
+    )
+
+    @Test
+    fun todaySectionsFollowW9AndScript208() {
+        val data = TodayTransactions(
+            expenses = listOf(item(1, 900_000, hidden = true), item(2, 40_000, reversal = "4"), item(3, 250_000, fee = 5_000), item(4, 80_000, hidden = true)),
+            incomes = listOf(item(5, 30_000_000)),
+        )
+        val ui = HomeFormatter.today(data, showExpenses = true, showIncomes = true, HomeSettings(currencyRaw = "rial"), hidden = false)!!
+        val expenses = ui.expenses!!
+        assertEquals("۲ سند", expenses.badge)
+        assertEquals(listOf(2, 3), expenses.rows.map { it.position })
+        // آخرین ردیف DOM (۴) پنهان است، پس ردیف ۳ هنوز خط پایین دارد.
+        assertEquals(listOf(true, true), expenses.rows.map { it.divider })
+        assertEquals("- ۴۰،۰۰۰ ریال", expenses.rows[0].amountText)
+        assertEquals("۴", expenses.rows[0].reversalNumber)
+        assertEquals("+ ۵،۰۰۰ ریال کارمزد", expenses.rows[1].feeText)
+        val incomes = ui.incomes!!
+        assertEquals("۱ سند", incomes.badge)
+        assertEquals("+ ۳۰،۰۰۰،۰۰۰ ریال", incomes.rows[0].amountText)
+        assertEquals(listOf(false), incomes.rows.map { it.divider })
+
+        val hidden = HomeFormatter.today(data, true, true, HomeSettings(), hidden = true)!!
+        assertEquals("- ••••", hidden.expenses!!.rows[0].amountText)
+        assertEquals("+ ••• کارمزد", hidden.expenses!!.rows[1].feeText)
+    }
+
+    @Test
+    fun todayEmptyStatesAndFlags() {
+        val allHidden = TodayTransactions(listOf(item(1, 5, hidden = true)), emptyList())
+        val ui = HomeFormatter.today(allHidden, showExpenses = true, showIncomes = true, HomeSettings(), hidden = false)!!
+        assertEquals(TodayEmpty.Filtered, ui.expenses!!.empty)
+        assertEquals(null, ui.expenses!!.badge)
+        assertEquals(TodayEmpty.Compact, ui.incomes!!.empty)
+        assertEquals(null, HomeFormatter.today(allHidden, showExpenses = false, showIncomes = false, HomeSettings(), false))
+        assertEquals(null, HomeFormatter.today(allHidden, showExpenses = false, showIncomes = true, HomeSettings(), false)!!.expenses)
+        assertEquals("۱٬۲۳۴", HomeFormatter.faLocale(1234))
+        assertEquals("۹۹۹", HomeFormatter.faLocale(999))
     }
 }

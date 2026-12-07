@@ -8,6 +8,8 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performSemanticsAction
 import java.io.File
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -51,6 +53,27 @@ class HomeScreenScreenshotTest {
             hidden = false,
         ),
         widgets = HomeWidgetConfig.parse(null).visibleWidgets(),
+        // سناریوی seed3 WebView (امروز ۱۶ آذر): سه هزینهٔ دیدنی پس از پنهان شدن چک برگشتی و یک درآمد.
+        today = HomeFormatter.today(
+            com.maymoney.app.domain.model.TodayTransactions(
+                expenses = listOf(
+                    todayItem(104, "چک برگشتی", 900_000, hidden = true),
+                    todayItem(103, "اصلاح خرید", 40_000, picture = "🍔", reversal = "4"),
+                    todayItem(101, "ناهار با همکاران", 250_000, picture = "🍔", fee = 5_000),
+                    todayItem(102, "تاکسی", 80_000, account = "صندوق"),
+                ),
+                incomes = listOf(todayItem(105, "حقوق آذر", 30_000_000, picture = "💰", corrected = true)),
+            ),
+            showExpenses = true, showIncomes = true, HomeSettings(currencyRaw = "rial"), hidden = false,
+        ),
+    )
+
+    private fun todayItem(
+        position: Int, title: String, amount: Long, picture: String? = null, fee: Long? = null, reversal: String? = null,
+        corrected: Boolean = false, hidden: Boolean = false, account: String = "ملت",
+    ) = com.maymoney.app.domain.model.TodayTransaction(
+        position = position, title = title, accountLabel = account, categoryLabel = "", categoryPicture = picture,
+        amount = amount, feeAmount = fee, reversalOf = reversal, corrected = corrected, hiddenByCanceledCheck = hidden,
     )
 
     @Test
@@ -58,7 +81,10 @@ class HomeScreenScreenshotTest {
         var hiddenToggles = 0
         var opened: HomeAction? = null
         // ComposeTestRule فقط یک setContent در هر آزمون می‌پذیرد.
-        compose.setContent { HomeScreen(state = state, onToggleHidden = { hiddenToggles++ }, onAction = { opened = it }) }
+        var openedTransaction: Int? = null
+        compose.setContent {
+            HomeScreen(state = state, onToggleHidden = { hiddenToggles++ }, onAction = { opened = it }, onOpenTransaction = { openedTransaction = it })
+        }
         compose.onNodeWithText("درآمد این ماه").assertExists()
         compose.onNodeWithText("۲۵،۰۰۰،۰۰۰").assertExists()
         compose.onNodeWithText("یکشنبه ۱۵ آذر ۱۴۰۵").assertExists()
@@ -66,6 +92,11 @@ class HomeScreenScreenshotTest {
         compose.onNodeWithText("نیازمند ثبت").assertExists()
         compose.onNodeWithText("طلب و بدهی اشخاص").assertExists()
         compose.onNodeWithText("۱۲،۰۰۰،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("هزینه‌های امروز").assertExists()
+        compose.onNodeWithText("۳ سند").assertExists()
+        compose.onNodeWithText("+ ۵،۰۰۰ ریال کارمزد").assertExists()
+        compose.onNodeWithText("اصلاح‌شده").assertExists()
+        compose.onNodeWithText("چک برگشتی").assertDoesNotExist()
         // captureToImage در Robolectric به PixelCopy وابسته است و منتظر می‌ماند؛ نمای ریشه مستقیم روی Canvas نرم‌افزاری رسم می‌شود.
         compose.waitForIdle()
         val root = compose.activity.window.decorView.rootView
@@ -76,6 +107,9 @@ class HomeScreenScreenshotTest {
         assertTrue(hiddenToggles == 0)
         compose.onAllNodesWithText("پیامبانک").onFirst().performClick()
         assertTrue(opened == HomeAction.PayamBank)
+        // لمس با اکشن معنایی (ردیف ممکن است زیر نوار پایین باشد).
+        compose.onNodeWithText("تاکسی").performSemanticsAction(SemanticsActions.OnClick)
+        assertTrue(openedTransaction == 102)
     }
 
     private fun save(name: String, bitmap: Bitmap) {

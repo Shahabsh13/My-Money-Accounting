@@ -13,5 +13,7 @@ data class HomeUiState(
     val cards: HomeCardsUi? = null,
     /** ویجت‌های قابل‌تنظیم به ترتیب `hesabno:homeWidgets` (فعلاً فقط نوار اشخاص بومی رسم می‌شود). */
     val widgets: List<HomeWidget> = emptyList(),
+    /** ویجت «هزینه‌ها/درآمدهای امروز»؛ null تا بارگذاری یا وقتی هر دو بخش خاموش‌اند. */
+    val today: HomeTodayUi? = null,
     val errorMessage: String? = null,
 )

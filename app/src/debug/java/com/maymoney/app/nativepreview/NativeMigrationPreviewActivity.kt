@@ -65,6 +65,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     userProfiles = container.userProfileRepository,
                     today = PersianToday::current,
                     getHomeCards = container.getHomeCards,
+                    getTodayTransactions = container.getTodayTransactions,
                 )
             }
         }

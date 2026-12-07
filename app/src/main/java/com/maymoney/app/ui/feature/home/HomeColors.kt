@@ -56,6 +56,12 @@ object HomeColors {
     val WidgetIconBorder = Color(0xFF46515F)
     val WidgetMenuButton = Color(0xFF2C323B)
 
+    // ویجت امروز (`w9` + CSS 149/235؛ مقادیر computed صفحهٔ WebView).
+    val Amber500 = Color(0xFFFE9A00)
+    val Amber300 = Color(0xFFFFD230)
+    /** `divide-stone-800/70` روی پس‌زمینهٔ ردیف. */
+    val TodayDivider = Color(0xB3292524)
+
     val HeroStart = Color(0xFF072428)
     val HeroMiddle = Color(0xFF092D34)
     val HeroEnd = Color(0xFF072126)
