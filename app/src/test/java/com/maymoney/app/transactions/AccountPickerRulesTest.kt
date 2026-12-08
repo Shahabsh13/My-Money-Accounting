@@ -135,7 +135,7 @@ class AccountPickerRulesTest {
         assertEquals(0, excluded.total)
         assertEquals(1, AccountPickerRules.view(items, walletGroups, "cash", "", emptyList(), null).pinned.size)
         // حساب غیرفعال دیده نمی‌شود.
-        val inactive = items.map { if (it === child) PickerAccount(it.account.copy(active = false), false, null, null) else it }
+        val inactive = items.map { if (it.account.id == child.account.id) PickerAccount(it.account.copy(active = false), false, null, null) else it }
         val withoutChild = AccountPickerRules.view(inactive, groups, "expense", "", listOf(root.account.id!!), null)
         assertEquals(91, withoutChild.total)
         assertEquals(5, withoutChild.parents.first().childCount)
