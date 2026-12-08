@@ -19,7 +19,7 @@ import java.sql.ResultSet
 
 /**
  * [TransactionDao] روی SQLite واقعی (sqlite-jdbc) با جدول ساخته‌شده از شِمای exportشدهٔ Room و **همان متن
- * کوئری‌های [TransactionListSql]**؛ مثل `JdbcLedgerDao`. فقط کوئری‌های فهرست تراکنش‌ها پیاده شده‌اند.
+ * کوئری‌های [TransactionListSql]**؛ مثل `JdbcLedgerDao`. فقط کوئری‌های فهرست تراکنش‌ها و نوشتن سند تازهٔ ۵د پیاده شده‌اند.
  */
 class JdbcTransactionDao(transactions: List<Transaction>) : TransactionDao {
     private val connection: Connection = DriverManager.getConnection("jdbc:sqlite::memory:")
@@ -81,9 +81,14 @@ class JdbcTransactionDao(transactions: List<Transaction>) : TransactionDao {
         return query(TransactionListSql.SEARCH, mapOf("raw" to raw, "ascii" to ascii, "num" to num)) { it.getInt(1) }
     }
 
-    override suspend fun insertAll(items: List<TransactionEntity>): List<Long> = error("read-only")
+    /** فقط برای آزمون نوشتن ۵د؛ rowId را SQLite می‌سازد. */
+    override suspend fun insertAll(items: List<TransactionEntity>): List<Long> = items.map { item ->
+        val next = query("SELECT COALESCE(MAX(rowId), 0) + 1 FROM transactions", emptyMap()) { it.getLong(1) }.single()
+        insert(item.copy(rowId = next))
+        next
+    }
     override suspend fun getAll(): List<TransactionEntity> = error("the list must never load every document")
-    override suspend fun count(): Int = error("not used")
+    override suspend fun count(): Int = query("SELECT COUNT(*) FROM transactions", emptyMap()) { it.getInt(1) }.single()
     override suspend fun deleteAll() = error("read-only")
     override suspend fun getBetweenDates(fromDate: String, toDate: String): List<TransactionEntity> = error("not used")
     override suspend fun getWithEmbeddedCheck(): List<TransactionEntity> = error("not used")

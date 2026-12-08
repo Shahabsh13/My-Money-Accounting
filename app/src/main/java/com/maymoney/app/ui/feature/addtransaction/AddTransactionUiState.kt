@@ -1,0 +1,35 @@
+package com.maymoney.app.ui.feature.addtransaction
+
+/**
+ * وضعیت فرم ثبت سند ساده (۵د، آزمایشی، فقط پیش‌نمایش debug). [picker] انتخابگر باز: ۰ هیچ، ۱ ردیف اول، ۲ ردیف دوم.
+ * [errors] فقط پس از اولین «ثبت» نشان داده می‌شود ([showErrors])، مثل `gt` در WebView.
+ */
+data class AddTransactionUiState(
+    val type: String = "expense",
+    val title: String = "ثبت پرداخت",
+    val subtitle: String = "ثبت هزینه‌ها و مبالغ پرداختی",
+    val documentBadge: String = "",
+    val dateRaw: String = "",
+    val dateLabel: String = "",
+    val canGoNext: Boolean = false,
+    val amountText: String = "",
+    val currency: String = "ریال",
+    val partyLabel: String = "پرداخت به:",
+    val walletLabel: String = "از حساب:",
+    val partyPlaceholder: String = "انتخاب سرفصل / شخص...",
+    val walletPlaceholder: String = "انتخاب بانک یا صندوق...",
+    val partyName: String? = null,
+    val walletName: String? = null,
+    val partyOptions: List<AccountOptionUi> = emptyList(),
+    val walletOptions: List<AccountOptionUi> = emptyList(),
+    val picker: Int = 0,
+    val description: String = "",
+    val feeApplies: Boolean = true,
+    val feeEnabled: Boolean = false,
+    val feeText: String = "",
+    val submitLabel: String = "ثبت سند هزینه",
+    val errors: List<String> = emptyList(),
+    val showErrors: Boolean = false,
+    val saved: Boolean = false,
+    val busy: Boolean = false,
+)

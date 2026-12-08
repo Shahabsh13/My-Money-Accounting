@@ -40,6 +40,9 @@ import com.maymoney.app.di.AppContainer
 import com.maymoney.app.domain.JalaliCalendar
 import androidx.activity.compose.BackHandler
 import androidx.paging.compose.collectAsLazyPagingItems
+import androidx.compose.runtime.LaunchedEffect
+import com.maymoney.app.ui.feature.addtransaction.AddTransactionScreen
+import com.maymoney.app.ui.feature.addtransaction.AddTransactionViewModel
 import com.maymoney.app.ui.feature.home.HomeAction
 import com.maymoney.app.ui.feature.home.HomeScreen
 import com.maymoney.app.ui.feature.home.HomeViewModel
@@ -78,6 +81,14 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     localToday = PersianToday::currentLocal,
                 )
             }
+            // مرحلهٔ ۵د: ثبت سند ساده (آزمایشی؛ فقط پایگاه دادهٔ Native، هرگز kv_store/WebView).
+            initializer {
+                AddTransactionViewModel(
+                    addTransaction = container.addTransaction,
+                    storedValues = container.storedValueRepository,
+                    localToday = PersianToday::currentLocal,
+                )
+            }
             // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
             initializer {
                 TransactionsViewModel(
@@ -91,6 +102,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val migrationViewModel = provider[NativeMigrationViewModel::class.java]
         val homeViewModel = provider[HomeViewModel::class.java]
         val transactionsViewModel = provider[TransactionsViewModel::class.java]
+        val addViewModel = provider[AddTransactionViewModel::class.java]
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             var screen by remember { mutableStateOf(SCREEN_MENU) }
@@ -102,7 +114,28 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 homeViewModel.refresh()
                 screen = SCREEN_HOME
             }
-            if (screen == SCREEN_TRANSACTIONS) {
+            val openAdd = { type: String ->
+                addViewModel.open(type)
+                screen = SCREEN_ADD
+            }
+            if (screen == SCREEN_ADD) {
+                val addState by addViewModel.state.collectAsState()
+                BackHandler { openHome() }
+                LaunchedEffect(addState.saved) { if (addState.saved) openHome() }
+                AddTransactionScreen(
+                    state = addState,
+                    onClose = openHome,
+                    onPreviousDay = addViewModel::previousDay,
+                    onNextDay = addViewModel::nextDay,
+                    onAmount = addViewModel::setAmount,
+                    onOpenPicker = addViewModel::openPicker,
+                    onChoose = addViewModel::choose,
+                    onDescription = addViewModel::setDescription,
+                    onToggleFee = addViewModel::toggleFee,
+                    onFee = addViewModel::setFee,
+                    onSubmit = addViewModel::submit,
+                )
+            } else if (screen == SCREEN_TRANSACTIONS) {
                 val transactionsState by transactionsViewModel.state.collectAsState()
                 val rows = transactionsViewModel.rows.collectAsLazyPagingItems()
                 BackHandler { openHome() }
@@ -126,7 +159,14 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onDonutSlice = homeViewModel::toggleDonutSlice,
                     onAction = { action ->
                         // «مشاهده همه» و زبانهٔ «تراکنش‌ها» به فهرست بومی می‌روند؛ بقیه هنوز بومی نشده‌اند.
-                        if (action == HomeAction.AllTransactions || action == HomeAction.TabTransactions) openTransactions()
+                        when (action) {
+                            HomeAction.AllTransactions, HomeAction.TabTransactions -> openTransactions()
+                            // ۵د (آزمایشی): سه دکمهٔ ثبت خانه فرم بومی را باز می‌کنند؛ ذخیره فقط در پایگاه دادهٔ Native.
+                            HomeAction.Income -> openAdd("income")
+                            HomeAction.Expense -> openAdd("expense")
+                            HomeAction.Transfer -> openAdd("transfer")
+                            else -> Unit
+                        }
                     },
                 )
             } else {
@@ -143,6 +183,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         const val SCREEN_MENU = 0
         const val SCREEN_HOME = 1
         const val SCREEN_TRANSACTIONS = 2
+        const val SCREEN_ADD = 3
     }
 }
 

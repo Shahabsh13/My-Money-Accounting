@@ -1,0 +1,76 @@
+package com.maymoney.app.ui.feature.addtransaction
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performSemanticsAction
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * رندر فرم ثبت سند (۵د، آزمایشی) روی JVM (Robolectric، ۳۹۳×۸۷۳dp) با وضعیت فرم «پرداخت» خالی seed9 (`add-dark-expense.png`
+ * مرجع WebView)؛ تصویر در `app/build/home-screenshots` منتشر می‌شود.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w393dp-h873dp-xxhdpi")
+class AddTransactionScreenScreenshotTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Test
+    fun expenseFormMatchesTheWebViewReference() {
+        val events = mutableListOf<String>()
+        val state = AddTransactionUiState(
+            documentBadge = "سند #۱۴",
+            dateRaw = "1405/09/17",
+            dateLabel = "(امروز) سه\u200cشنبه ۱۷ آذر ۱۴۰۵",
+            partyOptions = listOf(AccountOptionUi(0, "خوراک", "🍔")),
+            walletOptions = listOf(AccountOptionUi(0, "ملت", null)),
+            showErrors = true,
+            errors = listOf("مبلغ تراکنش مشخص نشده است."),
+        )
+        compose.setContent {
+            AddTransactionScreen(
+                state = state,
+                onClose = { events += "close" },
+                onPreviousDay = { events += "prev" },
+                onOpenPicker = { events += "picker$it" },
+                onToggleFee = { events += "fee" },
+                onSubmit = { events += "submit" },
+            )
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("ثبت پرداخت").assertExists()
+        compose.onNodeWithText("سند #۱۴").assertExists()
+        compose.onNodeWithText("ثبت هزینه‌ها و مبالغ پرداختی").assertExists()
+        compose.onNodeWithText("پرداخت مرکب").assertExists()
+        compose.onNodeWithText("(امروز) سه\u200cشنبه ۱۷ آذر ۱۴۰۵").assertExists()
+        compose.onNodeWithText("عادی (نقد / واریز بانکی)").assertExists()
+        compose.onNodeWithText("مبلغ تراکنش").assertExists()
+        compose.onNodeWithText("انتخاب سرفصل / شخص...").assertExists()
+        compose.onNodeWithText("ثبت سند هزینه").assertExists()
+        val root = compose.activity.window.decorView.rootView
+        val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+        compose.runOnUiThread { root.draw(Canvas(bitmap)) }
+        val dir = File(System.getProperty("user.dir"), "build/home-screenshots").apply { mkdirs() }
+        File(dir, "add-expense-dark.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        // زمینهٔ صفحه (#0B111A) در حاشیهٔ چپ زیر سربرگ.
+        val density = compose.activity.resources.displayMetrics.density
+        val pixel = bitmap.getPixel((3 * density).toInt(), (130 * density).toInt())
+        assertTrue(Integer.toHexString(pixel), listOf(16, 8, 0).all { s -> kotlin.math.abs(((pixel shr s) and 0xFF) - ((0xFF0B111A.toInt() shr s) and 0xFF)) <= 2 })
+
+        compose.onNodeWithText("انتخاب سرفصل / شخص...").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("ثبت سند هزینه").performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(listOf("picker1", "submit"), events)
+    }
+}
