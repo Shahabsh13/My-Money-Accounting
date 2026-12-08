@@ -36,4 +36,6 @@ data class AddTransactionUiState(
     val keypad: AmountKeypadUiState? = null,
     /** مقدار خام `hesabno:theme` (فقط `"light"` روشن است). */
     val themeRaw: String? = null,
+    /** انتخابگر تاریخ باز (۵ه-۳ب)؛ null یعنی بسته. */
+    val datePicker: DatePickerUiState? = null,
 )

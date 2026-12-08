@@ -88,6 +88,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     storedValues = container.storedValueRepository,
                     localToday = PersianToday::currentLocal,
                     pickerAccounts = container.getPickerAccounts,
+                    dateLimit = container.getTransactionDateLimit,
                 )
             }
             // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
@@ -148,6 +149,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onKeypadClear = addViewModel::keypadClear,
                     onKeypadConfirm = addViewModel::keypadConfirm,
                     onKeypadClose = addViewModel::keypadClose,
+                    onOpenDatePicker = addViewModel::openDatePicker,
+                    onDateSelected = addViewModel::setDate,
+                    onCloseDatePicker = addViewModel::closeDatePicker,
                 )
             } else if (screen == SCREEN_TRANSACTIONS) {
                 val transactionsState by transactionsViewModel.state.collectAsState()

@@ -47,6 +47,7 @@ import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
 import com.maymoney.app.domain.usecase.transactions.GetTransactionListUseCase
 import com.maymoney.app.domain.usecase.transactions.AddTransactionUseCase
 import com.maymoney.app.domain.usecase.transactions.GetPickerAccountsUseCase
+import com.maymoney.app.domain.usecase.transactions.GetTransactionDateLimitUseCase
 import com.maymoney.app.domain.repository.TransactionWriteRepository
 import com.maymoney.app.data.repository.TransactionWriteRepositoryImpl
 import com.maymoney.app.domain.repository.TransactionListRepository
@@ -164,6 +165,11 @@ class AppContainer(context: Context) {
                 )
             },
         )
+    }
+
+    // حد بالای تاریخ سند فرم ثبت (۵ه-۳ب، فقط-خواندنی): امروز یا پایان سال مالی فعال.
+    val getTransactionDateLimit: GetTransactionDateLimitUseCase by lazy {
+        GetTransactionDateLimitUseCase(fiscalYearRepository, storedValueRepository)
     }
 
     // انتخابگر درختی حساب فرم ثبت (۵ه-۱، فقط-خواندنی).

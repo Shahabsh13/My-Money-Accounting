@@ -43,7 +43,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.ui.components.Lucide
+import com.maymoney.app.ui.datepicker.JalaliDatePickerSheet
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.feature.home.WebText
 import com.maymoney.app.ui.theme.Vazirmatn
@@ -77,6 +79,10 @@ fun AddTransactionScreen(
     onKeypadClear: () -> Unit = {},
     onKeypadConfirm: () -> Unit = {},
     onKeypadClose: () -> Unit = {},
+    /** لمس ردیف تاریخ و نتیجهٔ انتخابگر تقویمی (۵ه-۳ب). */
+    onOpenDatePicker: () -> Unit = {},
+    onDateSelected: (JalaliDate) -> Unit = {},
+    onCloseDatePicker: () -> Unit = {},
 ) {
     val density = LocalDensity.current
     CompositionLocalProvider(
@@ -95,7 +101,7 @@ fun AddTransactionScreen(
                     verticalArrangement = Arrangement.spacedBy(15.dp),
                 ) {
                     ModeTabs(state.type)
-                    DateRow(state, onPreviousDay, onNextDay)
+                    DateRow(state, onPreviousDay, onNextDay, onOpenDatePicker)
                     MethodTabs()
                     AmountPanel(state) { onOpenKeypad(1) }
                     AccountsPanel(state, onOpenPicker)
@@ -126,6 +132,16 @@ fun AddTransactionScreen(
                     onClear = onKeypadClear,
                     onConfirm = onKeypadConfirm,
                     onClose = onKeypadClose,
+                )
+            }
+            state.datePicker?.let { picker ->
+                JalaliDatePickerSheet(
+                    value = picker.value,
+                    today = picker.today,
+                    onDateSelected = onDateSelected,
+                    onDismiss = onCloseDatePicker,
+                    maxDate = picker.maxDate,
+                    themeRaw = state.themeRaw,
                 )
             }
         }
@@ -212,13 +228,14 @@ private fun ModeTabs(type: String) {
 }
 
 @Composable
-private fun DateRow(state: AddTransactionUiState, onPreviousDay: () -> Unit, onNextDay: () -> Unit) {
+private fun DateRow(state: AddTransactionUiState, onPreviousDay: () -> Unit, onNextDay: () -> Unit, onOpen: () -> Unit) {
     Row(
         modifier = Modifier
             .padding(vertical = 3.75.dp)
             .fillMaxWidth()
             .height(53.8.dp)
             .panel(AddTransactionColors.DateBg, AddTransactionColors.DateBorder, 15.dp)
+            .clickable(onClick = onOpen)
             .padding(horizontal = 12.25.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

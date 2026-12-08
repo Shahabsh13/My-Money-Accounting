@@ -231,4 +231,52 @@ class AddTransactionViewModelTest {
         assertEquals(0, stored.writes)
         assertTrue(writer.written.isEmpty())
     }
+
+    /** ۵ه-۳ب: حد تاریخ سند = پایان سال مالی فعال پیش از امروز؛ انتخابگر تقویمی فقط با «تأیید تاریخ» تاریخ را عوض می‌کند. */
+    @Test
+    fun fiscalLimitBoundsTheDateAndThePickerConfirmsIt() {
+        val years = object : com.maymoney.app.domain.repository.FiscalYearRepository {
+            override suspend fun getAll() = listOf(
+                com.maymoney.app.domain.model.FiscalYear(
+                    0, LegacyId("fy-1405", false), "سال مالی ۱۴۰۵", "1405/01/01", "1405/09/10", false, "active",
+                    null, null, null, null, null, null,
+                ),
+            )
+            override suspend fun replaceAll(items: List<com.maymoney.app.domain.model.FiscalYear>) = error("read-only")
+            override suspend fun count() = 1
+        }
+        val vm = AddTransactionViewModel(
+            AddTransactionUseCase(Keys(), LedgerAccountsSource(Accounts(accounts)), writer, { 1796682320297 }, { "09:05:07" }),
+            stored,
+            { today },
+            GetPickerAccountsUseCase(
+                LedgerAccountsSource(Accounts(accounts)), NoLogos,
+                AccountExtraFields::isExplicitRoot, AccountExtraFields::description, AccountExtraFields::bankName,
+            ),
+            com.maymoney.app.domain.usecase.transactions.GetTransactionDateLimitUseCase(years, stored),
+        )
+        vm.open("expense")
+        assertEquals("1405/09/10", vm.state.value.dateRaw)
+        assertFalse(vm.state.value.canGoNext)
+        vm.nextDay()
+        assertEquals("1405/09/10", vm.state.value.dateRaw)
+        vm.previousDay()
+        assertTrue(vm.state.value.canGoNext)
+        vm.openDatePicker()
+        val picker = vm.state.value.datePicker!!
+        assertEquals(JalaliDate(1405, 9, 9), picker.value)
+        assertEquals(today, picker.today)
+        assertEquals(JalaliDate(1405, 9, 10), picker.maxDate)
+        // باز شدن تقویم صفحه‌کلید مبلغ را می‌بندد.
+        assertEquals(null, vm.state.value.keypad)
+        vm.closeDatePicker()
+        assertEquals(null, vm.state.value.datePicker)
+        assertEquals("1405/09/09", vm.state.value.dateRaw)
+        vm.openDatePicker()
+        vm.setDate(JalaliDate(1405, 9, 1))
+        assertEquals(null, vm.state.value.datePicker)
+        assertEquals("1405/09/01", vm.state.value.dateRaw)
+        assertEquals("یکشنبه ۱ آذر ۱۴۰۵", vm.state.value.dateLabel)
+        assertEquals(0, stored.writes)
+    }
 }

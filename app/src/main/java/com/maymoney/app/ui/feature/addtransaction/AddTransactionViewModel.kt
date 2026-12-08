@@ -15,6 +15,7 @@ import com.maymoney.app.domain.model.TransactionTemplate
 import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.usecase.transactions.AddTransactionRules
 import com.maymoney.app.domain.usecase.transactions.AccountPickerRules
+import com.maymoney.app.domain.usecase.transactions.GetTransactionDateLimitUseCase
 import com.maymoney.app.domain.usecase.transactions.AddTransactionUseCase
 import com.maymoney.app.domain.usecase.transactions.GetPickerAccountsUseCase
 import com.maymoney.app.ui.feature.home.HomeSettings
@@ -35,6 +36,8 @@ class AddTransactionViewModel(
     private val localToday: () -> JalaliDate,
     /** سرفصل‌های انتخابگر درختی (۵ه-۱، فقط-خواندنی). */
     private val pickerAccounts: GetPickerAccountsUseCase,
+    /** حد بالای تاریخ سند (۵ه-۳ب، `__hesabnoTransactionDateLimit`)؛ null یعنی فقط «امروز». */
+    private val dateLimit: GetTransactionDateLimitUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(AddTransactionUiState())
     val state: StateFlow<AddTransactionUiState> = _state.asStateFlow()
@@ -48,6 +51,7 @@ class AddTransactionViewModel(
     private var party: Account? = null
     private var wallet: Account? = null
     private var date: JalaliDate = localToday()
+    private var limit: JalaliDate = localToday()
     private var amountDigits = ""
     private var feeDigits = ""
     private var numberFormat: String? = null
@@ -65,6 +69,7 @@ class AddTransactionViewModel(
         feeDigits = ""
         keypadDraft = ""
         date = localToday()
+        limit = date
         _state.value = AddTransactionUiState(
             type = formType,
             title = AddTransactionFormatter.title(formType),
@@ -83,6 +88,10 @@ class AddTransactionViewModel(
                 numberFormatRaw = (storedValues.get(HomeSettings.KEY_NUM_FORMAT) ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT))?.rawValue,
             )
             numberFormat = settings.numberFormatRaw
+            // تاریخ اولیهٔ فرم = `__hesabnoTransactionDateLimit()` (امروز یا پایان سال مالی فعال اگر زودتر است).
+            limit = dateLimit?.invoke(localToday()) ?: localToday()
+            date = limit
+            refreshDate()
             val themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
             accounts = addTransaction.accounts().filter { it.active != false }
             pickerItems = pickerAccounts()
@@ -156,7 +165,25 @@ class AddTransactionViewModel(
     }
 
     fun nextDay() {
-        if (date < localToday()) date = JalaliDays.shift(date, 1)
+        if (date < limit) date = JalaliDays.shift(date, 1)
+        refreshDate()
+    }
+
+    /** لمس ردیف تاریخ: انتخابگر تقویمی (`Nk` با `maxDate` = حد تاریخ سند). */
+    fun openDatePicker() {
+        keypadClose()
+        _state.update { it.copy(datePicker = DatePickerUiState(date, localToday(), limit)) }
+    }
+
+    /** بستن انتخابگر بدون تغییر تاریخ (× یا Back). */
+    fun closeDatePicker() {
+        _state.update { it.copy(datePicker = null) }
+    }
+
+    /** «تأیید تاریخ»: تاریخ در انتظار انتخابگر تاریخ سند می‌شود. */
+    fun setDate(value: JalaliDate) {
+        date = value
+        _state.update { it.copy(datePicker = null) }
         refreshDate()
     }
 
@@ -314,7 +341,7 @@ class AddTransactionViewModel(
             it.copy(
                 dateRaw = date.toStorageString(),
                 dateLabel = AddTransactionFormatter.dateLabel(date, today),
-                canGoNext = date < today,
+                canGoNext = date < limit,
             )
         }
     }
