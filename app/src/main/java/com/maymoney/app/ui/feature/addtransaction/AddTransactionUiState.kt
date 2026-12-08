@@ -1,7 +1,7 @@
 package com.maymoney.app.ui.feature.addtransaction
 
 /**
- * وضعیت فرم ثبت سند ساده (۵د، آزمایشی، فقط پیش‌نمایش debug). [picker] انتخابگر باز: ۰ هیچ، ۱ ردیف اول، ۲ ردیف دوم.
+ * وضعیت فرم ثبت سند ساده (۵د، آزمایشی، فقط پیش‌نمایش debug). [picker] انتخابگر باز: ۰ هیچ، ۱ ردیف اول، ۲ ردیف دوم؛ محتوای آن در [pickerState].
  * [errors] فقط پس از اولین «ثبت» نشان داده می‌شود ([showErrors])، مثل `gt` در WebView.
  */
 data class AddTransactionUiState(
@@ -20,9 +20,9 @@ data class AddTransactionUiState(
     val walletPlaceholder: String = "انتخاب بانک یا صندوق...",
     val partyName: String? = null,
     val walletName: String? = null,
-    val partyOptions: List<AccountOptionUi> = emptyList(),
-    val walletOptions: List<AccountOptionUi> = emptyList(),
     val picker: Int = 0,
+    /** انتخابگر درختی باز (۵ه-۱)؛ null یعنی بسته. */
+    val pickerState: AccountPickerUiState? = null,
     val description: String = "",
     val feeApplies: Boolean = true,
     val feeEnabled: Boolean = false,

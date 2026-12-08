@@ -4,12 +4,18 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.JalaliDays
+import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.model.Account
+import com.maymoney.app.domain.model.AccountPickerView
 import com.maymoney.app.domain.model.AddTransactionResult
+import com.maymoney.app.domain.model.LegacyId
+import com.maymoney.app.domain.model.PickerAccount
 import com.maymoney.app.domain.model.TransactionDraft
 import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.usecase.transactions.AddTransactionRules
+import com.maymoney.app.domain.usecase.transactions.AccountPickerRules
 import com.maymoney.app.domain.usecase.transactions.AddTransactionUseCase
+import com.maymoney.app.domain.usecase.transactions.GetPickerAccountsUseCase
 import com.maymoney.app.ui.feature.home.HomeSettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,13 +32,18 @@ class AddTransactionViewModel(
     private val storedValues: StoredValueRepository,
     /** «امروز» شمسی دستگاه (حد بالای تاریخ سند، مثل `__hesabnoTransactionDateLimit` بدون دورهٔ مالی). */
     private val localToday: () -> JalaliDate,
+    /** سرفصل‌های انتخابگر درختی (۵ه-۱، فقط-خواندنی). */
+    private val pickerAccounts: GetPickerAccountsUseCase,
 ) : ViewModel() {
     private val _state = MutableStateFlow(AddTransactionUiState())
     val state: StateFlow<AddTransactionUiState> = _state.asStateFlow()
 
     private var accounts: List<Account> = emptyList()
-    private var partyChoices: List<Account> = emptyList()
-    private var walletChoices: List<Account> = emptyList()
+    private var pickerItems: List<PickerAccount> = emptyList()
+    private var pickerKeys: Map<PickerAccount, Int> = emptyMap()
+    private var pickerGroup: String = "expense"
+    private var pickerQuery: String = ""
+    private var pickerExpanded: List<LegacyId> = emptyList()
     private var party: Account? = null
     private var wallet: Account? = null
     private var date: JalaliDate = localToday()
@@ -65,15 +76,13 @@ class AddTransactionViewModel(
             )
             numberFormat = settings.numberFormatRaw
             accounts = addTransaction.accounts().filter { it.active != false }
-            partyChoices = accounts.filter { it.group in AddTransactionRules.partyGroups(type) }
-            walletChoices = accounts.filter { it.group in AddTransactionRules.walletGroups }
+            pickerItems = pickerAccounts()
+            pickerKeys = pickerItems.withIndex().associate { it.value to it.index }
             val number = addTransaction.nextDocumentNumber()
             _state.update {
                 it.copy(
                     documentBadge = AddTransactionFormatter.documentBadge(number),
                     currency = if (settings.isToman) "تومان" else "ریال",
-                    partyOptions = partyChoices.mapIndexed { i, a -> AccountOptionUi(i, a.name.orEmpty(), a.picture) },
-                    walletOptions = walletChoices.mapIndexed { i, a -> AccountOptionUi(i, a.name.orEmpty(), a.picture) },
                 )
             }
             revalidate()
@@ -111,18 +120,94 @@ class AddTransactionViewModel(
         _state.update { it.copy(description = text) }
     }
 
-    /** ۱ ردیف اول، ۲ ردیف دوم، ۰ بستن. */
+    /**
+     * ۱ ردیف اول، ۲ ردیف دوم، ۰ بستن. مثل باز شدن `Mr`: گروه حساب انتخاب‌شده (وگرنه اولین زبانه)، والد آن باز،
+     * جست‌وجوی خالی؛ در انتقال حساب ردیف دیگر کنار گذاشته می‌شود (`excludeId`).
+     */
     fun openPicker(which: Int) {
+        if (which == 0) {
+            _state.update { it.copy(picker = 0, pickerState = null) }
+            return
+        }
+        val groups = AccountPickerRules.groups(allowedGroups(which))
+        val selected = selectedId(which)
+        pickerGroup = AccountPickerRules.initialGroup(pickerItems, groups, selected)
+        pickerExpanded = AccountPickerRules.initialExpanded(pickerItems, selected)
+        pickerQuery = ""
         _state.update { it.copy(picker = which) }
+        refreshPicker()
     }
 
-    fun choose(index: Int) {
+    /** لمس زبانهٔ گروه: گروه عوض و جست‌وجو و سرگروه‌های باز پاک می‌شوند. */
+    fun pickerTab(groupId: String) {
+        pickerGroup = groupId
+        pickerExpanded = emptyList()
+        pickerQuery = ""
+        refreshPicker()
+    }
+
+    fun pickerSearch(text: String) {
+        pickerQuery = text
+        refreshPicker()
+    }
+
+    /** لمس سرگروه (یا فلش آن): باز/بسته شدن، فقط یکی باز. */
+    fun pickerToggle(key: Int) {
+        pickerExpanded = AccountPickerRules.toggle(pickerExpanded, pickerItems.getOrNull(key)?.account?.id)
+        refreshPicker()
+    }
+
+    /** انتخاب حساب با [key] (جای آن در فهرست انتخابگر) و بستن انتخابگر. */
+    fun choose(key: Int) {
+        val account = pickerItems.getOrNull(key)?.account
         when (_state.value.picker) {
-            1 -> party = partyChoices.getOrNull(index)
-            2 -> wallet = walletChoices.getOrNull(index)
+            1 -> party = account
+            2 -> wallet = account
         }
-        _state.update { it.copy(picker = 0, partyName = party?.name, walletName = wallet?.name) }
+        _state.update { it.copy(picker = 0, pickerState = null, partyName = party?.name, walletName = wallet?.name) }
         revalidate()
+    }
+
+    private fun allowedGroups(which: Int): List<String> =
+        if (which == 1) AddTransactionRules.partyGroups(_state.value.type) else AddTransactionRules.walletGroups
+
+    private fun selectedId(which: Int): LegacyId? = if (which == 1) party?.id else wallet?.id
+
+    private fun excludeId(which: Int): LegacyId? = if (_state.value.type != "transfer") null else if (which == 1) wallet?.id else party?.id
+
+    private fun refreshPicker() {
+        val which = _state.value.picker
+        if (which == 0) return
+        val view = AccountPickerRules.view(
+            pickerItems, AccountPickerRules.groups(allowedGroups(which)), pickerGroup, pickerQuery, pickerExpanded, excludeId(which),
+        )
+        val title = if (which == 1) _state.value.partyLabel else _state.value.walletLabel
+        _state.update { it.copy(pickerState = pickerUi(view, title, selectedId(which))) }
+    }
+
+    private fun pickerUi(view: AccountPickerView, title: String, selected: LegacyId?): AccountPickerUiState {
+        fun item(p: PickerAccount) = PickerItemUi(
+            key = pickerKeys[p] ?: -1,
+            name = p.account.name.orEmpty(),
+            picture = p.account.picture.orEmpty(),
+            description = p.description,
+            selected = selected != null && p.account.id == selected,
+            pinned = p.account.pinned == true,
+            bankBackground = p.bankLogo?.background,
+            bankLogo = p.bankLogo?.image,
+        )
+        return AccountPickerUiState(
+            title = title,
+            tabs = view.groups.map { PickerTabUi(it.id, it.label, it.iconName, it.id == pickerGroup) },
+            query = pickerQuery,
+            countText = Numbers.toPersianDigits(view.total.toString()) + " سرفصل/حساب",
+            pinnedCountText = Numbers.toPersianDigits(view.pinned.size.toString()) + " / ۱۵",
+            pinned = view.pinned.map(::item),
+            hierarchical = view.hierarchical,
+            parents = view.parents.map { PickerParentUi(item(it.item), it.childCount, it.expanded, it.children.map(::item), pickerQuery.isNotEmpty()) },
+            flat = view.flat.map(::item),
+            groupLabel = view.group.label,
+        )
     }
 
     /** «ثبت»: با خطا فقط فهرست خطاها را نشان می‌دهد؛ بی‌خطا سند را فقط در پایگاه دادهٔ Native می‌نویسد. */

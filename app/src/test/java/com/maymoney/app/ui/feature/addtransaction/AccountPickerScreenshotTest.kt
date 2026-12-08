@@ -1,0 +1,95 @@
+package com.maymoney.app.ui.feature.addtransaction
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performSemanticsAction
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * رندر انتخابگر درختی حساب (۵ه-۱) روی JVM (Robolectric، ۳۹۳×۸۷۳dp) با همان وضعیت مرجع WebView (`pk-selected-dark`:
+ * «پرداخت به:»، سنجاق‌شدهٔ «میوه و سبزیجات» انتخاب‌شده، «اغذیه» باز)؛ تصویر `add-picker-dark.png` در
+ * `app/build/home-screenshots`.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w393dp-h873dp-xxhdpi")
+class AccountPickerScreenshotTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private fun item(key: Int, name: String, picture: String, selected: Boolean = false, pinned: Boolean = false) =
+        PickerItemUi(key, name, picture, null, selected, pinned)
+
+    @Test
+    fun treePickerMatchesTheWebViewReference() {
+        val events = mutableListOf<String>()
+        val fruit = item(3, "میوه و سبزیجات", "🍏", selected = true, pinned = true)
+        val children = listOf(
+            item(2, "خرید روزانه و سوپرمارکت", "🛒"), fruit, item(4, "گوشت و پروتئین", "🥩"), item(5, "نان و شیرینی", "🥐"),
+            item(6, "رستوران و فست‌فود", "🍕"), item(7, "کافه و نوشیدنی", "☕"),
+        )
+        val picker = AccountPickerUiState(
+            title = "پرداخت به:",
+            tabs = listOf(
+                PickerTabUi("expense", "هزینه‌ها", "TrendingDown", true), PickerTabUi("person", "اشخاص", "Users", false),
+                PickerTabUi("asset", "دارایی‌ها", "Gem", false), PickerTabUi("liability", "بدهی‌ها", "HandCoins", false),
+                PickerTabUi("equity", "سرمایه", "BadgeDollarSign", false),
+            ),
+            query = "",
+            countText = "۹۲ سرفصل/حساب",
+            pinnedCountText = "۱ / ۱۵",
+            pinned = listOf(fruit),
+            hierarchical = true,
+            parents = listOf(
+                PickerParentUi(item(1, "اغذیه", "🍲"), 6, true, children, false),
+                PickerParentUi(item(8, "مسکن", "🏠"), 5, false, emptyList(), false),
+                PickerParentUi(item(14, "البسه و پوشاک", "👕"), 4, false, emptyList(), false),
+                PickerParentUi(item(30, "سرفصل بی‌زیرمجموعه", ""), 0, true, emptyList(), false),
+            ),
+            flat = emptyList(),
+            groupLabel = "هزینه‌ها",
+        )
+        compose.setContent {
+            AccountPickerSheet(
+                state = picker,
+                onTab = { events += "tab:$it" },
+                onSearch = { events += "search:$it" },
+                onToggle = { events += "toggle:$it" },
+                onChoose = { events += "choose:$it" },
+                onDismiss = { events += "close" },
+            )
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("پرداخت به:").assertExists()
+        compose.onNodeWithText("۹۲ سرفصل/حساب").assertExists()
+        compose.onNodeWithText("سنجاق‌شده‌ها (دسترسی سریع)").assertExists()
+        compose.onNodeWithText("تفصیلی ۶").assertExists()
+        compose.onNodeWithText("(فاقد حساب تفصیلی)").assertExists()
+        compose.onNodeWithText("افزودن زیرمجموعه جدید به «اغذیه» +").assertExists()
+        val root = compose.activity.window.decorView.rootView
+        val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+        compose.runOnUiThread { root.draw(Canvas(bitmap)) }
+        val dir = File(System.getProperty("user.dir"), "build/home-screenshots").apply { mkdirs() }
+        File(dir, "add-picker-dark.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        // زمینهٔ انتخابگر (#181B20) در حاشیهٔ راست سربرگ.
+        val density = compose.activity.resources.displayMetrics.density
+        val pixel = bitmap.getPixel((390 * density).toInt(), (5 * density).toInt())
+        assertTrue(Integer.toHexString(pixel), listOf(16, 8, 0).all { s -> kotlin.math.abs(((pixel shr s) and 0xFF) - ((0xFF181B20.toInt() shr s) and 0xFF)) <= 2 })
+
+        compose.onNodeWithText("اشخاص").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("مسکن").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("گوشت و پروتئین").performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(listOf("tab:person", "toggle:8", "choose:4"), events)
+    }
+}

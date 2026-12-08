@@ -34,8 +34,6 @@ class AddTransactionScreenScreenshotTest {
             documentBadge = "سند #۱۴",
             dateRaw = "1405/09/17",
             dateLabel = "(امروز) سه\u200cشنبه ۱۷ آذر ۱۴۰۵",
-            partyOptions = listOf(AccountOptionUi(0, "خوراک", "🍔")),
-            walletOptions = listOf(AccountOptionUi(0, "ملت", null)),
             showErrors = true,
             errors = listOf("مبلغ تراکنش مشخص نشده است."),
         )

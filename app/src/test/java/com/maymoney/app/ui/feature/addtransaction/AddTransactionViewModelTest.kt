@@ -6,12 +6,15 @@ import com.maymoney.app.domain.model.LegacyId
 import com.maymoney.app.domain.model.StoredValue
 import com.maymoney.app.domain.model.Transaction
 import com.maymoney.app.domain.model.TransactionListKey
+import com.maymoney.app.data.mapper.AccountExtraFields
 import com.maymoney.app.domain.repository.AccountRepository
+import com.maymoney.app.domain.repository.BankLogoRepository
 import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.repository.TransactionListRepository
 import com.maymoney.app.domain.repository.TransactionWriteRepository
 import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
 import com.maymoney.app.domain.usecase.transactions.AddTransactionUseCase
+import com.maymoney.app.domain.usecase.transactions.GetPickerAccountsUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -26,16 +29,22 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AddTransactionViewModelTest {
-    private fun account(id: Int, group: String, name: String, active: Boolean = true) = Account(
-        sourceKey = "hesabno:accounts_v5", position = id, id = LegacyId(id.toString(), true), group = group, code = null,
-        name = name, picture = null, parentId = null, active = active, pinned = null, system = null, locked = null,
-        initialBalance = null, nature = null, extraJson = null,
+    /** سرفصل ریشه مثل WebView `parentId: null` صریح دارد (در extraJson). */
+    private fun account(id: Int, group: String, name: String, active: Boolean = true, parent: Int? = null) = Account(
+        sourceKey = "hesabno:accounts_v5", position = id, id = LegacyId(id.toString(), true), group = group, code = "5$id",
+        name = name, picture = null, parentId = parent?.let { LegacyId(it.toString(), true) }, active = active, pinned = null,
+        system = null, locked = null, initialBalance = null, nature = null, extraJson = if (parent == null) "{\"parentId\":null}" else null,
     )
 
     private val accounts = listOf(
         account(1, "bank", "ملت"), account(2, "cash", "صندوق"), account(3, "bank", "بسته", active = false),
-        account(10, "expense", "خوراک"), account(11, "income", "حقوق"), account(20, "person", "علی"),
+        account(10, "expense", "خوراک"), account(12, "expense", "نان", parent = 10), account(11, "income", "حقوق"),
+        account(20, "person", "علی"),
     )
+
+    private object NoLogos : BankLogoRepository {
+        override suspend fun logo(shortName: String): ByteArray? = null
+    }
 
     private class Accounts(private val items: List<Account>) : AccountRepository {
         override suspend fun getAll() = items
@@ -70,6 +79,10 @@ class AddTransactionViewModelTest {
         AddTransactionUseCase(Keys(), LedgerAccountsSource(Accounts(accounts)), writer, { 1796682320297 }, { "09:05:07" }),
         stored,
         { today },
+        GetPickerAccountsUseCase(
+            LedgerAccountsSource(Accounts(accounts)), NoLogos,
+            AccountExtraFields::isExplicitRoot, AccountExtraFields::description, AccountExtraFields::bankName,
+        ),
     )
 
     @Before fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -85,10 +98,30 @@ class AddTransactionViewModelTest {
         assertEquals("سند #۱۴", s.documentBadge)
         assertEquals("(امروز) سه\u200cشنبه ۱۷ آذر ۱۴۰۵", s.dateLabel)
         assertFalse(s.canGoNext)
-        assertEquals(listOf("خوراک", "علی"), s.partyOptions.map { it.name })
-        // حساب غیرفعال در انتخابگر نیست.
-        assertEquals(listOf("ملت", "صندوق"), s.walletOptions.map { it.name })
         assertEquals("ثبت سند هزینه", s.submitLabel)
+        // انتخابگر درختی (۵ه-۱): زبانه‌های `sl` مجاز، سرگروه بسته با «تفصیلی»، باز شدن با لمس.
+        vm.openPicker(1)
+        val picker = vm.state.value.pickerState!!
+        assertEquals("پرداخت به:", picker.title)
+        assertEquals(listOf("هزینه‌ها", "اشخاص", "دارایی‌ها", "بدهی‌ها", "سرمایه"), picker.tabs.map { it.label })
+        assertEquals("expense", picker.tabs.single { it.active }.id)
+        assertEquals("۲ سرفصل/حساب", picker.countText)
+        assertEquals(listOf("خوراک"), picker.parents.map { it.item.name })
+        assertFalse(picker.parents.single().expanded)
+        vm.pickerToggle(picker.parents.single().item.key)
+        assertEquals(listOf("نان"), vm.state.value.pickerState!!.parents.single().children.map { it.name })
+        vm.pickerTab("person")
+        assertEquals(listOf("علی"), vm.state.value.pickerState!!.flat.map { it.name })
+        vm.openPicker(0)
+        assertEquals(null, vm.state.value.pickerState)
+        // حساب غیرفعال در انتخابگر نیست.
+        vm.openPicker(2)
+        assertEquals(listOf("ملت"), vm.state.value.pickerState!!.flat.map { it.name })
+        vm.pickerTab("cash")
+        assertEquals(listOf("صندوق"), vm.state.value.pickerState!!.flat.map { it.name })
+        vm.pickerSearch("zz")
+        assertTrue(vm.state.value.pickerState!!.flat.isEmpty())
+        vm.openPicker(0)
         vm.previousDay()
         assertEquals("دوشنبه ۱۶ آذر ۱۴۰۵", vm.state.value.dateLabel)
         assertTrue(vm.state.value.canGoNext)
@@ -109,11 +142,21 @@ class AddTransactionViewModelTest {
         vm.setAmount("۲۵۰۰۰۰")
         assertEquals("۲۵۰،۰۰۰", vm.state.value.amountText)
         vm.openPicker(1)
-        vm.choose(0)
+        // سرگروه کلی انتخاب نمی‌شود؛ لمس آن فقط بازش می‌کند.
+        val root = vm.state.value.pickerState!!.parents.single().item
+        vm.pickerToggle(root.key)
+        vm.choose(vm.state.value.pickerState!!.parents.single().children.single().key)
+        assertEquals(null, vm.state.value.pickerState)
         vm.openPicker(2)
-        vm.choose(0)
-        assertEquals("خوراک", vm.state.value.partyName)
+        vm.choose(vm.state.value.pickerState!!.flat.single().key)
+        assertEquals("نان", vm.state.value.partyName)
         assertEquals("ملت", vm.state.value.walletName)
+        // باز کردن دوباره: انتخاب‌شده علامت دارد و والدش باز است.
+        vm.openPicker(1)
+        val reopened = vm.state.value.pickerState!!.parents.single()
+        assertTrue(reopened.expanded)
+        assertTrue(reopened.children.single().selected)
+        vm.openPicker(0)
         vm.toggleFee()
         vm.submit()
         assertEquals(listOf("مبلغ کارمزد مشخص نشده است."), vm.state.value.errors)

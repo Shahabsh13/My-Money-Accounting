@@ -65,6 +65,9 @@ fun AddTransactionScreen(
     onAmount: (String) -> Unit = {},
     onOpenPicker: (Int) -> Unit = {},
     onChoose: (Int) -> Unit = {},
+    onPickerTab: (String) -> Unit = {},
+    onPickerSearch: (String) -> Unit = {},
+    onPickerToggle: (Int) -> Unit = {},
     onDescription: (String) -> Unit = {},
     onToggleFee: () -> Unit = {},
     onFee: (String) -> Unit = {},
@@ -99,10 +102,12 @@ fun AddTransactionScreen(
                 }
             }
             SubmitBar(state, onSubmit, Modifier.align(Alignment.BottomCenter))
-            if (state.picker != 0) {
-                AccountPicker(
-                    title = if (state.picker == 1) state.partyLabel else state.walletLabel,
-                    options = if (state.picker == 1) state.partyOptions else state.walletOptions,
+            state.pickerState?.let { picker ->
+                AccountPickerSheet(
+                    state = picker,
+                    onTab = onPickerTab,
+                    onSearch = onPickerSearch,
+                    onToggle = onPickerToggle,
                     onChoose = onChoose,
                     onDismiss = { onOpenPicker(0) },
                 )
@@ -438,41 +443,6 @@ private fun SubmitBar(state: AddTransactionUiState, onSubmit: () -> Unit, modifi
         ) {
             LucideIcon(Lucide.Check, 18.dp, Color.White, strokeWidth = 3f)
             WebText(state.submitLabel, 13.125f, Color.White, FontWeight.Black, lineHeight = 18.75f)
-        }
-    }
-}
-
-@Composable
-private fun AccountPicker(title: String, options: List<AccountOptionUi>, onChoose: (Int) -> Unit, onDismiss: () -> Unit) {
-    Box(Modifier.fillMaxSize().background(Color(0xCC000000)).clickable(onClick = onDismiss), contentAlignment = Alignment.BottomCenter) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(topStart = 22.5.dp, topEnd = 22.5.dp))
-                .background(AddTransactionColors.Header)
-                .clickable(onClick = {})
-                .padding(15.dp),
-            verticalArrangement = Arrangement.spacedBy(7.5.dp),
-        ) {
-            WebText(title.removeSuffix(":"), 13.125f, AddTransactionColors.Title, FontWeight.Black, lineHeight = 18.75f)
-            Column(Modifier.fillMaxWidth().height(420.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(5.625.dp)) {
-                if (options.isEmpty()) WebText("حسابی برای انتخاب نیست.", 11.25f, AddTransactionColors.Muted, lineHeight = 15f)
-                options.forEach { option ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(41.dp)
-                            .panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 11.25.dp)
-                            .clickable { onChoose(option.index) }
-                            .padding(horizontal = 12.25.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(9.375.dp),
-                    ) {
-                        option.picture?.takeIf { it.isNotEmpty() }?.let { Text(it, style = TextStyle(fontSize = 15.sp)) }
-                        WebText(option.name, 12f, AddTransactionColors.Title, FontWeight.Bold, lineHeight = 18f)
-                    }
-                }
-            }
         }
     }
 }

@@ -46,6 +46,7 @@ import com.maymoney.app.domain.usecase.GetAccountStatementUseCase
 import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
 import com.maymoney.app.domain.usecase.transactions.GetTransactionListUseCase
 import com.maymoney.app.domain.usecase.transactions.AddTransactionUseCase
+import com.maymoney.app.domain.usecase.transactions.GetPickerAccountsUseCase
 import com.maymoney.app.domain.repository.TransactionWriteRepository
 import com.maymoney.app.data.repository.TransactionWriteRepositoryImpl
 import com.maymoney.app.domain.repository.TransactionListRepository
@@ -162,6 +163,13 @@ class AppContainer(context: Context) {
                     now.get(java.util.Calendar.HOUR_OF_DAY), now.get(java.util.Calendar.MINUTE), now.get(java.util.Calendar.SECOND),
                 )
             },
+        )
+    }
+
+    // انتخابگر درختی حساب فرم ثبت (۵ه-۱، فقط-خواندنی).
+    val getPickerAccounts: GetPickerAccountsUseCase by lazy {
+        GetPickerAccountsUseCase(
+            ledgerAccounts, bankLogos, AccountExtraFields::isExplicitRoot, AccountExtraFields::description, AccountExtraFields::bankName,
         )
     }
 

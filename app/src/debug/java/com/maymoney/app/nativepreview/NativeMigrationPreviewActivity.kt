@@ -87,6 +87,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     addTransaction = container.addTransaction,
                     storedValues = container.storedValueRepository,
                     localToday = PersianToday::currentLocal,
+                    pickerAccounts = container.getPickerAccounts,
                 )
             }
             // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
@@ -121,6 +122,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             if (screen == SCREEN_ADD) {
                 val addState by addViewModel.state.collectAsState()
                 BackHandler { openHome() }
+                // ۵ه-۱: Back اول انتخابگر حساب را می‌بندد (مثل اولویت Back در WebView).
+                BackHandler(enabled = addState.picker != 0) { addViewModel.openPicker(0) }
                 LaunchedEffect(addState.saved) { if (addState.saved) openHome() }
                 AddTransactionScreen(
                     state = addState,
@@ -130,6 +133,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onAmount = addViewModel::setAmount,
                     onOpenPicker = addViewModel::openPicker,
                     onChoose = addViewModel::choose,
+                    onPickerTab = addViewModel::pickerTab,
+                    onPickerSearch = addViewModel::pickerSearch,
+                    onPickerToggle = addViewModel::pickerToggle,
                     onDescription = addViewModel::setDescription,
                     onToggleFee = addViewModel::toggleFee,
                     onFee = addViewModel::setFee,
