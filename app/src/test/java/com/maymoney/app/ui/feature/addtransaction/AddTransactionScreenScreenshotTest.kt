@@ -108,4 +108,32 @@ class AddTransactionScreenScreenshotTest {
         compose.onNodeWithText("×").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(listOf("d7", "d000", "back", "clear", "ok", "close"), events)
     }
+
+    /** ۵ه-۳ج: فرم «پرداخت» در تم روشن با کارمزد روشن (`form-light`/`formfee` مرجع WebView). */
+    @Test
+    fun expenseFormLightMatchesTheWebViewReference() {
+        var feeTaps = 0
+        val state = AddTransactionUiState(
+            documentBadge = "سند #۱",
+            dateRaw = "1405/09/18",
+            dateLabel = "(امروز) چهارشنبه ۱۸ آذر ۱۴۰۵",
+            amountText = "۱،۲۳۴،۵۶۷",
+            feeEnabled = true,
+            themeRaw = "light",
+        )
+        compose.setContent { AddTransactionScreen(state = state, onOpenKeypad = { if (it == 2) feeTaps++ }) }
+        compose.waitForIdle()
+        compose.onNodeWithText("مبلغ کارمزد (ریال)").assertExists()
+        val root = compose.activity.window.decorView.rootView
+        val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+        compose.runOnUiThread { root.draw(Canvas(bitmap)) }
+        val dir = File(System.getProperty("user.dir"), "build/home-screenshots").apply { mkdirs() }
+        File(dir, "add-expense-light.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        // زمینهٔ صفحه در تم روشن (#DFE8EE).
+        val density = compose.activity.resources.displayMetrics.density
+        val pixel = bitmap.getPixel((3 * density).toInt(), (130 * density).toInt())
+        assertTrue(Integer.toHexString(pixel), listOf(16, 8, 0).all { s -> kotlin.math.abs(((pixel shr s) and 0xFF) - ((0xFFDFE8EE.toInt() shr s) and 0xFF)) <= 2 })
+        compose.onNodeWithText("مبلغ کارمزد (ریال)").assertExists()
+        assertEquals(0, feeTaps)
+    }
 }

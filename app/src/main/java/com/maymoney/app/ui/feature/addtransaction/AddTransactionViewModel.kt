@@ -202,6 +202,8 @@ class AddTransactionViewModel(
     fun toggleFee() {
         _state.update { it.copy(feeEnabled = !it.feeEnabled) }
         revalidate()
+        // روشن کردن کارمزد در WebView فیلد «مبلغ کارمزد» را فوکوس می‌کند و صفحه‌کلید مبلغ برای آن باز می‌شود.
+        if (_state.value.feeEnabled) openKeypad(2) else if (_state.value.keypad?.field == 2) keypadClose()
     }
 
     fun setDescription(text: String) {

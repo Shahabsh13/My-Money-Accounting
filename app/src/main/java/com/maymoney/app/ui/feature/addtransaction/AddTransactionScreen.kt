@@ -88,6 +88,7 @@ fun AddTransactionScreen(
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
+        LocalAddTransactionPalette provides AddTransactionPalette.forTheme(state.themeRaw),
     ) {
         Box(modifier = modifier.fillMaxSize().background(AddTransactionColors.Main)) {
             Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
@@ -182,12 +183,12 @@ private fun Header(state: AddTransactionUiState, onClose: () -> Unit) {
                     if (state.documentBadge.isNotEmpty()) {
                         Box(
                             Modifier
-                                .panel(AddTransactionColors.Amber500.copy(alpha = 0.15f), AddTransactionColors.Amber500.copy(alpha = 0.3f), 7.5.dp)
+                                .panel(AddTransactionColors.BadgeBg, AddTransactionColors.BadgeBorder, 7.5.dp)
                                 .padding(horizontal = 8.5.dp, vertical = 2.875.dp),
-                        ) { WebText(state.documentBadge, 11f, AddTransactionColors.Amber300, FontWeight.Black, lineHeight = 16.5f) }
+                        ) { WebText(state.documentBadge, 11f, AddTransactionColors.BadgeText, FontWeight.Black, lineHeight = 16.5f) }
                     }
                 }
-                WebText(state.subtitle, 11f, AddTransactionColors.Muted, lineHeight = 16.5f, modifier = Modifier.padding(top = 1.875.dp))
+                WebText(state.subtitle, 11f, AddTransactionColors.Muted, AddTransactionColors.PlainWeight, lineHeight = 16.5f, modifier = Modifier.padding(top = 1.875.dp))
             }
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(AddTransactionColors.HeaderBorder))
@@ -210,8 +211,8 @@ private fun ModeTabs(type: String) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
         ) {
-            LucideIcon(icon, 16.dp, Color.White)
-            WebText(AddTransactionFormatter.modeLabel(type), 11.25f, Color.White, FontWeight.Black, lineHeight = 15f)
+            LucideIcon(icon, 16.dp, AddTransactionColors.onSolid(type))
+            WebText(AddTransactionFormatter.modeLabel(type), 11.25f, AddTransactionColors.onSolid(type), AddTransactionColors.StrongWeight, lineHeight = 15f)
         }
         // سند مرکب هنوز بومی نیست (فقط ظاهر زبانه).
         AddTransactionFormatter.compoundLabel(type)?.let { label ->
@@ -221,7 +222,7 @@ private fun ModeTabs(type: String) {
                 horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
             ) {
                 LucideIcon(Lucide.Layers, 16.dp, AddTransactionColors.Muted)
-                WebText(label, 11.25f, AddTransactionColors.Muted, FontWeight.Bold, lineHeight = 15f)
+                WebText(label, 11.25f, AddTransactionColors.MutedLabel, AddTransactionColors.LabelWeight, lineHeight = 15f)
             }
         }
     }
@@ -267,7 +268,7 @@ private fun MethodTabs() {
         horizontalArrangement = Arrangement.spacedBy(3.75.dp),
     ) {
         Box(Modifier.weight(1f).height(30.dp).clip(RoundedCornerShape(7.5.dp)).background(AddTransactionColors.MethodActive), contentAlignment = Alignment.Center) {
-            WebText("عادی (نقد / واریز بانکی)", 11.25f, AddTransactionColors.Title, FontWeight.Bold, lineHeight = 15f)
+            WebText("عادی (نقد / واریز بانکی)", 11.25f, AddTransactionColors.MethodActiveText, FontWeight.Bold, lineHeight = 15f)
         }
         // چک صیادی هنوز بومی نیست (فقط ظاهر زبانه).
         Row(Modifier.weight(1f).height(30.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally)) {
@@ -289,7 +290,7 @@ private fun AmountInput(value: String, onTap: () -> Unit, size: Float, weight: F
     ) {
         Text(
             value.ifEmpty { "۰" },
-            style = webStyle(size, AddTransactionColors.Title, weight, lineHeight = size * 1.2f, align = TextAlign.Center)
+            style = webStyle(size, AddTransactionColors.AmountText, weight, lineHeight = size * 1.2f, align = TextAlign.Center)
                 .copy(textDirection = if (value.isEmpty()) TextDirection.Rtl else TextDirection.Ltr),
             maxLines = 1,
         )
@@ -304,7 +305,7 @@ private fun AmountPanel(state: AddTransactionUiState, onTap: () -> Unit) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
             LucideIcon(Lucide.CircleDollarSign, 16.dp, AddTransactionColors.accent(state.type))
-            WebText("مبلغ تراکنش", 11.25f, AddTransactionColors.Muted, FontWeight.Bold, lineHeight = 15f)
+            WebText("مبلغ تراکنش", 11.25f, AddTransactionColors.MutedLabel, AddTransactionColors.LabelWeight, lineHeight = 15f)
         }
         Row(Modifier.padding(top = 3.75.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
             AmountInput(state.amountText, onTap, 14f, FontWeight.Black, Modifier.weight(1f).height(20.5.dp))
@@ -332,7 +333,7 @@ private fun AccountRow(label: String, value: String?, placeholder: String, onCli
             modifier = Modifier
                 .weight(1f)
                 .height(37.5.dp)
-                .panel(AddTransactionColors.InputBg, AddTransactionColors.InputBorder, 11.25.dp)
+                .panel(AddTransactionColors.FieldBg, AddTransactionColors.InputBorder, 11.25.dp)
                 .clickable(onClick = onClick)
                 .padding(horizontal = 12.25.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -341,10 +342,10 @@ private fun AccountRow(label: String, value: String?, placeholder: String, onCli
                 if (value != null) {
                     WebText(value, 11.25f, AddTransactionColors.Title, FontWeight.Bold, lineHeight = 15f)
                 } else {
-                    WebText(placeholder, 11.25f, AddTransactionColors.Placeholder, lineHeight = 15f)
+                    WebText(placeholder, 11.25f, AddTransactionColors.Placeholder, AddTransactionColors.PlainWeight, lineHeight = 15f)
                 }
             }
-            LucideIcon(Lucide.ChevronLeft, 15.dp, AddTransactionColors.Muted)
+            LucideIcon(Lucide.ChevronLeft, 15.dp, AddTransactionColors.Faint)
         }
     }
 }
@@ -354,7 +355,7 @@ private fun DescriptionField(text: String, onChange: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(5.625.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
             WebText("شرح / توضیحات", 11.25f, AddTransactionColors.Soft, FontWeight.Bold, lineHeight = 15f)
-            WebText("(اختیاری)", 10f, AddTransactionColors.Placeholder, lineHeight = 13.33f)
+            WebText("(اختیاری)", 10f, AddTransactionColors.Optional, lineHeight = 13.33f)
         }
         val style = webStyle(12f, AddTransactionColors.Title, lineHeight = 16f)
         BasicTextField(
@@ -371,7 +372,7 @@ private fun DescriptionField(text: String, onChange: (String) -> Unit) {
                         .panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 11.25.dp)
                         .padding(horizontal = 12.25.dp, vertical = 7.75.dp),
                 ) {
-                    if (text.isEmpty()) Text("توضیحاتی درباره این پرداخت یا دریافت بنویسید...", style = style.copy(color = AddTransactionColors.Placeholder))
+                    if (text.isEmpty()) Text("توضیحاتی درباره این پرداخت یا دریافت بنویسید...", style = style.copy(color = AddTransactionColors.Faint))
                     inner()
                 }
             },
@@ -387,12 +388,18 @@ private fun Toggle(on: Boolean, onToggle: () -> Unit) {
             .height(22.5.dp)
             .clip(CircleShape)
             .background(if (on) AddTransactionColors.ToggleOn else AddTransactionColors.ToggleOff)
-            .border(1.dp, if (on) AddTransactionColors.ToggleOn else AddTransactionColors.ToggleOffBorder, CircleShape)
+            .border(1.dp, if (on) AddTransactionColors.ToggleOnBorder else AddTransactionColors.ToggleOffBorder, CircleShape)
             .clickable(onClick = onToggle)
             .padding(3.75.dp),
         contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart,
     ) {
-        Box(Modifier.size(15.dp).clip(CircleShape).background(AddTransactionColors.Knob).border(1.dp, AddTransactionColors.Muted, CircleShape))
+        Box(
+            Modifier
+                .size(15.dp)
+                .clip(CircleShape)
+                .background(if (on) AddTransactionColors.KnobOn else AddTransactionColors.Knob)
+                .then(if (on) Modifier else Modifier.border(1.dp, AddTransactionColors.KnobBorder, CircleShape)),
+        )
     }
 }
 
@@ -400,24 +407,37 @@ private fun Toggle(on: Boolean, onToggle: () -> Unit) {
 private fun FeePanel(state: AddTransactionUiState, onToggleFee: () -> Unit, onTapFee: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(12.25.dp),
-        verticalArrangement = Arrangement.spacedBy(9.375.dp),
+        verticalArrangement = Arrangement.spacedBy(11.25.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
-                LucideIcon(Lucide.CircleDollarSign, 18.dp, AddTransactionColors.Amber400)
+                LucideIcon(Lucide.CircleDollarSign, 18.dp, AddTransactionColors.FeeIcon)
                 WebText("این عملیات کارمزد دارد", 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f)
             }
             // کلید در WebView سمت چپ ردیف است؛ خاموش دایره را سمت راست (`justify-start` در RTL) دارد.
             Toggle(state.feeEnabled, onToggleFee)
         }
         if (state.feeEnabled) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
-                WebText("مبلغ کارمزد", 11.25f, AddTransactionColors.Muted, FontWeight.Medium, lineHeight = 15f)
-                AmountInput(
-                    state.feeText, onTapFee, 12f, FontWeight.Bold,
-                    Modifier.weight(1f).height(33.dp).panel(AddTransactionColors.InputBg, AddTransactionColors.InputBorder, 11.25.dp),
+            // مثل WebView: خط جداکنندهٔ بالا، برچسب «مبلغ کارمزد (واحد)» و فیلد تمام‌عرض راست‌چین (نه ردیف ۵د).
+            Column(Modifier.fillMaxWidth()) {
+                Box(Modifier.fillMaxWidth().height(1.dp).background(AddTransactionColors.FeeDivider))
+                WebText(
+                    "مبلغ کارمزد (" + state.currency + ")", 11f, AddTransactionColors.Muted, FontWeight.Bold, lineHeight = 16.5f,
+                    modifier = Modifier.padding(top = 7.5.dp, bottom = 3.75.dp),
                 )
-                WebText(state.currency, 11.25f, AddTransactionColors.Muted, FontWeight.Bold, lineHeight = 15f)
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(33.dp)
+                        .panel(AddTransactionColors.InputBg, AddTransactionColors.FeeInputBorder, 11.25.dp)
+                        .clickable(onClick = onTapFee)
+                        .padding(horizontal = 12.25.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    if (state.feeText.isNotEmpty()) {
+                        WebText(state.feeText, 12f, AddTransactionColors.AmountText, FontWeight.Bold, lineHeight = 16f, ltr = true)
+                    }
+                }
             }
         }
     }
@@ -427,12 +447,12 @@ private fun FeePanel(state: AddTransactionUiState, onToggleFee: () -> Unit, onTa
 private fun AttachmentPanel() {
     // پیوست تصویر هنوز بومی نیست (فقط ظاهر).
     Row(
-        modifier = Modifier.fillMaxWidth().height(56.5.dp).panel(AddTransactionColors.DateBg, AddTransactionColors.DateBorder, 15.dp).padding(horizontal = 14.125.dp),
+        modifier = Modifier.fillMaxWidth().height(56.5.dp).panel(AddTransactionColors.AttachBg, AddTransactionColors.DateBorder, 15.dp).padding(horizontal = 14.125.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         WebText("تصویر فیش / سند پیوست", 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f, modifier = Modifier.weight(1f))
-        Box(Modifier.height(28.3.dp).panel(AddTransactionColors.ButtonBg, AddTransactionColors.DateBorder, 11.25.dp).padding(horizontal = 12.25.dp), contentAlignment = Alignment.Center) {
-            WebText("انتخاب تصویر", 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f)
+        Box(Modifier.height(28.3.dp).panel(AddTransactionColors.AttachButtonBg, AddTransactionColors.DateBorder, 11.25.dp).padding(horizontal = 12.25.dp), contentAlignment = Alignment.Center) {
+            WebText("انتخاب تصویر", 11.25f, AddTransactionColors.MutedLabel, AddTransactionColors.LabelWeight, lineHeight = 15f)
         }
     }
 }
@@ -444,7 +464,7 @@ private fun MoreOptions() {
         modifier = Modifier.fillMaxWidth().height(41.5.dp).panel(AddTransactionColors.MoreBg, AddTransactionColors.PanelBorder, 15.dp).padding(horizontal = 12.25.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        WebText("گزینه‌ها و امکانات بیشتر (پیوست، پروژه، تنظیمات)", 11.25f, AddTransactionColors.Soft, FontWeight.Bold, lineHeight = 15f, modifier = Modifier.weight(1f))
+        WebText("گزینه‌ها و امکانات بیشتر (پیوست، پروژه، تنظیمات)", 11.25f, AddTransactionColors.MutedLabel, AddTransactionColors.LabelWeight, lineHeight = 15f, modifier = Modifier.weight(1f))
         LucideIcon(Lucide.ChevronDown, 16.dp, AddTransactionColors.Soft)
     }
 }
@@ -474,8 +494,8 @@ private fun SubmitBar(state: AddTransactionUiState, onSubmit: () -> Unit, modifi
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
         ) {
-            LucideIcon(Lucide.Check, 18.dp, Color.White, strokeWidth = 3f)
-            WebText(state.submitLabel, 13.125f, Color.White, FontWeight.Black, lineHeight = 18.75f)
+            LucideIcon(Lucide.Check, 18.dp, AddTransactionColors.onSolid(state.type), strokeWidth = 3f)
+            WebText(state.submitLabel, 13.125f, AddTransactionColors.onSolid(state.type), AddTransactionColors.StrongWeight, lineHeight = 18.75f)
         }
     }
 }

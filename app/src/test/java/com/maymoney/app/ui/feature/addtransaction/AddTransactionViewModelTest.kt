@@ -218,6 +218,9 @@ class AddTransactionViewModelTest {
         assertEquals("۲۵۰،۰۰۰", vm.state.value.amountText)
         // کارمزد: همان صفحه‌کلید برای فیلد دوم.
         vm.toggleFee()
+        // روشن کردن کارمزد صفحه‌کلید را برای «مبلغ کارمزد» باز می‌کند (فوکوس خودکار WebView).
+        assertEquals(2, vm.state.value.keypad!!.field)
+        vm.keypadClose()
         vm.openKeypad(2)
         assertEquals(2, vm.state.value.keypad!!.field)
         vm.keypadDigits("5")
