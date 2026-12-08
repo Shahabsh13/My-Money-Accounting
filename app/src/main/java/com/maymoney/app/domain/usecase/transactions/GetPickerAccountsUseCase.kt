@@ -6,8 +6,6 @@ import com.maymoney.app.domain.model.PickerBankLogo
 import com.maymoney.app.domain.repository.BankLogoRepository
 import com.maymoney.app.domain.usecase.home.BankCatalog
 import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 /**
  * سرفصل‌های انتخابگر درختی حساب (۵ه-۱، فقط-خواندنی از پایگاه دادهٔ Native) به ترتیب اصلی، با `parentId === null`
@@ -21,18 +19,16 @@ class GetPickerAccountsUseCase(
     private val bankName: (Account) -> String?,
 ) {
     suspend operator fun invoke(): List<PickerAccount> {
-        val all = accounts.accounts()
-        return withContext(Dispatchers.Default) {
-            all.map { account ->
-                val bank = bankName(account)
-                val logo = if (account.group == "bank" || bank != null) {
-                    val info = BankCatalog.find(bank ?: account.name)
-                    PickerBankLogo(info?.background ?: DEFAULT_BACKGROUND, info?.let { logos.logo(it.shortName) })
-                } else {
-                    null
-                }
-                PickerAccount(account, isExplicitRoot(account), description(account), logo)
+        // فهرست سرفصل‌ها کوچک است؛ خواندن آن در مخزن روی Dispatchers.IO است و نگاشت همین‌جا انجام می‌شود.
+        return accounts.accounts().map { account ->
+            val bank = bankName(account)
+            val logo = if (account.group == "bank" || bank != null) {
+                val info = BankCatalog.find(bank ?: account.name)
+                PickerBankLogo(info?.background ?: DEFAULT_BACKGROUND, info?.let { logos.logo(it.shortName) })
+            } else {
+                null
             }
+            PickerAccount(account, isExplicitRoot(account), description(account), logo)
         }
     }
 
