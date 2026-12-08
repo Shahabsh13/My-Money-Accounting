@@ -32,4 +32,8 @@ data class AddTransactionUiState(
     val showErrors: Boolean = false,
     val saved: Boolean = false,
     val busy: Boolean = false,
+    /** صفحه‌کلید مبلغ باز (۵ه-۳)؛ null یعنی بسته. */
+    val keypad: AmountKeypadUiState? = null,
+    /** مقدار خام `hesabno:theme` (فقط `"light"` روشن است). */
+    val themeRaw: String? = null,
 )

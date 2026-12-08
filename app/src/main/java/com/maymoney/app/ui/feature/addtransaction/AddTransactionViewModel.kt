@@ -51,6 +51,7 @@ class AddTransactionViewModel(
     private var amountDigits = ""
     private var feeDigits = ""
     private var numberFormat: String? = null
+    private var keypadDraft = ""
 
     /**
      * باز کردن فرم برای [type] (income/expense/transfer)؛ با [template] (میانبر خانه، ۵ه-۲) مثل `initialShortcut` در
@@ -62,6 +63,7 @@ class AddTransactionViewModel(
         wallet = null
         amountDigits = template?.amount?.let { AddTransactionFormatter.digits(it) } ?: ""
         feeDigits = ""
+        keypadDraft = ""
         date = localToday()
         _state.value = AddTransactionUiState(
             type = formType,
@@ -81,6 +83,7 @@ class AddTransactionViewModel(
                 numberFormatRaw = (storedValues.get(HomeSettings.KEY_NUM_FORMAT) ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT))?.rawValue,
             )
             numberFormat = settings.numberFormatRaw
+            val themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
             accounts = addTransaction.accounts().filter { it.active != false }
             pickerItems = pickerAccounts()
             pickerKeys = pickerItems.withIndex().associate { it.value to it.index }
@@ -96,10 +99,55 @@ class AddTransactionViewModel(
                     amountText = AddTransactionFormatter.amount(amountDigits, numberFormat),
                     partyName = party?.name,
                     walletName = wallet?.name,
+                    themeRaw = themeRaw,
                 )
             }
             revalidate()
+            // فیلد مبلغ در WebView با باز شدن فرم فوکوس می‌گیرد و صفحه‌کلید مبلغ 214 خودکار باز می‌شود.
+            openKeypad(1)
         }
+    }
+
+    /**
+     * باز کردن صفحه‌کلید مبلغ برای [field] (۱ مبلغ، ۲ کارمزد) با پیش‌نویس = ارقام فعلی فیلد (`activateInput`)؛ ۰ بستن
+     * بدون ثبت پیش‌نویس.
+     */
+    fun openKeypad(field: Int) {
+        if (field == 0) {
+            keypadClose()
+            return
+        }
+        keypadDraft = AmountKeypadRules.normalize(if (field == 2) feeDigits else amountDigits)
+        _state.update { it.copy(keypad = AmountKeypadUiState(field, AmountKeypadRules.display(keypadDraft), it.currency)) }
+    }
+
+    /** رقم یا «۰۰»/«۰۰۰» (`appendDigits`). */
+    fun keypadDigits(value: String) = updateDraft(AmountKeypadRules.append(keypadDraft, value))
+
+    /** ⌫ (`removeDigit`). */
+    fun keypadBackspace() = updateDraft(AmountKeypadRules.backspace(keypadDraft))
+
+    /** C (`setDraft("")`). */
+    fun keypadClear() = updateDraft("")
+
+    /** «تأیید»: پیش‌نویس یک‌بار در فیلد نوشته و صفحه‌کلید بسته می‌شود (`confirmAmount`). */
+    fun keypadConfirm() {
+        val keypad = _state.value.keypad ?: return
+        val digits = keypadDraft
+        keypadClose()
+        if (keypad.field == 2) setFee(digits) else setAmount(digits)
+    }
+
+    /** × یا لمس بیرون یا Back: پیش‌نویس دور ریخته می‌شود (`hideKeyboard`). */
+    fun keypadClose() {
+        keypadDraft = ""
+        _state.update { it.copy(keypad = null) }
+    }
+
+    private fun updateDraft(draft: String) {
+        if (_state.value.keypad == null) return
+        keypadDraft = draft
+        _state.update { s -> s.copy(keypad = s.keypad?.copy(display = AmountKeypadRules.display(draft))) }
     }
 
     fun previousDay() {
@@ -142,6 +190,7 @@ class AddTransactionViewModel(
             _state.update { it.copy(picker = 0, pickerState = null) }
             return
         }
+        keypadClose()
         val groups = AccountPickerRules.groups(allowedGroups(which))
         val selected = selectedId(which)
         pickerGroup = AccountPickerRules.initialGroup(pickerItems, groups, selected)

@@ -21,7 +21,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,7 +35,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
@@ -72,6 +70,13 @@ fun AddTransactionScreen(
     onToggleFee: () -> Unit = {},
     onFee: (String) -> Unit = {},
     onSubmit: () -> Unit = {},
+    /** لمس فیلد مبلغ (۱) یا کارمزد (۲): صفحه‌کلید مبلغ (۵ه-۳). */
+    onOpenKeypad: (Int) -> Unit = {},
+    onKeypadDigits: (String) -> Unit = {},
+    onKeypadBackspace: () -> Unit = {},
+    onKeypadClear: () -> Unit = {},
+    onKeypadConfirm: () -> Unit = {},
+    onKeypadClose: () -> Unit = {},
 ) {
     val density = LocalDensity.current
     CompositionLocalProvider(
@@ -92,10 +97,10 @@ fun AddTransactionScreen(
                     ModeTabs(state.type)
                     DateRow(state, onPreviousDay, onNextDay)
                     MethodTabs()
-                    AmountPanel(state, onAmount)
+                    AmountPanel(state) { onOpenKeypad(1) }
                     AccountsPanel(state, onOpenPicker)
                     DescriptionField(state.description, onDescription)
-                    if (state.feeApplies) FeePanel(state, onToggleFee, onFee)
+                    if (state.feeApplies) FeePanel(state, onToggleFee) { onOpenKeypad(2) }
                     AttachmentPanel()
                     MoreOptions()
                     if (state.showErrors && state.errors.isNotEmpty()) ErrorList(state.errors)
@@ -110,6 +115,17 @@ fun AddTransactionScreen(
                     onToggle = onPickerToggle,
                     onChoose = onChoose,
                     onDismiss = { onOpenPicker(0) },
+                )
+            }
+            state.keypad?.let { keypad ->
+                AmountKeypadPanel(
+                    state = keypad,
+                    palette = AmountKeypadPalette.forTheme(state.themeRaw),
+                    onDigits = onKeypadDigits,
+                    onBackspace = onKeypadBackspace,
+                    onClear = onKeypadClear,
+                    onConfirm = onKeypadConfirm,
+                    onClose = onKeypadClose,
                 )
             }
         }
@@ -244,27 +260,27 @@ private fun MethodTabs() {
     }
 }
 
+/**
+ * فیلد مبلغ فقط-خواندنی (`readonly`، `inputmode=none` در 214): لمس آن صفحه‌کلید مبلغ را باز می‌کند و صفحه‌کلید سیستم
+ * هرگز باز نمی‌شود.
+ */
 @Composable
-private fun AmountInput(value: String, onChange: (String) -> Unit, size: Float, weight: FontWeight, modifier: Modifier) {
-    BasicTextField(
-        value = value,
-        onValueChange = onChange,
-        singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        textStyle = webStyle(size, AddTransactionColors.Title, weight, lineHeight = size * 1.2f, align = TextAlign.Center).copy(textDirection = TextDirection.Ltr),
-        cursorBrush = SolidColor(AddTransactionColors.Title),
-        modifier = modifier,
-        decorationBox = { inner ->
-            Box(Modifier.fillMaxSize().background(AddTransactionColors.InputBg), contentAlignment = Alignment.Center) {
-                if (value.isEmpty()) Text("۰", style = webStyle(size, AddTransactionColors.Title, weight, lineHeight = size * 1.2f, align = TextAlign.Center))
-                inner()
-            }
-        },
-    )
+private fun AmountInput(value: String, onTap: () -> Unit, size: Float, weight: FontWeight, modifier: Modifier) {
+    Box(
+        modifier.background(AddTransactionColors.InputBg).clickable(onClick = onTap),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            value.ifEmpty { "۰" },
+            style = webStyle(size, AddTransactionColors.Title, weight, lineHeight = size * 1.2f, align = TextAlign.Center)
+                .copy(textDirection = if (value.isEmpty()) TextDirection.Rtl else TextDirection.Ltr),
+            maxLines = 1,
+        )
+    }
 }
 
 @Composable
-private fun AmountPanel(state: AddTransactionUiState, onAmount: (String) -> Unit) {
+private fun AmountPanel(state: AddTransactionUiState, onTap: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(12.25.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -274,7 +290,7 @@ private fun AmountPanel(state: AddTransactionUiState, onAmount: (String) -> Unit
             WebText("مبلغ تراکنش", 11.25f, AddTransactionColors.Muted, FontWeight.Bold, lineHeight = 15f)
         }
         Row(Modifier.padding(top = 3.75.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
-            AmountInput(state.amountText, onAmount, 14f, FontWeight.Black, Modifier.weight(1f).height(20.5.dp))
+            AmountInput(state.amountText, onTap, 14f, FontWeight.Black, Modifier.weight(1f).height(20.5.dp))
             WebText(state.currency, 11.25f, AddTransactionColors.Muted, FontWeight.Bold, lineHeight = 15f)
         }
     }
@@ -364,7 +380,7 @@ private fun Toggle(on: Boolean, onToggle: () -> Unit) {
 }
 
 @Composable
-private fun FeePanel(state: AddTransactionUiState, onToggleFee: () -> Unit, onFee: (String) -> Unit) {
+private fun FeePanel(state: AddTransactionUiState, onToggleFee: () -> Unit, onTapFee: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(12.25.dp),
         verticalArrangement = Arrangement.spacedBy(9.375.dp),
@@ -381,7 +397,7 @@ private fun FeePanel(state: AddTransactionUiState, onToggleFee: () -> Unit, onFe
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
                 WebText("مبلغ کارمزد", 11.25f, AddTransactionColors.Muted, FontWeight.Medium, lineHeight = 15f)
                 AmountInput(
-                    state.feeText, onFee, 12f, FontWeight.Bold,
+                    state.feeText, onTapFee, 12f, FontWeight.Bold,
                     Modifier.weight(1f).height(33.dp).panel(AddTransactionColors.InputBg, AddTransactionColors.InputBorder, 11.25.dp),
                 )
                 WebText(state.currency, 11.25f, AddTransactionColors.Muted, FontWeight.Bold, lineHeight = 15f)

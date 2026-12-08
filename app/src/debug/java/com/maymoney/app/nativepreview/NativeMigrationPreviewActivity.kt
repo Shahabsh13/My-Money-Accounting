@@ -124,6 +124,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 BackHandler { openHome() }
                 // ۵ه-۱: Back اول انتخابگر حساب را می‌بندد (مثل اولویت Back در WebView).
                 BackHandler(enabled = addState.picker != 0) { addViewModel.openPicker(0) }
+                // ۵ه-۳: Back اگر صفحه‌کلید مبلغ باز است فقط آن را می‌بندد (`__hesabnoCloseAmountKeyboard`).
+                BackHandler(enabled = addState.keypad != null) { addViewModel.keypadClose() }
                 LaunchedEffect(addState.saved) { if (addState.saved) openHome() }
                 AddTransactionScreen(
                     state = addState,
@@ -140,6 +142,12 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onToggleFee = addViewModel::toggleFee,
                     onFee = addViewModel::setFee,
                     onSubmit = addViewModel::submit,
+                    onOpenKeypad = addViewModel::openKeypad,
+                    onKeypadDigits = addViewModel::keypadDigits,
+                    onKeypadBackspace = addViewModel::keypadBackspace,
+                    onKeypadClear = addViewModel::keypadClear,
+                    onKeypadConfirm = addViewModel::keypadConfirm,
+                    onKeypadClose = addViewModel::keypadClose,
                 )
             } else if (screen == SCREEN_TRANSACTIONS) {
                 val transactionsState by transactionsViewModel.state.collectAsState()

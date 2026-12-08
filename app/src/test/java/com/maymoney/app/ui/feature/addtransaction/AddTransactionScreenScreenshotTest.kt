@@ -71,4 +71,41 @@ class AddTransactionScreenScreenshotTest {
         compose.onNodeWithText("ثبت سند هزینه").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(listOf("picker1", "submit"), events)
     }
+
+    /** ۵ه-۳: صفحه‌کلید مبلغ (چیدمان 225/235) با پیش‌نویس «۱٬۲۳۴٬۵۶۷» (`kp-typed-dark` مرجع WebView). */
+    @Test
+    fun amountKeypadMatchesTheWebViewReference() {
+        val events = mutableListOf<String>()
+        val state = AddTransactionUiState(
+            documentBadge = "سند #۱",
+            dateRaw = "1405/09/18",
+            dateLabel = "(امروز) چهارشنبه ۱۸ آذر ۱۴۰۵",
+            keypad = AmountKeypadUiState(1, "۱٬۲۳۴٬۵۶۷", "ریال"),
+        )
+        compose.setContent {
+            AddTransactionScreen(
+                state = state,
+                onSubmit = { events += "submit" },
+                onKeypadDigits = { events += "d$it" },
+                onKeypadBackspace = { events += "back" },
+                onKeypadClear = { events += "clear" },
+                onKeypadConfirm = { events += "ok" },
+                onKeypadClose = { events += "close" },
+            )
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("۱٬۲۳۴٬۵۶۷").assertExists()
+        val root = compose.activity.window.decorView.rootView
+        val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+        compose.runOnUiThread { root.draw(Canvas(bitmap)) }
+        val dir = File(System.getProperty("user.dir"), "build/home-screenshots").apply { mkdirs() }
+        File(dir, "add-keypad-dark.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        compose.onNodeWithText("۷").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("۰۰۰").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("⌫").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("C").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("تأیید").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("×").performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(listOf("d7", "d000", "back", "clear", "ok", "close"), events)
+    }
 }

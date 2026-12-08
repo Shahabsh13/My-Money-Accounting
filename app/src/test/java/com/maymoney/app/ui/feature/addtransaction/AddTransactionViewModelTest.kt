@@ -189,4 +189,46 @@ class AddTransactionViewModelTest {
         assertEquals("حقوق آذر", writer.written.single().title)
         assertEquals(1_200_000L, writer.written.single().amount)
     }
+
+    /** ۵ه-۳: صفحه‌کلید مبلغ با باز شدن فرم باز است؛ پیش‌نویس فقط با «تأیید» در فیلد می‌نشیند. */
+    @Test
+    fun amountKeypadCommitsTheDraftOnlyOnConfirm() {
+        val vm = viewModel()
+        vm.open("expense")
+        assertEquals(AmountKeypadUiState(1, "۰", "ریال"), vm.state.value.keypad)
+        listOf("1", "2", "000").forEach(vm::keypadDigits)
+        assertEquals("۱۲٬۰۰۰", vm.state.value.keypad!!.display)
+        assertEquals("", vm.state.value.amountText)
+        vm.keypadBackspace()
+        assertEquals("۱٬۲۰۰", vm.state.value.keypad!!.display)
+        // بستن پیش‌نویس را دور می‌ریزد.
+        vm.keypadClose()
+        assertEquals(null, vm.state.value.keypad)
+        assertEquals("", vm.state.value.amountText)
+        vm.openKeypad(1)
+        listOf("2", "5", "0", "000").forEach(vm::keypadDigits)
+        vm.keypadConfirm()
+        assertEquals(null, vm.state.value.keypad)
+        assertEquals("۲۵۰،۰۰۰", vm.state.value.amountText)
+        // باز کردن دوباره از مقدار فیلد شروع می‌کند؛ C پاک می‌کند ولی فیلد تا تأیید عوض نمی‌شود.
+        vm.openKeypad(1)
+        assertEquals("۲۵۰٬۰۰۰", vm.state.value.keypad!!.display)
+        vm.keypadClear()
+        assertEquals("۰", vm.state.value.keypad!!.display)
+        assertEquals("۲۵۰،۰۰۰", vm.state.value.amountText)
+        // کارمزد: همان صفحه‌کلید برای فیلد دوم.
+        vm.toggleFee()
+        vm.openKeypad(2)
+        assertEquals(2, vm.state.value.keypad!!.field)
+        vm.keypadDigits("5")
+        vm.keypadConfirm()
+        assertEquals("۵", vm.state.value.feeText)
+        assertEquals("۲۵۰،۰۰۰", vm.state.value.amountText)
+        // باز شدن انتخابگر حساب صفحه‌کلید را می‌بندد.
+        vm.openKeypad(1)
+        vm.openPicker(1)
+        assertEquals(null, vm.state.value.keypad)
+        assertEquals(0, stored.writes)
+        assertTrue(writer.written.isEmpty())
+    }
 }
