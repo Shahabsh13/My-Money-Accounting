@@ -29,6 +29,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,6 +75,19 @@ fun AccountPickerSheet(
     onToggle: (Int) -> Unit,
     onChoose: (Int) -> Unit,
     onDismiss: () -> Unit,
+    palette: AccountPickerPalette = AccountPickerPalette.Dark,
+) {
+    CompositionLocalProvider(LocalAccountPickerPalette provides palette) { PickerContent(state, onTab, onSearch, onToggle, onChoose, onDismiss) }
+}
+
+@Composable
+private fun PickerContent(
+    state: AccountPickerUiState,
+    onTab: (String) -> Unit,
+    onSearch: (String) -> Unit,
+    onToggle: (Int) -> Unit,
+    onChoose: (Int) -> Unit,
+    onDismiss: () -> Unit,
 ) {
     Column(
         Modifier
@@ -84,8 +98,8 @@ fun AccountPickerSheet(
     ) {
         PickerHeader(state.title, onDismiss)
         PickerFilters(state, onTab, onSearch)
-        Box(Modifier.fillMaxWidth().height(28.8.dp).background(AccountPickerColors.Panel)) {
-            WebText(state.countText, 11f, AccountPickerColors.Muted, lineHeight = 16.5f, modifier = Modifier.align(Alignment.CenterStart).padding(horizontal = 15.dp))
+        Box(Modifier.fillMaxWidth().height(28.8.dp).background(AccountPickerColors.CountBg)) {
+            WebText(state.countText, 11f, AccountPickerColors.CountText, AccountPickerColors.PlainWeight, lineHeight = 16.5f, modifier = Modifier.align(Alignment.CenterStart).padding(horizontal = 15.dp))
             Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(1.dp).background(AccountPickerColors.Divider))
         }
         Column(
@@ -147,12 +161,12 @@ private fun PickerHeader(title: String, onDismiss: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(11.25.dp),
         ) {
             Box(
-                Modifier.size(36.dp).clip(RoundedCornerShape(11.25.dp)).background(AccountPickerColors.Button).clickable(onClick = onDismiss),
+                Modifier.size(36.dp).clip(RoundedCornerShape(11.25.dp)).background(AccountPickerColors.HeaderButton).clickable(onClick = onDismiss),
                 contentAlignment = Alignment.Center,
             ) { LucideIcon(Lucide.ArrowRight, 21.dp, AccountPickerColors.Muted) }
             WebText(title, 15f, AccountPickerColors.Title, FontWeight.Black, lineHeight = 22.5f, modifier = Modifier.weight(1f), overflow = TextOverflow.Ellipsis)
             Box(
-                Modifier.size(34.dp).clip(RoundedCornerShape(11.25.dp)).background(AccountPickerColors.Button).clickable(onClick = onDismiss),
+                Modifier.size(34.dp).clip(RoundedCornerShape(11.25.dp)).background(AccountPickerColors.HeaderButton).clickable(onClick = onDismiss),
                 contentAlignment = Alignment.Center,
             ) { LucideIcon(Lucide.X, 19.dp, AccountPickerColors.Muted) }
         }
@@ -179,42 +193,43 @@ private fun PickerFilters(state: AccountPickerUiState, onTab: (String) -> Unit, 
 @Composable
 private fun GroupTab(tab: PickerTabUi, onClick: () -> Unit) {
     val shape = RoundedCornerShape(11.25.dp)
-    val color = if (tab.active) AccountPickerColors.Stone950 else AccountPickerColors.Muted
+    val iconColor = if (tab.active) AccountPickerColors.TabActiveText else AccountPickerColors.TabIcon
+    val labelColor = if (tab.active) AccountPickerColors.TabActiveText else AccountPickerColors.TabLabel
     Row(
         Modifier
             .height(28.3.dp)
             .clip(shape)
-            .background(if (tab.active) AccountPickerColors.Emerald500 else AccountPickerColors.Button)
-            .then(if (tab.active) Modifier else Modifier.border(1.dp, AccountPickerColors.Border, shape))
+            .background(if (tab.active) AccountPickerColors.TabActiveBg else AccountPickerColors.TabBg)
+            .then(if (tab.active) Modifier else Modifier.border(1.dp, AccountPickerColors.TabBorder, shape))
             .clickable(onClick = onClick)
             .padding(horizontal = if (tab.active) 11.25.dp else 12.25.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.625.dp),
     ) {
-        LucideIcon(iconOf(tab.iconName), 15.dp, color)
-        WebText(tab.label, 11.25f, color, FontWeight.Bold, lineHeight = 15f)
+        LucideIcon(iconOf(tab.iconName), 15.dp, iconColor)
+        WebText(tab.label, 11.25f, labelColor, AccountPickerColors.LabelWeight, lineHeight = 15f)
     }
 }
 
 @Composable
 private fun SearchField(query: String, onSearch: (String) -> Unit) {
-    val textStyle = style(12f, AccountPickerColors.Title, lineHeight = 16f)
+    val textStyle = style(12f, AccountPickerColors.SearchText, lineHeight = 16f)
     BasicTextField(
         value = query,
         onValueChange = onSearch,
         singleLine = true,
         textStyle = textStyle,
-        cursorBrush = SolidColor(AccountPickerColors.Title),
+        cursorBrush = SolidColor(AccountPickerColors.SearchText),
         modifier = Modifier.fillMaxWidth(),
         decorationBox = { inner ->
             val shape = RoundedCornerShape(11.25.dp)
             Box(
-                Modifier.fillMaxWidth().height(33.dp).clip(shape).background(AccountPickerColors.SearchBg).border(1.dp, AccountPickerColors.Border, shape),
+                Modifier.fillMaxWidth().height(33.dp).clip(shape).background(AccountPickerColors.SearchBg).border(1.dp, AccountPickerColors.SearchBorder, shape),
                 contentAlignment = Alignment.CenterStart,
             ) {
                 LucideIcon(Lucide.Search, 16.dp, AccountPickerColors.Muted, modifier = Modifier.align(Alignment.CenterStart).padding(start = 11.25.dp))
                 Box(Modifier.fillMaxWidth().padding(start = 33.75.dp, end = 30.dp)) {
-                    if (query.isEmpty()) Text("جستجو", style = textStyle.copy(color = AccountPickerColors.Faint), maxLines = 1)
+                    if (query.isEmpty()) Text("جستجو", style = textStyle.copy(color = AccountPickerColors.Placeholder), maxLines = 1)
                     inner()
                 }
                 if (query.isNotEmpty()) {
@@ -236,13 +251,13 @@ private fun Emoji(text: String, size: Float, color: Color = AccountPickerColors.
 private fun PinnedSection(state: AccountPickerUiState, onChoose: (Int) -> Unit) {
     val shape = RoundedCornerShape(15.dp)
     Column(
-        Modifier.fillMaxWidth().clip(shape).background(AccountPickerColors.PinnedBox).border(1.dp, AccountPickerColors.Divider, shape).padding(7.5.dp),
+        Modifier.fillMaxWidth().clip(shape).background(AccountPickerColors.PinnedBox).border(1.dp, AccountPickerColors.PinnedBorder, shape).padding(7.5.dp),
         verticalArrangement = Arrangement.spacedBy(5.625.dp),
     ) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 3.75.dp), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
-                LucideIcon(Lucide.Pin, 11.dp, AccountPickerColors.Emerald400)
-                WebText("سنجاق‌شده‌ها (دسترسی سریع)", 10.5f, AccountPickerColors.Emerald400, FontWeight.Bold, lineHeight = 15.75f)
+                LucideIcon(Lucide.Pin, 11.dp, AccountPickerColors.PinnedIcon)
+                WebText("سنجاق‌شده‌ها (دسترسی سریع)", 10.5f, AccountPickerColors.PinnedLabel, FontWeight.Bold, lineHeight = 15.75f)
             }
             WebText(state.pinnedCountText, 9.5f, AccountPickerColors.Muted, lineHeight = 14.25f)
         }
@@ -252,13 +267,13 @@ private fun PinnedSection(state: AccountPickerUiState, onChoose: (Int) -> Unit) 
         ) {
             state.pinned.forEach { item ->
                 val chipShape = RoundedCornerShape(11.25.dp)
-                val text = if (item.selected) AccountPickerColors.Emerald300 else AccountPickerColors.ChildName
+                val text = if (item.selected) AccountPickerColors.ChipSelectedText else AccountPickerColors.ChipText
                 Row(
                     Modifier
                         .height(32.dp)
                         .clip(chipShape)
-                        .background(if (item.selected) AccountPickerColors.Emerald500.copy(alpha = 0.2f) else AccountPickerColors.Card)
-                        .border(1.dp, if (item.selected) AccountPickerColors.Emerald400 else AccountPickerColors.Border, chipShape)
+                        .background(if (item.selected) AccountPickerColors.ChipSelectedBg else AccountPickerColors.Card)
+                        .border(1.dp, if (item.selected) AccountPickerColors.ChipSelectedBorder else AccountPickerColors.ChipBorder, chipShape)
                         .clickable { onChoose(item.key) }
                         .padding(horizontal = 9.375.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -267,7 +282,7 @@ private fun PinnedSection(state: AccountPickerUiState, onChoose: (Int) -> Unit) 
                     if (item.bankBackground != null) PickerBankLogo(item, 16.dp) else Emoji(item.picture, 13.125f, text)
                     WebText(item.name, 11.25f, text, FontWeight.Bold, lineHeight = 14.0625f, modifier = Modifier.widthIn(max = 110.dp), overflow = TextOverflow.Ellipsis)
                     // برداشتن سنجاق هنوز بومی نیست (فقط ظاهر).
-                    Box(Modifier.padding(1.875.dp)) { LucideIcon(Lucide.PinOff, 10.dp, AccountPickerColors.Faint) }
+                    Box(Modifier.padding(1.875.dp)) { LucideIcon(Lucide.PinOff, 10.dp, AccountPickerColors.Chevron) }
                 }
             }
         }
@@ -296,7 +311,7 @@ private fun FlatList(state: AccountPickerUiState, onChoose: (Int) -> Unit) {
 @Composable
 private fun EmptyText(text: String) {
     Box(Modifier.fillMaxWidth().padding(vertical = 45.dp), contentAlignment = Alignment.Center) {
-        WebText(text, 11.25f, AccountPickerColors.Faint, lineHeight = 15f)
+        WebText(text, 11.25f, AccountPickerColors.FaintText, lineHeight = 15f)
     }
 }
 
@@ -307,13 +322,13 @@ private fun AddButton(label: String) {
             .fillMaxWidth()
             .height(48.3.dp)
             .clip(RoundedCornerShape(15.dp))
-            .background(AccountPickerColors.Card)
-            .dashedBorder(AccountPickerColors.Border, 15.dp),
+            .background(AccountPickerColors.AddButtonBg)
+            .dashedBorder(AccountPickerColors.AddButtonBorder, 15.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
     ) {
-        LucideIcon(Lucide.Plus, 18.dp, AccountPickerColors.Emerald400)
-        WebText(label, 11.25f, AccountPickerColors.Soft, FontWeight.Bold, lineHeight = 15f)
+        LucideIcon(Lucide.Plus, 18.dp, AccountPickerColors.Accent)
+        WebText(label, 11.25f, AccountPickerColors.AddButtonLabel, AccountPickerColors.LabelWeight, lineHeight = 15f)
     }
 }
 
@@ -335,15 +350,15 @@ private fun TrailingIcons(item: PickerItemUi, pinSize: Dp, pinPadding: Dp, chevr
         Box(
             Modifier
                 .clip(RoundedCornerShape(7.5.dp))
-                .then(if (item.pinned) Modifier.background(AccountPickerColors.Emerald500.copy(alpha = 0.1f)) else Modifier)
+                .then(if (item.pinned) Modifier.background(AccountPickerColors.PinActiveBg) else Modifier)
                 .padding(pinPadding),
-        ) { LucideIcon(if (item.pinned) Lucide.PinOff else Lucide.Pin, pinSize, if (item.pinned) AccountPickerColors.Emerald400 else AccountPickerColors.Muted) }
+        ) { LucideIcon(if (item.pinned) Lucide.PinOff else Lucide.Pin, pinSize, if (item.pinned) AccountPickerColors.PinActiveIcon else AccountPickerColors.Muted) }
         if (item.selected) {
-            Box(Modifier.size(check).clip(CircleShape).background(AccountPickerColors.Emerald500), contentAlignment = Alignment.Center) {
-                LucideIcon(Lucide.Check, checkIcon, AccountPickerColors.Stone950, strokeWidth = 3f)
+            Box(Modifier.size(check).clip(CircleShape).background(AccountPickerColors.CheckBg), contentAlignment = Alignment.Center) {
+                LucideIcon(Lucide.Check, checkIcon, AccountPickerColors.CheckIcon, strokeWidth = 3f)
             }
         } else {
-            LucideIcon(Lucide.ChevronLeft, chevron, AccountPickerColors.Faint)
+            LucideIcon(Lucide.ChevronLeft, chevron, AccountPickerColors.Chevron)
         }
     }
 }
@@ -356,7 +371,7 @@ private fun FlatRow(item: PickerItemUi, onChoose: (Int) -> Unit) {
             .fillMaxWidth()
             .clip(shape)
             .background(AccountPickerColors.FlatCard)
-            .border(1.dp, AccountPickerColors.Border, shape)
+            .border(1.dp, AccountPickerColors.CardBorder, shape)
             .clickable { onChoose(item.key) }
             .padding(12.25.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -364,9 +379,9 @@ private fun FlatRow(item: PickerItemUi, onChoose: (Int) -> Unit) {
     ) {
         PictureBox(item)
         Column(Modifier.weight(1f)) {
-            WebText(item.name, 11.25f, if (item.selected) AccountPickerColors.Emerald300 else AccountPickerColors.Title, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
+            WebText(item.name, 11.25f, if (item.selected) AccountPickerColors.SelectedName else AccountPickerColors.Title, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
             item.description?.let {
-                WebText(it, 10f, AccountPickerColors.Faint, lineHeight = 15f, modifier = Modifier.padding(top = 1.875.dp), overflow = TextOverflow.Ellipsis)
+                WebText(it, 10f, AccountPickerColors.FaintText, lineHeight = 15f, modifier = Modifier.padding(top = 1.875.dp), overflow = TextOverflow.Ellipsis)
             }
         }
         TrailingIcons(item, 15.dp, 5.625.dp, 16.dp, 22.5.dp, 14.dp)
@@ -377,7 +392,7 @@ private fun FlatRow(item: PickerItemUi, onChoose: (Int) -> Unit) {
 private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose: (Int) -> Unit) {
     val shape = RoundedCornerShape(15.dp)
     val item = parent.item
-    Column(Modifier.fillMaxWidth().clip(shape).background(AccountPickerColors.Card).border(1.dp, AccountPickerColors.Border, shape)) {
+    Column(Modifier.fillMaxWidth().clip(shape).background(AccountPickerColors.Card).border(1.dp, AccountPickerColors.CardBorder, shape)) {
         Row(
             Modifier.fillMaxWidth().clickable { onToggle(item.key) }.padding(12.25.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -386,7 +401,7 @@ private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose
             if (parent.childCount > 0) {
                 Box(Modifier.padding(3.75.dp)) {
                     LucideIcon(
-                        Lucide.ChevronDown, 18.dp, if (parent.expanded) AccountPickerColors.Emerald400 else AccountPickerColors.Muted,
+                        Lucide.ChevronDown, 18.dp, if (parent.expanded) AccountPickerColors.Accent else AccountPickerColors.Muted,
                         modifier = Modifier.rotate(if (parent.expanded) 180f else 0f),
                     )
                 }
@@ -395,7 +410,7 @@ private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose
             }
             PictureBox(item)
             Column(Modifier.weight(1f)) {
-                WebText(item.name, 11.25f, if (item.selected) AccountPickerColors.Emerald300 else AccountPickerColors.Title, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
+                WebText(item.name, 11.25f, if (item.selected) AccountPickerColors.SelectedParentName else AccountPickerColors.Title, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
                 Row(Modifier.padding(top = 1.875.dp)) {
                     if (parent.childCount > 0) {
                         WebText("تفصیلی " + com.maymoney.app.core.format.Numbers.toPersianDigits(parent.childCount.toString()), 10f, AccountPickerColors.Muted, lineHeight = 15f)
@@ -416,7 +431,7 @@ private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose
                     parent.children.forEach { child -> ChildRow(child, onChoose) }
                     if (parent.searching && parent.children.isEmpty()) {
                         Box(Modifier.fillMaxWidth().padding(vertical = 9.375.dp, horizontal = 15.dp), contentAlignment = Alignment.Center) {
-                            WebText("زیرمجموعه‌ای مطابق جستجو در این دسته یافت نشد.", 11f, AccountPickerColors.Faint, lineHeight = 16.5f)
+                            WebText("زیرمجموعه‌ای مطابق جستجو در این دسته یافت نشد.", 11f, AccountPickerColors.FaintText, lineHeight = 16.5f)
                         }
                     }
                     AddChildButton(item.name)
@@ -430,22 +445,22 @@ private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose
 private fun NoChildrenNote() {
     val shape = RoundedCornerShape(11.25.dp)
     Column(
-        Modifier.fillMaxWidth().padding(vertical = 3.75.dp).clip(shape).background(AccountPickerColors.ChildArea).border(1.dp, AccountPickerColors.Divider, shape).padding(12.25.dp),
+        Modifier.fillMaxWidth().padding(vertical = 3.75.dp).clip(shape).background(AccountPickerColors.EmptyParentBg).border(1.dp, AccountPickerColors.EmptyParentBorder, shape).padding(12.25.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(5.625.dp),
     ) {
         Text(
             "این سرگروه هنوز حساب تفصیلی ندارد. برای ثبت سند، لطفاً ابتدا یک حساب تفصیلی برای آن ایجاد کنید.",
-            style = style(11f, AccountPickerColors.Muted, lineHeight = 16.5f, align = TextAlign.Center),
+            style = style(11f, AccountPickerColors.EmptyParentText, AccountPickerColors.PlainWeight, lineHeight = 16.5f, align = TextAlign.Center),
         )
         // ساخت حساب تفصیلی هنوز بومی نیست (فقط ظاهر).
         Row(
-            Modifier.clip(RoundedCornerShape(11.25.dp)).background(AccountPickerColors.Emerald500.copy(alpha = 0.2f)).padding(horizontal = 11.25.dp, vertical = 5.625.dp),
+            Modifier.clip(RoundedCornerShape(11.25.dp)).background(AccountPickerColors.FirstChildBg).padding(horizontal = 11.25.dp, vertical = 5.625.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(3.75.dp),
         ) {
-            LucideIcon(Lucide.Plus, 13.dp, AccountPickerColors.Emerald300)
-            WebText("+ ایجاد اولین حساب تفصیلی", 11.25f, AccountPickerColors.Emerald300, FontWeight.Bold, lineHeight = 15f)
+            LucideIcon(Lucide.Plus, 13.dp, AccountPickerColors.FirstChildText)
+            WebText("+ ایجاد اولین حساب تفصیلی", 11.25f, AccountPickerColors.FirstChildText, AccountPickerColors.LabelWeight, lineHeight = 15f)
         }
     }
 }
@@ -459,13 +474,13 @@ private fun AddChildButton(parentName: String) {
             .fillMaxWidth()
             .height(38.8.dp)
             .clip(shape)
-            .background(AccountPickerColors.Emerald500.copy(alpha = 0.05f))
-            .dashedBorder(AccountPickerColors.Emerald500.copy(alpha = 0.4f), 11.25.dp),
+            .background(AccountPickerColors.AddChildBg)
+            .dashedBorder(AccountPickerColors.AddChildBorder, 11.25.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
     ) {
-        LucideIcon(Lucide.Plus, 16.dp, AccountPickerColors.Emerald400)
-        WebText("افزودن زیرمجموعه جدید به «$parentName» +", 11.25f, AccountPickerColors.Emerald400, FontWeight.Bold, lineHeight = 15f)
+        LucideIcon(Lucide.Plus, 16.dp, AccountPickerColors.Accent)
+        WebText("افزودن زیرمجموعه جدید به «$parentName» +", 11.25f, AccountPickerColors.AddChildLabel, AccountPickerColors.LabelWeight, lineHeight = 15f)
     }
 }
 
@@ -477,7 +492,7 @@ private fun ChildRow(item: PickerItemUi, onChoose: (Int) -> Unit) {
             .fillMaxWidth()
             .clip(shape)
             .background(AccountPickerColors.Card)
-            .then(if (item.selected) Modifier.border(1.dp, AccountPickerColors.Border, shape) else Modifier)
+            .then(if (item.selected) Modifier.border(1.dp, AccountPickerColors.ChildSelectedBorder, shape) else Modifier)
             .clickable { onChoose(item.key) }
             .padding(horizontal = if (item.selected) 12.25.dp else 11.25.dp, vertical = if (item.selected) 8.5.dp else 7.5.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -491,22 +506,23 @@ private fun ChildRow(item: PickerItemUi, onChoose: (Int) -> Unit) {
             }
         }
         Column(Modifier.weight(1f)) {
-            WebText(item.name, 11.25f, if (item.selected) AccountPickerColors.Emerald300 else AccountPickerColors.ChildName, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
+            WebText(item.name, 11.25f, if (item.selected) AccountPickerColors.SelectedName else AccountPickerColors.ChildName, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
             item.description?.let {
-                WebText(it, 10f, AccountPickerColors.Faint, lineHeight = 15f, modifier = Modifier.padding(top = 1.875.dp), overflow = TextOverflow.Ellipsis)
+                WebText(it, 10f, AccountPickerColors.FaintText, lineHeight = 15f, modifier = Modifier.padding(top = 1.875.dp), overflow = TextOverflow.Ellipsis)
             }
         }
         TrailingIcons(item, 14.dp, 5.625.dp, 14.dp, 18.75.dp, 12.dp)
     }
 }
 
-/** لوگوی `Pa` (گوشهٔ ۱۵، حاشیهٔ stone-200/20): تصویر رسمی روی رنگ بانک یا آیکون پیش‌فرض. */
+/** لوگوی `Pa` (گوشهٔ ۱۵، حاشیهٔ `border-stone-200/20` که CSS اپ آن را به رنگ حاشیهٔ تم می‌برد): تصویر رسمی روی رنگ بانک یا آیکون پیش‌فرض. */
 @Composable
 private fun PickerBankLogo(item: PickerItemUi, size: Dp) {
     val shape = RoundedCornerShape(15.dp)
     val bitmap = remember(item.bankLogo) {
         item.bankLogo?.let { bytes -> BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap() }
     }
+    val iconColor = AccountPickerColors.BankDefaultIcon
     Box(
         Modifier.size(size).clip(shape).background(Color(item.bankBackground ?: 0xFFF1F5F9)).border(1.dp, AccountPickerColors.BankLogoBorder, shape),
         contentAlignment = Alignment.Center,
@@ -517,7 +533,7 @@ private fun PickerBankLogo(item: PickerItemUi, size: Dp) {
             val path = remember { PathParser().parsePathString(DEFAULT_BANK_ICON).toPath() }
             Canvas(Modifier.fillMaxSize().padding(3.75.dp)) {
                 val factor = this.size.minDimension / 48f
-                scale(factor, factor, pivot = Offset.Zero) { drawPath(path, AccountPickerColors.BankDefaultIcon) }
+                scale(factor, factor, pivot = Offset.Zero) { drawPath(path, iconColor) }
             }
         }
     }

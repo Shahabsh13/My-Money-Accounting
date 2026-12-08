@@ -122,6 +122,7 @@ fun AddTransactionScreen(
                     onToggle = onPickerToggle,
                     onChoose = onChoose,
                     onDismiss = { onOpenPicker(0) },
+                    palette = AccountPickerPalette.forTheme(state.themeRaw),
                 )
             }
             state.keypad?.let { keypad ->

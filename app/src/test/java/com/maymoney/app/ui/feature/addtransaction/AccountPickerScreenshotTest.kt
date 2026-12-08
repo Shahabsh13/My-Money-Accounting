@@ -31,9 +31,7 @@ class AccountPickerScreenshotTest {
     private fun item(key: Int, name: String, picture: String, selected: Boolean = false, pinned: Boolean = false) =
         PickerItemUi(key, name, picture, null, selected, pinned)
 
-    @Test
-    fun treePickerMatchesTheWebViewReference() {
-        val events = mutableListOf<String>()
+    private fun referenceState(): AccountPickerUiState {
         val fruit = item(3, "میوه و سبزیجات", "🍏", selected = true, pinned = true)
         val children = listOf(
             item(2, "خرید روزانه و سوپرمارکت", "🛒"), fruit, item(4, "گوشت و پروتئین", "🥩"), item(5, "نان و شیرینی", "🥐"),
@@ -60,6 +58,28 @@ class AccountPickerScreenshotTest {
             flat = emptyList(),
             groupLabel = "هزینه‌ها",
         )
+        return picker
+    }
+
+    private fun capture(name: String): Bitmap {
+        val root = compose.activity.window.decorView.rootView
+        val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+        compose.runOnUiThread { root.draw(Canvas(bitmap)) }
+        val dir = File(System.getProperty("user.dir"), "build/home-screenshots").apply { mkdirs() }
+        File(dir, name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        return bitmap
+    }
+
+    private fun assertPixel(bitmap: Bitmap, xDp: Int, yDp: Int, expected: Long) {
+        val density = compose.activity.resources.displayMetrics.density
+        val pixel = bitmap.getPixel((xDp * density).toInt(), (yDp * density).toInt())
+        assertTrue(Integer.toHexString(pixel), listOf(16, 8, 0).all { s -> kotlin.math.abs(((pixel shr s) and 0xFF) - ((expected.toInt() shr s) and 0xFF)) <= 2 })
+    }
+
+    @Test
+    fun treePickerMatchesTheWebViewReference() {
+        val events = mutableListOf<String>()
+        val picker = referenceState()
         compose.setContent {
             AccountPickerSheet(
                 state = picker,
@@ -77,19 +97,45 @@ class AccountPickerScreenshotTest {
         compose.onNodeWithText("تفصیلی ۶").assertExists()
         compose.onNodeWithText("(فاقد حساب تفصیلی)").assertExists()
         compose.onNodeWithText("افزودن زیرمجموعه جدید به «اغذیه» +").assertExists()
-        val root = compose.activity.window.decorView.rootView
-        val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
-        compose.runOnUiThread { root.draw(Canvas(bitmap)) }
-        val dir = File(System.getProperty("user.dir"), "build/home-screenshots").apply { mkdirs() }
-        File(dir, "add-picker-dark.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        val bitmap = capture("add-picker-dark.png")
         // زمینهٔ انتخابگر (#181B20) در حاشیهٔ راست سربرگ.
-        val density = compose.activity.resources.displayMetrics.density
-        val pixel = bitmap.getPixel((390 * density).toInt(), (5 * density).toInt())
-        assertTrue(Integer.toHexString(pixel), listOf(16, 8, 0).all { s -> kotlin.math.abs(((pixel shr s) and 0xFF) - ((0xFF181B20.toInt() shr s) and 0xFF)) <= 2 })
+        assertPixel(bitmap, 390, 5, 0xFF181B20)
 
         compose.onNodeWithText("اشخاص").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("مسکن").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("گوشت و پروتئین").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(listOf("tab:person", "toggle:8", "choose:4"), events)
+    }
+
+    /**
+     * ۵ه-۳د: همان وضعیت در تم روشن (`pk-selected-light`)؛ تصویر `add-picker-light.png`. زمینهٔ سربرگ `#EEF3F6`، نوار
+     * شمارنده `#F1F5F9` و زبانهٔ فعال `#2B8A73` مثل WebView روشن؛ رفتار لمس‌ها مثل تم تیره.
+     */
+    @Test
+    fun treePickerLightMatchesTheWebViewReference() {
+        val events = mutableListOf<String>()
+        val picker = referenceState()
+        compose.setContent {
+            AccountPickerSheet(
+                state = picker,
+                onTab = { events += "tab:$it" },
+                onSearch = { events += "search:$it" },
+                onToggle = { events += "toggle:$it" },
+                onChoose = { events += "choose:$it" },
+                onDismiss = { events += "close" },
+                palette = AccountPickerPalette.forTheme("light"),
+            )
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("پرداخت به:").assertExists()
+        compose.onNodeWithText("(فاقد حساب تفصیلی)").assertExists()
+        compose.onNodeWithText("+ ایجاد اولین حساب تفصیلی").assertExists()
+        val bitmap = capture("add-picker-light.png")
+        assertPixel(bitmap, 390, 5, 0xFFEEF3F6)
+
+        compose.onNodeWithText("دارایی‌ها").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("اغذیه").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("نان و شیرینی").performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(listOf("tab:asset", "toggle:1", "choose:5"), events)
     }
 }
