@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.maymoney.app.domain.model.TransactionTemplate
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 
@@ -40,7 +41,7 @@ import com.maymoney.app.ui.components.LucideIcon
  * ابعاد از computed صفحهٔ WebView در ۳۹۳dp. سایهٔ مربع آیکون (`shadow-md`) رسم نمی‌شود.
  */
 @Composable
-internal fun ShortcutsWidget(items: List<ShortcutUi>, onAction: (HomeAction) -> Unit) {
+internal fun ShortcutsWidget(items: List<ShortcutUi>, onAction: (HomeAction) -> Unit, onShortcut: (TransactionTemplate) -> Unit = {}) {
     WidgetCard(
         title = "میانبرهای سریع",
         icon = Lucide.Zap,
@@ -64,17 +65,10 @@ internal fun ShortcutsWidget(items: List<ShortcutUi>, onAction: (HomeAction) -> 
                     .padding(top = 1.875.dp, bottom = 3.75.dp),
                 horizontalArrangement = Arrangement.spacedBy(7.5.dp),
             ) {
-                // `fe(xt)`: فرم ثبت با قالب میانبر باز می‌شود؛ تا مرحلهٔ ۵د فقط فرم همان نوع.
+                // `fe(xt)`: میانبر نوع‌دار فرم ثبت را با قالب خودش باز می‌کند (۵ه-۲)؛ میانبر بی‌نوع در WebView پنجرهٔ
+                // انتخاب نوع را باز می‌کند که هنوز بومی نیست، پس لمس آن کاری نمی‌کند.
                 items.forEach { item ->
-                    ShortcutTile(item) {
-                        onAction(
-                            when (item.kind) {
-                                ShortcutKind.Income -> HomeAction.Income
-                                ShortcutKind.Transfer -> HomeAction.Transfer
-                                else -> HomeAction.Expense
-                            },
-                        )
-                    }
+                    ShortcutTile(item) { item.template?.let(onShortcut) }
                 }
             }
         }

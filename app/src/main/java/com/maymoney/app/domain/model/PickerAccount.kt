@@ -6,6 +6,7 @@ package com.maymoney.app.domain.model
  *
  * @property explicitRoot معادل `parentId === null` (null صریح؛ نبودن کلید ریشه نیست).
  * @property description `description` رشته‌ای حساب یا null.
+ * @property bankName `bankName` رشته‌ای حساب (برای تطبیق بانک `_0`) یا null.
  * @property bankLogo برای `group == "bank" || bankName`: لوگوی `Pa` (رنگ زمینه و بایت‌های تصویر)؛ وگرنه null.
  */
 class PickerAccount(
@@ -13,4 +14,5 @@ class PickerAccount(
     val explicitRoot: Boolean,
     val description: String?,
     val bankLogo: PickerBankLogo?,
+    val bankName: String? = null,
 )

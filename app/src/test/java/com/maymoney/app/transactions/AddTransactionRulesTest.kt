@@ -2,8 +2,10 @@ package com.maymoney.app.transactions
 
 import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.LegacyId
+import com.maymoney.app.domain.model.PickerAccount
 import com.maymoney.app.domain.model.TransactionDraft
 import com.maymoney.app.domain.model.TransactionListKey
+import com.maymoney.app.domain.model.TransactionTemplate
 import com.maymoney.app.domain.usecase.transactions.AddTransactionRules
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -98,5 +100,31 @@ class AddTransactionRulesTest {
         assertEquals("انتقال به صندوق", untitledTransfer.title)
         // تاریخ بدون «/» ⇒ امروز (`Rt()`).
         assertEquals("1405/09/17", AddTransactionRules.build(draft().copy(date = "14050917"), 4, 17, "10:00:00", "1405/09/17").date)
+    }
+
+    /** ۵ه-۲: پیش‌پر کردن فرم از میانبر (`initialShortcut` در `Vq` و `_0`). */
+    @Test
+    fun shortcutTemplateFillsBothRowsLikeTheWebView() {
+        val mellat2 = account(3, "bank", "حساب جاری").copy(active = false)
+        val items = listOf(bank, cash, food, transport, taxi, mellat2).map { PickerAccount(it, false, null, null, if (it === mellat2) "بانك ملي" else null) }
+        val t = TransactionTemplate("expense", "45000", "خوراک", "ملت", "نان", "نان روزانه")
+        assertEquals(food, AddTransactionRules.templateParty(t, items))
+        assertEquals(bank, AddTransactionRules.templateWallet(t, items))
+        // نام دقیق نیست ولی تنها بانک منطبق `_0` (ی/ک عربی، فاصله، «بانک») پیدا می‌شود؛ حساب غیرفعال هم.
+        assertEquals(mellat2, AddTransactionRules.templateWallet(t.copy(from = "بانک ملی"), items))
+        assertEquals(bank, AddTransactionRules.matchBank(" بانک  ملت", items))
+        assertNull(AddTransactionRules.matchBank("شتاب", items))
+        assertNull(AddTransactionRules.templateParty(t.copy(to = "ناموجود"), items))
+        // بانک ناشناخته: حساب بانکی موقت ‎-999‎ با همان نام.
+        val synthetic = AddTransactionRules.templateWallet(t.copy(from = "بانک آینده"), items)!!
+        assertEquals(LegacyId("-999", true), synthetic.id)
+        assertEquals("bank", synthetic.group)
+        assertEquals("12099", synthetic.code)
+        assertEquals("بانک آینده", synthetic.name)
+        assertNull(AddTransactionRules.templateWallet(t.copy(from = null), items))
+        assertNull(AddTransactionRules.templateWallet(t.copy(from = ""), items))
+        // دو بانک هم‌نام پس از نرمال‌سازی: `_0` هیچ‌کدام را برنمی‌گرداند.
+        val twin = PickerAccount(account(4, "bank", "ملت ۲"), false, null, null, "ملت")
+        assertNull(AddTransactionRules.matchBank("بانک ملت", items + twin))
     }
 }

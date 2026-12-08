@@ -172,4 +172,21 @@ class AddTransactionViewModelTest {
         assertEquals("1405/09/17", saved.date)
         assertEquals(0, stored.writes)
     }
+
+    /** ۵ه-۲: میانبر خانه فرم را با نوع، مبلغ، شرح و دو حساب قالب باز می‌کند (`initialShortcut`). */
+    @Test
+    fun shortcutTemplatePrefillsTheForm() {
+        val vm = viewModel()
+        vm.open("expense", com.maymoney.app.domain.model.TransactionTemplate("income", "1200000", "حقوق", "صندوق", "حقوق آذر", "حقوق ماهانه"))
+        val s = vm.state.value
+        assertEquals("income", s.type)
+        assertEquals("ثبت دریافت", s.title)
+        assertEquals("۱،۲۰۰،۰۰۰", s.amountText)
+        assertEquals("حقوق", s.partyName)
+        assertEquals("صندوق", s.walletName)
+        assertEquals("حقوق آذر", s.description)
+        vm.submit()
+        assertEquals("حقوق آذر", writer.written.single().title)
+        assertEquals(1_200_000L, writer.written.single().amount)
+    }
 }

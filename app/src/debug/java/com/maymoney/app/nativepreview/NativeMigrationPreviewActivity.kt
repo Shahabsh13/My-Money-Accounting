@@ -163,8 +163,15 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onDonutPeriod = homeViewModel::selectDonutPeriod,
                     onDonutMode = homeViewModel::selectDonutMode,
                     onDonutSlice = homeViewModel::toggleDonutSlice,
+                    // ۵ه-۲: کاشی میانبر نوع‌دار فرم بومی را با قالب میانبر باز می‌کند (مثل `J(type, shortcut)`).
+                    onShortcut = { template ->
+                        addViewModel.open(template.type, template)
+                        screen = SCREEN_ADD
+                    },
                     onAction = { action ->
-                        // «مشاهده همه» و زبانهٔ «تراکنش‌ها» به فهرست بومی می‌روند؛ بقیه هنوز بومی نشده‌اند.
+                        // «مشاهده همه» و زبانهٔ «تراکنش‌ها» به فهرست بومی می‌روند؛ بقیه هنوز بومی نشده‌اند (فهرست در ممیزی ۵ه-۲:
+                        // بانک ← صورتحساب بانک، وام‌ها، دوره‌ای، چک‌ها، پیام‌بانک، اشخاص، جزئیات hero، تقویم، اعلان، تم،
+                        // گزارش‌ها، بیشتر، تنظیم میانبرها، ردیف‌های امروز/آخرین تراکنش‌ها ← ویرایش سند، منوهای «…» ویجت‌ها).
                         when (action) {
                             HomeAction.AllTransactions, HomeAction.TabTransactions -> openTransactions()
                             // ۵د (آزمایشی): سه دکمهٔ ثبت خانه فرم بومی را باز می‌کنند؛ ذخیره فقط در پایگاه دادهٔ Native.

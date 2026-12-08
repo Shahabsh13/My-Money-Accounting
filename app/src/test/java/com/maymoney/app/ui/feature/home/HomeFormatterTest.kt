@@ -257,6 +257,9 @@ class HomeFormatterTest {
             listOf(ShortcutKind.Expense, ShortcutKind.Income, ShortcutKind.Transfer, ShortcutKind.Other, ShortcutKind.Expense, ShortcutKind.Income),
             ui.map { it.kind },
         )
+        // ۵ه-۲: قالب فرم فقط برای میانبرهای نوع‌دار (`fe`: `type ? p(we, type) : P(we)`).
+        assertEquals(listOf(true, true, true, false, true, true), ui.map { it.template != null })
+        assertEquals(com.maymoney.app.domain.model.TransactionTemplate("expense", "45000", null, null, null, "قهوه"), ui[0].template)
         val hidden = HomeFormatter.shortcuts(items, HomeSettings(), hidden = true)
         assertEquals(listOf("•••", "دریافت"), hidden.take(2).map { it.subText })
     }

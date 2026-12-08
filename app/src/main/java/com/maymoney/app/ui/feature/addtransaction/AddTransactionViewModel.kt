@@ -11,6 +11,7 @@ import com.maymoney.app.domain.model.AddTransactionResult
 import com.maymoney.app.domain.model.LegacyId
 import com.maymoney.app.domain.model.PickerAccount
 import com.maymoney.app.domain.model.TransactionDraft
+import com.maymoney.app.domain.model.TransactionTemplate
 import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.usecase.transactions.AddTransactionRules
 import com.maymoney.app.domain.usecase.transactions.AccountPickerRules
@@ -51,22 +52,27 @@ class AddTransactionViewModel(
     private var feeDigits = ""
     private var numberFormat: String? = null
 
-    /** باز کردن فرم خالی برای [type] (income/expense/transfer). */
-    fun open(type: String) {
+    /**
+     * باز کردن فرم برای [type] (income/expense/transfer)؛ با [template] (میانبر خانه، ۵ه-۲) مثل `initialShortcut` در
+     * `Vq`: نوع، مبلغ و شرح قالب و حساب‌های `to`/`from` پیش‌پر می‌شوند.
+     */
+    fun open(type: String, template: TransactionTemplate? = null) {
+        val formType = template?.type?.takeIf { it.isNotEmpty() } ?: type
         party = null
         wallet = null
-        amountDigits = ""
+        amountDigits = template?.amount?.let { AddTransactionFormatter.digits(it) } ?: ""
         feeDigits = ""
         date = localToday()
         _state.value = AddTransactionUiState(
-            type = type,
-            title = AddTransactionFormatter.title(type),
-            subtitle = AddTransactionFormatter.subtitle(type),
-            partyLabel = AddTransactionRules.partyLabel(type),
-            walletLabel = AddTransactionRules.walletLabel(type),
-            partyPlaceholder = AddTransactionFormatter.partyPlaceholder(type),
-            feeApplies = AddTransactionRules.feeApplies(type),
-            submitLabel = AddTransactionFormatter.submitLabel(type),
+            type = formType,
+            title = AddTransactionFormatter.title(formType),
+            subtitle = AddTransactionFormatter.subtitle(formType),
+            partyLabel = AddTransactionRules.partyLabel(formType),
+            walletLabel = AddTransactionRules.walletLabel(formType),
+            partyPlaceholder = AddTransactionFormatter.partyPlaceholder(formType),
+            feeApplies = AddTransactionRules.feeApplies(formType),
+            submitLabel = AddTransactionFormatter.submitLabel(formType),
+            description = template?.description.orEmpty(),
         )
         refreshDate()
         viewModelScope.launch {
@@ -78,11 +84,18 @@ class AddTransactionViewModel(
             accounts = addTransaction.accounts().filter { it.active != false }
             pickerItems = pickerAccounts()
             pickerKeys = pickerItems.withIndex().associate { it.value to it.index }
+            if (template != null) {
+                party = AddTransactionRules.templateParty(template, pickerItems)
+                wallet = AddTransactionRules.templateWallet(template, pickerItems)
+            }
             val number = addTransaction.nextDocumentNumber()
             _state.update {
                 it.copy(
                     documentBadge = AddTransactionFormatter.documentBadge(number),
                     currency = if (settings.isToman) "تومان" else "ریال",
+                    amountText = AddTransactionFormatter.amount(amountDigits, numberFormat),
+                    partyName = party?.name,
+                    walletName = wallet?.name,
                 )
             }
             revalidate()

@@ -83,7 +83,7 @@ class HomeScreenScreenshotTest {
             ),
             expense = true, HomeSettings(currencyRaw = "rial"), hidden = false,
         ),
-        shortcuts = listOf(ShortcutUi("قهوه", ShortcutKind.Expense, "۴۵،۰۰۰ ریال", true), ShortcutUi("حقوق ماهانه", ShortcutKind.Income, "۳۰۰ ریال", true)),
+        shortcuts = listOf(ShortcutUi("قهوه", ShortcutKind.Expense, "۴۵،۰۰۰ ریال", true), ShortcutUi("حقوق ماهانه", ShortcutKind.Income, "۳۰۰ ریال", true, com.maymoney.app.domain.model.TransactionTemplate("income", "300", "حقوق", "ملت", null, "حقوق ماهانه"))),
         recent = listOf(
             RecentRowUi(
                 501, "برگشت تاکسی", com.maymoney.app.domain.model.RecentKind.Reversal, "صندوق", "↺ ۱۲۰،۰۰۰ ریال",
@@ -128,10 +128,12 @@ class HomeScreenScreenshotTest {
         var barsExpense: Boolean? = null
         var donutSlice: Int? = null
         val actions = mutableListOf<HomeAction>()
+        // ۵ه-۲: کاشی میانبر نوع‌دار قالب خودش را می‌دهد (نه فقط نوع فرم).
+        var shortcut: com.maymoney.app.domain.model.TransactionTemplate? = null
         var donutPeriod: com.maymoney.app.domain.model.CategoryPeriod? = null
         compose.setContent {
             HomeScreen(
-                state = state, onToggleHidden = { hiddenToggles++ }, onAction = { opened = it; actions += it }, onOpenTransaction = { openedTransaction = it },
+                state = state, onToggleHidden = { hiddenToggles++ }, onAction = { opened = it; actions += it }, onOpenTransaction = { openedTransaction = it }, onShortcut = { shortcut = it },
                 onBarsPeriod = { barsPeriod = it }, onBarsMode = { barsExpense = it },
                 onDonutSlice = { donutSlice = it }, onDonutPeriod = { donutPeriod = it },
             )
@@ -179,7 +181,8 @@ class HomeScreenScreenshotTest {
         compose.onNodeWithText("تنظیم میانبرها").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("اجاره خانه").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("مشاهده سررسیدها").performSemanticsAction(SemanticsActions.OnClick)
-        assertTrue(actions.takeLast(4) == listOf(HomeAction.Income, HomeAction.ShortcutSettings, HomeAction.Recurring, HomeAction.Recurring))
+        assertTrue(shortcut?.to == "حقوق" && shortcut?.type == "income")
+        assertTrue(actions.takeLast(3) == listOf(HomeAction.ShortcutSettings, HomeAction.Recurring, HomeAction.Recurring))
         compose.onNodeWithText("۱ وام فعال").assertExists()
         compose.onNodeWithText("مشاهده وام‌ها").performSemanticsAction(SemanticsActions.OnClick)
         assertTrue(opened == HomeAction.Loans)

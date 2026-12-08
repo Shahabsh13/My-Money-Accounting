@@ -2,10 +2,12 @@ package com.maymoney.app.domain.usecase.transactions
 
 import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.LegacyId
+import com.maymoney.app.domain.model.PickerAccount
 import com.maymoney.app.domain.model.Transaction
 import com.maymoney.app.domain.model.TransactionDraft
 import com.maymoney.app.domain.model.TransactionDraftError
 import com.maymoney.app.domain.model.TransactionListKey
+import com.maymoney.app.domain.model.TransactionTemplate
 
 /**
  * قواعد فرم ثبت سند ساده در `067-inline.js` (`Vq`): گروه‌های مجاز هر ردیف (`we`/`Ge`)، برچسب‌ها (`kt`/`xt`)،
@@ -125,5 +127,36 @@ object AddTransactionRules {
             check = null,
             extraJson = null,
         )
+    }
+
+    /** ردیف اول فرم از قالب میانبر (`U(a.find(name === to))`): اولین حساب (فعال یا نه) با همان نام. */
+    fun templateParty(template: TransactionTemplate, accounts: List<PickerAccount>): Account? =
+        template.to?.let { to -> accounts.firstOrNull { it.account.name == to }?.account }
+
+    /**
+     * ردیف دوم فرم از قالب میانبر (`V(...)`): حساب هم‌نام با `from`، وگرنه تنها بانک منطبق `_0`، وگرنه (اگر `from`
+     * ناخالی است) حساب بانکی موقت `{id: -999, group: "bank", code: "12099", name: from, picture: "🏦"}`.
+     */
+    fun templateWallet(template: TransactionTemplate, accounts: List<PickerAccount>): Account? {
+        val from = template.from
+        if (from != null) accounts.firstOrNull { it.account.name == from }?.let { return it.account }
+        matchBank(from, accounts)?.let { return it }
+        if (from.isNullOrEmpty()) return null
+        return Account(
+            sourceKey = "hesabno:accounts_v5", position = -1, id = LegacyId("-999", true), group = "bank", code = "12099", name = from,
+            picture = "\uD83C\uDFE6", parentId = null, active = true, pinned = null, system = null, locked = null, initialBalance = null,
+            nature = null, extraJson = null,
+        )
+    }
+
+    /** `_0(name, accounts)`: تنها حساب بانکی که `bankName` یا نامش پس از نرمال‌سازی (ی/ک، بدون فاصله و «بانک») برابر است. */
+    fun matchBank(name: String?, accounts: List<PickerAccount>): Account? {
+        if (name.isNullOrEmpty()) return null
+        fun norm(v: String?) = (v ?: "").replace('\u064A', '\u06CC').replace('\u0643', '\u06A9')
+            .replace(Regex("[\\s\u200C]+"), "").replace("بانک", "").lowercase(java.util.Locale.ROOT)
+        val bank = norm(name)
+        if (bank.isEmpty() || bank == "شتاب") return null
+        val matches = accounts.filter { it.account.group == "bank" && (norm(it.bankName) == bank || norm(it.account.name) == bank) }
+        return matches.singleOrNull()?.account
     }
 }

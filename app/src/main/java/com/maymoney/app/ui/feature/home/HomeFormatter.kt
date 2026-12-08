@@ -13,6 +13,7 @@ import com.maymoney.app.domain.model.RecentKind
 import com.maymoney.app.domain.model.RecentTransaction
 import com.maymoney.app.domain.model.RecurringRule
 import com.maymoney.app.domain.model.Shortcut
+import com.maymoney.app.domain.model.TransactionTemplate
 import com.maymoney.app.domain.model.TodayTransaction
 import com.maymoney.app.domain.model.TodayTransactions
 import com.maymoney.app.domain.model.UserProfile
@@ -272,6 +273,11 @@ object HomeFormatter {
                 else -> "میانبر"
             },
             amountShown = shown,
+            template = if (kind == ShortcutKind.Other) {
+                null
+            } else {
+                TransactionTemplate(item.type!!, item.amount, item.toAccount, item.fromAccount, item.description, item.name)
+            },
         )
     }
 

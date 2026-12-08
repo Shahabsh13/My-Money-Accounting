@@ -28,7 +28,7 @@ class GetPickerAccountsUseCase(
             } else {
                 null
             }
-            PickerAccount(account, isExplicitRoot(account), description(account), logo)
+            PickerAccount(account, isExplicitRoot(account), description(account), logo, bank)
         }
     }
 

@@ -75,6 +75,8 @@ fun HomeScreen(
     onDonutPeriod: (com.maymoney.app.domain.model.CategoryPeriod) -> Unit = {},
     onDonutMode: (Boolean) -> Unit = {},
     onDonutSlice: (Int) -> Unit = {},
+    /** لمس کاشی میانبر نوع‌دار: فرم ثبت با قالب آن (۵ه-۲). */
+    onShortcut: (com.maymoney.app.domain.model.TransactionTemplate) -> Unit = {},
 ) {
     val density = LocalDensity.current
     CompositionLocalProvider(
@@ -106,7 +108,7 @@ fun HomeScreen(
                                 HomeWidget.ReceivablesPayables -> ReceivablesPayablesWidget(cards, onAction)
                                 HomeWidget.TodayTransactions -> state.today?.let { TodayTransactionsWidget(it, onOpenTransaction) }
                                 HomeWidget.ChartCategoryBars -> state.categoryBars?.let { CategoryBarsWidget(it, onBarsPeriod, onBarsMode) }
-                                HomeWidget.Shortcuts -> state.shortcuts?.let { ShortcutsWidget(it, onAction) }
+                                HomeWidget.Shortcuts -> state.shortcuts?.let { ShortcutsWidget(it, onAction, onShortcut) }
                                 HomeWidget.Recurring -> state.recurring?.let { RecurringWidget(it, onAction) }
                                 HomeWidget.RecentTransactions -> state.recent?.let { RecentTransactionsWidget(it, onAction, onOpenTransaction) }
                                 HomeWidget.LoansCard -> state.loans?.let { LoansWidget(it, onAction) }
