@@ -92,6 +92,10 @@ class ReportsScreenScreenshotTest {
         // زمینهٔ `main` (#0B111A) و زمینهٔ کارت نمودار (#20242B) نزدیک لبهٔ راست آن.
         assertPixel(bitmap, 5, 5, 0xFF0B111A)
         assertPixel(bitmap, 365, 300, 0xFF20242B)
+        // زبانهٔ فعال «هزینه»: rose-500/15 روی #0B111A (نه سفید زیر زمینهٔ نیمه‌شفاف).
+        val density = compose.activity.resources.displayMetrics.density
+        val tab = bitmap.getPixel((230 * density).toInt(), (155 * density).toInt())
+        assertTrue(Integer.toHexString(tab), (tab shr 16) and 0xFF < 0x60)
 
         compose.onNodeWithContentDescription("دوره قبل").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithContentDescription("دوره بعد").performSemanticsAction(SemanticsActions.OnClick)

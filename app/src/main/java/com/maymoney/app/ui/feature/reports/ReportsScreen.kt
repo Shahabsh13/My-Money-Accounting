@@ -136,11 +136,17 @@ private fun Modifier.box(color: Color, border: Color?, radius: Dp, width: Dp = 1
     return this.clip(shape).background(color).then(if (border != null) Modifier.border(width, border, shape) else Modifier)
 }
 
-/** حلقهٔ `ring-*` تیلویند: سایهٔ توپر بیرون از لبه (همان شعاع + پهنا). */
+/**
+ * حلقهٔ `ring-*` تیلویند: نوار توپر به پهنای [width] بیرون از لبه (همان شعاع + پهنا). فقط نوار رسم می‌شود تا زیر
+ * زمینهٔ نیمه‌شفاف (مثل `bg-rose-500/15`) رنگ حلقه دیده نشود.
+ */
 private fun Modifier.ring(color: Color, width: Dp, radius: Dp): Modifier = this.drawBehind {
     val w = width.toPx()
-    val r = radius.toPx() + w
-    drawRoundRect(color, topLeft = Offset(-w, -w), size = Size(size.width + 2 * w, size.height + 2 * w), cornerRadius = CornerRadius(r, r))
+    val r = radius.toPx() + w / 2
+    drawRoundRect(
+        color, topLeft = Offset(-w / 2, -w / 2), size = Size(size.width + w, size.height + w), cornerRadius = CornerRadius(r, r),
+        style = Stroke(width = w),
+    )
 }
 
 @Composable
