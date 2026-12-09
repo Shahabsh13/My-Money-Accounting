@@ -1,0 +1,2273 @@
+{
+ "_source": "WebView simple Reports page (067-inline.js `rq`, scripts 105/235/238) in Chromium 393x873, browser today 1405/09/19 (Tehran), currency rial; state set via hesabno:simpleReports_* keys; accounts/transactions as stored by the WebView after boot",
+ "today": "1405/09/19",
+ "currency": "rial",
+ "accounts": [
+  {
+   "id": 3,
+   "name": "صندوق",
+   "group": "cash",
+   "active": true
+  },
+  {
+   "id": 10,
+   "name": "خوراک",
+   "group": "expense",
+   "active": true,
+   "parentId": null,
+   "picture": "🍔"
+  },
+  {
+   "id": 11,
+   "name": "نان و لبنیات",
+   "group": "expense",
+   "active": true,
+   "parentId": 10
+  },
+  {
+   "id": 12,
+   "name": "حمل و نقل",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 13,
+   "name": "اجاره خانه",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 14,
+   "name": "پزشکی و دارو",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 15,
+   "name": "کارمزد بانکی",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 16,
+   "name": "لوازم التحریر",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 17,
+   "name": "قبض برق",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 20,
+   "name": "حقوق",
+   "group": "income",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 21,
+   "name": "فروش",
+   "group": "income",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 22,
+   "name": "سود سپرده",
+   "group": "income",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 30,
+   "name": "علی",
+   "group": "person",
+   "active": true
+  },
+  {
+   "id": 31,
+   "group": "asset",
+   "code": "106",
+   "name": "اسناد دریافتنی",
+   "picture": "📄",
+   "parentId": null,
+   "active": true,
+   "pinned": false,
+   "system": true
+  },
+  {
+   "id": 32,
+   "group": "liability",
+   "code": "206",
+   "name": "اسناد پرداختنی",
+   "picture": "🧾",
+   "parentId": null,
+   "active": true,
+   "pinned": false,
+   "system": true
+  }
+ ],
+ "transactions": [
+  {
+   "id": 1,
+   "documentNumber": 1,
+   "type": "income",
+   "title": "سند 1",
+   "amount": 40000000,
+   "date": "1405/07/01",
+   "account": "ملت",
+   "category": "حقوق"
+  },
+  {
+   "id": 2,
+   "documentNumber": 2,
+   "type": "expense",
+   "title": "سند 2",
+   "amount": 1200000,
+   "date": "1405/07/05",
+   "account": "ملت",
+   "category": "خوراک"
+  },
+  {
+   "id": 3,
+   "documentNumber": 3,
+   "type": "expense",
+   "title": "سند 3",
+   "amount": 15000000,
+   "date": "1405/07/10",
+   "account": "ملت",
+   "category": "اجاره خانه",
+   "feeAmount": 5000
+  },
+  {
+   "id": 4,
+   "documentNumber": 4,
+   "type": "income",
+   "title": "سند 4",
+   "amount": 42000000,
+   "date": "1405/08/01",
+   "account": "ملت",
+   "category": "حقوق"
+  },
+  {
+   "id": 5,
+   "documentNumber": 5,
+   "type": "expense",
+   "title": "سند 5",
+   "amount": 900000,
+   "date": "1405/08/03",
+   "account": "صندوق",
+   "category": "نان و لبنیات"
+  },
+  {
+   "id": 6,
+   "documentNumber": 6,
+   "type": "expense",
+   "title": "سند 6",
+   "amount": 15000000,
+   "date": "1405/08/10",
+   "account": "ملت",
+   "category": "اجاره خانه"
+  },
+  {
+   "id": 7,
+   "documentNumber": 7,
+   "type": "expense",
+   "title": "سند 7",
+   "amount": 350000,
+   "date": "1405/08/20",
+   "account": "ملت",
+   "category": "حمل و نقل",
+   "feeAmount": 2000
+  },
+  {
+   "id": 8,
+   "documentNumber": 8,
+   "type": "income",
+   "title": "سند 8",
+   "amount": 3000000,
+   "date": "1405/08/25",
+   "account": "بانک ملی",
+   "category": "فروش"
+  },
+  {
+   "id": 9,
+   "documentNumber": 9,
+   "type": "income",
+   "title": "سند 9",
+   "amount": 45000000,
+   "date": "1405/09/01",
+   "account": "ملت",
+   "category": "حقوق"
+  },
+  {
+   "id": 10,
+   "documentNumber": 10,
+   "type": "expense",
+   "title": "سند 10",
+   "amount": 15000000,
+   "date": "1405/09/02",
+   "account": "ملت",
+   "category": "اجاره خانه",
+   "feeAmount": 3000
+  },
+  {
+   "id": 11,
+   "documentNumber": 11,
+   "type": "expense",
+   "title": "سند 11",
+   "amount": 780000,
+   "date": "1405/09/03",
+   "account": "صندوق",
+   "category": "خوراک"
+  },
+  {
+   "id": 12,
+   "documentNumber": 12,
+   "type": "expense",
+   "title": "سند 12",
+   "amount": 420000,
+   "date": "1405/09/03",
+   "account": "ملت",
+   "category": "نان و لبنیات"
+  },
+  {
+   "id": 13,
+   "documentNumber": 13,
+   "type": "expense",
+   "title": "سند 13",
+   "amount": 2500000,
+   "date": "1405/09/05",
+   "account": "ملت",
+   "category": "پزشکی و دارو"
+  },
+  {
+   "id": 14,
+   "documentNumber": 14,
+   "type": "expense",
+   "title": "سند 14",
+   "amount": 600000,
+   "date": "1405/09/06",
+   "account": "ملت",
+   "category": "حمل و نقل"
+  },
+  {
+   "id": 15,
+   "documentNumber": 15,
+   "type": "income",
+   "title": "برگشت حمل",
+   "amount": 600000,
+   "date": "1405/09/07",
+   "account": "ملت",
+   "category": "حمل و نقل",
+   "isReversal": true,
+   "reversalOfDocNumber": 14
+  },
+  {
+   "id": 16,
+   "documentNumber": 16,
+   "type": "expense",
+   "title": "سند 16",
+   "amount": 800000,
+   "date": "1405/09/08",
+   "account": "ملت",
+   "category": "لوازم التحریر"
+  },
+  {
+   "id": 17,
+   "documentNumber": 17,
+   "type": "income",
+   "title": "برگشت وجه",
+   "amount": 200000,
+   "date": "1405/09/09",
+   "account": "ملت",
+   "category": "لوازم التحریر",
+   "isRefundReceipt": true,
+   "reversalOfDocNumber": 16
+  },
+  {
+   "id": 18,
+   "documentNumber": 18,
+   "type": "expense",
+   "title": "سند 18",
+   "amount": 3000000,
+   "date": "1405/09/10",
+   "account": "ملت",
+   "category": "خوراک",
+   "method": "check",
+   "check": {
+    "status": "bounced",
+    "dueDate": "1405/10/01",
+    "number": "111"
+   }
+  },
+  {
+   "id": 19,
+   "documentNumber": 19,
+   "type": "expense",
+   "title": "سند 19",
+   "amount": 2000000,
+   "date": "1405/09/11",
+   "account": "ملت",
+   "category": "قبض برق",
+   "method": "check",
+   "check": {
+    "status": "returned",
+    "dueDate": "1405/09/20",
+    "number": "112"
+   },
+   "feeAmount": 10000
+  },
+  {
+   "id": 20,
+   "documentNumber": 20,
+   "type": "expense",
+   "title": "سند 20",
+   "amount": 1700000,
+   "date": "1405/09/12",
+   "account": null,
+   "category": "پرداخت مرکب",
+   "isCompound": true,
+   "feeAmount": 4000,
+   "feeAccount": "کارمزد بانکی",
+   "compoundSources": [
+    {
+     "account": "ملت",
+     "amount": 1704000
+    }
+   ],
+   "compoundDestinations": [
+    {
+     "account": "خوراک",
+     "amount": 500000
+    },
+    {
+     "account": "قبض برق",
+     "amount": 700000
+    },
+    {
+     "account": "علی",
+     "amount": 500000
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "documentNumber": 21,
+   "type": "income",
+   "title": "سند 21",
+   "amount": 5000000,
+   "date": "1405/09/13",
+   "account": null,
+   "category": "سند مرکب",
+   "isCompound": true,
+   "compoundSources": [
+    {
+     "account": "فروش",
+     "amount": 4000000
+    },
+    {
+     "account": "سود سپرده",
+     "amount": 1000000
+    }
+   ],
+   "compoundDestinations": [
+    {
+     "account": "ملت",
+     "amount": 5000000
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "documentNumber": 22,
+   "type": "transfer",
+   "title": "سند 22",
+   "amount": 10000000,
+   "date": "1405/09/14",
+   "account": "ملت",
+   "destinationAccount": "بانک ملی",
+   "feeAmount": 7000
+  },
+  {
+   "id": 23,
+   "documentNumber": 23,
+   "type": "expense",
+   "title": "سند 23",
+   "amount": 250000,
+   "date": "1405/09/15",
+   "account": "صندوق",
+   "category": null,
+   "destinationAccount": "تاکسی اینترنتی"
+  },
+  {
+   "id": 24,
+   "documentNumber": 24,
+   "type": "income",
+   "title": "سند 24",
+   "amount": 1000000,
+   "date": "1405/09/16",
+   "account": "ملت",
+   "category": "علی"
+  },
+  {
+   "id": 25,
+   "documentNumber": 25,
+   "type": "expense",
+   "title": "اصلاح حقوق",
+   "amount": 130000,
+   "date": "1405/09/16",
+   "account": "ملت",
+   "category": "حقوق"
+  },
+  {
+   "id": 26,
+   "documentNumber": 26,
+   "type": "income",
+   "title": "سند 26",
+   "amount": 950000,
+   "date": "1405/09/17",
+   "account": "بانک ملی",
+   "category": "فروش"
+  },
+  {
+   "id": 27,
+   "documentNumber": 27,
+   "type": "expense",
+   "title": "سند 27",
+   "amount": 60000,
+   "date": "1405/09/17",
+   "account": "صندوق",
+   "category": "کتاب و کلاس زبان"
+  },
+  {
+   "id": 28,
+   "documentNumber": 28,
+   "type": "income",
+   "title": "سند 28",
+   "amount": 150000,
+   "date": "1405/09/18",
+   "account": "ملت",
+   "category": "سود سپرده"
+  },
+  {
+   "id": 29,
+   "documentNumber": 29,
+   "type": "expense",
+   "title": "سند 29",
+   "amount": 90000,
+   "date": "1405/09/30",
+   "account": "صندوق",
+   "category": "خوراک"
+  },
+  {
+   "id": 30,
+   "documentNumber": 30,
+   "type": "expense",
+   "title": "سند 30",
+   "amount": 500000,
+   "date": "1405/10/02",
+   "account": "ملت",
+   "category": "خوراک"
+  },
+  {
+   "id": 31,
+   "documentNumber": 31,
+   "type": "income",
+   "title": "سند 31",
+   "amount": 45000000,
+   "date": "1405/10/01",
+   "account": "ملت",
+   "category": "حقوق"
+  },
+  {
+   "id": 32,
+   "documentNumber": 32,
+   "type": "expense",
+   "title": "سند 32",
+   "amount": 1000000,
+   "date": "1404/12/20",
+   "account": "ملت",
+   "category": "خوراک"
+  },
+  {
+   "id": 33,
+   "documentNumber": 33,
+   "type": "income",
+   "title": "سند 33",
+   "amount": 30000000,
+   "date": "1404/11/01",
+   "account": "ملت",
+   "category": "حقوق"
+  }
+ ],
+ "views": {
+  "m09-exp": {
+   "state": {
+    "periodType": "monthly",
+    "year": "1405",
+    "month": "9",
+    "activeTab": "expense",
+    "chartMode": "compare",
+    "breakdownView": "list"
+   },
+   "result": {
+    "period": "آذر ۱۴۰۵",
+    "share": [
+     "29.104%",
+     "70.896%"
+    ],
+    "summary": [
+     "هزینه آذر ۱۴۰۵",
+     "۲۰،۹۲۴،۰۰۰ ریال",
+     "اختلاف با ماه قبل ۴،۶۷۲،۰۰۰ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "lucide lucide-arrow-up-right text-amber-400",
+     "",
+     "font-black font-mono text-amber-400"
+    ],
+    "bars": [
+     {
+      "h": "63.6907%",
+      "kind": "compare"
+     },
+     {
+      "h": "82%",
+      "kind": "compare"
+     },
+     {
+      "h": "8%",
+      "kind": "compare"
+     }
+    ],
+    "dots": 0,
+    "chartText": "آبان آذر دی مقایسه روزانه",
+    "title": "پولم کجا خرج شده؟",
+    "rows": [
+     {
+      "t": [
+       "اجاره خانه",
+       "%۷۱.۷",
+       "۱۵،۰۰۰،۰۰۰ ریال"
+      ],
+      "w": "71.688%",
+      "c": "rgb(59, 130, 246)"
+     },
+     {
+      "t": [
+       "پزشکی و دارو",
+       "%۱۱.۹",
+       "۲،۵۰۰،۰۰۰ ریال"
+      ],
+      "w": "11.948%",
+      "c": "rgb(244, 63, 94)"
+     },
+     {
+      "t": [
+       "🍔",
+       "خوراک",
+       "%۶.۵",
+       "۱،۳۷۰،۰۰۰ ریال"
+      ],
+      "w": "6.54751%",
+      "c": "rgb(249, 115, 22)"
+     },
+     {
+      "t": [
+       "قبض برق",
+       "%۳.۳",
+       "۷۰۰،۰۰۰ ریال"
+      ],
+      "w": "3.34544%",
+      "c": "rgb(59, 130, 246)"
+     },
+     {
+      "t": [
+       "لوازم التحریر",
+       "%۲.۹",
+       "۶۰۰،۰۰۰ ریال"
+      ],
+      "w": "2.86752%",
+      "c": "rgb(6, 182, 212)"
+     },
+     {
+      "t": [
+       "نان و لبنیات",
+       "%۲.۰",
+       "۴۲۰،۰۰۰ ریال"
+      ],
+      "w": "2.00726%",
+      "c": "rgb(249, 115, 22)"
+     },
+     {
+      "t": [
+       "تاکسی اینترنتی",
+       "%۱.۲",
+       "۲۵۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(6, 182, 212)"
+     },
+     {
+      "t": [
+       "کتاب و کلاس زبان",
+       "%۰.۳",
+       "۶۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(99, 102, 241)"
+     },
+     {
+      "t": [
+       "کارمزد بانکی",
+       "%۰.۱",
+       "۲۴،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(168, 85, 247)"
+     }
+    ],
+    "paths": [],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "m09-inc": {
+   "state": {
+    "periodType": "monthly",
+    "year": "1405",
+    "month": "9",
+    "activeTab": "income",
+    "chartMode": "compare",
+    "breakdownView": "list"
+   },
+   "result": {
+    "period": "آذر ۱۴۰۵",
+    "share": [
+     "29.104%",
+     "70.896%"
+    ],
+    "summary": [
+     "درآمد آذر ۱۴۰۵",
+     "۵۰،۹۷۰،۰۰۰ ریال",
+     "اختلاف با ماه قبل ۵،۹۷۰،۰۰۰ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "lucide lucide-arrow-up-right text-amber-400",
+     "",
+     "font-black font-mono text-emerald-400"
+    ],
+    "bars": [
+     {
+      "h": "72.3955%",
+      "kind": "compare"
+     },
+     {
+      "h": "82%",
+      "kind": "compare"
+     },
+     {
+      "h": "72.3955%",
+      "kind": "compare"
+     }
+    ],
+    "dots": 0,
+    "chartText": "آبان آذر دی مقایسه روزانه",
+    "title": "پولم از کجا اومده؟",
+    "rows": [
+     {
+      "t": [
+       "حقوق",
+       "%۸۸.۰",
+       "۴۴،۸۷۰،۰۰۰ ریال"
+      ],
+      "w": "88.0322%",
+      "c": "rgb(16, 185, 129)"
+     },
+     {
+      "t": [
+       "فروش",
+       "%۹.۷",
+       "۴،۹۵۰،۰۰۰ ریال"
+      ],
+      "w": "9.7116%",
+      "c": "rgb(14, 165, 233)"
+     },
+     {
+      "t": [
+       "سود سپرده",
+       "%۲.۳",
+       "۱،۱۵۰،۰۰۰ ریال"
+      ],
+      "w": "2.25623%",
+      "c": "rgb(20, 184, 166)"
+     }
+    ],
+    "paths": [],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "m09-exp-daily-chart": {
+   "state": {
+    "periodType": "monthly",
+    "year": "1405",
+    "month": "9",
+    "activeTab": "expense",
+    "chartMode": "daily",
+    "breakdownView": "chart"
+   },
+   "result": {
+    "period": "آذر ۱۴۰۵",
+    "share": [
+     "29.104%",
+     "70.896%"
+    ],
+    "summary": [
+     "هزینه آذر ۱۴۰۵",
+     "۲۰،۹۲۴،۰۰۰ ریال",
+     "میانگین هزینه روزانه ۶۹۷،۴۶۷ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "",
+     "font-bold text-stone-200 font-mono"
+    ],
+    "bars": [
+     {
+      "h": "68%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     },
+     {
+      "h": "11.3311%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     }
+    ],
+    "dots": 19,
+    "chartText": "۳۰ آذر۱ آذر مقایسه روزانه",
+    "title": "پولم کجا خرج شده؟",
+    "rows": [
+     {
+      "t": [
+       "اجاره خانه",
+       "%۷۱.۷",
+       "۱۵،۰۰۰،۰۰۰ ریال"
+      ],
+      "w": "71.688%",
+      "c": "rgb(59, 130, 246)"
+     },
+     {
+      "t": [
+       "پزشکی و دارو",
+       "%۱۱.۹",
+       "۲،۵۰۰،۰۰۰ ریال"
+      ],
+      "w": "11.948%",
+      "c": "rgb(244, 63, 94)"
+     },
+     {
+      "t": [
+       "🍔",
+       "خوراک",
+       "%۶.۵",
+       "۱،۳۷۰،۰۰۰ ریال"
+      ],
+      "w": "6.54751%",
+      "c": "rgb(249, 115, 22)"
+     },
+     {
+      "t": [
+       "قبض برق",
+       "%۳.۳",
+       "۷۰۰،۰۰۰ ریال"
+      ],
+      "w": "3.34544%",
+      "c": "rgb(59, 130, 246)"
+     },
+     {
+      "t": [
+       "لوازم التحریر",
+       "%۲.۹",
+       "۶۰۰،۰۰۰ ریال"
+      ],
+      "w": "2.86752%",
+      "c": "rgb(6, 182, 212)"
+     },
+     {
+      "t": [
+       "نان و لبنیات",
+       "%۲.۰",
+       "۴۲۰،۰۰۰ ریال"
+      ],
+      "w": "2.00726%",
+      "c": "rgb(249, 115, 22)"
+     },
+     {
+      "t": [
+       "تاکسی اینترنتی",
+       "%۱.۲",
+       "۲۵۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(6, 182, 212)"
+     },
+     {
+      "t": [
+       "کتاب و کلاس زبان",
+       "%۰.۳",
+       "۶۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(99, 102, 241)"
+     },
+     {
+      "t": [
+       "کارمزد بانکی",
+       "%۰.۱",
+       "۲۴،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(168, 85, 247)"
+     }
+    ],
+    "paths": [
+     {
+      "d": "M 80 80 L 150 80 A 70 70 0 1 1 65.53803243532946 11.510208832568225 Z",
+      "f": "#3b82f6"
+     },
+     {
+      "d": "M 80 80 L 65.53803243532946 11.510208832568225 A 70 70 0 0 1 116.14651318052684 20.0547784649185 Z",
+      "f": "#f43f5e"
+     },
+     {
+      "d": "M 80 80 L 116.14651318052684 20.0547784649185 A 70 70 0 0 1 137.10185616742552 39.51076658870105 Z",
+      "f": "#f97316"
+     },
+     {
+      "d": "M 80 80 L 137.10185616742552 39.51076658870105 A 70 70 0 0 1 144.29330663360474 52.316598436657415 Z",
+      "f": "#3b82f6"
+     },
+     {
+      "d": "M 80 80 L 144.29330663360474 52.316598436657415 A 70 70 0 0 1 148.21340979501537 64.28597046784947 Z",
+      "f": "#06b6d4"
+     },
+     {
+      "d": "M 80 80 L 148.21340979501537 64.28597046784947 A 70 70 0 0 1 149.64822318940293 72.99107664764995 Z",
+      "f": "#f97316"
+     },
+     {
+      "d": "M 80 80 L 149.64822318940293 72.99107664764995 A 70 70 0 0 1 149.97773237475778 78.23450525722205 Z",
+      "f": "#06b6d4"
+     },
+     {
+      "d": "M 80 80 L 149.97773237475778 78.23450525722205 A 70 70 0 0 1 149.99818214615948 79.49552380325942 Z",
+      "f": "#6366f1"
+     },
+     {
+      "d": "M 80 80 L 149.99818214615948 79.49552380325942 A 70 70 0 0 1 150 80.00000000000017 Z",
+      "f": "#a855f7"
+     }
+    ],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "m09-inc-daily-chart": {
+   "state": {
+    "periodType": "monthly",
+    "year": "1405",
+    "month": "9",
+    "activeTab": "income",
+    "chartMode": "daily",
+    "breakdownView": "chart"
+   },
+   "result": {
+    "period": "آذر ۱۴۰۵",
+    "share": [
+     "29.104%",
+     "70.896%"
+    ],
+    "summary": [
+     "درآمد آذر ۱۴۰۵",
+     "۵۰،۹۷۰،۰۰۰ ریال",
+     "میانگین درآمد روزانه ۱،۶۹۹،۰۰۰ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "",
+     "font-bold text-stone-200 font-mono"
+    ],
+    "bars": [
+     {
+      "h": "68%",
+      "kind": "day"
+     },
+     {
+      "h": "7.55556%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     }
+    ],
+    "dots": 26,
+    "chartText": "۳۰ آذر۱ آذر مقایسه روزانه",
+    "title": "پولم از کجا اومده؟",
+    "rows": [
+     {
+      "t": [
+       "حقوق",
+       "%۸۸.۰",
+       "۴۴،۸۷۰،۰۰۰ ریال"
+      ],
+      "w": "88.0322%",
+      "c": "rgb(16, 185, 129)"
+     },
+     {
+      "t": [
+       "فروش",
+       "%۹.۷",
+       "۴،۹۵۰،۰۰۰ ریال"
+      ],
+      "w": "9.7116%",
+      "c": "rgb(14, 165, 233)"
+     },
+     {
+      "t": [
+       "سود سپرده",
+       "%۲.۳",
+       "۱،۱۵۰،۰۰۰ ریال"
+      ],
+      "w": "2.25623%",
+      "c": "rgb(20, 184, 166)"
+     }
+    ],
+    "paths": [
+     {
+      "d": "M 80 80 L 150 80 A 70 70 0 1 1 131.12457429526768 32.18496153794651 Z",
+      "f": "#10b981"
+     },
+     {
+      "d": "M 80 80 L 131.12457429526768 32.18496153794651 A 70 70 0 0 1 149.29779042569123 70.10979059286512 Z",
+      "f": "#0ea5e9"
+     },
+     {
+      "d": "M 80 80 L 149.29779042569123 70.10979059286512 A 70 70 0 0 1 150 80.00000000000011 Z",
+      "f": "#14b8a6"
+     }
+    ],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "m08-exp": {
+   "state": {
+    "periodType": "monthly",
+    "year": "1405",
+    "month": "8",
+    "activeTab": "expense",
+    "chartMode": "compare",
+    "breakdownView": "chart"
+   },
+   "result": {
+    "period": "آبان ۱۴۰۵",
+    "share": [
+     "26.533%",
+     "73.467%"
+    ],
+    "summary": [
+     "هزینه آبان ۱۴۰۵",
+     "۱۶،۲۵۲،۰۰۰ ریال",
+     "اختلاف با ماه قبل ۴۷،۰۰۰ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "lucide lucide-arrow-up-right text-amber-400",
+     "",
+     "font-black font-mono text-amber-400"
+    ],
+    "bars": [
+     {
+      "h": "63.5065%",
+      "kind": "compare"
+     },
+     {
+      "h": "63.6907%",
+      "kind": "compare"
+     },
+     {
+      "h": "82%",
+      "kind": "compare"
+     }
+    ],
+    "dots": 0,
+    "chartText": "مهر آبان آذر مقایسه روزانه",
+    "title": "پولم کجا خرج شده؟",
+    "rows": [
+     {
+      "t": [
+       "اجاره خانه",
+       "%۹۲.۳",
+       "۱۵،۰۰۰،۰۰۰ ریال"
+      ],
+      "w": "92.2963%",
+      "c": "rgb(59, 130, 246)"
+     },
+     {
+      "t": [
+       "نان و لبنیات",
+       "%۵.۵",
+       "۹۰۰،۰۰۰ ریال"
+      ],
+      "w": "5.53778%",
+      "c": "rgb(249, 115, 22)"
+     },
+     {
+      "t": [
+       "حمل و نقل",
+       "%۲.۲",
+       "۳۵۰،۰۰۰ ریال"
+      ],
+      "w": "2.15358%",
+      "c": "rgb(168, 85, 247)"
+     },
+     {
+      "t": [
+       "کارمزد بانکی",
+       "< %۰.۱",
+       "۲،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(168, 85, 247)"
+     }
+    ],
+    "paths": [
+     {
+      "d": "M 80 80 L 150 80 A 70 70 0 1 1 141.9586875553684 47.425147177366476 Z",
+      "f": "#3b82f6"
+     },
+     {
+      "d": "M 80 80 L 141.9586875553684 47.425147177366476 A 70 70 0 0 1 149.3528139749235 70.50330616689918 Z",
+      "f": "#f97316"
+     },
+     {
+      "d": "M 80 80 L 149.3528139749235 70.50330616689918 A 70 70 0 0 1 149.99997907458288 79.9458746089495 Z",
+      "f": "#a855f7"
+     },
+     {
+      "d": "M 80 80 L 149.99997907458288 79.9458746089495 A 70 70 0 0 1 150 80.00000000000011 Z",
+      "f": "#a855f7"
+     }
+    ],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "m08-inc": {
+   "state": {
+    "periodType": "monthly",
+    "year": "1405",
+    "month": "8",
+    "activeTab": "income",
+    "chartMode": "daily",
+    "breakdownView": "list"
+   },
+   "result": {
+    "period": "آبان ۱۴۰۵",
+    "share": [
+     "26.533%",
+     "73.467%"
+    ],
+    "summary": [
+     "درآمد آبان ۱۴۰۵",
+     "۴۵،۰۰۰،۰۰۰ ریال",
+     "میانگین درآمد روزانه ۱،۵۰۰،۰۰۰ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "",
+     "font-bold text-stone-200 font-mono"
+    ],
+    "bars": [
+     {
+      "h": "68%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     }
+    ],
+    "dots": 28,
+    "chartText": "۳۰ آبان۱ آبان مقایسه روزانه",
+    "title": "پولم از کجا اومده؟",
+    "rows": [
+     {
+      "t": [
+       "حقوق",
+       "%۹۳.۳",
+       "۴۲،۰۰۰،۰۰۰ ریال"
+      ],
+      "w": "93.3333%",
+      "c": "rgb(16, 185, 129)"
+     },
+     {
+      "t": [
+       "فروش",
+       "%۶.۷",
+       "۳،۰۰۰،۰۰۰ ریال"
+      ],
+      "w": "6.66667%",
+      "c": "rgb(14, 165, 233)"
+     }
+    ],
+    "paths": [],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "m01-exp": {
+   "state": {
+    "periodType": "monthly",
+    "year": "1405",
+    "month": "1",
+    "activeTab": "expense",
+    "chartMode": "compare",
+    "breakdownView": "list"
+   },
+   "result": {
+    "period": "فروردین ۱۴۰۵",
+    "share": [
+     "50%",
+     "50%"
+    ],
+    "summary": [
+     "هزینه فروردین ۱۴۰۵",
+     "۰ ریال",
+     "اختلاف با ماه قبل ۱،۰۰۰،۰۰۰ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "lucide lucide-arrow-down-right text-emerald-400",
+     "",
+     "font-black font-mono text-emerald-400"
+    ],
+    "bars": [
+     {
+      "h": "82%",
+      "kind": "compare"
+     },
+     {
+      "h": "12%",
+      "kind": "compare"
+     },
+     {
+      "h": "8%",
+      "kind": "compare"
+     }
+    ],
+    "dots": 0,
+    "chartText": "اسفند فروردین اردیبهشت مقایسه روزانه",
+    "title": "پولم کجا خرج شده؟",
+    "rows": [],
+    "paths": [],
+    "circles": [],
+    "empty": "هیچ تراکنشی برای هزینه‌ها در این دوره ثبت نشده است."
+   }
+  },
+  "m12-1404-exp": {
+   "state": {
+    "periodType": "monthly",
+    "year": "1404",
+    "month": "12",
+    "activeTab": "expense",
+    "chartMode": "compare",
+    "breakdownView": "list"
+   },
+   "result": {
+    "period": "اسفند ۱۴۰۴",
+    "share": [
+     "100%",
+     "0%"
+    ],
+    "summary": [
+     "هزینه اسفند ۱۴۰۴",
+     "۱،۰۰۰،۰۰۰ ریال",
+     "اختلاف با ماه قبل ۱،۰۰۰،۰۰۰ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "lucide lucide-arrow-up-right text-amber-400",
+     "",
+     "font-black font-mono text-amber-400"
+    ],
+    "bars": [
+     {
+      "h": "8%",
+      "kind": "compare"
+     },
+     {
+      "h": "82%",
+      "kind": "compare"
+     },
+     {
+      "h": "8%",
+      "kind": "compare"
+     }
+    ],
+    "dots": 0,
+    "chartText": "بهمن اسفند فروردین مقایسه روزانه",
+    "title": "پولم کجا خرج شده؟",
+    "rows": [
+     {
+      "t": [
+       "🍔",
+       "خوراک",
+       "%۱۰۰.۰",
+       "۱،۰۰۰،۰۰۰ ریال"
+      ],
+      "w": "100%",
+      "c": "rgb(249, 115, 22)"
+     }
+    ],
+    "paths": [],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "w-exp": {
+   "state": {
+    "periodType": "weekly",
+    "currentDateStr": "1405/09/16",
+    "activeTab": "expense",
+    "chartMode": "compare",
+    "breakdownView": "list"
+   },
+   "result": {
+    "period": "۹/۱۴ تا ۹/۲۰",
+    "share": [
+     "24.6309%",
+     "75.3691%"
+    ],
+    "summary": [
+     "هزینه ۹/۱۴ تا ۹/۲۰",
+     "۳۱۷،۰۰۰ ریال",
+     "اختلاف با هفته قبل ۸۹۷،۰۰۰ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "font-mono",
+     "lucide lucide-arrow-down-right text-emerald-400",
+     "",
+     "font-black font-mono text-emerald-400"
+    ],
+    "bars": [
+     {
+      "h": "82%",
+      "kind": "compare"
+     },
+     {
+      "h": "21.4119%",
+      "kind": "compare"
+     },
+     {
+      "h": "8%",
+      "kind": "compare"
+     }
+    ],
+    "dots": 0,
+    "chartText": "۹/۷ تا ۹/۱۳ ۹/۱۴ تا ۹/۲۰ ۹/۲۱ تا ۹/۲۷ مقایسه روزانه",
+    "title": "پولم کجا خرج شده؟",
+    "rows": [
+     {
+      "t": [
+       "تاکسی اینترنتی",
+       "%۷۸.۹",
+       "۲۵۰،۰۰۰ ریال"
+      ],
+      "w": "78.8644%",
+      "c": "rgb(6, 182, 212)"
+     },
+     {
+      "t": [
+       "کتاب و کلاس زبان",
+       "%۱۸.۹",
+       "۶۰،۰۰۰ ریال"
+      ],
+      "w": "18.9274%",
+      "c": "rgb(99, 102, 241)"
+     },
+     {
+      "t": [
+       "کارمزد بانکی",
+       "%۲.۲",
+       "۷،۰۰۰ ریال"
+      ],
+      "w": "2.2082%",
+      "c": "rgb(168, 85, 247)"
+     }
+    ],
+    "paths": [],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "w-inc-daily": {
+   "state": {
+    "periodType": "weekly",
+    "currentDateStr": "1405/09/16",
+    "activeTab": "income",
+    "chartMode": "daily",
+    "breakdownView": "list"
+   },
+   "result": {
+    "period": "۹/۱۴ تا ۹/۲۰",
+    "share": [
+     "24.6309%",
+     "75.3691%"
+    ],
+    "summary": [
+     "درآمد ۹/۱۴ تا ۹/۲۰",
+     "۹۷۰،۰۰۰ ریال",
+     "میانگین درآمد روزانه ۱۳۸،۵۷۱ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "font-mono",
+     "",
+     "font-bold text-stone-200 font-mono"
+    ],
+    "bars": [
+     {
+      "h": "68%",
+      "kind": "day"
+     },
+     {
+      "h": "10.7368%",
+      "kind": "day"
+     }
+    ],
+    "dots": 5,
+    "chartText": "۲۰ آذر۱۴ آذر مقایسه روزانه",
+    "title": "پولم از کجا اومده؟",
+    "rows": [
+     {
+      "t": [
+       "فروش",
+       "%۹۷.۹",
+       "۹۵۰،۰۰۰ ریال"
+      ],
+      "w": "97.9381%",
+      "c": "rgb(14, 165, 233)"
+     },
+     {
+      "t": [
+       "سود سپرده",
+       "%۱۵.۵",
+       "۱۵۰،۰۰۰ ریال"
+      ],
+      "w": "15.4639%",
+      "c": "rgb(20, 184, 166)"
+     },
+     {
+      "t": [
+       "حقوق",
+       "%۰.۰",
+       "-۱۳۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(16, 185, 129)"
+     }
+    ],
+    "paths": [],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "y-exp": {
+   "state": {
+    "periodType": "yearly",
+    "year": "1405",
+    "month": "9",
+    "activeTab": "expense",
+    "chartMode": "compare",
+    "breakdownView": "list"
+   },
+   "result": {
+    "period": "سال ۱۴۰۵",
+    "share": [
+     "22.9426%",
+     "77.0574%"
+    ],
+    "summary": [
+     "هزینه سال ۱۴۰۵",
+     "۵۳،۸۸۱،۰۰۰ ریال",
+     "سال مالی ۱۴۰۵"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "",
+     "font-mono"
+    ],
+    "bars": [
+     {
+      "h": "82%",
+      "kind": "compare"
+     }
+    ],
+    "dots": 0,
+    "chartText": "سال ۱۴۰۵ مقایسه ماهانه",
+    "title": "پولم کجا خرج شده؟",
+    "rows": [
+     {
+      "t": [
+       "اجاره خانه",
+       "%۸۳.۵",
+       "۴۵،۰۰۰،۰۰۰ ریال"
+      ],
+      "w": "83.5174%",
+      "c": "rgb(59, 130, 246)"
+     },
+     {
+      "t": [
+       "🍔",
+       "خوراک",
+       "%۵.۷",
+       "۳،۰۷۰،۰۰۰ ریال"
+      ],
+      "w": "5.69774%",
+      "c": "rgb(249, 115, 22)"
+     },
+     {
+      "t": [
+       "پزشکی و دارو",
+       "%۴.۶",
+       "۲،۵۰۰،۰۰۰ ریال"
+      ],
+      "w": "4.63985%",
+      "c": "rgb(244, 63, 94)"
+     },
+     {
+      "t": [
+       "نان و لبنیات",
+       "%۲.۴",
+       "۱،۳۲۰،۰۰۰ ریال"
+      ],
+      "w": "2.44984%",
+      "c": "rgb(249, 115, 22)"
+     },
+     {
+      "t": [
+       "قبض برق",
+       "%۱.۳",
+       "۷۰۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(59, 130, 246)"
+     },
+     {
+      "t": [
+       "لوازم التحریر",
+       "%۱.۱",
+       "۶۰۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(6, 182, 212)"
+     },
+     {
+      "t": [
+       "حمل و نقل",
+       "%۰.۶",
+       "۳۵۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(168, 85, 247)"
+     },
+     {
+      "t": [
+       "تاکسی اینترنتی",
+       "%۰.۵",
+       "۲۵۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(6, 182, 212)"
+     },
+     {
+      "t": [
+       "کتاب و کلاس زبان",
+       "%۰.۱",
+       "۶۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(99, 102, 241)"
+     },
+     {
+      "t": [
+       "کارمزد بانکی",
+       "< %۰.۱",
+       "۳۱،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(168, 85, 247)"
+     }
+    ],
+    "paths": [],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "y-inc-daily": {
+   "state": {
+    "periodType": "yearly",
+    "year": "1405",
+    "month": "9",
+    "activeTab": "income",
+    "chartMode": "daily",
+    "breakdownView": "chart"
+   },
+   "result": {
+    "period": "سال ۱۴۰۵",
+    "share": [
+     "22.9426%",
+     "77.0574%"
+    ],
+    "summary": [
+     "درآمد سال ۱۴۰۵",
+     "۱۸۰،۹۷۰،۰۰۰ ریال",
+     "میانگین درآمد ماهانه ۱۵،۰۸۰،۸۳۳ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "",
+     "font-bold text-stone-200 font-mono"
+    ],
+    "bars": [
+     {
+      "h": "53.3647%",
+      "kind": "day"
+     },
+     {
+      "h": "60.0353%",
+      "kind": "day"
+     },
+     {
+      "h": "68%",
+      "kind": "day"
+     },
+     {
+      "h": "60.0353%",
+      "kind": "day"
+     }
+    ],
+    "dots": 8,
+    "chartText": "اسفندشهریورفروردین مقایسه ماهانه",
+    "title": "پولم از کجا اومده؟",
+    "rows": [
+     {
+      "t": [
+       "حقوق",
+       "%۹۵.۰",
+       "۱۷۱،۸۷۰،۰۰۰ ریال"
+      ],
+      "w": "94.9715%",
+      "c": "rgb(16, 185, 129)"
+     },
+     {
+      "t": [
+       "فروش",
+       "%۴.۴",
+       "۷،۹۵۰،۰۰۰ ریال"
+      ],
+      "w": "4.39299%",
+      "c": "rgb(14, 165, 233)"
+     },
+     {
+      "t": [
+       "سود سپرده",
+       "%۰.۶",
+       "۱،۱۵۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(20, 184, 166)"
+     }
+    ],
+    "paths": [
+     {
+      "d": "M 80 80 L 150 80 A 70 70 0 1 1 146.53517201386964 58.249807240284575 Z",
+      "f": "#10b981"
+     },
+     {
+      "d": "M 80 80 L 146.53517201386964 58.249807240284575 A 70 70 0 0 1 149.94421048418562 77.20582395974448 Z",
+      "f": "#0ea5e9"
+     },
+     {
+      "d": "M 80 80 L 149.94421048418562 77.20582395974448 A 70 70 0 0 1 150 79.99999999999999 Z",
+      "f": "#14b8a6"
+     }
+    ],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "d-exp": {
+   "state": {
+    "periodType": "daily",
+    "currentDateStr": "1405/09/16",
+    "activeTab": "expense",
+    "chartMode": "compare",
+    "breakdownView": "list"
+   },
+   "result": {
+    "period": "۱۶ آذر ۱۴۰۵",
+    "share": [
+     "50%",
+     "50%"
+    ],
+    "summary": [
+     "هزینه ۱۶ آذر ۱۴۰۵",
+     "۰ ریال",
+     "اختلاف با روز قبل ۲۵۰،۰۰۰ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "font-mono",
+     "lucide lucide-arrow-down-right text-emerald-400",
+     "",
+     "font-black font-mono text-emerald-400"
+    ],
+    "bars": [
+     {
+      "h": "82%",
+      "kind": "compare"
+     },
+     {
+      "h": "12%",
+      "kind": "compare"
+     },
+     {
+      "h": "19.68%",
+      "kind": "compare"
+     }
+    ],
+    "dots": 0,
+    "chartText": "۱۵ آذر ۱۶ آذر ۱۴۰۵ ۱۷ آذر مقایسه روزانه",
+    "title": "پولم کجا خرج شده؟",
+    "rows": [],
+    "paths": [],
+    "circles": [],
+    "empty": "هیچ تراکنشی برای هزینه‌ها در این دوره ثبت نشده است."
+   }
+  },
+  "d-inc": {
+   "state": {
+    "periodType": "daily",
+    "currentDateStr": "1405/09/16",
+    "activeTab": "income",
+    "chartMode": "daily",
+    "breakdownView": "list"
+   },
+   "result": {
+    "period": "۱۶ آذر ۱۴۰۵",
+    "share": [
+     "50%",
+     "50%"
+    ],
+    "summary": [
+     "درآمد ۱۶ آذر ۱۴۰۵",
+     "-۱۳۰،۰۰۰ ریال",
+     "اختلاف با روز قبل ۱۳۰،۰۰۰ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "font-mono",
+     "lucide lucide-arrow-down-right text-emerald-400",
+     "",
+     "font-black font-mono text-rose-400"
+    ],
+    "bars": [
+     {
+      "h": "8%",
+      "kind": "compare"
+     },
+     {
+      "h": "12%",
+      "kind": "compare"
+     },
+     {
+      "h": "82%",
+      "kind": "compare"
+     }
+    ],
+    "dots": 0,
+    "chartText": "۱۵ آذر ۱۶ آذر ۱۴۰۵ ۱۷ آذر مقایسه روزانه",
+    "title": "پولم از کجا اومده؟",
+    "rows": [
+     {
+      "t": [
+       "حقوق",
+       "%۱۰۰.۰",
+       "-۱۳۰،۰۰۰ ریال"
+      ],
+      "w": "100%",
+      "c": "rgb(16, 185, 129)"
+     }
+    ],
+    "paths": [],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "c-exp-daily": {
+   "state": {
+    "periodType": "custom",
+    "customRange": "{\"start\": \"1405/08/15\", \"end\": \"1405/09/10\"}",
+    "activeTab": "expense",
+    "chartMode": "daily",
+    "breakdownView": "list"
+   },
+   "result": {
+    "period": "۰۸/۱۵ تا ۰۹/۱۰",
+    "share": [
+     "29.0518%",
+     "70.9482%"
+    ],
+    "summary": [
+     "هزینه ۰۸/۱۵ تا ۰۹/۱۰",
+     "۱۹،۶۵۵،۰۰۰ ریال",
+     "میانگین هزینه روزانه ۳،۲۷۵،۸۳۳ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "font-mono",
+     "",
+     "font-bold text-stone-200 font-mono"
+    ],
+    "bars": [
+     {
+      "h": "7%",
+      "kind": "day"
+     },
+     {
+      "h": "68%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     },
+     {
+      "h": "11.3311%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     }
+    ],
+    "dots": 0,
+    "chartText": "یکشنبه، ۸ آذر ۱۴۰۵چهارشنبه، ۲۰ آبان ۱۴۰۵ مقایسه روزانه",
+    "title": "پولم کجا خرج شده؟",
+    "rows": [
+     {
+      "t": [
+       "اجاره خانه",
+       "%۷۶.۳",
+       "۱۵،۰۰۰،۰۰۰ ریال"
+      ],
+      "w": "76.3165%",
+      "c": "rgb(59, 130, 246)"
+     },
+     {
+      "t": [
+       "پزشکی و دارو",
+       "%۱۲.۷",
+       "۲،۵۰۰،۰۰۰ ریال"
+      ],
+      "w": "12.7194%",
+      "c": "rgb(244, 63, 94)"
+     },
+     {
+      "t": [
+       "🍔",
+       "خوراک",
+       "%۴.۰",
+       "۷۸۰،۰۰۰ ریال"
+      ],
+      "w": "3.96846%",
+      "c": "rgb(249, 115, 22)"
+     },
+     {
+      "t": [
+       "لوازم التحریر",
+       "%۳.۱",
+       "۶۰۰،۰۰۰ ریال"
+      ],
+      "w": "3.05266%",
+      "c": "rgb(6, 182, 212)"
+     },
+     {
+      "t": [
+       "نان و لبنیات",
+       "%۲.۱",
+       "۴۲۰،۰۰۰ ریال"
+      ],
+      "w": "2.13686%",
+      "c": "rgb(249, 115, 22)"
+     },
+     {
+      "t": [
+       "حمل و نقل",
+       "%۱.۸",
+       "۳۵۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(168, 85, 247)"
+     },
+     {
+      "t": [
+       "کارمزد بانکی",
+       "< %۰.۱",
+       "۵،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(168, 85, 247)"
+     }
+    ],
+    "paths": [],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "c-inc": {
+   "state": {
+    "periodType": "custom",
+    "customRange": "{\"start\": \"1405/08/15\", \"end\": \"1405/09/10\"}",
+    "activeTab": "income",
+    "chartMode": "compare",
+    "breakdownView": "list"
+   },
+   "result": {
+    "period": "۰۸/۱۵ تا ۰۹/۱۰",
+    "share": [
+     "29.0518%",
+     "70.9482%"
+    ],
+    "summary": [
+     "درآمد ۰۸/۱۵ تا ۰۹/۱۰",
+     "۴۸،۰۰۰،۰۰۰ ریال",
+     "اختلاف با دوره قبل ۴۸،۰۰۰،۰۰۰ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "font-mono",
+     "lucide lucide-arrow-up-right text-amber-400",
+     "",
+     "font-black font-mono text-emerald-400"
+    ],
+    "bars": [
+     {
+      "h": "82%",
+      "kind": "compare"
+     }
+    ],
+    "dots": 0,
+    "chartText": "۰۸/۱۵ تا ۰۹/۱۰ مقایسه روزانه",
+    "title": "پولم از کجا اومده؟",
+    "rows": [
+     {
+      "t": [
+       "حقوق",
+       "%۹۳.۸",
+       "۴۵،۰۰۰،۰۰۰ ریال"
+      ],
+      "w": "93.75%",
+      "c": "rgb(16, 185, 129)"
+     },
+     {
+      "t": [
+       "فروش",
+       "%۶.۳",
+       "۳،۰۰۰،۰۰۰ ریال"
+      ],
+      "w": "6.25%",
+      "c": "rgb(14, 165, 233)"
+     }
+    ],
+    "paths": [],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "d-inc-chart": {
+   "state": {
+    "periodType": "daily",
+    "currentDateStr": "1405/09/16",
+    "activeTab": "income",
+    "chartMode": "compare",
+    "breakdownView": "chart"
+   },
+   "result": {
+    "period": "۱۶ آذر ۱۴۰۵",
+    "share": [
+     "50%",
+     "50%"
+    ],
+    "summary": [
+     "درآمد ۱۶ آذر ۱۴۰۵",
+     "-۱۳۰،۰۰۰ ریال",
+     "اختلاف با روز قبل ۱۳۰،۰۰۰ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "font-mono",
+     "lucide lucide-arrow-down-right text-emerald-400",
+     "",
+     "font-black font-mono text-rose-400"
+    ],
+    "bars": [
+     {
+      "h": "8%",
+      "kind": "compare"
+     },
+     {
+      "h": "12%",
+      "kind": "compare"
+     },
+     {
+      "h": "82%",
+      "kind": "compare"
+     }
+    ],
+    "dots": 0,
+    "chartText": "۱۵ آذر ۱۶ آذر ۱۴۰۵ ۱۷ آذر مقایسه روزانه",
+    "title": "پولم از کجا اومده؟",
+    "rows": [
+     {
+      "t": [
+       "حقوق",
+       "%۱۰۰.۰",
+       "-۱۳۰،۰۰۰ ریال"
+      ],
+      "w": "100%",
+      "c": "rgb(16, 185, 129)"
+     }
+    ],
+    "paths": [],
+    "circles": [
+     "#10b981"
+    ],
+    "empty": null
+   }
+  },
+  "y-exp-chart": {
+   "state": {
+    "periodType": "yearly",
+    "year": "1405",
+    "month": "3",
+    "activeTab": "expense",
+    "chartMode": "daily",
+    "breakdownView": "chart"
+   },
+   "result": {
+    "period": "سال ۱۴۰۵",
+    "share": [
+     "22.9426%",
+     "77.0574%"
+    ],
+    "summary": [
+     "هزینه سال ۱۴۰۵",
+     "۵۳،۸۸۱،۰۰۰ ریال",
+     "میانگین هزینه ماهانه ۴،۴۹۰،۰۸۳ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "",
+     "font-bold text-stone-200 font-mono"
+    ],
+    "bars": [
+     {
+      "h": "52.6639%",
+      "kind": "day"
+     },
+     {
+      "h": "52.8167%",
+      "kind": "day"
+     },
+     {
+      "h": "68%",
+      "kind": "day"
+     },
+     {
+      "h": "7%",
+      "kind": "day"
+     }
+    ],
+    "dots": 8,
+    "chartText": "اسفندشهریورفروردین مقایسه ماهانه",
+    "title": "پولم کجا خرج شده؟",
+    "rows": [
+     {
+      "t": [
+       "اجاره خانه",
+       "%۸۳.۵",
+       "۴۵،۰۰۰،۰۰۰ ریال"
+      ],
+      "w": "83.5174%",
+      "c": "rgb(59, 130, 246)"
+     },
+     {
+      "t": [
+       "🍔",
+       "خوراک",
+       "%۵.۷",
+       "۳،۰۷۰،۰۰۰ ریال"
+      ],
+      "w": "5.69774%",
+      "c": "rgb(249, 115, 22)"
+     },
+     {
+      "t": [
+       "پزشکی و دارو",
+       "%۴.۶",
+       "۲،۵۰۰،۰۰۰ ریال"
+      ],
+      "w": "4.63985%",
+      "c": "rgb(244, 63, 94)"
+     },
+     {
+      "t": [
+       "نان و لبنیات",
+       "%۲.۴",
+       "۱،۳۲۰،۰۰۰ ریال"
+      ],
+      "w": "2.44984%",
+      "c": "rgb(249, 115, 22)"
+     },
+     {
+      "t": [
+       "قبض برق",
+       "%۱.۳",
+       "۷۰۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(59, 130, 246)"
+     },
+     {
+      "t": [
+       "لوازم التحریر",
+       "%۱.۱",
+       "۶۰۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(6, 182, 212)"
+     },
+     {
+      "t": [
+       "حمل و نقل",
+       "%۰.۶",
+       "۳۵۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(168, 85, 247)"
+     },
+     {
+      "t": [
+       "تاکسی اینترنتی",
+       "%۰.۵",
+       "۲۵۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(6, 182, 212)"
+     },
+     {
+      "t": [
+       "کتاب و کلاس زبان",
+       "%۰.۱",
+       "۶۰،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(99, 102, 241)"
+     },
+     {
+      "t": [
+       "کارمزد بانکی",
+       "< %۰.۱",
+       "۳۱،۰۰۰ ریال"
+      ],
+      "w": "2%",
+      "c": "rgb(168, 85, 247)"
+     }
+    ],
+    "paths": [
+     {
+      "d": "M 80 80 L 150 80 A 70 70 0 1 1 115.6986774104572 19.78700778781947 Z",
+      "f": "#3b82f6"
+     },
+     {
+      "d": "M 80 80 L 115.6986774104572 19.78700778781947 A 70 70 0 0 1 134.5340848668883 36.11340081834744 Z",
+      "f": "#f97316"
+     },
+     {
+      "d": "M 80 80 L 134.5340848668883 36.11340081834744 A 70 70 0 0 1 144.8468486195426 53.63930531806635 Z",
+      "f": "#f43f5e"
+     },
+     {
+      "d": "M 80 80 L 144.8468486195426 53.63930531806635 A 70 70 0 0 1 148.12177665742473 63.893369531899495 Z",
+      "f": "#f97316"
+     },
+     {
+      "d": "M 80 80 L 148.12177665742473 63.893369531899495 A 70 70 0 0 1 149.20824909198512 69.50151165063558 Z",
+      "f": "#3b82f6"
+     },
+     {
+      "d": "M 80 80 L 149.20824909198512 69.50151165063558 A 70 70 0 0 1 149.77286839003347 74.36556687615632 Z",
+      "f": "#06b6d4"
+     },
+     {
+      "d": "M 80 80 L 149.77286839003347 74.36556687615632 A 70 70 0 0 1 149.94466396764096 77.2171988116673 Z",
+      "f": "#a855f7"
+     },
+     {
+      "d": "M 80 80 L 149.94466396764096 77.2171988116673 A 70 70 0 0 1 149.99605873900322 79.25719383012263 Z",
+      "f": "#06b6d4"
+     },
+     {
+      "d": "M 80 80 L 149.99605873900322 79.25719383012263 A 70 70 0 0 1 149.99954261765055 79.74695194186361 Z",
+      "f": "#6366f1"
+     },
+     {
+      "d": "M 80 80 L 149.99954261765055 79.74695194186361 A 70 70 0 0 1 150 79.99999999999999 Z",
+      "f": "#a855f7"
+     }
+    ],
+    "circles": [],
+    "empty": null
+   }
+  },
+  "w-exp-y1404": {
+   "state": {
+    "periodType": "weekly",
+    "currentDateStr": "1405/01/02",
+    "activeTab": "expense",
+    "chartMode": "compare",
+    "breakdownView": "list"
+   },
+   "result": {
+    "period": "۱/۱ تا ۱/۷",
+    "share": [
+     "50%",
+     "50%"
+    ],
+    "summary": [
+     "هزینه ۱/۱ تا ۱/۷",
+     "۰ ریال",
+     "اختلاف با هفته قبل ۰ ریال"
+    ],
+    "summaryCls": [
+     "text-xs text-stone-400 font-medium",
+     "font-mono",
+     "font-mono",
+     "lucide lucide-arrow-left-right text-stone-400",
+     "",
+     "font-black font-mono text-emerald-400"
+    ],
+    "bars": [
+     {
+      "h": "8%",
+      "kind": "compare"
+     },
+     {
+      "h": "12%",
+      "kind": "compare"
+     },
+     {
+      "h": "8%",
+      "kind": "compare"
+     }
+    ],
+    "dots": 0,
+    "chartText": "۱۲/۲۳ تا ۱۲/۲۹ ۱/۱ تا ۱/۷ ۱/۸ تا ۱/۱۴ مقایسه روزانه",
+    "title": "پولم کجا خرج شده؟",
+    "rows": [],
+    "paths": [],
+    "circles": [],
+    "empty": "هیچ تراکنشی برای هزینه‌ها در این دوره ثبت نشده است."
+   }
+  }
+ }
+}

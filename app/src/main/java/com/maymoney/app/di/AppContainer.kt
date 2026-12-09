@@ -63,6 +63,7 @@ import com.maymoney.app.domain.usecase.GetMonthlyTotalsUseCase
 import com.maymoney.app.domain.usecase.GetPeriodTotalsUseCase
 import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
 import com.maymoney.app.domain.usecase.more.GetMorePageUseCase
+import com.maymoney.app.domain.usecase.reports.GetSimpleReportUseCase
 
 /**
  * ظرف ساده و دستی وابستگی‌ها (بدون Hilt). یک نمونه برای کل برنامه کافی است و همه‌چیز lazy ساخته می‌شود،
@@ -181,6 +182,10 @@ class AppContainer(context: Context) {
     }
 
     // صفحهٔ «بیشتر» (۵g، فقط-خواندنی): پروفایل و `hesabno:last_backup_date`.
+    val getSimpleReport: GetSimpleReportUseCase by lazy {
+        GetSimpleReportUseCase(transactionRepository, ledgerAccounts, storedValueRepository, LedgerDocumentMapper::fromTransaction)
+    }
+
     val getMorePage: GetMorePageUseCase by lazy { GetMorePageUseCase(userProfileRepository, storedValueRepository) }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
