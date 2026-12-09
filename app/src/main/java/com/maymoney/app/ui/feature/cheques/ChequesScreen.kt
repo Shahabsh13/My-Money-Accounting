@@ -108,6 +108,7 @@ fun ChequesScreen(
     }
 }
 
+/* حاشیهٔ Compose داخل جعبه رسم می‌شود ولی در WebView بیرون padding است؛ پس padding جعبه‌های حاشیه‌دار ۱dp بیشتر از CSS است. */
 @Composable
 private fun Modifier.tap(onClick: () -> Unit): Modifier =
     this.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
@@ -168,7 +169,7 @@ private fun FilterBox(
             .clip(shape)
             .background(p.StickyBg)
             .border(1.dp, p.StickyBorder, shape)
-            .padding(start = 12.dp, end = 12.dp, top = 3.75.dp, bottom = 11.25.dp),
+            .padding(start = 13.dp, end = 13.dp, top = 4.75.dp, bottom = 12.25.dp),
     ) {
         TypeTabs(state.type, p, onType)
         Spacer(Modifier.height(9.375.dp))
@@ -182,7 +183,7 @@ private fun FilterBox(
 private fun TypeTabs(selected: ChequeTypeFilter, p: ChequesPalette, onType: (ChequeTypeFilter) -> Unit) {
     val shape = RoundedCornerShape(15.dp)
     Row(
-        modifier = Modifier.fillMaxWidth().clip(shape).background(p.TabsBg).border(1.dp, p.TabsBorder, shape).padding(3.75.dp),
+        modifier = Modifier.fillMaxWidth().clip(shape).background(p.TabsBg).border(1.dp, p.TabsBorder, shape).padding(4.75.dp),
         horizontalArrangement = Arrangement.spacedBy(3.75.dp),
     ) {
         listOf(
@@ -225,7 +226,7 @@ private fun StatusChips(state: ChequesUiState, p: ChequesPalette, onStatus: (Che
                     .background(if (on) colors.first else p.ChipBg)
                     .border(1.dp, if (on) colors.third else p.ChipBorder, shape)
                     .tap { onStatus(status) }
-                    .padding(horizontal = 11.25.dp),
+                    .padding(horizontal = 12.25.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 WebText(label, 11f, if (on) colors.second else p.ChipText, FontWeight.Bold, lineHeight = 16.5f)
@@ -277,7 +278,7 @@ private fun EmptyBox(p: ChequesPalette) {
                     style = Stroke(width = w, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 3.dp.toPx()))),
                 )
             }
-            .padding(45.dp),
+            .padding(46.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         LucideIcon(Lucide.CircleAlert, 32.dp, p.EmptyIcon)
@@ -298,7 +299,7 @@ private fun ChequeCardView(ui: ChequeCardUi, p: ChequesPalette, onUnwired: (Stri
     val bg = card.cardKey?.let { p.CardBg[it] } ?: p.CardDefaultBg
     val border = card.cardKey?.let { p.CardBorder[it] } ?: p.CardDefaultBorder
     Column(
-        modifier = Modifier.fillMaxWidth().clip(shape).background(bg).border(1.dp, border, shape).padding(15.dp),
+        modifier = Modifier.fillMaxWidth().clip(shape).background(bg).border(1.dp, border, shape).padding(16.dp),
     ) {
         card.bannerText?.let { message ->
             Banner(message, card.displayKey, p) { onUnwired(ChequeUnwiredAction.CANCEL_RESOLUTION, card.position) }
@@ -358,7 +359,7 @@ private fun TopRow(card: ChequeCard, p: ChequesPalette) {
                         .clip(chipShape)
                         .background(p.MetaChipBg)
                         .border(1.dp, p.MetaChipBorder, chipShape)
-                        .padding(horizontal = 5.625.dp, vertical = 1.875.dp),
+                        .padding(horizontal = 6.625.dp, vertical = 2.875.dp),
                 ) {
                     WebText(chip, 9f, p.MetaChipText, FontWeight.Bold, lineHeight = 13.5f)
                 }
@@ -388,7 +389,7 @@ private fun InfoGrid(ui: ChequeCardUi, p: ChequesPalette) {
 private fun InfoBox(icon: Lucide, label: String, value: String, logo: ByteArray?, p: ChequesPalette, modifier: Modifier) {
     val shape = RoundedCornerShape(11.25.dp)
     Row(
-        modifier = modifier.height(55.5.dp).clip(shape).background(p.InfoBg).border(1.dp, p.InfoBorder, shape).padding(9.375.dp),
+        modifier = modifier.height(55.5.dp).clip(shape).background(p.InfoBg).border(1.dp, p.InfoBorder, shape).padding(10.375.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         LucideIcon(icon, 15.dp, p.InfoIcon)
@@ -420,7 +421,7 @@ private fun BankMark(logo: ByteArray, label: String, p: ChequesPalette) {
 private fun PseudoBox(label: String, value: String, p: ChequesPalette, modifier: Modifier) {
     val shape = RoundedCornerShape(11.25.dp)
     Box(
-        modifier = modifier.height(55.5.dp).clip(shape).background(p.PseudoBg).border(1.dp, p.PseudoBorder, shape).padding(9.375.dp),
+        modifier = modifier.height(55.5.dp).clip(shape).background(p.PseudoBg).border(1.dp, p.PseudoBorder, shape).padding(10.375.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
         Column {
@@ -435,7 +436,7 @@ private fun Note(text: String, bg: Color, border: Color, color: Color) {
     val shape = RoundedCornerShape(7.5.dp)
     Box(
         modifier = Modifier.fillMaxWidth().clip(shape).background(bg).border(1.dp, border, shape)
-            .padding(horizontal = 9.375.dp, vertical = 5.625.dp),
+            .padding(horizontal = 10.375.dp, vertical = 6.625.dp),
     ) {
         WrapText(text, 10f, color, FontWeight.Bold, 15f)
     }
@@ -446,7 +447,7 @@ private fun ResolutionNote(text: String, button: Boolean, p: ChequesPalette, onB
     val shape = RoundedCornerShape(7.5.dp)
     Column(
         modifier = Modifier.fillMaxWidth().clip(shape).background(p.ResolutionBg).border(1.dp, p.ResolutionBorder, shape)
-            .padding(horizontal = 9.375.dp, vertical = 5.625.dp),
+            .padding(horizontal = 10.375.dp, vertical = 6.625.dp),
     ) {
         WrapText(text, 10f, p.ResolutionText, FontWeight.Bold, 15f)
         if (button) {
@@ -454,7 +455,7 @@ private fun ResolutionNote(text: String, button: Boolean, p: ChequesPalette, onB
             val buttonShape = RoundedCornerShape(5.625.dp)
             Box(
                 modifier = Modifier.clip(buttonShape).border(1.dp, p.ResolutionButton, buttonShape).tap(onButton)
-                    .padding(horizontal = 7.5.dp, vertical = 3.75.dp),
+                    .padding(horizontal = 8.5.dp, vertical = 4.75.dp),
             ) {
                 WebText("تسویه یا لغو مانده", 10f, p.ResolutionButton, FontWeight.Bold, lineHeight = 15f)
             }
@@ -467,21 +468,21 @@ private fun Banner(message: String, key: ChequeStatusKey, p: ChequesPalette, onB
     val shape = RoundedCornerShape(11.25.dp)
     Column(
         modifier = Modifier.fillMaxWidth().clip(shape).background(p.BannerBg).border(1.dp, p.BannerBorder, shape)
-            .padding(horizontal = 11.25.dp, vertical = 7.5.dp),
+            .padding(horizontal = 12.25.dp, vertical = 8.5.dp),
     ) {
         // 140 این پیام را «پایین کارت» می‌گیرد و «وضعیت چک:» و مقدار را دو طرف آن می‌گذارد (اثر بازتولیدشدهٔ WebView).
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            WrapText("وضعیت چک:", 11f, p.StatusLabel, FontWeight.ExtraBold, 16.5f, Modifier.width(38.dp))
+            WrapText("وضعیت چک:", 11f, p.StatusLabel, FontWeight.ExtraBold, 16.5f, Modifier.width(30.dp))
             Spacer(Modifier.width(5.25.dp))
             WrapText(message, 11f, p.BannerText, FontWeight.ExtraBold, 16.5f, Modifier.weight(1f))
             Spacer(Modifier.width(5.25.dp))
-            WrapText(key.label, 11f, p.StatusValue[key] ?: p.StatusLabel, FontWeight.Black, 16.5f, Modifier.width(40.dp))
+            WrapText(key.label, 11f, p.StatusValue[key] ?: p.StatusLabel, FontWeight.Black, 16.5f, Modifier.width(34.dp))
         }
         Spacer(Modifier.height(3.75.dp))
         val buttonShape = RoundedCornerShape(7.5.dp)
         Box(
             modifier = Modifier.clip(buttonShape).background(p.BannerButtonBg).border(1.dp, p.BannerButtonBorder, buttonShape)
-                .tap(onButton).padding(horizontal = 9.375.dp, vertical = 3.75.dp),
+                .tap(onButton).padding(horizontal = 10.375.dp, vertical = 4.75.dp),
         ) {
             WebText("لغو ثبت پرداخت با حساب دیگر", 10f, p.BannerButtonText, FontWeight.Bold, lineHeight = 15f)
         }
@@ -508,7 +509,7 @@ private fun Footer(card: ChequeCard, p: ChequesPalette, onUnwired: (String, Int)
             Row(
                 modifier = Modifier.height(32.dp).clip(shape).background(p.BounceBg).border(1.dp, p.BounceBorder, shape)
                     .tap { onUnwired(ChequeUnwiredAction.BOUNCE, card.position) }
-                    .padding(horizontal = 11.25.dp),
+                    .padding(horizontal = 12.25.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 LucideIcon(Lucide.Undo2, 15.dp, p.BounceText)
