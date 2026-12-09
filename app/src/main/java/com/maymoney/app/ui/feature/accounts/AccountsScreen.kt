@@ -1,0 +1,568 @@
+package com.maymoney.app.ui.feature.accounts
+
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
+import com.maymoney.app.ui.components.Lucide
+import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.feature.addtransaction.PickerTabUi
+import com.maymoney.app.ui.feature.home.WebText
+import com.maymoney.app.ui.theme.Vazirmatn
+
+/**
+ * صفحهٔ فقط-خواندنی «سرفصل حساب‌ها»، پورت `I9` در `067-inline.js` (با 099/182): سربرگ با دکمهٔ برگشت، کارت چسبان
+ * زبانه‌ها و جست‌وجو، سنجاق‌شده‌ها، «N سرفصل/حساب»، کارت‌های سرگروه بازشونده (هزینه/درآمد) یا فهرست ساده و دکمه‌های
+ * «افزودن …». ابعاد از computed style WebView در ۳۹۳dp؛ مانده ندارد (مثل WebView). سنجاق، گزینه‌های منوی ⋮ و
+ * «افزودن …» فقط ظاهرند (هیچ نوشتنی؛ ثبت در ممیزی ۵f). نوار پایین مثل WebView در این صفحه نیست.
+ */
+@Composable
+fun AccountsScreen(
+    state: AccountsUiState,
+    onBack: () -> Unit,
+    onTab: (String) -> Unit,
+    onSearch: (String) -> Unit,
+    onToggle: (Int) -> Unit,
+    onMenu: (Int) -> Unit,
+    onCloseMenu: () -> Unit,
+) {
+    CompositionLocalProvider(LocalAccountsPalette provides AccountsPalette.forTheme(state.themeRaw)) {
+        AccountsContent(state, onBack, onTab, onSearch, onToggle, onMenu, onCloseMenu)
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun AccountsContent(
+    state: AccountsUiState,
+    onBack: () -> Unit,
+    onTab: (String) -> Unit,
+    onSearch: (String) -> Unit,
+    onToggle: (Int) -> Unit,
+    onMenu: (Int) -> Unit,
+    onCloseMenu: () -> Unit,
+) {
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(AccountsColors.Page)
+            .windowInsetsPadding(WindowInsets.statusBars)
+            .tap(onCloseMenu),
+        contentPadding = PaddingValues(start = 15.dp, end = 15.dp, top = 11.25.dp, bottom = 105.dp),
+        verticalArrangement = Arrangement.spacedBy(7.5.dp),
+    ) {
+        item(key = "header") { Header(onBack) }
+        stickyHeader(key = "filters") { Filters(state, onTab, onSearch) }
+        if (state.pinned.isNotEmpty()) item(key = "pinned") { PinnedSection(state) }
+        item(key = "count") {
+            Row(Modifier.fillMaxWidth().padding(start = 3.75.dp, end = 3.75.dp, top = 1.875.dp)) {
+                WebText(state.countText, 11f, AccountsColors.CountText, AccountsColors.PlainWeight, lineHeight = 16.5f)
+            }
+        }
+        if (state.hierarchical) {
+            items(state.parents, key = { "p" + it.item.key }) { parent ->
+                val open = state.menuKey != null && (state.menuKey == parent.item.key || parent.children.any { it.key == state.menuKey })
+                ParentCard(parent, state.menuKey, onToggle, onMenu, onCloseMenu, Modifier.zIndex(if (open) 1f else 0f))
+            }
+            item(key = "add") { AddButton("افزودن دسته/گروه اصلی جدید به «${state.groupLabel}» +") }
+        } else {
+            items(state.flat, key = { "f" + it.key }) { row ->
+                FlatCard(row, state.menuKey == row.key, onMenu, onCloseMenu, Modifier.zIndex(if (state.menuKey == row.key) 1f else 0f))
+            }
+            item(key = "add") { AddButton("افزودن حساب جدید به «${state.groupLabel}» +") }
+        }
+    }
+}
+
+/** لمس بدون موج (مثل دکمه‌های WebView که فقط رنگ hover دارند). */
+@Composable
+private fun Modifier.tap(onClick: () -> Unit): Modifier =
+    this.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+
+private fun Modifier.dashedBorder(color: Color, radius: Dp, width: Dp = 2.dp): Modifier = this.drawBehind {
+    val w = width.toPx()
+    drawRoundRect(
+        color = color,
+        topLeft = Offset(w / 2, w / 2),
+        size = Size(size.width - w, size.height - w),
+        cornerRadius = CornerRadius(radius.toPx() - w / 2),
+        style = Stroke(width = w, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3 * w, 3 * w))),
+    )
+}
+
+private fun iconOf(name: String): Lucide = when (name) {
+    "TrendingUp" -> Lucide.TrendingUp
+    "Banknote" -> Lucide.Banknote
+    "Landmark" -> Lucide.Landmark
+    "Users" -> Lucide.Users
+    "Gem" -> Lucide.Gem
+    "HandCoins" -> Lucide.HandCoins
+    "BadgeDollarSign" -> Lucide.BadgeDollarSign
+    else -> Lucide.TrendingDown
+}
+
+@Composable
+private fun Emoji(text: String, size: Float, color: Color) {
+    if (text.isNotEmpty()) {
+        Text(text, style = TextStyle(fontSize = size.sp, color = color, lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)), maxLines = 1)
+    }
+}
+
+@Composable
+private fun Header(onBack: () -> Unit) {
+    Row(Modifier.fillMaxWidth().height(36.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.25.dp)) {
+        Box(
+            Modifier.size(36.dp).clip(RoundedCornerShape(11.25.dp)).background(AccountsColors.BackButton).clickable(onClick = onBack),
+            contentAlignment = Alignment.Center,
+        ) { LucideIcon(Lucide.ArrowRight, 21.dp, AccountsColors.Muted) }
+        WebText("سرفصل حساب‌ها", 18.75f, AccountsColors.Title, FontWeight.Black, lineHeight = 26.25f, modifier = Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun Filters(state: AccountsUiState, onTab: (String) -> Unit, onSearch: (String) -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(AccountsColors.FilterBg, shape)
+            .border(1.dp, AccountsColors.FilterBorder, shape)
+            .tap {}
+            .padding(start = 13.dp, end = 13.dp, top = 4.75.dp, bottom = 8.5.dp),
+        verticalArrangement = Arrangement.spacedBy(7.5.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 1.875.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.625.dp),
+        ) { state.tabs.forEach { tab -> GroupTab(tab) { onTab(tab.id) } } }
+        SearchField(state.query, onSearch)
+    }
+}
+
+@Composable
+private fun GroupTab(tab: PickerTabUi, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(11.25.dp)
+    val iconColor = if (tab.active) AccountsColors.TabActiveText else AccountsColors.TabIcon
+    val labelColor = if (tab.active) AccountsColors.TabActiveText else AccountsColors.TabLabel
+    Row(
+        Modifier
+            .height(28.3.dp)
+            .clip(shape)
+            .background(if (tab.active) AccountsColors.TabActiveBg else AccountsColors.TabBg)
+            .then(if (tab.active) Modifier else Modifier.border(1.dp, AccountsColors.TabBorder, shape))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 11.25.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.625.dp),
+    ) {
+        LucideIcon(iconOf(tab.iconName), 15.dp, iconColor)
+        WebText(tab.label, 11.25f, labelColor, if (tab.active) AccountsColors.TabActiveWeight else AccountsColors.LabelWeight, lineHeight = 15f)
+    }
+}
+
+@Composable
+private fun SearchField(query: String, onSearch: (String) -> Unit) {
+    val textStyle = TextStyle(
+        fontFamily = Vazirmatn,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        color = AccountsColors.SearchText,
+        textDirection = TextDirection.Rtl,
+        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    )
+    BasicTextField(
+        value = query,
+        onValueChange = onSearch,
+        singleLine = true,
+        textStyle = textStyle,
+        cursorBrush = SolidColor(AccountsColors.SearchText),
+        modifier = Modifier.fillMaxWidth(),
+        decorationBox = { inner ->
+            val shape = RoundedCornerShape(11.25.dp)
+            Box(
+                Modifier.fillMaxWidth().height(29.3.dp).clip(shape).background(AccountsColors.SearchBg).border(1.dp, AccountsColors.SearchBorder, shape),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                LucideIcon(Lucide.Search, 16.dp, AccountsColors.Muted, modifier = Modifier.align(Alignment.CenterStart).padding(start = 11.25.dp))
+                Box(Modifier.fillMaxWidth().padding(start = 33.75.dp, end = 11.25.dp)) {
+                    if (query.isEmpty()) Text("جستجو", style = textStyle.copy(color = AccountsColors.Placeholder), maxLines = 1)
+                    inner()
+                }
+            }
+        },
+    )
+}
+
+@Composable
+private fun PinnedSection(state: AccountsUiState) {
+    val shape = RoundedCornerShape(15.dp)
+    Column(
+        Modifier.fillMaxWidth().background(AccountsColors.PinnedBox, shape).border(1.dp, AccountsColors.PinnedBorder, shape).padding(8.5.dp),
+        verticalArrangement = Arrangement.spacedBy(5.625.dp),
+    ) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 3.75.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
+                LucideIcon(Lucide.Pin, 11.dp, AccountsColors.PinnedIcon)
+                WebText("سنجاق‌شده‌ها (دسترسی سریع)", 10.5f, AccountsColors.PinnedLabel, FontWeight.Bold, lineHeight = 15.75f)
+            }
+            WebText(state.pinnedCountText, 9.5f, AccountsColors.Muted, lineHeight = 14.25f)
+        }
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 1.875.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.625.dp),
+        ) {
+            state.pinned.forEach { item ->
+                val chipShape = RoundedCornerShape(11.25.dp)
+                Row(
+                    Modifier
+                        .height(32.dp)
+                        .background(AccountsColors.ChipBg, chipShape)
+                        .border(1.dp, AccountsColors.ChipBorder, chipShape)
+                        .padding(horizontal = 10.375.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.625.dp),
+                ) {
+                    if (item.bankBackground != null) BankLogo(item, 16.dp) else Emoji(item.picture, 13.125f, AccountsColors.Name)
+                    WebText(item.name, 11.25f, AccountsColors.ChipText, FontWeight.Bold, lineHeight = 14.0625f, modifier = Modifier.widthIn(max = 110.dp), overflow = TextOverflow.Ellipsis)
+                    // برداشتن سنجاق هنوز بومی نیست (فقط ظاهر).
+                    Box(Modifier.padding(1.875.dp)) { LucideIcon(Lucide.PinOff, 10.dp, AccountsColors.ChipUnpin) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PictureBox(item: AccountRowUi) {
+    if (item.bankBackground != null) {
+        BankLogo(item, 36.dp)
+    } else {
+        Box(Modifier.size(37.5.dp).clip(RoundedCornerShape(11.25.dp)).background(AccountsColors.PictureBox), contentAlignment = Alignment.Center) {
+            Emoji(item.picture, 18.75f, AccountsColors.Name)
+        }
+    }
+}
+
+@Composable
+private fun NameLines(item: AccountRowUi, nameColor: Color, modifier: Modifier) {
+    Column(modifier) {
+        WebText(item.name, 11.25f, nameColor, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
+        item.detail?.let { WebText(it, 10f, AccountsColors.Muted, lineHeight = 15f, ltr = false, modifier = Modifier.padding(top = 4.dp)) }
+        item.description?.let {
+            WebText(it, 10f, AccountsColors.Description, lineHeight = 15f, modifier = Modifier.padding(top = 1.875.dp), overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+/** دکمهٔ سنجاق (فقط ظاهر): سنجاق‌شده `PinOff` سبز روی زمینهٔ سبز کم‌رنگ، وگرنه `Pin` خاکستری. */
+@Composable
+private fun PinButton(item: AccountRowUi, icon: Dp) {
+    Box(
+        Modifier
+            .clip(RoundedCornerShape(7.5.dp))
+            .then(if (item.pinned) Modifier.background(AccountsColors.PinActiveBg) else Modifier)
+            .padding(5.625.dp),
+    ) { LucideIcon(if (item.pinned) Lucide.PinOff else Lucide.Pin, icon, if (item.pinned) AccountsColors.PinActiveIcon else AccountsColors.Muted) }
+}
+
+@Composable
+private fun SystemChip() {
+    Box(Modifier.background(AccountsColors.SystemBg, RoundedCornerShape(3.75.dp)).padding(horizontal = 5.625.dp, vertical = 1.875.dp)) {
+        WebText("سیستمی", 9f, AccountsColors.SystemText, AccountsColors.PlainWeight, lineHeight = 13.5f)
+    }
+}
+
+/**
+ * دکمهٔ ⋮ و منوی بازشوندهٔ آن (`absolute left-0`، ۱۳۵dp): [below] فاصلهٔ لبهٔ بالای منو از بالای ظرف دکمه‌ها؛ null یعنی
+ * منو بالای ظرف (`bottom-9`، آخرین زیرمجموعه). منو در اندازهٔ ردیف حساب نمی‌شود و روی کارت‌های بعدی رسم می‌شود.
+ */
+@Composable
+private fun MenuAnchor(item: AccountRowUi, icon: Dp, open: Boolean, below: Dp?, onMenu: (Int) -> Unit, onCloseMenu: () -> Unit, content: @Composable () -> Unit) {
+    Box {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
+            content()
+            Box(
+                Modifier
+                    .clip(RoundedCornerShape(7.5.dp))
+                    .then(if (open) Modifier.background(AccountsColors.MenuButtonOpen) else Modifier)
+                    .clickable { onMenu(item.key) }
+                    .padding(5.625.dp),
+            ) { LucideIcon(Lucide.EllipsisVertical, icon, AccountsColors.Muted) }
+        }
+        if (open) {
+            val gap = with(LocalDensity.current) { (below ?: 33.75.dp).roundToPx() }
+            Box(
+                Modifier
+                    .align(if (below != null) Alignment.TopEnd else Alignment.BottomEnd)
+                    .layout { measurable, _ ->
+                        val placeable = measurable.measure(Constraints())
+                        layout(0, 0) { placeable.place(0, if (below != null) gap else -gap - placeable.height) }
+                    },
+            ) { AccountMenu(item, onCloseMenu) }
+        }
+    }
+}
+
+@Composable
+private fun AccountMenu(item: AccountRowUi, onCloseMenu: () -> Unit) {
+    val shape = RoundedCornerShape(15.dp)
+    Column(
+        Modifier
+            .width(135.dp)
+            .background(AccountsColors.MenuBg, shape)
+            .border(1.dp, AccountsColors.MenuBorder, shape)
+            .padding(4.75.dp),
+        verticalArrangement = Arrangement.spacedBy(1.875.dp),
+    ) {
+        // ویرایش، فعال/غیرفعال‌سازی و حذف در Native هنوز کاری نمی‌کنند (فقط ظاهر؛ WebView در `accounts_v5` می‌نویسد).
+        MenuItem(Lucide.Pencil, "ویرایش", AccountsColors.MenuIcon, AccountsColors.MenuText, Color.Transparent, onCloseMenu)
+        MenuItem(Lucide.Power, if (item.dimmed) "فعال‌سازی" else "غیرفعال‌سازی", AccountsColors.MenuIcon, AccountsColors.MenuText, Color.Transparent, onCloseMenu)
+        MenuItem(Lucide.Trash2, "حذف", AccountsColors.MenuDeleteIcon, AccountsColors.MenuDeleteText, AccountsColors.MenuDeleteBg, onCloseMenu)
+    }
+}
+
+@Composable
+private fun MenuItem(icon: Lucide, label: String, iconColor: Color, textColor: Color, background: Color, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(30.dp)
+            .clip(RoundedCornerShape(11.25.dp))
+            .background(background)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 11.25.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.5.dp),
+    ) {
+        LucideIcon(icon, 14.dp, iconColor)
+        WebText(label, 11.25f, textColor, AccountsColors.PlainWeight, lineHeight = 15f)
+    }
+}
+
+@Composable
+private fun FlatCard(item: AccountRowUi, menuOpen: Boolean, onMenu: (Int) -> Unit, onCloseMenu: () -> Unit, modifier: Modifier) {
+    val shape = RoundedCornerShape(15.dp)
+    Row(
+        modifier
+            .fillMaxWidth()
+            .alpha(if (item.dimmed) 0.4f else 1f)
+            .background(AccountsColors.Card, shape)
+            .border(1.dp, AccountsColors.CardBorder, shape)
+            .padding(12.25.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(11.25.dp),
+    ) {
+        PictureBox(item)
+        NameLines(item, AccountsColors.Name, Modifier.weight(1f))
+        if (item.system) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
+                PinButton(item, 15.dp)
+                SystemChip()
+            }
+        } else {
+            MenuAnchor(item, 16.dp, menuOpen, 37.5.dp, onMenu, onCloseMenu) { PinButton(item, 15.dp) }
+        }
+    }
+}
+
+@Composable
+private fun ParentCard(
+    parent: AccountsParentUi,
+    menuKey: Int?,
+    onToggle: (Int) -> Unit,
+    onMenu: (Int) -> Unit,
+    onCloseMenu: () -> Unit,
+    modifier: Modifier,
+) {
+    val shape = RoundedCornerShape(15.dp)
+    val item = parent.item
+    Column(
+        modifier
+            .fillMaxWidth()
+            .alpha(if (item.dimmed) 0.4f else 1f)
+            .background(AccountsColors.Card, shape)
+            .border(1.dp, AccountsColors.CardBorder, shape)
+            .padding(1.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().tap { onToggle(item.key) }.padding(11.25.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(11.25.dp),
+        ) {
+            Box(Modifier.padding(3.75.dp)) {
+                LucideIcon(
+                    Lucide.ChevronDown, 18.dp, if (parent.expanded) AccountsColors.Accent else AccountsColors.Muted,
+                    modifier = Modifier.rotate(if (parent.expanded) 180f else 0f),
+                )
+            }
+            PictureBox(item)
+            NameLines(item, AccountsColors.Name, Modifier.weight(1f))
+            if (item.system) {
+                SystemChip()
+            } else {
+                MenuAnchor(item, 16.dp, menuKey == item.key, 37.5.dp, onMenu, onCloseMenu) {}
+            }
+        }
+        if (parent.expanded) {
+            Column(Modifier.fillMaxWidth().background(AccountsColors.ChildArea, RoundedCornerShape(bottomStart = 14.dp, bottomEnd = 14.dp))) {
+                Box(Modifier.fillMaxWidth().height(1.dp).background(AccountsColors.ChildBorder))
+                Column(Modifier.fillMaxWidth().padding(7.5.dp), verticalArrangement = Arrangement.spacedBy(3.75.dp)) {
+                    parent.children.forEachIndexed { index, child ->
+                        val last = index == parent.children.lastIndex
+                        ChildRow(child, menuKey == child.key, last, onMenu, onCloseMenu, Modifier.zIndex(if (menuKey == child.key) 1f else 0f))
+                    }
+                    Spacer(Modifier.height(1.875.dp))
+                    AddChildButton(item.name)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChildRow(item: AccountRowUi, menuOpen: Boolean, last: Boolean, onMenu: (Int) -> Unit, onCloseMenu: () -> Unit, modifier: Modifier) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .alpha(if (item.dimmed) 0.4f else 1f)
+            .background(AccountsColors.ChildRow, RoundedCornerShape(11.25.dp))
+            .padding(horizontal = 11.25.dp, vertical = 7.5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(9.375.dp),
+    ) {
+        if (item.bankBackground != null) {
+            BankLogo(item, 30.dp)
+        } else {
+            Box(Modifier.size(30.dp).clip(RoundedCornerShape(7.5.dp)).background(AccountsColors.ChildRow), contentAlignment = Alignment.Center) {
+                Emoji(item.picture, 15f, AccountsColors.Name)
+            }
+        }
+        NameLines(item, AccountsColors.ChildName, Modifier.weight(1f))
+        if (item.system) {
+            PinButton(item, 14.dp)
+        } else {
+            // منوی آخرین زیرمجموعه بالای دکمه باز می‌شود (`bottom-9`)، بقیه پایین (`top-9`).
+            MenuAnchor(item, 15.dp, menuOpen, if (last) null else 33.75.dp, onMenu, onCloseMenu) { PinButton(item, 14.dp) }
+        }
+    }
+}
+
+@Composable
+private fun AddChildButton(parentName: String) {
+    val shape = RoundedCornerShape(11.25.dp)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(38.8.dp)
+            .background(AccountsColors.AddChildBg, shape)
+            .dashedBorder(AccountsColors.AddChildBorder, 11.25.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
+    ) {
+        // افزودن تفضیلی هنوز بومی نیست (فقط ظاهر).
+        LucideIcon(Lucide.Plus, 16.dp, AccountsColors.Accent)
+        WebText("افزودن تفضیلی به «$parentName» +", 11.25f, AccountsColors.AddChildLabel, AccountsColors.LabelWeight, lineHeight = 15f)
+    }
+}
+
+@Composable
+private fun AddButton(label: String) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(48.3.dp)
+            .background(AccountsColors.AddButtonBg, RoundedCornerShape(15.dp))
+            .dashedBorder(AccountsColors.AddButtonBorder, 15.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
+    ) {
+        // افزودن سرفصل/حساب هنوز بومی نیست (فقط ظاهر).
+        LucideIcon(Lucide.Plus, 18.dp, AccountsColors.Accent)
+        WebText(label, 11.25f, AccountsColors.AddButtonLabel, AccountsColors.LabelWeight, lineHeight = 15f)
+    }
+}
+
+/** لوگوی `Pa` (مثل انتخابگر ۵ه-۱): تصویر رسمی روی رنگ بانک یا آیکون پیش‌فرض. */
+@Composable
+private fun BankLogo(item: AccountRowUi, size: Dp) {
+    val shape = RoundedCornerShape(15.dp)
+    val bitmap = remember(item.bankLogo) {
+        item.bankLogo?.let { bytes -> BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap() }
+    }
+    Box(
+        Modifier.size(size).clip(shape).background(Color(item.bankBackground ?: 0xFFF1F5F9)).border(1.dp, AccountsColors.BankLogoBorder, shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (bitmap != null) {
+            Image(bitmap, contentDescription = item.name, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(1.875.dp))
+        } else {
+            val path = remember { PathParser().parsePathString(DEFAULT_BANK_ICON).toPath() }
+            Canvas(Modifier.fillMaxSize().padding(3.75.dp)) {
+                val factor = this.size.minDimension / 48f
+                scale(factor, factor, pivot = Offset.Zero) { drawPath(path, Color(0xFF0288D1)) }
+            }
+        }
+    }
+}
+
+private const val DEFAULT_BANK_ICON =
+    "M14 20L24 13L34 20V22H14V20ZM16 24H18V31H16V24ZM21 24H23V31H21V24ZM26 24H28V31H26V24ZM31 24H33V31H31V24ZM13 32H35V34H13V32Z"

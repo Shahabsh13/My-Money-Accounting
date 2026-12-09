@@ -41,6 +41,8 @@ import com.maymoney.app.domain.JalaliCalendar
 import androidx.activity.compose.BackHandler
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.compose.runtime.LaunchedEffect
+import com.maymoney.app.ui.feature.accounts.AccountsScreen
+import com.maymoney.app.ui.feature.accounts.AccountsViewModel
 import com.maymoney.app.ui.feature.addtransaction.AddTransactionScreen
 import com.maymoney.app.ui.feature.addtransaction.AddTransactionViewModel
 import com.maymoney.app.ui.feature.home.HomeAction
@@ -91,6 +93,13 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     dateLimit = container.getTransactionDateLimit,
                 )
             }
+            // مرحلهٔ ۵f: «سرفصل حساب‌ها» (فقط-خواندنی؛ فقط پایگاه دادهٔ Native).
+            initializer {
+                AccountsViewModel(
+                    pickerAccounts = container.getPickerAccounts,
+                    storedValues = container.storedValueRepository,
+                )
+            }
             // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
             initializer {
                 TransactionsViewModel(
@@ -105,6 +114,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val homeViewModel = provider[HomeViewModel::class.java]
         val transactionsViewModel = provider[TransactionsViewModel::class.java]
         val addViewModel = provider[AddTransactionViewModel::class.java]
+        val accountsViewModel = provider[AccountsViewModel::class.java]
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             var screen by remember { mutableStateOf(SCREEN_MENU) }
@@ -115,6 +125,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             val openHome = {
                 homeViewModel.refresh()
                 screen = SCREEN_HOME
+            }
+            val openAccounts = {
+                accountsViewModel.open()
+                screen = SCREEN_ACCOUNTS
             }
             val openAdd = { type: String ->
                 addViewModel.open(type)
@@ -153,6 +167,20 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onDateSelected = addViewModel::setDate,
                     onCloseDatePicker = addViewModel::closeDatePicker,
                 )
+            } else if (screen == SCREEN_ACCOUNTS) {
+                val accountsState by accountsViewModel.state.collectAsState()
+                // مثل WebView نوار پایین در این صفحه نیست؛ Back (و دکمهٔ برگشت) فعلاً به خانه برمی‌گردد چون صفحهٔ «بیشتر» هنوز بومی نیست.
+                BackHandler { openHome() }
+                BackHandler(enabled = accountsState.menuKey != null) { accountsViewModel.closeMenu() }
+                AccountsScreen(
+                    state = accountsState,
+                    onBack = openHome,
+                    onTab = accountsViewModel::selectTab,
+                    onSearch = accountsViewModel::search,
+                    onToggle = accountsViewModel::toggle,
+                    onMenu = accountsViewModel::toggleMenu,
+                    onCloseMenu = accountsViewModel::closeMenu,
+                )
             } else if (screen == SCREEN_TRANSACTIONS) {
                 val transactionsState by transactionsViewModel.state.collectAsState()
                 val rows = transactionsViewModel.rows.collectAsLazyPagingItems()
@@ -190,6 +218,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                             HomeAction.Income -> openAdd("income")
                             HomeAction.Expense -> openAdd("expense")
                             HomeAction.Transfer -> openAdd("transfer")
+                            // ۵f (موقت، فقط پیش‌نمایش debug): زبانهٔ «بیشتر» تا بومی شدن صفحهٔ «بیشتر» مستقیم «سرفصل حساب‌ها» را باز
+                            // می‌کند (در WebView: «بیشتر» ← «سرفصل حساب‌ها»)؛ نوار «طلب و بدهی اشخاص» مثل WebView همین صفحه را باز می‌کند.
+                            HomeAction.TabMore, HomeAction.Accounts -> openAccounts()
                             else -> Unit
                         }
                     },
@@ -209,6 +240,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         const val SCREEN_HOME = 1
         const val SCREEN_TRANSACTIONS = 2
         const val SCREEN_ADD = 3
+        const val SCREEN_ACCOUNTS = 4
     }
 }
 
