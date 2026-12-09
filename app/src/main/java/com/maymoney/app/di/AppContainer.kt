@@ -8,6 +8,9 @@ import com.maymoney.app.data.local.db.TransactionRunner
 import com.maymoney.app.data.mapper.AccountExtraFields
 import com.maymoney.app.data.mapper.HomeExtraFields
 import com.maymoney.app.data.mapper.TransactionExtraFields
+import com.maymoney.app.data.repository.ChequePageRepositoryImpl
+import com.maymoney.app.domain.repository.ChequePageRepository
+import com.maymoney.app.domain.usecase.cheques.GetChequePageUseCase
 import com.maymoney.app.data.mapper.LedgerDocumentMapper
 import com.maymoney.app.data.migration.LegacyDataMigratorFactory
 import com.maymoney.app.data.repository.AccountRepositoryImpl
@@ -187,6 +190,10 @@ class AppContainer(context: Context) {
     }
 
     val getMorePage: GetMorePageUseCase by lazy { GetMorePageUseCase(userProfileRepository, storedValueRepository) }
+
+    // صفحهٔ «مدیریت چک‌ها» (۵i، فقط-خواندنی): اسناد دارای چک، پرداخت‌های جایگزین، ارز و لوگوی بانک.
+    val chequePageRepository: ChequePageRepository by lazy { ChequePageRepositoryImpl(database.transactionDao()) }
+    val getChequePage: GetChequePageUseCase by lazy { GetChequePageUseCase(chequePageRepository, storedValueRepository, bankLogos) }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
     val legacyDataMigrator: LegacyDataMigrator by lazy {

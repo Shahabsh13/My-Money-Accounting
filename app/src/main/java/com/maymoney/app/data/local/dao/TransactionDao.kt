@@ -33,6 +33,10 @@ interface TransactionDao {
     @Query("SELECT * FROM transactions WHERE hasCheck = 1 ORDER BY position")
     suspend fun getWithEmbeddedCheck(): List<TransactionEntity>
 
+    /** اسنادی که کلید `isCheckReplacementPayment` در extraJson دارند (نامزد «پرداخت جایگزین» چک، ۵i). */
+    @Query("SELECT * FROM transactions WHERE extraJson LIKE '%\"isCheckReplacementPayment\"%' ORDER BY position")
+    suspend fun getCheckReplacementCandidates(): List<TransactionEntity>
+
     /** اولین سند غیربرگشتی با `documentNumber ?? jsId` برابر [key] (به ترتیب اصلی). */
     @Query(
         "SELECT * FROM transactions WHERE (isReversal IS NULL OR isReversal = 0) AND " +

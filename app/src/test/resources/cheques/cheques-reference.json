@@ -1,0 +1,1768 @@
+{
+ "source": "WebView B9 + scripts 115/138/140/143/069 + CSS 235, captured 2026-12-10 393x873",
+ "currency": "rial",
+ "transactions": [
+  {
+   "id": 1001,
+   "documentNumber": 1,
+   "type": "income",
+   "title": "چک فروش به علی",
+   "amount": 25000000,
+   "date": "1405/09/01",
+   "method": "check",
+   "check": {
+    "number": "4411",
+    "dueDate": "1405/10/15",
+    "status": "received",
+    "sayadiId": "1234567890123456",
+    "bank": "ملت"
+   },
+   "account": "اسناد دریافتنی",
+   "category": "علی"
+  },
+  {
+   "id": 1002,
+   "documentNumber": 2,
+   "type": "expense",
+   "title": "چک اجاره دی",
+   "amount": 12000000,
+   "date": "1405/09/02",
+   "method": "check",
+   "check": {
+    "number": "9001",
+    "dueDate": "1405/10/01",
+    "status": "issued",
+    "bank": "ملی",
+    "linkedBank": "بانک ملی"
+   },
+   "account": "اسناد پرداختنی",
+   "category": "اجاره خانه"
+  },
+  {
+   "id": 1003,
+   "documentNumber": 3,
+   "type": "income",
+   "title": "چک رضا",
+   "amount": 8000000,
+   "date": "1405/09/03",
+   "method": "check",
+   "check": {
+    "number": "4412",
+    "dueDate": "1405/09/25",
+    "status": "in_progress",
+    "bank": "صادرات"
+   },
+   "account": "اسناد دریافتنی",
+   "category": "رضا"
+  },
+  {
+   "id": 1004,
+   "documentNumber": 4,
+   "type": "income",
+   "title": "چک شرکت آلفا",
+   "amount": 15500000,
+   "date": "1405/09/04",
+   "method": "check",
+   "check": {
+    "number": "4413",
+    "dueDate": "1405/09/20",
+    "status": "in_bank",
+    "sayadiId": "9876543210987654"
+   },
+   "account": "اسناد دریافتنی",
+   "category": "شرکت آلفا"
+  },
+  {
+   "id": 1005,
+   "documentNumber": 5,
+   "type": "income",
+   "title": "چک وصول‌شده علی",
+   "amount": 30000000,
+   "date": "1405/08/01",
+   "method": "check",
+   "check": {
+    "number": "4400",
+    "dueDate": "1405/09/01",
+    "status": "cleared",
+    "bank": "ملت",
+    "linkedBank": "ملت"
+   },
+   "account": "ملت",
+   "category": "علی"
+  },
+  {
+   "id": 1006,
+   "documentNumber": 6,
+   "type": "expense",
+   "title": "چک پاس‌شده اجاره",
+   "amount": 9000000,
+   "date": "1405/08/05",
+   "method": "check",
+   "check": {
+    "number": "9000",
+    "dueDate": "1405/09/01",
+    "status": "cleared",
+    "linkedBank": "بانک ملی"
+   },
+   "account": "بانک ملی",
+   "category": "اجاره خانه"
+  },
+  {
+   "id": 1007,
+   "documentNumber": 7,
+   "type": "income",
+   "title": "چک برگشتی رضا",
+   "amount": 4000000,
+   "date": "1405/08/10",
+   "method": "check",
+   "check": {
+    "number": "4401",
+    "dueDate": "1405/09/10",
+    "status": "bounced",
+    "bank": "تجارت"
+   },
+   "account": "اسناد دریافتنی",
+   "category": "رضا"
+  },
+  {
+   "id": 1008,
+   "documentNumber": 8,
+   "type": "expense",
+   "title": "چک برگشتی خرید",
+   "amount": 6000000,
+   "date": "1405/08/12",
+   "method": "check",
+   "check": {
+    "number": "9002",
+    "dueDate": "1405/09/12",
+    "status": "bounced",
+    "linkedBank": "ملت"
+   },
+   "account": "اسناد پرداختنی",
+   "category": "خوراک"
+  },
+  {
+   "id": 1009,
+   "documentNumber": 9,
+   "type": "expense",
+   "title": "چک مسترد شده",
+   "amount": 7000000,
+   "date": "1405/08/14",
+   "method": "check",
+   "check": {
+    "number": "9003",
+    "dueDate": "1405/09/14",
+    "status": "refunded",
+    "linkedBank": "ملت"
+   },
+   "account": "اسناد پرداختنی",
+   "category": "شرکت آلفا"
+  },
+  {
+   "id": 1010,
+   "documentNumber": 10,
+   "type": "income",
+   "title": "چک قدیمی برگشتی",
+   "amount": 2000000,
+   "date": "1405/08/16",
+   "method": "check",
+   "check": {
+    "number": "4402",
+    "dueDate": "1405/09/16",
+    "status": "returned"
+   },
+   "account": "اسناد دریافتنی",
+   "category": "علی"
+  },
+  {
+   "id": 1011,
+   "documentNumber": 11,
+   "type": "income",
+   "title": "چک لغو معامله",
+   "amount": 5000000,
+   "date": "1405/08/18",
+   "method": "check",
+   "check": {
+    "number": "4404",
+    "dueDate": "1405/09/18",
+    "status": "bounced",
+    "linkedBank": "ملت",
+    "debtCanceled": true,
+    "debtCanceledDate": "1405/09/19",
+    "debtCanceledDescription": "توافق با فروشنده"
+   },
+   "account": "اسناد دریافتنی",
+   "category": "رضا"
+  },
+  {
+   "id": 1012,
+   "documentNumber": 12,
+   "type": "income",
+   "title": "چک تسویه جزئی",
+   "amount": 10000000,
+   "date": "1405/08/20",
+   "method": "check",
+   "check": {
+    "number": "4405",
+    "dueDate": "1405/09/20",
+    "status": "bounced",
+    "linkedBank": "ملت"
+   },
+   "account": "اسناد دریافتنی",
+   "category": "شرکت آلفا"
+  },
+  {
+   "id": 1013,
+   "documentNumber": 13,
+   "type": "income",
+   "title": "دریافت جایگزین چک",
+   "amount": 4000000,
+   "date": "1405/09/21",
+   "account": "ملت",
+   "category": "شرکت آلفا",
+   "isCheckReplacementPayment": true,
+   "relatedCheckDocNumber": 12,
+   "relatedCheckId": 1012
+  },
+  {
+   "id": 1014,
+   "documentNumber": 14,
+   "type": "income",
+   "title": "چک با حساب جایگزین",
+   "amount": 3000000,
+   "date": "1405/08/22",
+   "method": "check",
+   "check": {
+    "number": "4403",
+    "dueDate": "1405/09/22",
+    "status": "bounced",
+    "resolutionAccount": "صندوق"
+   },
+   "account": "اسناد دریافتنی",
+   "category": "رضا"
+  },
+  {
+   "id": 1015,
+   "documentNumber": 15,
+   "type": "expense",
+   "title": "چک اصلاحی قدیمی",
+   "amount": 1500000,
+   "date": "1405/08/24",
+   "method": "check",
+   "check": {
+    "number": "9006",
+    "dueDate": "1405/09/12",
+    "status": "bounced",
+    "linkedBank": "ملت",
+    "returnedWithCorrection": true,
+    "correctionDate": "1405/09/13",
+    "correctionDescription": "اصلاحیه"
+   },
+   "account": "اسناد پرداختنی",
+   "category": "خوراک"
+  },
+  {
+   "id": 1016,
+   "documentNumber": 16,
+   "type": "expense",
+   "title": "سند با چک بدون روش",
+   "amount": 777000,
+   "date": "1405/09/05",
+   "account": "ملت",
+   "category": "خوراک",
+   "check": {
+    "number": "5555",
+    "dueDate": "1405/09/30",
+    "status": "issued"
+   }
+  },
+  {
+   "id": 1017,
+   "documentNumber": 17,
+   "type": "expense",
+   "title": "هزینه نقدی",
+   "amount": 500000,
+   "date": "1405/09/06",
+   "account": "صندوق",
+   "category": "خوراک"
+  }
+ ],
+ "views": {
+  "all": {
+   "pendingChip": "در جریان وصول (۴)",
+   "empty": false,
+   "cards": [
+    {
+     "title": "چک فروش به علی",
+     "statusCard": "in-progress",
+     "amount": "+ ۲۵،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۱۱",
+     "due": "۱۴۰۵/۱۰/۱۵",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": "شناسه صیاد: ۱۲۳۴۵۶۷۸۹۰۱۲۳۴۵۶",
+     "chip": null,
+     "display": null,
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تایید وصول به حساب",
+      "برگشت چک"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک اجاره دی",
+     "statusCard": "in-progress",
+     "amount": "۱۲،۰۰۰،۰۰۰ ریال",
+     "number": "۹۰۰۱",
+     "due": "۱۴۰۵/۱۰/۰۱",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد پرداختنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": null,
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تایید پاس‌شدن و کسر از حساب",
+      "برگشت چک"
+     ],
+     "iconIncome": false
+    },
+    {
+     "title": "چک رضا",
+     "statusCard": "in-progress",
+     "amount": "+ ۸،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۱۲",
+     "due": "۱۴۰۵/۰۹/۲۵",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "in-progress",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک با حساب جایگزین",
+     "statusCard": "bounced",
+     "amount": "+ ۳،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۳",
+     "due": "۱۴۰۵/۰۹/۲۲",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": true,
+     "resolution": "حساب جایگزین قدیمی: صندوق",
+     "resolutionButton": null,
+     "correction": null,
+     "banner": "تغییر وضعیت این چک انجام نشد. پیوست: پرداخت ثبت‌شده با حساب جایگزین «صندوق» (بدون سند جداگانه). ابتدا پیوست را لغو کنید.",
+     "buttons": [
+      "لغو ثبت پرداخت با حساب دیگر",
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک تسویه جزئی",
+     "statusCard": "bounced",
+     "amount": "+ ۱۰،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۵",
+     "due": "۱۴۰۵/۰۹/۲۰",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": "پرداخت جایگزین: ۴٬۰۰۰٬۰۰۰ از ۱۰٬۰۰۰٬۰۰۰ ریال · مانده: ۶٬۰۰۰٬۰۰۰",
+     "resolutionButton": "تسویه یا لغو مانده",
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تسویه یا لغو مانده",
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک شرکت آلفا",
+     "statusCard": "bank-hold",
+     "amount": "+ ۱۵،۵۰۰،۰۰۰ ریال",
+     "number": "۴۴۱۳",
+     "due": "۱۴۰۵/۰۹/۲۰",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": "شناسه صیاد: ۹۸۷۶۵۴۳۲۱۰۹۸۷۶۵۴",
+     "chip": "خوابیده در بانک",
+     "display": "bank-hold",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک لغو معامله",
+     "statusCard": "bounced",
+     "amount": "+ ۵،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۴",
+     "due": "۱۴۰۵/۰۹/۱۸",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": "معامله لغو شد؛ چک در سابقهٔ برگشتی باقی است.",
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک قدیمی برگشتی",
+     "statusCard": "in-progress",
+     "amount": "+ ۲،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۲",
+     "due": "۱۴۰۵/۰۹/۱۶",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "in-progress",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک مسترد شده",
+     "statusCard": "bounced",
+     "amount": "۷،۰۰۰،۰۰۰ ریال",
+     "number": "۹۰۰۳",
+     "due": "۱۴۰۵/۰۹/۱۴",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد پرداختنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "refunded",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": "چک برگشتی از جمع هزینه خارج شد",
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": false
+    },
+    {
+     "title": "چک اصلاحی قدیمی",
+     "statusCard": "bounced",
+     "amount": "۱،۵۰۰،۰۰۰ ریال",
+     "number": "۹۰۰۶",
+     "due": "۱۴۰۵/۰۹/۱۲",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد پرداختنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": "چک برگشتی از جمع هزینه خارج شد · اصلاحیهٔ قدیمی 1405/09/13 · اصلاحیه",
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": false
+    },
+    {
+     "title": "چک برگشتی خرید",
+     "statusCard": "bounced",
+     "amount": "۶،۰۰۰،۰۰۰ ریال",
+     "number": "۹۰۰۲",
+     "due": "۱۴۰۵/۰۹/۱۲",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد پرداختنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": "چک برگشتی از جمع هزینه خارج شد",
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": false
+    },
+    {
+     "title": "چک برگشتی رضا",
+     "statusCard": "bounced",
+     "amount": "+ ۴،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۱",
+     "due": "۱۴۰۵/۰۹/۱۰",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک پاس‌شده اجاره",
+     "statusCard": "passed",
+     "amount": "۹،۰۰۰،۰۰۰ ریال",
+     "number": "۹۰۰۰",
+     "due": "۱۴۰۵/۰۹/۰۱",
+     "accountLabel": "کسر شده از",
+     "accountValue": "بانک ملی",
+     "bankLogo": "ملی",
+     "sayadi": null,
+     "chip": null,
+     "display": "passed",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": false
+    },
+    {
+     "title": "چک وصول‌شده علی",
+     "statusCard": "passed",
+     "amount": "+ ۳۰،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۰",
+     "due": "۱۴۰۵/۰۹/۰۱",
+     "accountLabel": "واریز شده به",
+     "accountValue": "ملت",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "passed",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    }
+   ],
+   "type": "all",
+   "status": "all",
+   "query": ""
+  },
+  "income": {
+   "pendingChip": "در جریان وصول (۴)",
+   "empty": false,
+   "cards": [
+    {
+     "title": "چک فروش به علی",
+     "statusCard": "in-progress",
+     "amount": "+ ۲۵،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۱۱",
+     "due": "۱۴۰۵/۱۰/۱۵",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": "شناسه صیاد: ۱۲۳۴۵۶۷۸۹۰۱۲۳۴۵۶",
+     "chip": null,
+     "display": null,
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تایید وصول به حساب",
+      "برگشت چک"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک رضا",
+     "statusCard": "in-progress",
+     "amount": "+ ۸،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۱۲",
+     "due": "۱۴۰۵/۰۹/۲۵",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "in-progress",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک با حساب جایگزین",
+     "statusCard": "bounced",
+     "amount": "+ ۳،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۳",
+     "due": "۱۴۰۵/۰۹/۲۲",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": true,
+     "resolution": "حساب جایگزین قدیمی: صندوق",
+     "resolutionButton": null,
+     "correction": null,
+     "banner": "تغییر وضعیت این چک انجام نشد. پیوست: پرداخت ثبت‌شده با حساب جایگزین «صندوق» (بدون سند جداگانه). ابتدا پیوست را لغو کنید.",
+     "buttons": [
+      "لغو ثبت پرداخت با حساب دیگر",
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک تسویه جزئی",
+     "statusCard": "bounced",
+     "amount": "+ ۱۰،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۵",
+     "due": "۱۴۰۵/۰۹/۲۰",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": "پرداخت جایگزین: ۴٬۰۰۰٬۰۰۰ از ۱۰٬۰۰۰٬۰۰۰ ریال · مانده: ۶٬۰۰۰٬۰۰۰",
+     "resolutionButton": "تسویه یا لغو مانده",
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تسویه یا لغو مانده",
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک شرکت آلفا",
+     "statusCard": "bank-hold",
+     "amount": "+ ۱۵،۵۰۰،۰۰۰ ریال",
+     "number": "۴۴۱۳",
+     "due": "۱۴۰۵/۰۹/۲۰",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": "شناسه صیاد: ۹۸۷۶۵۴۳۲۱۰۹۸۷۶۵۴",
+     "chip": "خوابیده در بانک",
+     "display": "bank-hold",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک لغو معامله",
+     "statusCard": "bounced",
+     "amount": "+ ۵،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۴",
+     "due": "۱۴۰۵/۰۹/۱۸",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": "معامله لغو شد؛ چک در سابقهٔ برگشتی باقی است.",
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک قدیمی برگشتی",
+     "statusCard": "in-progress",
+     "amount": "+ ۲،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۲",
+     "due": "۱۴۰۵/۰۹/۱۶",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "in-progress",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک برگشتی رضا",
+     "statusCard": "bounced",
+     "amount": "+ ۴،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۱",
+     "due": "۱۴۰۵/۰۹/۱۰",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک وصول‌شده علی",
+     "statusCard": "passed",
+     "amount": "+ ۳۰،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۰",
+     "due": "۱۴۰۵/۰۹/۰۱",
+     "accountLabel": "واریز شده به",
+     "accountValue": "ملت",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "passed",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    }
+   ],
+   "type": "income",
+   "status": "all",
+   "query": ""
+  },
+  "expense": {
+   "pendingChip": "در جریان وصول (۴)",
+   "empty": false,
+   "cards": [
+    {
+     "title": "چک اجاره دی",
+     "statusCard": "in-progress",
+     "amount": "۱۲،۰۰۰،۰۰۰ ریال",
+     "number": "۹۰۰۱",
+     "due": "۱۴۰۵/۱۰/۰۱",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد پرداختنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": null,
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تایید پاس‌شدن و کسر از حساب",
+      "برگشت چک"
+     ],
+     "iconIncome": false
+    },
+    {
+     "title": "چک مسترد شده",
+     "statusCard": "bounced",
+     "amount": "۷،۰۰۰،۰۰۰ ریال",
+     "number": "۹۰۰۳",
+     "due": "۱۴۰۵/۰۹/۱۴",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد پرداختنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "refunded",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": "چک برگشتی از جمع هزینه خارج شد",
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": false
+    },
+    {
+     "title": "چک اصلاحی قدیمی",
+     "statusCard": "bounced",
+     "amount": "۱،۵۰۰،۰۰۰ ریال",
+     "number": "۹۰۰۶",
+     "due": "۱۴۰۵/۰۹/۱۲",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد پرداختنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": "چک برگشتی از جمع هزینه خارج شد · اصلاحیهٔ قدیمی 1405/09/13 · اصلاحیه",
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": false
+    },
+    {
+     "title": "چک برگشتی خرید",
+     "statusCard": "bounced",
+     "amount": "۶،۰۰۰،۰۰۰ ریال",
+     "number": "۹۰۰۲",
+     "due": "۱۴۰۵/۰۹/۱۲",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد پرداختنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": "چک برگشتی از جمع هزینه خارج شد",
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": false
+    },
+    {
+     "title": "چک پاس‌شده اجاره",
+     "statusCard": "passed",
+     "amount": "۹،۰۰۰،۰۰۰ ریال",
+     "number": "۹۰۰۰",
+     "due": "۱۴۰۵/۰۹/۰۱",
+     "accountLabel": "کسر شده از",
+     "accountValue": "بانک ملی",
+     "bankLogo": "ملی",
+     "sayadi": null,
+     "chip": null,
+     "display": "passed",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": false
+    }
+   ],
+   "type": "expense",
+   "status": "all",
+   "query": ""
+  },
+  "pending": {
+   "pendingChip": "در جریان وصول (۴)",
+   "empty": false,
+   "cards": [
+    {
+     "title": "چک فروش به علی",
+     "statusCard": "in-progress",
+     "amount": "+ ۲۵،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۱۱",
+     "due": "۱۴۰۵/۱۰/۱۵",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": "شناسه صیاد: ۱۲۳۴۵۶۷۸۹۰۱۲۳۴۵۶",
+     "chip": null,
+     "display": null,
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تایید وصول به حساب",
+      "برگشت چک"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک اجاره دی",
+     "statusCard": "in-progress",
+     "amount": "۱۲،۰۰۰،۰۰۰ ریال",
+     "number": "۹۰۰۱",
+     "due": "۱۴۰۵/۱۰/۰۱",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد پرداختنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": null,
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تایید پاس‌شدن و کسر از حساب",
+      "برگشت چک"
+     ],
+     "iconIncome": false
+    },
+    {
+     "title": "چک رضا",
+     "statusCard": "in-progress",
+     "amount": "+ ۸،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۱۲",
+     "due": "۱۴۰۵/۰۹/۲۵",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "in-progress",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک شرکت آلفا",
+     "statusCard": "bank-hold",
+     "amount": "+ ۱۵،۵۰۰،۰۰۰ ریال",
+     "number": "۴۴۱۳",
+     "due": "۱۴۰۵/۰۹/۲۰",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": "شناسه صیاد: ۹۸۷۶۵۴۳۲۱۰۹۸۷۶۵۴",
+     "chip": "خوابیده در بانک",
+     "display": "bank-hold",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    }
+   ],
+   "type": "all",
+   "status": "pending",
+   "query": ""
+  },
+  "cleared": {
+   "pendingChip": "در جریان وصول (۴)",
+   "empty": false,
+   "cards": [
+    {
+     "title": "چک پاس‌شده اجاره",
+     "statusCard": "passed",
+     "amount": "۹،۰۰۰،۰۰۰ ریال",
+     "number": "۹۰۰۰",
+     "due": "۱۴۰۵/۰۹/۰۱",
+     "accountLabel": "کسر شده از",
+     "accountValue": "بانک ملی",
+     "bankLogo": "ملی",
+     "sayadi": null,
+     "chip": null,
+     "display": "passed",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": false
+    },
+    {
+     "title": "چک وصول‌شده علی",
+     "statusCard": "passed",
+     "amount": "+ ۳۰،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۰",
+     "due": "۱۴۰۵/۰۹/۰۱",
+     "accountLabel": "واریز شده به",
+     "accountValue": "ملت",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "passed",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    }
+   ],
+   "type": "all",
+   "status": "cleared",
+   "query": ""
+  },
+  "bounced": {
+   "pendingChip": "در جریان وصول (۴)",
+   "empty": false,
+   "cards": [
+    {
+     "title": "چک با حساب جایگزین",
+     "statusCard": "bounced",
+     "amount": "+ ۳،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۳",
+     "due": "۱۴۰۵/۰۹/۲۲",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": true,
+     "resolution": "حساب جایگزین قدیمی: صندوق",
+     "resolutionButton": null,
+     "correction": null,
+     "banner": "تغییر وضعیت این چک انجام نشد. پیوست: پرداخت ثبت‌شده با حساب جایگزین «صندوق» (بدون سند جداگانه). ابتدا پیوست را لغو کنید.",
+     "buttons": [
+      "لغو ثبت پرداخت با حساب دیگر",
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک تسویه جزئی",
+     "statusCard": "bounced",
+     "amount": "+ ۱۰،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۵",
+     "due": "۱۴۰۵/۰۹/۲۰",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": "پرداخت جایگزین: ۴٬۰۰۰٬۰۰۰ از ۱۰٬۰۰۰٬۰۰۰ ریال · مانده: ۶٬۰۰۰٬۰۰۰",
+     "resolutionButton": "تسویه یا لغو مانده",
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تسویه یا لغو مانده",
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک لغو معامله",
+     "statusCard": "bounced",
+     "amount": "+ ۵،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۴",
+     "due": "۱۴۰۵/۰۹/۱۸",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": "معامله لغو شد؛ چک در سابقهٔ برگشتی باقی است.",
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک اصلاحی قدیمی",
+     "statusCard": "bounced",
+     "amount": "۱،۵۰۰،۰۰۰ ریال",
+     "number": "۹۰۰۶",
+     "due": "۱۴۰۵/۰۹/۱۲",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد پرداختنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": "چک برگشتی از جمع هزینه خارج شد · اصلاحیهٔ قدیمی 1405/09/13 · اصلاحیه",
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": false
+    },
+    {
+     "title": "چک برگشتی خرید",
+     "statusCard": "bounced",
+     "amount": "۶،۰۰۰،۰۰۰ ریال",
+     "number": "۹۰۰۲",
+     "due": "۱۴۰۵/۰۹/۱۲",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد پرداختنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": "چک برگشتی از جمع هزینه خارج شد",
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": false
+    },
+    {
+     "title": "چک برگشتی رضا",
+     "statusCard": "bounced",
+     "amount": "+ ۴،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۱",
+     "due": "۱۴۰۵/۰۹/۱۰",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    }
+   ],
+   "type": "all",
+   "status": "bounced",
+   "query": ""
+  },
+  "income-bounced": {
+   "pendingChip": "در جریان وصول (۴)",
+   "empty": false,
+   "cards": [
+    {
+     "title": "چک با حساب جایگزین",
+     "statusCard": "bounced",
+     "amount": "+ ۳،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۳",
+     "due": "۱۴۰۵/۰۹/۲۲",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": true,
+     "resolution": "حساب جایگزین قدیمی: صندوق",
+     "resolutionButton": null,
+     "correction": null,
+     "banner": "تغییر وضعیت این چک انجام نشد. پیوست: پرداخت ثبت‌شده با حساب جایگزین «صندوق» (بدون سند جداگانه). ابتدا پیوست را لغو کنید.",
+     "buttons": [
+      "لغو ثبت پرداخت با حساب دیگر",
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک تسویه جزئی",
+     "statusCard": "bounced",
+     "amount": "+ ۱۰،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۵",
+     "due": "۱۴۰۵/۰۹/۲۰",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": "پرداخت جایگزین: ۴٬۰۰۰٬۰۰۰ از ۱۰٬۰۰۰٬۰۰۰ ریال · مانده: ۶٬۰۰۰٬۰۰۰",
+     "resolutionButton": "تسویه یا لغو مانده",
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تسویه یا لغو مانده",
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک لغو معامله",
+     "statusCard": "bounced",
+     "amount": "+ ۵،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۴",
+     "due": "۱۴۰۵/۰۹/۱۸",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": "معامله لغو شد؛ چک در سابقهٔ برگشتی باقی است.",
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک برگشتی رضا",
+     "statusCard": "bounced",
+     "amount": "+ ۴،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۱",
+     "due": "۱۴۰۵/۰۹/۱۰",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "bounced",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    }
+   ],
+   "type": "income",
+   "status": "bounced",
+   "query": ""
+  },
+  "search-ali": {
+   "pendingChip": "در جریان وصول (۴)",
+   "empty": false,
+   "cards": [
+    {
+     "title": "چک فروش به علی",
+     "statusCard": "in-progress",
+     "amount": "+ ۲۵،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۱۱",
+     "due": "۱۴۰۵/۱۰/۱۵",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": "شناسه صیاد: ۱۲۳۴۵۶۷۸۹۰۱۲۳۴۵۶",
+     "chip": null,
+     "display": null,
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تایید وصول به حساب",
+      "برگشت چک"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک وصول‌شده علی",
+     "statusCard": "passed",
+     "amount": "+ ۳۰،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۰۰",
+     "due": "۱۴۰۵/۰۹/۰۱",
+     "accountLabel": "واریز شده به",
+     "accountValue": "ملت",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "passed",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    }
+   ],
+   "type": "all",
+   "status": "all",
+   "query": "علی"
+  },
+  "search-fa-digits": {
+   "pendingChip": "در جریان وصول (۴)",
+   "empty": true,
+   "cards": [],
+   "type": "all",
+   "status": "all",
+   "query": "۴۴۱"
+  },
+  "search-441": {
+   "pendingChip": "در جریان وصول (۴)",
+   "empty": false,
+   "cards": [
+    {
+     "title": "چک فروش به علی",
+     "statusCard": "in-progress",
+     "amount": "+ ۲۵،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۱۱",
+     "due": "۱۴۰۵/۱۰/۱۵",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": "شناسه صیاد: ۱۲۳۴۵۶۷۸۹۰۱۲۳۴۵۶",
+     "chip": null,
+     "display": null,
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تایید وصول به حساب",
+      "برگشت چک"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک رضا",
+     "statusCard": "in-progress",
+     "amount": "+ ۸،۰۰۰،۰۰۰ ریال",
+     "number": "۴۴۱۲",
+     "due": "۱۴۰۵/۰۹/۲۵",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": null,
+     "chip": null,
+     "display": "in-progress",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    },
+    {
+     "title": "چک شرکت آلفا",
+     "statusCard": "bank-hold",
+     "amount": "+ ۱۵،۵۰۰،۰۰۰ ریال",
+     "number": "۴۴۱۳",
+     "due": "۱۴۰۵/۰۹/۲۰",
+     "accountLabel": "حساب واسط",
+     "accountValue": "اسناد دریافتنی",
+     "bankLogo": null,
+     "sayadi": "شناسه صیاد: ۹۸۷۶۵۴۳۲۱۰۹۸۷۶۵۴",
+     "chip": "خوابیده در بانک",
+     "display": "bank-hold",
+     "displayInBanner": false,
+     "resolution": null,
+     "resolutionButton": null,
+     "correction": null,
+     "banner": null,
+     "buttons": [
+      "تغییر وضعیت"
+     ],
+     "iconIncome": true
+    }
+   ],
+   "type": "all",
+   "status": "all",
+   "query": "441"
+  },
+  "search-none": {
+   "pendingChip": "در جریان وصول (۴)",
+   "empty": true,
+   "cards": [],
+   "type": "all",
+   "status": "all",
+   "query": "zzz"
+  }
+ },
+ "freezeTransactions": [
+  {
+   "id": 1001,
+   "documentNumber": 1,
+   "type": "income",
+   "title": "چک فروش به علی",
+   "amount": 25000000,
+   "date": "1405/09/01",
+   "method": "check",
+   "check": {
+    "number": "4411",
+    "dueDate": "1405/10/15",
+    "status": "received",
+    "sayadiId": "1234567890123456",
+    "bank": "ملت"
+   },
+   "account": "اسناد دریافتنی",
+   "category": "علی"
+  },
+  {
+   "id": 1002,
+   "documentNumber": 2,
+   "type": "expense",
+   "title": "چک اجاره دی",
+   "amount": 12000000,
+   "date": "1405/09/02",
+   "method": "check",
+   "check": {
+    "number": "9001",
+    "dueDate": "1405/10/01",
+    "status": "issued",
+    "bank": "ملی",
+    "linkedBank": "بانک ملی"
+   },
+   "account": "اسناد پرداختنی",
+   "category": "اجاره خانه"
+  },
+  {
+   "id": 1003,
+   "documentNumber": 3,
+   "type": "income",
+   "title": "چک رضا",
+   "amount": 8000000,
+   "date": "1405/09/03",
+   "method": "check",
+   "check": {
+    "number": "4412",
+    "dueDate": "1405/09/25",
+    "status": "in_progress",
+    "bank": "صادرات"
+   },
+   "account": "اسناد دریافتنی",
+   "category": "رضا"
+  },
+  {
+   "id": 1004,
+   "documentNumber": 4,
+   "type": "income",
+   "title": "چک شرکت آلفا",
+   "amount": 15500000,
+   "date": "1405/09/04",
+   "method": "check",
+   "check": {
+    "number": "4413",
+    "dueDate": "1405/09/20",
+    "status": "in_bank",
+    "sayadiId": "9876543210987654"
+   },
+   "account": "اسناد دریافتنی",
+   "category": "شرکت آلفا"
+  },
+  {
+   "id": 1005,
+   "documentNumber": 5,
+   "type": "income",
+   "title": "چک وصول‌شده علی",
+   "amount": 30000000,
+   "date": "1405/08/01",
+   "method": "check",
+   "check": {
+    "number": "4400",
+    "dueDate": "1405/09/01",
+    "status": "cleared",
+    "bank": "ملت"
+   },
+   "account": "ملت",
+   "category": "علی"
+  },
+  {
+   "id": 1006,
+   "documentNumber": 6,
+   "type": "expense",
+   "title": "چک پاس‌شده اجاره",
+   "amount": 9000000,
+   "date": "1405/08/05",
+   "method": "check",
+   "check": {
+    "number": "9000",
+    "dueDate": "1405/09/01",
+    "status": "cleared",
+    "linkedBank": "بانک ملی"
+   },
+   "account": "بانک ملی",
+   "category": "اجاره خانه"
+  },
+  {
+   "id": 1007,
+   "documentNumber": 7,
+   "type": "income",
+   "title": "چک برگشتی رضا",
+   "amount": 4000000,
+   "date": "1405/08/10",
+   "method": "check",
+   "check": {
+    "number": "4401",
+    "dueDate": "1405/09/10",
+    "status": "bounced",
+    "bank": "تجارت"
+   },
+   "account": "اسناد دریافتنی",
+   "category": "رضا"
+  },
+  {
+   "id": 1008,
+   "documentNumber": 8,
+   "type": "expense",
+   "title": "چک برگشتی خرید",
+   "amount": 6000000,
+   "date": "1405/08/12",
+   "method": "check",
+   "check": {
+    "number": "9002",
+    "dueDate": "1405/09/12",
+    "status": "bounced",
+    "linkedBank": "ملت"
+   },
+   "account": "اسناد پرداختنی",
+   "category": "خوراک"
+  },
+  {
+   "id": 1009,
+   "documentNumber": 9,
+   "type": "expense",
+   "title": "چک مسترد شده",
+   "amount": 7000000,
+   "date": "1405/08/14",
+   "method": "check",
+   "check": {
+    "number": "9003",
+    "dueDate": "1405/09/14",
+    "status": "refunded",
+    "linkedBank": "ملت"
+   },
+   "account": "اسناد پرداختنی",
+   "category": "شرکت آلفا"
+  },
+  {
+   "id": 1010,
+   "documentNumber": 10,
+   "type": "income",
+   "title": "چک قدیمی برگشتی",
+   "amount": 2000000,
+   "date": "1405/08/16",
+   "method": "check",
+   "check": {
+    "number": "4402",
+    "dueDate": "1405/09/16",
+    "status": "returned"
+   },
+   "account": "اسناد دریافتنی",
+   "category": "علی"
+  },
+  {
+   "id": 1011,
+   "documentNumber": 11,
+   "type": "expense",
+   "title": "چک لغو معامله",
+   "amount": 5000000,
+   "date": "1405/08/18",
+   "method": "check",
+   "check": {
+    "number": "9004",
+    "dueDate": "1405/09/18",
+    "status": "bounced",
+    "linkedBank": "ملت",
+    "debtCanceled": true,
+    "debtCanceledDate": "1405/09/19",
+    "debtCanceledDescription": "توافق با فروشنده"
+   },
+   "account": "اسناد پرداختنی",
+   "category": "رضا"
+  },
+  {
+   "id": 1012,
+   "documentNumber": 12,
+   "type": "expense",
+   "title": "چک تسویه جزئی",
+   "amount": 10000000,
+   "date": "1405/08/20",
+   "method": "check",
+   "check": {
+    "number": "9005",
+    "dueDate": "1405/09/20",
+    "status": "bounced",
+    "linkedBank": "ملت"
+   },
+   "account": "اسناد پرداختنی",
+   "category": "شرکت آلفا"
+  },
+  {
+   "id": 1013,
+   "documentNumber": 13,
+   "type": "expense",
+   "title": "پرداخت جایگزین چک",
+   "amount": 4000000,
+   "date": "1405/09/21",
+   "account": "ملت",
+   "category": "شرکت آلفا",
+   "isCheckReplacementPayment": true,
+   "relatedCheckDocNumber": 12,
+   "relatedCheckId": 1012
+  },
+  {
+   "id": 1014,
+   "documentNumber": 14,
+   "type": "income",
+   "title": "چک با حساب جایگزین",
+   "amount": 3000000,
+   "date": "1405/08/22",
+   "method": "check",
+   "check": {
+    "number": "4403",
+    "dueDate": "1405/09/22",
+    "status": "bounced",
+    "resolutionAccount": "صندوق"
+   },
+   "account": "اسناد دریافتنی",
+   "category": "رضا"
+  },
+  {
+   "id": 1015,
+   "documentNumber": 15,
+   "type": "expense",
+   "title": "چک اصلاحی قدیمی",
+   "amount": 1500000,
+   "date": "1405/08/24",
+   "method": "check",
+   "check": {
+    "number": "9006",
+    "dueDate": "1405/09/12",
+    "status": "bounced",
+    "linkedBank": "ملت",
+    "returnedWithCorrection": true,
+    "correctionDate": "1405/09/13",
+    "correctionDescription": "اصلاحیه"
+   },
+   "account": "اسناد پرداختنی",
+   "category": "خوراک"
+  },
+  {
+   "id": 1016,
+   "documentNumber": 16,
+   "type": "expense",
+   "title": "سند با چک بدون روش",
+   "amount": 777000,
+   "date": "1405/09/05",
+   "account": "ملت",
+   "category": "خوراک",
+   "check": {
+    "number": "5555",
+    "dueDate": "1405/09/30",
+    "status": "issued"
+   }
+  },
+  {
+   "id": 1017,
+   "documentNumber": 17,
+   "type": "expense",
+   "title": "هزینه نقدی",
+   "amount": 500000,
+   "date": "1405/09/06",
+   "account": "صندوق",
+   "category": "خوراک"
+  }
+ ]
+}

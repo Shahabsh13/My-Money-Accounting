@@ -92,6 +92,7 @@ class JdbcTransactionDao(transactions: List<Transaction>) : TransactionDao {
     override suspend fun deleteAll() = error("read-only")
     override suspend fun getBetweenDates(fromDate: String, toDate: String): List<TransactionEntity> = error("not used")
     override suspend fun getWithEmbeddedCheck(): List<TransactionEntity> = error("not used")
+    override suspend fun getCheckReplacementCandidates(): List<TransactionEntity> = error("not used")
     override suspend fun findFirstNonReversalByDocumentKey(key: String): TransactionEntity? = error("not used")
     override suspend fun getSortKeys(): List<TransactionSortKeyRow> = error("not used")
     override suspend fun getByPositions(positions: List<Int>): List<TransactionEntity> = error("not used")
