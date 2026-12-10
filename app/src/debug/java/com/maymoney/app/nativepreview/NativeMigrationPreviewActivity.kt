@@ -47,6 +47,8 @@ import com.maymoney.app.ui.feature.more.MoreScreen
 import com.maymoney.app.ui.feature.more.MoreViewModel
 import com.maymoney.app.ui.feature.cheques.ChequesScreen
 import com.maymoney.app.ui.feature.cheques.ChequesViewModel
+import com.maymoney.app.ui.feature.loans.LoansScreen
+import com.maymoney.app.ui.feature.loans.LoansViewModel
 import com.maymoney.app.ui.feature.reports.ReportsScreen
 import com.maymoney.app.ui.feature.reports.ReportsViewModel
 import com.maymoney.app.ui.feature.addtransaction.AddTransactionScreen
@@ -130,6 +132,14 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     storedValues = container.storedValueRepository,
                 )
             }
+            // مرحلهٔ ۵j: «وام‌ها و تسهیلات» (فقط-خواندنی؛ زبانه/وضعیت/زمان‌بندی فقط در حافظه).
+            initializer {
+                LoansViewModel(
+                    getLoanPage = container.getLoanPage,
+                    storedValues = container.storedValueRepository,
+                    today = { PersianToday.current().toStorageString() },
+                )
+            }
             // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
             initializer {
                 TransactionsViewModel(
@@ -148,6 +158,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val moreViewModel = provider[MoreViewModel::class.java]
         val reportsViewModel = provider[ReportsViewModel::class.java]
         val chequesViewModel = provider[ChequesViewModel::class.java]
+        val loansViewModel = provider[LoansViewModel::class.java]
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             var screen by remember { mutableStateOf(SCREEN_MENU) }
@@ -172,6 +183,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             val openCheques = {
                 chequesViewModel.refresh()
                 screen = SCREEN_CHEQUES
+            }
+            val openLoans = {
+                loansViewModel.open()
+                screen = SCREEN_LOANS
             }
             val openAccounts = { from: Int ->
                 accountsViewModel.open()
@@ -243,6 +258,21 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onStatus = chequesViewModel::selectStatus,
                     onQuery = chequesViewModel::setQuery,
                 )
+            } else if (screen == SCREEN_LOANS) {
+                val loansState by loansViewModel.state.collectAsState()
+                // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. «ثبت وام/قسط جدید»، ویرایش، حذف،
+                // «پرداخت»، لغو پرداخت و «ثبت دریافت وجه قرعه» وصل‌نشده‌اند (فهرست در ممیزی ۵j-2).
+                BackHandler { openMore() }
+                LoansScreen(
+                    state = loansState,
+                    onBack = openMore,
+                    onTab = loansViewModel::selectTab,
+                    onFilter = loansViewModel::selectFilter,
+                    onOpenSchedule = loansViewModel::openSchedule,
+                    onCloseSchedule = loansViewModel::closeSchedule,
+                    onScheduleStatus = loansViewModel::selectScheduleStatus,
+                    onScheduleLoan = loansViewModel::selectScheduleLoan,
+                )
             } else if (screen == SCREEN_REPORTS) {
                 val reportsState by reportsViewModel.state.collectAsState()
                 BackHandler { openHome() }
@@ -279,6 +309,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                             "accounts" -> openAccounts(SCREEN_MORE)
                             // ۵i: «چک‌ها و اسناد صیادی» صفحهٔ بومی فقط-خواندنی «مدیریت چک‌ها» را باز می‌کند.
                             "checks" -> openCheques()
+                            // ۵j: «وام و خریدهای اقساطی» صفحهٔ بومی فقط-خواندنی «وام‌ها و تسهیلات» را باز می‌کند.
+                            "loans" -> openLoans()
                             else -> Unit
                         }
                     },
@@ -364,6 +396,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         const val SCREEN_MORE = 5
         const val SCREEN_REPORTS = 6
         const val SCREEN_CHEQUES = 7
+        const val SCREEN_LOANS = 8
     }
 }
 
