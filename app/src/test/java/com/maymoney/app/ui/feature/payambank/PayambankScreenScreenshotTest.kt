@@ -98,7 +98,7 @@ class PayambankScreenScreenshotTest {
     fun inboxLightRenders() {
         val events = mutableListOf<String>()
         show(state("light"), events)
-        compose.onNodeWithText("ثبت مجدد سند", substring = true).assertExists()
+        compose.onAllNodesWithText("ثبت مجدد سند")[0].assertExists()
         val bitmap = capture("payambank-light.png")
         assertPixel(bitmap, 5, 5, 0xFFDFE8EE)
     }
