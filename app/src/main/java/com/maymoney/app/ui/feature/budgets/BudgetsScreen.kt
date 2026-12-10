@@ -101,6 +101,12 @@ fun BudgetsScreen(
     }
 }
 
+/**
+ * عدد درصد در WebView داخل span جدای `font-mono` (جدا از «٪») است، پس «٪» در متن راست‌به‌چپ سمت چپ عدد می‌افتد
+ * («٪۷۲»)؛ همین با جداسازی LTR عدد بازتولید می‌شود.
+ */
+private fun ltrNumber(text: String): String = text.replace(Regex("[۰-۹]+(?=٪)")) { "\u2066" + it.value + "\u2069" }
+
 @Composable
 private fun Modifier.tap(onClick: () -> Unit): Modifier =
     this.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
@@ -162,7 +168,7 @@ private fun PeriodBar(state: BudgetsUiState, p: BudgetsPalette, onUnwired: (Budg
         ) {
             LucideIcon(Lucide.Sparkles, 12.dp, p.ModelIcon)
             Spacer(Modifier.width(3.75.dp))
-            WebText("مدل ۵۰-۳۰-۲۰", 10f, p.ModelText, FontWeight.Bold, lineHeight = 13.33f)
+            WebText("مدل \u2066۵۰-۳۰-۲۰\u2069", 10f, p.ModelText, FontWeight.Bold, lineHeight = 13.33f)
         }
     }
 }
@@ -213,7 +219,7 @@ private fun Hero(state: BudgetsUiState, p: BudgetsPalette) {
                 WebText("سقف ماهانه: " + state.limitText, 10f, p.Muted, lineHeight = 15f)
             }
             Spacer(Modifier.weight(1f))
-            Chip(o.level.label + " (" + state.percentText + ")", level, 24.5.dp, 10f, 15f, 9.375.dp)
+            Chip(ltrNumber(o.level.label + " (" + state.percentText + ")"), level, 24.5.dp, 10f, 15f, 9.375.dp)
         }
         Spacer(Modifier.height(13.125.dp + 3.75.dp))
         Row(Modifier.fillMaxWidth().height(41.3.dp), horizontalArrangement = Arrangement.spacedBy(11.25.dp)) {
@@ -233,7 +239,7 @@ private fun Hero(state: BudgetsUiState, p: BudgetsPalette) {
         Spacer(Modifier.height(5.625.dp))
         Box(Modifier.fillMaxWidth().height(15.dp)) {
             WebText(state.zeroText, 10f, p.Muted, lineHeight = 15f, modifier = Modifier.align(Alignment.CenterStart))
-            WebText(state.percentText + " خرج شده", 10f, p.Muted, lineHeight = 15f, modifier = Modifier.align(Alignment.Center))
+            WebText(ltrNumber(state.percentText) + " خرج شده", 10f, p.Muted, lineHeight = 15f, modifier = Modifier.align(Alignment.Center))
             WebText(state.limitText, 10f, p.Muted, lineHeight = 15f, modifier = Modifier.align(Alignment.CenterEnd))
         }
         Spacer(Modifier.height(13.125.dp))
@@ -282,7 +288,7 @@ private fun CardView(ui: BudgetCardUi, p: BudgetsPalette, onUnwired: (BudgetUnwi
                 Row(Modifier.height(19.3.dp), verticalAlignment = Alignment.CenterVertically) {
                     WebText(c.title, 11.25f, p.Title, FontWeight.Black, lineHeight = 15f)
                     Spacer(Modifier.width(7.5.dp))
-                    Chip(ui.percentText, level, 19.3.dp, 9f, 13.5f, 7.5.dp)
+                    Chip(ltrNumber(ui.percentText), level, 19.3.dp, 9f, 13.5f, 7.5.dp)
                     if (c.rollover) {
                         Spacer(Modifier.width(7.5.dp))
                         Box(
@@ -356,9 +362,12 @@ private fun EmptyBox(p: BudgetsPalette, onUnwired: (BudgetUnwiredAction) -> Unit
             LucideIcon(Lucide.ChartPie, 24.dp, p.Muted)
         }
         Spacer(Modifier.height(11.25.dp))
-        WebText("هیچ بودجه‌ای برای این ماه تعریف نشده است", 11.25f, p.EmptyTitle, FontWeight.Bold, lineHeight = 15f)
+        // ارتفاع سطرها همان `line-height` WebView (۱۵ و ۲×۱۶٫۵)؛ متن با ارتفاع طبیعی وسط آن رسم می‌شود.
+        Box(Modifier.height(15.dp), contentAlignment = Alignment.Center) {
+            WebText("هیچ بودجه‌ای برای این ماه تعریف نشده است", 11.25f, p.EmptyTitle, FontWeight.Bold, lineHeight = 15f)
+        }
         Spacer(Modifier.height(11.25.dp))
-        Text(
+        Box(Modifier.fillMaxWidth().height(33.dp), contentAlignment = Alignment.Center) { Text(
             text = "با ایجاد بودجه برای سوپرمارکت، رستوران، بنزین و پوشاک هزینه‌های خود را کنترل کنید.",
             modifier = Modifier.fillMaxWidth(),
             style = TextStyle(
@@ -366,7 +375,7 @@ private fun EmptyBox(p: BudgetsPalette, onUnwired: (BudgetUnwiredAction) -> Unit
                 textAlign = TextAlign.Center, textDirection = TextDirection.Rtl,
                 lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             ),
-        )
+        ) }
         Spacer(Modifier.height(11.25.dp + 3.75.dp))
         Row(
             Modifier.height(30.dp).box(p.EmptyButtonBg, p.EmptyButtonBorder, 11.25.dp)
