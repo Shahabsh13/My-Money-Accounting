@@ -47,6 +47,8 @@ import com.maymoney.app.ui.feature.more.MoreScreen
 import com.maymoney.app.ui.feature.more.MoreViewModel
 import com.maymoney.app.ui.feature.cheques.ChequesScreen
 import com.maymoney.app.ui.feature.cheques.ChequesViewModel
+import com.maymoney.app.ui.feature.budgets.BudgetsScreen
+import com.maymoney.app.ui.feature.budgets.BudgetsViewModel
 import com.maymoney.app.ui.feature.loans.LoansScreen
 import com.maymoney.app.ui.feature.loans.LoansViewModel
 import com.maymoney.app.ui.feature.reports.ReportsScreen
@@ -140,6 +142,14 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     today = { PersianToday.current().toStorageString() },
                 )
             }
+            // مرحلهٔ ۵k: «بودجه‌بندی هوشمند» (فقط-خواندنی).
+            initializer {
+                BudgetsViewModel(
+                    getBudgetPage = container.getBudgetPage,
+                    storedValues = container.storedValueRepository,
+                    today = { PersianToday.current().toStorageString() },
+                )
+            }
             // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
             initializer {
                 TransactionsViewModel(
@@ -159,6 +169,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val reportsViewModel = provider[ReportsViewModel::class.java]
         val chequesViewModel = provider[ChequesViewModel::class.java]
         val loansViewModel = provider[LoansViewModel::class.java]
+        val budgetsViewModel = provider[BudgetsViewModel::class.java]
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             var screen by remember { mutableStateOf(SCREEN_MENU) }
@@ -187,6 +198,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             val openLoans = {
                 loansViewModel.open()
                 screen = SCREEN_LOANS
+            }
+            val openBudgets = {
+                budgetsViewModel.refresh()
+                screen = SCREEN_BUDGETS
             }
             val openAccounts = { from: Int ->
                 accountsViewModel.open()
@@ -273,6 +288,12 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onScheduleStatus = loansViewModel::selectScheduleStatus,
                     onScheduleLoan = loansViewModel::selectScheduleLoan,
                 )
+            } else if (screen == SCREEN_BUDGETS) {
+                val budgetsState by budgetsViewModel.state.collectAsState()
+                // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. «افزودن»، «مدل ۵۰-۳۰-۲۰»،
+                // «ثبت هزینه در این سرفصل»، ویرایش، حذف و «تعریف سرفصل بودجه» وصل‌نشده‌اند (فهرست در ممیزی ۵k-2).
+                BackHandler { openMore() }
+                BudgetsScreen(state = budgetsState, onBack = openMore)
             } else if (screen == SCREEN_REPORTS) {
                 val reportsState by reportsViewModel.state.collectAsState()
                 BackHandler { openHome() }
@@ -311,6 +332,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                             "checks" -> openCheques()
                             // ۵j: «وام و خریدهای اقساطی» صفحهٔ بومی فقط-خواندنی «وام‌ها و تسهیلات» را باز می‌کند.
                             "loans" -> openLoans()
+                            // ۵k: «بودجه‌بندی هوشمند» صفحهٔ بومی فقط-خواندنی بودجه را باز می‌کند.
+                            "budgeting" -> openBudgets()
                             else -> Unit
                         }
                     },
@@ -397,6 +420,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         const val SCREEN_REPORTS = 6
         const val SCREEN_CHEQUES = 7
         const val SCREEN_LOANS = 8
+        const val SCREEN_BUDGETS = 9
     }
 }
 

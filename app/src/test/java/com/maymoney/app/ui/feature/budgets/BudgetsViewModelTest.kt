@@ -1,0 +1,63 @@
+package com.maymoney.app.ui.feature.budgets
+
+import com.maymoney.app.domain.model.BudgetStatusLevel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+/** ViewModel صفحهٔ «بودجه‌بندی هوشمند» (۵k-2): متن‌ها برابر مرجع WebView و هیچ نوشتنی در پایگاه داده. */
+@OptIn(ExperimentalCoroutinesApi::class)
+class BudgetsViewModelTest {
+    @Before fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
+
+    @After fun tearDown() = Dispatchers.resetMain()
+
+    @Test
+    fun budgetPageMatchesReferenceAndNeverWrites() {
+        val f = BudgetsTestData.viewModel()
+        val s = f.vm.state.value
+        assertTrue(s.loaded)
+        assertEquals("آذر ۱۴۰۵", s.periodText)
+        assertEquals("۳۰،۰۰۰،۰۰۰ ریال", s.limitText)
+        assertEquals("۲۱،۷۲۴،۰۰۰ ریال", s.spentText)
+        assertEquals("۸،۲۷۶،۰۰۰ ریال", s.remainingText)
+        assertEquals("۷۲٪", s.percentText)
+        assertEquals(BudgetStatusLevel.MANAGE, s.view!!.overview.level)
+        assertEquals("۰ ریال", s.zeroText)
+        assertEquals("۱۱ روز", s.daysText)
+        assertEquals("۷۵۲،۳۶۴ ریال / روز", s.dailyText)
+        assertEquals("۶ مورد", s.countText)
+        assertEquals(listOf("۷۲٪", "۸۶٪", "۱۰۰٪", "۶۰٪", "۱۲۵٪", "۲٪"), s.cards.map { it.percentText })
+        assertEquals(listOf("سقف کل هزینه‌های ماهانه", "خوراک و سوپرمارکت", "اجاره", "رفت و آمد", "درمان سالانه", "قبوض"), s.cards.map { it.card.title })
+        assertEquals("۲۱۰،۰۰۰ ریال", s.cards[1].remainingText)
+        assertEquals("۱،۲۹۰،۰۰۰ ریال", s.cards[1].spentText)
+        assertTrue(s.cards[1].card.rollover)
+        f.vm.refresh()
+        assertEquals(s.cards, f.vm.state.value.cards)
+        assertEquals(0, f.stored.writes)
+        assertEquals(0, f.accounts.writes)
+        assertEquals(2, f.repo.budgetReads)
+        assertEquals(2, f.repo.documentReads)
+    }
+
+    @Test
+    fun emptyTomanAndTheme() {
+        val f = BudgetsTestData.viewModel(theme = "light", view = "budget-empty", currency = "toman")
+        val s = f.vm.state.value
+        assertEquals("light", s.themeRaw)
+        assertTrue(s.cards.isEmpty())
+        assertEquals("۰ مورد", s.countText)
+        assertEquals("۰ تومان", s.limitText)
+        assertEquals("۲۱،۷۲۴،۰۰۰ تومان", s.spentText)
+        assertEquals("ایمن و کنترل‌شده", s.view!!.overview.level.label)
+        assertEquals("۰ تومان / روز", s.dailyText)
+        assertEquals(0, f.stored.writes)
+    }
+}
