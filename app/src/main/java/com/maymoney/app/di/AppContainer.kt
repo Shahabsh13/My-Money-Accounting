@@ -2,8 +2,11 @@ package com.maymoney.app.di
 
 import com.maymoney.app.data.repository.LoanPageRepositoryImpl
 import com.maymoney.app.data.repository.BudgetPageRepositoryImpl
+import com.maymoney.app.data.repository.BankSmsPageRepositoryImpl
 import com.maymoney.app.domain.repository.BudgetPageRepository
+import com.maymoney.app.domain.repository.BankSmsPageRepository
 import com.maymoney.app.domain.usecase.budgets.GetBudgetPageUseCase
+import com.maymoney.app.domain.usecase.payambank.GetBankSmsPageUseCase
 import com.maymoney.app.domain.repository.LoanPageRepository
 import com.maymoney.app.domain.usecase.loans.GetLoanPageUseCase
 import android.content.Context
@@ -204,6 +207,10 @@ class AppContainer(context: Context) {
     val getLoanPage: GetLoanPageUseCase by lazy { GetLoanPageUseCase(loanPageRepository) }
     val budgetPageRepository: BudgetPageRepository by lazy { BudgetPageRepositoryImpl(database.budgetDao(), transactionRepository) }
     val getBudgetPage: GetBudgetPageUseCase by lazy { GetBudgetPageUseCase(budgetPageRepository, ledgerAccounts) }
+
+    /** ۵l: صفحهٔ فقط-خواندنی «پیامبانک هوشمند» (فقط دادهٔ `bank_sms`؛ بدون خواندن پیامک گوشی). */
+    val bankSmsPageRepository: BankSmsPageRepository by lazy { BankSmsPageRepositoryImpl(database.bankSmsDao(), accountRepository) }
+    val getBankSmsPage: GetBankSmsPageUseCase by lazy { GetBankSmsPageUseCase(bankSmsPageRepository) }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
     val legacyDataMigrator: LegacyDataMigrator by lazy {

@@ -1,0 +1,496 @@
+{
+ "source": "WebView zq (067-inline.js) + 105/238/240/213 in Chromium headless 393x873, Asia/Tehran",
+ "today": "1405/09/20",
+ "sms": {
+  "inbox": [
+   {
+    "id": "sms-a1",
+    "rawText": "بانک ملت\nبرداشت از حساب: ۴۹۲۱\nمبلغ: ۱,۴۵۰,۰۰۰ ریال\nمانده: ۲۵,۸۰۰,۰۰۰ ریال\nبابت: خرید هایپرمارکت",
+    "type": "expense",
+    "amount": 1450000,
+    "bankName": "بانک ملت",
+    "balance": 25800000,
+    "accountNumber": "۴۹۲۱",
+    "description": "خرید هایپرمارکت",
+    "receivedAt": "امروز ۱۰:۲۵",
+    "date": "1405/09/20",
+    "isRegistered": false
+   },
+   {
+    "id": "sms-a2",
+    "rawText": "بانک ملی ایران واریز به حساب: ۶۰۳۷ مبلغ: ۶۵,۰۰۰,۰۰۰ ریال مانده: ۸۴,۰۰۰,۰۰۰ ریال بابت: تسویه پروژه طراحی",
+    "type": "income",
+    "amount": 65000000,
+    "bankName": "بانک ملی",
+    "balance": 84000000,
+    "accountNumber": "۶۰۳۷",
+    "description": "تسویه پروژه طراحی",
+    "receivedAt": "دیروز ۱۷:۴۰",
+    "date": "1405/09/19",
+    "isRegistered": true,
+    "registeredDocNumber": 12
+   },
+   {
+    "id": 3,
+    "rawText": "واریز شتاب مبلغ ۲۰۰,۰۰۰ ریال",
+    "type": "income",
+    "amount": 200000,
+    "bankName": "بانک شتاب",
+    "description": "واریز شتاب",
+    "isRegistered": false
+   },
+   {
+    "id": "sms-a4",
+    "rawText": "بلوبانک انتقال کارت به کارت مبلغ: ۳,۲۰۰,۰۰۰ ریال",
+    "type": "expense",
+    "amount": 3200000,
+    "bankName": "بلوبانک",
+    "balance": null,
+    "description": "انتقال کارت به کارت",
+    "receivedAt": "۱۴۰۵/۰۹/۱۷",
+    "isRegistered": true
+   },
+   {
+    "id": "sms-a5",
+    "rawText": "بانک سامان انتقال وجه مبلغ ۵۰۰,۰۰۰",
+    "type": "transfer",
+    "amount": 500000,
+    "bankName": "بانک سامان",
+    "balance": 12000000,
+    "description": "انتقال",
+    "receivedAt": "۳ روز پیش",
+    "isRegistered": false
+   }
+  ],
+  "currency": "rial",
+  "view": {
+   "h1": "پیامبانک هوشمند",
+   "subtitleVisible": false,
+   "subtitle": "مدیریت پیامک‌های دریافتی، ثبت فوری تراکنش و تعریف الگوهای بانکی جدید",
+   "badge": "۳ پیامک آماده ثبت",
+   "tabs": [
+    {
+     "t": "صندوق پیامک‌ها۳",
+     "cls": "py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer bg-sky-600 text-white shadow-md",
+     "badge": "۳"
+    },
+    {
+     "t": "پردازش و تست پیامک",
+     "cls": "py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer text-stone-400 hover:text-stone-200 hover:bg-stone-800/60",
+     "badge": null
+    },
+    {
+     "t": "الگوهای پیامک",
+     "cls": "py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer text-stone-400 hover:text-stone-200 hover:bg-stone-800/60",
+     "badge": null
+    }
+   ],
+   "filters": [
+    {
+     "t": "همه",
+     "active": true
+    },
+    {
+     "t": "آماده ثبت",
+     "active": false
+    },
+    {
+     "t": "برداشت",
+     "active": false
+    },
+    {
+     "t": "واریز",
+     "active": false
+    }
+   ],
+   "tools": [
+    {
+     "t": "دریافت از گوشی",
+     "title": "خواندن خودکار پیامک‌های بانکی از گوشی"
+    },
+    {
+     "t": "پاک‌سازی",
+     "title": "خالی کردن صندوق"
+    }
+   ],
+   "search": "جستجو",
+   "articles": [
+    {
+     "cls": "rounded-3xl border p-4 transition-all duration-200 bg-stone-900 border-stone-800 shadow-lg hover:border-stone-700",
+     "bank": "بانک ملت",
+     "received": "امروز ۱۰:۲۵",
+     "toggles": [
+      {
+       "t": "واریز",
+       "active": false,
+       "cls": "px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer text-stone-400 hover:text-stone-200"
+      },
+      {
+       "t": "پرداخت",
+       "active": true,
+       "cls": "px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer bg-rose-500/20 text-rose-400 border border-rose-500/40 shadow-xs"
+      }
+     ],
+     "amount": "-۱،۴۵۰،۰۰۰ریال",
+     "amountCls": "text-base font-black font-mono tracking-tight block text-rose-400",
+     "balance": "مانده: ۲۵،۸۰۰،۰۰۰",
+     "raw": "بانک ملت\nبرداشت از حساب: ۴۹۲۱\nمبلغ: ۱,۴۵۰,۰۰۰ ریال\nمانده: ۲۵,۸۰۰,۰۰۰ ریال\nبابت: خرید هایپرمارکت",
+     "status": "در انتظار ثبت",
+     "account": null,
+     "action": "ثبت تراکنش",
+     "actionCls": "px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer bg-rose-600 hover:bg-rose-500 text-white shadow-rose-950/40 font-black"
+    },
+    {
+     "cls": "rounded-3xl border p-4 transition-all duration-200 bg-stone-900/55 border-stone-800/60 opacity-80",
+     "bank": "بانک ملی",
+     "received": "دیروز ۱۷:۴۰",
+     "toggles": [
+      {
+       "t": "واریز",
+       "active": true,
+       "cls": "px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-xs"
+      },
+      {
+       "t": "پرداخت",
+       "active": false,
+       "cls": "px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer text-stone-400 hover:text-stone-200"
+      }
+     ],
+     "amount": "+۶۵،۰۰۰،۰۰۰ریال",
+     "amountCls": "text-base font-black font-mono tracking-tight block text-emerald-400",
+     "balance": "مانده: ۸۴،۰۰۰،۰۰۰",
+     "raw": "بانک ملی ایران واریز به حساب: ۶۰۳۷ مبلغ: ۶۵,۰۰۰,۰۰۰ ریال مانده: ۸۴,۰۰۰,۰۰۰ ریال بابت: تسویه پروژه طراحی",
+     "status": "ثبت شده ✓",
+     "account": "بانک ملی",
+     "action": "ثبت مجدد سند",
+     "actionCls": "px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer bg-stone-800 hover:bg-stone-700 text-stone-300"
+    },
+    {
+     "cls": "rounded-3xl border p-4 transition-all duration-200 bg-stone-900 border-stone-800 shadow-lg hover:border-stone-700",
+     "bank": "بانک شتاب",
+     "received": "پیامک بانکی",
+     "toggles": [
+      {
+       "t": "واریز",
+       "active": true,
+       "cls": "px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-xs"
+      },
+      {
+       "t": "پرداخت",
+       "active": false,
+       "cls": "px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer text-stone-400 hover:text-stone-200"
+      }
+     ],
+     "amount": "+۲۰۰،۰۰۰ریال",
+     "amountCls": "text-base font-black font-mono tracking-tight block text-emerald-400",
+     "balance": null,
+     "raw": "واریز شتاب مبلغ ۲۰۰,۰۰۰ ریال",
+     "status": "در انتظار ثبت",
+     "account": null,
+     "action": "ثبت تراکنش",
+     "actionCls": "px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-950/40 font-black"
+    },
+    {
+     "cls": "rounded-3xl border p-4 transition-all duration-200 bg-stone-900/55 border-stone-800/60 opacity-80",
+     "bank": "بلوبانک",
+     "received": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "toggles": [
+      {
+       "t": "واریز",
+       "active": false,
+       "cls": "px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer text-stone-400 hover:text-stone-200"
+      },
+      {
+       "t": "پرداخت",
+       "active": true,
+       "cls": "px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer bg-rose-500/20 text-rose-400 border border-rose-500/40 shadow-xs"
+      }
+     ],
+     "amount": "-۳،۲۰۰،۰۰۰ریال",
+     "amountCls": "text-base font-black font-mono tracking-tight block text-rose-400",
+     "balance": "مانده:",
+     "raw": "بلوبانک انتقال کارت به کارت مبلغ: ۳,۲۰۰,۰۰۰ ریال",
+     "status": "ثبت شده ✓",
+     "account": null,
+     "action": "ثبت مجدد سند",
+     "actionCls": "px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer bg-stone-800 hover:bg-stone-700 text-stone-300"
+    },
+    {
+     "cls": "rounded-3xl border p-4 transition-all duration-200 bg-stone-900 border-stone-800 shadow-lg hover:border-stone-700",
+     "bank": "بانک سامان",
+     "received": "۳ روز پیش",
+     "toggles": [
+      {
+       "t": "واریز",
+       "active": false,
+       "cls": "px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer text-stone-400 hover:text-stone-200"
+      },
+      {
+       "t": "پرداخت",
+       "active": false,
+       "cls": "px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer text-stone-400 hover:text-stone-200"
+      }
+     ],
+     "amount": "-۵۰۰،۰۰۰ریال",
+     "amountCls": "text-base font-black font-mono tracking-tight block text-rose-400",
+     "balance": "مانده: ۱۲،۰۰۰،۰۰۰",
+     "raw": "بانک سامان انتقال وجه مبلغ ۵۰۰,۰۰۰",
+     "status": "در انتظار ثبت",
+     "account": null,
+     "action": "ثبت تراکنش",
+     "actionCls": "px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer bg-rose-600 hover:bg-rose-500 text-white shadow-rose-950/40 font-black"
+    }
+   ],
+   "empty": []
+  },
+  "filtered": {
+   "آماده ثبت": [
+    "بانک ملت",
+    "بانک شتاب",
+    "بانک سامان"
+   ],
+   "برداشت": [
+    "بانک ملت",
+    "بلوبانک"
+   ],
+   "واریز": [
+    "بانک ملی",
+    "بانک شتاب"
+   ],
+   "همه": [
+    "بانک ملت",
+    "بانک ملی",
+    "بانک شتاب",
+    "بلوبانک",
+    "بانک سامان"
+   ]
+  },
+  "searched": {
+   "ملت": [
+    "بانک ملت"
+   ],
+   "۱۴۵": [],
+   "1450": [
+    "بانک ملت"
+   ],
+   "کارت": [
+    "بلوبانک"
+   ],
+   "zzz": []
+  },
+  "searchEmpty": [
+   "هیچ پیامکی در این دسته‌بندی یافت نشد",
+   "می‌توانید پیامک بانکی خود را در تب «پردازش و تست پیامک» وارد کنید یا از دکمه زیر برای درج پیامک‌های تستی استفاده نمایید.",
+   "بارگذاری پیامک‌های تستی شتاب"
+  ]
+ },
+ "sms-empty": {
+  "inbox": [],
+  "currency": "toman",
+  "view": {
+   "h1": "پیامبانک هوشمند",
+   "subtitleVisible": false,
+   "subtitle": "مدیریت پیامک‌های دریافتی، ثبت فوری تراکنش و تعریف الگوهای بانکی جدید",
+   "badge": null,
+   "tabs": [
+    {
+     "t": "صندوق پیامک‌ها",
+     "cls": "py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer bg-sky-600 text-white shadow-md",
+     "badge": null
+    },
+    {
+     "t": "پردازش و تست پیامک",
+     "cls": "py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer text-stone-400 hover:text-stone-200 hover:bg-stone-800/60",
+     "badge": null
+    },
+    {
+     "t": "الگوهای پیامک",
+     "cls": "py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer text-stone-400 hover:text-stone-200 hover:bg-stone-800/60",
+     "badge": null
+    }
+   ],
+   "filters": [
+    {
+     "t": "همه",
+     "active": true
+    },
+    {
+     "t": "آماده ثبت",
+     "active": false
+    },
+    {
+     "t": "برداشت",
+     "active": false
+    },
+    {
+     "t": "واریز",
+     "active": false
+    }
+   ],
+   "tools": [
+    {
+     "t": "دریافت از گوشی",
+     "title": "خواندن خودکار پیامک‌های بانکی از گوشی"
+    }
+   ],
+   "search": "جستجو",
+   "articles": [],
+   "empty": [
+    "هیچ پیامکی در این دسته‌بندی یافت نشد",
+    "می‌توانید پیامک بانکی خود را در تب «پردازش و تست پیامک» وارد کنید یا از دکمه زیر برای درج پیامک‌های تستی استفاده نمایید.",
+    "بارگذاری پیامک‌های تستی شتاب"
+   ]
+  }
+ },
+ "accounts": [
+  {
+   "id": 1,
+   "name": "ملت",
+   "group": "bank",
+   "active": true
+  },
+  {
+   "id": 2,
+   "name": "بانک ملی",
+   "group": "bank",
+   "active": true
+  },
+  {
+   "id": 3,
+   "name": "صندوق",
+   "group": "cash",
+   "active": true
+  },
+  {
+   "id": 10,
+   "name": "خوراک",
+   "group": "expense",
+   "active": true,
+   "parentId": null,
+   "picture": "🍔"
+  },
+  {
+   "id": 11,
+   "name": "نان و لبنیات",
+   "group": "expense",
+   "active": true,
+   "parentId": 10
+  },
+  {
+   "id": 12,
+   "name": "حمل و نقل",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 13,
+   "name": "اجاره خانه",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 14,
+   "name": "پزشکی و دارو",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 15,
+   "name": "کارمزد بانکی",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 16,
+   "name": "لوازم التحریر",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 17,
+   "name": "قبض برق",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 20,
+   "name": "حقوق",
+   "group": "income",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 21,
+   "name": "فروش",
+   "group": "income",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 22,
+   "name": "سود سپرده",
+   "group": "income",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 30,
+   "name": "علی",
+   "group": "person",
+   "active": true
+  },
+  {
+   "id": 40,
+   "name": "ملت جاری",
+   "group": "bank",
+   "bankName": "بانک ملت",
+   "accountNumber": "4921",
+   "initialBalance": 0,
+   "active": true
+  },
+  {
+   "id": 41,
+   "name": "سامان ۱",
+   "group": "bank",
+   "bankName": "بانک سامان",
+   "initialBalance": 0,
+   "active": true
+  },
+  {
+   "id": 42,
+   "name": "سامان ۲",
+   "group": "bank",
+   "bankName": "بانک سامان",
+   "initialBalance": 0,
+   "active": true
+  },
+  {
+   "id": 43,
+   "group": "asset",
+   "code": "106",
+   "name": "اسناد دریافتنی",
+   "picture": "📄",
+   "parentId": null,
+   "active": true,
+   "pinned": false,
+   "system": true
+  },
+  {
+   "id": 44,
+   "group": "liability",
+   "code": "206",
+   "name": "اسناد پرداختنی",
+   "picture": "🧾",
+   "parentId": null,
+   "active": true,
+   "pinned": false,
+   "system": true
+  }
+ ]
+}
