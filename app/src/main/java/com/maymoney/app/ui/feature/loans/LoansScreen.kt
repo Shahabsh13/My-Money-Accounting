@@ -183,7 +183,7 @@ private fun Header(purchase: Boolean, p: LoansPalette, onBack: () -> Unit, onUnw
         Row(
             modifier = Modifier
                 .height(31.dp)
-                .box(if (purchase) Color(0xFF9810FA) else Color(0xFF0084D1), null, 15.dp)
+                .box(if (!purchase) Color(0xFF0084D1) else if (p.dark) Color(0xFF9810FA) else p.PurchaseTabBg, null, 15.dp)
                 .tap { onUnwired(LoanUnwiredAction.ADD) }
                 .padding(horizontal = 11.25.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -455,7 +455,8 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
                 Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
                     for (c in 0..1) {
                         val (label, value, colors) = cells[r * 2 + c]
-                        Column(Modifier.weight(1f)) {
+                        // ارتفاع ثابت خانه مثل WebView (۱۳٫۳ + ۱٫۸۷۵ + ۱۵)؛ ارتفاع طبیعی متن وزیرمتن بیشتر است.
+                        Column(Modifier.weight(1f).height(30.2.dp)) {
                             WebText(label, 10f, colors.first, lineHeight = 13.3f)
                             Spacer(Modifier.height(1.875.dp))
                             WebText(value, 11.25f, colors.second, FontWeight.Bold, lineHeight = 15f)
