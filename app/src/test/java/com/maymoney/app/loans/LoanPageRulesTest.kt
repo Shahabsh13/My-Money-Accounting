@@ -13,6 +13,7 @@ import com.maymoney.app.domain.model.LoanListFilter
 import com.maymoney.app.domain.model.LoanPageSource
 import com.maymoney.app.domain.model.LoanPageTab
 import com.maymoney.app.domain.model.LoanScheduleSelection
+import com.maymoney.app.domain.model.LoanTypeBadge
 import com.maymoney.app.domain.repository.LoanPageRepository
 import com.maymoney.app.domain.usecase.loans.GetLoanPageUseCase
 import com.maymoney.app.domain.usecase.loans.LoanPageRules
@@ -23,11 +24,14 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -88,9 +92,17 @@ class LoanPageRulesTest {
                     assertEquals(at, c.strings("chips"), chips)
                     assertEquals(at, c.str("detail"), detail(card))
                     val grid = c["grid"]!!.jsonArray.map { row -> row.jsonArray.map { it.jsonPrimitive.content } }
+                    // انحراف عمدی (اصلاح ۳ به درخواست کاربر): WebView در «مانده تقسیط‌شده» قرعه‌کشی مبلغ کل را نشان می‌دهد؛
+                    // Native مبلغی را که هنوز بدهکار است، یعنی همان «مانده اقساط» خود WebView در همین کارت. مرجع دست نخورده است.
+                    val expectedGrid = if (card.badge == LoanTypeBadge.LOTTERY && !card.secondIsDownPayment) {
+                        assertEquals(at, money(card.amount), grid[1][1])
+                        listOf(grid[0], listOf(grid[1][0], grid[3][1]), grid[2], grid[3])
+                    } else {
+                        grid
+                    }
                     assertEquals(
                         at,
-                        grid,
+                        expectedGrid,
                         listOf(
                             listOf(card.amountLabel, money(card.amount)),
                             listOf(card.secondLabel, money(card.secondAmount)),
@@ -163,6 +175,158 @@ class LoanPageRulesTest {
         assertEquals("پنجشنبه، ۱۰ اردیبهشت ۱۴۰۵", LoanPageRules.dateLabel("1405-2-10", today))
         assertEquals("۱۴۰۵/۱۳/۰۱", LoanPageRules.dateLabel("1405/13/01", today))
         assertTrue(LoanPageRules.isBefore("۱۴۰۵/۰۹/۱۸", today))
+    }
+
+    private fun loan(i: Int, id: Long, type: String, name: String, status: String?, icon: String? = null, received: Boolean? = null) =
+        LoanJsonMapper.fromJson(
+            buildJsonObject {
+                put("id", id)
+                put("type", type)
+                put("name", name)
+                put("amount", 12_000_000L)
+                put("installmentsCount", 4)
+                put("installmentAmount", 3_000_000L)
+                put("receiveDate", "1405/01/01")
+                if (icon != null) put("icon", icon)
+                if (received != null) put("isLotteryReceived", received)
+                if (status != null) put("status", status)
+            },
+            i,
+        )
+
+    private fun inst(i: Int, id: Long, loanId: Long, loanName: String, status: String, amount: Long?) =
+        InstallmentJsonMapper.fromJson(
+            buildJsonObject {
+                put("id", id)
+                put("loanId", loanId)
+                put("loanName", loanName)
+                put("installmentNumber", i + 1)
+                put("totalInstallments", 4)
+                if (amount != null) put("amount", amount)
+                put("dueDate", "1405/02/0" + (i + 1))
+                put("status", status)
+            },
+            i,
+        )
+
+    /** اصلاح ۱: هر وامی که تسویه نشده (هر وضعیتی بجز `completed`) در «در حال پرداخت» است؛ هر مورد دقیقاً در یک زبانه. */
+    @Test
+    fun fix1EveryUnsettledLoanIsInProgress() {
+        val items = listOf(
+            loan(0, 1, "bank_loan", "فعال", "active"),
+            loan(1, 2, "org_loan", "بی‌وضعیت", null),
+            loan(2, 3, "personal", "وضعیت ناشناخته", "paused"),
+            loan(3, 4, "bank_loan", "تسویه", "completed"),
+        )
+        val src = LoanPageSource(items, emptyList(), today)
+        val active = LoanPageRules.view(src, LoanPageTab.LOANS, LoanListFilter.ACTIVE, null)
+        val done = LoanPageRules.view(src, LoanPageTab.LOANS, LoanListFilter.COMPLETED, null)
+        // قبل: «در حال پرداخت (۱)» و دو وام آخر غیرتسویه در هیچ زبانه‌ای نبودند.
+        assertEquals("در حال پرداخت (۳)", active.activeCountText)
+        assertEquals("تسویه شده (۱)", active.completedCountText)
+        assertEquals(listOf("فعال", "بی‌وضعیت", "وضعیت ناشناخته"), active.cards.map { it.name })
+        assertEquals(listOf("تسویه"), done.cards.map { it.name })
+        assertEquals(3, active.summary.activeCount)
+        assertEquals(items.map { it.name }.toSet(), (active.cards + done.cards).map { it.name }.toSet())
+        assertEquals(items.size, active.cards.size + done.cards.size)
+        // خریدها همان قاعده را داشتند و دارند.
+        val purchases = LoanPageSource(listOf(loan(0, 5, "purchase", "خرید", null), loan(1, 6, "lottery", "قرعه", "paused")), emptyList(), today)
+        val pv = LoanPageRules.view(purchases, LoanPageTab.PURCHASES, LoanListFilter.ACTIVE, null)
+        assertEquals("در حال پرداخت (۲)", pv.activeCountText)
+        assertEquals(2, pv.cards.size)
+        assertEquals(2, pv.summary.activeCount)
+    }
+
+    /** اصلاح ۲: قسط بی‌مبلغ در همهٔ جمع‌ها صریحاً صفر است (WebView: `NaN`). */
+    @Test
+    fun fix2InstallmentWithoutAmountIsZero() {
+        val items = listOf(loan(0, 1, "bank_loan", "وام", "active"), loan(1, 2, "purchase", "خرید", "active"))
+        val all = listOf(
+            inst(0, 11, 1, "وام", "paid", 3_000_000L),
+            inst(1, 12, 1, "وام", "paid", null),
+            inst(2, 13, 1, "وام", "pending", null),
+            inst(0, 21, 2, "خرید", "paid", null),
+        )
+        assertEquals(0L, LoanPageRules.amountOf(all[1]))
+        val src = LoanPageSource(items, all, today)
+        val v = LoanPageRules.view(src, LoanPageTab.LOANS, LoanListFilter.ACTIVE, null)
+        assertEquals(3_000_000L, v.summary.paidAmount)
+        assertEquals(9_000_000L, v.summary.remaining)
+        assertEquals(25, v.summary.progressPercent)
+        val card = v.cards.single()
+        assertEquals(3_000_000L, card.paidSum)
+        assertEquals(" (۲ قسط)", card.paidCountText)
+        assertEquals(9_000_000L, card.remaining)
+        assertEquals(25, card.progressPercent)
+        val rows = LoanPageRules.view(src, LoanPageTab.LOANS, LoanListFilter.ACTIVE, LoanScheduleSelection(null, InstallmentStatusFilter.ALL))
+            .schedule!!.rows
+        assertEquals(listOf(3_000_000L, 0L, 0L), rows.map { it.amount })
+        val p = LoanPageRules.view(src, LoanPageTab.PURCHASES, LoanListFilter.ACTIVE, null)
+        assertEquals(0L, p.summary.paidAmount)
+        assertEquals(12_000_000L, p.summary.remaining)
+        assertEquals(0, p.cards.single().progressPercent)
+    }
+
+    /**
+     * اصلاح ۳: «مانده تقسیط‌شده» صندوق قرعه‌کشی = کل − سهم‌های پرداخت‌شده (همان «مانده اقساط»). دریافت وجه قرعه (`zt`)
+     * فقط درآمد ثبت می‌کند و بدهی سهم‌ها را کم نمی‌کند، پس دریافت‌شده/نشده مانده را عوض نمی‌کند.
+     */
+    @Test
+    fun fix3LotteryRemainingIsAmountStillOwed() {
+        for (received in listOf(false, true)) {
+            val items = listOf(loan(0, 1, "lottery", "قرعه", "active", received = received))
+            val paid = (0 until 3).map { inst(it, 10L + it, 1, "قرعه", "paid", 3_000_000L) } + inst(3, 13, 1, "قرعه", "pending", 3_000_000L)
+            val card = LoanPageRules.view(LoanPageSource(items, paid, today), LoanPageTab.PURCHASES, LoanListFilter.ACTIVE, null).cards.single()
+            assertEquals("مانده تقسیط‌شده:", card.secondLabel)
+            assertFalse(card.secondIsDownPayment)
+            assertEquals(received, card.lotteryReceived)
+            // قبل: ۱۲٬۰۰۰٬۰۰۰ (مبلغ کل) حتی پس از دریافت وجه و پرداخت سه سهم.
+            assertEquals(3_000_000L, card.secondAmount)
+            assertEquals(card.remaining, card.secondAmount)
+        }
+        val settledShares = (0 until 4).map { inst(it, 10L + it, 1, "قرعه", "paid", 3_000_000L) }
+        val done = LoanPageRules.view(
+            LoanPageSource(listOf(loan(0, 1, "lottery", "قرعه", "active", received = true)), settledShares, today),
+            LoanPageTab.PURCHASES,
+            LoanListFilter.ACTIVE,
+            null,
+        ).cards.single()
+        assertEquals(0L, done.secondAmount)
+        // خرید عادی بدون پیش‌پرداخت تغییری نکرده است (همان `totalFinanced` ثابت WebView).
+        val purchase = LoanPageRules.view(
+            LoanPageSource(listOf(loan(0, 2, "purchase", "خرید", "active")), listOf(inst(0, 20, 2, "خرید", "paid", 3_000_000L)), today),
+            LoanPageTab.PURCHASES,
+            LoanListFilter.ACTIVE,
+            null,
+        ).cards.single()
+        assertEquals(12_000_000L, purchase.secondAmount)
+        assertEquals(9_000_000L, purchase.remaining)
+    }
+
+    /** اصلاح ۴: آیکون با شناسهٔ وام، پس دو مورد هم‌نام هر کدام آیکون خودشان را دارند؛ بدون شناسه، جست‌وجوی نام 069. */
+    @Test
+    fun fix4IconsMatchByLoanId() {
+        val items = listOf(
+            loan(0, 1, "purchase", "اقساط", "active", icon = "📱"),
+            loan(1, 2, "purchase", "اقساط", "active", icon = "🚗"),
+            loan(2, 3, "bank_loan", "مشترک", "active"),
+            loan(3, 4, "lottery", "مشترک", "active", icon = "🎟️"),
+        )
+        val all = listOf(inst(0, 11, 1, "اقساط", "pending", 1L), inst(1, 21, 2, "اقساط", "pending", 1L))
+        val src = LoanPageSource(items, all, today)
+        val p = LoanPageRules.view(src, LoanPageTab.PURCHASES, LoanListFilter.ACTIVE, null)
+        // قبل: هر دو کارت «اقساط» شکلک 📱 و کارت «مشترک» خرید لوگوی وام بانکی هم‌نام را می‌گرفت.
+        assertEquals(listOf("📱", "🚗", "🎟️"), p.cards.map { it.glyph })
+        assertEquals(listOf(LoanIconKind.GLYPH, LoanIconKind.GLYPH, LoanIconKind.GLYPH), p.cards.map { it.iconKind })
+        assertEquals(LoanIconKind.LOAN_LOGO, LoanPageRules.view(src, LoanPageTab.LOANS, LoanListFilter.ACTIVE, null).cards.single().iconKind)
+        val rows = LoanPageRules.view(src, LoanPageTab.PURCHASES, LoanListFilter.ACTIVE, LoanScheduleSelection(null, InstallmentStatusFilter.ALL))
+            .schedule!!.rows
+        assertEquals(listOf("📱", "🚗"), rows.map { it.glyph })
+        // شناسهٔ وام عددی یا رشته‌ای (`String(loanId)`)، و بازگشت به نام وقتی شناسه نیست یا پیدا نمی‌شود.
+        assertEquals(LoanIconKind.GLYPH to "🚗", LoanPageRules.visual(LegacyId("2", false), "اقساط", items))
+        assertEquals(LoanIconKind.GLYPH to "📱", LoanPageRules.visual(null, "اقساط", items))
+        assertEquals(LoanIconKind.GLYPH to "📱", LoanPageRules.visual(LegacyId("99", true), "اقساط", items))
+        assertEquals(LoanIconKind.NUMBER to null, LoanPageRules.visual(LegacyId("99", true), "ناشناخته", items))
     }
 
     @Test

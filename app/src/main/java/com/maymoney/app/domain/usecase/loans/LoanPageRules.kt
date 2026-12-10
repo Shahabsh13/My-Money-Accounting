@@ -21,7 +21,11 @@ import com.maymoney.app.domain.model.LoansPageView
  * قواعد خالص صفحهٔ «وام‌ها و تسهیلات» / «خرید و اقساط» (کامپوننت `Sq` در `067-inline.js`) با لایه‌های DOM:
  * 195 (زبانه‌های وضعیت «در حال پرداخت/تسویه شده»، پنهان کردن «لیست/زمان‌بندی» و «همه وام‌ها»، سادهٔ «تاریخ دریافت»)،
  * 197 (سادهٔ «تاریخ ثبت»)، 105 (برچسب تاریخ «روز هفته، روز ماه سال») و 069 (`decorateLoanRecords`: لوگوی وام/شکلک).
- * هیچ قاعدهٔ مالی تغییر نکرده است: جمع‌ها همان `me`/`fe` و `||` جاوااسکریپت (صفر = نبود مقدار) است.
+ * جمع‌ها همان `me`/`fe` و `||` جاوااسکریپت (صفر = نبود مقدار) است، به‌جز چهار اصلاح سمت Native که صاحب پروژه
+ * صریحاً خواسته است (ممیزی، «اصلاحات ناسازگاری‌های 5j به درخواست کاربر»):
+ * (۱) «در حال پرداخت» برای وام‌ها هم مثل خریدها یعنی «هر وضعیتی بجز `completed`» (شمارنده و فهرست)، پس هر مورد دقیقاً
+ * در یک زبانه است؛ (۲) قسط بی‌مبلغ صریحاً صفر است ([amountOf])، نه `NaN`؛ (۳) خانهٔ «مانده تقسیط‌شده» صندوق قرعه‌کشی
+ * مانده‌ای است که هنوز بدهکار است (کل − سهم‌های پرداخت‌شده)؛ (۴) آیکون کارت/ردیف با **شناسهٔ** وام پیدا می‌شود، نه نام.
  */
 object LoanPageRules {
     private const val LOANS_EMPTY_TITLE = "وامی ثبت نشده است"
@@ -52,12 +56,10 @@ object LoanPageRules {
         val ids = items.map { it.id }.toSet()
         val inst = source.installments.filter { it.loanId in ids }
         val summary = if (purchases) purchaseSummary(items, inst) else loanSummary(items, inst)
-        val activeCount = if (purchases) items.size - summary.completedCount else summary.activeCount
-        val listed = when {
-            filter == LoanListFilter.COMPLETED -> items.filter { it.status == "completed" }
-            purchases -> items.filter { it.status != "completed" }
-            else -> items.filter { it.status == "active" }
-        }
+        // اصلاح (۱): برای هر دو زبانه «در حال پرداخت» = همهٔ موارد تسویه‌نشده (WebView برای وام‌ها فقط `active` بود و
+        // وامی با وضعیت دیگر در هیچ زبانه‌ای دیده نمی‌شد). شمارنده = کل − تسویه‌شده، دقیقاً اندازهٔ فهرست.
+        val activeCount = items.size - summary.completedCount
+        val listed = if (filter == LoanListFilter.COMPLETED) items.filter { isSettled(it) } else items.filter { !isSettled(it) }
         val cards = listed.map { card(it, inst, source) }
         val compact = purchases && filter == LoanListFilter.ACTIVE && items.isNotEmpty() && listed.isEmpty()
         val originalEmpty = listed.isEmpty() && !compact
@@ -80,19 +82,28 @@ object LoanPageRules {
         )
     }
 
+    /** تسویه‌شده (`status === "completed"`)؛ هر وضعیت دیگر (`active`، خالی، ناشناخته) «در حال پرداخت» است. */
+    fun isSettled(loan: Loan): Boolean = loan.status == "completed"
+
+    /**
+     * مبلغ یک قسط در همهٔ جمع‌ها. اصلاح (۲): در WebView `je + Me.amount` با مبلغ گم‌شده `NaN` می‌شود و جمع، مانده و
+     * درصد پیشرفت را خراب می‌کند؛ Native قسط بی‌مبلغ را صریحاً صفر می‌گیرد (قسط همچنان در شمار اقساط هست).
+     */
+    fun amountOf(item: Installment): Long = item.amount ?: 0L
+
     /** خلاصهٔ وام‌ها (`me`). */
     fun loanSummary(loans: List<Loan>, inst: List<Installment>): LoanPageSummary {
         val principal = loans.sumOf { or0(it.amount) }
         val repay = loans.sumOf { or0(it.totalRepaymentAmount).takeIf { v -> v != 0L } ?: or0(it.amount) }
-        val paid = inst.filter { it.status == "paid" }.sumOf { or0(it.amount) }
+        val paid = inst.filter { it.status == "paid" }.sumOf { amountOf(it) }
         return LoanPageSummary(
             totalValue = principal,
             downPayments = 0,
             totalRepay = repay,
             paidAmount = paid,
             remaining = maxOf(0, repay - paid),
-            activeCount = loans.count { it.status == "active" },
-            completedCount = loans.count { it.status == "completed" },
+            activeCount = loans.count { !isSettled(it) },
+            completedCount = loans.count { isSettled(it) },
             progressPercent = percent(paid, repay),
         )
     }
@@ -102,15 +113,15 @@ object LoanPageRules {
         val value = items.sumOf { or0(it.amount) }
         val down = items.sumOf { or0(it.downPaymentAmount) }
         val financed = items.sumOf { financed(it) }
-        val paid = inst.filter { it.status == "paid" }.sumOf { or0(it.amount) }
+        val paid = inst.filter { it.status == "paid" }.sumOf { amountOf(it) }
         return LoanPageSummary(
             totalValue = value,
             downPayments = down,
             totalRepay = financed,
             paidAmount = paid,
             remaining = maxOf(0, financed - paid),
-            activeCount = items.count { it.status == "active" },
-            completedCount = items.count { it.status == "completed" },
+            activeCount = items.count { !isSettled(it) },
+            completedCount = items.count { isSettled(it) },
             progressPercent = percent(paid, financed),
         )
     }
@@ -123,20 +134,20 @@ object LoanPageRules {
         val badge = LoanTypeBadge.of(loan.type)!!
         val own = inst.filter { it.loanId == loan.id }
         val paidItems = own.filter { it.status == "paid" }
-        val paidSum = paidItems.sumOf { or0(it.amount) }
+        val paidSum = paidItems.sumOf { amountOf(it) }
         val total = if (purchase) financed(loan) else (or0(loan.totalRepaymentAmount).takeIf { it != 0L } ?: or0(loan.amount))
         val lottery = loan.type == "lottery"
         val hasDown = loan.hasDownPayment == true && or0(loan.downPaymentAmount) != 0L
-        val (kind, glyph) = visual(loan.name, source.loans)
+        val (kind, glyph) = visualOf(loan)
         val count = loan.installmentsCount
         return LoanCard(
             id = loan.id,
             name = loan.name.orEmpty(),
             badge = badge,
-            iconKind = if (kind == LoanIconKind.NUMBER) LoanIconKind.GLYPH else kind,
-            glyph = if (kind == LoanIconKind.NUMBER) (loan.icon ?: if (purchase) "🛍️" else "🏦") else glyph,
+            iconKind = kind,
+            glyph = glyph,
             seller = if (purchase) loan.sellerOrProvider?.takeIf { it.isNotEmpty() } else null,
-            completed = loan.status == "completed",
+            completed = isSettled(loan),
             hasOverdue = own.any { isOverdue(it, source.today) },
             detailPrefix = if (purchase) "تاریخ ثبت:" else "تاریخ دریافت:",
             dateLabel = dateLabel(loan.receiveDate, source.today),
@@ -146,7 +157,12 @@ object LoanPageRules {
             amountLabel = if (!purchase) "اصل وام:" else if (lottery) "مبلغ کل قرعه:" else "مبلغ کل فاکتور:",
             amount = or0(loan.amount),
             secondLabel = if (!purchase) "کل بازپرداخت:" else if (hasDown) "پیش‌پرداخت نقدی:" else "مانده تقسیط‌شده:",
-            secondAmount = if (purchase && hasDown) or0(loan.downPaymentAmount) else total,
+            secondAmount = when {
+                purchase && hasDown -> or0(loan.downPaymentAmount)
+                // اصلاح (۳): مبلغی که هنوز بدهکار است، مثل «مانده اقساط» کارت‌های خرید (کل − سهم‌های پرداخت‌شده).
+                lottery -> maxOf(0, total - paidSum)
+                else -> total
+            },
             secondIsDownPayment = purchase && hasDown,
             paidLabel = if (purchase) "اقساط پرداخت‌شده:" else "پرداخت‌شده:",
             paidSum = paidSum,
@@ -199,7 +215,7 @@ object LoanPageRules {
 
     private fun row(item: Installment, source: LoanPageSource): InstallmentRow {
         val paid = item.status == "paid"
-        val (kind, glyph) = visual(item.loanName, source.loans)
+        val (kind, glyph) = visual(item.loanId, item.loanName, source.loans)
         return InstallmentRow(
             id = item.id,
             loanId = item.loanId,
@@ -210,21 +226,35 @@ object LoanPageRules {
             overdue = isOverdue(item, source.today),
             paid = paid,
             paidText = if (paid && !item.paidDate.isNullOrEmpty()) "● پرداخت در " + dateLabel(item.paidDate, source.today) else null,
-            amount = or0(item.amount),
+            amount = amountOf(item),
             iconKind = kind,
             glyph = glyph,
         )
     }
 
     /**
-     * 069 `decorateLoanRecords`: اولین وامی که نام trim‌شده‌اش با عنوان یکی است؛ خرید ⇒ شکلک `icon || 🛍️`، وام ⇒ لوگوی
-     * 068، بدون وام ⇒ [LoanIconKind.NUMBER] (کارت: همان شکلک اصلی `Sq`).
+     * آیکون ردیف قسط. اصلاح (۴): وام با **شناسه** (`String(loanId)`) پیدا می‌شود تا دو وام هم‌نام هر کدام آیکون خودشان را
+     * داشته باشند؛ فقط وقتی قسط شناسهٔ وام ندارد یا وامی با آن شناسه نیست به جست‌وجوی نام 069 برمی‌گردد.
+     */
+    fun visual(loanId: LegacyId?, name: String?, loans: List<Loan>): Pair<LoanIconKind, String?> {
+        val loan = loanId?.let { id -> loans.firstOrNull { it.id?.text == id.text } } ?: return visual(name, loans)
+        return visualOf(loan)
+    }
+
+    /** آیکون خود یک وام/خرید (اصلاح ۴): خرید ⇒ شکلک `icon || 🛍️`، وام ⇒ لوگوی 068. */
+    fun visualOf(loan: Loan): Pair<LoanIconKind, String?> {
+        val purchase = clean(loan.type).lowercase().let { it == "purchase" || it == "lottery" || it == "other_installment" }
+        return if (purchase) LoanIconKind.GLYPH to (clean(loan.icon).ifEmpty { "🛍️" }) else LoanIconKind.LOAN_LOGO to null
+    }
+
+    /**
+     * جایگزین جست‌وجوی نام 069 `decorateLoanRecords`: اولین وامی که نام trim‌شده‌اش با عنوان یکی است؛ خرید ⇒ شکلک
+     * `icon || 🛍️`، وام ⇒ لوگوی 068، بدون وام ⇒ [LoanIconKind.NUMBER] (ردیف همان شمارهٔ قسط را نگه می‌دارد).
      */
     fun visual(name: String?, loans: List<Loan>): Pair<LoanIconKind, String?> {
         val key = clean(name)
         val loan = loans.firstOrNull { clean(it.name) == key && key.isNotEmpty() } ?: return LoanIconKind.NUMBER to null
-        val purchase = clean(loan.type).lowercase().let { it == "purchase" || it == "lottery" || it == "other_installment" }
-        return if (purchase) LoanIconKind.GLYPH to (clean(loan.icon).ifEmpty { "🛍️" }) else LoanIconKind.LOAN_LOGO to null
+        return visualOf(loan)
     }
 
     /**

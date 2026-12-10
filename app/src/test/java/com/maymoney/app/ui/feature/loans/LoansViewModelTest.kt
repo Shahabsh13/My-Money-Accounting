@@ -51,6 +51,9 @@ class LoansViewModelTest {
         val p = vm.state.value
         assertEquals(listOf("گوشی موبایل", "صندوق فامیلی", "قرعه‌کشی همکاران"), p.cards.map { it.card.name })
         assertEquals("در حال پرداخت (۳)", p.view!!.activeCountText)
+        // اصلاح ۳ (انحراف عمدی از مرجع WebView که مبلغ کل ۶۰ و ۱۰ میلیون را نشان می‌دهد): مانده‌ای که هنوز بدهکار است.
+        assertEquals(listOf("۴۰،۰۰۰،۰۰۰ ریال", "۲،۰۰۰،۰۰۰ ریال"), p.cards.drop(1).map { it.secondText })
+        assertEquals(p.cards.drop(1).map { it.remainingText }, p.cards.drop(1).map { it.secondText })
         assertEquals(listOf("۱۳۲،۰۰۰،۰۰۰ ریال", "۱۰،۰۰۰،۰۰۰ ریال", "۵۶،۰۰۰،۰۰۰ ریال", "۷۴،۰۰۰،۰۰۰ ریال"), p.summaryTexts)
         vm.refresh()
         assertEquals(LoanPageTab.PURCHASES, vm.state.value.tab)
