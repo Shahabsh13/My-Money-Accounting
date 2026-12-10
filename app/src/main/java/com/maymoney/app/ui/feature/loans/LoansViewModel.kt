@@ -35,6 +35,10 @@ class LoansViewModel(
     private var currency: String = "rial"
     private var numFormat: String? = null
 
+    init {
+        refresh()
+    }
+
     /** باز شدن صفحه از «بیشتر»: زبانهٔ وام‌ها، «در حال پرداخت» و فهرست (مثل 195)، سپس خواندن دوباره. */
     fun open() {
         _state.value = _state.value.copy(tab = LoanPageTab.LOANS, filter = LoanListFilter.ACTIVE, schedule = null)
