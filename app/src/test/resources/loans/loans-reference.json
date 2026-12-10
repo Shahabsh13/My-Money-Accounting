@@ -1,0 +1,2164 @@
+{
+ "source": "WebView Sq + 195/197/105/069 in Chromium 393x873, captured 2026-12-10 (ref-5j/cap.py)",
+ "today": "1405/09/19",
+ "loans": [
+  {
+   "id": 1,
+   "type": "bank_loan",
+   "name": "وام مسکن",
+   "amount": 100000000,
+   "totalRepaymentAmount": 120000000,
+   "installmentsCount": 12,
+   "installmentAmount": 10000000,
+   "receiveDate": "1405/01/10",
+   "firstDueDate": "1405/02/10",
+   "icon": "🏠",
+   "hasUpfrontFee": true,
+   "upfrontFeeAmount": 2000000,
+   "upfrontFeeAccount": "بانک ملی",
+   "description": "وام خرید خانه",
+   "status": "active",
+   "createdAt": "2026-03-30"
+  },
+  {
+   "id": 2,
+   "type": "org_loan",
+   "name": "وام سازمانی",
+   "amount": 30000000,
+   "installmentsCount": 6,
+   "installmentAmount": 5000000,
+   "receiveDate": "1404/06/01",
+   "firstDueDate": "1404/07/10",
+   "description": "",
+   "status": "completed"
+  },
+  {
+   "id": 3,
+   "type": "personal",
+   "name": "قرض از علی",
+   "amount": 10000000,
+   "installmentsCount": 4,
+   "installmentAmount": 2500000,
+   "receiveDate": "1405/09/01",
+   "firstDueDate": "1405/10/10",
+   "icon": "🤝",
+   "status": "active"
+  },
+  {
+   "id": 4,
+   "type": "purchase",
+   "name": "گوشی موبایل",
+   "amount": 50000000,
+   "hasDownPayment": true,
+   "downPaymentAmount": 10000000,
+   "downPaymentAccount": "بانک ملی",
+   "totalRepaymentAmount": 48000000,
+   "installmentsCount": 6,
+   "installmentAmount": 8000000,
+   "receiveDate": "1405/06/05",
+   "sellerOrProvider": "دیجی‌کالا",
+   "icon": "📱",
+   "description": "اقساط دیجی‌پی",
+   "status": "active"
+  },
+  {
+   "id": 5,
+   "type": "lottery",
+   "name": "صندوق فامیلی",
+   "amount": 60000000,
+   "installmentsCount": 12,
+   "installmentAmount": 5000000,
+   "receiveDate": "1405/04/01",
+   "isLotteryReceived": false,
+   "lotteryRoundNote": "دور سوم",
+   "status": "active"
+  },
+  {
+   "id": 6,
+   "type": "other_installment",
+   "name": "بیمه خودرو",
+   "amount": 12000000,
+   "installmentsCount": 4,
+   "installmentAmount": 3000000,
+   "receiveDate": "1404/12/01",
+   "status": "completed"
+  },
+  {
+   "id": 7,
+   "type": "lottery",
+   "name": "قرعه‌کشی همکاران",
+   "amount": 10000000,
+   "installmentsCount": 10,
+   "installmentAmount": 1000000,
+   "receiveDate": "1405/03/01",
+   "isLotteryReceived": true,
+   "lotteryReceivedDate": "1405/08/01",
+   "lotteryReceivedAccount": "بانک ملی",
+   "status": "active"
+  }
+ ],
+ "installments": [
+  {
+   "id": 1000,
+   "loanId": 1,
+   "loanName": "وام مسکن",
+   "loanType": "bank_loan",
+   "installmentNumber": 1,
+   "totalInstallments": 12,
+   "amount": 10000000,
+   "dueDate": "1405/02/10",
+   "status": "paid",
+   "paidDate": "1405/02/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1001,
+   "loanId": 1,
+   "loanName": "وام مسکن",
+   "loanType": "bank_loan",
+   "installmentNumber": 2,
+   "totalInstallments": 12,
+   "amount": 10000000,
+   "dueDate": "1405/03/10",
+   "status": "paid",
+   "paidDate": "1405/03/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1002,
+   "loanId": 1,
+   "loanName": "وام مسکن",
+   "loanType": "bank_loan",
+   "installmentNumber": 3,
+   "totalInstallments": 12,
+   "amount": 10000000,
+   "dueDate": "1405/04/10",
+   "status": "paid",
+   "paidDate": "1405/04/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1003,
+   "loanId": 1,
+   "loanName": "وام مسکن",
+   "loanType": "bank_loan",
+   "installmentNumber": 4,
+   "totalInstallments": 12,
+   "amount": 10000000,
+   "dueDate": "1405/05/10",
+   "status": "paid",
+   "paidDate": "1405/05/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1004,
+   "loanId": 1,
+   "loanName": "وام مسکن",
+   "loanType": "bank_loan",
+   "installmentNumber": 5,
+   "totalInstallments": 12,
+   "amount": 10000000,
+   "dueDate": "1405/06/10",
+   "status": "paid",
+   "paidDate": "1405/06/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1005,
+   "loanId": 1,
+   "loanName": "وام مسکن",
+   "loanType": "bank_loan",
+   "installmentNumber": 6,
+   "totalInstallments": 12,
+   "amount": 10000000,
+   "dueDate": "1405/07/10",
+   "status": "pending"
+  },
+  {
+   "id": 1006,
+   "loanId": 1,
+   "loanName": "وام مسکن",
+   "loanType": "bank_loan",
+   "installmentNumber": 7,
+   "totalInstallments": 12,
+   "amount": 10000000,
+   "dueDate": "1405/08/10",
+   "status": "pending"
+  },
+  {
+   "id": 1007,
+   "loanId": 1,
+   "loanName": "وام مسکن",
+   "loanType": "bank_loan",
+   "installmentNumber": 8,
+   "totalInstallments": 12,
+   "amount": 10000000,
+   "dueDate": "1405/09/10",
+   "status": "pending"
+  },
+  {
+   "id": 1008,
+   "loanId": 1,
+   "loanName": "وام مسکن",
+   "loanType": "bank_loan",
+   "installmentNumber": 9,
+   "totalInstallments": 12,
+   "amount": 10000000,
+   "dueDate": "1405/10/10",
+   "status": "pending"
+  },
+  {
+   "id": 1009,
+   "loanId": 1,
+   "loanName": "وام مسکن",
+   "loanType": "bank_loan",
+   "installmentNumber": 10,
+   "totalInstallments": 12,
+   "amount": 10000000,
+   "dueDate": "1405/11/10",
+   "status": "pending"
+  },
+  {
+   "id": 1010,
+   "loanId": 1,
+   "loanName": "وام مسکن",
+   "loanType": "bank_loan",
+   "installmentNumber": 11,
+   "totalInstallments": 12,
+   "amount": 10000000,
+   "dueDate": "1405/12/10",
+   "status": "pending"
+  },
+  {
+   "id": 1011,
+   "loanId": 1,
+   "loanName": "وام مسکن",
+   "loanType": "bank_loan",
+   "installmentNumber": 12,
+   "totalInstallments": 12,
+   "amount": 10000000,
+   "dueDate": "1406/01/10",
+   "status": "pending"
+  },
+  {
+   "id": 1012,
+   "loanId": 2,
+   "loanName": "وام سازمانی",
+   "loanType": "org_loan",
+   "installmentNumber": 1,
+   "totalInstallments": 6,
+   "amount": 5000000,
+   "dueDate": "1404/07/10",
+   "status": "paid",
+   "paidDate": "1404/07/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1013,
+   "loanId": 2,
+   "loanName": "وام سازمانی",
+   "loanType": "org_loan",
+   "installmentNumber": 2,
+   "totalInstallments": 6,
+   "amount": 5000000,
+   "dueDate": "1404/08/10",
+   "status": "paid",
+   "paidDate": "1404/08/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1014,
+   "loanId": 2,
+   "loanName": "وام سازمانی",
+   "loanType": "org_loan",
+   "installmentNumber": 3,
+   "totalInstallments": 6,
+   "amount": 5000000,
+   "dueDate": "1404/09/10",
+   "status": "paid",
+   "paidDate": "1404/09/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1015,
+   "loanId": 2,
+   "loanName": "وام سازمانی",
+   "loanType": "org_loan",
+   "installmentNumber": 4,
+   "totalInstallments": 6,
+   "amount": 5000000,
+   "dueDate": "1404/10/10",
+   "status": "paid",
+   "paidDate": "1404/10/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1016,
+   "loanId": 2,
+   "loanName": "وام سازمانی",
+   "loanType": "org_loan",
+   "installmentNumber": 5,
+   "totalInstallments": 6,
+   "amount": 5000000,
+   "dueDate": "1404/11/10",
+   "status": "paid",
+   "paidDate": "1404/11/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1017,
+   "loanId": 2,
+   "loanName": "وام سازمانی",
+   "loanType": "org_loan",
+   "installmentNumber": 6,
+   "totalInstallments": 6,
+   "amount": 5000000,
+   "dueDate": "1404/12/10",
+   "status": "paid",
+   "paidDate": "1404/12/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1018,
+   "loanId": 3,
+   "loanName": "قرض از علی",
+   "loanType": "personal",
+   "installmentNumber": 1,
+   "totalInstallments": 4,
+   "amount": 2500000,
+   "dueDate": "1405/10/10",
+   "status": "pending"
+  },
+  {
+   "id": 1019,
+   "loanId": 3,
+   "loanName": "قرض از علی",
+   "loanType": "personal",
+   "installmentNumber": 2,
+   "totalInstallments": 4,
+   "amount": 2500000,
+   "dueDate": "1405/11/10",
+   "status": "pending"
+  },
+  {
+   "id": 1020,
+   "loanId": 3,
+   "loanName": "قرض از علی",
+   "loanType": "personal",
+   "installmentNumber": 3,
+   "totalInstallments": 4,
+   "amount": 2500000,
+   "dueDate": "1405/12/10",
+   "status": "pending"
+  },
+  {
+   "id": 1021,
+   "loanId": 3,
+   "loanName": "قرض از علی",
+   "loanType": "personal",
+   "installmentNumber": 4,
+   "totalInstallments": 4,
+   "amount": 2500000,
+   "dueDate": "1406/01/10",
+   "status": "pending"
+  },
+  {
+   "id": 1022,
+   "loanId": 4,
+   "loanName": "گوشی موبایل",
+   "loanType": "purchase",
+   "installmentNumber": 1,
+   "totalInstallments": 6,
+   "amount": 8000000,
+   "dueDate": "1405/07/10",
+   "status": "paid",
+   "paidDate": "1405/07/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1023,
+   "loanId": 4,
+   "loanName": "گوشی موبایل",
+   "loanType": "purchase",
+   "installmentNumber": 2,
+   "totalInstallments": 6,
+   "amount": 8000000,
+   "dueDate": "1405/08/10",
+   "status": "paid",
+   "paidDate": "1405/08/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1024,
+   "loanId": 4,
+   "loanName": "گوشی موبایل",
+   "loanType": "purchase",
+   "installmentNumber": 3,
+   "totalInstallments": 6,
+   "amount": 8000000,
+   "dueDate": "1405/09/10",
+   "status": "pending"
+  },
+  {
+   "id": 1025,
+   "loanId": 4,
+   "loanName": "گوشی موبایل",
+   "loanType": "purchase",
+   "installmentNumber": 4,
+   "totalInstallments": 6,
+   "amount": 8000000,
+   "dueDate": "1405/10/10",
+   "status": "pending"
+  },
+  {
+   "id": 1026,
+   "loanId": 4,
+   "loanName": "گوشی موبایل",
+   "loanType": "purchase",
+   "installmentNumber": 5,
+   "totalInstallments": 6,
+   "amount": 8000000,
+   "dueDate": "1405/11/10",
+   "status": "pending"
+  },
+  {
+   "id": 1027,
+   "loanId": 4,
+   "loanName": "گوشی موبایل",
+   "loanType": "purchase",
+   "installmentNumber": 6,
+   "totalInstallments": 6,
+   "amount": 8000000,
+   "dueDate": "1405/12/10",
+   "status": "pending"
+  },
+  {
+   "id": 1028,
+   "loanId": 5,
+   "loanName": "صندوق فامیلی",
+   "loanType": "lottery",
+   "installmentNumber": 1,
+   "totalInstallments": 12,
+   "amount": 5000000,
+   "dueDate": "1405/05/10",
+   "status": "paid",
+   "paidDate": "1405/05/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1029,
+   "loanId": 5,
+   "loanName": "صندوق فامیلی",
+   "loanType": "lottery",
+   "installmentNumber": 2,
+   "totalInstallments": 12,
+   "amount": 5000000,
+   "dueDate": "1405/06/10",
+   "status": "paid",
+   "paidDate": "1405/06/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1030,
+   "loanId": 5,
+   "loanName": "صندوق فامیلی",
+   "loanType": "lottery",
+   "installmentNumber": 3,
+   "totalInstallments": 12,
+   "amount": 5000000,
+   "dueDate": "1405/07/10",
+   "status": "paid",
+   "paidDate": "1405/07/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1031,
+   "loanId": 5,
+   "loanName": "صندوق فامیلی",
+   "loanType": "lottery",
+   "installmentNumber": 4,
+   "totalInstallments": 12,
+   "amount": 5000000,
+   "dueDate": "1405/08/10",
+   "status": "paid",
+   "paidDate": "1405/08/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1032,
+   "loanId": 5,
+   "loanName": "صندوق فامیلی",
+   "loanType": "lottery",
+   "installmentNumber": 5,
+   "totalInstallments": 12,
+   "amount": 5000000,
+   "dueDate": "1405/09/10",
+   "status": "pending"
+  },
+  {
+   "id": 1033,
+   "loanId": 5,
+   "loanName": "صندوق فامیلی",
+   "loanType": "lottery",
+   "installmentNumber": 6,
+   "totalInstallments": 12,
+   "amount": 5000000,
+   "dueDate": "1405/10/10",
+   "status": "pending"
+  },
+  {
+   "id": 1034,
+   "loanId": 5,
+   "loanName": "صندوق فامیلی",
+   "loanType": "lottery",
+   "installmentNumber": 7,
+   "totalInstallments": 12,
+   "amount": 5000000,
+   "dueDate": "1405/11/10",
+   "status": "pending"
+  },
+  {
+   "id": 1035,
+   "loanId": 5,
+   "loanName": "صندوق فامیلی",
+   "loanType": "lottery",
+   "installmentNumber": 8,
+   "totalInstallments": 12,
+   "amount": 5000000,
+   "dueDate": "1405/12/10",
+   "status": "pending"
+  },
+  {
+   "id": 1036,
+   "loanId": 5,
+   "loanName": "صندوق فامیلی",
+   "loanType": "lottery",
+   "installmentNumber": 9,
+   "totalInstallments": 12,
+   "amount": 5000000,
+   "dueDate": "1406/01/10",
+   "status": "pending"
+  },
+  {
+   "id": 1037,
+   "loanId": 5,
+   "loanName": "صندوق فامیلی",
+   "loanType": "lottery",
+   "installmentNumber": 10,
+   "totalInstallments": 12,
+   "amount": 5000000,
+   "dueDate": "1406/02/10",
+   "status": "pending"
+  },
+  {
+   "id": 1038,
+   "loanId": 5,
+   "loanName": "صندوق فامیلی",
+   "loanType": "lottery",
+   "installmentNumber": 11,
+   "totalInstallments": 12,
+   "amount": 5000000,
+   "dueDate": "1406/03/10",
+   "status": "pending"
+  },
+  {
+   "id": 1039,
+   "loanId": 5,
+   "loanName": "صندوق فامیلی",
+   "loanType": "lottery",
+   "installmentNumber": 12,
+   "totalInstallments": 12,
+   "amount": 5000000,
+   "dueDate": "1406/04/10",
+   "status": "pending"
+  },
+  {
+   "id": 1040,
+   "loanId": 6,
+   "loanName": "بیمه خودرو",
+   "loanType": "other_installment",
+   "installmentNumber": 1,
+   "totalInstallments": 4,
+   "amount": 3000000,
+   "dueDate": "1405/01/10",
+   "status": "paid",
+   "paidDate": "1405/01/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1041,
+   "loanId": 6,
+   "loanName": "بیمه خودرو",
+   "loanType": "other_installment",
+   "installmentNumber": 2,
+   "totalInstallments": 4,
+   "amount": 3000000,
+   "dueDate": "1405/02/10",
+   "status": "paid",
+   "paidDate": "1405/02/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1042,
+   "loanId": 6,
+   "loanName": "بیمه خودرو",
+   "loanType": "other_installment",
+   "installmentNumber": 3,
+   "totalInstallments": 4,
+   "amount": 3000000,
+   "dueDate": "1405/03/10",
+   "status": "paid",
+   "paidDate": "1405/03/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1043,
+   "loanId": 6,
+   "loanName": "بیمه خودرو",
+   "loanType": "other_installment",
+   "installmentNumber": 4,
+   "totalInstallments": 4,
+   "amount": 3000000,
+   "dueDate": "1405/04/10",
+   "status": "paid",
+   "paidDate": "1405/04/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1044,
+   "loanId": 7,
+   "loanName": "قرعه‌کشی همکاران",
+   "loanType": "lottery",
+   "installmentNumber": 1,
+   "totalInstallments": 10,
+   "amount": 1000000,
+   "dueDate": "1405/04/10",
+   "status": "paid",
+   "paidDate": "1405/04/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1045,
+   "loanId": 7,
+   "loanName": "قرعه‌کشی همکاران",
+   "loanType": "lottery",
+   "installmentNumber": 2,
+   "totalInstallments": 10,
+   "amount": 1000000,
+   "dueDate": "1405/05/10",
+   "status": "paid",
+   "paidDate": "1405/05/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1046,
+   "loanId": 7,
+   "loanName": "قرعه‌کشی همکاران",
+   "loanType": "lottery",
+   "installmentNumber": 3,
+   "totalInstallments": 10,
+   "amount": 1000000,
+   "dueDate": "1405/06/10",
+   "status": "paid",
+   "paidDate": "1405/06/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1047,
+   "loanId": 7,
+   "loanName": "قرعه‌کشی همکاران",
+   "loanType": "lottery",
+   "installmentNumber": 4,
+   "totalInstallments": 10,
+   "amount": 1000000,
+   "dueDate": "1405/07/10",
+   "status": "paid",
+   "paidDate": "1405/07/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1048,
+   "loanId": 7,
+   "loanName": "قرعه‌کشی همکاران",
+   "loanType": "lottery",
+   "installmentNumber": 5,
+   "totalInstallments": 10,
+   "amount": 1000000,
+   "dueDate": "1405/08/10",
+   "status": "paid",
+   "paidDate": "1405/08/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1049,
+   "loanId": 7,
+   "loanName": "قرعه‌کشی همکاران",
+   "loanType": "lottery",
+   "installmentNumber": 6,
+   "totalInstallments": 10,
+   "amount": 1000000,
+   "dueDate": "1405/09/10",
+   "status": "paid",
+   "paidDate": "1405/09/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1050,
+   "loanId": 7,
+   "loanName": "قرعه‌کشی همکاران",
+   "loanType": "lottery",
+   "installmentNumber": 7,
+   "totalInstallments": 10,
+   "amount": 1000000,
+   "dueDate": "1405/10/10",
+   "status": "paid",
+   "paidDate": "1405/10/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1051,
+   "loanId": 7,
+   "loanName": "قرعه‌کشی همکاران",
+   "loanType": "lottery",
+   "installmentNumber": 8,
+   "totalInstallments": 10,
+   "amount": 1000000,
+   "dueDate": "1405/11/10",
+   "status": "paid",
+   "paidDate": "1405/11/08",
+   "paidFromAccount": "بانک ملی"
+  },
+  {
+   "id": 1052,
+   "loanId": 7,
+   "loanName": "قرعه‌کشی همکاران",
+   "loanType": "lottery",
+   "installmentNumber": 9,
+   "totalInstallments": 10,
+   "amount": 1000000,
+   "dueDate": "1405/12/10",
+   "status": "pending"
+  },
+  {
+   "id": 1053,
+   "loanId": 7,
+   "loanName": "قرعه‌کشی همکاران",
+   "loanType": "lottery",
+   "installmentNumber": 10,
+   "totalInstallments": 10,
+   "amount": 1000000,
+   "dueDate": "1406/01/10",
+   "status": "pending"
+  }
+ ],
+ "views": {
+  "loans": {
+   "tab": "loans",
+   "filter": "active",
+   "scheduleLoan": null,
+   "scheduleStatus": null,
+   "title": "وام‌ها و تسهیلات",
+   "statusTabs": [
+    "در حال پرداخت (۲)",
+    "تسویه شده (۱)"
+   ],
+   "summary": [
+    "خلاصه وضعیت کل تسهیلات و وام‌ها",
+    "اصل مبالغ وام",
+    "۱۴۰،۰۰۰،۰۰۰ ریال",
+    "کل مبالغ بازپرداخت",
+    "۱۶۰،۰۰۰،۰۰۰ ریال",
+    "اقساط پرداخت‌شده",
+    "۸۰،۰۰۰،۰۰۰ ریال",
+    "مانده بدهی کل وام‌ها",
+    "۸۰،۰۰۰،۰۰۰ ریال",
+    "پیشرفت بازپرداخت کل وام‌ها:",
+    "%۵۰"
+   ],
+   "empty": [],
+   "cards": [
+    {
+     "name": "وام مسکن",
+     "chips": [
+      "وام بانکی",
+      "قسط معوقه دارد"
+     ],
+     "detail": "تاریخ دریافت: دوشنبه، ۱۰ فروردین ۱۴۰۵ • ۱۲ قسط",
+     "grid": [
+      [
+       "اصل وام:",
+       "۱۰۰،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "کل بازپرداخت:",
+       "۱۲۰،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "پرداخت‌شده:",
+       "۵۰،۰۰۰،۰۰۰ ریال (۵ قسط)"
+      ],
+      [
+       "مانده بدهی:",
+       "۷۰،۰۰۰،۰۰۰ ریال"
+      ]
+     ],
+     "fee": "کارمزد اولیه کسر شده توسط بانک:۲،۰۰۰،۰۰۰ ریال",
+     "lottery": null,
+     "progress": [
+      "وضعیت بازپرداخت: ۵ از ۱۲ قسط",
+      "%۴۲"
+     ],
+     "bar": "42%",
+     "footer": [
+      "مشاهده و تسویه اقساط این وام",
+      "وام خرید خانه"
+     ]
+    },
+    {
+     "name": "قرض از علی",
+     "chips": [
+      "قرض شخصی"
+     ],
+     "detail": "تاریخ دریافت: یکشنبه، ۱ آذر ۱۴۰۵ • ۴ قسط",
+     "grid": [
+      [
+       "اصل وام:",
+       "۱۰،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "کل بازپرداخت:",
+       "۱۰،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "پرداخت‌شده:",
+       "۰ ریال (۰ قسط)"
+      ],
+      [
+       "مانده بدهی:",
+       "۱۰،۰۰۰،۰۰۰ ریال"
+      ]
+     ],
+     "fee": null,
+     "lottery": null,
+     "progress": [
+      "وضعیت بازپرداخت: ۰ از ۴ قسط",
+      "%۰"
+     ],
+     "bar": "0%",
+     "footer": [
+      "مشاهده و تسویه اقساط این وام",
+      "بدون یادداشت"
+     ]
+    }
+   ]
+  },
+  "loans-completed": {
+   "tab": "loans",
+   "filter": "completed",
+   "scheduleLoan": null,
+   "scheduleStatus": null,
+   "title": "وام‌ها و تسهیلات",
+   "statusTabs": [
+    "در حال پرداخت (۲)",
+    "تسویه شده (۱)"
+   ],
+   "summary": [
+    "خلاصه وضعیت کل تسهیلات و وام‌ها",
+    "اصل مبالغ وام",
+    "۱۴۰،۰۰۰،۰۰۰ ریال",
+    "کل مبالغ بازپرداخت",
+    "۱۶۰،۰۰۰،۰۰۰ ریال",
+    "اقساط پرداخت‌شده",
+    "۸۰،۰۰۰،۰۰۰ ریال",
+    "مانده بدهی کل وام‌ها",
+    "۸۰،۰۰۰،۰۰۰ ریال",
+    "پیشرفت بازپرداخت کل وام‌ها:",
+    "%۵۰"
+   ],
+   "empty": [],
+   "cards": [
+    {
+     "name": "وام سازمانی",
+     "chips": [
+      "وام سازمانی",
+      "تسویه شده"
+     ],
+     "detail": "تاریخ دریافت: شنبه، ۱ شهریور ۱۴۰۴ • ۶ قسط",
+     "grid": [
+      [
+       "اصل وام:",
+       "۳۰،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "کل بازپرداخت:",
+       "۳۰،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "پرداخت‌شده:",
+       "۳۰،۰۰۰،۰۰۰ ریال (۶ قسط)"
+      ],
+      [
+       "مانده بدهی:",
+       "۰ ریال"
+      ]
+     ],
+     "fee": null,
+     "lottery": null,
+     "progress": [
+      "وضعیت بازپرداخت: ۶ از ۶ قسط",
+      "%۱۰۰"
+     ],
+     "bar": "100%",
+     "footer": [
+      "مشاهده و تسویه اقساط این وام",
+      "بدون یادداشت"
+     ]
+    }
+   ]
+  },
+  "loan-schedule": {
+   "tab": "loans",
+   "filter": "active",
+   "scheduleLoan": 1,
+   "scheduleStatus": "all",
+   "title": "وام‌ها و تسهیلات",
+   "statusTabs": [],
+   "summary": null,
+   "empty": [],
+   "cards": [],
+   "banner": "شما ۳ قسط وام سررسید گذشته دارید!نمایش معوقه‌ها",
+   "chips": [
+    "همه اقساط (۲۲)",
+    "در انتظار",
+    "سررسید گذشته (۳)",
+    "پرداخت‌شده"
+   ],
+   "select": {
+    "value": "1",
+    "text": "وام مسکن",
+    "options": [
+     "فیلتر بر اساس وام: همه وام‌ها",
+     "وام مسکن",
+     "وام سازمانی",
+     "قرض از علی"
+    ]
+   },
+   "rows": [
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۱ از ۱۲",
+     "due": "سررسید: پنجشنبه، ۱۰ اردیبهشت ۱۴۰۵",
+     "marker": "● پرداخت در سه‌شنبه، ۸ اردیبهشت ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۲ از ۱۲",
+     "due": "سررسید: یکشنبه، ۱۰ خرداد ۱۴۰۵",
+     "marker": "● پرداخت در جمعه، ۸ خرداد ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۳ از ۱۲",
+     "due": "سررسید: چهارشنبه، ۱۰ تیر ۱۴۰۵",
+     "marker": "● پرداخت در دوشنبه، ۸ تیر ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۴ از ۱۲",
+     "due": "سررسید: شنبه، ۱۰ مرداد ۱۴۰۵",
+     "marker": "● پرداخت در پنجشنبه، ۸ مرداد ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۵ از ۱۲",
+     "due": "سررسید: سه‌شنبه، ۱۰ شهریور ۱۴۰۵",
+     "marker": "● پرداخت در یکشنبه، ۸ شهریور ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۶ از ۱۲",
+     "due": "سررسید: جمعه، ۱۰ مهر ۱۴۰۵",
+     "marker": "● سررسید گذشته",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۷ از ۱۲",
+     "due": "سررسید: یکشنبه، ۱۰ آبان ۱۴۰۵",
+     "marker": "● سررسید گذشته",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۸ از ۱۲",
+     "due": "سررسید: سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "marker": "● سررسید گذشته",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۹ از ۱۲",
+     "due": "سررسید: پنجشنبه، ۱۰ دی ۱۴۰۵",
+     "marker": null,
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۱۰ از ۱۲",
+     "due": "سررسید: شنبه، ۱۰ بهمن ۱۴۰۵",
+     "marker": null,
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۱۱ از ۱۲",
+     "due": "سررسید: دوشنبه، ۱۰ اسفند ۱۴۰۵",
+     "marker": null,
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۱۲ از ۱۲",
+     "due": "سررسید: سه‌شنبه، ۱۰ فروردین ۱۴۰۶",
+     "marker": null,
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    }
+   ]
+  },
+  "loan-schedule-overdue": {
+   "tab": "loans",
+   "filter": "active",
+   "scheduleLoan": 1,
+   "scheduleStatus": "overdue",
+   "title": "وام‌ها و تسهیلات",
+   "statusTabs": [],
+   "summary": null,
+   "empty": [],
+   "cards": [],
+   "banner": "شما ۳ قسط وام سررسید گذشته دارید!نمایش معوقه‌ها",
+   "chips": [
+    "همه اقساط (۲۲)",
+    "در انتظار",
+    "سررسید گذشته (۳)",
+    "پرداخت‌شده"
+   ],
+   "select": {
+    "value": "1",
+    "text": "وام مسکن",
+    "options": [
+     "فیلتر بر اساس وام: همه وام‌ها",
+     "وام مسکن",
+     "وام سازمانی",
+     "قرض از علی"
+    ]
+   },
+   "rows": [
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۶ از ۱۲",
+     "due": "سررسید: جمعه، ۱۰ مهر ۱۴۰۵",
+     "marker": "● سررسید گذشته",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۷ از ۱۲",
+     "due": "سررسید: یکشنبه، ۱۰ آبان ۱۴۰۵",
+     "marker": "● سررسید گذشته",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۸ از ۱۲",
+     "due": "سررسید: سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "marker": "● سررسید گذشته",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    }
+   ]
+  },
+  "loan-schedule-paid": {
+   "tab": "loans",
+   "filter": "active",
+   "scheduleLoan": 1,
+   "scheduleStatus": "paid",
+   "title": "وام‌ها و تسهیلات",
+   "statusTabs": [],
+   "summary": null,
+   "empty": [],
+   "cards": [],
+   "banner": "شما ۳ قسط وام سررسید گذشته دارید!نمایش معوقه‌ها",
+   "chips": [
+    "همه اقساط (۲۲)",
+    "در انتظار",
+    "سررسید گذشته (۳)",
+    "پرداخت‌شده"
+   ],
+   "select": {
+    "value": "1",
+    "text": "وام مسکن",
+    "options": [
+     "فیلتر بر اساس وام: همه وام‌ها",
+     "وام مسکن",
+     "وام سازمانی",
+     "قرض از علی"
+    ]
+   },
+   "rows": [
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۱ از ۱۲",
+     "due": "سررسید: پنجشنبه، ۱۰ اردیبهشت ۱۴۰۵",
+     "marker": "● پرداخت در سه‌شنبه، ۸ اردیبهشت ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۲ از ۱۲",
+     "due": "سررسید: یکشنبه، ۱۰ خرداد ۱۴۰۵",
+     "marker": "● پرداخت در جمعه، ۸ خرداد ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۳ از ۱۲",
+     "due": "سررسید: چهارشنبه، ۱۰ تیر ۱۴۰۵",
+     "marker": "● پرداخت در دوشنبه، ۸ تیر ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۴ از ۱۲",
+     "due": "سررسید: شنبه، ۱۰ مرداد ۱۴۰۵",
+     "marker": "● پرداخت در پنجشنبه، ۸ مرداد ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۵ از ۱۲",
+     "due": "سررسید: سه‌شنبه، ۱۰ شهریور ۱۴۰۵",
+     "marker": "● پرداخت در یکشنبه، ۸ شهریور ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    }
+   ]
+  },
+  "loan-schedule-pending": {
+   "tab": "loans",
+   "filter": "active",
+   "scheduleLoan": 1,
+   "scheduleStatus": "pending",
+   "title": "وام‌ها و تسهیلات",
+   "statusTabs": [],
+   "summary": null,
+   "empty": [],
+   "cards": [],
+   "banner": "شما ۳ قسط وام سررسید گذشته دارید!نمایش معوقه‌ها",
+   "chips": [
+    "همه اقساط (۲۲)",
+    "در انتظار",
+    "سررسید گذشته (۳)",
+    "پرداخت‌شده"
+   ],
+   "select": {
+    "value": "1",
+    "text": "وام مسکن",
+    "options": [
+     "فیلتر بر اساس وام: همه وام‌ها",
+     "وام مسکن",
+     "وام سازمانی",
+     "قرض از علی"
+    ]
+   },
+   "rows": [
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۹ از ۱۲",
+     "due": "سررسید: پنجشنبه، ۱۰ دی ۱۴۰۵",
+     "marker": null,
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۱۰ از ۱۲",
+     "due": "سررسید: شنبه، ۱۰ بهمن ۱۴۰۵",
+     "marker": null,
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۱۱ از ۱۲",
+     "due": "سررسید: دوشنبه، ۱۰ اسفند ۱۴۰۵",
+     "marker": null,
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۱۲ از ۱۲",
+     "due": "سررسید: سه‌شنبه، ۱۰ فروردین ۱۴۰۶",
+     "marker": null,
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    }
+   ]
+  },
+  "loan-schedule-all": {
+   "tab": "loans",
+   "filter": "active",
+   "scheduleLoan": null,
+   "scheduleStatus": "all",
+   "title": "وام‌ها و تسهیلات",
+   "statusTabs": [],
+   "summary": null,
+   "empty": [],
+   "cards": [],
+   "banner": "شما ۳ قسط وام سررسید گذشته دارید!نمایش معوقه‌ها",
+   "chips": [
+    "همه اقساط (۲۲)",
+    "در انتظار",
+    "سررسید گذشته (۳)",
+    "پرداخت‌شده"
+   ],
+   "select": {
+    "value": "all",
+    "text": "فیلتر بر اساس وام: همه وام‌ها",
+    "options": [
+     "فیلتر بر اساس وام: همه وام‌ها",
+     "وام مسکن",
+     "وام سازمانی",
+     "قرض از علی"
+    ]
+   },
+   "rows": [
+    {
+     "name": "وام سازمانی",
+     "label": "قسط ۱ از ۶",
+     "due": "سررسید: پنجشنبه، ۱۰ مهر ۱۴۰۴",
+     "marker": "● پرداخت در سه‌شنبه، ۸ مهر ۱۴۰۴",
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام سازمانی",
+     "label": "قسط ۲ از ۶",
+     "due": "سررسید: شنبه، ۱۰ آبان ۱۴۰۴",
+     "marker": "● پرداخت در پنجشنبه، ۸ آبان ۱۴۰۴",
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام سازمانی",
+     "label": "قسط ۳ از ۶",
+     "due": "سررسید: دوشنبه، ۱۰ آذر ۱۴۰۴",
+     "marker": "● پرداخت در شنبه، ۸ آذر ۱۴۰۴",
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام سازمانی",
+     "label": "قسط ۴ از ۶",
+     "due": "سررسید: چهارشنبه، ۱۰ دی ۱۴۰۴",
+     "marker": "● پرداخت در دوشنبه، ۸ دی ۱۴۰۴",
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام سازمانی",
+     "label": "قسط ۵ از ۶",
+     "due": "سررسید: جمعه، ۱۰ بهمن ۱۴۰۴",
+     "marker": "● پرداخت در چهارشنبه، ۸ بهمن ۱۴۰۴",
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام سازمانی",
+     "label": "قسط ۶ از ۶",
+     "due": "سررسید: یکشنبه، ۱۰ اسفند ۱۴۰۴",
+     "marker": "● پرداخت در جمعه، ۸ اسفند ۱۴۰۴",
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۱ از ۱۲",
+     "due": "سررسید: پنجشنبه، ۱۰ اردیبهشت ۱۴۰۵",
+     "marker": "● پرداخت در سه‌شنبه، ۸ اردیبهشت ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۲ از ۱۲",
+     "due": "سررسید: یکشنبه، ۱۰ خرداد ۱۴۰۵",
+     "marker": "● پرداخت در جمعه، ۸ خرداد ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۳ از ۱۲",
+     "due": "سررسید: چهارشنبه، ۱۰ تیر ۱۴۰۵",
+     "marker": "● پرداخت در دوشنبه، ۸ تیر ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۴ از ۱۲",
+     "due": "سررسید: شنبه، ۱۰ مرداد ۱۴۰۵",
+     "marker": "● پرداخت در پنجشنبه، ۸ مرداد ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۵ از ۱۲",
+     "due": "سررسید: سه‌شنبه، ۱۰ شهریور ۱۴۰۵",
+     "marker": "● پرداخت در یکشنبه، ۸ شهریور ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۶ از ۱۲",
+     "due": "سررسید: جمعه، ۱۰ مهر ۱۴۰۵",
+     "marker": "● سررسید گذشته",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۷ از ۱۲",
+     "due": "سررسید: یکشنبه، ۱۰ آبان ۱۴۰۵",
+     "marker": "● سررسید گذشته",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۸ از ۱۲",
+     "due": "سررسید: سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "marker": "● سررسید گذشته",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۹ از ۱۲",
+     "due": "سررسید: پنجشنبه، ۱۰ دی ۱۴۰۵",
+     "marker": null,
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "قرض از علی",
+     "label": "قسط ۱ از ۴",
+     "due": "سررسید: پنجشنبه، ۱۰ دی ۱۴۰۵",
+     "marker": null,
+     "amount": "۲،۵۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۱۰ از ۱۲",
+     "due": "سررسید: شنبه، ۱۰ بهمن ۱۴۰۵",
+     "marker": null,
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "قرض از علی",
+     "label": "قسط ۲ از ۴",
+     "due": "سررسید: شنبه، ۱۰ بهمن ۱۴۰۵",
+     "marker": null,
+     "amount": "۲،۵۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۱۱ از ۱۲",
+     "due": "سررسید: دوشنبه، ۱۰ اسفند ۱۴۰۵",
+     "marker": null,
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "قرض از علی",
+     "label": "قسط ۳ از ۴",
+     "due": "سررسید: دوشنبه، ۱۰ اسفند ۱۴۰۵",
+     "marker": null,
+     "amount": "۲،۵۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "وام مسکن",
+     "label": "قسط ۱۲ از ۱۲",
+     "due": "سررسید: سه‌شنبه، ۱۰ فروردین ۱۴۰۶",
+     "marker": null,
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "قرض از علی",
+     "label": "قسط ۴ از ۴",
+     "due": "سررسید: سه‌شنبه، ۱۰ فروردین ۱۴۰۶",
+     "marker": null,
+     "amount": "۲،۵۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    }
+   ]
+  },
+  "purchases": {
+   "tab": "purchases",
+   "filter": "active",
+   "scheduleLoan": null,
+   "scheduleStatus": null,
+   "title": "خرید و اقساط",
+   "statusTabs": [
+    "در حال پرداخت (۳)",
+    "تسویه شده (۱)"
+   ],
+   "summary": [
+    "خلاصه وضعیت خریدها و تعهدات اقساطی",
+    "ارزش کل فاکتورها",
+    "۱۳۲،۰۰۰،۰۰۰ ریال",
+    "پیش‌پرداخت نقدی",
+    "۱۰،۰۰۰،۰۰۰ ریال",
+    "اقساط پرداخت‌شده",
+    "۵۶،۰۰۰،۰۰۰ ریال",
+    "مانده اقساط کل",
+    "۷۴،۰۰۰،۰۰۰ ریال",
+    "پیشرفت بازپرداخت اقساط خریدها:",
+    "%۴۳"
+   ],
+   "empty": [],
+   "cards": [
+    {
+     "name": "گوشی موبایل",
+     "chips": [
+      "خرید اقساطی",
+      "دیجی‌کالا",
+      "قسط معوقه دارد"
+     ],
+     "detail": "تاریخ ثبت: پنجشنبه، ۵ شهریور ۱۴۰۵ • ۶ قسط",
+     "grid": [
+      [
+       "مبلغ کل فاکتور:",
+       "۵۰،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "پیش‌پرداخت نقدی:",
+       "۱۰،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "اقساط پرداخت‌شده:",
+       "۱۶،۰۰۰،۰۰۰ ریال (۲ قسط)"
+      ],
+      [
+       "مانده اقساط:",
+       "۳۲،۰۰۰،۰۰۰ ریال"
+      ]
+     ],
+     "fee": null,
+     "lottery": null,
+     "progress": [
+      "وضعیت تسویه اقساط: ۲ از ۶ قسط",
+      "%۳۳"
+     ],
+     "bar": "33%",
+     "footer": [
+      "مشاهده و تسویه اقساط این مورد",
+      "اقساط دیجی‌پی"
+     ]
+    },
+    {
+     "name": "صندوق فامیلی",
+     "chips": [
+      "قرعه‌کشی خانگی",
+      "قسط معوقه دارد"
+     ],
+     "detail": "تاریخ ثبت: دوشنبه، ۱ تیر ۱۴۰۵ • ۱۲ سهم",
+     "grid": [
+      [
+       "مبلغ کل قرعه:",
+       "۶۰،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "مانده تقسیط‌شده:",
+       "۶۰،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "اقساط پرداخت‌شده:",
+       "۲۰،۰۰۰،۰۰۰ ریال (۴ قسط)"
+      ],
+      [
+       "مانده اقساط:",
+       "۴۰،۰۰۰،۰۰۰ ریال"
+      ]
+     ],
+     "fee": null,
+     "lottery": [
+      "وجه قرعه‌کشی هنوز دریافت نشده است",
+      "نوبت: دور سوم",
+      "ثبت دریافت وجه قرعه"
+     ],
+     "progress": [
+      "وضعیت تسویه اقساط: ۴ از ۱۲ قسط",
+      "%۳۳"
+     ],
+     "bar": "33%",
+     "footer": [
+      "مشاهده و تسویه اقساط این مورد",
+      "بدون یادداشت"
+     ]
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "chips": [
+      "قرعه‌کشی خانگی"
+     ],
+     "detail": "تاریخ ثبت: جمعه، ۱ خرداد ۱۴۰۵ • ۱۰ سهم",
+     "grid": [
+      [
+       "مبلغ کل قرعه:",
+       "۱۰،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "مانده تقسیط‌شده:",
+       "۱۰،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "اقساط پرداخت‌شده:",
+       "۸،۰۰۰،۰۰۰ ریال (۸ قسط)"
+      ],
+      [
+       "مانده اقساط:",
+       "۲،۰۰۰،۰۰۰ ریال"
+      ]
+     ],
+     "fee": null,
+     "lottery": [
+      "وجه قرعه‌کشی دریافت شده است"
+     ],
+     "progress": [
+      "وضعیت تسویه اقساط: ۸ از ۱۰ قسط",
+      "%۸۰"
+     ],
+     "bar": "80%",
+     "footer": [
+      "مشاهده و تسویه اقساط این مورد",
+      "بدون یادداشت"
+     ]
+    }
+   ]
+  },
+  "purchases-completed": {
+   "tab": "purchases",
+   "filter": "completed",
+   "scheduleLoan": null,
+   "scheduleStatus": null,
+   "title": "خرید و اقساط",
+   "statusTabs": [
+    "در حال پرداخت (۳)",
+    "تسویه شده (۱)"
+   ],
+   "summary": [
+    "خلاصه وضعیت خریدها و تعهدات اقساطی",
+    "ارزش کل فاکتورها",
+    "۱۳۲،۰۰۰،۰۰۰ ریال",
+    "پیش‌پرداخت نقدی",
+    "۱۰،۰۰۰،۰۰۰ ریال",
+    "اقساط پرداخت‌شده",
+    "۵۶،۰۰۰،۰۰۰ ریال",
+    "مانده اقساط کل",
+    "۷۴،۰۰۰،۰۰۰ ریال",
+    "پیشرفت بازپرداخت اقساط خریدها:",
+    "%۴۳"
+   ],
+   "empty": [],
+   "cards": [
+    {
+     "name": "بیمه خودرو",
+     "chips": [
+      "سایر اقساط و متفرقه",
+      "تسویه شده"
+     ],
+     "detail": "تاریخ ثبت: جمعه، ۱ اسفند ۱۴۰۴ • ۴ قسط",
+     "grid": [
+      [
+       "مبلغ کل فاکتور:",
+       "۱۲،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "مانده تقسیط‌شده:",
+       "۱۲،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "اقساط پرداخت‌شده:",
+       "۱۲،۰۰۰،۰۰۰ ریال (۴ قسط)"
+      ],
+      [
+       "مانده اقساط:",
+       "۰ ریال"
+      ]
+     ],
+     "fee": null,
+     "lottery": null,
+     "progress": [
+      "وضعیت تسویه اقساط: ۴ از ۴ قسط",
+      "%۱۰۰"
+     ],
+     "bar": "100%",
+     "footer": [
+      "مشاهده و تسویه اقساط این مورد",
+      "بدون یادداشت"
+     ]
+    }
+   ]
+  },
+  "purchase-schedule": {
+   "tab": "purchases",
+   "filter": "active",
+   "scheduleLoan": 7,
+   "scheduleStatus": "all",
+   "title": "خرید و اقساط",
+   "statusTabs": [],
+   "summary": null,
+   "empty": [],
+   "cards": [],
+   "banner": "شما ۲ قسط خرید سررسید گذشته دارید!نمایش معوقه‌ها",
+   "chips": [
+    "همه اقساط (۳۲)",
+    "در انتظار",
+    "سررسید گذشته (۲)",
+    "پرداخت‌شده"
+   ],
+   "select": {
+    "value": "7",
+    "text": "قرعه‌کشی همکاران",
+    "options": [
+     "فیلتر بر اساس خرید/صندوق: همه موارد",
+     "گوشی موبایل",
+     "صندوق فامیلی",
+     "بیمه خودرو",
+     "قرعه‌کشی همکاران"
+    ]
+   },
+   "rows": [
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۱ از ۱۰",
+     "due": "سررسید: چهارشنبه، ۱۰ تیر ۱۴۰۵",
+     "marker": "● پرداخت در دوشنبه، ۸ تیر ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۲ از ۱۰",
+     "due": "سررسید: شنبه، ۱۰ مرداد ۱۴۰۵",
+     "marker": "● پرداخت در پنجشنبه، ۸ مرداد ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۳ از ۱۰",
+     "due": "سررسید: سه‌شنبه، ۱۰ شهریور ۱۴۰۵",
+     "marker": "● پرداخت در یکشنبه، ۸ شهریور ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۴ از ۱۰",
+     "due": "سررسید: جمعه، ۱۰ مهر ۱۴۰۵",
+     "marker": "● پرداخت در چهارشنبه، ۸ مهر ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۵ از ۱۰",
+     "due": "سررسید: یکشنبه، ۱۰ آبان ۱۴۰۵",
+     "marker": "● پرداخت در جمعه، ۸ آبان ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۶ از ۱۰",
+     "due": "سررسید: سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "marker": "● پرداخت در یکشنبه، ۸ آذر ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۷ از ۱۰",
+     "due": "سررسید: پنجشنبه، ۱۰ دی ۱۴۰۵",
+     "marker": "● پرداخت در سه‌شنبه، ۸ دی ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۸ از ۱۰",
+     "due": "سررسید: شنبه، ۱۰ بهمن ۱۴۰۵",
+     "marker": "● پرداخت در پنجشنبه، ۸ بهمن ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۹ از ۱۰",
+     "due": "سررسید: دوشنبه، ۱۰ اسفند ۱۴۰۵",
+     "marker": null,
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۱۰ از ۱۰",
+     "due": "سررسید: سه‌شنبه، ۱۰ فروردین ۱۴۰۶",
+     "marker": null,
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    }
+   ]
+  },
+  "purchase-schedule-overdue": {
+   "tab": "purchases",
+   "filter": "active",
+   "scheduleLoan": 7,
+   "scheduleStatus": "overdue",
+   "title": "خرید و اقساط",
+   "statusTabs": [],
+   "summary": null,
+   "empty": [
+    "هیچ قسط خریدی با فیلترهای انتخابی یافت نشد."
+   ],
+   "cards": [],
+   "banner": "شما ۲ قسط خرید سررسید گذشته دارید!نمایش معوقه‌ها",
+   "chips": [
+    "همه اقساط (۳۲)",
+    "در انتظار",
+    "سررسید گذشته (۲)",
+    "پرداخت‌شده"
+   ],
+   "select": {
+    "value": "7",
+    "text": "قرعه‌کشی همکاران",
+    "options": [
+     "فیلتر بر اساس خرید/صندوق: همه موارد",
+     "گوشی موبایل",
+     "صندوق فامیلی",
+     "بیمه خودرو",
+     "قرعه‌کشی همکاران"
+    ]
+   },
+   "rows": []
+  },
+  "purchase-schedule-all": {
+   "tab": "purchases",
+   "filter": "active",
+   "scheduleLoan": null,
+   "scheduleStatus": "all",
+   "title": "خرید و اقساط",
+   "statusTabs": [],
+   "summary": null,
+   "empty": [],
+   "cards": [],
+   "banner": "شما ۲ قسط خرید سررسید گذشته دارید!نمایش معوقه‌ها",
+   "chips": [
+    "همه اقساط (۳۲)",
+    "در انتظار",
+    "سررسید گذشته (۲)",
+    "پرداخت‌شده"
+   ],
+   "select": {
+    "value": "all",
+    "text": "فیلتر بر اساس خرید/صندوق: همه موارد",
+    "options": [
+     "فیلتر بر اساس خرید/صندوق: همه موارد",
+     "گوشی موبایل",
+     "صندوق فامیلی",
+     "بیمه خودرو",
+     "قرعه‌کشی همکاران"
+    ]
+   },
+   "rows": [
+    {
+     "name": "بیمه خودرو",
+     "label": "قسط ۱ از ۴",
+     "due": "سررسید: دوشنبه، ۱۰ فروردین ۱۴۰۵",
+     "marker": "● پرداخت در شنبه، ۸ فروردین ۱۴۰۵",
+     "amount": "۳،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "بیمه خودرو",
+     "label": "قسط ۲ از ۴",
+     "due": "سررسید: پنجشنبه، ۱۰ اردیبهشت ۱۴۰۵",
+     "marker": "● پرداخت در سه‌شنبه، ۸ اردیبهشت ۱۴۰۵",
+     "amount": "۳،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "بیمه خودرو",
+     "label": "قسط ۳ از ۴",
+     "due": "سررسید: یکشنبه، ۱۰ خرداد ۱۴۰۵",
+     "marker": "● پرداخت در جمعه، ۸ خرداد ۱۴۰۵",
+     "amount": "۳،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "بیمه خودرو",
+     "label": "قسط ۴ از ۴",
+     "due": "سررسید: چهارشنبه، ۱۰ تیر ۱۴۰۵",
+     "marker": "● پرداخت در دوشنبه، ۸ تیر ۱۴۰۵",
+     "amount": "۳،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۱ از ۱۰",
+     "due": "سررسید: چهارشنبه، ۱۰ تیر ۱۴۰۵",
+     "marker": "● پرداخت در دوشنبه، ۸ تیر ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "صندوق فامیلی",
+     "label": "قسط ۱ از ۱۲",
+     "due": "سررسید: شنبه، ۱۰ مرداد ۱۴۰۵",
+     "marker": "● پرداخت در پنجشنبه، ۸ مرداد ۱۴۰۵",
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۲ از ۱۰",
+     "due": "سررسید: شنبه، ۱۰ مرداد ۱۴۰۵",
+     "marker": "● پرداخت در پنجشنبه، ۸ مرداد ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "صندوق فامیلی",
+     "label": "قسط ۲ از ۱۲",
+     "due": "سررسید: سه‌شنبه، ۱۰ شهریور ۱۴۰۵",
+     "marker": "● پرداخت در یکشنبه، ۸ شهریور ۱۴۰۵",
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۳ از ۱۰",
+     "due": "سررسید: سه‌شنبه، ۱۰ شهریور ۱۴۰۵",
+     "marker": "● پرداخت در یکشنبه، ۸ شهریور ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "گوشی موبایل",
+     "label": "قسط ۱ از ۶",
+     "due": "سررسید: جمعه، ۱۰ مهر ۱۴۰۵",
+     "marker": "● پرداخت در چهارشنبه، ۸ مهر ۱۴۰۵",
+     "amount": "۸،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "صندوق فامیلی",
+     "label": "قسط ۳ از ۱۲",
+     "due": "سررسید: جمعه، ۱۰ مهر ۱۴۰۵",
+     "marker": "● پرداخت در چهارشنبه، ۸ مهر ۱۴۰۵",
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۴ از ۱۰",
+     "due": "سررسید: جمعه، ۱۰ مهر ۱۴۰۵",
+     "marker": "● پرداخت در چهارشنبه، ۸ مهر ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "گوشی موبایل",
+     "label": "قسط ۲ از ۶",
+     "due": "سررسید: یکشنبه، ۱۰ آبان ۱۴۰۵",
+     "marker": "● پرداخت در جمعه، ۸ آبان ۱۴۰۵",
+     "amount": "۸،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "صندوق فامیلی",
+     "label": "قسط ۴ از ۱۲",
+     "due": "سررسید: یکشنبه، ۱۰ آبان ۱۴۰۵",
+     "marker": "● پرداخت در جمعه، ۸ آبان ۱۴۰۵",
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۵ از ۱۰",
+     "due": "سررسید: یکشنبه، ۱۰ آبان ۱۴۰۵",
+     "marker": "● پرداخت در جمعه، ۸ آبان ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "گوشی موبایل",
+     "label": "قسط ۳ از ۶",
+     "due": "سررسید: سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "marker": "● سررسید گذشته",
+     "amount": "۸،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "صندوق فامیلی",
+     "label": "قسط ۵ از ۱۲",
+     "due": "سررسید: سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "marker": "● سررسید گذشته",
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۶ از ۱۰",
+     "due": "سررسید: سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "marker": "● پرداخت در یکشنبه، ۸ آذر ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "گوشی موبایل",
+     "label": "قسط ۴ از ۶",
+     "due": "سررسید: پنجشنبه، ۱۰ دی ۱۴۰۵",
+     "marker": null,
+     "amount": "۸،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "صندوق فامیلی",
+     "label": "قسط ۶ از ۱۲",
+     "due": "سررسید: پنجشنبه، ۱۰ دی ۱۴۰۵",
+     "marker": null,
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۷ از ۱۰",
+     "due": "سررسید: پنجشنبه، ۱۰ دی ۱۴۰۵",
+     "marker": "● پرداخت در سه‌شنبه، ۸ دی ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "گوشی موبایل",
+     "label": "قسط ۵ از ۶",
+     "due": "سررسید: شنبه، ۱۰ بهمن ۱۴۰۵",
+     "marker": null,
+     "amount": "۸،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "صندوق فامیلی",
+     "label": "قسط ۷ از ۱۲",
+     "due": "سررسید: شنبه، ۱۰ بهمن ۱۴۰۵",
+     "marker": null,
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۸ از ۱۰",
+     "due": "سررسید: شنبه، ۱۰ بهمن ۱۴۰۵",
+     "marker": "● پرداخت در پنجشنبه، ۸ بهمن ۱۴۰۵",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": true,
+     "button": "icon"
+    },
+    {
+     "name": "گوشی موبایل",
+     "label": "قسط ۶ از ۶",
+     "due": "سررسید: دوشنبه، ۱۰ اسفند ۱۴۰۵",
+     "marker": null,
+     "amount": "۸،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "صندوق فامیلی",
+     "label": "قسط ۸ از ۱۲",
+     "due": "سررسید: دوشنبه، ۱۰ اسفند ۱۴۰۵",
+     "marker": null,
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۹ از ۱۰",
+     "due": "سررسید: دوشنبه، ۱۰ اسفند ۱۴۰۵",
+     "marker": null,
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "صندوق فامیلی",
+     "label": "قسط ۹ از ۱۲",
+     "due": "سررسید: سه‌شنبه، ۱۰ فروردین ۱۴۰۶",
+     "marker": null,
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "قرعه‌کشی همکاران",
+     "label": "قسط ۱۰ از ۱۰",
+     "due": "سررسید: سه‌شنبه، ۱۰ فروردین ۱۴۰۶",
+     "marker": null,
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "صندوق فامیلی",
+     "label": "قسط ۱۰ از ۱۲",
+     "due": "سررسید: جمعه، ۱۰ اردیبهشت ۱۴۰۶",
+     "marker": null,
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "صندوق فامیلی",
+     "label": "قسط ۱۱ از ۱۲",
+     "due": "سررسید: دوشنبه، ۱۰ خرداد ۱۴۰۶",
+     "marker": null,
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    },
+    {
+     "name": "صندوق فامیلی",
+     "label": "قسط ۱۲ از ۱۲",
+     "due": "سررسید: پنجشنبه، ۱۰ تیر ۱۴۰۶",
+     "marker": null,
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "strike": false,
+     "button": "پرداخت"
+    }
+   ]
+  }
+ }
+}

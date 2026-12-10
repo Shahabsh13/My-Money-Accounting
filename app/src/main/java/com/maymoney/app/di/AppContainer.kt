@@ -1,5 +1,8 @@
 package com.maymoney.app.di
 
+import com.maymoney.app.data.repository.LoanPageRepositoryImpl
+import com.maymoney.app.domain.repository.LoanPageRepository
+import com.maymoney.app.domain.usecase.loans.GetLoanPageUseCase
 import android.content.Context
 import androidx.room.Room
 import com.maymoney.app.data.local.db.AppDatabase
@@ -194,6 +197,8 @@ class AppContainer(context: Context) {
     // صفحهٔ «مدیریت چک‌ها» (۵i، فقط-خواندنی): اسناد دارای چک، پرداخت‌های جایگزین، ارز و لوگوی بانک.
     val chequePageRepository: ChequePageRepository by lazy { ChequePageRepositoryImpl(database.transactionDao()) }
     val getChequePage: GetChequePageUseCase by lazy { GetChequePageUseCase(chequePageRepository, storedValueRepository, bankLogos) }
+    val loanPageRepository: LoanPageRepository by lazy { LoanPageRepositoryImpl(database.loanDao(), database.installmentDao()) }
+    val getLoanPage: GetLoanPageUseCase by lazy { GetLoanPageUseCase(loanPageRepository) }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
     val legacyDataMigrator: LegacyDataMigrator by lazy {
