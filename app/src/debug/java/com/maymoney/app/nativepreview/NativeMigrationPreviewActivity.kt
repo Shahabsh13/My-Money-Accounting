@@ -49,6 +49,8 @@ import com.maymoney.app.ui.feature.cheques.ChequesScreen
 import com.maymoney.app.ui.feature.cheques.ChequesViewModel
 import com.maymoney.app.ui.feature.budgets.BudgetsScreen
 import com.maymoney.app.ui.feature.budgets.BudgetsViewModel
+import com.maymoney.app.ui.feature.payambank.PayambankScreen
+import com.maymoney.app.ui.feature.payambank.PayambankViewModel
 import com.maymoney.app.ui.feature.loans.LoansScreen
 import com.maymoney.app.ui.feature.loans.LoansViewModel
 import com.maymoney.app.ui.feature.reports.ReportsScreen
@@ -150,6 +152,14 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     today = { PersianToday.current().toStorageString() },
                 )
             }
+            // مرحلهٔ ۵l: «پیامبانک هوشمند» (فقط-خواندنی؛ فیلتر/جست‌وجو فقط در حافظه؛ بدون خواندن پیامک گوشی).
+            initializer {
+                PayambankViewModel(
+                    getBankSmsPage = container.getBankSmsPage,
+                    storedValues = container.storedValueRepository,
+                    today = { PersianToday.current().toStorageString() },
+                )
+            }
             // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
             initializer {
                 TransactionsViewModel(
@@ -170,6 +180,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val chequesViewModel = provider[ChequesViewModel::class.java]
         val loansViewModel = provider[LoansViewModel::class.java]
         val budgetsViewModel = provider[BudgetsViewModel::class.java]
+        val payambankViewModel = provider[PayambankViewModel::class.java]
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             var screen by remember { mutableStateOf(SCREEN_MENU) }
@@ -202,6 +213,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             val openBudgets = {
                 budgetsViewModel.refresh()
                 screen = SCREEN_BUDGETS
+            }
+            val openPayambank = {
+                payambankViewModel.refresh()
+                screen = SCREEN_PAYAMBANK
             }
             val openAccounts = { from: Int ->
                 accountsViewModel.open()
@@ -294,6 +309,17 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 // «ثبت هزینه در این سرفصل»، ویرایش، حذف و «تعریف سرفصل بودجه» وصل‌نشده‌اند (فهرست در ممیزی ۵k-2).
                 BackHandler { openMore() }
                 BudgetsScreen(state = budgetsState, onBack = openMore)
+            } else if (screen == SCREEN_PAYAMBANK) {
+                val payambankState by payambankViewModel.state.collectAsState()
+                // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. زبانه‌های «پردازش و تست» و
+                // «الگوها»، «دریافت از گوشی»، پاک‌سازی، نوع/وضعیت، حذف و «ثبت تراکنش» وصل‌نشده‌اند (فهرست در ممیزی ۵l-2).
+                BackHandler { openMore() }
+                PayambankScreen(
+                    state = payambankState,
+                    onBack = openMore,
+                    onFilter = payambankViewModel::selectFilter,
+                    onQuery = payambankViewModel::setQuery,
+                )
             } else if (screen == SCREEN_REPORTS) {
                 val reportsState by reportsViewModel.state.collectAsState()
                 BackHandler { openHome() }
@@ -334,6 +360,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                             "loans" -> openLoans()
                             // ۵k: «بودجه‌بندی هوشمند» صفحهٔ بومی فقط-خواندنی بودجه را باز می‌کند.
                             "budgeting" -> openBudgets()
+                            // ۵l: «پیامبانک» صفحهٔ بومی فقط-خواندنی «پیامبانک هوشمند» را باز می‌کند.
+                            "payambank" -> openPayambank()
                             else -> Unit
                         }
                     },
@@ -421,6 +449,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         const val SCREEN_CHEQUES = 7
         const val SCREEN_LOANS = 8
         const val SCREEN_BUDGETS = 9
+        const val SCREEN_PAYAMBANK = 10
     }
 }
 

@@ -1,0 +1,481 @@
+package com.maymoney.app.ui.feature.payambank
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.GenericShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.maymoney.app.domain.model.BankSmsCard
+import com.maymoney.app.domain.model.BankSmsFilter
+import com.maymoney.app.ui.components.Lucide
+import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.feature.home.WebText
+import com.maymoney.app.ui.theme.Vazirmatn
+
+/**
+ * صفحهٔ فقط-خواندنی «پیامبانک هوشمند» (۵l، `zq`، زبانهٔ «صندوق پیامک‌ها») در تم تیره و روشن. فیلتر و جست‌وجو فقط
+ * نمایش را عوض می‌کنند؛ هیچ نوشتنی و هیچ خواندن پیامک گوشی ندارد: زبانه‌های «پردازش و تست پیامک» و «الگوهای پیامک»،
+ * «دریافت از گوشی»، «خالی کردن صندوق»، «واریز»/«پرداخت»، وضعیت ثبت، حذف، «ثبت تراکنش»/«ثبت مجدد سند» و
+ * «بارگذاری پیامک‌های تستی شتاب» فقط [onUnwired] را صدا می‌زنند. زیرعنوان سربرگ مثل WebView در ۳۹۳px پنهان است.
+ */
+@Composable
+fun PayambankScreen(
+    state: PayambankUiState,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    onFilter: (BankSmsFilter) -> Unit = {},
+    onQuery: (String) -> Unit = {},
+    onUnwired: (PayambankUnwiredAction) -> Unit = {},
+) {
+    val density = LocalDensity.current
+    val p = PayambankPalette.forTheme(state.themeRaw)
+    CompositionLocalProvider(
+        LocalLayoutDirection provides LayoutDirection.Rtl,
+        LocalDensity provides Density(density.density, fontScale = 1f),
+    ) {
+        Box(modifier = modifier.fillMaxSize().background(p.Page)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .windowInsetsPadding(WindowInsets.statusBars)
+                    .verticalScroll(rememberScrollState())
+                    .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
+            ) {
+                Header(state, p, onBack)
+                Spacer(Modifier.height(15.dp))
+                Tabs(state, p, onUnwired)
+                Spacer(Modifier.height(15.dp))
+                Tools(state, p, onFilter, onQuery, onUnwired)
+                val view = state.view
+                if (view != null) {
+                    Spacer(Modifier.height(15.dp))
+                    if (view.cards.isEmpty()) EmptyBox(p, onUnwired)
+                    view.cards.forEachIndexed { index, card ->
+                        if (index > 0) Spacer(Modifier.height(11.25.dp))
+                        SmsCard(card, state.currencyLabel, p, onUnwired)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Modifier.tap(onClick: () -> Unit): Modifier =
+    this.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+
+private fun Modifier.box(bg: Color?, border: Color?, radius: Dp): Modifier {
+    val shape = RoundedCornerShape(radius)
+    var m = this.clip(shape)
+    if (bg != null) m = m.background(bg)
+    if (border != null) m = m.border(1.dp, border, shape)
+    return m
+}
+
+private fun Modifier.topLine(color: Color): Modifier =
+    this.drawBehind { drawLine(color, Offset(0f, 0.5f * density), Offset(size.width, 0.5f * density), 1.dp.toPx()) }
+
+private fun Modifier.bottomLine(color: Color): Modifier = this.drawBehind {
+    val y = size.height - 0.5f * density
+    drawLine(color, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
+}
+
+private val OvalShape = GenericShape { size, _ -> addOval(Rect(0f, 0f, size.width, size.height)) }
+
+@Composable
+private fun Header(state: PayambankUiState, p: PayambankPalette, onBack: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().box(p.HeaderBg, p.Border, 22.5.dp).padding(15.dp).height(35.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(35.dp).box(p.BackBg, null, 15.dp).tap(onBack), contentAlignment = Alignment.Center) {
+            LucideIcon(Lucide.ArrowRight, 20.dp, p.BackIcon)
+        }
+        Spacer(Modifier.width(11.25.dp))
+        LucideIcon(Lucide.MessageSquareText, 22.dp, p.TitleIcon)
+        Spacer(Modifier.width(5.625.dp))
+        WebText("پیامبانک هوشمند", 15f, p.Title, FontWeight.Black, lineHeight = 22.5f)
+        Spacer(Modifier.weight(1f))
+        if (state.pendingText.isNotEmpty()) {
+            Row(
+                modifier = Modifier.height(24.5.dp).box(p.BadgeBg, p.BadgeBorder, 15.dp).padding(horizontal = 9.375.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // نقطهٔ `animate-ping` در WebView مدام محو و بزرگ می‌شود؛ جای آن (۷٫۵dp) نگه داشته و رسم نمی‌شود.
+                Spacer(Modifier.width(7.5.dp))
+                Spacer(Modifier.width(5.625.dp))
+                WebText(state.pendingText + " پیامک آماده ثبت", 11.25f, p.BadgeText, FontWeight.Bold, lineHeight = 15f)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Tabs(state: PayambankUiState, p: PayambankPalette, onUnwired: (PayambankUnwiredAction) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().box(p.HeaderBg, p.Border, 15.dp).padding(5.625.dp),
+        horizontalArrangement = Arrangement.spacedBy(7.5.dp),
+    ) {
+        val pending = state.pendingText.isNotEmpty()
+        // در WebView آیکون‌ها در flex فشرده می‌شوند (عرض ۱۰٫۹/۱۳٫۶/۱۰٫۷/۱۵px)؛ همان اندازه‌ها.
+        Tab(Lucide.FileText, if (pending) 10.9.dp else 13.6.dp, "صندوق پیامک‌ها", true, p, if (pending) state.pendingText else null) {}
+        Tab(Lucide.Sparkles, 10.7.dp, "پردازش و تست پیامک", false, p, null) { onUnwired(PayambankUnwiredAction.TAB_ANALYZER) }
+        Tab(Lucide.CircleQuestionMark, 15.dp, "الگوهای پیامک", false, p, null) { onUnwired(PayambankUnwiredAction.TAB_PATTERNS) }
+    }
+}
+
+@Composable
+private fun androidx.compose.foundation.layout.RowScope.Tab(
+    icon: Lucide,
+    iconSize: Dp,
+    label: String,
+    active: Boolean,
+    p: PayambankPalette,
+    badge: String?,
+    onClick: () -> Unit,
+) {
+    val fg = if (active) Color.White else p.TabIdleText
+    Row(
+        modifier = Modifier.weight(1f).height(45.dp).box(if (active) p.TabActiveBg else p.TabIdleBg, null, 11.25.dp)
+            .tap(onClick).padding(horizontal = 11.25.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+    ) {
+        LucideIcon(icon, iconSize, if (active) Color.White else p.TabIdleText)
+        Spacer(Modifier.width(5.625.dp))
+        Text(
+            text = label,
+            modifier = Modifier.weight(1f, fill = false),
+            maxLines = 2,
+            style = TextStyle(
+                fontFamily = Vazirmatn, fontWeight = FontWeight.Bold, fontSize = 11.25.sp, lineHeight = 15.sp, color = fg,
+                textAlign = TextAlign.Center, textDirection = TextDirection.Rtl,
+                lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+            ),
+        )
+        if (badge != null) {
+            Spacer(Modifier.width(5.625.dp))
+            Box(Modifier.width(10.9.dp).height(15.dp).clip(OvalShape).background(Color.White), contentAlignment = Alignment.Center) {
+                WebText(badge, 10f, p.TabBadgeText, FontWeight.Bold, lineHeight = 13.33f)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Tools(
+    state: PayambankUiState,
+    p: PayambankPalette,
+    onFilter: (BankSmsFilter) -> Unit,
+    onQuery: (String) -> Unit,
+    onUnwired: (PayambankUnwiredAction) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(9.375.dp)) {
+        SearchField(state.query, p, onQuery)
+        Row(
+            modifier = Modifier.fillMaxWidth().height(33.5.dp).box(p.HeaderBg, p.Border, 15.dp).padding(3.75.dp),
+            horizontalArrangement = Arrangement.spacedBy(3.75.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BankSmsFilter.values().forEach { f ->
+                val active = state.filter == f
+                Box(
+                    modifier = Modifier.height(24.dp).box(if (active) p.FilterActiveBg else null, null, 11.25.dp)
+                        .tap { onFilter(f) }.padding(horizontal = 9.375.dp),
+                    contentAlignment = Alignment.Center,
+                ) { WebText(f.label, 11f, if (active) p.FilterActiveText else p.FilterIdleText, FontWeight.Bold, lineHeight = 16.5f) }
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().height(33.5.dp).box(p.FetchBg, p.FetchBorder, 11.25.dp)
+                .tap { onUnwired(PayambankUnwiredAction.FETCH_FROM_PHONE) },
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            LucideIcon(Lucide.RefreshCw, 13.dp, p.FetchIcon)
+            Spacer(Modifier.width(5.625.dp))
+            WebText("دریافت از گوشی", 11f, p.FetchText, FontWeight.Bold, lineHeight = 16.5f)
+        }
+        if ((state.view?.totalCount ?: 0) > 0) {
+            // «پاک‌سازی» در WebView `hidden sm:inline` است؛ در ۳۹۳px فقط آیکون.
+            Box(
+                modifier = Modifier.fillMaxWidth().height(30.dp).box(p.ClearBg, p.ClearBorder, 11.25.dp)
+                    .tap { onUnwired(PayambankUnwiredAction.CLEAR_INBOX) },
+                contentAlignment = Alignment.Center,
+            ) { LucideIcon(Lucide.Trash2, 13.dp, p.ClearIcon) }
+        }
+    }
+}
+
+@Composable
+private fun SearchField(query: String, p: PayambankPalette, onQuery: (String) -> Unit) {
+    val shape = RoundedCornerShape(15.dp)
+    val style = TextStyle(fontFamily = Vazirmatn, fontSize = 12.sp, lineHeight = 16.sp, color = p.InputText, textDirection = TextDirection.Rtl)
+    Box(
+        modifier = Modifier.fillMaxWidth().height(33.dp).clip(shape).background(p.InputBg).border(1.dp, p.InputBorder, shape),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        BasicTextField(
+            value = query,
+            onValueChange = onQuery,
+            singleLine = true,
+            textStyle = style,
+            cursorBrush = SolidColor(p.InputText),
+            modifier = Modifier.fillMaxWidth().padding(start = 33.75.dp, end = 11.25.dp),
+            decorationBox = { inner ->
+                Box(contentAlignment = Alignment.CenterStart) {
+                    if (query.isEmpty()) Text("جستجو", style = style.copy(color = p.Placeholder))
+                    inner()
+                }
+            },
+        )
+        LucideIcon(Lucide.Search, 16.dp, p.SearchIcon, modifier = Modifier.align(Alignment.CenterStart).padding(start = 11.25.dp))
+    }
+}
+
+@Composable
+private fun SmsCard(card: BankSmsCard, currency: String, p: PayambankPalette, onUnwired: (PayambankUnwiredAction) -> Unit) {
+    val tone = if (card.isIncome) p.Income else p.Expense
+    Column(
+        modifier = Modifier.fillMaxWidth().alpha(if (card.registered) 0.8f else 1f)
+            .box(p.HeaderBg, p.Border, 22.5.dp).padding(15.dp),
+    ) {
+        // سربرگ کارت (flex-wrap): ردیف اول بانک و دکمه‌های نوع، ردیف دوم مبلغ و مانده.
+        Column(Modifier.fillMaxWidth().bottomLine(p.Border).padding(bottom = 11.25.dp)) {
+            Row(Modifier.fillMaxWidth().height(41.25.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(33.75.dp).box(tone.iconBg, tone.iconBorder, 15.dp),
+                    contentAlignment = Alignment.Center,
+                ) { LucideIcon(Lucide.Building2, 18.dp, tone.icon) }
+                Spacer(Modifier.width(9.375.dp))
+                Column(Modifier.weight(1f)) {
+                    WebText(card.bankName, 13.125f, p.Bank, FontWeight.Black, lineHeight = 18.75f)
+                    Box(Modifier.height(22.5.dp).padding(top = 3.9.dp)) {
+                        WebText(card.receivedLabel, 10f, p.Received, lineHeight = 15f)
+                    }
+                }
+                TypeToggle(card, p, onUnwired)
+            }
+            Spacer(Modifier.height(11.25.dp))
+            Row(Modifier.height(22.5.dp)) {
+                Text(
+                    text = card.amountText,
+                    modifier = Modifier.alignByBaseline(),
+                    maxLines = 1,
+                    style = numberStyle(15f, 22.5f, tone.amount, FontWeight.Black).copy(letterSpacing = (-0.375).sp),
+                )
+                Spacer(Modifier.width(3.75.dp))
+                Text(currency, Modifier.alignByBaseline(), maxLines = 1, style = numberStyle(10f, 15f, p.Muted, FontWeight.Normal))
+                val balance = card.balanceText
+                if (balance != null) {
+                    Text(balance, Modifier.alignByBaseline(), maxLines = 1, style = numberStyle(10f, 15f, p.Muted, FontWeight.Normal))
+                }
+            }
+        }
+        Spacer(Modifier.height(11.25.dp))
+        RawText(card.rawText, p)
+        Spacer(Modifier.height(11.25.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth().topLine(p.Border).padding(top = 4.75.dp).height(30.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val done = p.done
+            Row(
+                modifier = Modifier.height(24.5.dp)
+                    .box(if (card.registered) done.bg else p.PendingBg, if (card.registered) done.border else p.PendingBorder, 11.25.dp)
+                    .tap { onUnwired(PayambankUnwiredAction.TOGGLE_STATUS) }
+                    .padding(horizontal = 9.375.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                LucideIcon(if (card.registered) Lucide.CircleCheck else Lucide.Clock, 13.dp, if (card.registered) done.icon else p.PendingIcon)
+                Spacer(Modifier.width(5.625.dp))
+                WebText(card.statusLabel, 11.25f, if (card.registered) done.text else p.PendingText, FontWeight.Bold, lineHeight = 15f)
+            }
+            val account = card.accountName
+            if (account != null) {
+                Spacer(Modifier.width(7.5.dp))
+                LucideIcon(Lucide.Landmark, 12.dp, p.Account)
+                Spacer(Modifier.width(3.75.dp))
+                WebText(account, 11f, p.Account, FontWeight.Medium, lineHeight = 16.5f)
+            }
+            Spacer(Modifier.weight(1f))
+            Box(
+                Modifier.size(30.dp).box(p.TrashBg, null, 11.25.dp).tap { onUnwired(PayambankUnwiredAction.DELETE) },
+                contentAlignment = Alignment.Center,
+            ) { LucideIcon(Lucide.Trash2, 15.dp, p.TrashIcon) }
+            Spacer(Modifier.width(7.5.dp))
+            val fg = if (card.registered) p.ReActionText else Color.White
+            Row(
+                modifier = Modifier.height(26.25.dp).box(if (card.registered) p.ReActionBg else tone.action, null, 11.25.dp)
+                    .tap { onUnwired(PayambankUnwiredAction.REGISTER) }
+                    .padding(horizontal = 13.125.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                LucideIcon(Lucide.Plus, 14.dp, if (card.registered) p.ReActionIcon else Color.White)
+                Spacer(Modifier.width(5.625.dp))
+                WebText(card.actionLabel, 11.25f, fg, FontWeight.Bold, lineHeight = 15f)
+            }
+        }
+    }
+}
+
+@Composable
+private fun TypeToggle(card: BankSmsCard, p: PayambankPalette, onUnwired: (PayambankUnwiredAction) -> Unit) {
+    Row(
+        modifier = Modifier.height(30.25.dp).box(p.ToggleBg, p.Border, 11.25.dp).padding(1.875.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        ToggleButton("واریز", card.incomeSelected, p.Income, p) { onUnwired(PayambankUnwiredAction.SET_INCOME) }
+        ToggleButton("پرداخت", card.expenseSelected, p.Expense, p) { onUnwired(PayambankUnwiredAction.SET_EXPENSE) }
+    }
+}
+
+@Composable
+private fun ToggleButton(label: String, active: Boolean, tone: PayambankPalette.Tone, p: PayambankPalette, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier.height(if (active) 24.5.dp else 22.5.dp)
+            .box(if (active) tone.activeBg else null, if (active) tone.activeBorder else null, 7.5.dp)
+            .tap(onClick).padding(horizontal = if (active) 12.25.dp else 11.25.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        // آیکون تیک در حالت غیرفعال `opacity-0` است ولی جایش می‌ماند.
+        LucideIcon(Lucide.Check, 13.dp, if (active) tone.check else Color.Transparent)
+        Spacer(Modifier.width(5.625.dp))
+        WebText(label, 11.25f, if (active) tone.activeText else p.ToggleIdle, FontWeight.Bold, lineHeight = 15f)
+    }
+}
+
+private fun numberStyle(size: Float, lineHeight: Float, color: Color, weight: FontWeight) = TextStyle(
+    fontFamily = Vazirmatn, fontWeight = weight, fontSize = size.sp, lineHeight = lineHeight.sp, color = color,
+    textDirection = TextDirection.Rtl,
+    lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+)
+
+/**
+ * متن خام پیامک: کادر به اندازهٔ متن (حداکثر عرض کارت). مثل اسکریپت 240 (`font-mono` با رقم)، اگر متن یک‌خطی جا نشود
+ * در یک خط با قلم کوچک‌شده (`11.25 × جا / عرض × 0.97`، سپس گام ۰٫۵ تا کف ۷px) و بریده نمایش داده می‌شود؛ وگرنه همان
+ * `whitespace-pre-wrap` با خط‌های اصلی.
+ */
+@Composable
+private fun RawText(text: String, p: PayambankPalette) {
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val density = LocalDensity.current
+        val maxPx = with(density) { maxWidth.toPx() }
+        val padPx = with(density) { 22.5.dp.toPx() }
+        val oneLine = text.replace(Regex("\\s+"), " ").trim()
+        fun width(size: Float): Float = measurer.measure(
+            oneLine,
+            numberStyle(size, size * 1.625f, p.RawText, FontWeight.Normal),
+            softWrap = false,
+            maxLines = 1,
+        ).size.width.toFloat()
+        val base = 11.25f
+        val hasDigit = text.any { it in '0'..'9' || it in '۰'..'۹' || it in '٠'..'٩' }
+        val natural = width(base)
+        var size = base
+        val fits = !hasDigit || natural + padPx <= maxPx + 0.5f * density.density
+        if (!fits) {
+            size = maxOf(7f, base * maxPx / (natural + padPx) * 0.97f)
+            var attempts = 0
+            while (attempts < 10 && size > 7f && width(size) + padPx > maxPx + 0.5f * density.density) {
+                size = maxOf(7f, size - 0.5f)
+                attempts++
+            }
+        }
+        Column(Modifier.fillMaxWidth()) {
+            Box(
+                Modifier.widthIn(max = maxWidth).box(p.RawBg, p.Border, 15.dp).padding(horizontal = 11.25.dp, vertical = 11.25.dp)
+                    .padding(1.dp),
+            ) {
+                Text(
+                    text = if (fits) text else oneLine,
+                    maxLines = if (fits) Int.MAX_VALUE else 1,
+                    softWrap = fits,
+                    overflow = TextOverflow.Clip,
+                    style = numberStyle(size, size * 1.625f, p.RawText, FontWeight.Normal),
+                )
+            }
+            // شکاف خط پایه‌ای که WebView زیر کادر inline-block کوچک‌شده می‌گذارد (۴۴٫۴ در برابر ۳۵٫۹).
+            if (!fits) Spacer(Modifier.height(8.5.dp))
+        }
+    }
+}
+
+@Composable
+private fun EmptyBox(p: PayambankPalette, onUnwired: (PayambankUnwiredAction) -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxWidth().box(p.HeaderBg, p.Border, 22.5.dp).padding(30.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(11.25.dp),
+    ) {
+        Box(Modifier.size(45.dp).box(p.EmptyIconBg, null, 15.dp), contentAlignment = Alignment.Center) {
+            LucideIcon(Lucide.MessageSquareText, 24.dp, p.EmptyIcon)
+        }
+        WebText("هیچ پیامکی در این دسته‌بندی یافت نشد", 13.125f, p.EmptyTitle, FontWeight.Bold, lineHeight = 18.75f)
+        Text(
+            text = "می‌توانید پیامک بانکی خود را در تب «پردازش و تست پیامک» وارد کنید یا از دکمه زیر برای درج پیامک‌های تستی استفاده نمایید.",
+            style = TextStyle(
+                fontFamily = Vazirmatn, fontSize = 11.25.sp, lineHeight = 18.28.sp, color = p.EmptyBody, textAlign = TextAlign.Center,
+                textDirection = TextDirection.Rtl,
+                lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+            ),
+        )
+        Row(
+            modifier = Modifier.height(30.dp).box(p.EmptyButtonBg, null, 11.25.dp)
+                .tap { onUnwired(PayambankUnwiredAction.LOAD_SAMPLES) }.padding(horizontal = 15.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            LucideIcon(Lucide.RefreshCw, 14.dp, p.EmptyButtonText)
+            Spacer(Modifier.width(5.625.dp))
+            WebText("بارگذاری پیامک‌های تستی شتاب", 11.25f, p.EmptyButtonText, FontWeight.Bold, lineHeight = 15f)
+        }
+    }
+}
