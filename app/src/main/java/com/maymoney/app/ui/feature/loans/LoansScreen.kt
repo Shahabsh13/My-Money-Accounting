@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -457,9 +458,14 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
                         val (label, value, colors) = cells[r * 2 + c]
                         // ارتفاع ثابت خانه مثل WebView (۱۳٫۳ + ۱٫۸۷۵ + ۱۵)؛ ارتفاع طبیعی متن وزیرمتن بیشتر است.
                         Column(Modifier.weight(1f).height(30.2.dp)) {
-                            WebText(label, 10f, colors.first, lineHeight = 13.3f)
+                            // متن با ارتفاع طبیعی (بدون بریدن دنبالهٔ «ی») ولی جای همان سطر WebView را می‌گیرد.
+                            Box(Modifier.height(13.3.dp).wrapContentHeight(Alignment.Top, unbounded = true)) {
+                                WebText(label, 10f, colors.first, lineHeight = 13.3f)
+                            }
                             Spacer(Modifier.height(1.875.dp))
-                            WebText(value, 11.25f, colors.second, FontWeight.Bold, lineHeight = 15f)
+                            Box(Modifier.height(15.dp).wrapContentHeight(Alignment.Top, unbounded = true)) {
+                                WebText(value, 11.25f, colors.second, FontWeight.Bold, lineHeight = 15f)
+                            }
                         }
                     }
                 }
