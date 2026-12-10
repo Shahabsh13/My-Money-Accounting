@@ -408,7 +408,8 @@ private fun RawText(text: String, p: PayambankPalette) {
     val measurer = rememberTextMeasurer()
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val density = LocalDensity.current
-        val maxPx = with(density) { maxWidth.toPx() }
+        val boxMax = maxWidth
+        val maxPx = with(density) { boxMax.toPx() }
         val padPx = with(density) { 22.5.dp.toPx() }
         val oneLine = text.replace(Regex("\\s+"), " ").trim()
         fun width(size: Float): Float = measurer.measure(
@@ -432,7 +433,7 @@ private fun RawText(text: String, p: PayambankPalette) {
         }
         Column(Modifier.fillMaxWidth()) {
             Box(
-                Modifier.widthIn(max = maxWidth).box(p.RawBg, p.Border, 15.dp).padding(horizontal = 11.25.dp, vertical = 11.25.dp)
+                Modifier.widthIn(max = boxMax).box(p.RawBg, p.Border, 15.dp).padding(horizontal = 11.25.dp, vertical = 11.25.dp)
                     .padding(1.dp),
             ) {
                 Text(
