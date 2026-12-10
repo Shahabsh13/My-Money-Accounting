@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -165,9 +166,10 @@ private fun Tabs(state: PayambankUiState, p: PayambankPalette, onUnwired: (Payam
     ) {
         val pending = state.pendingText.isNotEmpty()
         // در WebView آیکون‌ها در flex فشرده می‌شوند (عرض ۱۰٫۹/۱۳٫۶/۱۰٫۷/۱۵px)؛ همان اندازه‌ها.
-        Tab(Lucide.FileText, if (pending) 10.9.dp else 13.6.dp, "صندوق پیامک‌ها", true, p, if (pending) state.pendingText else null) {}
-        Tab(Lucide.Sparkles, 10.7.dp, "پردازش و تست پیامک", false, p, null) { onUnwired(PayambankUnwiredAction.TAB_ANALYZER) }
-        Tab(Lucide.CircleQuestionMark, 15.dp, "الگوهای پیامک", false, p, null) { onUnwired(PayambankUnwiredAction.TAB_PATTERNS) }
+        // عرض متن‌ها هم همان عرض WebView است (۵۴٫۴/۶۸٫۲، ۷۱٫۱، ۶۶٫۸px) تا مثل آن دوخطی شوند.
+        Tab(Lucide.FileText, if (pending) 10.9.dp else 13.6.dp, if (pending) 54.4.dp else 68.2.dp, "صندوق پیامک‌ها", true, p, if (pending) state.pendingText else null) {}
+        Tab(Lucide.Sparkles, 10.7.dp, 71.1.dp, "پردازش و تست پیامک", false, p, null) { onUnwired(PayambankUnwiredAction.TAB_ANALYZER) }
+        Tab(Lucide.CircleQuestionMark, 15.dp, 66.8.dp, "الگوهای پیامک", false, p, null) { onUnwired(PayambankUnwiredAction.TAB_PATTERNS) }
     }
 }
 
@@ -175,6 +177,7 @@ private fun Tabs(state: PayambankUiState, p: PayambankPalette, onUnwired: (Payam
 private fun androidx.compose.foundation.layout.RowScope.Tab(
     icon: Lucide,
     iconSize: Dp,
+    textWidth: Dp,
     label: String,
     active: Boolean,
     p: PayambankPalette,
@@ -192,7 +195,7 @@ private fun androidx.compose.foundation.layout.RowScope.Tab(
         Spacer(Modifier.width(5.625.dp))
         Text(
             text = label,
-            modifier = Modifier.weight(1f, fill = false),
+            modifier = Modifier.widthIn(max = textWidth),
             maxLines = 2,
             style = TextStyle(
                 fontFamily = Vazirmatn, fontWeight = FontWeight.Bold, fontSize = 11.25.sp, lineHeight = 15.sp, color = fg,
@@ -412,9 +415,10 @@ private fun RawText(text: String, p: PayambankPalette) {
         val maxPx = with(density) { boxMax.toPx() }
         val padPx = with(density) { 22.5.dp.toPx() }
         val oneLine = text.replace(Regex("\\s+"), " ").trim()
+        // اندازه‌گیری با قلم تک‌فاصله، مثل `font-mono` (238) که اسکریپت 240 با آن عرض را می‌سنجد.
         fun width(size: Float): Float = measurer.measure(
             oneLine,
-            numberStyle(size, size * 1.625f, p.RawText, FontWeight.Normal),
+            numberStyle(size, size * 1.625f, p.RawText, FontWeight.Normal).copy(fontFamily = FontFamily.Monospace),
             softWrap = false,
             maxLines = 1,
         ).size.width.toFloat()
@@ -433,7 +437,7 @@ private fun RawText(text: String, p: PayambankPalette) {
         }
         Column(Modifier.fillMaxWidth()) {
             Box(
-                Modifier.widthIn(max = boxMax).box(p.RawBg, p.Border, 15.dp).padding(horizontal = 11.25.dp, vertical = 11.25.dp)
+                (if (fits) Modifier.widthIn(max = boxMax) else Modifier.fillMaxWidth()).box(p.RawBg, p.Border, 15.dp).padding(horizontal = 11.25.dp, vertical = 11.25.dp)
                     .padding(1.dp),
             ) {
                 Text(
