@@ -1,0 +1,34 @@
+package com.maymoney.app.data.mapper
+
+import com.maymoney.app.data.local.entity.BudgetEntity
+import com.maymoney.app.data.mapper.json.LegacyJson
+import com.maymoney.app.domain.model.Budget
+import com.maymoney.app.domain.model.BudgetRecord
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+
+/**
+ * نگاشت فقط-خواندنی بودجه به [BudgetRecord] صفحهٔ «بودجه‌بندی هوشمند» (۵k). فرم WebView `periodYear`/`periodMonth` را
+ * **رشته** ذخیره می‌کند؛ نگاشت بی‌اتلاف مرحلهٔ ۲ رشته را (چون ستون عددی است) در `extraJson` نگه می‌دارد، پس این‌جا
+ * از همان‌جا خوانده می‌شود. مقدار عددی ستون عمداً کنار گذاشته می‌شود چون `===` رشته‌ای JS هرگز با آن برابر نیست.
+ */
+object BudgetPageMapper {
+    fun record(entity: BudgetEntity): BudgetRecord = record(entity.toDomain())
+
+    fun record(budget: Budget): BudgetRecord {
+        val extra = budget.extraJson?.takeIf { it.isNotBlank() }
+            ?.let { runCatching { LegacyJson.parseToJsonElement(it) }.getOrNull() as? JsonObject }
+        fun text(key: String): String? = (extra?.get(key) as? JsonPrimitive)?.takeIf { it.isString }?.content
+        return BudgetRecord(
+            position = budget.position,
+            id = budget.id,
+            title = budget.title,
+            category = budget.category,
+            period = budget.period,
+            periodYear = text("periodYear"),
+            periodMonth = text("periodMonth"),
+            limitAmount = budget.limitAmount,
+            rollover = budget.rollover == true,
+        )
+    }
+}

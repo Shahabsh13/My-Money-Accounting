@@ -1,6 +1,9 @@
 package com.maymoney.app.di
 
 import com.maymoney.app.data.repository.LoanPageRepositoryImpl
+import com.maymoney.app.data.repository.BudgetPageRepositoryImpl
+import com.maymoney.app.domain.repository.BudgetPageRepository
+import com.maymoney.app.domain.usecase.budgets.GetBudgetPageUseCase
 import com.maymoney.app.domain.repository.LoanPageRepository
 import com.maymoney.app.domain.usecase.loans.GetLoanPageUseCase
 import android.content.Context
@@ -199,6 +202,8 @@ class AppContainer(context: Context) {
     val getChequePage: GetChequePageUseCase by lazy { GetChequePageUseCase(chequePageRepository, storedValueRepository, bankLogos) }
     val loanPageRepository: LoanPageRepository by lazy { LoanPageRepositoryImpl(database.loanDao(), database.installmentDao()) }
     val getLoanPage: GetLoanPageUseCase by lazy { GetLoanPageUseCase(loanPageRepository) }
+    val budgetPageRepository: BudgetPageRepository by lazy { BudgetPageRepositoryImpl(database.budgetDao(), transactionRepository) }
+    val getBudgetPage: GetBudgetPageUseCase by lazy { GetBudgetPageUseCase(budgetPageRepository, ledgerAccounts) }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
     val legacyDataMigrator: LegacyDataMigrator by lazy {

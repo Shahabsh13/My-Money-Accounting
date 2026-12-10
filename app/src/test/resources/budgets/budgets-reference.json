@@ -1,0 +1,883 @@
+{
+ "source": "WebView Mq (067-inline.js) + 212/203 in Chromium headless 393x873, Asia/Tehran",
+ "today": "1405/09/20",
+ "budget": {
+  "budgets": [
+   {
+    "id": 501,
+    "title": "سقف کل هزینه‌های ماهانه",
+    "category": "ALL_EXPENSES",
+    "period": "monthly",
+    "periodYear": "1405",
+    "limitAmount": 30000000,
+    "alertThresholdPercent": 80,
+    "rollover": false,
+    "status": "active",
+    "createdAt": "1405/09/01",
+    "periodMonth": "09",
+    "periodLabel": "آذر 1405",
+    "notes": "بر مبنای قاعده مدیریت مالی ۵۰-۳۰-۲۰"
+   },
+   {
+    "id": 502,
+    "title": "خوراک و سوپرمارکت",
+    "category": "خوراک",
+    "period": "monthly",
+    "periodYear": "1405",
+    "limitAmount": 1500000,
+    "alertThresholdPercent": 80,
+    "rollover": true,
+    "status": "active",
+    "createdAt": "1405/09/01",
+    "periodMonth": "09",
+    "periodLabel": "آذر 1405"
+   },
+   {
+    "id": 503,
+    "title": "اجاره",
+    "category": "اجاره خانه",
+    "period": "monthly",
+    "periodYear": "1405",
+    "limitAmount": 15000000,
+    "alertThresholdPercent": 80,
+    "rollover": false,
+    "status": "active",
+    "createdAt": "1405/09/01",
+    "periodMonth": "09",
+    "periodLabel": "آذر 1405"
+   },
+   {
+    "id": 504,
+    "title": "رفت و آمد",
+    "category": "حمل و نقل",
+    "period": "monthly",
+    "periodYear": "1405",
+    "limitAmount": 1000000,
+    "alertThresholdPercent": 80,
+    "rollover": false,
+    "status": "active",
+    "createdAt": "1405/09/01",
+    "periodMonth": "09",
+    "periodLabel": "آذر 1405"
+   },
+   {
+    "id": 505,
+    "title": "درمان سالانه",
+    "category": "پزشکی و دارو",
+    "period": "yearly",
+    "periodYear": "1405",
+    "limitAmount": 2000000,
+    "alertThresholdPercent": 80,
+    "rollover": false,
+    "status": "active",
+    "createdAt": "1405/09/01",
+    "periodLabel": "1405"
+   },
+   {
+    "id": 506,
+    "title": "قبوض",
+    "category": "قبض",
+    "period": "monthly",
+    "periodYear": "1405",
+    "limitAmount": 500000,
+    "alertThresholdPercent": 80,
+    "rollover": false,
+    "status": "active",
+    "createdAt": "1405/09/01",
+    "periodMonth": "09",
+    "periodLabel": "آذر 1405"
+   },
+   {
+    "id": 507,
+    "title": "عددی (نمایش داده نمی‌شود)",
+    "category": "خوراک",
+    "period": "monthly",
+    "periodYear": 1405,
+    "limitAmount": 900000,
+    "alertThresholdPercent": 80,
+    "rollover": false,
+    "status": "active",
+    "createdAt": "1405/09/01",
+    "periodMonth": 9,
+    "periodLabel": "آذر 1405"
+   },
+   {
+    "id": 508,
+    "title": "ماه قبل",
+    "category": "خوراک",
+    "period": "monthly",
+    "periodYear": "1405",
+    "limitAmount": 700000,
+    "alertThresholdPercent": 80,
+    "rollover": false,
+    "status": "active",
+    "createdAt": "1405/09/01",
+    "periodMonth": "08",
+    "periodLabel": "آذر 1405"
+   }
+  ],
+  "currency": "rial",
+  "view": {
+   "h1": "بودجه‌بندی هوشمند",
+   "headerButtons": [
+    "",
+    "افزودن"
+   ],
+   "subtitleVisible": false,
+   "period": "دوره فعال:آذر ۱۴۰۵",
+   "periodButton": "مدل ۵۰-۳۰-۲۰",
+   "hero": {
+    "title": "وضعیت کل بودجه ماه",
+    "cap": "سقف ماهانه: ۳۰،۰۰۰،۰۰۰ ریال",
+    "chip": "نیاز به مدیریت (۷۲٪)",
+    "chipCls": "px-2.5 py-1 rounded-full text-[10px] font-bold border bg-amber-500/10 border-amber-500/20 text-amber-400",
+    "spent": [
+     [
+      "مخارج واقعی انجام‌شده:",
+      "۲۱،۷۲۴،۰۰۰ ریال"
+     ],
+     [
+      "مانده مجاز تا پایان ماه:",
+      "۸،۲۷۶،۰۰۰ ریال"
+     ]
+    ],
+    "bar": "72%",
+    "barCls": "h-full rounded-full transition-all duration-500 bg-amber-500",
+    "scale": [
+     "۰ ریال",
+     "۷۲٪ خرج شده",
+     "۳۰،۰۰۰،۰۰۰ ریال"
+    ],
+    "daily": [
+     "سقف هزینه روزانه برای ۱۱ روز باقیمانده:",
+     "۷۵۲،۳۶۴ ریال / روز"
+    ]
+   },
+   "listTitle": "سرفصل‌های بودجه‌بندی‌شده",
+   "listCount": "۶ مورد",
+   "cards": [
+    {
+     "title": "سقف کل هزینه‌های ماهانه",
+     "chips": [
+      {
+       "t": "۷۲٪",
+       "cls": "px-2 py-0.5 rounded-full text-[9px] font-bold border bg-amber-500/10 border-amber-500/20 text-amber-400"
+      }
+     ],
+     "category": "سرفصل: کل هزینه‌ها",
+     "limit": "سقف: ۳۰،۰۰۰،۰۰۰ ریال",
+     "remaining": "مانده: ۸،۲۷۶،۰۰۰ ریال",
+     "remainingCls": "text-amber-400",
+     "bar": "72%",
+     "barCls": "h-full rounded-full transition-all duration-300 bg-amber-500",
+     "usage": [
+      "مصرف شده: ۲۱،۷۲۴،۰۰۰ ریال",
+      "سقف: ۳۰،۰۰۰،۰۰۰ ریال"
+     ],
+     "footer": [
+      "ثبت هزینه در این سرفصل",
+      "ویرایش",
+      "حذف"
+     ]
+    },
+    {
+     "title": "خوراک و سوپرمارکت",
+     "chips": [
+      {
+       "t": "۸۶٪",
+       "cls": "px-2 py-0.5 rounded-full text-[9px] font-bold border bg-amber-500/10 border-amber-500/20 text-amber-400"
+      },
+      {
+       "t": "چرخشی 🔄",
+       "cls": "px-1.5 py-0.5 rounded-full text-[9px] bg-stone-750 text-sky-400 border border-stone-700"
+      }
+     ],
+     "category": "سرفصل: خوراک",
+     "limit": "سقف: ۱،۵۰۰،۰۰۰ ریال",
+     "remaining": "مانده: ۲۱۰،۰۰۰ ریال",
+     "remainingCls": "text-amber-400",
+     "bar": "86%",
+     "barCls": "h-full rounded-full transition-all duration-300 bg-amber-500",
+     "usage": [
+      "مصرف شده: ۱،۲۹۰،۰۰۰ ریال",
+      "سقف: ۱،۵۰۰،۰۰۰ ریال"
+     ],
+     "footer": [
+      "ثبت هزینه در این سرفصل",
+      "ویرایش",
+      "حذف"
+     ]
+    },
+    {
+     "title": "اجاره",
+     "chips": [
+      {
+       "t": "۱۰۰٪",
+       "cls": "px-2 py-0.5 rounded-full text-[9px] font-bold border bg-rose-500/10 border-rose-500/20 text-rose-400"
+      }
+     ],
+     "category": "سرفصل: اجاره خانه",
+     "limit": "سقف: ۱۵،۰۰۰،۰۰۰ ریال",
+     "remaining": "مانده: ۰ ریال",
+     "remainingCls": "text-rose-400",
+     "bar": "100%",
+     "barCls": "h-full rounded-full transition-all duration-300 bg-rose-500",
+     "usage": [
+      "مصرف شده: ۱۵،۰۰۳،۰۰۰ ریال",
+      "سقف: ۱۵،۰۰۰،۰۰۰ ریال"
+     ],
+     "footer": [
+      "ثبت هزینه در این سرفصل",
+      "ویرایش",
+      "حذف"
+     ]
+    },
+    {
+     "title": "رفت و آمد",
+     "chips": [
+      {
+       "t": "۶۰٪",
+       "cls": "px-2 py-0.5 rounded-full text-[9px] font-bold border bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
+      }
+     ],
+     "category": "سرفصل: حمل و نقل",
+     "limit": "سقف: ۱،۰۰۰،۰۰۰ ریال",
+     "remaining": "مانده: ۴۰۰،۰۰۰ ریال",
+     "remainingCls": "text-emerald-400",
+     "bar": "60%",
+     "barCls": "h-full rounded-full transition-all duration-300 bg-emerald-500",
+     "usage": [
+      "مصرف شده: ۶۰۰،۰۰۰ ریال",
+      "سقف: ۱،۰۰۰،۰۰۰ ریال"
+     ],
+     "footer": [
+      "ثبت هزینه در این سرفصل",
+      "ویرایش",
+      "حذف"
+     ]
+    },
+    {
+     "title": "درمان سالانه",
+     "chips": [
+      {
+       "t": "۱۲۵٪",
+       "cls": "px-2 py-0.5 rounded-full text-[9px] font-bold border bg-red-500/20 border-red-500/40 text-red-300"
+      }
+     ],
+     "category": "سرفصل: پزشکی و دارو",
+     "limit": "سقف: ۲،۰۰۰،۰۰۰ ریال",
+     "remaining": "مانده: ۰ ریال",
+     "remainingCls": "text-red-400",
+     "bar": "100%",
+     "barCls": "h-full rounded-full transition-all duration-300 bg-red-500",
+     "usage": [
+      "مصرف شده: ۲،۵۰۰،۰۰۰ ریال",
+      "سقف: ۲،۰۰۰،۰۰۰ ریال"
+     ],
+     "footer": [
+      "ثبت هزینه در این سرفصل",
+      "ویرایش",
+      "حذف"
+     ]
+    },
+    {
+     "title": "قبوض",
+     "chips": [
+      {
+       "t": "۲٪",
+       "cls": "px-2 py-0.5 rounded-full text-[9px] font-bold border bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
+      }
+     ],
+     "category": "سرفصل: قبض",
+     "limit": "سقف: ۵۰۰،۰۰۰ ریال",
+     "remaining": "مانده: ۴۹۰،۰۰۰ ریال",
+     "remainingCls": "text-emerald-400",
+     "bar": "2%",
+     "barCls": "h-full rounded-full transition-all duration-300 bg-emerald-500",
+     "usage": [
+      "مصرف شده: ۱۰،۰۰۰ ریال",
+      "سقف: ۵۰۰،۰۰۰ ریال"
+     ],
+     "footer": [
+      "ثبت هزینه در این سرفصل",
+      "ویرایش",
+      "حذف"
+     ]
+    }
+   ],
+   "empty": []
+  }
+ },
+ "budget-empty": {
+  "budgets": [
+   {
+    "id": 508,
+    "title": "ماه قبل",
+    "category": "خوراک",
+    "period": "monthly",
+    "periodYear": "1405",
+    "limitAmount": 700000,
+    "alertThresholdPercent": 80,
+    "rollover": false,
+    "status": "active",
+    "createdAt": "1405/09/01",
+    "periodMonth": "08",
+    "periodLabel": "آذر 1405"
+   }
+  ],
+  "currency": "toman",
+  "view": {
+   "h1": "بودجه‌بندی هوشمند",
+   "headerButtons": [
+    "",
+    "افزودن"
+   ],
+   "subtitleVisible": false,
+   "period": "دوره فعال:آذر ۱۴۰۵",
+   "periodButton": "مدل ۵۰-۳۰-۲۰",
+   "hero": {
+    "title": "وضعیت کل بودجه ماه",
+    "cap": "سقف ماهانه: ۰ تومان",
+    "chip": "ایمن و کنترل‌شده (۰٪)",
+    "chipCls": "px-2.5 py-1 rounded-full text-[10px] font-bold border bg-emerald-500/10 border-emerald-500/20 text-emerald-400",
+    "spent": [
+     [
+      "مخارج واقعی انجام‌شده:",
+      "۲۱،۷۲۴،۰۰۰ تومان"
+     ],
+     [
+      "مانده مجاز تا پایان ماه:",
+      "۰ تومان"
+     ]
+    ],
+    "bar": "0%",
+    "barCls": "h-full rounded-full transition-all duration-500 bg-emerald-500",
+    "scale": [
+     "۰ تومان",
+     "۰٪ خرج شده",
+     "۰ تومان"
+    ],
+    "daily": [
+     "سقف هزینه روزانه برای ۱۱ روز باقیمانده:",
+     "۰ تومان / روز"
+    ]
+   },
+   "listTitle": "سرفصل‌های بودجه‌بندی‌شده",
+   "listCount": "۰ مورد",
+   "cards": [],
+   "empty": [
+    "هیچ بودجه‌ای برای این ماه تعریف نشده است",
+    "با ایجاد بودجه برای سوپرمارکت، رستوران، بنزین و پوشاک هزینه‌های خود را کنترل کنید.",
+    "تعریف سرفصل بودجه"
+   ]
+  }
+ },
+ "transactions": [
+  {
+   "id": 1,
+   "documentNumber": 1,
+   "type": "income",
+   "title": "سند 1",
+   "amount": 40000000,
+   "date": "1405/07/01",
+   "account": "ملت",
+   "category": "حقوق"
+  },
+  {
+   "id": 2,
+   "documentNumber": 2,
+   "type": "expense",
+   "title": "سند 2",
+   "amount": 1200000,
+   "date": "1405/07/05",
+   "account": "ملت",
+   "category": "خوراک"
+  },
+  {
+   "id": 3,
+   "documentNumber": 3,
+   "type": "expense",
+   "title": "سند 3",
+   "amount": 15000000,
+   "date": "1405/07/10",
+   "account": "ملت",
+   "category": "اجاره خانه",
+   "feeAmount": 5000
+  },
+  {
+   "id": 4,
+   "documentNumber": 4,
+   "type": "income",
+   "title": "سند 4",
+   "amount": 42000000,
+   "date": "1405/08/01",
+   "account": "ملت",
+   "category": "حقوق"
+  },
+  {
+   "id": 5,
+   "documentNumber": 5,
+   "type": "expense",
+   "title": "سند 5",
+   "amount": 900000,
+   "date": "1405/08/03",
+   "account": "صندوق",
+   "category": "نان و لبنیات"
+  },
+  {
+   "id": 6,
+   "documentNumber": 6,
+   "type": "expense",
+   "title": "سند 6",
+   "amount": 15000000,
+   "date": "1405/08/10",
+   "account": "ملت",
+   "category": "اجاره خانه"
+  },
+  {
+   "id": 7,
+   "documentNumber": 7,
+   "type": "expense",
+   "title": "سند 7",
+   "amount": 350000,
+   "date": "1405/08/20",
+   "account": "ملت",
+   "category": "حمل و نقل",
+   "feeAmount": 2000
+  },
+  {
+   "id": 8,
+   "documentNumber": 8,
+   "type": "income",
+   "title": "سند 8",
+   "amount": 3000000,
+   "date": "1405/08/25",
+   "account": "بانک ملی",
+   "category": "فروش"
+  },
+  {
+   "id": 9,
+   "documentNumber": 9,
+   "type": "income",
+   "title": "سند 9",
+   "amount": 45000000,
+   "date": "1405/09/01",
+   "account": "ملت",
+   "category": "حقوق"
+  },
+  {
+   "id": 10,
+   "documentNumber": 10,
+   "type": "expense",
+   "title": "سند 10",
+   "amount": 15000000,
+   "date": "1405/09/02",
+   "account": "ملت",
+   "category": "اجاره خانه",
+   "feeAmount": 3000
+  },
+  {
+   "id": 11,
+   "documentNumber": 11,
+   "type": "expense",
+   "title": "سند 11",
+   "amount": 780000,
+   "date": "1405/09/03",
+   "account": "صندوق",
+   "category": "خوراک"
+  },
+  {
+   "id": 12,
+   "documentNumber": 12,
+   "type": "expense",
+   "title": "سند 12",
+   "amount": 420000,
+   "date": "1405/09/03",
+   "account": "ملت",
+   "category": "نان و لبنیات"
+  },
+  {
+   "id": 13,
+   "documentNumber": 13,
+   "type": "expense",
+   "title": "سند 13",
+   "amount": 2500000,
+   "date": "1405/09/05",
+   "account": "ملت",
+   "category": "پزشکی و دارو"
+  },
+  {
+   "id": 14,
+   "documentNumber": 14,
+   "type": "expense",
+   "title": "سند 14",
+   "amount": 600000,
+   "date": "1405/09/06",
+   "account": "ملت",
+   "category": "حمل و نقل"
+  },
+  {
+   "id": 15,
+   "documentNumber": 15,
+   "type": "income",
+   "title": "برگشت حمل",
+   "amount": 600000,
+   "date": "1405/09/07",
+   "account": "ملت",
+   "category": "حمل و نقل",
+   "isReversal": true,
+   "reversalOfDocNumber": 14
+  },
+  {
+   "id": 16,
+   "documentNumber": 16,
+   "type": "expense",
+   "title": "سند 16",
+   "amount": 800000,
+   "date": "1405/09/08",
+   "account": "ملت",
+   "category": "لوازم التحریر"
+  },
+  {
+   "id": 17,
+   "documentNumber": 17,
+   "type": "income",
+   "title": "برگشت وجه",
+   "amount": 200000,
+   "date": "1405/09/09",
+   "account": "ملت",
+   "category": "لوازم التحریر",
+   "isRefundReceipt": true,
+   "reversalOfDocNumber": 16
+  },
+  {
+   "id": 18,
+   "documentNumber": 18,
+   "type": "expense",
+   "title": "سند 18",
+   "amount": 3000000,
+   "date": "1405/09/10",
+   "account": "ملت",
+   "category": "خوراک",
+   "method": "check",
+   "check": {
+    "status": "bounced",
+    "dueDate": "1405/10/01",
+    "number": "111"
+   }
+  },
+  {
+   "id": 19,
+   "documentNumber": 19,
+   "type": "expense",
+   "title": "سند 19",
+   "amount": 2000000,
+   "date": "1405/09/11",
+   "account": "ملت",
+   "category": "قبض برق",
+   "method": "check",
+   "check": {
+    "status": "returned",
+    "dueDate": "1405/09/20",
+    "number": "112"
+   },
+   "feeAmount": 10000
+  },
+  {
+   "id": 20,
+   "documentNumber": 20,
+   "type": "expense",
+   "title": "سند 20",
+   "amount": 1700000,
+   "date": "1405/09/12",
+   "account": null,
+   "category": "پرداخت مرکب",
+   "isCompound": true,
+   "feeAmount": 4000,
+   "feeAccount": "کارمزد بانکی",
+   "compoundSources": [
+    {
+     "account": "ملت",
+     "amount": 1704000
+    }
+   ],
+   "compoundDestinations": [
+    {
+     "account": "خوراک",
+     "amount": 500000
+    },
+    {
+     "account": "قبض برق",
+     "amount": 700000
+    },
+    {
+     "account": "علی",
+     "amount": 500000
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "documentNumber": 21,
+   "type": "income",
+   "title": "سند 21",
+   "amount": 5000000,
+   "date": "1405/09/13",
+   "account": null,
+   "category": "سند مرکب",
+   "isCompound": true,
+   "compoundSources": [
+    {
+     "account": "فروش",
+     "amount": 4000000
+    },
+    {
+     "account": "سود سپرده",
+     "amount": 1000000
+    }
+   ],
+   "compoundDestinations": [
+    {
+     "account": "ملت",
+     "amount": 5000000
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "documentNumber": 22,
+   "type": "transfer",
+   "title": "سند 22",
+   "amount": 10000000,
+   "date": "1405/09/14",
+   "account": "ملت",
+   "destinationAccount": "بانک ملی",
+   "feeAmount": 7000
+  },
+  {
+   "id": 23,
+   "documentNumber": 23,
+   "type": "expense",
+   "title": "سند 23",
+   "amount": 250000,
+   "date": "1405/09/15",
+   "account": "صندوق",
+   "category": null,
+   "destinationAccount": "تاکسی اینترنتی"
+  },
+  {
+   "id": 24,
+   "documentNumber": 24,
+   "type": "income",
+   "title": "سند 24",
+   "amount": 1000000,
+   "date": "1405/09/16",
+   "account": "ملت",
+   "category": "علی"
+  },
+  {
+   "id": 25,
+   "documentNumber": 25,
+   "type": "expense",
+   "title": "اصلاح حقوق",
+   "amount": 130000,
+   "date": "1405/09/16",
+   "account": "ملت",
+   "category": "حقوق"
+  },
+  {
+   "id": 26,
+   "documentNumber": 26,
+   "type": "income",
+   "title": "سند 26",
+   "amount": 950000,
+   "date": "1405/09/17",
+   "account": "بانک ملی",
+   "category": "فروش"
+  },
+  {
+   "id": 27,
+   "documentNumber": 27,
+   "type": "expense",
+   "title": "سند 27",
+   "amount": 60000,
+   "date": "1405/09/17",
+   "account": "صندوق",
+   "category": "کتاب و کلاس زبان"
+  },
+  {
+   "id": 28,
+   "documentNumber": 28,
+   "type": "income",
+   "title": "سند 28",
+   "amount": 150000,
+   "date": "1405/09/18",
+   "account": "ملت",
+   "category": "سود سپرده"
+  },
+  {
+   "id": 29,
+   "documentNumber": 29,
+   "type": "expense",
+   "title": "سند 29",
+   "amount": 90000,
+   "date": "1405/09/30",
+   "account": "صندوق",
+   "category": "خوراک"
+  },
+  {
+   "id": 30,
+   "documentNumber": 30,
+   "type": "expense",
+   "title": "سند 30",
+   "amount": 500000,
+   "date": "1405/10/02",
+   "account": "ملت",
+   "category": "خوراک"
+  },
+  {
+   "id": 31,
+   "documentNumber": 31,
+   "type": "income",
+   "title": "سند 31",
+   "amount": 45000000,
+   "date": "1405/10/01",
+   "account": "ملت",
+   "category": "حقوق"
+  },
+  {
+   "id": 32,
+   "documentNumber": 32,
+   "type": "expense",
+   "title": "سند 32",
+   "amount": 1000000,
+   "date": "1404/12/20",
+   "account": "ملت",
+   "category": "خوراک"
+  },
+  {
+   "id": 33,
+   "documentNumber": 33,
+   "type": "income",
+   "title": "سند 33",
+   "amount": 30000000,
+   "date": "1404/11/01",
+   "account": "ملت",
+   "category": "حقوق"
+  }
+ ],
+ "accounts": [
+  {
+   "id": 3,
+   "name": "صندوق",
+   "group": "cash",
+   "active": true
+  },
+  {
+   "id": 10,
+   "name": "خوراک",
+   "group": "expense",
+   "active": true,
+   "parentId": null,
+   "picture": "🍔"
+  },
+  {
+   "id": 11,
+   "name": "نان و لبنیات",
+   "group": "expense",
+   "active": true,
+   "parentId": 10
+  },
+  {
+   "id": 12,
+   "name": "حمل و نقل",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 13,
+   "name": "اجاره خانه",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 14,
+   "name": "پزشکی و دارو",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 15,
+   "name": "کارمزد بانکی",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 16,
+   "name": "لوازم التحریر",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 17,
+   "name": "قبض برق",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 20,
+   "name": "حقوق",
+   "group": "income",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 21,
+   "name": "فروش",
+   "group": "income",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 22,
+   "name": "سود سپرده",
+   "group": "income",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 30,
+   "name": "علی",
+   "group": "person",
+   "active": true
+  },
+  {
+   "id": 31,
+   "group": "asset",
+   "code": "106",
+   "name": "اسناد دریافتنی",
+   "picture": "📄",
+   "parentId": null,
+   "active": true,
+   "pinned": false,
+   "system": true
+  },
+  {
+   "id": 32,
+   "group": "liability",
+   "code": "206",
+   "name": "اسناد پرداختنی",
+   "picture": "🧾",
+   "parentId": null,
+   "active": true,
+   "pinned": false,
+   "system": true
+  }
+ ]
+}

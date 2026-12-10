@@ -1,0 +1,172 @@
+package com.maymoney.app.domain.usecase.budgets
+
+import com.maymoney.app.domain.model.Account
+import com.maymoney.app.domain.model.BudgetCard
+import com.maymoney.app.domain.model.BudgetOverview
+import com.maymoney.app.domain.model.BudgetPageSource
+import com.maymoney.app.domain.model.BudgetPageView
+import com.maymoney.app.domain.model.BudgetPeriod
+import com.maymoney.app.domain.model.BudgetRecord
+import com.maymoney.app.domain.model.BudgetStatusLevel
+import com.maymoney.app.domain.model.LedgerDocument
+import com.maymoney.app.domain.model.LegacyId
+import com.maymoney.app.domain.usecase.ledger.JsText
+import com.maymoney.app.domain.usecase.ledger.TransactionSplitter
+import com.maymoney.app.domain.usecase.reports.ReportCalendar
+
+/**
+ * قواعد خالص صفحهٔ فقط-خواندنی «بودجه‌بندی هوشمند» (کامپوننت `Mq` در `067-inline.js`)، خط‌به‌خط و بدون تغییر قاعده:
+ * - دوره = سال و ماه رشتهٔ `Rt()` (پیش‌فرض `1405`/`06`، روز پیش‌فرض `06`)؛ بودجه‌های دوره (`P`): ماهانه با
+ *   `periodYear === N && periodMonth === b` و غیرماهانه با `periodYear === N` (مقایسهٔ **رشته‌ای سخت**).
+ * - هزینهٔ یک سرفصل (`I`): اسنادی که `St(date).replace(/-/g, "/")` آن‌ها با `N/b` شروع می‌شود و
+ *   `Cs(t, accounts).expense > 0` (هسته، **بدون** فهرست اسناد)، و برای سرفصل غیر `ALL_EXPENSES`:
+ *   `category === c || rN(category, c) || rN(c, category) || category.includes(c)`؛ جمع همان `expense`.
+ * - سقف ماه (`V`): سقف اولین `ALL_EXPENSES` دوره، وگرنه جمع سقف بقیه؛ «مخارج واقعی» = هزینهٔ `ALL_EXPENSES`؛
+ *   مانده `max(0, …)`؛ درصد `Math.round` (صفر برای سقف صفر)؛ روزهای ماه `≤6 ⇒ 31، ≤11 ⇒ 30، وگرنه 29` (بدون کبیسه)؛
+ *   روزهای باقی `max(1, W − day + 1)`؛ سقف روزانه `Math.round(مانده / روز)`.
+ * - سطح (`ae`): ≤۷۰ ایمن، ≤۹۰ مدیریت، ≤۱۰۰ نزدیک سقف، بیشتر مازاد.
+ *
+ * تفاوت‌های مستند (فقط دادهٔ غیرعادی که فرم WebView نمی‌نویسد): سقف گم‌شده/غیرعددی (JS: `NaN`) صفر است؛ بودجهٔ بی‌دسته
+ * (JS: سند بی‌دسته را با `undefined === undefined` می‌شمارد) هیچ سندی را نمی‌شمارد.
+ */
+object BudgetPageRules {
+    const val ALL_EXPENSES = "ALL_EXPENSES"
+
+    /** `Rt().split("/")` با پیش‌فرض‌های `Mq`. */
+    fun period(today: String): BudgetPeriod {
+        val parts = today.split("/")
+        val year = parts.getOrNull(0)?.takeIf { it.isNotEmpty() } ?: "1405"
+        val month = parts.getOrNull(1)?.takeIf { it.isNotEmpty() } ?: "06"
+        val day = ReportCalendar.parseInt(parts.getOrNull(2)?.takeIf { it.isNotEmpty() } ?: "06")
+        return BudgetPeriod(year, month, day)
+    }
+
+    /** بودجه‌های دورهٔ فعال (`P`) به ترتیب اصلی. */
+    fun visible(budgets: List<BudgetRecord>, period: BudgetPeriod): List<BudgetRecord> = budgets.filter {
+        if (it.period == "monthly") it.periodYear == period.year && it.periodMonth == period.month
+        else it.periodYear == period.year
+    }
+
+    /** `gl(accounts).descendantsByNameLower`: برای نام تکراری، مجموعهٔ حسابی که پیمایش آن آخر تمام شد. */
+    fun descendantsByNameLower(accounts: List<Account>): Map<String, Set<String>> {
+        val children = LinkedHashMap<LegacyId?, MutableList<Account>>()
+        for (f in accounts) {
+            if (f.name.isNullOrEmpty()) continue
+            if (f.parentId != null) children.getOrPut(f.parentId) { mutableListOf() }.add(f)
+        }
+        val byId = HashMap<LegacyId?, Set<String>>()
+        val byName = HashMap<String, Set<String>>()
+        val inProgress = HashSet<LegacyId?>()
+        fun collect(f: Account): Set<String> {
+            byId[f.id]?.let { return it }
+            if (!inProgress.add(f.id)) return emptySet()
+            val names = LinkedHashSet<String>()
+            val own = JsText.nameKey(f.name)
+            if (own.isNotEmpty()) names.add(own)
+            children[f.id]?.forEach { names.addAll(collect(it)) }
+            inProgress.remove(f.id)
+            byId[f.id] = names
+            if (own.isNotEmpty()) byName[own] = names
+            return names
+        }
+        accounts.forEach { collect(it) }
+        return byName
+    }
+
+    /** `rN(t, s, accounts)`: [t] برابر [s] یا از نوادگان حساب [s]. */
+    fun related(t: String?, s: String?, descendants: Map<String, Set<String>>): Boolean {
+        if (t.isNullOrEmpty() || s.isNullOrEmpty()) return false
+        if (t == s) return true
+        return descendants[JsText.nameKey(s)]?.contains(JsText.nameKey(t)) ?: false
+    }
+
+    /** شرط دستهٔ `I(c)` برای سند با دستهٔ [docCategory]. */
+    fun categoryMatches(docCategory: String?, budgetCategory: String?, descendants: Map<String, Set<String>>): Boolean {
+        if (budgetCategory == ALL_EXPENSES) return true
+        if (budgetCategory == null) return false
+        return docCategory == budgetCategory ||
+            related(docCategory, budgetCategory, descendants) ||
+            related(budgetCategory, docCategory, descendants) ||
+            (docCategory?.contains(budgetCategory) ?: false)
+    }
+
+    /** `I(c)`: هزینهٔ سرفصل [category] در دوره. */
+    fun spent(
+        category: String?,
+        documents: List<LedgerDocument>,
+        period: BudgetPeriod,
+        splitter: TransactionSplitter,
+        descendants: Map<String, Set<String>>,
+    ): Long {
+        var sum = 0L
+        for (t in documents) {
+            if (!ReportCalendar.dateKey(t.date).startsWith(period.prefix)) continue
+            val expense = splitter.split(t, false) { null }.expense
+            if (expense <= 0L) continue
+            if (!categoryMatches(t.category, category, descendants)) continue
+            sum += expense
+        }
+        return sum
+    }
+
+    /** `ae(p)`. */
+    fun level(percent: Long): BudgetStatusLevel = when {
+        percent <= 70 -> BudgetStatusLevel.SAFE
+        percent <= 90 -> BudgetStatusLevel.MANAGE
+        percent <= 100 -> BudgetStatusLevel.NEAR_LIMIT
+        else -> BudgetStatusLevel.OVER
+    }
+
+    /** `Math.round(part / whole * 100)`، صفر وقتی [whole] صفر یا منفی است. */
+    fun percent(part: Long, whole: Long): Long = if (whole > 0) jsRound(part.toDouble() / whole * 100) else 0L
+
+    /** طول ماه صفحهٔ بودجه (`C <= 6 ? 31 : C <= 11 ? 30 : 29`، بدون کبیسه، مثل `Mq`). */
+    fun monthLength(month: Int?): Int = when {
+        month == null -> 29
+        month <= 6 -> 31
+        month <= 11 -> 30
+        else -> 29
+    }
+
+    /** نمای کامل صفحه. */
+    fun view(source: BudgetPageSource): BudgetPageView {
+        val period = period(source.today)
+        val splitter = TransactionSplitter(source.accounts)
+        val descendants = descendantsByNameLower(source.accounts)
+        val budgets = visible(source.budgets, period)
+        val sumOthers = budgets.filter { it.category != ALL_EXPENSES }.sumOf { it.limitAmount ?: 0L }
+        val total = budgets.firstOrNull { it.category == ALL_EXPENSES }
+        val limit = if (total != null) total.limitAmount ?: 0L else sumOthers
+        val spent = spent(ALL_EXPENSES, source.documents, period, splitter, descendants)
+        val remaining = maxOf(0L, limit - spent)
+        val percent = percent(spent, limit)
+        val monthNumber = ReportCalendar.parseInt(period.month)
+        val dayLength = monthLength(monthNumber)
+        val daysLeft = if (period.day == null) 1 else maxOf(1, dayLength - period.day + 1)
+        val overview = BudgetOverview(
+            limit = limit, spent = spent, remaining = remaining, percent = percent, level = level(percent),
+            daysLeft = daysLeft, dailyAllowance = jsRound(remaining.toDouble() / daysLeft),
+        )
+        val cards = budgets.map { b ->
+            val cardLimit = b.limitAmount ?: 0L
+            val cardSpent = spent(b.category, source.documents, period, splitter, descendants)
+            val cardPercent = percent(cardSpent, cardLimit)
+            BudgetCard(
+                id = b.id,
+                title = b.title ?: "",
+                categoryLabel = if (b.category == ALL_EXPENSES) "کل هزینه‌ها" else b.category ?: "",
+                expenseCategory = if (b.category == ALL_EXPENSES) null else b.category,
+                rollover = b.rollover,
+                limit = cardLimit,
+                spent = cardSpent,
+                remaining = maxOf(0L, cardLimit - cardSpent),
+                percent = cardPercent,
+                level = level(cardPercent),
+            )
+        }
+        return BudgetPageView(period.year, period.month, ReportCalendar.monthName(monthNumber), overview, cards)
+    }
+
+    /** `Math.round` جاوااسکریپت. */
+    fun jsRound(x: Double): Long = kotlin.math.floor(x + 0.5).toLong()
+}
