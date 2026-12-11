@@ -102,6 +102,21 @@ class ProjectFamilyScreenScreenshotTest {
         val bitmap = capture("projectfamily-projects-light.png")
         assertPixel(bitmap, 5, 5, 0xFFF7FBFC)
         assertPixel(bitmap, 100, 75, 0xFFDFE8EE)
+        // اصلاح ۶: «حذف» غیرفعال (ردیف دوم، «سفر شمال» استفاده‌شده) در تم روشن هم ۰٫۵۵ شفاف است: #EDF4F7 روی #FFFFFF.
+        // WebView روشن آن را با `[data-hn-lc-opaque="1"] { opacity: 1 !important }` (235/901) کاملاً پررنگ می‌کند.
+        assertPixel(bitmap, 47, 317, 0xFFEDF4F7) // «حذف» فعال ردیف اول
+        assertPixel(bitmap, 47, 412, 0xFFF5F9FB) // «حذف» غیرفعال ردیف دوم
+    }
+
+    @Test
+    fun fix5LongNameStaysInsideItsRow() {
+        // اصلاح ۵: WebView نام بلند `nowrap` را در ستون grid جا نمی‌دهد و همهٔ ردیف‌ها از پنل بیرون می‌زنند (۴۵۵px در پنل ۳۳۱px)؛
+        // Native نام را مثل `text-overflow: ellipsis` کوتاه می‌کند.
+        show(state(null, ProjectFamilyTab.PROJECTS), mutableListOf())
+        val name = "پروژه‌ای با نام بسیار طولانی برای آزمون کوتاه‌سازی متن در ردیف فهرست"
+        val bounds = compose.onNodeWithText(name).fetchSemanticsNode().boundsInRoot
+        val density = compose.activity.resources.displayMetrics.density
+        assertTrue(bounds.toString(), bounds.left >= 90 * density && bounds.right <= 330 * density)
     }
 
     @Test
