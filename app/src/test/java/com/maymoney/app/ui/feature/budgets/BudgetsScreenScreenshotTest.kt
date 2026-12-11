@@ -76,7 +76,7 @@ class BudgetsScreenScreenshotTest {
         compose.onNodeWithText("آذر ۱۴۰۵").assertExists()
         compose.onNodeWithText("نیاز به مدیریت (", substring = true).assertExists()
         compose.onNodeWithText("۷۵۲،۳۶۴ ریال / روز").assertExists()
-        compose.onNodeWithText("۶ مورد").assertExists()
+        compose.onNodeWithText("۷ مورد").assertExists() // WebView «۶ مورد»؛ اصلاح ۱ (دورهٔ عددی)
         compose.onNodeWithText("سرفصل: کل هزینه‌ها").assertExists()
         val bitmap = capture("budget-dark.png")
         assertPixel(bitmap, 5, 5, 0xFF0B111A)

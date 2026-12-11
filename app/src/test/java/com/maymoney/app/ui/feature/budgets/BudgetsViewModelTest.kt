@@ -33,9 +33,10 @@ class BudgetsViewModelTest {
         assertEquals("۰ ریال", s.zeroText)
         assertEquals("۱۱ روز", s.daysText)
         assertEquals("۷۵۲،۳۶۴ ریال / روز", s.dailyText)
-        assertEquals("۶ مورد", s.countText)
-        assertEquals(listOf("۷۲٪", "۸۶٪", "۱۰۰٪", "۶۰٪", "۱۲۵٪", "۲٪"), s.cards.map { it.percentText })
-        assertEquals(listOf("سقف کل هزینه‌های ماهانه", "خوراک و سوپرمارکت", "اجاره", "رفت و آمد", "درمان سالانه", "قبوض"), s.cards.map { it.card.title })
+        // WebView «۶ مورد»؛ Native بودجهٔ با سال/ماه عددی را هم نشان می‌دهد (اصلاح ۱ گذر ناسازگاری‌ها).
+        assertEquals("۷ مورد", s.countText)
+        assertEquals(listOf("۷۲٪", "۸۶٪", "۱۰۰٪", "۶۰٪", "۱۲۵٪", "۲٪", "۱۴۳٪"), s.cards.map { it.percentText })
+        assertEquals(listOf("سقف کل هزینه‌های ماهانه", "خوراک و سوپرمارکت", "اجاره", "رفت و آمد", "درمان سالانه", "قبوض", "عددی (نمایش داده نمی‌شود)"), s.cards.map { it.card.title })
         assertEquals("۲۱۰،۰۰۰ ریال", s.cards[1].remainingText)
         assertEquals("۱،۲۹۰،۰۰۰ ریال", s.cards[1].spentText)
         assertTrue(s.cards[1].card.rollover)

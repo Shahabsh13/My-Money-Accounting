@@ -21,6 +21,7 @@ import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
 import com.maymoney.app.domain.usecase.reports.ReportCalendar
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -79,10 +80,13 @@ class BudgetPageRulesTest {
             listOf("سقف هزینه روزانه برای " + ReportCalendar.fa(o.daysLeft) + " روز باقیمانده:", money(o.dailyAllowance) + " / روز"),
             hero.list("daily"),
         )
-        assertEquals(ReportCalendar.fa(page.cards.size) + " مورد", r.s("listCount"))
+        // اصلاح ۱ (Native): بودجه با سال/ماه عددی که WebView هرگز نشان نمی‌دهد این‌جا دیده می‌شود؛ مرجع فقط بقیه را دارد.
+        val numericIds = numericPeriodIds(view)
+        val webCards = page.cards.filter { it.id !in numericIds }
+        assertEquals(ReportCalendar.fa(webCards.size) + " مورد", r.s("listCount"))
         val cards = r["cards"]!!.jsonArray.map { it.jsonObject }
-        assertEquals(cards.size, page.cards.size)
-        for ((c, rc) in page.cards.zip(cards)) {
+        assertEquals(cards.size, webCards.size)
+        for ((c, rc) in webCards.zip(cards)) {
             assertEquals(c.title, rc.s("title"))
             val chips = rc["chips"]!!.jsonArray.map { it.jsonObject.s("t") }
             assertEquals(pct(c.percent), chips[0])
@@ -104,6 +108,13 @@ class BudgetPageRulesTest {
         }
     }
 
+    /** شناسهٔ بودجه‌هایی که `periodYear` یا `periodMonth` آن‌ها در JSON عدد است (WebView آن‌ها را نمی‌بیند). */
+    private fun numericPeriodIds(view: String): Set<LegacyId?> = fixture[view]!!.jsonObject["budgets"]!!.jsonArray
+        .mapIndexed { i, o -> i to o.jsonObject }
+        .filter { (_, o) -> listOf("periodYear", "periodMonth").any { k -> (o[k] as? JsonPrimitive)?.isString == false } }
+        .map { (i, _) -> budgets(view)[i].id }
+        .toSet()
+
     @Test fun budgetViewMatchesWebViewReference() = checkView("budget")
 
     @Test fun emptyViewMatchesWebViewReference() = checkView("budget-empty")
@@ -112,24 +123,60 @@ class BudgetPageRulesTest {
         val page = BudgetPageRules.view(BudgetPageSource(budgets("budget"), documents, accounts, today))
         assertEquals(setOf(BudgetStatusLevel.SAFE, BudgetStatusLevel.MANAGE, BudgetStatusLevel.NEAR_LIMIT, BudgetStatusLevel.OVER),
             page.cards.map { it.level }.toSet())
-        assertEquals(listOf("سقف کل هزینه‌های ماهانه", "خوراک و سوپرمارکت", "اجاره", "رفت و آمد", "درمان سالانه", "قبوض"), page.cards.map { it.title })
+        // WebView همان شش کارت اول را دارد؛ هفتمی بودجهٔ دورهٔ عددی است (اصلاح ۱ Native).
+        assertEquals(listOf("سقف کل هزینه‌های ماهانه", "خوراک و سوپرمارکت", "اجاره", "رفت و آمد", "درمان سالانه", "قبوض", "عددی (نمایش داده نمی‌شود)"), page.cards.map { it.title })
         assertEquals(30_000_000L, page.overview.limit)
         assertEquals(11, page.overview.daysLeft)
         assertNull(page.cards[0].expenseCategory)
         assertEquals("خوراک", page.cards[1].expenseCategory)
     }
 
-    @Test fun stringPeriodIsReadFromExtraJsonAndNumericPeriodNeverMatches() {
+    /**
+     * مرجع WebView (مستند): بودجهٔ ۵۰۷ با `periodYear: 1405, periodMonth: 9` عددی در `Mq` دیده نمی‌شود (۶ کارت). اصلاح ۱
+     * Native: سال/ماه عددی خوانده و عددی مقایسه می‌شود، پس همان بودجه کارت هفتم است.
+     */
+    @Test fun stringPeriodIsReadFromExtraJsonAndFix1NumericPeriodIsVisible() {
         val all = budgets("budget")
         val numeric = all.single { it.id == LegacyId("507", true) }
-        assertNull(numeric.periodYear)
-        assertNull(numeric.periodMonth)
+        assertEquals(setOf(numeric.id), numericPeriodIds("budget"))
+        assertEquals("1405", numeric.periodYear)
+        assertEquals("9", numeric.periodMonth)
         val first = all.first()
         assertEquals("1405", first.periodYear)
         assertEquals("09", first.periodMonth)
         assertTrue(first.rollover.not())
         assertTrue(all[1].rollover)
-        assertFalse(BudgetPageRules.visible(all, BudgetPageRules.period(today)).contains(numeric))
+        assertEquals("۶ مورد", ref("budget").s("listCount")) // WebView
+        assertFalse(ref("budget")["cards"]!!.jsonArray.any { it.jsonObject.s("title") == numeric.title })
+        val visible = BudgetPageRules.visible(all, BudgetPageRules.period(today))
+        assertTrue(visible.contains(numeric))
+        assertEquals(7, visible.size)
+        val page = BudgetPageRules.view(BudgetPageSource(all, documents, accounts, today))
+        val card = page.cards.last()
+        assertEquals("عددی (نمایش داده نمی‌شود)", card.title)
+        assertEquals(page.cards[1].spent, card.spent) // همان دستهٔ «خوراک»
+        assertEquals(BudgetStatusLevel.OVER, card.level)
+        // ماه دیگر (۵۰۸) همچنان دیده نمی‌شود؛ ماه رشته‌ای بی‌صفر «9» هم ماه «09» است؛ متن غیرعددی فقط برابری رشته‌ای.
+        assertFalse(visible.any { it.id == LegacyId("508", true) })
+        assertTrue(BudgetPageRules.samePart("9", "09"))
+        assertTrue(BudgetPageRules.samePart("۱۴۰۵", "1405"))
+        assertFalse(BudgetPageRules.samePart("08", "09"))
+        assertFalse(BudgetPageRules.samePart(null, "09"))
+        assertFalse(BudgetPageRules.samePart("abc", "09"))
+    }
+
+    /** مرجع WebView (مستند): اسفند همیشه ۲۹ روز. اصلاح ۲ Native: اسفند سال کبیسه ۳۰ روز. */
+    @Test fun fix2LeapEsfandHasThirtyDays() {
+        assertEquals(29, BudgetPageRules.monthLength(12)) // WebView
+        assertEquals(30, BudgetPageRules.monthLength(1403, 12)) // ۱۴۰۳ کبیسه
+        assertEquals(29, BudgetPageRules.monthLength(1404, 12))
+        assertEquals(31, BudgetPageRules.monthLength(1403, 1))
+        assertEquals(30, BudgetPageRules.monthLength(1405, 9))
+        assertEquals(29, BudgetPageRules.monthLength(null, 12))
+        val budget = BudgetRecord(0, LegacyId("1", true), "کل", BudgetPageRules.ALL_EXPENSES, "monthly", "1403", "12", 3_000_000L, false)
+        val view = BudgetPageRules.view(BudgetPageSource(listOf(budget), emptyList(), accounts, "1403/12/29"))
+        assertEquals(2, view.overview.daysLeft) // WebView: ۱
+        assertEquals(1_500_000L, view.overview.dailyAllowance)
     }
 
     @Test fun categoryMatchingFollowsMq() {

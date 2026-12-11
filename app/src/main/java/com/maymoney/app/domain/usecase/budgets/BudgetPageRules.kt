@@ -1,5 +1,6 @@
 package com.maymoney.app.domain.usecase.budgets
 
+import com.maymoney.app.domain.JalaliCalendar
 import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.BudgetCard
 import com.maymoney.app.domain.model.BudgetOverview
@@ -17,7 +18,8 @@ import com.maymoney.app.domain.usecase.reports.ReportCalendar
 /**
  * قواعد خالص صفحهٔ فقط-خواندنی «بودجه‌بندی هوشمند» (کامپوننت `Mq` در `067-inline.js`)، خط‌به‌خط و بدون تغییر قاعده:
  * - دوره = سال و ماه رشتهٔ `Rt()` (پیش‌فرض `1405`/`06`، روز پیش‌فرض `06`)؛ بودجه‌های دوره (`P`): ماهانه با
- *   `periodYear === N && periodMonth === b` و غیرماهانه با `periodYear === N` (مقایسهٔ **رشته‌ای سخت**).
+ *   `periodYear === N && periodMonth === b` و غیرماهانه با `periodYear === N` (در WebView مقایسهٔ **رشته‌ای سخت**؛ Native
+ *   عددی، اصلاح ۱ پایین).
  * - هزینهٔ یک سرفصل (`I`): اسنادی که `St(date).replace(/-/g, "/")` آن‌ها با `N/b` شروع می‌شود و
  *   `Cs(t, accounts).expense > 0` (هسته، **بدون** فهرست اسناد)، و برای سرفصل غیر `ALL_EXPENSES`:
  *   `category === c || rN(category, c) || rN(c, category) || category.includes(c)`؛ جمع همان `expense`.
@@ -25,6 +27,12 @@ import com.maymoney.app.domain.usecase.reports.ReportCalendar
  *   مانده `max(0, …)`؛ درصد `Math.round` (صفر برای سقف صفر)؛ روزهای ماه `≤6 ⇒ 31، ≤11 ⇒ 30، وگرنه 29` (بدون کبیسه)؛
  *   روزهای باقی `max(1, W − day + 1)`؛ سقف روزانه `Math.round(مانده / روز)`.
  * - سطح (`ae`): ≤۷۰ ایمن، ≤۹۰ مدیریت، ≤۱۰۰ نزدیک سقف، بیشتر مازاد.
+ *
+ * اصلاح‌های Native اشکال‌های WebView (گذر ناسازگاری‌ها، ۱۴۰۵/۰۹/۲۰؛ WebView دست نخورده): (۱) بودجه‌ای که سال/ماهش **عددی**
+ * ذخیره شده (پشتیبان یا ویرایش دستی) در WebView با `===` رشته‌ای هرگز دیده نمی‌شود؛ Native سال و ماه را عددی مقایسه
+ * می‌کند (`1405`/`9` = `"1405"`/`"09"`). (۲) طول ماه `Mq` کبیسه را نمی‌شناسد (اسفند همیشه ۲۹)؛ Native با
+ * [JalaliCalendar.daysInMonth] (اسفند کبیسه ۳۰) «روز باقیمانده» و سقف روزانه را حساب می‌کند. [monthLength] تک‌آرگومانی
+ * رفتار WebView را برای مستند ماندن آزمون مرجع نگه می‌دارد.
  *
  * تفاوت‌های مستند (فقط دادهٔ غیرعادی که فرم WebView نمی‌نویسد): سقف گم‌شده/غیرعددی (JS: `NaN`) صفر است؛ بودجهٔ بی‌دسته
  * (JS: سند بی‌دسته را با `undefined === undefined` می‌شمارد) هیچ سندی را نمی‌شمارد.
@@ -41,11 +49,25 @@ object BudgetPageRules {
         return BudgetPeriod(year, month, day)
     }
 
-    /** بودجه‌های دورهٔ فعال (`P`) به ترتیب اصلی. */
+    /**
+     * بودجه‌های دورهٔ فعال (`P`) به ترتیب اصلی. اصلاح ۱: سال/ماه عددی مقایسه می‌شوند (ارقام فارسی هم)، پس بودجهٔ عددی
+     * `1405`/`9` یا رشتهٔ `"9"` در ماه `"09"` دیده می‌شود؛ مقدار غیرعددی فقط با برابری رشته‌ای.
+     */
     fun visible(budgets: List<BudgetRecord>, period: BudgetPeriod): List<BudgetRecord> = budgets.filter {
-        if (it.period == "monthly") it.periodYear == period.year && it.periodMonth == period.month
-        else it.periodYear == period.year
+        if (it.period == "monthly") samePart(it.periodYear, period.year) && samePart(it.periodMonth, period.month)
+        else samePart(it.periodYear, period.year)
     }
+
+    /** برابری یک جزء دوره: هر دو عدد صحیح ⇒ مقایسهٔ عددی، وگرنه رشته‌ای. */
+    fun samePart(value: String?, current: String): Boolean {
+        if (value == null) return false
+        val a = wholeNumber(value)
+        val b = wholeNumber(current)
+        return if (a != null && b != null) a == b else value == current
+    }
+
+    private fun wholeNumber(value: String): Int? =
+        JalaliCalendar.normalizeDigits(value.trim()).takeIf { it.isNotEmpty() && it.all { c -> c in '0'..'9' } && it.length <= 6 }?.toInt()
 
     /** `gl(accounts).descendantsByNameLower`: برای نام تکراری، مجموعهٔ حسابی که پیمایش آن آخر تمام شد. */
     fun descendantsByNameLower(accounts: List<Account>): Map<String, Set<String>> {
@@ -128,6 +150,13 @@ object BudgetPageRules {
         else -> 29
     }
 
+    /**
+     * اصلاح ۲: طول واقعی ماه [month] سال [year] با کبیسه ([JalaliCalendar.daysInMonth]، اسفند کبیسه ۳۰)؛ برای سال یا ماه
+     * نامعتبر همان [monthLength] WebView.
+     */
+    fun monthLength(year: Int?, month: Int?): Int =
+        if (year != null && month != null && month in 1..12) JalaliCalendar.daysInMonth(year, month) else monthLength(month)
+
     /** نمای کامل صفحه. */
     fun view(source: BudgetPageSource): BudgetPageView {
         val period = period(source.today)
@@ -141,7 +170,7 @@ object BudgetPageRules {
         val remaining = maxOf(0L, limit - spent)
         val percent = percent(spent, limit)
         val monthNumber = ReportCalendar.parseInt(period.month)
-        val dayLength = monthLength(monthNumber)
+        val dayLength = monthLength(ReportCalendar.parseInt(period.year), monthNumber)
         val daysLeft = if (period.day == null) 1 else maxOf(1, dayLength - period.day + 1)
         val overview = BudgetOverview(
             limit = limit, spent = spent, remaining = remaining, percent = percent, level = level(percent),

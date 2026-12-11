@@ -10,7 +10,8 @@ import kotlinx.serialization.json.JsonPrimitive
 /**
  * نگاشت فقط-خواندنی بودجه به [BudgetRecord] صفحهٔ «بودجه‌بندی هوشمند» (۵k). فرم WebView `periodYear`/`periodMonth` را
  * **رشته** ذخیره می‌کند؛ نگاشت بی‌اتلاف مرحلهٔ ۲ رشته را (چون ستون عددی است) در `extraJson` نگه می‌دارد، پس این‌جا
- * از همان‌جا خوانده می‌شود. مقدار عددی ستون عمداً کنار گذاشته می‌شود چون `===` رشته‌ای JS هرگز با آن برابر نیست.
+ * از همان‌جا خوانده می‌شود. مقدار عددی ستون (پشتیبان یا ویرایش دستی) هم به رشته خوانده می‌شود تا اصلاح Native
+ * «دورهٔ عددی» (`BudgetPageRules.visible`) آن را ببیند؛ WebView با `===` رشته‌ای آن را هرگز نشان نمی‌داد.
  */
 object BudgetPageMapper {
     fun record(entity: BudgetEntity): BudgetRecord = record(entity.toDomain())
@@ -25,8 +26,8 @@ object BudgetPageMapper {
             title = budget.title,
             category = budget.category,
             period = budget.period,
-            periodYear = text("periodYear"),
-            periodMonth = text("periodMonth"),
+            periodYear = text("periodYear") ?: budget.periodYear?.toString(),
+            periodMonth = text("periodMonth") ?: budget.periodMonth?.toString(),
             limitAmount = budget.limitAmount,
             rollover = budget.rollover == true,
         )
