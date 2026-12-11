@@ -1,0 +1,1351 @@
+{
+ "source": "WebView Aq + P9 + __HesabnoRecurringShortcutTabs (067-inline.js) with DOM layers (069 bank marks, 238 number font) in Chromium headless 393x873, Asia/Tehran; quirks: WebView behaviour on an amount-less rule, a transfer without sides and an unknown type (whole app blank, pageerror)",
+ "today": "1405/09/20",
+ "rules": [
+  {
+   "id": 701,
+   "title": "اجاره خانه",
+   "type": "expense",
+   "amount": 15000000,
+   "category": "اجاره خانه",
+   "fromAccount": "بانک ملت",
+   "toAccount": "",
+   "frequency": "monthly",
+   "intervalValue": 1,
+   "dayOfMonth": 1,
+   "startDate": "1405/06/01",
+   "nextDueDate": "1405/09/01",
+   "totalExecutions": 3,
+   "maxExecutions": 12,
+   "autoCreate": false,
+   "remindDaysBefore": 3,
+   "status": "active",
+   "description": "",
+   "createdAt": "1405/06/01"
+  },
+  {
+   "id": 702,
+   "title": "حقوق ماهانه",
+   "type": "income",
+   "amount": 45000000,
+   "category": "حقوق",
+   "fromAccount": "بانک سامان",
+   "frequency": "monthly",
+   "intervalValue": 1,
+   "dayOfMonth": 25,
+   "startDate": "1405/01/25",
+   "nextDueDate": "1405/09/25",
+   "totalExecutions": 8,
+   "autoCreate": false,
+   "status": "active",
+   "createdAt": "1405/01/20"
+  },
+  {
+   "id": 703,
+   "title": "اشتراک اینترنت",
+   "type": "expense",
+   "amount": 1200000,
+   "category": "اینترنت و تلفن",
+   "fromAccount": "بانک ملت",
+   "frequency": "quarterly",
+   "intervalValue": 1,
+   "startDate": "1405/03/20",
+   "nextDueDate": "1405/09/20",
+   "totalExecutions": 2,
+   "status": "active",
+   "createdAt": "1405/03/20"
+  },
+  {
+   "id": 704,
+   "title": "پس‌انداز ماهانه",
+   "type": "transfer",
+   "amount": 5000000,
+   "category": "پس‌انداز",
+   "fromAccount": "بانک ملت",
+   "toAccount": "صندوق",
+   "frequency": "monthly",
+   "intervalValue": 1,
+   "dayOfMonth": 5,
+   "nextDueDate": "1405/10/05",
+   "totalExecutions": 2,
+   "maxExecutions": 24,
+   "status": "active",
+   "createdAt": "1405/07/05"
+  },
+  {
+   "id": 705,
+   "title": "شارژ ساختمان",
+   "type": "expense",
+   "amount": 2500000,
+   "category": "شارژ ساختمان و مجتمع",
+   "fromAccount": "صندوق",
+   "frequency": "monthly",
+   "intervalValue": 1,
+   "dayOfMonth": 15,
+   "nextDueDate": "1405/08/15",
+   "totalExecutions": 6,
+   "status": "paused",
+   "createdAt": "1405/02/15"
+  },
+  {
+   "id": 706,
+   "title": "کلاس زبان",
+   "type": "expense",
+   "amount": 800000,
+   "category": "آموزش",
+   "fromAccount": "بانک ملت",
+   "frequency": "weekly",
+   "intervalValue": 1,
+   "nextDueDate": "۱۴۰۵/۰۹/۱۰",
+   "totalExecutions": 11,
+   "status": "active",
+   "createdAt": "1405/06/01"
+  },
+  {
+   "id": 707,
+   "title": "یارانه",
+   "type": "income",
+   "amount": 7000000,
+   "category": "یارانه",
+   "fromAccount": "بانک ملی",
+   "frequency": "semiannual",
+   "intervalValue": 1,
+   "nextDueDate": "1405/12/01",
+   "totalExecutions": 1,
+   "status": "active",
+   "createdAt": "1405/06/01"
+  },
+  {
+   "id": 708,
+   "title": "بیمه خودرو",
+   "type": "expense",
+   "amount": 12000000,
+   "category": "بیمه",
+   "fromAccount": "بانک ملت",
+   "frequency": "yearly",
+   "intervalValue": 1,
+   "nextDueDate": "1406/02/10",
+   "totalExecutions": 0,
+   "maxExecutions": 5,
+   "status": "active",
+   "createdAt": "1405/02/10"
+  },
+  {
+   "id": 709,
+   "title": "ناهار محل کار",
+   "type": "expense",
+   "amount": 250000,
+   "category": "رستوران و فست‌فود",
+   "fromAccount": "صندوق",
+   "frequency": "daily",
+   "intervalValue": 1,
+   "nextDueDate": "1405/09/21",
+   "totalExecutions": 40,
+   "status": "active",
+   "createdAt": "1405/07/01"
+  },
+  {
+   "id": 710,
+   "title": "کمک هزینه",
+   "type": "income",
+   "amount": 1000001,
+   "category": "درآمد متفرقه",
+   "fromAccount": "صندوق",
+   "frequency": "biweekly",
+   "intervalValue": 1,
+   "nextDueDate": "1405/09/30",
+   "totalExecutions": 5,
+   "status": "active",
+   "createdAt": "1405/07/01"
+  },
+  {
+   "id": 711,
+   "title": "قسط قدیمی",
+   "type": "expense",
+   "amount": 3000000,
+   "category": "اقساط",
+   "fromAccount": "بانک سامان",
+   "frequency": "custom",
+   "nextDueDate": "1405/10/10",
+   "totalExecutions": 12,
+   "maxExecutions": 12,
+   "status": "completed",
+   "createdAt": "1404/09/10"
+  },
+  {
+   "id": 712,
+   "title": "انتقال بی‌تاریخ",
+   "type": "transfer",
+   "amount": 600000,
+   "category": "جابجایی",
+   "fromAccount": "صندوق",
+   "toAccount": "بانک ملی",
+   "frequency": "monthly",
+   "totalExecutions": 0,
+   "createdAt": "1405/09/01"
+  }
+ ],
+ "shortcuts": [
+  {
+   "id": 101,
+   "name": "خرید نان",
+   "type": "expense",
+   "amount": "150000",
+   "to": "نان و لبنیات",
+   "from": "بانک ملت",
+   "enabled": true
+  },
+  {
+   "id": 102,
+   "name": "حقوق",
+   "type": "income",
+   "amount": "45000000",
+   "to": "حقوق",
+   "from": "بانک سامان",
+   "enabled": true,
+   "description": "حقوق ماه"
+  },
+  {
+   "id": 103,
+   "name": "بنزین",
+   "type": "expense",
+   "to": "بنزین و سوخت",
+   "from": "صندوق",
+   "enabled": false
+  },
+  {
+   "id": 104,
+   "name": "انتقال به پس‌انداز",
+   "type": "transfer",
+   "amount": "5000000",
+   "to": "صندوق",
+   "from": "بانک ملت",
+   "enabled": true
+  },
+  {
+   "id": 105,
+   "name": "میانبر بی‌نوع با عنوان خیلی بلند برای آزمون کوتاه‌سازی متن",
+   "amount": "۲۰۰٬۰۰۰",
+   "from": "",
+   "enabled": true
+  },
+  {
+   "id": 106,
+   "name": "پرداخت منفی",
+   "type": "expense",
+   "amount": "-200",
+   "to": "متفرقه",
+   "enabled": false
+  }
+ ],
+ "recurring": {
+  "all": {
+   "title": "تراکنش‌های دوره‌ای",
+   "add": "تعریف جدید",
+   "tabs": [
+    {
+     "t": "دوره‌ای",
+     "active": true
+    },
+    {
+     "t": "میانبرهای سریع",
+     "active": false
+    }
+   ],
+   "summary": [
+    {
+     "label": "هزینه‌های ماهانه دوره‌ای",
+     "value": "۲۷،۱۰۰،۰۰۰ ریال",
+     "sub": "مجموع تعهدات دوره‌ای در ماه"
+    },
+    {
+     "label": "درآمدهای ماهانه دوره‌ای",
+     "value": "۴۸،۱۶۶،۶۶۹ ریال",
+     "sub": "حقوق و درآمدهای مستمر"
+    }
+   ],
+   "banner": "۳ تراکنش دوره‌ای آماده ثبت یا سررسید شده‌اند.",
+   "filters": [
+    {
+     "t": "همه (۱۲)",
+     "active": true
+    },
+    {
+     "t": "هزینه‌ها (۷)",
+     "active": false
+    },
+    {
+     "t": "درآمدها (۳)",
+     "active": false
+    },
+    {
+     "t": "انتقال‌ها (۲)",
+     "active": false
+    },
+    {
+     "t": "متوقف‌شده (۱)",
+     "active": false
+    }
+   ],
+   "cards": [
+    {
+     "state": "due",
+     "icon": "lucide-arrow-up-left",
+     "title": "اجاره خانه",
+     "chips": [
+      "هزینه"
+     ],
+     "category": "سرفصل: اجاره خانه",
+     "account": "بانک ملت",
+     "bankMark": "ملت",
+     "amount": "− ۱۵،۰۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-rose-400",
+     "frequency": "ماهانه (روز ۱)",
+     "nextDue": "۱۴۰۵/۰۹/۰۱",
+     "nextDueCls": "font-mono font-bold text-amber-400",
+     "dueChip": true,
+     "executions": "اجرا شده: ۳ از ۱۲",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "normal",
+     "icon": "lucide-arrow-down-right",
+     "title": "حقوق ماهانه",
+     "chips": [
+      "درآمد"
+     ],
+     "category": "سرفصل: حقوق",
+     "account": "بانک سامان",
+     "bankMark": "سامان",
+     "amount": "+ ۴۵،۰۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-emerald-400",
+     "frequency": "ماهانه (روز ۲۵)",
+     "nextDue": "۱۴۰۵/۰۹/۲۵",
+     "nextDueCls": "font-mono font-bold text-stone-100",
+     "dueChip": false,
+     "executions": "اجرا شده: ۸ بار",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "due",
+     "icon": "lucide-arrow-up-left",
+     "title": "اشتراک اینترنت",
+     "chips": [
+      "هزینه"
+     ],
+     "category": "سرفصل: اینترنت و تلفن",
+     "account": "بانک ملت",
+     "bankMark": "ملت",
+     "amount": "− ۱،۲۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-rose-400",
+     "frequency": "سه ماه یک‌بار (فصلی)",
+     "nextDue": "۱۴۰۵/۰۹/۲۰",
+     "nextDueCls": "font-mono font-bold text-amber-400",
+     "dueChip": true,
+     "executions": "اجرا شده: ۲ بار",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "normal",
+     "icon": "lucide-arrow-left-right",
+     "title": "پس‌انداز ماهانه",
+     "chips": [
+      "انتقال"
+     ],
+     "category": "سرفصل: پس‌انداز",
+     "account": "بانک ملت ← صندوق",
+     "bankMark": null,
+     "amount": "⇄ ۵،۰۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-sky-400",
+     "frequency": "ماهانه (روز ۵)",
+     "nextDue": "۱۴۰۵/۱۰/۰۵",
+     "nextDueCls": "font-mono font-bold text-stone-100",
+     "dueChip": false,
+     "executions": "اجرا شده: ۲ از ۲۴",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "paused",
+     "icon": "lucide-arrow-up-left",
+     "title": "شارژ ساختمان",
+     "chips": [
+      "هزینه",
+      "متوقف شده"
+     ],
+     "category": "سرفصل: شارژ ساختمان و مجتمع",
+     "account": "صندوق",
+     "bankMark": null,
+     "amount": "− ۲،۵۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-rose-400",
+     "frequency": "ماهانه (روز ۱۵)",
+     "nextDue": "۱۴۰۵/۰۸/۱۵",
+     "nextDueCls": "font-mono font-bold text-amber-400",
+     "dueChip": false,
+     "executions": "اجرا شده: ۶ بار",
+     "register": false,
+     "toggleIcon": "lucide-play",
+     "toggleTitle": "فعال‌سازی مجدد"
+    },
+    {
+     "state": "due",
+     "icon": "lucide-arrow-up-left",
+     "title": "کلاس زبان",
+     "chips": [
+      "هزینه"
+     ],
+     "category": "سرفصل: آموزش",
+     "account": "بانک ملت",
+     "bankMark": "ملت",
+     "amount": "− ۸۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-rose-400",
+     "frequency": "هفتگی",
+     "nextDue": "۱۴۰۵/۰۹/۱۰",
+     "nextDueCls": "font-mono font-bold text-amber-400",
+     "dueChip": true,
+     "executions": "اجرا شده: ۱۱ بار",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "normal",
+     "icon": "lucide-arrow-down-right",
+     "title": "یارانه",
+     "chips": [
+      "درآمد"
+     ],
+     "category": "سرفصل: یارانه",
+     "account": "بانک ملی",
+     "bankMark": "ملی",
+     "amount": "+ ۷،۰۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-emerald-400",
+     "frequency": "شش ماه یک‌بار",
+     "nextDue": "۱۴۰۵/۱۲/۰۱",
+     "nextDueCls": "font-mono font-bold text-stone-100",
+     "dueChip": false,
+     "executions": "اجرا شده: ۱ بار",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "normal",
+     "icon": "lucide-arrow-up-left",
+     "title": "بیمه خودرو",
+     "chips": [
+      "هزینه"
+     ],
+     "category": "سرفصل: بیمه",
+     "account": "بانک ملت",
+     "bankMark": "ملت",
+     "amount": "− ۱۲،۰۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-rose-400",
+     "frequency": "سالانه",
+     "nextDue": "۱۴۰۶/۰۲/۱۰",
+     "nextDueCls": "font-mono font-bold text-stone-100",
+     "dueChip": false,
+     "executions": "اجرا شده: ۰ از ۵",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "normal",
+     "icon": "lucide-arrow-up-left",
+     "title": "ناهار محل کار",
+     "chips": [
+      "هزینه"
+     ],
+     "category": "سرفصل: رستوران و فست‌فود",
+     "account": "صندوق",
+     "bankMark": null,
+     "amount": "− ۲۵۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-rose-400",
+     "frequency": "روزانه",
+     "nextDue": "۱۴۰۵/۰۹/۲۱",
+     "nextDueCls": "font-mono font-bold text-stone-100",
+     "dueChip": false,
+     "executions": "اجرا شده: ۴۰ بار",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "normal",
+     "icon": "lucide-arrow-down-right",
+     "title": "کمک هزینه",
+     "chips": [
+      "درآمد"
+     ],
+     "category": "سرفصل: درآمد متفرقه",
+     "account": "صندوق",
+     "bankMark": null,
+     "amount": "+ ۱،۰۰۰،۰۰۱ ریال",
+     "amountCls": "text-xs font-black text-emerald-400",
+     "frequency": "دو هفته یک‌بار",
+     "nextDue": "۱۴۰۵/۰۹/۳۰",
+     "nextDueCls": "font-mono font-bold text-stone-100",
+     "dueChip": false,
+     "executions": "اجرا شده: ۵ بار",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "normal",
+     "icon": "lucide-arrow-up-left",
+     "title": "قسط قدیمی",
+     "chips": [
+      "هزینه"
+     ],
+     "category": "سرفصل: اقساط",
+     "account": "بانک سامان",
+     "bankMark": "سامان",
+     "amount": "− ۳،۰۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-rose-400",
+     "frequency": "ماهانه",
+     "nextDue": "۱۴۰۵/۱۰/۱۰",
+     "nextDueCls": "font-mono font-bold text-stone-100",
+     "dueChip": false,
+     "executions": "اجرا شده: ۱۲ از ۱۲",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "due",
+     "icon": "lucide-arrow-left-right",
+     "title": "انتقال بی‌تاریخ",
+     "chips": [
+      "انتقال"
+     ],
+     "category": "سرفصل: جابجایی",
+     "account": "صندوق ← بانک ملی",
+     "bankMark": null,
+     "amount": "⇄ ۶۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-sky-400",
+     "frequency": "ماهانه",
+     "nextDue": "",
+     "nextDueCls": "font-mono font-bold text-amber-400",
+     "dueChip": true,
+     "executions": "اجرا شده: ۰ بار",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    }
+   ],
+   "empty": null
+  },
+  "expense": {
+   "title": "تراکنش‌های دوره‌ای",
+   "add": "تعریف جدید",
+   "tabs": [
+    {
+     "t": "دوره‌ای",
+     "active": true
+    },
+    {
+     "t": "میانبرهای سریع",
+     "active": false
+    }
+   ],
+   "summary": [
+    {
+     "label": "هزینه‌های ماهانه دوره‌ای",
+     "value": "۲۷،۱۰۰،۰۰۰ ریال",
+     "sub": "مجموع تعهدات دوره‌ای در ماه"
+    },
+    {
+     "label": "درآمدهای ماهانه دوره‌ای",
+     "value": "۴۸،۱۶۶،۶۶۹ ریال",
+     "sub": "حقوق و درآمدهای مستمر"
+    }
+   ],
+   "banner": "۳ تراکنش دوره‌ای آماده ثبت یا سررسید شده‌اند.",
+   "filters": [
+    {
+     "t": "همه (۱۲)",
+     "active": false
+    },
+    {
+     "t": "هزینه‌ها (۷)",
+     "active": true
+    },
+    {
+     "t": "درآمدها (۳)",
+     "active": false
+    },
+    {
+     "t": "انتقال‌ها (۲)",
+     "active": false
+    },
+    {
+     "t": "متوقف‌شده (۱)",
+     "active": false
+    }
+   ],
+   "cards": [
+    {
+     "state": "due",
+     "icon": "lucide-arrow-up-left",
+     "title": "اجاره خانه",
+     "chips": [
+      "هزینه"
+     ],
+     "category": "سرفصل: اجاره خانه",
+     "account": "بانک ملت",
+     "bankMark": "ملت",
+     "amount": "− ۱۵،۰۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-rose-400",
+     "frequency": "ماهانه (روز ۱)",
+     "nextDue": "۱۴۰۵/۰۹/۰۱",
+     "nextDueCls": "font-mono font-bold text-amber-400",
+     "dueChip": true,
+     "executions": "اجرا شده: ۳ از ۱۲",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "due",
+     "icon": "lucide-arrow-up-left",
+     "title": "اشتراک اینترنت",
+     "chips": [
+      "هزینه"
+     ],
+     "category": "سرفصل: اینترنت و تلفن",
+     "account": "بانک ملت",
+     "bankMark": "ملت",
+     "amount": "− ۱،۲۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-rose-400",
+     "frequency": "سه ماه یک‌بار (فصلی)",
+     "nextDue": "۱۴۰۵/۰۹/۲۰",
+     "nextDueCls": "font-mono font-bold text-amber-400",
+     "dueChip": true,
+     "executions": "اجرا شده: ۲ بار",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "due",
+     "icon": "lucide-arrow-up-left",
+     "title": "کلاس زبان",
+     "chips": [
+      "هزینه"
+     ],
+     "category": "سرفصل: آموزش",
+     "account": "بانک ملت",
+     "bankMark": "ملت",
+     "amount": "− ۸۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-rose-400",
+     "frequency": "هفتگی",
+     "nextDue": "۱۴۰۵/۰۹/۱۰",
+     "nextDueCls": "font-mono font-bold text-amber-400",
+     "dueChip": true,
+     "executions": "اجرا شده: ۱۱ بار",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "normal",
+     "icon": "lucide-arrow-up-left",
+     "title": "بیمه خودرو",
+     "chips": [
+      "هزینه"
+     ],
+     "category": "سرفصل: بیمه",
+     "account": "بانک ملت",
+     "bankMark": "ملت",
+     "amount": "− ۱۲،۰۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-rose-400",
+     "frequency": "سالانه",
+     "nextDue": "۱۴۰۶/۰۲/۱۰",
+     "nextDueCls": "font-mono font-bold text-stone-100",
+     "dueChip": false,
+     "executions": "اجرا شده: ۰ از ۵",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "normal",
+     "icon": "lucide-arrow-up-left",
+     "title": "ناهار محل کار",
+     "chips": [
+      "هزینه"
+     ],
+     "category": "سرفصل: رستوران و فست‌فود",
+     "account": "صندوق",
+     "bankMark": null,
+     "amount": "− ۲۵۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-rose-400",
+     "frequency": "روزانه",
+     "nextDue": "۱۴۰۵/۰۹/۲۱",
+     "nextDueCls": "font-mono font-bold text-stone-100",
+     "dueChip": false,
+     "executions": "اجرا شده: ۴۰ بار",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "normal",
+     "icon": "lucide-arrow-up-left",
+     "title": "قسط قدیمی",
+     "chips": [
+      "هزینه"
+     ],
+     "category": "سرفصل: اقساط",
+     "account": "بانک سامان",
+     "bankMark": "سامان",
+     "amount": "− ۳،۰۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-rose-400",
+     "frequency": "ماهانه",
+     "nextDue": "۱۴۰۵/۱۰/۱۰",
+     "nextDueCls": "font-mono font-bold text-stone-100",
+     "dueChip": false,
+     "executions": "اجرا شده: ۱۲ از ۱۲",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    }
+   ],
+   "empty": null
+  },
+  "income": {
+   "title": "تراکنش‌های دوره‌ای",
+   "add": "تعریف جدید",
+   "tabs": [
+    {
+     "t": "دوره‌ای",
+     "active": true
+    },
+    {
+     "t": "میانبرهای سریع",
+     "active": false
+    }
+   ],
+   "summary": [
+    {
+     "label": "هزینه‌های ماهانه دوره‌ای",
+     "value": "۲۷،۱۰۰،۰۰۰ ریال",
+     "sub": "مجموع تعهدات دوره‌ای در ماه"
+    },
+    {
+     "label": "درآمدهای ماهانه دوره‌ای",
+     "value": "۴۸،۱۶۶،۶۶۹ ریال",
+     "sub": "حقوق و درآمدهای مستمر"
+    }
+   ],
+   "banner": "۳ تراکنش دوره‌ای آماده ثبت یا سررسید شده‌اند.",
+   "filters": [
+    {
+     "t": "همه (۱۲)",
+     "active": false
+    },
+    {
+     "t": "هزینه‌ها (۷)",
+     "active": false
+    },
+    {
+     "t": "درآمدها (۳)",
+     "active": true
+    },
+    {
+     "t": "انتقال‌ها (۲)",
+     "active": false
+    },
+    {
+     "t": "متوقف‌شده (۱)",
+     "active": false
+    }
+   ],
+   "cards": [
+    {
+     "state": "normal",
+     "icon": "lucide-arrow-down-right",
+     "title": "حقوق ماهانه",
+     "chips": [
+      "درآمد"
+     ],
+     "category": "سرفصل: حقوق",
+     "account": "بانک سامان",
+     "bankMark": "سامان",
+     "amount": "+ ۴۵،۰۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-emerald-400",
+     "frequency": "ماهانه (روز ۲۵)",
+     "nextDue": "۱۴۰۵/۰۹/۲۵",
+     "nextDueCls": "font-mono font-bold text-stone-100",
+     "dueChip": false,
+     "executions": "اجرا شده: ۸ بار",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "normal",
+     "icon": "lucide-arrow-down-right",
+     "title": "یارانه",
+     "chips": [
+      "درآمد"
+     ],
+     "category": "سرفصل: یارانه",
+     "account": "بانک ملی",
+     "bankMark": "ملی",
+     "amount": "+ ۷،۰۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-emerald-400",
+     "frequency": "شش ماه یک‌بار",
+     "nextDue": "۱۴۰۵/۱۲/۰۱",
+     "nextDueCls": "font-mono font-bold text-stone-100",
+     "dueChip": false,
+     "executions": "اجرا شده: ۱ بار",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "normal",
+     "icon": "lucide-arrow-down-right",
+     "title": "کمک هزینه",
+     "chips": [
+      "درآمد"
+     ],
+     "category": "سرفصل: درآمد متفرقه",
+     "account": "صندوق",
+     "bankMark": null,
+     "amount": "+ ۱،۰۰۰،۰۰۱ ریال",
+     "amountCls": "text-xs font-black text-emerald-400",
+     "frequency": "دو هفته یک‌بار",
+     "nextDue": "۱۴۰۵/۰۹/۳۰",
+     "nextDueCls": "font-mono font-bold text-stone-100",
+     "dueChip": false,
+     "executions": "اجرا شده: ۵ بار",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    }
+   ],
+   "empty": null
+  },
+  "transfer": {
+   "title": "تراکنش‌های دوره‌ای",
+   "add": "تعریف جدید",
+   "tabs": [
+    {
+     "t": "دوره‌ای",
+     "active": true
+    },
+    {
+     "t": "میانبرهای سریع",
+     "active": false
+    }
+   ],
+   "summary": [
+    {
+     "label": "هزینه‌های ماهانه دوره‌ای",
+     "value": "۲۷،۱۰۰،۰۰۰ ریال",
+     "sub": "مجموع تعهدات دوره‌ای در ماه"
+    },
+    {
+     "label": "درآمدهای ماهانه دوره‌ای",
+     "value": "۴۸،۱۶۶،۶۶۹ ریال",
+     "sub": "حقوق و درآمدهای مستمر"
+    }
+   ],
+   "banner": "۳ تراکنش دوره‌ای آماده ثبت یا سررسید شده‌اند.",
+   "filters": [
+    {
+     "t": "همه (۱۲)",
+     "active": false
+    },
+    {
+     "t": "هزینه‌ها (۷)",
+     "active": false
+    },
+    {
+     "t": "درآمدها (۳)",
+     "active": false
+    },
+    {
+     "t": "انتقال‌ها (۲)",
+     "active": true
+    },
+    {
+     "t": "متوقف‌شده (۱)",
+     "active": false
+    }
+   ],
+   "cards": [
+    {
+     "state": "normal",
+     "icon": "lucide-arrow-left-right",
+     "title": "پس‌انداز ماهانه",
+     "chips": [
+      "انتقال"
+     ],
+     "category": "سرفصل: پس‌انداز",
+     "account": "بانک ملت ← صندوق",
+     "bankMark": null,
+     "amount": "⇄ ۵،۰۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-sky-400",
+     "frequency": "ماهانه (روز ۵)",
+     "nextDue": "۱۴۰۵/۱۰/۰۵",
+     "nextDueCls": "font-mono font-bold text-stone-100",
+     "dueChip": false,
+     "executions": "اجرا شده: ۲ از ۲۴",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    },
+    {
+     "state": "due",
+     "icon": "lucide-arrow-left-right",
+     "title": "انتقال بی‌تاریخ",
+     "chips": [
+      "انتقال"
+     ],
+     "category": "سرفصل: جابجایی",
+     "account": "صندوق ← بانک ملی",
+     "bankMark": null,
+     "amount": "⇄ ۶۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-sky-400",
+     "frequency": "ماهانه",
+     "nextDue": "",
+     "nextDueCls": "font-mono font-bold text-amber-400",
+     "dueChip": true,
+     "executions": "اجرا شده: ۰ بار",
+     "register": true,
+     "toggleIcon": "lucide-pause",
+     "toggleTitle": "توقف موقت"
+    }
+   ],
+   "empty": null
+  },
+  "paused": {
+   "title": "تراکنش‌های دوره‌ای",
+   "add": "تعریف جدید",
+   "tabs": [
+    {
+     "t": "دوره‌ای",
+     "active": true
+    },
+    {
+     "t": "میانبرهای سریع",
+     "active": false
+    }
+   ],
+   "summary": [
+    {
+     "label": "هزینه‌های ماهانه دوره‌ای",
+     "value": "۲۷،۱۰۰،۰۰۰ ریال",
+     "sub": "مجموع تعهدات دوره‌ای در ماه"
+    },
+    {
+     "label": "درآمدهای ماهانه دوره‌ای",
+     "value": "۴۸،۱۶۶،۶۶۹ ریال",
+     "sub": "حقوق و درآمدهای مستمر"
+    }
+   ],
+   "banner": "۳ تراکنش دوره‌ای آماده ثبت یا سررسید شده‌اند.",
+   "filters": [
+    {
+     "t": "همه (۱۲)",
+     "active": false
+    },
+    {
+     "t": "هزینه‌ها (۷)",
+     "active": false
+    },
+    {
+     "t": "درآمدها (۳)",
+     "active": false
+    },
+    {
+     "t": "انتقال‌ها (۲)",
+     "active": false
+    },
+    {
+     "t": "متوقف‌شده (۱)",
+     "active": true
+    }
+   ],
+   "cards": [
+    {
+     "state": "paused",
+     "icon": "lucide-arrow-up-left",
+     "title": "شارژ ساختمان",
+     "chips": [
+      "هزینه",
+      "متوقف شده"
+     ],
+     "category": "سرفصل: شارژ ساختمان و مجتمع",
+     "account": "صندوق",
+     "bankMark": null,
+     "amount": "− ۲،۵۰۰،۰۰۰ ریال",
+     "amountCls": "text-xs font-black text-rose-400",
+     "frequency": "ماهانه (روز ۱۵)",
+     "nextDue": "۱۴۰۵/۰۸/۱۵",
+     "nextDueCls": "font-mono font-bold text-amber-400",
+     "dueChip": false,
+     "executions": "اجرا شده: ۶ بار",
+     "register": false,
+     "toggleIcon": "lucide-play",
+     "toggleTitle": "فعال‌سازی مجدد"
+    }
+   ],
+   "empty": null
+  }
+ },
+ "shortcutsView": {
+  "title": "مدیریت میانبرها",
+  "subtitle": "شخصی‌سازی دکمه‌های سریع داشبورد",
+  "add": "میانبر جدید",
+  "info": "با کلیک روی هر میانبر در صفحه اصلی، فرم ثبت تراکنش با اطلاعات از پیش تعیین‌شده باز می‌شود و ثبت نهایی فقط پس از بازبینی شما صورت می‌گیرد.",
+  "rows": [
+   {
+    "enabled": true,
+    "icon": "lucide-trending-down",
+    "iconCls": "w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-rose-500/15 text-rose-400 border border-rose-500/25",
+    "name": "خرید نان",
+    "badge": "هزینه",
+    "sub": "۱۵۰،۰۰۰ ریال · سرفصل: نان و لبنیات · حساب: بانک ملت",
+    "toggleTitle": "فعال در داشبورد",
+    "upDisabled": true,
+    "downDisabled": false,
+    "upTitle": "حرکت به بالا"
+   },
+   {
+    "enabled": true,
+    "icon": "lucide-trending-up",
+    "iconCls": "w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-emerald-500/15 text-emerald-400 border border-emerald-500/25",
+    "name": "حقوق",
+    "badge": "درآمد",
+    "sub": "۴۵،۰۰۰،۰۰۰ ریال · سرفصل: حقوق · حساب: بانک سامان",
+    "toggleTitle": "فعال در داشبورد",
+    "upDisabled": false,
+    "downDisabled": false,
+    "upTitle": "حرکت به بالا"
+   },
+   {
+    "enabled": false,
+    "icon": "lucide-trending-down",
+    "iconCls": "w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-rose-500/15 text-rose-400 border border-rose-500/25",
+    "name": "بنزین",
+    "badge": "هزینه",
+    "sub": "مبلغ متغیر · سرفصل: بنزین و سوخت · حساب: صندوق",
+    "toggleTitle": "غیرفعال",
+    "upDisabled": false,
+    "downDisabled": false,
+    "upTitle": "حرکت به بالا"
+   },
+   {
+    "enabled": true,
+    "icon": "lucide-trending-down",
+    "iconCls": "w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-rose-500/15 text-rose-400 border border-rose-500/25",
+    "name": "انتقال به پس‌انداز",
+    "badge": "هزینه",
+    "sub": "۵،۰۰۰،۰۰۰ ریال · سرفصل: صندوق · حساب: بانک ملت",
+    "toggleTitle": "فعال در داشبورد",
+    "upDisabled": false,
+    "downDisabled": false,
+    "upTitle": "حرکت به بالا"
+   },
+   {
+    "enabled": true,
+    "icon": "lucide-trending-down",
+    "iconCls": "w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-rose-500/15 text-rose-400 border border-rose-500/25",
+    "name": "میانبر بی‌نوع با عنوان خیلی بلند برای آزمون کوتاه‌سازی متن",
+    "badge": "هزینه",
+    "sub": "۲۰۰،۰۰۰ ریال",
+    "toggleTitle": "فعال در داشبورد",
+    "upDisabled": false,
+    "downDisabled": false,
+    "upTitle": "حرکت به بالا"
+   },
+   {
+    "enabled": false,
+    "icon": "lucide-trending-down",
+    "iconCls": "w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-rose-500/15 text-rose-400 border border-rose-500/25",
+    "name": "پرداخت منفی",
+    "badge": "هزینه",
+    "sub": " ریال · سرفصل: متفرقه",
+    "toggleTitle": "غیرفعال",
+    "upDisabled": false,
+    "downDisabled": true,
+    "upTitle": "حرکت به بالا"
+   }
+  ],
+  "empty": null
+ },
+ "recurringEmpty": {
+  "title": "تراکنش‌های دوره‌ای",
+  "add": "تعریف جدید",
+  "tabs": [
+   {
+    "t": "دوره‌ای",
+    "active": true
+   },
+   {
+    "t": "میانبرهای سریع",
+    "active": false
+   }
+  ],
+  "summary": [
+   {
+    "label": "هزینه‌های ماهانه دوره‌ای",
+    "value": "۰ تومان",
+    "sub": "مجموع تعهدات دوره‌ای در ماه"
+   },
+   {
+    "label": "درآمدهای ماهانه دوره‌ای",
+    "value": "۰ تومان",
+    "sub": "حقوق و درآمدهای مستمر"
+   }
+  ],
+  "banner": null,
+  "filters": [
+   {
+    "t": "همه (۰)",
+    "active": true
+   },
+   {
+    "t": "هزینه‌ها (۰)",
+    "active": false
+   },
+   {
+    "t": "درآمدها (۰)",
+    "active": false
+   },
+   {
+    "t": "انتقال‌ها (۰)",
+    "active": false
+   },
+   {
+    "t": "متوقف‌شده (۰)",
+    "active": false
+   }
+  ],
+  "cards": [],
+  "empty": [
+   "هیچ تراکنش دوره‌ای در این فیلتر یافت نشد",
+   "می‌توانید برای اجاره، حقوق، شارژ و اشتراک‌ها تراکنش زمان‌بندی‌شده بسازید.",
+   "تعریف اولین تراکنش دوره‌ای"
+  ]
+ },
+ "shortcutsEmpty": {
+  "title": "مدیریت میانبرها",
+  "subtitle": "شخصی‌سازی دکمه‌های سریع داشبورد",
+  "add": "میانبر جدید",
+  "info": "با کلیک روی هر میانبر در صفحه اصلی، فرم ثبت تراکنش با اطلاعات از پیش تعیین‌شده باز می‌شود و ثبت نهایی فقط پس از بازبینی شما صورت می‌گیرد.",
+  "rows": [],
+  "empty": [
+   "میانبری تعریف نشده است",
+   "برای ایجاد دسترسی سریع به تراکنش‌های تکراری، میانبر جدید بسازید."
+  ]
+ },
+ "recurringToman": {
+  "title": "تراکنش‌های دوره‌ای",
+  "add": "تعریف جدید",
+  "tabs": [
+   {
+    "t": "دوره‌ای",
+    "active": true
+   },
+   {
+    "t": "میانبرهای سریع",
+    "active": false
+   }
+  ],
+  "summary": [
+   {
+    "label": "هزینه‌های ماهانه دوره‌ای",
+    "value": "۱۵،۰۰۰،۰۰۰ تومان",
+    "sub": "مجموع تعهدات دوره‌ای در ماه"
+   },
+   {
+    "label": "درآمدهای ماهانه دوره‌ای",
+    "value": "۴۵،۰۰۰،۰۰۰ تومان",
+    "sub": "حقوق و درآمدهای مستمر"
+   }
+  ],
+  "banner": "۱ تراکنش دوره‌ای آماده ثبت یا سررسید شده‌اند.",
+  "filters": [
+   {
+    "t": "همه (۲)",
+    "active": true
+   },
+   {
+    "t": "هزینه‌ها (۱)",
+    "active": false
+   },
+   {
+    "t": "درآمدها (۱)",
+    "active": false
+   },
+   {
+    "t": "انتقال‌ها (۰)",
+    "active": false
+   },
+   {
+    "t": "متوقف‌شده (۰)",
+    "active": false
+   }
+  ],
+  "cards": [
+   {
+    "state": "due",
+    "icon": "lucide-arrow-up-left",
+    "title": "اجاره خانه",
+    "chips": [
+     "هزینه"
+    ],
+    "category": "سرفصل: اجاره خانه",
+    "account": "بانک ملت",
+    "bankMark": "ملت",
+    "amount": "− ۱۵،۰۰۰،۰۰۰ تومان",
+    "amountCls": "text-xs font-black text-rose-400",
+    "frequency": "ماهانه (روز ۱)",
+    "nextDue": "۱۴۰۵/۰۹/۰۱",
+    "nextDueCls": "font-mono font-bold text-amber-400",
+    "dueChip": true,
+    "executions": "اجرا شده: ۳ از ۱۲",
+    "register": true,
+    "toggleIcon": "lucide-pause",
+    "toggleTitle": "توقف موقت"
+   },
+   {
+    "state": "normal",
+    "icon": "lucide-arrow-down-right",
+    "title": "حقوق ماهانه",
+    "chips": [
+     "درآمد"
+    ],
+    "category": "سرفصل: حقوق",
+    "account": "بانک سامان",
+    "bankMark": "سامان",
+    "amount": "+ ۴۵،۰۰۰،۰۰۰ تومان",
+    "amountCls": "text-xs font-black text-emerald-400",
+    "frequency": "ماهانه (روز ۲۵)",
+    "nextDue": "۱۴۰۵/۰۹/۲۵",
+    "nextDueCls": "font-mono font-bold text-stone-100",
+    "dueChip": false,
+    "executions": "اجرا شده: ۸ بار",
+    "register": true,
+    "toggleIcon": "lucide-pause",
+    "toggleTitle": "توقف موقت"
+   }
+  ],
+  "empty": null
+ },
+ "shortcutsToman": {
+  "title": "مدیریت میانبرها",
+  "subtitle": "شخصی‌سازی دکمه‌های سریع داشبورد",
+  "add": "میانبر جدید",
+  "info": "با کلیک روی هر میانبر در صفحه اصلی، فرم ثبت تراکنش با اطلاعات از پیش تعیین‌شده باز می‌شود و ثبت نهایی فقط پس از بازبینی شما صورت می‌گیرد.",
+  "rows": [
+   {
+    "enabled": true,
+    "icon": "lucide-trending-down",
+    "iconCls": "w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-rose-500/15 text-rose-400 border border-rose-500/25",
+    "name": "خرید نان",
+    "badge": "هزینه",
+    "sub": "۱۵۰،۰۰۰ تومان · سرفصل: نان و لبنیات · حساب: بانک ملت",
+    "toggleTitle": "فعال در داشبورد",
+    "upDisabled": true,
+    "downDisabled": false,
+    "upTitle": "حرکت به بالا"
+   },
+   {
+    "enabled": true,
+    "icon": "lucide-trending-up",
+    "iconCls": "w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-emerald-500/15 text-emerald-400 border border-emerald-500/25",
+    "name": "حقوق",
+    "badge": "درآمد",
+    "sub": "۴۵،۰۰۰،۰۰۰ تومان · سرفصل: حقوق · حساب: بانک سامان",
+    "toggleTitle": "فعال در داشبورد",
+    "upDisabled": false,
+    "downDisabled": true,
+    "upTitle": "حرکت به بالا"
+   }
+  ],
+  "empty": null
+ },
+ "quirks": {
+  "noAmount": {
+   "rules": [
+    {
+     "id": 801,
+     "title": "بی‌مبلغ",
+     "type": "expense",
+     "category": "متفرقه",
+     "fromAccount": "صندوق",
+     "frequency": "monthly",
+     "nextDueDate": "1405/10/01",
+     "totalExecutions": 0,
+     "status": "active"
+    },
+    {
+     "id": 802,
+     "title": "اجاره",
+     "type": "expense",
+     "amount": 1000000,
+     "category": "اجاره خانه",
+     "fromAccount": "صندوق",
+     "frequency": "monthly",
+     "nextDueDate": "1405/10/01",
+     "totalExecutions": 0,
+     "status": "active"
+    },
+    {
+     "id": 803,
+     "title": "انتقال ناقص",
+     "type": "transfer",
+     "amount": 500000,
+     "category": "جابجایی",
+     "frequency": "monthly",
+     "nextDueDate": "1405/10/01",
+     "totalExecutions": 0,
+     "status": "active"
+    }
+   ],
+   "summary": [
+    "۰ ریال",
+    "۰ ریال"
+   ],
+   "accounts": [
+    "صندوق",
+    "صندوق",
+    "undefined ← undefined"
+   ]
+  },
+  "unknownType": {
+   "rules": [
+    {
+     "id": 901,
+     "title": "نوع ناشناخته",
+     "type": "saving",
+     "amount": 100,
+     "frequency": "monthly",
+     "nextDueDate": "1405/10/01",
+     "totalExecutions": 0,
+     "status": "active"
+    }
+   ],
+   "errors": [
+    "Cannot read properties of undefined (reading 'badgeColor')"
+   ],
+   "h1": null,
+   "text": ""
+  }
+ }
+}
