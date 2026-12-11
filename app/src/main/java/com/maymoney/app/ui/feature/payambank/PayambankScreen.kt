@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -450,10 +452,13 @@ private fun RawText(text: String, p: PayambankPalette) {
         Column(Modifier.fillMaxWidth()) {
             Box(
                 (if (fits) Modifier.widthIn(max = boxMax) else Modifier.fillMaxWidth()).box(p.RawBg, p.Border, 15.dp).padding(horizontal = 11.25.dp, vertical = 11.25.dp)
-                    .padding(1.dp),
+                    .padding(1.dp).clipToBounds(),
             ) {
+                // در WebView (`dir=rtl`، `nowrap` + `overflow: hidden`) آغاز متن در سمت راست می‌ماند و انتهای آن از چپ بریده
+                // می‌شود؛ متنِ پهن‌تر از کادر از سمت Start (راست) چیده می‌شود تا همان بخش دیده شود.
                 Text(
                     text = if (fits) text else oneLine,
+                    modifier = if (fits) Modifier else Modifier.wrapContentWidth(Alignment.Start, unbounded = true),
                     maxLines = if (fits) Int.MAX_VALUE else 1,
                     softWrap = fits,
                     overflow = TextOverflow.Clip,
