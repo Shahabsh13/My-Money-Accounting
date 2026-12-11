@@ -49,6 +49,8 @@ class RecurringViewModelTest {
         assertEquals(6, rows.size)
         assertEquals("۱۵۰،۰۰۰ ریال · سرفصل: نان و لبنیات · حساب: بانک ملت", rows[0].subtitle)
         assertEquals(ShortcutRowKind.TRANSFER, rows[3].kind) // اصلاح ۸
+        assertEquals(ShortcutRowKind.OTHER, rows[4].kind) // میانبر بی‌نوع: «میانبر» کهربایی مثل خانه (تصمیم صاحب پروژه)
+        assertEquals("میانبر", rows[4].badge)
         assertEquals("مبلغ متغیر · سرفصل: متفرقه", rows[5].subtitle) // اصلاح ۹
         assertFalse(rows[2].enabled)
         f.vm.open(RecurringTab.RECURRING)

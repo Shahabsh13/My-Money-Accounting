@@ -538,6 +538,7 @@ private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, onUnwired: (R
         ShortcutRowKind.INCOME -> p.ShortcutIncome
         ShortcutRowKind.TRANSFER -> p.ShortcutTransfer
         ShortcutRowKind.EXPENSE -> p.ShortcutExpense
+        ShortcutRowKind.OTHER -> p.ShortcutOther
     }
     // چیدمان flex ردیف `P9`: ستون متن (`grow min-w-0`) و کلید (`w-10`، ۳۷٫۵px) هر دو کوچک‌شدنی‌اند؛ وقتی متن جا نمی‌شود کلید
     // به نسبت پهنا تا کف محتوایش (۲۴٫۵px) جمع می‌شود (در مرجع، ردیف‌های با زیرنویس بلند)، وگرنه ۳۷٫۵px می‌ماند.
@@ -550,6 +551,7 @@ private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, onUnwired: (R
                     ShortcutRowKind.INCOME -> Lucide.TrendingUp
                     ShortcutRowKind.TRANSFER -> Lucide.ArrowLeftRight
                     ShortcutRowKind.EXPENSE -> Lucide.TrendingDown
+                    ShortcutRowKind.OTHER -> Lucide.Zap
                 }
                 LucideIcon(icon, 16.dp, k.icon)
             }

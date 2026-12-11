@@ -164,6 +164,12 @@ class RecurringPageRulesTest {
                 // اصلاح ۸: WebView میانبر انتقال را «هزینه» با آیکون رز `TrendingDown` نشان می‌دهد؛ Native «انتقال».
                 assertEquals("هزینه", r.s("badge")); assertEquals("lucide-trending-down", r.s("icon"))
                 assertEquals(ShortcutRowKind.TRANSFER, row.kind); assertEquals("انتقال", row.badge)
+            } else if (raw.type == null) {
+                // تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰): WebView `P9` میانبر بی‌نوع را «هزینه» با آیکون رز نشان می‌دهد (مستند)؛ Native
+                // مثل ویجت خانه «میانبر» کهربایی.
+                assertEquals("هزینه", r.s("badge")); assertEquals("lucide-trending-down", r.s("icon"))
+                assertTrue(r.s("iconCls").contains("rose"))
+                assertEquals(ShortcutRowKind.OTHER, row.kind); assertEquals("میانبر", row.badge)
             } else {
                 assertEquals(r.s("badge"), row.badge)
                 assertEquals(if (row.kind == ShortcutRowKind.INCOME) "lucide-trending-up" else "lucide-trending-down", r.s("icon"))
@@ -186,6 +192,23 @@ class RecurringPageRulesTest {
         checkShortcuts(fixture["shortcutsView"]!!.jsonObject, seedShortcuts, "rial")
         checkShortcuts(fixture["shortcutsEmpty"]!!.jsonObject, emptyList(), "toman")
         checkShortcuts(fixture["shortcutsToman"]!!.jsonObject, seedShortcuts.take(2), "toman")
+    }
+
+    /**
+     * تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰): میانبر بی‌نوع یا با نوع ناشناخته در صفحهٔ میانبرها همان «میانبر» کهربایی ویجت خانه است
+     * (`HomeFormatter.shortcuts`: `else -> Other`)، نه «هزینه» WebView `P9`؛ `expense` صریح همچنان «هزینه».
+     */
+    @Test fun untypedShortcutIsAmberShortcutLikeHome() {
+        fun rec(type: String?) = ShortcutRecord(0, "k", "میانبر", type, "1000", null, null, true)
+        val rows = ShortcutPageRules.view(listOf(rec(null), rec(""), rec("legacy"), rec("expense")), "ریال").rows
+        assertEquals(
+            listOf(ShortcutRowKind.OTHER, ShortcutRowKind.OTHER, ShortcutRowKind.OTHER, ShortcutRowKind.EXPENSE),
+            rows.map { it.kind },
+        )
+        assertEquals(listOf("میانبر", "میانبر", "میانبر", "هزینه"), rows.map { it.badge })
+        val untyped = ShortcutPageRules.view(seedShortcuts, "ریال").rows.single { seedShortcuts.first { s -> s.key == it.key }.type == null }
+        assertEquals(ShortcutRowKind.OTHER, untyped.kind)
+        assertEquals("۲۰۰،۰۰۰ ریال", untyped.subtitle)
     }
 
     @Test fun tabsMatchWebViewReference() {

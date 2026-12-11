@@ -14,6 +14,10 @@ import com.maymoney.app.domain.usecase.payambank.BankSmsPageRules
  * اصلاح‌های Native اشکال‌های WebView (ممیزی بند ۳): (۸) میانبر انتقال در WebView «هزینه» با رنگ رز است (در حالی که خانه و فرم
  * آن را انتقال می‌دانند)؛ Native «انتقال» آبی. (۹) مبلغی که `Ot` خالی می‌کند (منفی یا بی‌رقم) در WebView فقط « ریال» می‌شود؛
  * Native «مبلغ متغیر» (همان معنای `Vq` که مبلغ خالی را متغیر می‌گیرد).
+ *
+ * تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰): میانبر بی‌نوع (دادهٔ قدیمی) یا با نوع ناشناخته در WebView `P9` «هزینه» است ولی ویجت خانه
+ * (`HomeFormatter.shortcuts`) آن را «میانبر» کهربایی با `Zap` نشان می‌دهد و لمسش انتخاب نوع می‌خواهد؛ رفتار خانه همه‌جا معیار
+ * است، پس این‌جا هم [ShortcutRowKind.OTHER] با نشان «میانبر».
  */
 object ShortcutPageRules {
     /** [currencyLabel] «ریال»/«تومان» (`Kr`) و [separator] جداکنندهٔ `uk()`. */
@@ -23,7 +27,8 @@ object ShortcutPageRules {
                 val kind = when (s.type) {
                     "income" -> ShortcutRowKind.INCOME
                     "transfer" -> ShortcutRowKind.TRANSFER
-                    else -> ShortcutRowKind.EXPENSE
+                    "expense" -> ShortcutRowKind.EXPENSE
+                    else -> ShortcutRowKind.OTHER
                 }
                 ShortcutRow(
                     key = s.key,
@@ -33,6 +38,7 @@ object ShortcutPageRules {
                         ShortcutRowKind.INCOME -> "درآمد"
                         ShortcutRowKind.TRANSFER -> "انتقال"
                         ShortcutRowKind.EXPENSE -> "هزینه"
+                        ShortcutRowKind.OTHER -> "میانبر"
                     },
                     subtitle = subtitle(s, currencyLabel, separator),
                     enabled = s.enabled,

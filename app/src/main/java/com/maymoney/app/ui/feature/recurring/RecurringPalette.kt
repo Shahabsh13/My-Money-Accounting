@@ -6,7 +6,8 @@ import androidx.compose.ui.graphics.Color
  * رنگ‌های صفحهٔ دوتایی «دوره‌ای و میانبرهای سریع» (بند ۳) در دو تم، از computed style تیره/روشن DOM WebView (`Aq`/`P9`،
  * Chromium ۳۹۳px، مرجع `work/ref-item3/c-*.txt`؛ oklch/oklab تیلویند به sRGB). [Kind] رنگ‌های یک نوع (هزینه/درآمد/انتقال/
  * ناشناخته) و [Filter] رنگ دکمهٔ فیلتر فعال. رنگ‌های «انتقال» و «ناشناخته»ِ ردیف میانبر و کارت ناشناخته در WebView وجود ندارند
- * (اصلاح‌های ۱ و ۸) و از همان رنگ‌های کارت انتقال و نشان «متوقف شده» گرفته شده‌اند.
+ * (اصلاح‌های ۱ و ۸) و از همان رنگ‌های کارت انتقال و نشان «متوقف شده» گرفته شده‌اند؛ «میانبر» کهربایی ردیف بی‌نوع (تصمیم
+ * صاحب پروژه) از کهربایی‌های همین صفحه.
  */
 class RecurringPalette(
     val Page: Color,
@@ -95,6 +96,7 @@ class RecurringPalette(
     val ShortcutExpense: Kind,
     val ShortcutIncome: Kind,
     val ShortcutTransfer: Kind,
+    val ShortcutOther: Kind,
 ) {
     /** جعبهٔ آیکون (زمینه/حاشیه/آیکون)، نشان (زمینه/متن) و رنگ مبلغ یک نوع. */
     class Kind(val boxBg: Color, val boxBorder: Color, val icon: Color, val badgeBg: Color, val badgeText: Color, val amount: Color)
@@ -139,6 +141,8 @@ class RecurringPalette(
             ShortcutExpense = Kind(c(0x26FF2056), c(0x40FF2056), c(0xFFFF637E), c(0x33FF2056), c(0xFFFFA1AD), c(0xFFFF637E)),
             ShortcutIncome = Kind(c(0x2600BC7D), c(0x4000BC7D), c(0xFF00D492), c(0x3300BC7D), c(0xFF5EE9B5), c(0xFF00D492)),
             ShortcutTransfer = Kind(c(0x2600A6F4), c(0x4000A6F4), c(0xFF00BCFF), c(0x3300A6F4), c(0xFF74D4FF), c(0xFF00BCFF)),
+            // میانبر بی‌نوع (تصمیم صاحب پروژه): همان کهربایی ردیف‌ها با `amber-500/15`، `amber-500/25`، `amber-400`، `amber-500/20`، `amber-300`.
+            ShortcutOther = Kind(c(0x26FE9A00), c(0x40FE9A00), c(0xFFFFB900), c(0x33FE9A00), c(0xFFFFD230), c(0xFFFFB900)),
         )
 
         val Light = RecurringPalette(
@@ -175,6 +179,8 @@ class RecurringPalette(
             ShortcutExpense = Kind(c(0xFFF7E8E9), c(0xFFE2B4BA), c(0xFFB23A4B), c(0xFFF7E8E9), c(0xFF813041), c(0xFFB23A4B)),
             ShortcutIncome = Kind(c(0xFFE3F1EB), c(0xFF9BCFBA), c(0xFF167257), c(0xFFE3F1EB), c(0xFF14574A), c(0xFF167257)),
             ShortcutTransfer = Kind(c(0xFFE8F1F6), c(0xFFB6CCD9), c(0xFF2E6786), c(0xFFE8F1F6), c(0xFF26536F), c(0xFF2E6786)),
+            // کهربایی تم روشن (`pg`) مثل بنر و نشان «سررسید شده» همین صفحه.
+            ShortcutOther = Kind(c(0xFFF5EFE0), c(0xFFD9C28C), c(0xFF986F14), c(0xFFF5EFE0), c(0xFF614C1D), c(0xFF986F14)),
         )
 
         /** قاعدهٔ `pg`: فقط `light` روشن است. */

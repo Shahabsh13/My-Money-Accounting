@@ -113,6 +113,8 @@ class RecurringScreenScreenshotTest {
         compose.onNodeWithText("مدیریت میانبرها").assertExists()
         compose.onNodeWithText("۱۵۰،۰۰۰ ریال · سرفصل: نان و لبنیات · حساب: بانک ملت").assertExists()
         compose.onNodeWithText("انتقال").assertExists()
+        // میانبر بی‌نوع: نشان «میانبر» کهربایی مثل ویجت خانه (تصمیم صاحب پروژه)، نه «هزینه».
+        compose.onNodeWithText("میانبر").assertExists()
         capture("shortcuts-dark.png")
         compose.onNodeWithText("میانبر جدید").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("دوره‌ای").performSemanticsAction(SemanticsActions.OnClick)
