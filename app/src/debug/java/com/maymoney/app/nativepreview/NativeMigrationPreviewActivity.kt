@@ -51,6 +51,8 @@ import com.maymoney.app.ui.feature.budgets.BudgetsScreen
 import com.maymoney.app.ui.feature.budgets.BudgetsViewModel
 import com.maymoney.app.ui.feature.payambank.PayambankScreen
 import com.maymoney.app.ui.feature.payambank.PayambankViewModel
+import com.maymoney.app.ui.feature.projects.ProjectFamilyScreen
+import com.maymoney.app.ui.feature.projects.ProjectFamilyViewModel
 import com.maymoney.app.ui.feature.recurring.RecurringScreen
 import com.maymoney.app.ui.feature.recurring.RecurringTab
 import com.maymoney.app.ui.feature.recurring.RecurringViewModel
@@ -171,6 +173,13 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     today = { PersianToday.current().toStorageString() },
                 )
             }
+            // بند ۴: «مدیریت پروژه و خانواده» (فقط-خواندنی؛ زبانه فقط در حافظه).
+            initializer {
+                ProjectFamilyViewModel(
+                    getPage = container.getProjectFamilyPage,
+                    storedValues = container.storedValueRepository,
+                )
+            }
             // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
             initializer {
                 TransactionsViewModel(
@@ -193,6 +202,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val budgetsViewModel = provider[BudgetsViewModel::class.java]
         val payambankViewModel = provider[PayambankViewModel::class.java]
         val recurringViewModel = provider[RecurringViewModel::class.java]
+        val projectFamilyViewModel = provider[ProjectFamilyViewModel::class.java]
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             var screen by remember { mutableStateOf(SCREEN_MENU) }
@@ -236,6 +246,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 recurringViewModel.open(tab)
                 recurringReturn = from
                 screen = SCREEN_RECURRING
+            }
+            val openProjectFamily = {
+                projectFamilyViewModel.open()
+                screen = SCREEN_PROJECT_FAMILY
             }
             val openAccounts = { from: Int ->
                 accountsViewModel.open()
@@ -351,6 +365,16 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onTab = recurringViewModel::selectTab,
                     onFilter = recurringViewModel::selectFilter,
                 )
+            } else if (screen == SCREEN_PROJECT_FAMILY) {
+                val projectFamilyState by projectFamilyViewModel.state.collectAsState()
+                // بند ۴: مثل WebView (صفحهٔ تمام‌صفحهٔ 077 روی «بیشتر») نوار پایین ندارد؛ «‹» و Back سیستم (073) به «بیشتر»
+                // برمی‌گردند. «افزودن …»، «ویرایش» و «حذف» وصل‌نشده‌اند (فهرست در ممیزی بند ۴-۲).
+                BackHandler { openMore() }
+                ProjectFamilyScreen(
+                    state = projectFamilyState,
+                    onBack = openMore,
+                    onTab = projectFamilyViewModel::selectTab,
+                )
             } else if (screen == SCREEN_REPORTS) {
                 val reportsState by reportsViewModel.state.collectAsState()
                 BackHandler { openHome() }
@@ -395,6 +419,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                             "payambank" -> openPayambank()
                             // بند ۳: «دوره‌ای و میانبرهای سریع» صفحهٔ بومی فقط-خواندنی را روی زبانهٔ «دوره‌ای» باز می‌کند.
                             "recurring" -> openRecurring(RecurringTab.RECURRING, SCREEN_MORE)
+                            // بند ۴: «پروژه‌ها و اعضای خانواده» (کارت 077) صفحهٔ بومی فقط-خواندنی را روی «پروژه‌ها» باز می‌کند.
+                            "projects" -> openProjectFamily()
                             else -> Unit
                         }
                     },
@@ -487,6 +513,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         const val SCREEN_BUDGETS = 9
         const val SCREEN_PAYAMBANK = 10
         const val SCREEN_RECURRING = 11
+        const val SCREEN_PROJECT_FAMILY = 12
     }
 }
 
