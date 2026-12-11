@@ -40,8 +40,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -166,10 +168,12 @@ private fun Tabs(state: PayambankUiState, p: PayambankPalette, onUnwired: (Payam
     ) {
         val pending = state.pendingText.isNotEmpty()
         // در WebView آیکون‌ها در flex فشرده می‌شوند (عرض ۱۰٫۹/۱۳٫۶/۱۰٫۷/۱۵px)؛ همان اندازه‌ها.
-        // عرض متن‌ها هم همان عرض WebView است (۵۴٫۴/۶۸٫۲، ۷۱٫۱، ۶۶٫۸px) تا مثل آن دوخطی شوند.
-        Tab(Lucide.FileText, if (pending) 10.9.dp else 13.6.dp, if (pending) 54.4.dp else 68.2.dp, "صندوق پیامک‌ها", true, p, if (pending) state.pendingText else null) {}
-        Tab(Lucide.Sparkles, 10.7.dp, 71.1.dp, "پردازش و تست پیامک", false, p, null) { onUnwired(PayambankUnwiredAction.TAB_ANALYZER) }
-        Tab(Lucide.CircleQuestionMark, 15.dp, 66.8.dp, "الگوهای پیامک", false, p, null) { onUnwired(PayambankUnwiredAction.TAB_PATTERNS) }
+        // عرض متن‌ها هم همان عرض WebView است (۵۴٫۴/۶۸٫۲، ۷۱٫۱، ۶۶٫۸px). هر سه برچسب در Chromium دوخطی می‌شوند؛
+        // «الگوهای پیامک» (۶۷٫۱px) فقط ۰٫۳px از جا بیشتر است و با متریک Robolectric/دستگاه یک‌خطی می‌ماند، پس شکستن خط
+        // صریح و همان نقطهٔ شکست WebView است (۵l-2). متن معنایی همان برچسب یک‌خطی می‌ماند.
+        Tab(Lucide.FileText, if (pending) 10.9.dp else 13.6.dp, if (pending) 54.4.dp else 68.2.dp, "صندوق پیامک‌ها", "صندوق\nپیامک‌ها", true, p, if (pending) state.pendingText else null) {}
+        Tab(Lucide.Sparkles, 10.7.dp, 71.1.dp, "پردازش و تست پیامک", "پردازش و تست\nپیامک", false, p, null) { onUnwired(PayambankUnwiredAction.TAB_ANALYZER) }
+        Tab(Lucide.CircleQuestionMark, 15.dp, 66.8.dp, "الگوهای پیامک", "الگوهای\nپیامک", false, p, null) { onUnwired(PayambankUnwiredAction.TAB_PATTERNS) }
     }
 }
 
@@ -179,6 +183,7 @@ private fun androidx.compose.foundation.layout.RowScope.Tab(
     iconSize: Dp,
     textWidth: Dp,
     label: String,
+    lines: String,
     active: Boolean,
     p: PayambankPalette,
     badge: String?,
@@ -194,8 +199,8 @@ private fun androidx.compose.foundation.layout.RowScope.Tab(
         LucideIcon(icon, iconSize, if (active) Color.White else p.TabIdleText)
         Spacer(Modifier.width(5.625.dp))
         Text(
-            text = label,
-            modifier = Modifier.widthIn(max = textWidth),
+            text = lines,
+            modifier = Modifier.widthIn(max = textWidth).clearAndSetSemantics { text = AnnotatedString(label) },
             maxLines = 2,
             style = TextStyle(
                 fontFamily = Vazirmatn, fontWeight = FontWeight.Bold, fontSize = 11.25.sp, lineHeight = 15.sp, color = fg,
@@ -395,6 +400,13 @@ private fun ToggleButton(label: String, active: Boolean, tone: PayambankPalette.
     }
 }
 
+/**
+ * قلم `font-mono` در WebView با `data-font=vazirmatn`: `--font-mono: "Vazirmatn", …` همراه `font-feature-settings: "tnum" 1`
+ * (رقم‌های هم‌پهنا). اسکریپت 240 عرض را با همین قلم می‌سنجد؛ پس Native هم با همین می‌سنجد و رسم می‌کند (۵l-2).
+ */
+private fun rawStyle(size: Float, color: Color) =
+    numberStyle(size, size * 1.625f, color, FontWeight.Normal).copy(fontFeatureSettings = "tnum")
+
 private fun numberStyle(size: Float, lineHeight: Float, color: Color, weight: FontWeight) = TextStyle(
     fontFamily = Vazirmatn, fontWeight = weight, fontSize = size.sp, lineHeight = lineHeight.sp, color = color,
     textDirection = TextDirection.Rtl,
@@ -402,7 +414,7 @@ private fun numberStyle(size: Float, lineHeight: Float, color: Color, weight: Fo
 )
 
 /**
- * متن خام پیامک: کادر به اندازهٔ متن (حداکثر عرض کارت). مثل اسکریپت 240 (`font-mono` با رقم)، اگر متن یک‌خطی جا نشود
+ * متن خام پیامک: کادر به اندازهٔ متن (حداکثر عرض کارت). مثل اسکریپت 240 (`font-mono` = وزیرمتن + tnum، با رقم)، اگر متن یک‌خطی جا نشود
  * در یک خط با قلم کوچک‌شده (`11.25 × جا / عرض × 0.97`، سپس گام ۰٫۵ تا کف ۷px) و بریده نمایش داده می‌شود؛ وگرنه همان
  * `whitespace-pre-wrap` با خط‌های اصلی.
  */
@@ -415,10 +427,10 @@ private fun RawText(text: String, p: PayambankPalette) {
         val maxPx = with(density) { boxMax.toPx() }
         val padPx = with(density) { 22.5.dp.toPx() }
         val oneLine = text.replace(Regex("\\s+"), " ").trim()
-        // اندازه‌گیری با قلم تک‌فاصله، مثل `font-mono` (238) که اسکریپت 240 با آن عرض را می‌سنجد.
+        // اندازه‌گیری با همان قلم `font-mono` که اسکریپت 240 با آن عرض را می‌سنجد (وزیرمتن + tnum).
         fun width(size: Float): Float = measurer.measure(
             oneLine,
-            numberStyle(size, size * 1.625f, p.RawText, FontWeight.Normal).copy(fontFamily = FontFamily.Monospace),
+            rawStyle(size, p.RawText),
             softWrap = false,
             maxLines = 1,
         ).size.width.toFloat()
@@ -445,7 +457,7 @@ private fun RawText(text: String, p: PayambankPalette) {
                     maxLines = if (fits) Int.MAX_VALUE else 1,
                     softWrap = fits,
                     overflow = TextOverflow.Clip,
-                    style = numberStyle(size, size * 1.625f, p.RawText, FontWeight.Normal),
+                    style = rawStyle(size, p.RawText),
                 )
             }
             // شکاف خط پایه‌ای که WebView زیر کادر inline-block کوچک‌شده می‌گذارد (۴۴٫۴ در برابر ۳۵٫۹).
