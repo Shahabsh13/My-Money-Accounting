@@ -42,6 +42,8 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.SpanStyle
@@ -479,11 +481,11 @@ private fun RecurringEmpty(p: RecurringPalette, onAdd: () -> Unit) {
             LucideIcon(Lucide.Repeat2, 24.dp, p.EmptyIcon)
         }
         Spacer(Modifier.height(11.25.dp))
-        T("هیچ تراکنش دوره‌ای در این فیلتر یافت نشد", 11.25f, p.EmptyTitle, FontWeight.Bold, lineHeight = 15f, align = TextAlign.Center)
+        T("هیچ تراکنش دوره‌ای در این فیلتر یافت نشد", 11.25f, p.EmptyTitle, FontWeight.Bold, lineHeight = 15f, align = TextAlign.Center, modifier = Modifier.height(15.dp))
         Spacer(Modifier.height(11.25.dp))
         T(
             "می‌توانید برای اجاره، حقوق، شارژ و اشتراک‌ها تراکنش زمان‌بندی‌شده بسازید.", 11f, p.EmptyBody, lineHeight = 16.5f,
-            maxLines = 3, align = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
+            maxLines = 2, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().height(33.dp),
         )
         Spacer(Modifier.height(11.25.dp))
         Row(
@@ -521,11 +523,11 @@ private fun ShortcutsEmpty(p: RecurringPalette) {
     ) {
         LucideIcon(Lucide.Zap, 32.dp, p.Grip)
         Spacer(Modifier.height(11.25.dp))
-        T("میانبری تعریف نشده است", 11.25f, p.EmptyTitle, FontWeight.Bold, lineHeight = 15f, align = TextAlign.Center)
+        T("میانبری تعریف نشده است", 11.25f, p.EmptyTitle, FontWeight.Bold, lineHeight = 15f, align = TextAlign.Center, modifier = Modifier.height(15.dp))
         Spacer(Modifier.height(11.25.dp))
         T(
             "برای ایجاد دسترسی سریع به تراکنش‌های تکراری، میانبر جدید بسازید.", 11f, p.EmptyBody, lineHeight = 16.5f,
-            maxLines = 3, align = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
+            maxLines = 2, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().height(33.dp),
         )
     }
 }
@@ -537,63 +539,85 @@ private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, onUnwired: (R
         ShortcutRowKind.TRANSFER -> p.ShortcutTransfer
         ShortcutRowKind.EXPENSE -> p.ShortcutExpense
     }
-    Row(
+    // چیدمان flex ردیف `P9`: ستون متن (`grow min-w-0`) و کلید (`w-10`، ۳۷٫۵px) هر دو کوچک‌شدنی‌اند؛ وقتی متن جا نمی‌شود کلید
+    // به نسبت پهنا تا کف محتوایش (۲۴٫۵px) جمع می‌شود (در مرجع، ردیف‌های با زیرنویس بلند)، وگرنه ۳۷٫۵px می‌ماند.
+    Layout(
         modifier = Modifier.fillMaxWidth().alpha(if (row.enabled) 1f else 0.5f).box(p.Box, p.Border, 15.dp).padding(12.25.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        LucideIcon(Lucide.GripVertical, 18.dp, p.Grip)
-        Spacer(Modifier.width(9.375.dp))
-        Box(Modifier.size(33.75.dp).box(k.boxBg, k.boxBorder, 11.25.dp), contentAlignment = Alignment.Center) {
-            val icon = when (row.kind) {
-                ShortcutRowKind.INCOME -> Lucide.TrendingUp
-                ShortcutRowKind.TRANSFER -> Lucide.ArrowLeftRight
-                ShortcutRowKind.EXPENSE -> Lucide.TrendingDown
-            }
-            LucideIcon(icon, 16.dp, k.icon)
-        }
-        Spacer(Modifier.width(9.375.dp))
-        Column(Modifier.weight(1f)) {
-            Row(Modifier.height(15.dp), verticalAlignment = Alignment.CenterVertically) {
-                T(row.name, 11.25f, p.Title, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-                Spacer(Modifier.width(7.5.dp))
-                Box(Modifier.height(14.25.dp).box(k.badgeBg, null, 3.75.dp).padding(horizontal = 5.625.dp), contentAlignment = Alignment.Center) {
-                    T(row.badge, 9.5f, k.badgeText, FontWeight.Medium, lineHeight = 14.25f)
+        content = {
+            LucideIcon(Lucide.GripVertical, 18.dp, p.Grip)
+            Box(Modifier.size(33.75.dp).box(k.boxBg, k.boxBorder, 11.25.dp), contentAlignment = Alignment.Center) {
+                val icon = when (row.kind) {
+                    ShortcutRowKind.INCOME -> Lucide.TrendingUp
+                    ShortcutRowKind.TRANSFER -> Lucide.ArrowLeftRight
+                    ShortcutRowKind.EXPENSE -> Lucide.TrendingDown
                 }
+                LucideIcon(icon, 16.dp, k.icon)
             }
-            Spacer(Modifier.height(1.875.dp))
-            T(row.subtitle, 11f, p.Muted, lineHeight = 16.5f, mono = true, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
-        }
-        Spacer(Modifier.width(9.375.dp))
-        // کلید فعال‌سازی: در WebView کلاس `w-10 h-6` با قواعد CSS برنامه به ۲۴٫۵×۲۲٫۵px و دایره‌ای جمع می‌شود.
-        Box(
-            modifier = Modifier.width(24.5.dp).height(22.5.dp)
-                .box(if (row.enabled) p.ToggleOnBg else p.ToggleOffBg, if (row.enabled) p.ToggleOnBorder else p.ToggleOffBorder, 50.dp)
-                .tap { onUnwired(RecurringUnwiredAction.TOGGLE_SHORTCUT) },
-            contentAlignment = Alignment.Center,
-        ) {
+            Column {
+                Row(Modifier.height(15.dp), verticalAlignment = Alignment.CenterVertically) {
+                    T(row.name, 11.25f, p.Title, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                    Spacer(Modifier.width(7.5.dp))
+                    Box(Modifier.height(14.25.dp).box(k.badgeBg, null, 3.75.dp).padding(horizontal = 5.625.dp), contentAlignment = Alignment.Center) {
+                        T(row.badge, 9.5f, k.badgeText, FontWeight.Medium, lineHeight = 14.25f)
+                    }
+                }
+                Spacer(Modifier.height(1.875.dp))
+                T(row.subtitle, 11f, p.Muted, lineHeight = 16.5f, mono = true, overflow = TextOverflow.Ellipsis)
+            }
             Box(
-                Modifier.size(15.dp).box(
-                    if (row.enabled) p.ToggleOnKnob else p.ToggleOffKnob,
-                    if (row.enabled) null else p.ToggleOffKnobBorder,
-                    50.dp,
-                ),
-            )
-        }
-        Spacer(Modifier.width(9.375.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(1.875.dp)) {
-            ArrowButton(Lucide.ArrowUp, row.canMoveUp, p) { onUnwired(RecurringUnwiredAction.MOVE_UP) }
-            ArrowButton(Lucide.ArrowDown, row.canMoveDown, p) { onUnwired(RecurringUnwiredAction.MOVE_DOWN) }
-        }
-        Spacer(Modifier.width(9.375.dp))
-        Box(Modifier.size(26.25.dp).box(null, null, 7.5.dp).tap { onUnwired(RecurringUnwiredAction.EDIT_SHORTCUT) }, contentAlignment = Alignment.Center) {
-            LucideIcon(Lucide.Pencil, 15.dp, p.IconButton)
-        }
-        Spacer(Modifier.width(9.375.dp))
-        Box(
-            Modifier.size(26.25.dp).box(p.ShortcutTrashBg, null, 7.5.dp).tap { onUnwired(RecurringUnwiredAction.DELETE_SHORTCUT) },
-            contentAlignment = Alignment.Center,
-        ) {
-            LucideIcon(Lucide.Trash2, 15.dp, p.ShortcutTrash)
+                modifier = Modifier.height(22.5.dp)
+                    .box(if (row.enabled) p.ToggleOnBg else p.ToggleOffBg, if (row.enabled) p.ToggleOnBorder else p.ToggleOffBorder, 50.dp)
+                    .tap { onUnwired(RecurringUnwiredAction.TOGGLE_SHORTCUT) }.padding(horizontal = 4.75.dp),
+                // `justify-end` (روشن) در RTL سمت چپ و `justify-start` (خاموش) سمت راست.
+                contentAlignment = if (row.enabled) Alignment.CenterEnd else Alignment.CenterStart,
+            ) {
+                Box(
+                    Modifier.size(15.dp).box(
+                        if (row.enabled) p.ToggleOnKnob else p.ToggleOffKnob,
+                        if (row.enabled) null else p.ToggleOffKnobBorder,
+                        50.dp,
+                    ),
+                )
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(1.875.dp)) {
+                ArrowButton(Lucide.ArrowUp, row.canMoveUp, p) { onUnwired(RecurringUnwiredAction.MOVE_UP) }
+                ArrowButton(Lucide.ArrowDown, row.canMoveDown, p) { onUnwired(RecurringUnwiredAction.MOVE_DOWN) }
+            }
+            Box(Modifier.size(26.25.dp).tap { onUnwired(RecurringUnwiredAction.EDIT_SHORTCUT) }, contentAlignment = Alignment.Center) {
+                LucideIcon(Lucide.Pencil, 15.dp, p.IconButton)
+            }
+            Box(
+                Modifier.size(26.25.dp).box(p.ShortcutTrashBg, null, 7.5.dp).tap { onUnwired(RecurringUnwiredAction.DELETE_SHORTCUT) },
+                contentAlignment = Alignment.Center,
+            ) {
+                LucideIcon(Lucide.Trash2, 15.dp, p.ShortcutTrash)
+            }
+        },
+    ) { measurables, constraints ->
+        val gap = 9.375.dp.roundToPx()
+        val fixed = listOf(0, 1, 4, 5, 6).map { measurables[it].measure(Constraints()) }
+        val fixedWidth = fixed.sumOf { it.width } + gap * 6
+        val avail = (constraints.maxWidth - fixedWidth).coerceAtLeast(0)
+        val toggleBasis = 37.5.dp.toPx()
+        val toggleMin = 24.5.dp.toPx()
+        val textNatural = measurables[2].maxIntrinsicWidth(Constraints.Infinity).toFloat()
+        val toggleWidth = if (textNatural + toggleBasis <= avail) {
+            toggleBasis
+        } else {
+            val overflow = textNatural + toggleBasis - avail
+            (toggleBasis - overflow * toggleBasis / (textNatural + toggleBasis)).coerceAtLeast(toggleMin)
+        }.toInt()
+        val textWidth = (avail - toggleWidth).coerceAtLeast(0)
+        val text = measurables[2].measure(Constraints(minWidth = textWidth, maxWidth = textWidth))
+        val toggle = measurables[3].measure(Constraints.fixedWidth(toggleWidth))
+        val placeables = listOf(fixed[0], fixed[1], text, toggle, fixed[2], fixed[3], fixed[4])
+        val height = placeables.maxOf { it.height }
+        layout(constraints.maxWidth, height) {
+            var x = 0
+            placeables.forEach { pl ->
+                pl.placeRelative(x, (height - pl.height) / 2)
+                x += pl.width + gap
+            }
         }
     }
 }
