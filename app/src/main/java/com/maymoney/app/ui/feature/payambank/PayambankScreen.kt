@@ -292,7 +292,7 @@ private fun SearchField(query: String, p: PayambankPalette, onQuery: (String) ->
 
 @Composable
 private fun SmsCard(card: BankSmsCard, currency: String, p: PayambankPalette, onUnwired: (PayambankUnwiredAction) -> Unit) {
-    val tone = if (card.isIncome) p.Income else p.Expense
+    val tone = if (card.neutral) p.Neutral else if (card.isIncome) p.Income else p.Expense
     Column(
         modifier = Modifier.fillMaxWidth().alpha(if (card.registered) 0.8f else 1f)
             .box(p.HeaderBg, p.Border, 22.5.dp).padding(15.dp),

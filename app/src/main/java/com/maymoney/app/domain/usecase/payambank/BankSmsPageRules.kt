@@ -11,13 +11,21 @@ import java.util.Locale
 
 /**
  * قواعد خالص صندوق «پیامبانک هوشمند» (زبانهٔ `inbox` کامپوننت `zq` در `067-inline.js`) و لایه‌های DOM آن: 105 (برچسب
- * تاریخ `receivedAt` تمام‌تاریخ). خط‌به‌خط همان WebView است و هیچ قاعده‌ای «اصلاح» نشده است:
+ * تاریخ `receivedAt` تمام‌تاریخ). خط‌به‌خط همان WebView است جز اصلاح‌های پایین:
  * - شمار آماده ثبت `ie` = پیامک‌های با `isRegistered` نادرست؛
  * - فیلتر: «آماده ثبت» ثبت‌شده‌ها را حذف می‌کند، «برداشت»/«واریز» فقط `type` برابر `expense`/`income`؛
  * - جست‌وجو (`f.trim()` ناتهی): `toLowerCase` بانک/شرح/متن خام یا `String(amount)` شامل متن (بدون trim)؛
  * - مبلغ `(income ? "+" : "-") + Ot(String(amount))` و مانده «مانده: » + `Ot(String(balance))` وقتی `balance !== undefined`؛
  * - حساب منطبق `_0`: تنها سرفصل `bank` با `bankName` یا نام برابر پس از نرمال‌سازی (ی/ک، بدون فاصله/نیم‌فاصله و «بانک»)،
  *   هرگز برای «شتاب».
+ *
+ * اصلاح‌های Native اشکال‌های WebView (گذر ناسازگاری‌ها، ۱۴۰۵/۰۹/۲۰؛ WebView دست نخورده): (۱) جست‌وجو با پیامک بی‌`bankName`
+ * یا بی‌`description` در JS `toLowerCase` of undefined می‌دهد و کل صفحه می‌شکند؛ Native آن‌ها را خالی می‌گیرد. (۲) مبلغ
+ * گم‌شده در جست‌وجو متن `"undefined"` است (جست‌وجوی «und» آن را پیدا می‌کند)؛ Native خالی. (۳) نوع نه درآمد نه هزینه
+ * (مثلاً `transfer`) در WebView قرمز با «-» است؛ Native کارت خنثی بی‌علامت. (۴) `Ot` نقطهٔ اعشار را حذف می‌کند
+ * (`1450000.5` ← «۱۴،۵۰۰،۰۰۵»، ده برابر) و مبلغ منفی را خالی؛ Native [amountDigits]: گرد نیم‌به‌بالا و قدرمطلق (علامت از
+ * نوع). (۵) `balance: null` یا بی‌رقم در WebView «مانده:» خالی است؛ Native سطر مانده را نشان نمی‌دهد، و ماندهٔ منفی با «-».
+ * [ot] خود رفتار WebView است و برای میانبرها و آزمون مرجع می‌ماند.
  */
 object BankSmsPageRules {
     private const val NO_DATE = "پیامک بانکی"
@@ -51,23 +59,27 @@ object BankSmsPageRules {
         }
         if (query.trim().isEmpty()) return true
         val q = query.lowercase(Locale.ROOT)
+        // اصلاح ۱: فیلد گم‌شده خالی (WebView خطا می‌دهد)؛ اصلاح ۲: مبلغ گم‌شده خالی، نه «undefined».
         return r.bankName.orEmpty().lowercase(Locale.ROOT).contains(q) ||
             r.description.orEmpty().lowercase(Locale.ROOT).contains(q) ||
             r.rawText.orEmpty().lowercase(Locale.ROOT).contains(q) ||
-            (r.amountText ?: "undefined").contains(q)
+            r.amountText.orEmpty().contains(q)
     }
 
     private fun card(r: BankSmsRecord, source: BankSmsPageSource, separator: String): BankSmsCard {
         val income = r.type == "income"
+        val expense = r.type == "expense"
+        val balance = if (r.hasBalance) amountDigits(r.balanceText, separator, signed = true) else ""
         return BankSmsCard(
             key = r.key,
             bankName = r.bankName.orEmpty(),
             receivedLabel = receivedLabel(r.receivedAt, source.today),
             isIncome = income,
+            neutral = !income && !expense,
             incomeSelected = income,
-            expenseSelected = r.type == "expense",
-            amountText = (if (income) "+" else "-") + ot(r.amountText ?: "undefined", separator),
-            balanceText = if (r.hasBalance) "مانده: " + ot(r.balanceText ?: "null", separator) else null,
+            expenseSelected = expense,
+            amountText = (if (income) "+" else if (expense) "-" else "") + amountDigits(r.amountText, separator, signed = false),
+            balanceText = if (balance.isNotEmpty()) "مانده: $balance" else null,
             rawText = r.rawText.orEmpty(),
             registered = r.registered,
             accountName = matchAccount(r.bankName, source.accounts)?.name,
@@ -97,6 +109,19 @@ object BankSmsPageRules {
             grouped.append(c)
         }
         return LoanPageRules.te(grouped.toString())
+    }
+
+    /**
+     * ارقام مبلغ کارت (اصلاح ۴): متن عددی (ارقام فارسی، «,»/«٬» و اعشار «.»/«٫» و توان) گرد نیم‌به‌بالا و با گروه‌بندی
+     * [separator]؛ منفی با [signed] «-» پیش از ارقام وگرنه قدرمطلق؛ متن غیرعددی مثل [ot] (فقط ارقامش)؛ گم‌شده خالی.
+     */
+    fun amountDigits(text: String?, separator: String = "،", signed: Boolean = false): String {
+        if (text == null) return ""
+        val clean = latin(text).replace(",", "").replace("٬", "").replace('٫', '.').replace('−', '-').trim()
+        val number = runCatching { java.math.BigDecimal(clean) }.getOrNull() ?: return ot(text, separator)
+        val whole = number.abs().setScale(0, java.math.RoundingMode.HALF_UP).toPlainString()
+        val digits = ot(whole, separator)
+        return if (signed && number.signum() < 0 && whole != "0") "-$digits" else digits
     }
 
     /** `_0(bankName, accounts)`. */

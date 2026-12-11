@@ -4,7 +4,8 @@ import androidx.compose.ui.graphics.Color
 
 /**
  * رنگ‌های صفحهٔ «پیامبانک هوشمند» (۵l) در دو تم، از computed style تیره/روشن DOM WebView (Chromium ۳۹۳px، مرجع
- * `work/ref-5l/colors-sms*.txt`؛ oklch/oklab تیلویند به sRGB). [Tone] رنگ‌های واریز (سبز) و برداشت (قرمز).
+ * `work/ref-5l/colors-sms*.txt`؛ oklch/oklab تیلویند به sRGB). [Tone] رنگ‌های واریز (سبز) و برداشت (قرمز)؛ [Neutral] کارت
+ * نوع ناشناخته (اصلاح Native؛ در WebView وجود ندارد و از خاکستری‌های همین صفحه، مثل دکمهٔ «در انتظار ثبت»، گرفته شده).
  */
 class PayambankPalette(
     val Page: Color,
@@ -59,6 +60,7 @@ class PayambankPalette(
     val EmptyButtonText: Color,
     val Income: Tone,
     val Expense: Tone,
+    val Neutral: Tone,
     val done: Done,
 ) {
     /**
@@ -111,6 +113,11 @@ class PayambankPalette(
                 activeBg = Color(0x33FF2056), activeBorder = Color(0x66FF2056), activeText = Color(0xFFFF637E), check = Color(0xFFFF637E),
                 amount = Color(0xFFFF637E), action = Color(0xFFEC003F),
             ),
+            Neutral = Tone(
+                iconBg = Color(0xFF252A32), iconBorder = Color(0xFF46515F), icon = Color(0xFF94A3B8),
+                activeBg = Color(0xFF2C323B), activeBorder = Color(0xFF46515F), activeText = Color(0xFFCBD5E1), check = Color(0xFFCBD5E1),
+                amount = Color(0xFFCBD5E1), action = Color(0xFF475569),
+            ),
             done = Done(Color(0x1A00BC7D), Color(0x4D00BC7D), Color(0xFF00D492), Color(0xFF00D492)),
         )
 
@@ -141,6 +148,11 @@ class PayambankPalette(
                 iconBg = Color(0xFFF7E8E9), iconBorder = Color(0xFFE2B4BA), icon = Color(0xFFB23A4B),
                 activeBg = Color(0xFFF7E8E9), activeBorder = Color(0xFFE2B4BA), activeText = Color(0xFF813041), check = Color(0xFFC91C36),
                 amount = Color(0xFFC91C36), action = Color(0xFFEC003F),
+            ),
+            Neutral = Tone(
+                iconBg = Color(0xFFF1F5F9), iconBorder = Color(0xFFC8D5DE), icon = Color(0xFF475569),
+                activeBg = Color(0xFFE1E8ED), activeBorder = Color(0xFFC8D5DE), activeText = Color(0xFF3F4C60), check = Color(0xFF475569),
+                amount = Color(0xFF26343E), action = Color(0xFF64748B),
             ),
             done = Done(Color(0xFFE3F1EB), Color(0xFF9BCFBA), Color(0xFF14574A), Color(0xFF007B40)),
         )

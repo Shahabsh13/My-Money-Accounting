@@ -4,10 +4,12 @@ package com.maymoney.app.domain.model
  * کارت یک پیامک در صندوق «پیامبانک هوشمند» (`article` در `zq`).
  *
  * @property receivedLabel `receivedAt || "پیامک بانکی"` پس از برچسب تاریخ اسکریپت 105.
- * @property isIncome `type === "income"` (رنگ سبز و «+»)؛ در غیر این صورت قرمز و «-».
+ * @property isIncome `type === "income"` (رنگ سبز و «+»)؛ `expense` قرمز و «-».
+ * @property neutral نوع نه `income` نه `expense` (مثلاً `transfer`): کارت خنثی خاکستری بی‌علامت (اصلاح Native؛ WebView آن را
+ *   قرمز و «-» مثل برداشت نشان می‌دهد در حالی که هیچ دکمهٔ نوعی فعال نیست).
  * @property incomeSelected / [expenseSelected] دکمهٔ فعال «واریز»/«پرداخت» (نوع ناشناخته: هیچ‌کدام).
- * @property amountText علامت و `Ot(String(amount))` بدون برچسب ارز.
- * @property balanceText «مانده: …» یا null وقتی `balance` نیست.
+ * @property amountText علامت و ارقام مبلغ بدون برچسب ارز (اصلاح Native: اعشار گرد و مبلغ منفی با قدرمطلق، نه `Ot` WebView).
+ * @property balanceText «مانده: …» یا null وقتی `balance` نیست یا رقمی ندارد (اصلاح Native: WebView «مانده:» خالی می‌نوشت).
  * @property accountName نام تنها حساب بانکی منطبق (`_0`) یا null.
  */
 data class BankSmsCard(
@@ -15,6 +17,7 @@ data class BankSmsCard(
     val bankName: String,
     val receivedLabel: String,
     val isIncome: Boolean,
+    val neutral: Boolean,
     val incomeSelected: Boolean,
     val expenseSelected: Boolean,
     val amountText: String,

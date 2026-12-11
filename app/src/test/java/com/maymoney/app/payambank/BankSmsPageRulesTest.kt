@@ -67,9 +67,19 @@ class BankSmsPageRulesTest {
             assertEquals(listOf("واریز", "پرداخت"), toggles.map { it.str("t") })
             assertEquals((toggles[0].str("active") == "true"), c.incomeSelected)
             assertEquals((toggles[1].str("active") == "true"), c.expenseSelected)
-            assertEquals(a.str("amount"), c.amountText + currency(view))
-            assertTrue(a.str("amountCls")!!.endsWith(if (c.isIncome) "text-emerald-400" else "text-rose-400"))
-            assertEquals(a.str("balance"), c.balanceText?.trim())
+            if (c.neutral) {
+                // اصلاح ۳: WebView نوع ناشناخته را قرمز با «-» نشان می‌دهد؛ Native خنثی و بی‌علامت.
+                assertEquals(a.str("amount"), "-" + c.amountText + currency(view))
+                assertTrue(a.str("amountCls")!!.endsWith("text-rose-400"))
+            } else {
+                assertEquals(a.str("amount"), c.amountText + currency(view))
+                assertTrue(a.str("amountCls")!!.endsWith(if (c.isIncome) "text-emerald-400" else "text-rose-400"))
+            }
+            if (a.str("balance") == "مانده:") {
+                assertNull(c.balanceText) // اصلاح ۵: WebView «مانده:» خالی؛ Native بدون سطر مانده.
+            } else {
+                assertEquals(a.str("balance"), c.balanceText?.trim())
+            }
             assertEquals(a.str("raw"), c.rawText)
             assertEquals(a.str("status"), c.statusLabel)
             assertEquals(a.str("account"), c.accountName)
@@ -113,10 +123,16 @@ class BankSmsPageRulesTest {
         val cards = BankSmsPageRules.view(source("sms")).cards
         // «بانک ملت» با دو سرفصل («ملت» و bankName «بانک ملت») و «بانک سامان» با دو سرفصل منطبق نیستند؛ «شتاب» هرگز.
         assertEquals(listOf(null, "بانک ملی", null, null, null), cards.map { it.accountName })
-        assertEquals("مانده: ", cards[3].balanceText) // balance: null صریح
+        // balance: null صریح — WebView «مانده:» خالی (مرجع)، Native بدون سطر مانده (اصلاح ۵).
+        assertEquals("مانده:", ref("sms")["articles"]!!.jsonArray[3].jsonObject.str("balance"))
+        assertNull(cards[3].balanceText)
         assertNull(cards[2].balanceText)
         assertFalse(cards[4].incomeSelected || cards[4].expenseSelected) // type: transfer
-        assertTrue(cards[4].amountText.startsWith("-"))
+        // WebView «-۵۰۰،۰۰۰» قرمز (مرجع)؛ Native خنثی بی‌علامت (اصلاح ۳).
+        assertEquals("-۵۰۰،۰۰۰ریال", ref("sms")["articles"]!!.jsonArray[4].jsonObject.str("amount"))
+        assertTrue(cards[4].neutral)
+        assertEquals("۵۰۰،۰۰۰", cards[4].amountText)
+        assertFalse(cards.take(4).any { it.neutral })
         assertEquals(3, BankSmsPageRules.view(source("sms")).pendingCount)
     }
 
@@ -126,6 +142,38 @@ class BankSmsPageRulesTest {
         assertEquals("", BankSmsPageRules.ot("-5"))
         assertEquals("", BankSmsPageRules.ot("undefined"))
         assertEquals("۱۴،۵۰۰،۰۰۵", BankSmsPageRules.ot("1450000.5"))
+    }
+
+    /**
+     * اصلاح‌های ۱، ۲، ۴ و ۵ (Native): در WebView جست‌وجو با پیامک بی‌`bankName`/`description` خطای `toLowerCase` می‌دهد و کل
+     * صفحه می‌شکند، مبلغ گم‌شده در جست‌وجو «undefined» است، `Ot` اعشار را با حذف نقطه ده برابر و منفی را خالی نشان می‌دهد
+     * (`otFollowsJs`)، و مانده null «مانده:» خالی است.
+     */
+    @Test fun fixesForSearchAmountsAndBalance() {
+        val bare = BankSmsRecord(0, "b", null, "پیامک بی‌بانک", "expense", null, true, "null", null, null, false)
+        val decimal = BankSmsRecord(1, "d", "بانک ملت", "x", "expense", "1450000.5", true, "-250000", "خرید", null, false)
+        val negative = BankSmsRecord(2, "n", "بانک ملی", "y", "income", "-200", true, "0", null, null, false)
+        val src = BankSmsPageSource(listOf(bare, decimal, negative), accounts, today)
+        // ۱: بدون خطا؛ فیلد گم‌شده خالی است.
+        assertEquals(listOf("b"), BankSmsPageRules.view(src, query = "بی‌بانک").cards.map { it.key })
+        assertEquals(listOf("d"), BankSmsPageRules.view(src, query = "ملت").cards.map { it.key })
+        // ۲: «und» فقط در WebView مبلغ گم‌شده را پیدا می‌کند.
+        assertTrue(BankSmsPageRules.view(src, query = "und").cards.isEmpty())
+        val cards = BankSmsPageRules.view(src).cards
+        // ۴: اعشار گرد و منفی با قدرمطلق.
+        assertEquals("-۱،۴۵۰،۰۰۱", cards[1].amountText)
+        assertEquals("+۲۰۰", cards[2].amountText)
+        assertEquals("-", cards[0].amountText) // مبلغ گم‌شده
+        // ۵: مانده null بدون سطر؛ ماندهٔ منفی با «-»؛ صفر «۰».
+        assertNull(cards[0].balanceText)
+        assertEquals("مانده: -۲۵۰،۰۰۰", cards[1].balanceText)
+        assertEquals("مانده: ۰", cards[2].balanceText)
+        assertEquals("۱۴،۵۰۰،۰۰۵", BankSmsPageRules.ot("1450000.5")) // WebView
+        assertEquals("۱،۴۵۰،۰۰۰", BankSmsPageRules.amountDigits("1450000.4"))
+        assertEquals("۱،۴۵۰،۰۰۰", BankSmsPageRules.amountDigits("۱٬۴۵۰٬۰۰۰"))
+        assertEquals("۱،۵۰۰،۰۰۰،۰۰۰،۰۰۰،۰۰۰،۰۰۰،۰۰۰", BankSmsPageRules.amountDigits("1.5e+21"))
+        assertEquals("۱۲", BankSmsPageRules.amountDigits("12 ریال")) // غیرعددی مثل `Ot`
+        assertEquals("", BankSmsPageRules.amountDigits(null))
     }
 
     @Test fun mapperReadsUnexpectedValuesLikeJs() {
