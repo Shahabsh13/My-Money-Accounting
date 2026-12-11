@@ -12,6 +12,7 @@ import com.maymoney.app.data.local.dao.FiscalYearDao
 import com.maymoney.app.data.local.dao.InstallmentDao
 import com.maymoney.app.data.local.dao.LedgerDao
 import com.maymoney.app.data.local.dao.LoanDao
+import com.maymoney.app.data.local.dao.ProjectFamilyDao
 import com.maymoney.app.data.local.dao.RecurringRuleDao
 import com.maymoney.app.data.local.dao.ShortcutDao
 import com.maymoney.app.data.local.dao.StoredValueDao
@@ -81,6 +82,9 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun shortcutDao(): ShortcutDao
     abstract fun catalogItemDao(): CatalogItemDao
     abstract fun catalogMetaDao(): CatalogMetaDao
+
+    /** نام‌های پروژه/عضو به‌کاررفته در اسناد (بند ۴؛ بدون تغییر شِما). */
+    abstract fun projectFamilyDao(): ProjectFamilyDao
     abstract fun recurringRuleDao(): RecurringRuleDao
     abstract fun bankSmsDao(): BankSmsDao
     abstract fun userProfileDao(): UserProfileDao

@@ -1,0 +1,1036 @@
+{
+ "source": "077-hesabno-project-family-management.js + 087 (empty texts), Chromium 393x873",
+ "scenarios": {
+  "seed": {
+   "seed": {
+    "hesabno:projects": [
+     "پروژه بازسازی آشپزخانه",
+     "سفر شمال",
+     "شرکت آریا",
+     "پروژه‌ای با نام بسیار طولانی برای آزمون کوتاه‌سازی متن در ردیف فهرست",
+     "Home Office",
+     "کلاس زبان",
+     "بی‌فراداده",
+     "خرید ماشین"
+    ],
+    "hesabno:projectMeta": {
+     "پروژه بازسازی آشپزخانه": {
+      "icon": "🏠",
+      "description": "کابینت، کاشی و لوازم"
+     },
+     "سفر شمال": {
+      "icon": "✈️",
+      "description": "سفر نوروزی خانواده به رامسر با توضیح بلند که باید با سه نقطه کوتاه شود"
+     },
+     "شرکت آریا": {
+      "icon": "💼",
+      "description": ""
+     },
+     "پروژه‌ای با نام بسیار طولانی برای آزمون کوتاه‌سازی متن در ردیف فهرست": {
+      "icon": "🛠️",
+      "description": "توضیح"
+     },
+     "Home Office": {
+      "icon": "💻",
+      "description": "میز و صندلی"
+     },
+     "کلاس زبان": {
+      "icon": "",
+      "description": "آیکون خالی"
+     },
+     "خرید ماشین": {
+      "description": "بدون آیکون"
+     }
+    },
+    "hesabno:familyMembers": [
+     "همسر",
+     "علی",
+     "سارا",
+     "مادربزرگ",
+     "بی‌فراداده"
+    ],
+    "hesabno:family_members": [
+     "همسر",
+     "علی",
+     "سارا",
+     "مادربزرگ",
+     "بی‌فراداده"
+    ],
+    "hesabno:familyMemberMeta": {
+     "همسر": {
+      "icon": "👩",
+      "description": "هزینه‌های شخصی"
+     },
+     "علی": {
+      "icon": "👦",
+      "description": "مدرسه و کلاس‌ها"
+     },
+     "سارا": {
+      "icon": "👧",
+      "description": ""
+     },
+     "مادربزرگ": {
+      "icon": "👵",
+      "description": "دارو و درمان"
+     }
+    },
+    "hesabno:transactions": [
+     {
+      "id": 1,
+      "type": "expense",
+      "amount": 500000,
+      "date": "1405/09/10",
+      "account": "بانک ملت",
+      "category": "اغذیه",
+      "project": "سفر شمال",
+      "familyMember": "علی"
+     },
+     {
+      "id": 2,
+      "type": "expense",
+      "amount": 200000,
+      "date": "1405/09/11",
+      "account": "بانک ملت",
+      "category": "اغذیه",
+      "project": "  شرکت   آریا ",
+      "familyMember": ""
+     },
+     {
+      "id": 3,
+      "type": "expense",
+      "amount": 100000,
+      "date": "1405/09/12",
+      "account": "صندوق",
+      "category": "اغذیه",
+      "project": "home office",
+      "familyMember": " همسر "
+     }
+    ]
+   },
+   "header": {
+    "title": "مدیریت پروژه و خانواده",
+    "back": "‹",
+    "tabs": [
+     "پروژه‌ها",
+     "اعضای خانواده"
+    ]
+   },
+   "projects": {
+    "active": "پروژه‌ها",
+    "title": "پروژه‌ها",
+    "count": "8 مورد",
+    "add": "＋ افزودن پروژه",
+    "empty": null,
+    "rows": [
+     {
+      "name": "پروژه بازسازی آشپزخانه",
+      "icon": "🏠",
+      "description": "کابینت، کاشی و لوازم",
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "سفر شمال",
+      "icon": "✈️",
+      "description": "سفر نوروزی خانواده به رامسر با توضیح بلند که باید با سه نقطه کوتاه شود",
+      "used": true,
+      "usedText": "استفاده‌شده در سند",
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": true
+     },
+     {
+      "name": "شرکت آریا",
+      "icon": "💼",
+      "description": null,
+      "used": true,
+      "usedText": "استفاده‌شده در سند",
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": true
+     },
+     {
+      "name": "پروژه‌ای با نام بسیار طولانی برای آزمون کوتاه‌سازی متن در ردیف فهرست",
+      "icon": "🛠️",
+      "description": "توضیح",
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "Home Office",
+      "icon": "💻",
+      "description": "میز و صندلی",
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "کلاس زبان",
+      "icon": "🛒",
+      "description": "آیکون خالی",
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "بی‌فراداده",
+      "icon": "🎓",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "خرید ماشین",
+      "icon": "🎨",
+      "description": "بدون آیکون",
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     }
+    ]
+   },
+   "members": {
+    "active": "اعضای خانواده",
+    "title": "اعضای خانواده",
+    "count": "5 مورد",
+    "add": "＋ افزودن عضو خانواده",
+    "empty": null,
+    "rows": [
+     {
+      "name": "همسر",
+      "icon": "👩",
+      "description": "هزینه‌های شخصی",
+      "used": true,
+      "usedText": "استفاده‌شده در سند",
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": true
+     },
+     {
+      "name": "علی",
+      "icon": "👦",
+      "description": "مدرسه و کلاس‌ها",
+      "used": true,
+      "usedText": "استفاده‌شده در سند",
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": true
+     },
+     {
+      "name": "سارا",
+      "icon": "👧",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "مادربزرگ",
+      "icon": "👵",
+      "description": "دارو و درمان",
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "بی‌فراداده",
+      "icon": "👧",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     }
+    ]
+   },
+   "picker": {
+    "projects": [
+     "پروژه بازسازی آشپزخانه",
+     "سفر شمال",
+     "شرکت آریا",
+     "پروژه‌ای با نام بسیار طولانی برای آزمون کوتاه‌سازی متن در ردیف فهرست",
+     "Home Office",
+     "کلاس زبان",
+     "بی‌فراداده",
+     "خرید ماشین"
+    ],
+    "members": [
+     "همسر",
+     "علی",
+     "سارا",
+     "مادربزرگ",
+     "بی‌فراداده"
+    ]
+   },
+   "errors": []
+  },
+  "empty": {
+   "seed": {},
+   "header": {
+    "title": "مدیریت پروژه و خانواده",
+    "back": "‹",
+    "tabs": [
+     "پروژه‌ها",
+     "اعضای خانواده"
+    ]
+   },
+   "projects": {
+    "active": "پروژه‌ها",
+    "title": "پروژه‌ها",
+    "count": "0 مورد",
+    "add": "＋ افزودن پروژه",
+    "empty": "هنوز پروژه‌ای تعریف نشده است.",
+    "rows": []
+   },
+   "members": {
+    "active": "اعضای خانواده",
+    "title": "اعضای خانواده",
+    "count": "0 مورد",
+    "add": "＋ افزودن عضو خانواده",
+    "empty": "هنوز عضو خانواده‌ای تعریف نشده است.",
+    "rows": []
+   },
+   "picker": {
+    "projects": [],
+    "members": []
+   },
+   "errors": []
+  },
+  "legacyOnly": {
+   "seed": {
+    "hesabno:family_members": [
+     "الف",
+     "ب"
+    ],
+    "hesabno:familyMemberMeta": {
+     "ب": {
+      "icon": "👨",
+      "description": "قدیمی"
+     }
+    }
+   },
+   "header": {
+    "title": "مدیریت پروژه و خانواده",
+    "back": "‹",
+    "tabs": [
+     "پروژه‌ها",
+     "اعضای خانواده"
+    ]
+   },
+   "projects": {
+    "active": "پروژه‌ها",
+    "title": "پروژه‌ها",
+    "count": "0 مورد",
+    "add": "＋ افزودن پروژه",
+    "empty": "هنوز پروژه‌ای تعریف نشده است.",
+    "rows": []
+   },
+   "members": {
+    "active": "اعضای خانواده",
+    "title": "اعضای خانواده",
+    "count": "2 مورد",
+    "add": "＋ افزودن عضو خانواده",
+    "empty": null,
+    "rows": [
+     {
+      "name": "الف",
+      "icon": "👤",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "ب",
+      "icon": "👨",
+      "description": "قدیمی",
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     }
+    ]
+   },
+   "picker": {
+    "projects": [],
+    "members": [
+     "الف",
+     "ب"
+    ]
+   },
+   "errors": []
+  },
+  "emptyPrimary": {
+   "seed": {
+    "hesabno:familyMembers": [],
+    "hesabno:family_members": [
+     "الف",
+     "ب"
+    ]
+   },
+   "header": {
+    "title": "مدیریت پروژه و خانواده",
+    "back": "‹",
+    "tabs": [
+     "پروژه‌ها",
+     "اعضای خانواده"
+    ]
+   },
+   "projects": {
+    "active": "پروژه‌ها",
+    "title": "پروژه‌ها",
+    "count": "0 مورد",
+    "add": "＋ افزودن پروژه",
+    "empty": "هنوز پروژه‌ای تعریف نشده است.",
+    "rows": []
+   },
+   "members": {
+    "active": "اعضای خانواده",
+    "title": "اعضای خانواده",
+    "count": "0 مورد",
+    "add": "＋ افزودن عضو خانواده",
+    "empty": "هنوز عضو خانواده‌ای تعریف نشده است.",
+    "rows": []
+   },
+   "picker": {
+    "projects": [],
+    "members": [
+     "الف",
+     "ب"
+    ]
+   },
+   "errors": []
+  },
+  "objectPrimary": {
+   "seed": {
+    "hesabno:familyMembers": {},
+    "hesabno:family_members": [
+     "الف"
+    ]
+   },
+   "header": {
+    "title": "مدیریت پروژه و خانواده",
+    "back": "‹",
+    "tabs": [
+     "پروژه‌ها",
+     "اعضای خانواده"
+    ]
+   },
+   "projects": {
+    "active": "پروژه‌ها",
+    "title": "پروژه‌ها",
+    "count": "0 مورد",
+    "add": "＋ افزودن پروژه",
+    "empty": "هنوز پروژه‌ای تعریف نشده است.",
+    "rows": []
+   },
+   "members": {
+    "active": "اعضای خانواده",
+    "title": "اعضای خانواده",
+    "count": "1 مورد",
+    "add": "＋ افزودن عضو خانواده",
+    "empty": null,
+    "rows": [
+     {
+      "name": "الف",
+      "icon": "👤",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     }
+    ]
+   },
+   "picker": {
+    "projects": [],
+    "members": [
+     "الف"
+    ]
+   },
+   "errors": []
+  },
+  "invalidPrimary": {
+   "seed": {
+    "hesabno:familyMembers": "{bad",
+    "hesabno:family_members": [
+     "الف"
+    ],
+    "hesabno:projects": "not json"
+   },
+   "header": {
+    "title": "مدیریت پروژه و خانواده",
+    "back": "‹",
+    "tabs": [
+     "پروژه‌ها",
+     "اعضای خانواده"
+    ]
+   },
+   "projects": {
+    "active": "پروژه‌ها",
+    "title": "پروژه‌ها",
+    "count": "0 مورد",
+    "add": "＋ افزودن پروژه",
+    "empty": "هنوز پروژه‌ای تعریف نشده است.",
+    "rows": []
+   },
+   "members": {
+    "active": "اعضای خانواده",
+    "title": "اعضای خانواده",
+    "count": "1 مورد",
+    "add": "＋ افزودن عضو خانواده",
+    "empty": null,
+    "rows": [
+     {
+      "name": "الف",
+      "icon": "👤",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     }
+    ]
+   },
+   "picker": {
+    "projects": [],
+    "members": [
+     "الف"
+    ]
+   },
+   "errors": []
+  },
+  "nonString": {
+   "seed": {
+    "hesabno:projects": [
+     5,
+     null,
+     {
+      "a": 1
+     },
+     [
+      "p",
+      "q"
+     ],
+     true,
+     "عادی",
+     0,
+     ""
+    ],
+    "hesabno:projectMeta": {
+     "5": {
+      "icon": "🎨",
+      "description": "عدد"
+     },
+     "عادی": "notobject",
+     "true": {
+      "icon": "🚗",
+      "description": "  فاصله   دار  "
+     }
+    }
+   },
+   "header": {
+    "title": "مدیریت پروژه و خانواده",
+    "back": "‹",
+    "tabs": [
+     "پروژه‌ها",
+     "اعضای خانواده"
+    ]
+   },
+   "projects": {
+    "active": "پروژه‌ها",
+    "title": "پروژه‌ها",
+    "count": "8 مورد",
+    "add": "＋ افزودن پروژه",
+    "empty": null,
+    "rows": [
+     {
+      "name": "5",
+      "icon": "🎨",
+      "description": "عدد",
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "null",
+      "icon": "💼",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "[object Object]",
+      "icon": "🛠️",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "p,q",
+      "icon": "🏠",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "true",
+      "icon": "🚗",
+      "description": "  فاصله   دار  ",
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "عادی",
+      "icon": "🛒",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "0",
+      "icon": "🎓",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "",
+      "icon": "🎨",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     }
+    ]
+   },
+   "members": {
+    "active": "اعضای خانواده",
+    "title": "اعضای خانواده",
+    "count": "0 مورد",
+    "add": "＋ افزودن عضو خانواده",
+    "empty": "هنوز عضو خانواده‌ای تعریف نشده است.",
+    "rows": []
+   },
+   "picker": {
+    "projects": [
+     5,
+     null,
+     {
+      "a": 1
+     },
+     [
+      "p",
+      "q"
+     ],
+     true,
+     "عادی",
+     0,
+     ""
+    ],
+    "members": []
+   },
+   "errors": []
+  },
+  "cycle": {
+   "seed": {
+    "hesabno:projects": [
+     "پروژه 1",
+     "پروژه 2",
+     "پروژه 3",
+     "پروژه 4",
+     "پروژه 5",
+     "پروژه 6",
+     "پروژه 7",
+     "پروژه 8",
+     "پروژه 9",
+     "پروژه 10",
+     "پروژه 11",
+     "پروژه 12",
+     "پروژه 13",
+     "پروژه 14"
+    ]
+   },
+   "header": {
+    "title": "مدیریت پروژه و خانواده",
+    "back": "‹",
+    "tabs": [
+     "پروژه‌ها",
+     "اعضای خانواده"
+    ]
+   },
+   "projects": {
+    "active": "پروژه‌ها",
+    "title": "پروژه‌ها",
+    "count": "14 مورد",
+    "add": "＋ افزودن پروژه",
+    "empty": null,
+    "rows": [
+     {
+      "name": "پروژه 1",
+      "icon": "🏢",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "پروژه 2",
+      "icon": "💼",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "پروژه 3",
+      "icon": "🛠️",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "پروژه 4",
+      "icon": "🏠",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "پروژه 5",
+      "icon": "✈️",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "پروژه 6",
+      "icon": "🛒",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "پروژه 7",
+      "icon": "🎓",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "پروژه 8",
+      "icon": "🎨",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "پروژه 9",
+      "icon": "💻",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "پروژه 10",
+      "icon": "🚗",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "پروژه 11",
+      "icon": "📦",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "پروژه 12",
+      "icon": "🌱",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "پروژه 13",
+      "icon": "🏢",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "پروژه 14",
+      "icon": "💼",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     }
+    ]
+   },
+   "members": {
+    "active": "اعضای خانواده",
+    "title": "اعضای خانواده",
+    "count": "0 مورد",
+    "add": "＋ افزودن عضو خانواده",
+    "empty": "هنوز عضو خانواده‌ای تعریف نشده است.",
+    "rows": []
+   },
+   "picker": {
+    "projects": [
+     "پروژه 1",
+     "پروژه 2",
+     "پروژه 3",
+     "پروژه 4",
+     "پروژه 5",
+     "پروژه 6",
+     "پروژه 7",
+     "پروژه 8",
+     "پروژه 9",
+     "پروژه 10",
+     "پروژه 11",
+     "پروژه 12",
+     "پروژه 13",
+     "پروژه 14"
+    ],
+    "members": []
+   },
+   "errors": []
+  },
+  "used": {
+   "seed": {
+    "hesabno:projects": [
+     "  فضا  ",
+     "Home Office",
+     "ب",
+     "ج"
+    ],
+    "hesabno:familyMembers": [
+     "Ali",
+     "مریم"
+    ],
+    "hesabno:family_members": [
+     "Ali",
+     "مریم"
+    ],
+    "hesabno:transactions": [
+     {
+      "id": 1,
+      "type": "expense",
+      "amount": 1,
+      "date": "1405/09/01",
+      "account": "صندوق",
+      "category": "اغذیه",
+      "project": "فضا",
+      "familyMember": "ali"
+     },
+     {
+      "id": 2,
+      "type": "expense",
+      "amount": 1,
+      "date": "1405/09/01",
+      "account": "صندوق",
+      "category": "اغذیه",
+      "project": "home office",
+      "familyMember": "مریم\n"
+     },
+     {
+      "id": 3,
+      "type": "expense",
+      "amount": 1,
+      "date": "1405/09/01",
+      "account": "صندوق",
+      "category": "اغذیه",
+      "project": "ب"
+     }
+    ]
+   },
+   "header": {
+    "title": "مدیریت پروژه و خانواده",
+    "back": "‹",
+    "tabs": [
+     "پروژه‌ها",
+     "اعضای خانواده"
+    ]
+   },
+   "projects": {
+    "active": "پروژه‌ها",
+    "title": "پروژه‌ها",
+    "count": "4 مورد",
+    "add": "＋ افزودن پروژه",
+    "empty": null,
+    "rows": [
+     {
+      "name": "  فضا  ",
+      "icon": "🏢",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "Home Office",
+      "icon": "💼",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "ب",
+      "icon": "🛠️",
+      "description": null,
+      "used": true,
+      "usedText": "استفاده‌شده در سند",
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": true
+     },
+     {
+      "name": "ج",
+      "icon": "🏠",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     }
+    ]
+   },
+   "members": {
+    "active": "اعضای خانواده",
+    "title": "اعضای خانواده",
+    "count": "2 مورد",
+    "add": "＋ افزودن عضو خانواده",
+    "empty": null,
+    "rows": [
+     {
+      "name": "Ali",
+      "icon": "👤",
+      "description": null,
+      "used": false,
+      "usedText": null,
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": false
+     },
+     {
+      "name": "مریم",
+      "icon": "👩",
+      "description": null,
+      "used": true,
+      "usedText": "استفاده‌شده در سند",
+      "edit": "ویرایش",
+      "del": "حذف",
+      "deleteDisabled": true
+     }
+    ]
+   },
+   "picker": {
+    "projects": [
+     "  فضا  ",
+     "Home Office",
+     "ب",
+     "ج"
+    ],
+    "members": [
+     "Ali",
+     "مریم"
+    ]
+   },
+   "errors": []
+  }
+ }
+}

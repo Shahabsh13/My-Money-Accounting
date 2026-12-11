@@ -4,6 +4,9 @@ import com.maymoney.app.data.repository.LoanPageRepositoryImpl
 import com.maymoney.app.data.repository.BudgetPageRepositoryImpl
 import com.maymoney.app.data.repository.BankSmsPageRepositoryImpl
 import com.maymoney.app.data.repository.RecurringPageRepositoryImpl
+import com.maymoney.app.data.repository.ProjectFamilyPageRepositoryImpl
+import com.maymoney.app.domain.repository.ProjectFamilyPageRepository
+import com.maymoney.app.domain.usecase.projects.GetProjectFamilyPageUseCase
 import com.maymoney.app.domain.repository.BudgetPageRepository
 import com.maymoney.app.domain.repository.BankSmsPageRepository
 import com.maymoney.app.domain.repository.RecurringPageRepository
@@ -220,6 +223,12 @@ class AppContainer(context: Context) {
         RecurringPageRepositoryImpl(database.recurringRuleDao(), database.shortcutDao())
     }
     val getRecurringPage: GetRecurringPageUseCase by lazy { GetRecurringPageUseCase(recurringPageRepository, bankLogos) }
+
+    /** بند ۴: صفحهٔ فقط-خواندنی «مدیریت پروژه و خانواده» (فهرست‌ها، فراداده و نام‌های به‌کاررفته در اسناد). */
+    val projectFamilyPageRepository: ProjectFamilyPageRepository by lazy {
+        ProjectFamilyPageRepositoryImpl(database.catalogItemDao(), database.catalogMetaDao(), database.projectFamilyDao())
+    }
+    val getProjectFamilyPage: GetProjectFamilyPageUseCase by lazy { GetProjectFamilyPageUseCase(projectFamilyPageRepository) }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
     val legacyDataMigrator: LegacyDataMigrator by lazy {
