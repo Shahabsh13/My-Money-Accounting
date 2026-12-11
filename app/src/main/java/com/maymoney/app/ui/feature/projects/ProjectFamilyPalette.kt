@@ -6,7 +6,7 @@ import androidx.compose.ui.text.font.FontWeight
 /**
  * رنگ‌های صفحهٔ «مدیریت پروژه و خانواده» (بند ۴) در دو تم، از computed style تیره/روشن DOM WebView (اسکریپت 077، CSS
  * `050-hesabno-project-family-management` در `040-settings-and-validation.css` و تنظیم‌های تضاد تم روشن 901؛ Chromium ۳۹۳px،
- * مرجع `work/ref-item4/*.txt`). در تم روشن `main` پس‌زمینهٔ جدا دارد و زیر آن رنگ `.hpf-shell` است؛ در تیره `main` شفاف است.
+ * مرجع `work/ref-item4`، فایل‌های txt). در تم روشن `main` پس‌زمینهٔ جدا دارد و زیر آن رنگ `.hpf-shell` است؛ در تیره `main` شفاف است.
  */
 class ProjectFamilyPalette(
     val Shell: Color,
