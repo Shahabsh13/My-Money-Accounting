@@ -104,19 +104,25 @@ class GetHomeCardsUseCaseTest {
         assertEquals(0, cards.cheques.received)
     }
 
+    /**
+     * WebView (مستند): مبلغ گم‌شده `N += amount` را NaN می‌کند و کل «طلب از اشخاص» و «بدهی و اقساط» «۰» نوشته می‌شود
+     * (`ReceivablesPayables` با null). اصلاح Native: مبلغ گم‌شده صفر است و بقیهٔ مبالغ جمع می‌شوند.
+     */
     @Test
-    fun missingAmountsBecomeNullLikeJavaScriptNaN() = runBlocking {
+    fun missingAmountsCountAsZeroInsteadOfJavaScriptNaN() = runBlocking {
         val cards = useCase(
-            listOf(transaction("income", "check", check("in_bank"), amount = null)),
+            listOf(transaction("income", "check", check("in_bank"), amount = null), transaction("income", "check", check("in_bank"), 900)),
             installments = listOf(installment("pending", 500), installment("overdue", null)),
         )(today)
-        assertNull(cards.checkReceivables)
+        assertEquals(900L, cards.checkReceivables)
         assertEquals(0L, cards.checkPayables)
-        assertNull(cards.remainingInstallments)
+        assertEquals(500L, cards.remainingInstallments)
 
         val people = ReceivablesPayables.of(summary(personReceivables = 7, personPayables = 3), cards)
-        assertNull(people.receivables)
-        assertNull(people.payablesAndInstallments)
+        assertEquals(907L, people.receivables)
+        assertEquals(503L, people.payablesAndInstallments)
+        // ترکیب‌گر هنوز null (NaN) را مثل JS منتقل می‌کند؛ فقط دیگر از این use case null نمی‌آید.
+        assertNull(ReceivablesPayables.of(summary(personReceivables = 7, personPayables = 3), cards.copy(checkReceivables = null)).receivables)
     }
 
     @Test

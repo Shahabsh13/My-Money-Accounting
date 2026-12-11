@@ -38,19 +38,20 @@ class GetHomeCardsUseCase(
             received = checks.count(HomeCardRules::isReceived),
         )
 
-        // JS: `N += amount` با amount نبودن NaN می‌شود؛ اینجا null.
-        var receivables: Long? = 0L
-        var payables: Long? = 0L
+        // اصلاح Native (گذر ناسازگاری‌ها): در JS `N += amount` با یک مبلغ گم‌شده NaN می‌شود و کل «طلب/بدهی و اقساط» (و «مانده
+        // اقساط» ویجت وام‌ها) «۰» نشان داده می‌شود؛ Native مبلغ گم‌شده را صفر می‌گیرد (مثل «قسط بی‌مبلغ = ۰» صفحهٔ وام‌ها، ۵j).
+        var receivables = 0L
+        var payables = 0L
         checks.filter(HomeCardRules::isInProgressCheckDocument).forEach { tx ->
             when (tx.type) {
-                "income" -> receivables = receivables?.let { sum -> tx.amount?.let { sum + it } }
-                "expense" -> payables = payables?.let { sum -> tx.amount?.let { sum + it } }
+                "income" -> receivables += tx.amount ?: 0L
+                "expense" -> payables += tx.amount ?: 0L
             }
         }
 
-        var remaining: Long? = 0L
+        var remaining = 0L
         installments.getAll().filter { it.status == "pending" || it.status == "overdue" }.forEach { item ->
-            remaining = remaining?.let { sum -> item.amount?.let { sum + it } }
+            remaining += item.amount ?: 0L
         }
 
         val inbox = bankSms.getAll()

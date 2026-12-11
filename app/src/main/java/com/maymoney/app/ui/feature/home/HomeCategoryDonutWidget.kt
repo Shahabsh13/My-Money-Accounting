@@ -137,9 +137,7 @@ private fun Donut(ui: CategoryDonutUi, modifier: Modifier) {
             ui.slices.forEachIndexed { index, slice ->
                 val width = (if (index == ui.selected) 19f else 15f) * unit
                 val sweep = slice.sweep
-                if (sweep == null) {
-                    drawCircle(slice.color, radius, style = Stroke(width = width))
-                } else if (sweep > 0f) {
+                if (sweep > 0f) {
                     drawArc(
                         color = slice.color,
                         startAngle = -90f + slice.start * 360f,

@@ -4,8 +4,10 @@ package com.maymoney.app.data.local.query
  * متن SQL جست‌وجوی فهرست تراکنش‌ها، معادل شرط `f` در `067-inline.js`: `includes` روی متن کوچک‌شده با `LIKE`
  * (در SQLite برای حروف ASCII بی‌حساس به بزرگی، مثل `toLowerCase`؛ حروف فارسی بزرگ/کوچک ندارند).
  * `documentNumber || id` مثل JS: شمارهٔ سند تهی، رشتهٔ خالی یا عدد صفر ⇒ شناسه. شماره و شناسهٔ صیادی چک مثل `St`
- * پیش از مقایسه ارقام فارسی/عربی را لاتین می‌کنند. `:num` همان `qNum` است (ممکن است خالی باشد، که مثل
- * `includes("")` همه را می‌پذیرد) و تطبیق مبلغ فقط وقتی `qNum` ناخالی و تمام‌رقم است.
+ * پیش از مقایسه ارقام فارسی/عربی را لاتین می‌کنند. `:num` همان `qNum` است و تطبیق مبلغ فقط وقتی `qNum` ناخالی و تمام‌رقم
+ * است. اصلاح Native (گذر ناسازگاری‌ها): در WebView `qNum` خالی (جست‌وجوی فقط-نشانه مثل `/` یا `,`) با `includes("")`
+ * شمارهٔ **همهٔ** اسناد را می‌پذیرد و کل دفتر نشان داده می‌شود؛ Native شمارهٔ سند را با `qNum` خالی تطبیق نمی‌دهد، پس فقط
+ * اسنادی می‌آیند که متنشان آن نشانه را دارد.
  */
 object TransactionListSql {
     /** ستون‌های سبک همهٔ اسناد ([TransactionListKeyRow]) به ترتیب اصلی. */
@@ -38,7 +40,7 @@ object TransactionListSql {
             "destinationAccount LIKE '%' || :raw || '%' ESCAPE '\\' OR project LIKE '%' || :raw || '%' ESCAPE '\\' OR " +
             "familyMember LIKE '%' || :raw || '%' ESCAPE '\\' OR " +
             DOC_KEY + " LIKE '%' || :ascii || '%' ESCAPE '\\' OR " +
-            DOC_KEY + " LIKE '%' || :num || '%' ESCAPE '\\' OR " +
+            "(:num <> '' AND " + DOC_KEY + " LIKE '%' || :num || '%' ESCAPE '\\') OR " +
             "(reversalOfDocNumber IS NOT NULL AND reversalOfDocNumber <> '' AND reversalOfDocNumber LIKE '%' || :ascii || '%' ESCAPE '\\') OR " +
             "(" + NUM_IS_DIGITS + " AND ((amount IS NOT NULL AND amount <> 0 AND CAST(amount AS TEXT) LIKE '%' || :num || '%') OR " +
             "CAST(COALESCE(amount, 0) / 10 AS TEXT) LIKE '%' || :num || '%')) OR " +

@@ -163,6 +163,28 @@ class HomeFormatterTest {
         assertEquals("۹۹۹", HomeFormatter.faLocale(999))
     }
 
+    /** اصلاح Native: برش با درصد منفی در WebView کل دایره را می‌پوشاند و برش‌های بعدی را عقب می‌برد؛ Native کمانی نمی‌کشد. */
+    @Test
+    fun categoryDonutNegativeSliceDrawsNothing() {
+        val donut = CategoryDonut(
+            CategoryPeriod.Days30,
+            expense = DonutSide(
+                1_000,
+                listOf(
+                    DonutSlice("الف", 1_200, 120, null, false),
+                    DonutSlice("برگشتی", -300, -30, null, false),
+                    DonutSlice("ب", 100, 10, null, false),
+                ),
+            ),
+            income = DonutSide(0, emptyList()),
+        )
+        val ui = HomeFormatter.categoryDonut(donut, expense = true, selected = null, HomeSettings(), hidden = false)
+        assertEquals(listOf(1.2f, 0f, 0.1f), ui.slices.map { it.sweep })
+        assertEquals(listOf(0f, 1.2f, 1.2f), ui.slices.map { it.start })
+        assertEquals(listOf("۱۲۰٪", "-۳۰٪", "۱۰٪"), ui.slices.map { it.percentText })
+        assertEquals("—", HomeFormatter.percentText(null))
+    }
+
     @Test
     fun categoryBarsTextsMatchWebView() {
         val bars = CategoryBars(
@@ -197,8 +219,9 @@ class HomeFormatterTest {
 
         val income = HomeFormatter.categoryBars(bars, expense = false, HomeSettings(), hidden = false)
         assertEquals(listOf("۱", "۲"), income.rows.map { it.icon })
-        assertEquals(listOf("۱۰۰٪", "NaN٪"), income.rows.map { it.percentText })
-        assertEquals(listOf(1f, 1f), income.rows.map { it.fraction })
+        // WebView: «NaN٪» با پهنای کامل؛ اصلاح Native: «—» با کمترین پهنا (۳٪).
+        assertEquals(listOf("۱۰۰٪", "—"), income.rows.map { it.percentText })
+        assertEquals(listOf(1f, 0.03f), income.rows.map { it.fraction })
         assertEquals("-۵ ریال", income.rows[0].amountText)
 
         val empty = CategoryBars(CategoryPeriod.Days7, CategoryBarsSide(0, emptyList(), 0, emptyList()), CategoryBarsSide(null, emptyList(), 0, emptyList()))
@@ -228,9 +251,11 @@ class HomeFormatterTest {
         val ui = HomeFormatter.categoryDonut(donut, expense = true, selected = 1, HomeSettings(currencyRaw = "rial"), hidden = false)
         assertEquals("۵۳۴،۷۰۰ ریال", ui.totalText)
         assertEquals("۵ سرفصل", ui.centerCount)
-        assertEquals(listOf("۵۶٪", "۲۸٪", "۲٪", "NaN٪", "۱٪"), ui.slices.map { it.percentText })
-        assertEquals(listOf(0f, 0.56f, 0.84f, 0.86f, 0f), ui.slices.map { it.start })
-        assertEquals(listOf(0.56f, 0.28f, 0.02f, null, 0.01f), ui.slices.map { it.sweep })
+        // WebView: «NaN٪»، dasharray نامعتبر که کل دایره را می‌کشد، و شروع برش بعدی صفر (start ‏0f، sweep ‏null).
+        // اصلاح Native: «—»، بدون کمان، و برش بعدی پشت برش‌های قبلی (۰٫۸۶).
+        assertEquals(listOf("۵۶٪", "۲۸٪", "۲٪", "—", "۱٪"), ui.slices.map { it.percentText })
+        assertEquals(listOf(0f, 0.56f, 0.84f, 0.86f, 0.86f), ui.slices.map { it.start })
+        assertEquals(listOf(0.56f, 0.28f, 0.02f, 0f, 0.01f), ui.slices.map { it.sweep })
         assertEquals(listOf("🏠", null, "🧾", "🧾", "🧾"), ui.slices.map { it.icon })
         assertEquals(1, ui.selected)
         assertEquals("۱۵۰،۰۰۰ ریال", ui.slices[1].centerAmountText)

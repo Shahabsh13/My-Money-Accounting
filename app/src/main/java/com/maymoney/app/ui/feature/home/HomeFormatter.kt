@@ -188,9 +188,10 @@ object HomeFormatter {
                     indexIcon = true,
                     loanLogo = false,
                     amountText = if (hidden) HIDDEN_TODAY_AMOUNT else money(item.amount, settings),
-                    percentText = (percent?.let { Numbers.toPersianDigits(it.toString()) } ?: "NaN") + "٪",
-                    // width: max(percent, 3)% — بیش از ۱۰۰ با overflow بریده می‌شود و NaN پهنای کامل است.
-                    fraction = percent?.let { (maxOf(it, 3L).coerceAtMost(100L) / 100f) } ?: 1f,
+                    percentText = percentText(percent),
+                    // width: max(percent, 3)% — بیش از ۱۰۰ با overflow بریده می‌شود. اصلاح Native: درصد NaN (WebView پهنای کامل و
+                    // «NaN٪») کمترین پهنا و «—».
+                    fraction = percent?.let { (maxOf(it, 3L).coerceAtMost(100L) / 100f) } ?: 0.03f,
                 )
             }
         }
@@ -204,6 +205,12 @@ object HomeFormatter {
         )
     }
 
+    /**
+     * متن درصد ردیف/برش نمودارهای سرفصل خانه. اصلاح Native: درصد NaN (جمع دوره NaN به‌خاطر سند با مبلغ نامعتبر) در WebView
+     * «NaN٪» است؛ Native «—» (درصد نامعلوم).
+     */
+    fun percentText(percent: Long?): String = percent?.let { Numbers.toPersianDigits(it.toString()) + "٪" } ?: "—"
+
     /** رنگ‌های `aN` هسته به ترتیب برش. */
     val donutColors = listOf(
         0xFF10B981, 0xFFF43F5E, 0xFF8B5CF6, 0xFF0EA5E9, 0xFFF59E0B,
@@ -216,21 +223,23 @@ object HomeFormatter {
      */
     fun categoryDonut(donut: CategoryDonut, expense: Boolean, selected: Int?, settings: HomeSettings, hidden: Boolean): CategoryDonutUi {
         val side = if (expense) donut.expense else donut.income
+        // اصلاح Native (گذر ناسازگاری‌ها): در WebView درصد منفی یا NaN یک dasharray نامعتبر است که **کل دایره** را روی بقیهٔ برش‌ها
+        // با رنگ آن برش می‌کشد (و NaN شروع برش‌های بعدی را صفر می‌کند)؛ Native برای آن برش کمانی نمی‌کشد و برش‌های بعدی پشت
+        // سر برش‌های مثبت قبلی می‌آیند.
         var cumulative = 0L
-        var cumulativeNaN = false
         val slices = side.slices.mapIndexed { index, slice ->
             val percent = slice.percent
-            val start = if (cumulativeNaN) 0f else cumulative / 100f
-            if (percent == null) cumulativeNaN = true else cumulative += percent
+            val start = cumulative / 100f
+            if (percent != null && percent > 0) cumulative += percent
             DonutSliceUi(
                 name = slice.name,
                 color = donutColors[index % donutColors.size],
                 icon = if (slice.loanLogo) null else (slice.picture ?: if (expense) "🧾" else "💰").takeUnless { isImageLike(it) },
                 loanLogo = slice.loanLogo,
                 amountText = if (hidden) "•••" else money(slice.amount, settings),
-                percentText = (percent?.let { Numbers.toPersianDigits(it.toString()) } ?: "NaN") + "٪",
+                percentText = percentText(percent),
                 centerAmountText = if (hidden) HIDDEN_TODAY_AMOUNT else money(slice.amount, settings),
-                sweep = percent?.takeIf { it >= 0 }?.let { it / 100f },
+                sweep = percent?.takeIf { it > 0 }?.let { it / 100f } ?: 0f,
                 start = start,
             )
         }

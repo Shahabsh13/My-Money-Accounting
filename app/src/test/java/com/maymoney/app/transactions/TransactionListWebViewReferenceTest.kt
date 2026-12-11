@@ -139,7 +139,20 @@ class TransactionListWebViewReferenceTest {
     @Test fun persianDigitAmountSearchMatchesWebView() = check("q:۵۰۰۰", TransactionListFilter.All, "۵۰۰۰")
     @Test fun documentNumberAndAmountSearchMatchesWebView() = check("q:12", TransactionListFilter.All, "12")
     @Test fun accountSearchMatchesWebView() = check("q:ملت", TransactionListFilter.All, "ملت")
-    @Test fun emptyNumericQueryMatchesEverythingLikeWebView() = check("q:/", TransactionListFilter.All, "/")
+    /**
+     * مرجع WebView (مستند): جست‌وجوی فقط-نشانهٔ `/` با `qNum` خالی و `includes("")` همهٔ ۱۳ سند را نشان می‌دهد. اصلاح
+     * Native (گذر ناسازگاری‌ها): `qNum` خالی شمارهٔ سند را تطبیق نمی‌دهد؛ در seed9 هیچ متن جست‌وجوشدنی‌ای `/` ندارد، پس
+     * فهرست خالی است (شمارندهٔ سربرگ مثل WebView همیشه کل اسناد است).
+     */
+    @Test fun symbolOnlyQueryNoLongerMatchesEverything() {
+        val (webCount, webRows) = expected("q:/")
+        val (allCount, allRows) = expected("all")
+        assertEquals(allCount, webCount)
+        assertEquals(allRows.count { it.startsWith("TX") }, webRows.count { it.startsWith("TX") })
+        val (count, actual) = rows(TransactionListFilter.All, "/")
+        assertEquals(webCount, count)
+        assertEquals(emptyList<String>(), actual)
+    }
 
     @Test
     fun likeWildcardsAreLiteral() {
