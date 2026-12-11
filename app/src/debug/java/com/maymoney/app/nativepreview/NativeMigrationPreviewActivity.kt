@@ -51,6 +51,9 @@ import com.maymoney.app.ui.feature.budgets.BudgetsScreen
 import com.maymoney.app.ui.feature.budgets.BudgetsViewModel
 import com.maymoney.app.ui.feature.payambank.PayambankScreen
 import com.maymoney.app.ui.feature.payambank.PayambankViewModel
+import com.maymoney.app.ui.feature.recurring.RecurringScreen
+import com.maymoney.app.ui.feature.recurring.RecurringTab
+import com.maymoney.app.ui.feature.recurring.RecurringViewModel
 import com.maymoney.app.ui.feature.loans.LoansScreen
 import com.maymoney.app.ui.feature.loans.LoansViewModel
 import com.maymoney.app.ui.feature.reports.ReportsScreen
@@ -160,6 +163,14 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     today = { PersianToday.current().toStorageString() },
                 )
             }
+            // بند ۳: «دوره‌ای و میانبرهای سریع» (فقط-خواندنی؛ زبانه/فیلتر فقط در حافظه).
+            initializer {
+                RecurringViewModel(
+                    getRecurringPage = container.getRecurringPage,
+                    storedValues = container.storedValueRepository,
+                    today = { PersianToday.current().toStorageString() },
+                )
+            }
             // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
             initializer {
                 TransactionsViewModel(
@@ -181,6 +192,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val loansViewModel = provider[LoansViewModel::class.java]
         val budgetsViewModel = provider[BudgetsViewModel::class.java]
         val payambankViewModel = provider[PayambankViewModel::class.java]
+        val recurringViewModel = provider[RecurringViewModel::class.java]
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             var screen by remember { mutableStateOf(SCREEN_MENU) }
@@ -217,6 +229,13 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             val openPayambank = {
                 payambankViewModel.refresh()
                 screen = SCREEN_PAYAMBANK
+            }
+            // صفحه‌ای که Back سیستم از «دوره‌ای و میانبرهای سریع» به آن برمی‌گردد («بیشتر» یا خانه).
+            var recurringReturn by remember { mutableStateOf(SCREEN_MORE) }
+            val openRecurring = { tab: RecurringTab, from: Int ->
+                recurringViewModel.open(tab)
+                recurringReturn = from
+                screen = SCREEN_RECURRING
             }
             val openAccounts = { from: Int ->
                 accountsViewModel.open()
@@ -320,6 +339,18 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onFilter = payambankViewModel::selectFilter,
                     onQuery = payambankViewModel::setQuery,
                 )
+            } else if (screen == SCREEN_RECURRING) {
+                val recurringState by recurringViewModel.state.collectAsState()
+                // مثل WebView نوار پایین ندارد؛ دکمهٔ برگشت مثل `onBack: () => s("more")` به «بیشتر» می‌رود و Back سیستم به صفحهٔ
+                // مبدأ («بیشتر» یا خانه). «تعریف جدید»، «ثبت نوبت جاری»، توقف، ویرایش، حذف، «میانبر جدید»، کلید فعال‌سازی و
+                // جابه‌جایی میانبر وصل‌نشده‌اند (فهرست در ممیزی بند ۳-۲).
+                BackHandler { if (recurringReturn == SCREEN_HOME) openHome() else openMore() }
+                RecurringScreen(
+                    state = recurringState,
+                    onBack = openMore,
+                    onTab = recurringViewModel::selectTab,
+                    onFilter = recurringViewModel::selectFilter,
+                )
             } else if (screen == SCREEN_REPORTS) {
                 val reportsState by reportsViewModel.state.collectAsState()
                 BackHandler { openHome() }
@@ -362,6 +393,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                             "budgeting" -> openBudgets()
                             // ۵l: «پیامبانک» صفحهٔ بومی فقط-خواندنی «پیامبانک هوشمند» را باز می‌کند.
                             "payambank" -> openPayambank()
+                            // بند ۳: «دوره‌ای و میانبرهای سریع» صفحهٔ بومی فقط-خواندنی را روی زبانهٔ «دوره‌ای» باز می‌کند.
+                            "recurring" -> openRecurring(RecurringTab.RECURRING, SCREEN_MORE)
                             else -> Unit
                         }
                     },
@@ -424,6 +457,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                             // ۵h: زبانهٔ «گزارش‌ها» صفحهٔ بومی گزارش ساده را باز می‌کند.
                             HomeAction.TabReports -> openReports()
                             HomeAction.Accounts -> openAccounts(SCREEN_HOME)
+                            // بند ۳: کارت‌ها/«مشاهده سررسیدها» و «تنظیم میانبرها» مثل `onOpenRecurring`/`onManageShortcuts`.
+                            HomeAction.Recurring -> openRecurring(RecurringTab.RECURRING, SCREEN_HOME)
+                            HomeAction.ShortcutSettings -> openRecurring(RecurringTab.SHORTCUTS, SCREEN_HOME)
                             else -> Unit
                         }
                     },
@@ -450,6 +486,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         const val SCREEN_LOANS = 8
         const val SCREEN_BUDGETS = 9
         const val SCREEN_PAYAMBANK = 10
+        const val SCREEN_RECURRING = 11
     }
 }
 

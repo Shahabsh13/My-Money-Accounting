@@ -1,0 +1,606 @@
+package com.maymoney.app.ui.feature.recurring
+
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.maymoney.app.domain.model.RecurringFilter
+import com.maymoney.app.domain.model.RecurringKind
+import com.maymoney.app.domain.model.ShortcutRow
+import com.maymoney.app.domain.model.ShortcutRowKind
+import com.maymoney.app.ui.components.Lucide
+import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.theme.Vazirmatn
+
+/**
+ * صفحهٔ دوتایی فقط-خواندنی «دوره‌ای و میانبرهای سریع» (بند ۳) در تم تیره و روشن: زبانهٔ «دوره‌ای» همان `Aq` («تراکنش‌های
+ * دوره‌ای») و زبانهٔ «میانبرهای سریع» همان `P9` («مدیریت میانبرها»)، با نوار زبانهٔ مشترک `__HesabnoRecurringShortcutTabs`.
+ * زبانه و فیلتر فقط نمایش را عوض می‌کنند؛ «تعریف جدید»، «ثبت نوبت جاری»، توقف/فعال‌سازی، ویرایش، حذف، «میانبر جدید»، کلید
+ * فعال‌سازی و جابه‌جایی میانبر فقط [onUnwired] را صدا می‌زنند (هیچ نوشتنی). زیرعنوان سربرگ «تراکنش‌های دوره‌ای» و «مدیریت
+ * میانبرها» مثل WebView در ۳۹۳px پنهان است. قلم ارقام (`font-mono` در WebView) وزیرمتن با `tnum` است.
+ */
+@Composable
+fun RecurringScreen(
+    state: RecurringUiState,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    onTab: (RecurringTab) -> Unit = {},
+    onFilter: (RecurringFilter) -> Unit = {},
+    onUnwired: (RecurringUnwiredAction) -> Unit = {},
+) {
+    val density = LocalDensity.current
+    val p = RecurringPalette.forTheme(state.themeRaw)
+    CompositionLocalProvider(
+        LocalLayoutDirection provides LayoutDirection.Rtl,
+        LocalDensity provides Density(density.density, fontScale = 1f),
+    ) {
+        Box(modifier = modifier.fillMaxSize().background(p.Page)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .windowInsetsPadding(WindowInsets.statusBars)
+                    .verticalScroll(rememberScrollState())
+                    .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
+            ) {
+                if (state.tab == RecurringTab.RECURRING) {
+                    RecurringHeader(p, onBack) { onUnwired(RecurringUnwiredAction.ADD_RULE) }
+                    Spacer(Modifier.height(15.dp))
+                    Tabs(state.tab, p, onTab)
+                    if (state.view != null) RecurringBody(state, p, onFilter, onUnwired)
+                } else {
+                    ShortcutsHeader(p, onBack) { onUnwired(RecurringUnwiredAction.ADD_SHORTCUT) }
+                    Spacer(Modifier.height(15.dp))
+                    Tabs(state.tab, p, onTab)
+                    Spacer(Modifier.height(15.dp))
+                    InfoBox(p)
+                    val rows = state.shortcuts?.rows
+                    if (rows != null) {
+                        Spacer(Modifier.height(15.dp))
+                        if (rows.isEmpty()) ShortcutsEmpty(p)
+                        rows.forEachIndexed { i, row ->
+                            if (i > 0) Spacer(Modifier.height(9.375.dp))
+                            ShortcutRowView(row, p, onUnwired)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Modifier.tap(onClick: () -> Unit): Modifier =
+    this.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+
+private fun Modifier.box(bg: Color?, border: Color?, radius: Dp): Modifier {
+    val shape = RoundedCornerShape(radius)
+    var m = this.clip(shape)
+    if (bg != null) m = m.background(bg)
+    if (border != null) m = m.border(1.dp, border, shape)
+    return m
+}
+
+private fun Modifier.topLine(color: Color): Modifier =
+    this.drawBehind { drawLine(color, Offset(0f, 0.5f * density), Offset(size.width, 0.5f * density), 1.dp.toPx()) }
+
+/** حاشیهٔ خط‌چین (`border-dashed`) با گوشهٔ گرد. */
+private fun Modifier.dashed(color: Color, radius: Dp): Modifier = this.drawBehind {
+    val w = 1.dp.toPx()
+    drawRoundRect(
+        color = color,
+        topLeft = Offset(w / 2, w / 2),
+        size = androidx.compose.ui.geometry.Size(size.width - w, size.height - w),
+        cornerRadius = CornerRadius(radius.toPx()),
+        style = Stroke(width = w, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 3.dp.toPx()))),
+    )
+}
+
+/** متن با اندازه/ارتفاع خط px وب؛ [mono] = `font-mono` WebView (وزیرمتن + `tnum`). */
+@Composable
+private fun T(
+    text: String,
+    size: Float,
+    color: Color,
+    weight: FontWeight = FontWeight.Normal,
+    lineHeight: Float = size * 1.5f,
+    mono: Boolean = false,
+    maxLines: Int = 1,
+    align: TextAlign = TextAlign.Start,
+    modifier: Modifier = Modifier,
+    overflow: TextOverflow = TextOverflow.Clip,
+) {
+    Text(
+        text = text,
+        modifier = modifier,
+        maxLines = maxLines,
+        softWrap = maxLines > 1,
+        overflow = overflow,
+        style = style(size, color, weight, lineHeight, mono).copy(textAlign = align),
+    )
+}
+
+private fun style(size: Float, color: Color, weight: FontWeight, lineHeight: Float, mono: Boolean) = TextStyle(
+    fontFamily = Vazirmatn,
+    fontWeight = weight,
+    fontSize = size.sp,
+    lineHeight = lineHeight.sp,
+    color = color,
+    fontFeatureSettings = if (mono) "tnum" else null,
+    textDirection = TextDirection.Rtl,
+    lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+)
+
+@Composable
+private fun BackButton(p: RecurringPalette, onBack: () -> Unit) {
+    Box(Modifier.size(37.dp).box(p.BackBg, p.Border, 11.25.dp).tap(onBack), contentAlignment = Alignment.Center) {
+        LucideIcon(Lucide.ArrowRight, 20.dp, p.BackIcon)
+    }
+}
+
+@Composable
+private fun RecurringHeader(p: RecurringPalette, onBack: () -> Unit, onAdd: () -> Unit) {
+    Row(Modifier.fillMaxWidth().height(37.dp), verticalAlignment = Alignment.CenterVertically) {
+        BackButton(p, onBack)
+        Spacer(Modifier.width(7.5.dp))
+        T("تراکنش‌های دوره‌ای", 16.875f, p.Title, FontWeight.Black, lineHeight = 26.25f)
+        Spacer(Modifier.weight(1f))
+        Row(
+            modifier = Modifier.height(31.dp).clip(RoundedCornerShape(11.25.dp))
+                // `bg-gradient-to-r`: از چپ (amber-500) به راست (amber-600)، مستقل از جهت متن.
+                .background(Brush.horizontalGradient(listOf(p.AddRecurringFrom, p.AddRecurringTo)))
+                .tap(onAdd).padding(horizontal = 13.125.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            LucideIcon(Lucide.Plus, 16.dp, p.AddRecurringText)
+            Spacer(Modifier.width(5.625.dp))
+            T("تعریف جدید", 11.25f, p.AddRecurringText, FontWeight.Black, lineHeight = 15f)
+        }
+    }
+}
+
+@Composable
+private fun ShortcutsHeader(p: RecurringPalette, onBack: () -> Unit, onAdd: () -> Unit) {
+    Row(Modifier.fillMaxWidth().height(37.dp), verticalAlignment = Alignment.CenterVertically) {
+        BackButton(p, onBack)
+        Spacer(Modifier.width(11.25.dp))
+        T("مدیریت میانبرها", 18.75f, p.Title, FontWeight.Black, lineHeight = 26.25f, modifier = Modifier.weight(1f))
+        Spacer(Modifier.width(11.25.dp))
+        Row(
+            modifier = Modifier.height(31.dp).box(p.AddShortcutBg, null, 11.25.dp).tap(onAdd).padding(horizontal = 11.25.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            LucideIcon(Lucide.Plus, 16.dp, p.AddShortcutText)
+            Spacer(Modifier.width(5.625.dp))
+            T("میانبر جدید", 11.25f, p.AddShortcutText, FontWeight.Bold, lineHeight = 15f)
+        }
+    }
+}
+
+@Composable
+private fun Tabs(tab: RecurringTab, p: RecurringPalette, onTab: (RecurringTab) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().box(p.Box, p.Border, 15.dp).padding(4.75.dp),
+        horizontalArrangement = Arrangement.spacedBy(5.625.dp),
+    ) {
+        TabButton("دوره‌ای", tab == RecurringTab.RECURRING, p.TabActiveRecurring, Color.White, p) { onTab(RecurringTab.RECURRING) }
+        TabButton("میانبرهای سریع", tab == RecurringTab.SHORTCUTS, p.TabActiveShortcuts, p.TabActiveShortcutsText, p) {
+            onTab(RecurringTab.SHORTCUTS)
+        }
+    }
+}
+
+@Composable
+private fun RowScope.TabButton(label: String, active: Boolean, bg: Color, fg: Color, p: RecurringPalette, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier.weight(1f).height(30.dp).box(if (active) bg else null, null, 11.25.dp).tap(onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        T(label, 11.25f, if (active) fg else p.TabIdleText, FontWeight.Bold, lineHeight = 15f)
+    }
+}
+
+@Composable
+private fun RecurringBody(
+    state: RecurringUiState,
+    p: RecurringPalette,
+    onFilter: (RecurringFilter) -> Unit,
+    onUnwired: (RecurringUnwiredAction) -> Unit,
+) {
+    Spacer(Modifier.height(15.dp))
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
+        SummaryCard("هزینه‌های ماهانه دوره‌ای", Lucide.TrendingDown, p.SummaryExpenseLabel, p.SummaryExpenseIcon, state.expenseText, "مجموع تعهدات دوره‌ای در ماه", p)
+        SummaryCard("درآمدهای ماهانه دوره‌ای", Lucide.TrendingUp, p.SummaryIncomeLabel, p.SummaryIncomeIcon, state.incomeText, "حقوق و درآمدهای مستمر", p)
+    }
+    if (state.dueText.isNotEmpty()) {
+        Spacer(Modifier.height(15.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth().box(p.BannerBg, p.BannerBorder, 15.dp).padding(12.25.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            LucideIcon(Lucide.CircleAlert, 18.dp, p.BannerIcon)
+            Spacer(Modifier.width(9.375.dp))
+            Text(
+                text = buildAnnotatedString {
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                        withStyle(SpanStyle(fontFeatureSettings = "tnum")) { append(state.dueText) }
+                        append(" تراکنش دوره‌ای")
+                    }
+                    append(" آماده ثبت یا سررسید شده‌اند.")
+                },
+                maxLines = 2,
+                style = style(11.25f, p.BannerText, FontWeight.Normal, 15f, false),
+            )
+        }
+    }
+    Spacer(Modifier.height(15.dp))
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 3.75.dp),
+        horizontalArrangement = Arrangement.spacedBy(5.625.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val labels = listOf("همه", "هزینه‌ها", "درآمدها", "انتقال‌ها", "متوقف‌شده")
+        val active = listOf(p.FilterAll, p.FilterExpense, p.FilterIncome, p.FilterTransfer, p.FilterPaused)
+        RecurringFilter.values().forEachIndexed { i, f ->
+            val on = state.filter == f
+            val count = state.filterCounts.getOrElse(i) { "" }
+            Box(
+                modifier = Modifier.height(if (on) 26.25.dp else 28.25.dp)
+                    .box(if (on) active[i].bg else p.FilterIdleBg, if (on) null else p.FilterIdleBorder, 11.25.dp)
+                    .tap { onFilter(f) }.padding(horizontal = if (on) 11.25.dp else 12.25.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                T("${labels[i]} ($count)", 11.25f, if (on) active[i].text else p.FilterIdleText, FontWeight.Bold, lineHeight = 15f, mono = true)
+            }
+        }
+    }
+    Spacer(Modifier.height(15.dp))
+    if (state.cards.isEmpty()) RecurringEmpty(p) { onUnwired(RecurringUnwiredAction.ADD_RULE) }
+    state.cards.forEachIndexed { i, c ->
+        if (i > 0) Spacer(Modifier.height(11.25.dp))
+        RuleCard(c, p, onUnwired)
+    }
+}
+
+@Composable
+private fun RowScope.SummaryCard(label: String, icon: Lucide, labelColor: Color, iconColor: Color, value: String, sub: String, p: RecurringPalette) {
+    Column(Modifier.weight(1f).box(p.Box, p.Border, 15.dp).padding(14.125.dp)) {
+        Row(Modifier.fillMaxWidth().height(16.5.dp), verticalAlignment = Alignment.CenterVertically) {
+            T(label, 11f, labelColor, FontWeight.Bold, lineHeight = 16.5f, modifier = Modifier.weight(1f))
+            LucideIcon(icon, 15.dp, iconColor)
+        }
+        Spacer(Modifier.height(3.75.dp))
+        T(value, 13.125f, p.SummaryValue, FontWeight.Black, lineHeight = 18.75f, mono = true)
+        Spacer(Modifier.height(3.75.dp))
+        T(sub, 10f, p.Muted, lineHeight = 15f)
+    }
+}
+
+private fun kindColors(kind: RecurringKind, p: RecurringPalette) = when (kind) {
+    RecurringKind.EXPENSE -> p.Expense
+    RecurringKind.INCOME -> p.Income
+    RecurringKind.TRANSFER -> p.Transfer
+    RecurringKind.UNKNOWN -> p.Unknown
+}
+
+@Composable
+private fun Chip(text: String, bg: Color, border: Color, fg: Color) {
+    Box(
+        modifier = Modifier.height(19.25.dp).box(bg, border, 50.dp).padding(horizontal = 8.5.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        T(text, 9f, fg, FontWeight.Bold, lineHeight = 13.5f)
+    }
+}
+
+@Composable
+private fun RuleCard(ui: RecurringCardUi, p: RecurringPalette, onUnwired: (RecurringUnwiredAction) -> Unit) {
+    val c = ui.card
+    val k = kindColors(c.kind, p)
+    val border = when {
+        c.paused -> p.CardPausedBorder
+        c.due -> p.CardDueBorder
+        else -> p.Border
+    }
+    Column(
+        modifier = Modifier.fillMaxWidth().alpha(if (c.paused) 0.75f else 1f).box(p.Box, border, 15.dp).padding(16.dp),
+    ) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.Top) {
+                Box(
+                    modifier = Modifier.padding(top = 1.875.dp).size(36.75.dp).box(k.boxBg, k.boxBorder, 11.25.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val icon = when (c.kind) {
+                        RecurringKind.EXPENSE -> Lucide.ArrowUpLeft
+                        RecurringKind.INCOME -> Lucide.ArrowDownRight
+                        RecurringKind.TRANSFER -> Lucide.ArrowLeftRight
+                        RecurringKind.UNKNOWN -> Lucide.Repeat2
+                    }
+                    LucideIcon(icon, 16.dp, k.icon)
+                }
+                Spacer(Modifier.width(9.375.dp))
+                Column(Modifier.weight(1f)) {
+                    Row(Modifier.height(19.25.dp), verticalAlignment = Alignment.CenterVertically) {
+                        T(c.title, 11.25f, p.Title, FontWeight.Black, lineHeight = 15f, modifier = Modifier.weight(1f, fill = false))
+                        Spacer(Modifier.width(7.5.dp))
+                        Chip(c.badge, k.badgeBg, k.boxBorder, k.badgeText)
+                        if (c.paused) {
+                            Spacer(Modifier.width(7.5.dp))
+                            Chip("متوقف شده", p.PausedChipBg, p.PausedChipBorder, p.PausedChipText)
+                        }
+                    }
+                    Spacer(Modifier.height(3.75.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        T(c.categoryText, 11f, p.Meta, lineHeight = 16.5f, maxLines = 3, modifier = Modifier.weight(1f, fill = false))
+                        Spacer(Modifier.width(3.75.dp))
+                        T("·", 11f, p.Meta, lineHeight = 16.5f)
+                        Spacer(Modifier.width(3.75.dp))
+                        if (ui.bankLogo != null) {
+                            BankMark(ui.bankLogo, c.accountText, p)
+                            Spacer(Modifier.width(5.dp))
+                        }
+                        T(c.accountText, 11f, p.Meta, lineHeight = 16.5f)
+                    }
+                }
+            }
+            Spacer(Modifier.width(7.5.dp))
+            Column(horizontalAlignment = Alignment.End) {
+                Spacer(Modifier.height(4.dp))
+                T(ui.amountText, 11.25f, k.amount, FontWeight.Black, lineHeight = 15f, mono = true)
+                Spacer(Modifier.height(1.875.dp))
+                T(c.frequencyText, 10f, p.Muted, lineHeight = 15f, mono = true)
+            }
+        }
+        Spacer(Modifier.height(11.25.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth().box(p.DueBoxBg, p.DueBoxBorder, 11.25.dp).padding(10.375.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            LucideIcon(Lucide.Calendar, 13.dp, p.DueIcon)
+            Spacer(Modifier.width(5.625.dp))
+            T("سررسید بعدی:", 11f, p.DueLabel, lineHeight = 16.5f)
+            Spacer(Modifier.width(5.625.dp))
+            T(c.nextDueText, 11f, if (c.due) p.DueDateOverdue else p.DueDate, FontWeight.Bold, lineHeight = 16.5f, mono = true)
+            if (c.due && !c.paused) {
+                Spacer(Modifier.width(5.625.dp))
+                Box(Modifier.height(17.25.dp).box(p.DueChipBg, null, 3.75.dp).padding(horizontal = 5.625.dp), contentAlignment = Alignment.Center) {
+                    T("سررسید شده", 9f, p.DueChipText, FontWeight.Bold, lineHeight = 13.5f)
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            T(c.executionsText, 10f, p.Muted, lineHeight = 15f, mono = true)
+        }
+        Spacer(Modifier.height(11.25.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth().topLine(p.FooterLine).padding(top = 4.75.dp).height(29.75.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (c.canRegister) {
+                Row(
+                    modifier = Modifier.height(29.75.dp).box(p.RegisterBg, p.RegisterBorder, 11.25.dp)
+                        .tap { onUnwired(RecurringUnwiredAction.REGISTER) }.padding(horizontal = 12.25.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    LucideIcon(Lucide.Zap, 13.dp, p.RegisterIcon)
+                    Spacer(Modifier.width(5.625.dp))
+                    T("ثبت نوبت جاری", 11f, p.RegisterText, FontWeight.Bold, lineHeight = 16.5f)
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            if (c.canToggle) {
+                IconButton(if (c.paused) Lucide.Play else Lucide.Pause, if (c.paused) p.PlayIcon else p.IconButton, null) {
+                    onUnwired(RecurringUnwiredAction.TOGGLE_RULE)
+                }
+                Spacer(Modifier.width(3.75.dp))
+            }
+            IconButton(Lucide.Pencil, p.IconButton, null) { onUnwired(RecurringUnwiredAction.EDIT_RULE) }
+            Spacer(Modifier.width(3.75.dp))
+            IconButton(Lucide.Trash2, p.TrashIcon, p.TrashBg) { onUnwired(RecurringUnwiredAction.DELETE_RULE) }
+        }
+    }
+}
+
+@Composable
+private fun IconButton(icon: Lucide, color: Color, bg: Color?, onClick: () -> Unit) {
+    Box(Modifier.size(29.dp).box(bg, null, 7.5.dp).tap(onClick), contentAlignment = Alignment.Center) {
+        LucideIcon(icon, 14.dp, color)
+    }
+}
+
+@Composable
+private fun BankMark(logo: ByteArray, label: String, p: RecurringPalette) {
+    val bitmap = remember(logo) { BitmapFactory.decodeByteArray(logo, 0, logo.size)?.asImageBitmap() }
+    Box(Modifier.size(18.dp).box(p.BankMarkBg, p.BankMarkBorder, 6.dp).padding(3.dp)) {
+        if (bitmap != null) Image(bitmap, label, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+    }
+}
+
+@Composable
+private fun RecurringEmpty(p: RecurringPalette, onAdd: () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxWidth().box(p.Box, p.Border, 22.5.dp).padding(31.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.size(45.dp).box(p.EmptyIconBg, null, 15.dp), contentAlignment = Alignment.Center) {
+            LucideIcon(Lucide.Repeat2, 24.dp, p.EmptyIcon)
+        }
+        Spacer(Modifier.height(11.25.dp))
+        T("هیچ تراکنش دوره‌ای در این فیلتر یافت نشد", 11.25f, p.EmptyTitle, FontWeight.Bold, lineHeight = 15f, align = TextAlign.Center)
+        Spacer(Modifier.height(11.25.dp))
+        T(
+            "می‌توانید برای اجاره، حقوق، شارژ و اشتراک‌ها تراکنش زمان‌بندی‌شده بسازید.", 11f, p.EmptyBody, lineHeight = 16.5f,
+            maxLines = 3, align = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(Modifier.height(11.25.dp))
+        Row(
+            modifier = Modifier.height(30.dp).box(p.EmptyButtonBg, null, 11.25.dp).tap(onAdd).padding(horizontal = 15.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            LucideIcon(Lucide.Plus, 14.dp, p.EmptyButtonText)
+            Spacer(Modifier.width(5.625.dp))
+            T("تعریف اولین تراکنش دوره‌ای", 11.25f, p.EmptyButtonText, FontWeight.Bold, lineHeight = 15f)
+        }
+    }
+}
+
+@Composable
+private fun InfoBox(p: RecurringPalette) {
+    Row(
+        modifier = Modifier.fillMaxWidth().box(p.InfoBg, p.InfoBorder, 15.dp).padding(14.125.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        LucideIcon(Lucide.Zap, 18.dp, p.InfoIcon, modifier = Modifier.padding(top = 1.875.dp))
+        Spacer(Modifier.width(9.375.dp))
+        T(
+            "با کلیک روی هر میانبر در صفحه اصلی، فرم ثبت تراکنش با اطلاعات از پیش تعیین‌شده باز می‌شود و ثبت نهایی فقط پس از بازبینی شما صورت می‌گیرد.",
+            11.25f, p.InfoText, lineHeight = 18.28f, maxLines = 4, modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+@Composable
+private fun ShortcutsEmpty(p: RecurringPalette) {
+    Column(
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(22.5.dp)).background(p.Box).dashed(p.EmptyDashedBorder, 22.5.dp)
+            .padding(46.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        LucideIcon(Lucide.Zap, 32.dp, p.Grip)
+        Spacer(Modifier.height(11.25.dp))
+        T("میانبری تعریف نشده است", 11.25f, p.EmptyTitle, FontWeight.Bold, lineHeight = 15f, align = TextAlign.Center)
+        Spacer(Modifier.height(11.25.dp))
+        T(
+            "برای ایجاد دسترسی سریع به تراکنش‌های تکراری، میانبر جدید بسازید.", 11f, p.EmptyBody, lineHeight = 16.5f,
+            maxLines = 3, align = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Composable
+private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, onUnwired: (RecurringUnwiredAction) -> Unit) {
+    val k = when (row.kind) {
+        ShortcutRowKind.INCOME -> p.ShortcutIncome
+        ShortcutRowKind.TRANSFER -> p.ShortcutTransfer
+        ShortcutRowKind.EXPENSE -> p.ShortcutExpense
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth().alpha(if (row.enabled) 1f else 0.5f).box(p.Box, p.Border, 15.dp).padding(12.25.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        LucideIcon(Lucide.GripVertical, 18.dp, p.Grip)
+        Spacer(Modifier.width(9.375.dp))
+        Box(Modifier.size(33.75.dp).box(k.boxBg, k.boxBorder, 11.25.dp), contentAlignment = Alignment.Center) {
+            val icon = when (row.kind) {
+                ShortcutRowKind.INCOME -> Lucide.TrendingUp
+                ShortcutRowKind.TRANSFER -> Lucide.ArrowLeftRight
+                ShortcutRowKind.EXPENSE -> Lucide.TrendingDown
+            }
+            LucideIcon(icon, 16.dp, k.icon)
+        }
+        Spacer(Modifier.width(9.375.dp))
+        Column(Modifier.weight(1f)) {
+            Row(Modifier.height(15.dp), verticalAlignment = Alignment.CenterVertically) {
+                T(row.name, 11.25f, p.Title, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Spacer(Modifier.width(7.5.dp))
+                Box(Modifier.height(14.25.dp).box(k.badgeBg, null, 3.75.dp).padding(horizontal = 5.625.dp), contentAlignment = Alignment.Center) {
+                    T(row.badge, 9.5f, k.badgeText, FontWeight.Medium, lineHeight = 14.25f)
+                }
+            }
+            Spacer(Modifier.height(1.875.dp))
+            T(row.subtitle, 11f, p.Muted, lineHeight = 16.5f, mono = true, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
+        }
+        Spacer(Modifier.width(9.375.dp))
+        // کلید فعال‌سازی: در WebView کلاس `w-10 h-6` با قواعد CSS برنامه به ۲۴٫۵×۲۲٫۵px و دایره‌ای جمع می‌شود.
+        Box(
+            modifier = Modifier.width(24.5.dp).height(22.5.dp)
+                .box(if (row.enabled) p.ToggleOnBg else p.ToggleOffBg, if (row.enabled) p.ToggleOnBorder else p.ToggleOffBorder, 50.dp)
+                .tap { onUnwired(RecurringUnwiredAction.TOGGLE_SHORTCUT) },
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(
+                Modifier.size(15.dp).box(
+                    if (row.enabled) p.ToggleOnKnob else p.ToggleOffKnob,
+                    if (row.enabled) null else p.ToggleOffKnobBorder,
+                    50.dp,
+                ),
+            )
+        }
+        Spacer(Modifier.width(9.375.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(1.875.dp)) {
+            ArrowButton(Lucide.ArrowUp, row.canMoveUp, p) { onUnwired(RecurringUnwiredAction.MOVE_UP) }
+            ArrowButton(Lucide.ArrowDown, row.canMoveDown, p) { onUnwired(RecurringUnwiredAction.MOVE_DOWN) }
+        }
+        Spacer(Modifier.width(9.375.dp))
+        Box(Modifier.size(26.25.dp).box(null, null, 7.5.dp).tap { onUnwired(RecurringUnwiredAction.EDIT_SHORTCUT) }, contentAlignment = Alignment.Center) {
+            LucideIcon(Lucide.Pencil, 15.dp, p.IconButton)
+        }
+        Spacer(Modifier.width(9.375.dp))
+        Box(
+            Modifier.size(26.25.dp).box(p.ShortcutTrashBg, null, 7.5.dp).tap { onUnwired(RecurringUnwiredAction.DELETE_SHORTCUT) },
+            contentAlignment = Alignment.Center,
+        ) {
+            LucideIcon(Lucide.Trash2, 15.dp, p.ShortcutTrash)
+        }
+    }
+}
+
+@Composable
+private fun ArrowButton(icon: Lucide, enabled: Boolean, p: RecurringPalette, onClick: () -> Unit) {
+    var m = Modifier.size(20.5.dp).alpha(if (enabled) 1f else 0.2f)
+    if (enabled) m = m.tap(onClick)
+    Box(m, contentAlignment = Alignment.Center) { LucideIcon(icon, 13.dp, p.IconButton) }
+}
