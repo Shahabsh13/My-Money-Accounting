@@ -24,7 +24,7 @@ object SettingsUiTestData {
     class Fixture(val vm: SettingsViewModel, val dao: SettingsTestData.Dao, val stored: Stored)
 
     fun viewModel(theme: String? = null, scenario: String = "defaults"): Fixture {
-        val (repo, dao) = SettingsTestData.repository(SettingsTestData.settingsValues(scenario))
+        val (repo, dao) = SettingsTestData.uiRepository(SettingsTestData.settingsValues(scenario))
         val stored = Stored(if (theme != null) mutableMapOf("hesabno:theme" to theme) else mutableMapOf())
         return Fixture(SettingsViewModel(GetSettingsPageUseCase(repo), stored), dao, stored)
     }

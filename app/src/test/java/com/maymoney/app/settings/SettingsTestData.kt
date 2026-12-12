@@ -3,7 +3,11 @@ package com.maymoney.app.settings
 import com.maymoney.app.data.local.dao.StoredValueDao
 import com.maymoney.app.data.local.entity.StoredValueEntity
 import com.maymoney.app.data.mapper.json.LegacyJson
+import com.maymoney.app.data.mapper.StoredPermissionsMapper
 import com.maymoney.app.data.repository.SettingsPageRepositoryImpl
+import com.maymoney.app.domain.model.SettingsPageSource
+import com.maymoney.app.domain.model.StoredPermissions
+import com.maymoney.app.domain.repository.SettingsPageRepository
 import com.maymoney.app.domain.model.DevicePermissionState
 import com.maymoney.app.domain.repository.DevicePermissionRepository
 import kotlinx.serialization.json.JsonNull
@@ -74,6 +78,33 @@ object SettingsTestData {
     class Device(private val state: DevicePermissionState) : DevicePermissionRepository {
         var reads = 0
         override fun current(): DevicePermissionState { reads++; return state }
+    }
+
+    /**
+     * مخزن جعلی هم‌رفتار [SettingsPageRepositoryImpl] (همان کلیدها و همان نگاشت‌گر) ولی بی‌`Dispatchers.IO`، تا ViewModel با
+     * `UnconfinedTestDispatcher` همزمان بارگذاری شود؛ خواندن‌ها و نوشتن‌ها در همان [Dao] ثبت می‌شوند.
+     */
+    class Repo(private val dao: Dao) : SettingsPageRepository {
+        private suspend fun raw(key: String) = dao.get(key)?.rawValue
+        override suspend fun getSettingsSource() = SettingsPageSource(
+            lockRaw = raw(SettingsPageRepositoryImpl.KEY_LOCK),
+            pinRaw = raw(SettingsPageRepositoryImpl.KEY_PIN),
+            reminderRaw = raw(SettingsPageRepositoryImpl.KEY_REMINDER),
+            reminderTimeRaw = raw(SettingsPageRepositoryImpl.KEY_REMINDER_TIME),
+            checkAlertDaysRaw = raw(SettingsPageRepositoryImpl.KEY_CHECK_ALERT_DAYS),
+            numFormatRaw = raw(SettingsPageRepositoryImpl.KEY_NUM_FORMAT),
+            numberFormatRaw = raw(SettingsPageRepositoryImpl.KEY_NUMBER_FORMAT),
+        )
+        override suspend fun getStoredPermissions() = StoredPermissions(
+            flags = StoredPermissionsMapper.flags(raw(SettingsPageRepositoryImpl.KEY_PERMISSIONS)),
+            smsRaw = raw(SettingsPageRepositoryImpl.KEY_SMS),
+            biometricRaw = raw(SettingsPageRepositoryImpl.KEY_BIOMETRIC),
+        )
+    }
+
+    fun uiRepository(values: Map<String, String>): Pair<Repo, Dao> {
+        val dao = Dao(values)
+        return Repo(dao) to dao
     }
 
     fun repository(values: Map<String, String>): Pair<SettingsPageRepositoryImpl, Dao> {

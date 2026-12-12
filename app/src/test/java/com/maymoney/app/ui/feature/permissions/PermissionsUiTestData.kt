@@ -30,7 +30,7 @@ object PermissionsUiTestData {
     )
 
     fun viewModel(theme: String? = null, values: Map<String, String> = emptyMap(), device: DevicePermissionState = storageOnly): Fixture {
-        val (repo, dao) = SettingsTestData.repository(values)
+        val (repo, dao) = SettingsTestData.uiRepository(values)
         val stored = SettingsUiTestData.Stored(if (theme != null) mutableMapOf("hesabno:theme" to theme) else mutableMapOf())
         val fake = SettingsTestData.Device(device)
         return Fixture(PermissionsViewModel(GetPermissionsPageUseCase(repo, fake), stored), dao, stored, fake)
