@@ -1,0 +1,1996 @@
+{
+ "source": "067-inline.js Rq/Ql («تنظیمات پایه») and oq/ub/B4/vu («مدیریت دسترسی‌ها»), Chromium 393x873; bridge = injected HnBridge.has*Permission mocks",
+ "settings": {
+  "defaults": {
+   "seed": {},
+   "post": null,
+   "lockAfterStartup": null,
+   "title": "تنظیمات پایه",
+   "rows": [
+    {
+     "id": "setting-row-home",
+     "title": "تنظیمات صفحه اول",
+     "subtitle": "چیدمان ویجت‌ها و نمودارها",
+     "badge": "شخصی‌سازی"
+    },
+    {
+     "id": "setting-row-security",
+     "title": "قفل امنیتی",
+     "subtitle": "رمز عبور و اثر انگشت",
+     "badge": "غیرفعال"
+    },
+    {
+     "id": "setting-row-notifications",
+     "title": "اعلان‌ها",
+     "subtitle": "یادآوری هزینه‌ها و سررسید چک وام و قسط",
+     "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+    },
+    {
+     "id": "setting-row-currency-format",
+     "title": "واحد پول و جداسازی ارقام",
+     "subtitle": "ریال، تومان و تفکیک ارقام",
+     "badge": "ریال · ویرگول فارسی"
+    }
+   ]
+  },
+  "values": {
+   "seed": {
+    "hesabno:pin": "1234",
+    "hesabno:reminder": "false",
+    "hesabno:checkAlertDays": "7",
+    "hesabno:numFormat": "slash"
+   },
+   "post": {
+    "hesabno:lock": "true"
+   },
+   "lockAfterStartup": "true",
+   "title": "تنظیمات پایه",
+   "rows": [
+    {
+     "id": "setting-row-home",
+     "title": "تنظیمات صفحه اول",
+     "subtitle": "چیدمان ویجت‌ها و نمودارها",
+     "badge": "شخصی‌سازی"
+    },
+    {
+     "id": "setting-row-security",
+     "title": "قفل امنیتی",
+     "subtitle": "رمز عبور و اثر انگشت",
+     "badge": "فعال"
+    },
+    {
+     "id": "setting-row-notifications",
+     "title": "اعلان‌ها",
+     "subtitle": "یادآوری هزینه‌ها و سررسید چک وام و قسط",
+     "badge": "خاموش · چک وام و قسط ۷ روز"
+    },
+    {
+     "id": "setting-row-currency-format",
+     "title": "واحد پول و جداسازی ارقام",
+     "subtitle": "ریال، تومان و تفکیک ارقام",
+     "badge": "ریال · اسلش (/)"
+    }
+   ]
+  },
+  "legacyFormat": {
+   "seed": {
+    "hesabno:reminderTime": "06:30",
+    "hesabno:checkAlertDays": "abc",
+    "hesabno:numFormat": "",
+    "hesabno:number_format": "space"
+   },
+   "post": null,
+   "lockAfterStartup": null,
+   "title": "تنظیمات پایه",
+   "rows": [
+    {
+     "id": "setting-row-home",
+     "title": "تنظیمات صفحه اول",
+     "subtitle": "چیدمان ویجت‌ها و نمودارها",
+     "badge": "شخصی‌سازی"
+    },
+    {
+     "id": "setting-row-security",
+     "title": "قفل امنیتی",
+     "subtitle": "رمز عبور و اثر انگشت",
+     "badge": "غیرفعال"
+    },
+    {
+     "id": "setting-row-notifications",
+     "title": "اعلان‌ها",
+     "subtitle": "یادآوری هزینه‌ها و سررسید چک وام و قسط",
+     "badge": "۰۶:۳۰ · چک وام و قسط ۳ روز"
+    },
+    {
+     "id": "setting-row-currency-format",
+     "title": "واحد پول و جداسازی ارقام",
+     "subtitle": "ریال، تومان و تفکیک ارقام",
+     "badge": "ریال · فاصله"
+    }
+   ]
+  },
+  "standardToman": {
+   "seed": {
+    "hesabno:numFormat": "standard",
+    "hesabno:checkAlertDays": "-2",
+    "hesabno:reminderTime": "",
+    "hesabno:currency": "toman",
+    "hesabno:reminder": "true"
+   },
+   "post": null,
+   "lockAfterStartup": null,
+   "title": "تنظیمات پایه",
+   "rows": [
+    {
+     "id": "setting-row-home",
+     "title": "تنظیمات صفحه اول",
+     "subtitle": "چیدمان ویجت‌ها و نمودارها",
+     "badge": "شخصی‌سازی"
+    },
+    {
+     "id": "setting-row-security",
+     "title": "قفل امنیتی",
+     "subtitle": "رمز عبور و اثر انگشت",
+     "badge": "غیرفعال"
+    },
+    {
+     "id": "setting-row-notifications",
+     "title": "اعلان‌ها",
+     "subtitle": "یادآوری هزینه‌ها و سررسید چک وام و قسط",
+     "badge": "۲۱:۰۰ · چک وام و قسط -۲ روز"
+    },
+    {
+     "id": "setting-row-currency-format",
+     "title": "واحد پول و جداسازی ارقام",
+     "subtitle": "ریال، تومان و تفکیک ارقام",
+     "badge": "تومان · کاما انگلیسی"
+    }
+   ]
+  },
+  "invalidFormat": {
+   "seed": {
+    "hesabno:numFormat": "weird",
+    "hesabno:number_format": "slash",
+    "hesabno:checkAlertDays": "0"
+   },
+   "post": null,
+   "lockAfterStartup": null,
+   "title": "تنظیمات پایه",
+   "rows": [
+    {
+     "id": "setting-row-home",
+     "title": "تنظیمات صفحه اول",
+     "subtitle": "چیدمان ویجت‌ها و نمودارها",
+     "badge": "شخصی‌سازی"
+    },
+    {
+     "id": "setting-row-security",
+     "title": "قفل امنیتی",
+     "subtitle": "رمز عبور و اثر انگشت",
+     "badge": "غیرفعال"
+    },
+    {
+     "id": "setting-row-notifications",
+     "title": "اعلان‌ها",
+     "subtitle": "یادآوری هزینه‌ها و سررسید چک وام و قسط",
+     "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+    },
+    {
+     "id": "setting-row-currency-format",
+     "title": "واحد پول و جداسازی ارقام",
+     "subtitle": "ریال، تومان و تفکیک ارقام",
+     "badge": "ریال · ویرگول فارسی"
+    }
+   ]
+  },
+  "spacedDays": {
+   "seed": {
+    "hesabno:checkAlertDays": " 5 ",
+    "hesabno:reminder": "FALSE",
+    "hesabno:numFormat": "comma"
+   },
+   "post": null,
+   "lockAfterStartup": null,
+   "title": "تنظیمات پایه",
+   "rows": [
+    {
+     "id": "setting-row-home",
+     "title": "تنظیمات صفحه اول",
+     "subtitle": "چیدمان ویجت‌ها و نمودارها",
+     "badge": "شخصی‌سازی"
+    },
+    {
+     "id": "setting-row-security",
+     "title": "قفل امنیتی",
+     "subtitle": "رمز عبور و اثر انگشت",
+     "badge": "غیرفعال"
+    },
+    {
+     "id": "setting-row-notifications",
+     "title": "اعلان‌ها",
+     "subtitle": "یادآوری هزینه‌ها و سررسید چک وام و قسط",
+     "badge": "۲۱:۰۰ · چک وام و قسط ۵ روز"
+    },
+    {
+     "id": "setting-row-currency-format",
+     "title": "واحد پول و جداسازی ارقام",
+     "subtitle": "ریال، تومان و تفکیک ارقام",
+     "badge": "ریال · ویرگول فارسی"
+    }
+   ]
+  },
+  "decimalDays": {
+   "seed": {
+    "hesabno:checkAlertDays": "2.5",
+    "hesabno:number_format": "standard"
+   },
+   "post": null,
+   "lockAfterStartup": null,
+   "title": "تنظیمات پایه",
+   "rows": [
+    {
+     "id": "setting-row-home",
+     "title": "تنظیمات صفحه اول",
+     "subtitle": "چیدمان ویجت‌ها و نمودارها",
+     "badge": "شخصی‌سازی"
+    },
+    {
+     "id": "setting-row-security",
+     "title": "قفل امنیتی",
+     "subtitle": "رمز عبور و اثر انگشت",
+     "badge": "غیرفعال"
+    },
+    {
+     "id": "setting-row-notifications",
+     "title": "اعلان‌ها",
+     "subtitle": "یادآوری هزینه‌ها و سررسید چک وام و قسط",
+     "badge": "۲۱:۰۰ · چک وام و قسط ۲.۵ روز"
+    },
+    {
+     "id": "setting-row-currency-format",
+     "title": "واحد پول و جداسازی ارقام",
+     "subtitle": "ریال، تومان و تفکیک ارقام",
+     "badge": "ریال · کاما انگلیسی"
+    }
+   ]
+  },
+  "lockInvalidPin": {
+   "seed": {
+    "hesabno:lock": "true",
+    "hesabno:pin": "12a4"
+   },
+   "post": null,
+   "lockAfterStartup": "false",
+   "title": "تنظیمات پایه",
+   "rows": [
+    {
+     "id": "setting-row-home",
+     "title": "تنظیمات صفحه اول",
+     "subtitle": "چیدمان ویجت‌ها و نمودارها",
+     "badge": "شخصی‌سازی"
+    },
+    {
+     "id": "setting-row-security",
+     "title": "قفل امنیتی",
+     "subtitle": "رمز عبور و اثر انگشت",
+     "badge": "غیرفعال"
+    },
+    {
+     "id": "setting-row-notifications",
+     "title": "اعلان‌ها",
+     "subtitle": "یادآوری هزینه‌ها و سررسید چک وام و قسط",
+     "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+    },
+    {
+     "id": "setting-row-currency-format",
+     "title": "واحد پول و جداسازی ارقام",
+     "subtitle": "ریال، تومان و تفکیک ارقام",
+     "badge": "ریال · ویرگول فارسی"
+    }
+   ]
+  },
+  "lockNoPin": {
+   "seed": {
+    "hesabno:lock": "true"
+   },
+   "post": null,
+   "lockAfterStartup": "false",
+   "title": "تنظیمات پایه",
+   "rows": [
+    {
+     "id": "setting-row-home",
+     "title": "تنظیمات صفحه اول",
+     "subtitle": "چیدمان ویجت‌ها و نمودارها",
+     "badge": "شخصی‌سازی"
+    },
+    {
+     "id": "setting-row-security",
+     "title": "قفل امنیتی",
+     "subtitle": "رمز عبور و اثر انگشت",
+     "badge": "غیرفعال"
+    },
+    {
+     "id": "setting-row-notifications",
+     "title": "اعلان‌ها",
+     "subtitle": "یادآوری هزینه‌ها و سررسید چک وام و قسط",
+     "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+    },
+    {
+     "id": "setting-row-currency-format",
+     "title": "واحد پول و جداسازی ارقام",
+     "subtitle": "ریال، تومان و تفکیک ارقام",
+     "badge": "ریال · ویرگول فارسی"
+    }
+   ]
+  },
+  "lockUpper": {
+   "seed": {
+    "hesabno:pin": "1234"
+   },
+   "post": {
+    "hesabno:lock": "TRUE"
+   },
+   "lockAfterStartup": "TRUE",
+   "title": "تنظیمات پایه",
+   "rows": [
+    {
+     "id": "setting-row-home",
+     "title": "تنظیمات صفحه اول",
+     "subtitle": "چیدمان ویجت‌ها و نمودارها",
+     "badge": "شخصی‌سازی"
+    },
+    {
+     "id": "setting-row-security",
+     "title": "قفل امنیتی",
+     "subtitle": "رمز عبور و اثر انگشت",
+     "badge": "غیرفعال"
+    },
+    {
+     "id": "setting-row-notifications",
+     "title": "اعلان‌ها",
+     "subtitle": "یادآوری هزینه‌ها و سررسید چک وام و قسط",
+     "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+    },
+    {
+     "id": "setting-row-currency-format",
+     "title": "واحد پول و جداسازی ارقام",
+     "subtitle": "ریال، تومان و تفکیک ارقام",
+     "badge": "ریال · ویرگول فارسی"
+    }
+   ]
+  },
+  "lockPostInvalidPin": {
+   "seed": {
+    "hesabno:pin": "12"
+   },
+   "post": {
+    "hesabno:lock": "true"
+   },
+   "lockAfterStartup": "true",
+   "title": "تنظیمات پایه",
+   "rows": [
+    {
+     "id": "setting-row-home",
+     "title": "تنظیمات صفحه اول",
+     "subtitle": "چیدمان ویجت‌ها و نمودارها",
+     "badge": "شخصی‌سازی"
+    },
+    {
+     "id": "setting-row-security",
+     "title": "قفل امنیتی",
+     "subtitle": "رمز عبور و اثر انگشت",
+     "badge": "فعال"
+    },
+    {
+     "id": "setting-row-notifications",
+     "title": "اعلان‌ها",
+     "subtitle": "یادآوری هزینه‌ها و سررسید چک وام و قسط",
+     "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+    },
+    {
+     "id": "setting-row-currency-format",
+     "title": "واحد پول و جداسازی ارقام",
+     "subtitle": "ریال، تومان و تفکیک ارقام",
+     "badge": "ریال · ویرگول فارسی"
+    }
+   ]
+  }
+ },
+ "permissions": {
+  "browserDefaults": {
+   "seed": {},
+   "bridge": null,
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۲ از ۷ فعال)",
+   "percent": "٪۲۹",
+   "barWidth": "29%",
+   "barClass": "from-amber-500 to-orange-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "true",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "1"
+    },
+    {
+     "key": "sms",
+     "checked": "false",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "notifications",
+     "checked": "false",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "camera",
+     "checked": "false",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "biometrics",
+     "checked": "false",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "clipboard",
+     "checked": "false",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "network",
+     "checked": "true",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "1"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": null,
+    "sms": null,
+    "biometric": null
+   },
+   "details": null
+  },
+  "bridgeNone": {
+   "seed": {},
+   "bridge": {
+    "notifications": false,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۱ از ۷ فعال)",
+   "percent": "٪۱۴",
+   "barWidth": "14%",
+   "barClass": "from-amber-500 to-orange-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "false",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "sms",
+     "checked": "false",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "notifications",
+     "checked": "false",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "camera",
+     "checked": "false",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "biometrics",
+     "checked": "false",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "clipboard",
+     "checked": "false",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "network",
+     "checked": "true",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "1"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": null,
+    "sms": null,
+    "biometric": null
+   },
+   "details": null
+  },
+  "bridgeAll": {
+   "seed": {},
+   "bridge": {
+    "notifications": true,
+    "sms": true,
+    "camera": true,
+    "storage": true
+   },
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۵ از ۷ فعال)",
+   "percent": "٪۷۱",
+   "barWidth": "71%",
+   "barClass": "from-cyan-500 to-sky-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "true",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "1"
+    },
+    {
+     "key": "sms",
+     "checked": "true",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "1"
+    },
+    {
+     "key": "notifications",
+     "checked": "true",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "1"
+    },
+    {
+     "key": "camera",
+     "checked": "true",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "1"
+    },
+    {
+     "key": "biometrics",
+     "checked": "false",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "clipboard",
+     "checked": "false",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "network",
+     "checked": "true",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "1"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": null,
+    "sms": null,
+    "biometric": null
+   },
+   "details": [
+    {
+     "key": "storage",
+     "whyLabel": "علت استفاده: ",
+     "why": "برای ذخیره امن تراکنش‌ها، اسناد مالی، سرفصل‌ها و ایجاد فایل‌های خروجی اکسل و نسخه پشتیبان بر روی حافظه دستگاه.",
+     "privacyLabel": "حریم خصوصی: ",
+     "privacy": "کلیه داده‌ها فقط در فضای اختصاصی برنامه ذخیره شده و هیچ دسترسی به سایر فایل‌های شخصی شما وجود ندارد.",
+     "open": 1
+    },
+    {
+     "key": "sms",
+     "whyLabel": "علت استفاده: ",
+     "why": "جهت تشخیص فوری تراکنش‌های بانکی، پر کردن خودکار فرم‌های هزینه/درآمد و ویجت پیامبانک در صفحه اول.",
+     "privacyLabel": "حریم خصوصی: ",
+     "privacy": "تنها پیامک‌های ارسالی از سرشماره‌های رسمی بانک‌های عضو شتاب پردازش شده و هیچ پیامک شخصی خوانده نمی‌شود.",
+     "open": 1
+    },
+    {
+     "key": "notifications",
+     "whyLabel": "علت استفاده: ",
+     "why": "برای یادآوری موعد وصول یا پرداخت چک‌ها، موعد پرداخت اقساط و ثبت روزانه حساب‌ها حتی زمانی که برنامه بسته است.",
+     "privacyLabel": "حریم خصوصی: ",
+     "privacy": "اعلان‌ها کاملاً به صورت محلی در داخل دستگاه شما زمان‌بندی می‌شوند و از هیچ سرور واسطی ارسال نمی‌گردند.",
+     "open": 1
+    },
+    {
+     "key": "camera",
+     "whyLabel": "علت استفاده: ",
+     "why": "برای عکس گرفتن سریع از برگه چک یا رسیدهای فیزیکی خرید و پیوست کردن مستقیم آن به سند مالی.",
+     "privacyLabel": "حریم خصوصی: ",
+     "privacy": "تصاویر ثبت‌شده فقط در پوشه اختصاصی My Money روی دستگاه شما قرار گرفته و به جایی آپلود نمی‌شوند.",
+     "open": 1
+    },
+    {
+     "key": "biometrics",
+     "whyLabel": "علت استفاده: ",
+     "why": "جهت احراز هویت سریع و حفاظت از حریم خصوصی مالی شما بدون نیاز به تایپ مداوم رمز ۴ رقمی.",
+     "privacyLabel": "حریم خصوصی: ",
+     "privacy": "اطلاعات بیومتریک مستقیماً توسط سیستم‌عامل امن دستگاه پردازش شده و My Money هرگز به اثر انگشت دسترسی ندارد.",
+     "open": 1
+    },
+    {
+     "key": "clipboard",
+     "whyLabel": "علت استفاده: ",
+     "why": "برای اینکه با زدن دکمه «چسباندن متن» در ویجت پیامبانک یا فرم تراکنش، متن کپی‌شده فوراً آنالیز شود.",
+     "privacyLabel": "حریم خصوصی: ",
+     "privacy": "برنامه تنها زمانی به کلیپ‌بورد دسترسی پیدا می‌کند که خودتان صریحاً دکمه چسباندن را فشار دهید.",
+     "open": 1
+    },
+    {
+     "key": "network",
+     "whyLabel": "علت استفاده: ",
+     "why": "جهت اتصال به سرویس‌های ذخیره‌سازی ابری، بک‌آپ دوره‌ای و دریافت نرخ‌های مرجع یا نسخه‌های جدید.",
+     "privacyLabel": "حریم خصوصی: ",
+     "privacy": "برنامه به صورت کامل آفلاین عمل می‌کند و استفاده از اینترنت کاملاً اختیاری و تحت کنترل شماست.",
+     "open": 1
+    }
+   ],
+   "detailsAfterCollapse": 0
+  },
+  "allGranted": {
+   "seed": {
+    "hesabno:permissions": {
+     "clipboardGranted": true
+    },
+    "hesabno:biometric": "true"
+   },
+   "bridge": {
+    "notifications": true,
+    "sms": true,
+    "camera": true,
+    "storage": true
+   },
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۷ از ۷ فعال)",
+   "percent": "٪۱۰۰",
+   "barWidth": "100%",
+   "barClass": "from-emerald-500 to-teal-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "true",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "1"
+    },
+    {
+     "key": "sms",
+     "checked": "true",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "1"
+    },
+    {
+     "key": "notifications",
+     "checked": "true",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "1"
+    },
+    {
+     "key": "camera",
+     "checked": "true",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "1"
+    },
+    {
+     "key": "biometrics",
+     "checked": "true",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "1"
+    },
+    {
+     "key": "clipboard",
+     "checked": "true",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "1"
+    },
+    {
+     "key": "network",
+     "checked": "true",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "1"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": "{\"clipboardGranted\":true}",
+    "sms": null,
+    "biometric": "true"
+   },
+   "details": null
+  },
+  "userOff": {
+   "seed": {
+    "hesabno:permissions": {
+     "notifications": false,
+     "sms": true,
+     "camera": false,
+     "storage": false,
+     "network": false,
+     "clipboardGranted": true,
+     "biometrics": true
+    },
+    "hesabno:sms": "false"
+   },
+   "bridge": {
+    "notifications": true,
+    "sms": true,
+    "camera": true,
+    "storage": true
+   },
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۲ از ۷ فعال)",
+   "percent": "٪۲۹",
+   "barWidth": "29%",
+   "barClass": "from-amber-500 to-orange-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "false",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "sms",
+     "checked": "false",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "notifications",
+     "checked": "false",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "camera",
+     "checked": "false",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "biometrics",
+     "checked": "true",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "1"
+    },
+    {
+     "key": "clipboard",
+     "checked": "true",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "1"
+    },
+    {
+     "key": "network",
+     "checked": "false",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "0.8"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": "{\"notifications\":false,\"sms\":true,\"camera\":false,\"storage\":false,\"network\":false,\"clipboardGranted\":true,\"biometrics\":true}",
+    "sms": "false",
+    "biometric": null
+   },
+   "details": null
+  },
+  "biometricRawWins": {
+   "seed": {
+    "hesabno:permissions": {
+     "biometrics": true,
+     "clipboard": true
+    },
+    "hesabno:biometric": "false"
+   },
+   "bridge": {
+    "notifications": true,
+    "sms": true,
+    "camera": true,
+    "storage": true
+   },
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۵ از ۷ فعال)",
+   "percent": "٪۷۱",
+   "barWidth": "71%",
+   "barClass": "from-cyan-500 to-sky-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "true",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "1"
+    },
+    {
+     "key": "sms",
+     "checked": "true",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "1"
+    },
+    {
+     "key": "notifications",
+     "checked": "true",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "1"
+    },
+    {
+     "key": "camera",
+     "checked": "true",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "1"
+    },
+    {
+     "key": "biometrics",
+     "checked": "false",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "clipboard",
+     "checked": "false",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "network",
+     "checked": "true",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "1"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": "{\"biometrics\":true,\"clipboard\":true}",
+    "sms": null,
+    "biometric": "false"
+   },
+   "details": null
+  },
+  "clipboardOffWins": {
+   "seed": {
+    "hesabno:permissions": {
+     "clipboardGranted": true,
+     "clipboard": false,
+     "network": true
+    }
+   },
+   "bridge": {
+    "notifications": false,
+    "sms": true,
+    "camera": false,
+    "storage": true
+   },
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۳ از ۷ فعال)",
+   "percent": "٪۴۳",
+   "barWidth": "43%",
+   "barClass": "from-amber-500 to-orange-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "true",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "1"
+    },
+    {
+     "key": "sms",
+     "checked": "true",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "1"
+    },
+    {
+     "key": "notifications",
+     "checked": "false",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "camera",
+     "checked": "false",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "biometrics",
+     "checked": "false",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "clipboard",
+     "checked": "false",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "network",
+     "checked": "true",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "1"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": "{\"clipboardGranted\":true,\"clipboard\":false,\"network\":true}",
+    "sms": null,
+    "biometric": null
+   },
+   "details": null
+  },
+  "invalidJson": {
+   "seed": {
+    "hesabno:permissions": "{bad"
+   },
+   "bridge": {
+    "notifications": true,
+    "sms": true,
+    "camera": true,
+    "storage": true
+   },
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۵ از ۷ فعال)",
+   "percent": "٪۷۱",
+   "barWidth": "71%",
+   "barClass": "from-cyan-500 to-sky-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "true",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "1"
+    },
+    {
+     "key": "sms",
+     "checked": "true",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "1"
+    },
+    {
+     "key": "notifications",
+     "checked": "true",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "1"
+    },
+    {
+     "key": "camera",
+     "checked": "true",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "1"
+    },
+    {
+     "key": "biometrics",
+     "checked": "false",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "clipboard",
+     "checked": "false",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "network",
+     "checked": "true",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "1"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": "{bad",
+    "sms": null,
+    "biometric": null
+   },
+   "details": null
+  },
+  "nullJson": {
+   "seed": {
+    "hesabno:permissions": "null",
+    "hesabno:biometric": "true"
+   },
+   "bridge": {
+    "notifications": false,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۲ از ۷ فعال)",
+   "percent": "٪۲۹",
+   "barWidth": "29%",
+   "barClass": "from-amber-500 to-orange-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "false",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "sms",
+     "checked": "false",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "notifications",
+     "checked": "false",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "camera",
+     "checked": "false",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "biometrics",
+     "checked": "true",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "1"
+    },
+    {
+     "key": "clipboard",
+     "checked": "false",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "network",
+     "checked": "true",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "1"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": "null",
+    "sms": null,
+    "biometric": "true"
+   },
+   "details": null
+  },
+  "arrayJson": {
+   "seed": {
+    "hesabno:permissions": "[1,2]"
+   },
+   "bridge": {
+    "notifications": true,
+    "sms": true,
+    "camera": true,
+    "storage": true
+   },
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۵ از ۷ فعال)",
+   "percent": "٪۷۱",
+   "barWidth": "71%",
+   "barClass": "from-cyan-500 to-sky-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "true",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "1"
+    },
+    {
+     "key": "sms",
+     "checked": "true",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "1"
+    },
+    {
+     "key": "notifications",
+     "checked": "true",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "1"
+    },
+    {
+     "key": "camera",
+     "checked": "true",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "1"
+    },
+    {
+     "key": "biometrics",
+     "checked": "false",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "clipboard",
+     "checked": "false",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "network",
+     "checked": "true",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "1"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": "[1,2]",
+    "sms": null,
+    "biometric": null
+   },
+   "details": null
+  },
+  "numberJson": {
+   "seed": {
+    "hesabno:permissions": "5"
+   },
+   "bridge": {
+    "notifications": true,
+    "sms": false,
+    "camera": false,
+    "storage": true
+   },
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۳ از ۷ فعال)",
+   "percent": "٪۴۳",
+   "barWidth": "43%",
+   "barClass": "from-amber-500 to-orange-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "true",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "1"
+    },
+    {
+     "key": "sms",
+     "checked": "false",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "notifications",
+     "checked": "true",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "1"
+    },
+    {
+     "key": "camera",
+     "checked": "false",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "biometrics",
+     "checked": "false",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "clipboard",
+     "checked": "false",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "network",
+     "checked": "true",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "1"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": "5",
+    "sms": null,
+    "biometric": null
+   },
+   "details": null
+  },
+  "stringFlags": {
+   "seed": {
+    "hesabno:permissions": {
+     "storage": "false",
+     "notifications": 0,
+     "clipboardGranted": "true",
+     "biometrics": 1
+    },
+    "hesabno:sms": "true"
+   },
+   "bridge": {
+    "notifications": true,
+    "sms": true,
+    "camera": true,
+    "storage": true
+   },
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۵ از ۷ فعال)",
+   "percent": "٪۷۱",
+   "barWidth": "71%",
+   "barClass": "from-cyan-500 to-sky-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "true",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "1"
+    },
+    {
+     "key": "sms",
+     "checked": "true",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "1"
+    },
+    {
+     "key": "notifications",
+     "checked": "true",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "1"
+    },
+    {
+     "key": "camera",
+     "checked": "true",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "1"
+    },
+    {
+     "key": "biometrics",
+     "checked": "false",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "clipboard",
+     "checked": "false",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "network",
+     "checked": "true",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "1"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": "{\"storage\":\"false\",\"notifications\":0,\"clipboardGranted\":\"true\",\"biometrics\":1}",
+    "sms": "true",
+    "biometric": null
+   },
+   "details": null
+  },
+  "smsSavedFalse": {
+   "seed": {
+    "hesabno:permissions": {
+     "sms": false
+    }
+   },
+   "bridge": {
+    "notifications": true,
+    "sms": true,
+    "camera": true,
+    "storage": true
+   },
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۴ از ۷ فعال)",
+   "percent": "٪۵۷",
+   "barWidth": "57%",
+   "barClass": "from-amber-500 to-orange-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "true",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "1"
+    },
+    {
+     "key": "sms",
+     "checked": "false",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "notifications",
+     "checked": "true",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "1"
+    },
+    {
+     "key": "camera",
+     "checked": "true",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "1"
+    },
+    {
+     "key": "biometrics",
+     "checked": "false",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "clipboard",
+     "checked": "false",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "network",
+     "checked": "true",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "1"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": "{\"sms\":false}",
+    "sms": null,
+    "biometric": null
+   },
+   "details": null
+  },
+  "storageOffAndroidOld": {
+   "seed": {
+    "hesabno:permissions": {
+     "storage": true
+    }
+   },
+   "bridge": {
+    "notifications": true,
+    "sms": true,
+    "camera": true,
+    "storage": false
+   },
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۴ از ۷ فعال)",
+   "percent": "٪۵۷",
+   "barWidth": "57%",
+   "barClass": "from-amber-500 to-orange-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "false",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "sms",
+     "checked": "true",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "1"
+    },
+    {
+     "key": "notifications",
+     "checked": "true",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "1"
+    },
+    {
+     "key": "camera",
+     "checked": "true",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "1"
+    },
+    {
+     "key": "biometrics",
+     "checked": "false",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "clipboard",
+     "checked": "false",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "network",
+     "checked": "true",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "1"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": "{\"storage\":true}",
+    "sms": null,
+    "biometric": null
+   },
+   "details": null
+  },
+  "fourOfSeven": {
+   "seed": {
+    "hesabno:permissions": {
+     "clipboardGranted": true
+    }
+   },
+   "bridge": {
+    "notifications": false,
+    "sms": true,
+    "camera": false,
+    "storage": true
+   },
+   "title": "مدیریت دسترسی‌ها",
+   "summaryLabel": "وضعیت کلی مجوزها",
+   "count": "(۴ از ۷ فعال)",
+   "percent": "٪۵۷",
+   "barWidth": "57%",
+   "barClass": "from-amber-500 to-orange-400",
+   "privacy": "امنیت و حریم خصوصی: تمامی داده‌های شما آفلاین و کاملاً محلی در حافظه امن گوشی نگهداری شده و دسترسی به اطلاعات شخصی شما ناممکن است.",
+   "cards": [
+    {
+     "key": "storage",
+     "checked": "true",
+     "title": "حافظه و ذخیره‌سازی فایل‌ها",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": "ضروری سیستم",
+     "subtitle": "ذخیره پایگاه‌داده محلی، فایل‌های پشتیبان و خروجی اکسل/CSV",
+     "dimmed": "1"
+    },
+    {
+     "key": "sms",
+     "checked": "true",
+     "title": "پیامک‌ها (پیامبانک بانکی)",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "خواندن و استخراج خودکار مبالغ واریز و برداشت از پیامک‌های بانکی عضو شتاب",
+     "dimmed": "1"
+    },
+    {
+     "key": "notifications",
+     "checked": "false",
+     "title": "اعلان‌ها و نوتیفیکیشن",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "دریافت هشدارهای سررسید چک صیادی، اقساط وام و یادآور روزانه ثبت هزینه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "camera",
+     "checked": "false",
+     "title": "دوربین و اسکن رسیدها",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "عکسبرداری مستقیم از فاکتورها، برگه چک صیادی و رسیدهای بانکی",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "biometrics",
+     "checked": "false",
+     "title": "سنسور اثر انگشت و بیومتریک",
+     "status": "غیرفعال",
+     "statusAttr": "denied",
+     "critical": null,
+     "subtitle": "ورود فوق‌سریع و ایمن با اثر انگشت یا تشخیص چهره دستگاه",
+     "dimmed": "0.8"
+    },
+    {
+     "key": "clipboard",
+     "checked": "true",
+     "title": "کلیپ‌بورد و حافظه موقت متن",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "امکان چسباندن سریع متن پیامک بانک یا شماره کارت و شبا",
+     "dimmed": "1"
+    },
+    {
+     "key": "network",
+     "checked": "true",
+     "title": "شبکه و ارتباط اینترنتی",
+     "status": "✓ مجاز",
+     "statusAttr": "granted",
+     "critical": null,
+     "subtitle": "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار",
+     "dimmed": "1"
+    }
+   ],
+   "buttons": [
+    "بازنشانی پیش‌فرض",
+    "اعطای همه",
+    "تأیید و ذخیره"
+   ],
+   "stored": {
+    "permissions": "{\"clipboardGranted\":true}",
+    "sms": null,
+    "biometric": null
+   },
+   "details": null
+  }
+ }
+}

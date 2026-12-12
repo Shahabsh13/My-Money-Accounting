@@ -7,6 +7,12 @@ import com.maymoney.app.data.repository.RecurringPageRepositoryImpl
 import com.maymoney.app.data.repository.ProjectFamilyPageRepositoryImpl
 import com.maymoney.app.domain.repository.ProjectFamilyPageRepository
 import com.maymoney.app.domain.usecase.projects.GetProjectFamilyPageUseCase
+import com.maymoney.app.data.repository.DevicePermissionRepositoryImpl
+import com.maymoney.app.data.repository.SettingsPageRepositoryImpl
+import com.maymoney.app.domain.repository.DevicePermissionRepository
+import com.maymoney.app.domain.repository.SettingsPageRepository
+import com.maymoney.app.domain.usecase.settings.GetPermissionsPageUseCase
+import com.maymoney.app.domain.usecase.settings.GetSettingsPageUseCase
 import com.maymoney.app.domain.repository.BudgetPageRepository
 import com.maymoney.app.domain.repository.BankSmsPageRepository
 import com.maymoney.app.domain.repository.RecurringPageRepository
@@ -229,6 +235,12 @@ class AppContainer(context: Context) {
         ProjectFamilyPageRepositoryImpl(database.catalogItemDao(), database.catalogMetaDao(), database.projectFamilyDao())
     }
     val getProjectFamilyPage: GetProjectFamilyPageUseCase by lazy { GetProjectFamilyPageUseCase(projectFamilyPageRepository) }
+
+    // بند ۵: «تنظیمات پایه» و «مدیریت دسترسی‌ها» (فقط-خواندنی؛ وضعیت مجوزها فقط با checkSelfPermission، بی‌درخواست).
+    val settingsPageRepository: SettingsPageRepository by lazy { SettingsPageRepositoryImpl(database.storedValueDao()) }
+    val devicePermissionRepository: DevicePermissionRepository by lazy { DevicePermissionRepositoryImpl(appContext) }
+    val getSettingsPage: GetSettingsPageUseCase by lazy { GetSettingsPageUseCase(settingsPageRepository) }
+    val getPermissionsPage: GetPermissionsPageUseCase by lazy { GetPermissionsPageUseCase(settingsPageRepository, devicePermissionRepository) }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
     val legacyDataMigrator: LegacyDataMigrator by lazy {
