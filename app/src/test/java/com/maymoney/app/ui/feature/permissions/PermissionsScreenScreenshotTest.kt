@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import com.maymoney.app.domain.model.PermissionKey
@@ -81,6 +82,10 @@ class PermissionsScreenScreenshotTest {
         compose.onNodeWithText("٪۲۹").assertExists()
         compose.onNodeWithText("ضروری سیستم").assertExists()
         compose.onAllNodesWithText("✓ مجاز")[1].assertExists()
+        // مثل WebView (۳۹۳×۸۷۳، متن خطی): عنوان + «✓ مجاز» + «ضروری سیستم» از ستون متن (۲۴۲٫۹) پهن‌ترند و نشان سوم به سطر دوم می‌رود.
+        val title = compose.onNodeWithText("حافظه و ذخیره‌سازی فایل‌ها").getBoundsInRoot()
+        val critical = compose.onNodeWithText("ضروری سیستم").getBoundsInRoot()
+        assertTrue("$title $critical", critical.top >= title.bottom)
         val bitmap = capture("permissions-dark.png")
         assertPixel(bitmap, 100, 40, 0xFF181B20) // پنل
         assertPixel(bitmap, 100, 90, 0xFF20242B) // کارت وضعیت کلی

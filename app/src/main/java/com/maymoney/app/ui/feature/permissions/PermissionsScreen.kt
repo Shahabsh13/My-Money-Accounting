@@ -62,6 +62,7 @@ import com.maymoney.app.domain.model.PermissionKey
 import com.maymoney.app.domain.model.PermissionsPageView
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
@@ -138,6 +139,7 @@ private fun style(size: Float, color: Color, weight: FontWeight, lineHeight: Flo
     textDirection = TextDirection.Rtl,
     textAlign = TextAlign.Start,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    textMotion = WebText.Motion,
 )
 
 /*
@@ -167,7 +169,7 @@ private fun Paragraph(text: AnnotatedString, size: Float, color: Color, weight: 
 
 private fun labeled(label: String, labelColor: Color, text: String, textColor: Color?, textWeight: FontWeight): AnnotatedString = buildAnnotatedString {
     withStyle(SpanStyle(color = labelColor, fontWeight = FontWeight.Bold)) { append(label) }
-    withStyle(if (textColor != null) SpanStyle(color = textColor, fontWeight = textWeight) else SpanStyle(fontWeight = textWeight)) { append(text) }
+    withStyle(if (textColor != null) SpanStyle(color = textColor, fontWeight = textWeight) else SpanStyle(fontWeight = textWeight)) { append(WebText.blinkLineBreaks(text)) }
 }
 
 /** سربرگ: دکمهٔ ۳۵ (`p-2 rounded-xl`، `ArrowRight` ۲۰)، فاصلهٔ ۱۱٫۲۵، سپر ۳۷٫۵ با گرادیان، فاصلهٔ ۹٫۳۷۵ و عنوان ۱۳٫۱۲۵؛ `pb-3` و خط پایین. */
@@ -284,7 +286,7 @@ private fun Card(
                     if (critical != null) Badge(critical, p.CriticalText, p.CriticalBg, p.CriticalBorder)
                 }
                 Spacer(Modifier.height(1.875.dp))
-                Paragraph(AnnotatedString(card.subtitle), 10.5f, p.Subtitle, p.BodyWeight, 13.125f, maxLines = 2)
+                Paragraph(AnnotatedString(WebText.blinkLineBreaks(card.subtitle)), 10.5f, p.Subtitle, p.BodyWeight, 13.125f, maxLines = 2)
             }
             Spacer(Modifier.width(9.375.dp))
             Switch(on, p, Modifier.padding(top = 1.875.dp)) { onUnwired(PermissionsUnwiredAction.TOGGLE) }

@@ -49,6 +49,7 @@ import com.maymoney.app.domain.model.SettingsRow
 import com.maymoney.app.domain.model.SettingsRowKind
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
@@ -147,6 +148,7 @@ private fun T(
             textDirection = TextDirection.Rtl,
             textAlign = TextAlign.Start,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+            textMotion = WebText.Motion,
         ),
     )
 }
