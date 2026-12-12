@@ -53,6 +53,10 @@ import com.maymoney.app.ui.feature.payambank.PayambankScreen
 import com.maymoney.app.ui.feature.payambank.PayambankViewModel
 import com.maymoney.app.ui.feature.projects.ProjectFamilyScreen
 import com.maymoney.app.ui.feature.projects.ProjectFamilyViewModel
+import com.maymoney.app.ui.feature.permissions.PermissionsScreen
+import com.maymoney.app.ui.feature.permissions.PermissionsViewModel
+import com.maymoney.app.ui.feature.settings.SettingsScreen
+import com.maymoney.app.ui.feature.settings.SettingsViewModel
 import com.maymoney.app.ui.feature.recurring.RecurringScreen
 import com.maymoney.app.ui.feature.recurring.RecurringTab
 import com.maymoney.app.ui.feature.recurring.RecurringViewModel
@@ -180,6 +184,19 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     storedValues = container.storedValueRepository,
                 )
             }
+            // بند ۵: «تنظیمات پایه» و «مدیریت دسترسی‌ها» (فقط-خواندنی؛ هیچ نوشتن و هیچ درخواست مجوز اندرویدی).
+            initializer {
+                SettingsViewModel(
+                    getSettingsPage = container.getSettingsPage,
+                    storedValues = container.storedValueRepository,
+                )
+            }
+            initializer {
+                PermissionsViewModel(
+                    getPermissionsPage = container.getPermissionsPage,
+                    storedValues = container.storedValueRepository,
+                )
+            }
             // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
             initializer {
                 TransactionsViewModel(
@@ -203,6 +220,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val payambankViewModel = provider[PayambankViewModel::class.java]
         val recurringViewModel = provider[RecurringViewModel::class.java]
         val projectFamilyViewModel = provider[ProjectFamilyViewModel::class.java]
+        val settingsViewModel = provider[SettingsViewModel::class.java]
+        val permissionsViewModel = provider[PermissionsViewModel::class.java]
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             var screen by remember { mutableStateOf(SCREEN_MENU) }
@@ -250,6 +269,14 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             val openProjectFamily = {
                 projectFamilyViewModel.open()
                 screen = SCREEN_PROJECT_FAMILY
+            }
+            val openSettings = {
+                settingsViewModel.refresh()
+                screen = SCREEN_SETTINGS
+            }
+            val openPermissions = {
+                permissionsViewModel.open()
+                screen = SCREEN_PERMISSIONS
             }
             val openAccounts = { from: Int ->
                 accountsViewModel.open()
@@ -375,6 +402,22 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onBack = openMore,
                     onTab = projectFamilyViewModel::selectTab,
                 )
+            } else if (screen == SCREEN_SETTINGS) {
+                val settingsState by settingsViewModel.state.collectAsState()
+                // بند ۵: مثل WebView (`base-settings` در فهرست صفحه‌های بی‌نوار) نوار پایین ندارد؛ دکمهٔ برگشت (`onBack: () =>
+                // s("more")`) و Back سیستم به «بیشتر». چهار ردیف پنجره‌های نوشتنی WebView‌اند و وصل نشده‌اند (ممیزی بند ۵-۲).
+                BackHandler { openMore() }
+                SettingsScreen(state = settingsState, onBack = openMore)
+            } else if (screen == SCREEN_PERMISSIONS) {
+                val permissionsState by permissionsViewModel.state.collectAsState()
+                // بند ۵: پنجرهٔ تمام‌صفحهٔ `oq` روی «بیشتر»؛ برگشت، «تأیید و ذخیره» (در WebView فقط بستن) و Back سیستم به «بیشتر».
+                // کلیدها، «بازنشانی پیش‌فرض» و «اعطای همه» وصل نیستند: هیچ نوشتن و هیچ درخواست مجوز اندرویدی (ممیزی بند ۵-۲).
+                BackHandler { openMore() }
+                PermissionsScreen(
+                    state = permissionsState,
+                    onBack = openMore,
+                    onToggleDetails = permissionsViewModel::toggleDetails,
+                )
             } else if (screen == SCREEN_REPORTS) {
                 val reportsState by reportsViewModel.state.collectAsState()
                 BackHandler { openHome() }
@@ -421,6 +464,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                             "recurring" -> openRecurring(RecurringTab.RECURRING, SCREEN_MORE)
                             // بند ۴: «پروژه‌ها و اعضای خانواده» (کارت 077) صفحهٔ بومی فقط-خواندنی را روی «پروژه‌ها» باز می‌کند.
                             "projects" -> openProjectFamily()
+                            // بند ۵: «تنظیمات پایه» (`onOpenBaseSettings` ← `base-settings`) و «مدیریت دسترسی‌ها» (پنجرهٔ `oq`).
+                            "baseSettings" -> openSettings()
+                            "permissions" -> openPermissions()
                             else -> Unit
                         }
                     },
@@ -514,6 +560,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         const val SCREEN_PAYAMBANK = 10
         const val SCREEN_RECURRING = 11
         const val SCREEN_PROJECT_FAMILY = 12
+        const val SCREEN_SETTINGS = 13
+        const val SCREEN_PERMISSIONS = 14
     }
 }
 
