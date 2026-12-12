@@ -111,10 +111,11 @@ object BudgetPageRules {
 
     /**
      * تطبیق دستهٔ Native (تصمیم سؤال ۸): کل هزینه‌ها همه را؛ وگرنه دستهٔ سند برابر دستهٔ بودجه یا از زیرحساب‌های آن.
+     * بودجهٔ بی‌دسته (null یا رشتهٔ خالی، فقط دادهٔ خراب) هیچ سندی را نمی‌شمارد (WebView با `includes("")` همه را می‌شمرد).
      */
     fun categoryMatches(docCategory: String?, budgetCategory: String?, descendants: Map<String, Set<String>>): Boolean {
         if (budgetCategory == ALL_EXPENSES) return true
-        if (budgetCategory == null) return false
+        if (budgetCategory.isNullOrEmpty()) return false
         return docCategory == budgetCategory || related(docCategory, budgetCategory, descendants)
     }
 
