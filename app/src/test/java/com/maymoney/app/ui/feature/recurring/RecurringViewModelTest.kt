@@ -65,7 +65,8 @@ class RecurringViewModelTest {
         val f = RecurringTestData.viewModel(theme = "light", empty = true, currency = "toman")
         val s = f.vm.state.value
         assertEquals("light", s.themeRaw)
-        assertEquals("۰ تومان", s.expenseText)
+        // تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۱): «toman» ذخیره‌شده نادیده گرفته می‌شود؛ همیشه ریال، بدون ضریب.
+        assertEquals("۰ ریال", s.expenseText)
         assertEquals("", s.dueText)
         assertTrue(s.cards.isEmpty())
         assertTrue(s.shortcuts!!.rows.isEmpty())

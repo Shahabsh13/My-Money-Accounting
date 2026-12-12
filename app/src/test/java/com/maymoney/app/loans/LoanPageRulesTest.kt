@@ -53,7 +53,7 @@ class LoanPageRulesTest {
 
     private fun JsonObject.str(key: String): String? = (this[key] as? JsonPrimitive)?.takeIf { it != JsonNull }?.contentOrNull
     private fun JsonObject.strings(key: String): List<String>? = (this[key] as? JsonArray)?.map { it.jsonPrimitive.content }
-    private fun money(v: Long): String = Numbers.formatMoney(v.toDouble(), "rial", null)
+    private fun money(v: Long): String = Numbers.formatMoney(v.toDouble(), null)
 
     private fun detail(card: LoanCard): String =
         card.detailPrefix + " " + card.dateLabel + " • " + card.countText + " " + card.countUnit

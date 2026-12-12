@@ -69,8 +69,9 @@ class LoansViewModelTest {
         val s = vm.state.value
         assertEquals("light", s.themeRaw)
         assertEquals("وامی ثبت نشده است", s.view!!.emptyTitle)
-        assertEquals("۰ تومان", s.summaryTexts[0])
-        assertEquals("تومان", s.currencyLabel)
+        // تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۱): «toman» ذخیره‌شده نادیده گرفته می‌شود؛ همیشه ریال، بدون ضریب.
+        assertEquals("۰ ریال", s.summaryTexts[0])
+        assertEquals("ریال", s.currencyLabel)
         assertEquals(0, stored.writes)
     }
 }

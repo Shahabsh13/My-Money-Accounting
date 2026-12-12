@@ -61,7 +61,7 @@ class BudgetPageRulesTest {
     }
 
     private fun checkView(view: String) {
-        val money = { v: Long -> Numbers.formatMoney(v.toDouble(), currency(view), null) }
+        val money = { v: Long -> Numbers.webViewFormatMoney(v.toDouble(), currency(view), null) }
         val page = BudgetPageRules.view(BudgetPageSource(budgets(view), documents, accounts, today))
         val r = ref(view)
         assertEquals("دوره فعال:" + page.monthName + " " + ReportCalendar.fa(page.year), r.s("period"))

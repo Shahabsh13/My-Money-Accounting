@@ -95,8 +95,8 @@ object ChequePageRules {
         val payments = replacementsFor(record, source.replacements)
         val paid = payments.sumOf { it.amount }
         val remaining = if (record != null) maxOf(0.0, kotlin.math.abs((record.amount ?: 0L).toDouble()) - paid) else 0.0
-        val factor = if (source.toman) 10.0 else 1.0
-        val unit = if (source.toman) " تومان" else " ریال"
+        // تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۱): همیشه ریال و بدون ÷۱۰ (WebView 140 در حالت تومان ÷۱۰؛ [webViewNoteAmount]).
+        val unit = " ریال"
         val debtCanceled = record?.check?.debtCanceled == true
         var displayKey = keyFromText(badge) ?: ChequeStatusKey.IN_PROGRESS
         if (resolutionAccount.isNotEmpty()) displayKey = ChequeStatusKey.BOUNCED
@@ -105,11 +105,11 @@ object ChequePageRules {
         var resolutionButton = false
         if (resolutionAccount.isNotEmpty() || payments.isNotEmpty() || debtCanceled) {
             resolutionText = when {
-                debtCanceled -> if (paid != 0.0) "ماندهٔ بدهی لغو شد؛ پرداخت واقعی ثبت‌شده: " + fa(paid / factor) + unit
+                debtCanceled -> if (paid != 0.0) "ماندهٔ بدهی لغو شد؛ پرداخت واقعی ثبت‌شده: " + fa(paid) + unit
                 else "معامله لغو شد؛ چک در سابقهٔ برگشتی باقی است."
                 resolutionAccount.isNotEmpty() && payments.isEmpty() -> "حساب جایگزین قدیمی: $resolutionAccount"
-                else -> "پرداخت جایگزین: " + fa(paid / factor) + " از " +
-                    fa(kotlin.math.abs((record?.amount ?: 0L).toDouble()) / factor) + unit + " · مانده: " + fa(remaining / factor)
+                else -> "پرداخت جایگزین: " + fa(paid) + " از " +
+                    fa(kotlin.math.abs((record?.amount ?: 0L).toDouble())) + unit + " · مانده: " + fa(remaining)
             }
             resolutionButton = record != null && !debtCanceled && resolutionAccount.isEmpty() && !record.returnedWithCorrection &&
                 !truthy(record.reversedByDocNumber) && remaining > 0 &&
@@ -188,6 +188,12 @@ object ChequePageRules {
             pendingConfirmLabel = confirm,
         )
     }
+
+    /**
+     * فقط سند رفتار WebView (اسکریپت 140): مبلغ یادداشت در حالت تومان بر ۱۰ تقسیم و با « تومان» نوشته می‌شد. Native آن را
+     * صدا نمی‌زند (تصمیم صاحب پروژه ۱۴۰۵/۰۹/۲۱: همیشه مقدار ذخیره‌شده با « ریال»).
+     */
+    fun webViewNoteAmount(value: Double, toman: Boolean): String = fa(if (toman) value / 10.0 else value) + if (toman) " تومان" else " ریال"
 
     /** `correctionFor` در 140: فقط چک پرداختی برگشتی/مسترد (یادداشت فقط وقتی `canceled`). */
     private fun correctionText(record: ChequeRecord?, paid: Double): String? {

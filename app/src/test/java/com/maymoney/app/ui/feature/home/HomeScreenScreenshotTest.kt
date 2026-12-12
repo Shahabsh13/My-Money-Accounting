@@ -38,7 +38,7 @@ class HomeScreenScreenshotTest {
                 monthIncome = 25_000_000, monthExpense = 2_050_000, todayIncome = 0, todayExpense = 1_200_000,
                 bankBalance = 0, cashBalance = 0,
             ),
-            HomeSettings(currencyRaw = "rial"),
+            HomeSettings(),
             hidden = false,
         ),
         // همان سناریوی seed2 که در WebView «۱/۱/۱»، «۳/۲/۱» و طلب ۱۲ و بدهی ۳ میلیون نشان داد.
@@ -49,7 +49,7 @@ class HomeScreenScreenshotTest {
                 12_000_000, 3_000_000, 0,
             ),
             com.maymoney.app.domain.model.ReceivablesPayables(12_000_000, 3_000_000),
-            HomeSettings(currencyRaw = "rial"),
+            HomeSettings(),
             hidden = false,
         ),
         widgets = HomeWidgetConfig.parse(null).visibleWidgets(),
@@ -64,7 +64,7 @@ class HomeScreenScreenshotTest {
                 ),
                 incomes = listOf(todayItem(105, "حقوق آذر", 30_000_000, picture = "💰", corrected = true)),
             ),
-            showExpenses = true, showIncomes = true, HomeSettings(currencyRaw = "rial"), hidden = false,
+            showExpenses = true, showIncomes = true, HomeSettings(), hidden = false,
         ),
         categoryBars = HomeFormatter.categoryBars(
             com.maymoney.app.domain.model.CategoryBars(
@@ -81,7 +81,7 @@ class HomeScreenScreenshotTest {
                 ),
                 income = com.maymoney.app.domain.model.CategoryBarsSide(0, emptyList(), 0, emptyList()),
             ),
-            expense = true, HomeSettings(currencyRaw = "rial"), hidden = false,
+            expense = true, HomeSettings(), hidden = false,
         ),
         shortcuts = listOf(ShortcutUi("قهوه", ShortcutKind.Expense, "۴۵،۰۰۰ ریال", true), ShortcutUi("حقوق ماهانه", ShortcutKind.Income, "۳۰۰ ریال", true, com.maymoney.app.domain.model.TransactionTemplate("income", "300", "حقوق", "ملت", null, "حقوق ماهانه"))),
         recent = listOf(
@@ -106,7 +106,7 @@ class HomeScreenScreenshotTest {
                 ),
                 income = com.maymoney.app.domain.model.DonutSide(0, emptyList()),
             ),
-            expense = true, selected = null, HomeSettings(currencyRaw = "rial"), hidden = false,
+            expense = true, selected = null, HomeSettings(), hidden = false,
         ),
     )
 

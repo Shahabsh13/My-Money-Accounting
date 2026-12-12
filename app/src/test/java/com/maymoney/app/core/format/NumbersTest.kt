@@ -101,9 +101,19 @@ class NumbersTest {
         assertEquals("123456789", Numbers.normalizeDigits("۱۲۳٬۴۵۶,۷۸۹"))
         assertEquals("،", Numbers.separatorFor("persian"))
         assertEquals("،", Numbers.separatorFor(null))
-        assertEquals("ریال", Numbers.currencyLabel("rial"))
-        assertEquals("تومان", Numbers.currencyLabel("toman"))
-        assertEquals("تومان", Numbers.currencyLabel(null))
-        assertEquals("۲،۵۰۰ تومان", Numbers.formatMoney(2500.0, "toman", "persian"))
+        // رفتار WebView (`Kr`/`mg`) به‌عنوان سند.
+        assertEquals("ریال", Numbers.webViewCurrencyLabel("rial"))
+        assertEquals("تومان", Numbers.webViewCurrencyLabel("toman"))
+        assertEquals("تومان", Numbers.webViewCurrencyLabel(null))
+        assertEquals("۲،۵۰۰ تومان", Numbers.webViewFormatMoney(2500.0, "toman", "persian"))
+    }
+
+    @Test
+    fun nativeIsAlwaysRialWithTheStoredValue() {
+        // تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۱): تنظیم ریال/تومان حذف شد؛ مقدار ذخیره‌شده بدون ضریب و با «ریال».
+        assertEquals("ریال", Numbers.CURRENCY_LABEL)
+        assertEquals("۲،۵۰۰ ریال", Numbers.formatMoney(2500.0, "persian"))
+        assertEquals("2,500 ریال", Numbers.formatMoney(2500.0, "standard"))
+        assertEquals("۰ ریال", Numbers.formatMoney(null, null))
     }
 }

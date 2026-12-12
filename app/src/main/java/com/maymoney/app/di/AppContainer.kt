@@ -208,7 +208,7 @@ class AppContainer(context: Context) {
 
     // صفحهٔ «مدیریت چک‌ها» (۵i، فقط-خواندنی): اسناد دارای چک، پرداخت‌های جایگزین، ارز و لوگوی بانک.
     val chequePageRepository: ChequePageRepository by lazy { ChequePageRepositoryImpl(database.transactionDao()) }
-    val getChequePage: GetChequePageUseCase by lazy { GetChequePageUseCase(chequePageRepository, storedValueRepository, bankLogos) }
+    val getChequePage: GetChequePageUseCase by lazy { GetChequePageUseCase(chequePageRepository, bankLogos) }
     val loanPageRepository: LoanPageRepository by lazy { LoanPageRepositoryImpl(database.loanDao(), database.installmentDao()) }
     val getLoanPage: GetLoanPageUseCase by lazy { GetLoanPageUseCase(loanPageRepository) }
     val budgetPageRepository: BudgetPageRepository by lazy { BudgetPageRepositoryImpl(database.budgetDao(), transactionRepository) }

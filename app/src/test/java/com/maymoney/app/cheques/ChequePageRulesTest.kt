@@ -43,7 +43,7 @@ class ChequePageRulesTest {
 
     private fun source(key: String): ChequePageSource {
         val tx = fixture[key]!!.jsonArray.mapIndexed { i, o -> TransactionJsonMapper.fromJson(o.jsonObject, i) }
-        return ChequePageSource(tx.mapNotNull(ChequeRecordMapper::record), tx.mapNotNull(ChequeRecordMapper::replacement), toman = false)
+        return ChequePageSource(tx.mapNotNull(ChequeRecordMapper::record), tx.mapNotNull(ChequeRecordMapper::replacement))
     }
 
     private fun JsonObject.str(key: String): String? = (this[key] as? JsonPrimitive)?.takeIf { it != JsonNull }?.contentOrNull
@@ -69,7 +69,7 @@ class ChequePageRulesTest {
             for ((c, card) in cards.zip(view.cards)) {
                 val at = "$name/${card.title}"
                 assertEquals(at, c.str("statusCard"), card.cardKey?.cssKey)
-                val amount = card.amountSign + Numbers.formatMoney(card.amount?.toDouble(), "rial", null)
+                val amount = card.amountSign + Numbers.formatMoney(card.amount?.toDouble(), null)
                 assertEquals(at, c.str("amount"), amount)
                 assertEquals(at, c.str("number"), card.numberText)
                 assertEquals(at, c.str("due"), card.dueText)
@@ -96,10 +96,14 @@ class ChequePageRulesTest {
     }
 
     @Test
-    fun tomanCurrencyDividesNoteAmountsByTen() {
-        val view = ChequePageRules.view(source("transactions").copy(toman = true), ChequeTypeFilter.ALL, ChequeStatusFilter.ALL, "")
+    fun noteAmountsAreRialWithoutDividingByTen() {
+        // رفتار WebView (140) به‌عنوان سند: در حالت تومان مبلغ یادداشت ÷۱۰ و «تومان».
+        assertEquals("۴۰۰٬۰۰۰ تومان", ChequePageRules.webViewNoteAmount(4_000_000.0, toman = true))
+        assertEquals("۴٬۰۰۰٬۰۰۰ ریال", ChequePageRules.webViewNoteAmount(4_000_000.0, toman = false))
+        // Native (تصمیم صاحب پروژه ۱۴۰۵/۰۹/۲۱): همیشه مقدار ذخیره‌شده با «ریال».
+        val view = ChequePageRules.view(source("transactions"), ChequeTypeFilter.ALL, ChequeStatusFilter.ALL, "")
         val card = view.cards.single { it.title == "چک تسویه جزئی" }
-        assertEquals("پرداخت جایگزین: ۴۰۰٬۰۰۰ از ۱٬۰۰۰٬۰۰۰ تومان · مانده: ۶۰۰٬۰۰۰", card.resolutionText)
+        assertEquals("پرداخت جایگزین: ۴٬۰۰۰٬۰۰۰ از ۱۰٬۰۰۰٬۰۰۰ ریال · مانده: ۶٬۰۰۰٬۰۰۰", card.resolutionText)
     }
 
     /** WebView با این داده در حلقهٔ بی‌پایان MutationObserver (140) گیر می‌کند؛ Native هر دو یادداشت را نشان می‌دهد. */
@@ -141,8 +145,10 @@ class ChequePageRulesTest {
         val logos = object : BankLogoRepository {
             override suspend fun logo(shortName: String): ByteArray? { asked += shortName; return if (shortName == "ملی") byteArrayOf(1) else null }
         }
-        val result = GetChequePageUseCase(repo, stored, logos)()
-        assertTrue(result.toman)
+        val result = GetChequePageUseCase(repo, logos)()
+        // تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۱): `hesabno:currency` (اینجا «toman») خوانده نمی‌شود و دست هم نمی‌خورد.
+        assertEquals(0, stored.writes)
+        assertEquals("toman", stored.get("hesabno:currency")?.rawValue)
         assertEquals(14, result.records.count { it.method == "check" })
         assertEquals(1, result.replacements.size)
         assertEquals(setOf("ملی"), result.bankLogos.keys)

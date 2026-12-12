@@ -47,5 +47,6 @@ object ChequesTestData {
         override suspend fun logo(shortName: String): ByteArray? = map[shortName]?.let(BankLogoRepositoryImpl::decode)
     }
 
-    fun useCase(repo: ChequePageRepository, stored: StoredValueRepository) = GetChequePageUseCase(repo, stored, logos)
+    @Suppress("UNUSED_PARAMETER")
+    fun useCase(repo: ChequePageRepository, stored: StoredValueRepository) = GetChequePageUseCase(repo, logos)
 }

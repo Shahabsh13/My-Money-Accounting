@@ -32,7 +32,6 @@ class LoansViewModel(
     val state: StateFlow<LoansUiState> = _state.asStateFlow()
 
     private var source: LoanPageSource? = null
-    private var currency: String = "rial"
     private var numFormat: String? = null
 
     init {
@@ -49,7 +48,6 @@ class LoansViewModel(
     fun refresh() {
         viewModelScope.launch {
             val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
-            currency = if (storedValues.get(HomeSettings.KEY_CURRENCY)?.rawValue == "toman") "toman" else "rial"
             numFormat = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue
                 ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT)?.rawValue
             source = getLoanPage(today())
@@ -79,7 +77,7 @@ class LoansViewModel(
         render(_state.value.copy(schedule = current.copy(loanId = loanId)))
     }
 
-    private fun money(value: Long): String = Numbers.formatMoney(value.toDouble(), currency, numFormat)
+    private fun money(value: Long): String = Numbers.formatMoney(value.toDouble(), numFormat)
 
     private fun render(base: LoansUiState) {
         val src = source
@@ -92,7 +90,7 @@ class LoansViewModel(
         val purchase = base.tab == LoanPageTab.PURCHASES
         _state.value = base.copy(
             view = view,
-            currencyLabel = Numbers.currencyLabel(currency),
+            currencyLabel = Numbers.CURRENCY_LABEL,
             summaryTexts = listOf(
                 money(s.totalValue),
                 money(if (purchase) s.downPayments else s.totalRepay),

@@ -72,7 +72,7 @@ class TransactionListWebViewReferenceTest {
         override suspend fun logo(shortName: String): ByteArray? = null
     }
 
-    private val settings = HomeSettings(currencyRaw = "rial")
+    private val settings = HomeSettings()
     private val today = JalaliDate(1405, 9, 16)
 
     private fun rows(filter: TransactionListFilter, query: String, transactionsRepo: FakeTransactions = FakeTransactions(transactions)): Pair<String, List<String>> =

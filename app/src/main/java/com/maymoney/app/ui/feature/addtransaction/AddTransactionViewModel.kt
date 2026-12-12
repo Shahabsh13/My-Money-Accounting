@@ -84,7 +84,6 @@ class AddTransactionViewModel(
         refreshDate()
         viewModelScope.launch {
             val settings = HomeSettings(
-                currencyRaw = storedValues.get(HomeSettings.KEY_CURRENCY)?.rawValue,
                 numberFormatRaw = (storedValues.get(HomeSettings.KEY_NUM_FORMAT) ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT))?.rawValue,
             )
             numberFormat = settings.numberFormatRaw
@@ -104,7 +103,7 @@ class AddTransactionViewModel(
             _state.update {
                 it.copy(
                     documentBadge = AddTransactionFormatter.documentBadge(number),
-                    currency = if (settings.isToman) "تومان" else "ریال",
+                    currency = Numbers.CURRENCY_LABEL,
                     amountText = AddTransactionFormatter.amount(amountDigits, numberFormat),
                     partyName = party?.name,
                     walletName = wallet?.name,

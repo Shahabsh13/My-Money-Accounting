@@ -2,6 +2,7 @@ package com.maymoney.app.ui.feature.payambank
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.model.BankSmsFilter
 import com.maymoney.app.domain.model.BankSmsPageSource
 import com.maymoney.app.domain.repository.StoredValueRepository
@@ -38,7 +39,6 @@ class PayambankViewModel(
     fun refresh() {
         viewModelScope.launch {
             val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
-            val toman = storedValues.get(HomeSettings.KEY_CURRENCY)?.rawValue == "toman"
             val format = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue
                 ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT)?.rawValue
             separator = when (format) {
@@ -49,7 +49,7 @@ class PayambankViewModel(
             }
             source = getBankSmsPage(today())
             render(
-                PayambankUiState(loaded = true, themeRaw = theme, currencyLabel = if (toman) "تومان" else "ریال"),
+                PayambankUiState(loaded = true, themeRaw = theme, currencyLabel = Numbers.CURRENCY_LABEL),
             )
         }
     }

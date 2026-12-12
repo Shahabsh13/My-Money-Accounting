@@ -98,11 +98,10 @@ class ReportsViewModel(
         job?.cancel()
         job = viewModelScope.launch {
             if (reloadDisplay) {
-                val currency = storedValues.get(HomeSettings.KEY_CURRENCY)?.rawValue
                 val numFormat = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue
                     ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT)?.rawValue
                 val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
-                display = HomeSettings(currencyRaw = currency, numberFormatRaw = numFormat, themeRaw = theme)
+                display = HomeSettings(numberFormatRaw = numFormat, themeRaw = theme)
             }
             val s = settings ?: getSimpleReport.settings(todayKey()).also { settings = it }
             val report = getSimpleReport(s, todayKey())

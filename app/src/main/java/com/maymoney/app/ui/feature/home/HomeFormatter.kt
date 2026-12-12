@@ -46,8 +46,14 @@ object HomeFormatter {
         return "$weekday ${Numbers.toPersianDigits(today.day.toString())} $month ${Numbers.toPersianDigits(today.year.toString())}"
     }
 
-    /** `me`: در حالت تومان مقدار ×۱۰ و گرد می‌شود (Math.round). */
-    fun displayValue(value: Long, settings: HomeSettings): Double = if (settings.isToman) value * 10.0 else value.toDouble()
+    /**
+     * مقدار نمایشی hero: همان مقدار ذخیره‌شده (تصمیم صاحب پروژه ۱۴۰۵/۰۹/۲۱؛ بدون ضریب). WebView (`me`) در حالت تومان ×۱۰
+     * می‌کرد؛ [webViewDisplayValue] آن را فقط برای سند نگه می‌دارد.
+     */
+    fun displayValue(value: Long): Double = value.toDouble()
+
+    /** فقط سند رفتار WebView (`me`): در حالت تومان ×۱۰. */
+    fun webViewDisplayValue(value: Long, currencyRaw: String?): Double = if (currencyRaw == "toman") value * 10.0 else value.toDouble()
 
     /** `F0` با جداکنندهٔ تنظیم‌شده. */
     fun amount(value: Double, settings: HomeSettings): String {
@@ -55,8 +61,9 @@ object HomeFormatter {
         return Numbers.formatAmount(rounded, settings.numberFormatRaw)
     }
 
-    /** برچسب واحد بعد از اسکریپت 154 (متن «ریال» ثابت کامپوننت با واحد تنظیم‌شده جایگزین می‌شود). */
-    fun currencyLabel(settings: HomeSettings): String = if (settings.isToman) "تومان" else "ریال"
+    /** برچسب واحد: همیشه «ریال» (تصمیم صاحب پروژه ۱۴۰۵/۰۹/۲۱؛ WebView با اسکریپت 154 از `hesabno:currency` می‌گرفت). */
+    @Suppress("UNUSED_PARAMETER")
+    fun currencyLabel(settings: HomeSettings): String = Numbers.CURRENCY_LABEL
 
     /** «(بانک و صندوق)» یا «(فقط بانک‌ها)». */
     fun balanceKind(settings: HomeSettings): String = if (settings.includeCash) "(بانک و صندوق)" else "(فقط بانک‌ها)"
@@ -87,9 +94,9 @@ object HomeFormatter {
         return HomeHeroUi(
             incomeLabel = if (today) "درآمد امروز" else "درآمد این ماه",
             expenseLabel = if (today) "هزینه امروز" else "هزینه این ماه",
-            incomeText = if (hidden) HIDDEN_SHORT else amount(displayValue(income, settings), settings),
-            expenseText = if (hidden) HIDDEN_SHORT else amount(displayValue(expense, settings), settings),
-            balanceText = if (hidden) HIDDEN_BALANCE else amount(displayValue(balance, settings), settings),
+            incomeText = if (hidden) HIDDEN_SHORT else amount(displayValue(income), settings),
+            expenseText = if (hidden) HIDDEN_SHORT else amount(displayValue(expense), settings),
+            balanceText = if (hidden) HIDDEN_BALANCE else amount(displayValue(balance), settings),
             balanceKind = balanceKind(settings),
             currencyLabel = currencyLabel(settings),
         )
@@ -102,7 +109,7 @@ object HomeFormatter {
     fun count(value: Int): String = Numbers.toPersianDigits(maxOf(0, value).toString())
 
     /**
-     * `Ze(value)` کامپوننت داشبورد (بدون ضریب ×۱۰ تومان، برخلاف hero) و سپس برچسب واحد اسکریپت 154.
+     * `Ze(value)` کامپوننت داشبورد و «ریال».
      * null یعنی NaN در JS که `F0` آن را «۰» می‌نویسد.
      */
     fun money(value: Long?, settings: HomeSettings): String =

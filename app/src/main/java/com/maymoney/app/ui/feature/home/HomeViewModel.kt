@@ -82,7 +82,6 @@ class HomeViewModel(
             try {
                 val date = today()
                 settings = HomeSettings(
-                    currencyRaw = raw(HomeSettings.KEY_CURRENCY),
                     numberFormatRaw = raw(HomeSettings.KEY_NUM_FORMAT) ?: raw(HomeSettings.KEY_NUMBER_FORMAT),
                     includeCashRaw = raw(HomeSettings.KEY_INCLUDE_CASH),
                     dashboardPeriodRaw = raw(HomeSettings.KEY_DASHBOARD_PERIOD),

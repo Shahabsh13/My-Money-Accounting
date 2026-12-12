@@ -29,7 +29,6 @@ class RecurringViewModel(
     val state: StateFlow<RecurringUiState> = _state.asStateFlow()
 
     private var source: RecurringPageSource? = null
-    private var currency: String? = null
     private var numFormat: String? = null
 
     init {
@@ -46,7 +45,6 @@ class RecurringViewModel(
     fun refresh() {
         viewModelScope.launch {
             val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
-            currency = storedValues.get(HomeSettings.KEY_CURRENCY)?.rawValue
             numFormat = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue
                 ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT)?.rawValue
             source = getRecurringPage(today())
@@ -60,9 +58,8 @@ class RecurringViewModel(
     /** دکمه‌های فیلتر «همه / هزینه‌ها / درآمدها / انتقال‌ها / متوقف‌شده» (فقط نمایش). */
     fun selectFilter(filter: RecurringFilter) = render(_state.value.copy(filter = filter))
 
-    private fun money(value: Double?): String = Numbers.formatMoney(value, currencyValue(), numFormat)
+    private fun money(value: Double?): String = Numbers.formatMoney(value, numFormat)
 
-    private fun currencyValue(): String = if (currency?.trim()?.trim('"') == "toman") "toman" else "rial"
 
     private fun render(base: RecurringUiState) {
         val src = source ?: run { _state.value = base; return }
@@ -77,7 +74,7 @@ class RecurringViewModel(
             incomeText = money(view.monthlyIncome),
             dueText = if (view.dueCount > 0) fa(view.dueCount) else "",
             filterCounts = listOf(view.allCount, view.expenseCount, view.incomeCount, view.transferCount, view.pausedCount).map(fa),
-            shortcuts = ShortcutPageRules.view(src.shortcuts, Numbers.currencyLabel(currencyValue()), Numbers.separatorFor(numFormat)),
+            shortcuts = ShortcutPageRules.view(src.shortcuts, Numbers.CURRENCY_LABEL, Numbers.separatorFor(numFormat)),
         )
     }
 }

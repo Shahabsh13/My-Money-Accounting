@@ -28,7 +28,6 @@ class ChequesViewModel(
     val state: StateFlow<ChequesUiState> = _state.asStateFlow()
 
     private var source: ChequePageSource? = null
-    private var currency: String = "rial"
     private var numFormat: String? = null
 
     init {
@@ -39,7 +38,6 @@ class ChequesViewModel(
     fun refresh() {
         viewModelScope.launch {
             val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
-            currency = if (storedValues.get(HomeSettings.KEY_CURRENCY)?.rawValue == "toman") "toman" else "rial"
             numFormat = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue
                 ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT)?.rawValue
             source = getChequePage()
@@ -65,7 +63,7 @@ class ChequesViewModel(
             cards = view.cards.map { card ->
                 ChequeCardUi(
                     card = card,
-                    amountText = card.amountSign + Numbers.formatMoney(card.amount?.toDouble(), currency, numFormat),
+                    amountText = card.amountSign + Numbers.formatMoney(card.amount?.toDouble(), numFormat),
                     bankLogo = card.bankLogoKey?.let { src.bankLogos[it] },
                 )
             },

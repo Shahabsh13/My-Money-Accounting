@@ -61,13 +61,23 @@ object Numbers {
         return if (negative) "-$digits" else digits
     }
 
-    /** برچسب ارز (هم‌رفتار با `Kr`). */
-    fun currencyLabel(currency: String?): String =
+    /**
+     * برچسب واحد پول Native. تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۱): تنظیم ریال/تومان حذف شد و Native کاملاً ریالی است؛ مبلغ
+     * همان مقدار ذخیره‌شده با «ریال» است (بدون ×۱۰ یا ÷۱۰ و بدون تبدیل داده). مقدار `hesabno:currency` پاک نمی‌شود، فقط
+     * خوانده نمی‌شود.
+     */
+    const val CURRENCY_LABEL = "ریال"
+
+    /** مبلغ + «ریال» (Native؛ `mg` بدون تنظیم ارز). */
+    fun formatMoney(value: Double?, format: String?): String = formatAmount(value, format) + " " + CURRENCY_LABEL
+
+    /** فقط سند رفتار WebView (`Kr`): «تومان» برای `toman` یا نبود مقدار. Native هرگز صدا نمی‌زند. */
+    fun webViewCurrencyLabel(currency: String?): String =
         if (currency == null || currency == "toman") "تومان" else "ریال"
 
-    /** مبلغ + برچسب ارز (هم‌رفتار با `mg`). */
-    fun formatMoney(value: Double?, currency: String?, format: String?): String =
-        formatAmount(value, format) + " " + currencyLabel(currency)
+    /** فقط سند رفتار WebView (`mg`)؛ آزمون‌های مرجع با آن خروجی WebView را بازسازی می‌کنند. */
+    fun webViewFormatMoney(value: Double?, currency: String?, format: String?): String =
+        formatAmount(value, format) + " " + webViewCurrencyLabel(currency)
 
     /** ورودی کاربر → نمایش گروه‌بندی‌شده؛ منفی و خالی رد می‌شود (هم‌رفتار با `Ot`). */
     fun parseAmountInput(raw: String?, format: String?): String {

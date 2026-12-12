@@ -42,7 +42,7 @@ class ReportsScreenScreenshotTest {
         val stored = ReportsTestData.Stored(mutableMapOf("hesabno:simpleReports_year" to "1405", "hesabno:simpleReports_month" to "9"))
         val useCase = ReportsTestData.useCase(ReportsTestData.Transactions(ReportsTestData.transactions), stored)
         val settings = useCase.settings(today.toStorageString()).copy(chartMode = chart, breakdownView = view)
-        ReportsViewModel.state(useCase(settings, today.toStorageString()), HomeSettings(currencyRaw = "rial", themeRaw = theme), today)
+        ReportsViewModel.state(useCase(settings, today.toStorageString()), HomeSettings(themeRaw = theme), today)
     }
 
     private fun capture(name: String): Bitmap {

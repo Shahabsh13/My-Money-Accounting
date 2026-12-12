@@ -52,9 +52,9 @@ class HomeFormatterTest {
     }
 
     @Test
-    fun heroUsesRialByDefaultAndTomanMultipliesByTen() {
+    fun heroIsAlwaysRialWithoutTheTomanMultiplier() {
         val summary = HomeSummary(25_000_000, 2_050_000, 0, 1_200_000, 700, 300)
-        val rial = HomeFormatter.hero(summary, HomeSettings(currencyRaw = "rial"), hidden = false)
+        val rial = HomeFormatter.hero(summary, HomeSettings(), hidden = false)
         assertEquals("۲۵،۰۰۰،۰۰۰", rial.incomeText)
         assertEquals("۲،۰۵۰،۰۰۰", rial.expenseText)
         assertEquals("۱،۰۰۰", rial.balanceText)
@@ -62,12 +62,14 @@ class HomeFormatterTest {
         assertEquals("(بانک و صندوق)", rial.balanceKind)
         assertEquals("درآمد این ماه", rial.incomeLabel)
 
-        val toman = HomeFormatter.hero(summary, HomeSettings(currencyRaw = "toman", numberFormatRaw = "standard"), hidden = false)
-        assertEquals("250,000,000", toman.incomeText.replace(Regex("[۰-۹]")) { (it.value[0] - '۰').toString() })
-        assertEquals("تومان", toman.currencyLabel)
-
-        val other = HomeFormatter.hero(summary, HomeSettings(currencyRaw = "usd"), hidden = false)
-        assertEquals("ریال", other.currencyLabel)
+        // رفتار WebView (`me`) به‌عنوان سند: در حالت تومان ×۱۰ و برچسب «تومان».
+        assertEquals(250_000_000.0, HomeFormatter.webViewDisplayValue(25_000_000, "toman"), 0.0)
+        assertEquals(25_000_000.0, HomeFormatter.webViewDisplayValue(25_000_000, "rial"), 0.0)
+        // Native (تصمیم صاحب پروژه ۱۴۰۵/۰۹/۲۱): همان مقدار ذخیره‌شده با «ریال»؛ تنظیم ارز دیگر خوانده نمی‌شود.
+        val standard = HomeFormatter.hero(summary, HomeSettings(numberFormatRaw = "standard"), hidden = false)
+        assertEquals("25,000,000", standard.incomeText.replace(Regex("[۰-۹]")) { (it.value[0] - '۰').toString() })
+        assertEquals("ریال", standard.currencyLabel)
+        assertEquals(25_000_000.0, HomeFormatter.displayValue(25_000_000), 0.0)
     }
 
     @Test
@@ -95,7 +97,7 @@ class HomeFormatterTest {
     fun cardsTextMatchesTheWebViewDump() {
         val cards = HomeCards(ChequeCounts(1, 12, 0), SmsCounts(3, 2, 1), 12_000_000, 3_000_000, 0)
         val people = ReceivablesPayables(12_000_000, 3_000_000)
-        val ui = HomeFormatter.cards(cards, people, HomeSettings(currencyRaw = "rial"), hidden = false)
+        val ui = HomeFormatter.cards(cards, people, HomeSettings(), hidden = false)
         assertEquals("۱", ui.checkNear)
         assertEquals("۱۲", ui.checkOutgoing)
         assertEquals("۰", ui.checkReceived)
@@ -112,9 +114,9 @@ class HomeFormatterTest {
     }
 
     @Test
-    fun peopleAmountsSkipTheTomanMultiplierAndNaNShowsZero() {
-        // Ze(value) برخلاف hero ضریب ×۱۰ ندارد؛ فقط برچسب واحد (اسکریپت 154) عوض می‌شود.
-        assertEquals("1,500 تومان", HomeFormatter.money(1_500, HomeSettings(currencyRaw = "toman", numberFormatRaw = "standard"))
+    fun peopleAmountsAreRialAndNaNShowsZero() {
+        // Ze(value) ضریبی ندارد؛ برچسب همیشه «ریال» (WebView با اسکریپت 154 در حالت تومان «تومان» می‌نوشت).
+        assertEquals("1,500 ریال", HomeFormatter.money(1_500, HomeSettings(numberFormatRaw = "standard"))
             .replace(Regex("[۰-۹]")) { (it.value[0] - '۰').toString() })
         assertEquals("۰ ریال", HomeFormatter.money(null, HomeSettings()))
         assertEquals("۰", HomeFormatter.count(-3))
@@ -131,7 +133,7 @@ class HomeFormatterTest {
             expenses = listOf(item(1, 900_000, hidden = true), item(2, 40_000, reversal = "4"), item(3, 250_000, fee = 5_000), item(4, 80_000, hidden = true)),
             incomes = listOf(item(5, 30_000_000)),
         )
-        val ui = HomeFormatter.today(data, showExpenses = true, showIncomes = true, HomeSettings(currencyRaw = "rial"), hidden = false)!!
+        val ui = HomeFormatter.today(data, showExpenses = true, showIncomes = true, HomeSettings(), hidden = false)!!
         val expenses = ui.expenses!!
         assertEquals("۲ سند", expenses.badge)
         assertEquals(listOf(2, 3), expenses.rows.map { it.position })
@@ -202,12 +204,12 @@ class HomeFormatterTest {
             ),
             income = CategoryBarsSide(0, emptyList(), 0, listOf(CoreCategoryItem("حقوق", -5, 100), CoreCategoryItem("x", 7, null))),
         )
-        val ui = HomeFormatter.categoryBars(bars, expense = true, HomeSettings(currencyRaw = "rial"), hidden = true)
+        val ui = HomeFormatter.categoryBars(bars, expense = true, HomeSettings(), hidden = true)
         assertEquals("مجموع هزینه‌ها", ui.totalLabel)
         assertEquals("••••••", ui.totalText)
         // ردیف‌ها هم با چشم پنهان می‌شوند.
         assertEquals(listOf("••••", "••••", "••••", "••••"), ui.rows.map { it.amountText })
-        val shown = HomeFormatter.categoryBars(bars, true, HomeSettings(currencyRaw = "rial"), false)
+        val shown = HomeFormatter.categoryBars(bars, true, HomeSettings(), false)
         assertEquals(listOf("۲۹۰،۰۰۰ ریال", "۸۰،۰۰۰ ریال", "۵،۰۰۰ ریال", "۱ ریال"), shown.rows.map { it.amountText })
         assertEquals(listOf("۷۷/۳٪", "۲۱/۳٪", "۱/۳٪", "۰٪"), ui.rows.map { it.percentText })
         assertEquals(listOf("🍔", "📁", "📁", null), ui.rows.map { it.icon })
@@ -215,7 +217,7 @@ class HomeFormatterTest {
         assertEquals(0.03f, ui.rows[3].fraction, 0.0001f)
         assertEquals(290_000f / 375_000f, ui.rows[0].fraction, 0.0001f)
         assertEquals(null, ui.emptyText)
-        assertEquals("۳۷۵،۰۰۰ ریال", HomeFormatter.categoryBars(bars, true, HomeSettings(currencyRaw = "rial"), false).totalText)
+        assertEquals("۳۷۵،۰۰۰ ریال", HomeFormatter.categoryBars(bars, true, HomeSettings(), false).totalText)
 
         val income = HomeFormatter.categoryBars(bars, expense = false, HomeSettings(), hidden = false)
         assertEquals(listOf("۱", "۲"), income.rows.map { it.icon })
@@ -248,7 +250,7 @@ class HomeFormatterTest {
             ),
             income = DonutSide(0, emptyList()),
         )
-        val ui = HomeFormatter.categoryDonut(donut, expense = true, selected = 1, HomeSettings(currencyRaw = "rial"), hidden = false)
+        val ui = HomeFormatter.categoryDonut(donut, expense = true, selected = 1, HomeSettings(), hidden = false)
         assertEquals("۵۳۴،۷۰۰ ریال", ui.totalText)
         assertEquals("۵ سرفصل", ui.centerCount)
         // WebView: «NaN٪»، dasharray نامعتبر که کل دایره را می‌کشد، و شروع برش بعدی صفر (start ‏0f، sweep ‏null).
@@ -275,7 +277,7 @@ class HomeFormatterTest {
         fun sc(name: String, type: String?, amount: String?) = Shortcut(0, null, name, type, amount, null, null, null, null, null, true, null)
         val items = listOf(sc("قهوه", "expense", "45000"), sc("حقوق ماهانه", "income", ""), sc("انتقال", "transfer", "1200000"),
             sc("بی‌نوع", null, "0"), sc("نامعتبر", "expense", "1,000"), sc("منفی", "income", "-5"))
-        val ui = HomeFormatter.shortcuts(items, HomeSettings(currencyRaw = "rial"), hidden = false)
+        val ui = HomeFormatter.shortcuts(items, HomeSettings(), hidden = false)
         assertEquals(listOf("۴۵،۰۰۰ ریال", "دریافت", "۱،۲۰۰،۰۰۰ ریال", "میانبر", "پرداخت", "دریافت"), ui.map { it.subText })
         assertEquals(listOf(true, false, true, false, false, false), ui.map { it.amountShown })
         assertEquals(
@@ -297,7 +299,7 @@ class HomeFormatterTest {
         )
         val ui = HomeFormatter.recurring(
             listOf(rule("اجاره خانه", "monthly", "1405/10/01", 15_000_000), rule("حقوق", "quarterly", "1405/09/30", 30_000_000), rule("؟", "odd", null, 1)),
-            HomeSettings(currencyRaw = "rial"), hidden = false,
+            HomeSettings(), hidden = false,
         )
         assertEquals(RecurringCardUi("ماهانه", "سررسید: ۱۴۰۵/۱۰/۰۱", "اجاره خانه", "۱۵،۰۰۰،۰۰۰ ریال"), ui[0])
         assertEquals(RecurringCardUi("سه ماه یک‌بار (فصلی)", "سررسید: ۱۴۰۵/۰۹/۳۰", "حقوق", "۳۰،۰۰۰،۰۰۰ ریال"), ui[1])
@@ -309,7 +311,7 @@ class HomeFormatterTest {
     /** مرجع WebView (seed6): «۱ وام فعال»، «۱ تسهیلات بانکی جاری»، «۱۰،۰۰۰،۰۰۰ ریال»؛ بدون وام: «بدون وام»/«بدون بدهی اقساطی فعال»/«۰ ریال». */
     @Test
     fun loansWidgetMatchesWebView() {
-        val rial = HomeSettings(currencyRaw = "rial")
+        val rial = HomeSettings()
         assertEquals(LoansUi(true, "۱ وام فعال", "۱ تسهیلات بانکی جاری", "۱۰،۰۰۰،۰۰۰ ریال"), HomeFormatter.loans(1, 10_000_000, rial, false))
         assertEquals(LoansUi(false, "بدون وام", "بدون بدهی اقساطی فعال", "۰ ریال"), HomeFormatter.loans(0, 0, rial, false))
         assertEquals("••••", HomeFormatter.loans(2, 5, rial, true).remainingText)
@@ -318,7 +320,7 @@ class HomeFormatterTest {
     /** مرجع WebView (seed6): «۵۰،۱۲۱،۳۰۱ ریال» زمردی، «-۲،۵۰۰،۰۰۰ ریال» رز، «۰ ریال» زمردی؛ پنهان «••••••». */
     @Test
     fun bankRowsMatchWebView() {
-        val rial = HomeSettings(currencyRaw = "rial")
+        val rial = HomeSettings()
         val items = listOf(HomeBank("ملت", 50_121_301, 0xFFFDECEF, null), HomeBank("بانک ملی", -2_500_000, 0xFFFEF9E7, null), HomeBank("بلوبانک", 0, 0xFFE1F5FE, null))
         val rows = HomeFormatter.banks(items, rial, false)
         assertEquals(listOf("۵۰،۱۲۱،۳۰۱ ریال", "-۲،۵۰۰،۰۰۰ ریال", "۰ ریال"), rows.map { it.amountText })
@@ -329,7 +331,7 @@ class HomeFormatterTest {
     /** مرجع WebView (seed7): «↺ ۱۲۰،۰۰۰ ریال»، «− ۳۵۰،۰۰۰ ریال»، «⇄ ۲،۰۰۰،۰۰۰ ریال»، «+ ۵۰،۰۰۰،۰۰۰ ریال». */
     @Test
     fun recentRowsMatchWebView() {
-        val rial = HomeSettings(currencyRaw = "rial")
+        val rial = HomeSettings()
         fun item(kind: RecentKind, amount: Long, date: String, reversal: String? = null) =
             RecentTransaction(0, "t", kind, "ملت", amount, reversal, false, date, RecentIcon.Glyph("📄"))
         val rows = HomeFormatter.recent(

@@ -28,7 +28,6 @@ class BudgetsViewModel(
     val state: StateFlow<BudgetsUiState> = _state.asStateFlow()
 
     private var source: BudgetPageSource? = null
-    private var currency: String = "rial"
     private var numFormat: String? = null
 
     init {
@@ -39,7 +38,6 @@ class BudgetsViewModel(
     fun refresh() {
         viewModelScope.launch {
             val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
-            currency = if (storedValues.get(HomeSettings.KEY_CURRENCY)?.rawValue == "toman") "toman" else "rial"
             numFormat = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue
                 ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT)?.rawValue
             source = getBudgetPage(today())
@@ -47,7 +45,7 @@ class BudgetsViewModel(
         }
     }
 
-    private fun money(value: Long): String = Numbers.formatMoney(value.toDouble(), currency, numFormat)
+    private fun money(value: Long): String = Numbers.formatMoney(value.toDouble(), numFormat)
 
     private fun fa(value: Any): String = ReportCalendar.fa(value)
 

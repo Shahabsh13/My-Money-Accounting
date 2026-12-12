@@ -53,7 +53,7 @@ class RecurringPageRulesTest {
     private fun JsonObject.b(key: String) = this[key]!!.jsonPrimitive.boolean
     private fun JsonObject.objs(key: String) = this[key]!!.jsonArray.map { it.jsonObject }
     private fun fa(n: Int) = Numbers.toPersianDigits(n.toString())
-    private fun money(v: Double?, currency: String) = Numbers.formatMoney(v, currency, null)
+    private fun money(v: Double?, currency: String) = Numbers.webViewFormatMoney(v, currency, null)
     private fun lucide(kind: RecurringKind) = when (kind) {
         RecurringKind.EXPENSE -> "lucide-arrow-up-left"
         RecurringKind.INCOME -> "lucide-arrow-down-right"
@@ -142,7 +142,7 @@ class RecurringPageRulesTest {
     }
 
     private fun checkShortcuts(ref: JsonObject, list: List<ShortcutRecord>, currency: String) {
-        val label = Numbers.currencyLabel(currency)
+        val label = Numbers.webViewCurrencyLabel(currency)
         val v = ShortcutPageRules.view(list, label)
         assertEquals("مدیریت میانبرها", ref.s("title"))
         assertEquals("شخصی‌سازی دکمه‌های سریع داشبورد", ref.s("subtitle"))

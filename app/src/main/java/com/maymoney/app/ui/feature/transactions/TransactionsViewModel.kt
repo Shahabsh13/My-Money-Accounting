@@ -51,7 +51,6 @@ class TransactionsViewModel(
 
     private fun pages(filter: TransactionListFilter, query: String): Flow<PagingData<TransactionListRowUi>> = flow {
         val settings = HomeSettings(
-            currencyRaw = raw(HomeSettings.KEY_CURRENCY),
             numberFormatRaw = raw(HomeSettings.KEY_NUM_FORMAT) ?: raw(HomeSettings.KEY_NUMBER_FORMAT),
             themeRaw = raw(HomeSettings.KEY_THEME),
         )

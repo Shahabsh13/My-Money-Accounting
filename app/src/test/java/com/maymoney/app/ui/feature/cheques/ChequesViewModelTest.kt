@@ -69,9 +69,10 @@ class ChequesViewModelTest {
         val vm = ChequesViewModel(ChequesTestData.useCase(ChequesTestData.Repo(), stored), stored)
         val s = vm.state.value
         assertEquals("light", s.themeRaw)
-        assertEquals("+ ۲۵،۰۰۰،۰۰۰ تومان", s.cards[0].amountText)
+        // تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۱): «toman» ذخیره‌شده نادیده گرفته می‌شود؛ همیشه ریال، بدون ضریب.
+        assertEquals("+ ۲۵،۰۰۰،۰۰۰ ریال", s.cards[0].amountText)
         val partial = s.cards.single { it.card.title == "چک تسویه جزئی" }
-        assertEquals("پرداخت جایگزین: ۴۰۰٬۰۰۰ از ۱٬۰۰۰٬۰۰۰ تومان · مانده: ۶۰۰٬۰۰۰", partial.card.resolutionText)
+        assertEquals("پرداخت جایگزین: ۴٬۰۰۰٬۰۰۰ از ۱۰٬۰۰۰٬۰۰۰ ریال · مانده: ۶٬۰۰۰٬۰۰۰", partial.card.resolutionText)
         val melli = s.cards.single { it.card.accountValue == "بانک ملی" }
         assertEquals("ملی", melli.card.bankLogoKey)
         assertEquals(0, stored.writes)

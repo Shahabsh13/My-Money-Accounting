@@ -52,7 +52,8 @@ class PayambankViewModelTest {
         val s = f.vm.state.value
         assertEquals("light", s.themeRaw)
         assertEquals("", s.pendingText)
-        assertEquals("تومان", s.currencyLabel)
+        // تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۱): «toman» ذخیره‌شده نادیده گرفته می‌شود؛ همیشه ریال، بدون ضریب.
+        assertEquals("ریال", s.currencyLabel)
         assertTrue(s.view!!.cards.isEmpty())
         assertEquals(0, s.view!!.totalCount)
         assertEquals(0, f.stored.writes)

@@ -55,10 +55,12 @@ class BudgetsViewModelTest {
         assertEquals("light", s.themeRaw)
         assertTrue(s.cards.isEmpty())
         assertEquals("۰ مورد", s.countText)
-        assertEquals("۰ تومان", s.limitText)
-        assertEquals("۲۱،۷۲۴،۰۰۰ تومان", s.spentText)
+        // تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۱): «toman» ذخیره‌شده نادیده گرفته می‌شود؛ همیشه ریال، بدون ضریب.
+        assertEquals("۰ ریال", s.limitText)
+        assertEquals("۲۱،۷۲۴،۰۰۰ ریال", s.spentText)
         assertEquals("ایمن و کنترل‌شده", s.view!!.overview.level.label)
-        assertEquals("۰ تومان / روز", s.dailyText)
+        assertEquals("۰ ریال / روز", s.dailyText)
         assertEquals(0, f.stored.writes)
+        assertEquals("toman", f.stored.values["hesabno:currency"])
     }
 }
