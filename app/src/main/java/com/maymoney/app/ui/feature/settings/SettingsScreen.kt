@@ -187,7 +187,9 @@ private fun SettingRow(row: SettingsRow, index: Int, p: SettingsPalette, onClick
     }
     Column(base.tap(onClick)) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 13.125.dp),
+            // روشن: حاشیهٔ ۱px کارت در CSS جا می‌گیرد ولی در Compose روی محتوا کشیده می‌شود ⇒ پدینگ ۱dp بیشتر (ارتفاع ۶۹٫۵).
+            modifier = Modifier.fillMaxWidth()
+                .padding(horizontal = if (p.cards) 16.dp else 15.dp, vertical = if (p.cards) 14.125.dp else 13.125.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconBox(icon(row.kind), p.Tints[index % 4], p.Icons[index % 4], p)
@@ -200,7 +202,7 @@ private fun SettingRow(row: SettingsRow, index: Int, p: SettingsPalette, onClick
             Spacer(Modifier.width(7.5.dp))
             Box(
                 modifier = Modifier.box(p.BadgeBg, p.BadgeBorder, RoundedCornerShape(11.25.dp))
-                    .padding(horizontal = 9.375.dp, vertical = 3.75.dp),
+                    .padding(horizontal = 10.375.dp, vertical = 4.75.dp), // پدینگ CSS + حاشیهٔ ۱
             ) {
                 T(row.badge, 10.5f, p.BadgeText, FontWeight.Medium, lineHeight = 15.75f, mono = true)
             }

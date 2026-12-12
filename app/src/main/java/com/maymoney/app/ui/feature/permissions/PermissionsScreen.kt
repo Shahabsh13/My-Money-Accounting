@@ -140,6 +140,11 @@ private fun style(size: Float, color: Color, weight: FontWeight, lineHeight: Flo
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
 )
 
+/*
+ * حاشیه‌ها: `border` در CSS جا می‌گیرد ولی در Compose روی محتوا کشیده می‌شود، پس پدینگ هر جعبهٔ حاشیه‌دار ۱dp بیشتر از CSS است
+ * (کارت ۱۲٫۲۵، کارت وضعیت ۱۴٫۱۲۵، جعبه‌ها و نشان‌ها) تا اندازه و شکست خط‌ها مثل WebView بماند.
+ */
+
 /** متن یک‌خطی با اندازه/ارتفاع خط px وب؛ [mono] = `font-mono` WebView (وزیرمتن + `tnum`). */
 @Composable
 private fun T(
@@ -201,7 +206,7 @@ private fun Header(title: String, p: PermissionsPalette, onBack: () -> Unit) {
 /** کارت `bg-stone-850/90 p-3.5`: سطر برچسب/شمار/درصد، نوار ۷٫۵ و جعبهٔ «امنیت و حریم خصوصی». */
 @Composable
 private fun Summary(view: PermissionsPageView, p: PermissionsPalette) {
-    Column(Modifier.fillMaxWidth().box(p.SummaryBg, p.SummaryBorder, RoundedCornerShape(15.dp)).padding(13.125.dp)) {
+    Column(Modifier.fillMaxWidth().box(p.SummaryBg, p.SummaryBorder, RoundedCornerShape(15.dp)).padding(14.125.dp)) {
         Row(Modifier.fillMaxWidth().height(16.5.dp), verticalAlignment = Alignment.CenterVertically) {
             T(view.summaryLabel, 11.25f, p.SummaryLabel, FontWeight.Bold, lineHeight = 15f)
             Spacer(Modifier.width(7.5.dp))
@@ -222,7 +227,7 @@ private fun Summary(view: PermissionsPageView, p: PermissionsPalette) {
         Spacer(Modifier.height(9.375.dp))
         Row(
             modifier = Modifier.fillMaxWidth().box(p.PrivacyBg, p.PrivacyBorder, RoundedCornerShape(11.25.dp))
-                .padding(start = 7.5.dp, end = 7.5.dp, top = 3.75.dp, bottom = 7.5.dp),
+                .padding(start = 8.5.dp, end = 8.5.dp, top = 4.75.dp, bottom = 8.5.dp),
             verticalAlignment = Alignment.Top,
         ) {
             LucideIcon(Lucide.Lock, 14.dp, p.PrivacyIcon, modifier = Modifier.padding(top = 1.875.dp))
@@ -251,7 +256,7 @@ private fun Card(
     val on = card.granted
     Column(
         Modifier.fillMaxWidth().alpha(if (on) 1f else 0.8f)
-            .box(if (on) p.CardOnBg else p.CardOffBg, p.CardBorder, RoundedCornerShape(15.dp)).padding(11.25.dp),
+            .box(if (on) p.CardOnBg else p.CardOffBg, p.CardBorder, RoundedCornerShape(15.dp)).padding(12.25.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
             Box(
@@ -295,7 +300,7 @@ private fun Card(
         }
         if (open) {
             Spacer(Modifier.height(7.5.dp))
-            Column(Modifier.fillMaxWidth().box(p.BoxBg, p.BoxBorder, RoundedCornerShape(11.25.dp)).padding(9.375.dp)) {
+            Column(Modifier.fillMaxWidth().box(p.BoxBg, p.BoxBorder, RoundedCornerShape(11.25.dp)).padding(10.375.dp)) {
                 Paragraph(labeled(state.whyLabel, p.WhyLabel, card.whyNeeded, p.WhyText, p.BodyWeight), 10.5f, p.WhyText, p.BodyWeight, 17.0625f)
                 Spacer(Modifier.height(5.625.dp))
                 Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line))
@@ -320,7 +325,7 @@ private fun icon(key: PermissionKey): Lucide = when (key) {
 @Composable
 private fun Badge(text: String, color: Color, bg: Color, border: Color) {
     Box(
-        Modifier.height(15.5.dp).box(bg, border, RoundedCornerShape(5.625.dp)).padding(horizontal = 5.625.dp),
+        Modifier.height(15.5.dp).box(bg, border, RoundedCornerShape(5.625.dp)).padding(horizontal = 6.625.dp),
         contentAlignment = Alignment.Center,
     ) {
         T(text, 9f, color, FontWeight.Bold, lineHeight = 13.5f)
@@ -366,7 +371,7 @@ private fun Footer(state: PermissionsUiState, p: PermissionsPalette, onBack: () 
             Spacer(Modifier.weight(1f))
             Row(
                 Modifier.height(32.dp).box(PermissionsPalette.GrantBg, PermissionsPalette.GrantBorder, RoundedCornerShape(11.25.dp))
-                    .tap { onUnwired(PermissionsUnwiredAction.GRANT_ALL) }.padding(horizontal = 11.25.dp),
+                    .tap { onUnwired(PermissionsUnwiredAction.GRANT_ALL) }.padding(horizontal = 12.25.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 LucideIcon(Lucide.Sparkles, 14.dp, PermissionsPalette.GrantIcon)
