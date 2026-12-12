@@ -85,6 +85,24 @@ class SimpleReportRulesTest {
         override suspend fun save(value: StoredValue) { writes++ }
     }
 
+
+    /** فقط `refundSourceCategory` (همان `LedgerSql.REFUND_SOURCE_CATEGORY`: اولین سند هزینهٔ غیربرگشتی با آن شماره). */
+    private class RefundLedger(private val items: List<Transaction>) : com.maymoney.app.domain.repository.LedgerRepository {
+        val asked = mutableListOf<String>()
+        override suspend fun balanceAggregates(): com.maymoney.app.domain.model.LedgerBalanceAggregates = error("not used")
+        override suspend fun splitAggregates(fromDate: String?, toDate: String?): com.maymoney.app.domain.model.LedgerSplitAggregates = error("not used")
+        override suspend fun referencedNames(): List<String> = error("not used")
+        override suspend fun documentsReferencing(
+            rawNames: Collection<String>,
+            includeCheckDocuments: Boolean,
+            includePositiveFeeDocuments: Boolean,
+        ): List<com.maymoney.app.domain.model.LedgerDocument> = error("not used")
+        override suspend fun refundSourceCategory(documentNumber: String): String? {
+            asked += documentNumber
+            return items.firstOrNull { it.isReversal != true && it.type == "expense" && (it.documentNumber?.text ?: it.id?.text) == documentNumber }?.category
+        }
+    }
+
     private fun stateOf(view: String): Map<String, String> =
         fixture["views"]!!.jsonObject[view]!!.jsonObject["state"]!!.jsonObject
             .mapKeys { "hesabno:simpleReports_${it.key}" }.mapValues { it.value.jsonPrimitive.content }
@@ -94,7 +112,10 @@ class SimpleReportRulesTest {
     private fun compute(view: String): Pair<SimpleReport, FakeTransactions> = runBlocking {
         val repo = FakeTransactions(transactions)
         val stored = FakeStored(stateOf(view))
-        val useCase = GetSimpleReportUseCase(repo, LedgerAccountsSource(FakeAccounts(accounts)), stored, LedgerDocumentMapper::fromTransaction)
+        // رسید برگشت وجه مرجع (سند ۱۷) سند اصلی هزینه‌ای دارد، پس جست‌وجوی Native (تصمیم ۲) همان نتیجهٔ WebView را می‌دهد.
+        val useCase = GetSimpleReportUseCase(
+            repo, LedgerAccountsSource(FakeAccounts(accounts)), stored, LedgerDocumentMapper::fromTransaction, RefundLedger(transactions),
+        )
         val settings = useCase.settings(today)
         val report = useCase(settings, today)
         assertEquals("no writes", 0, stored.writes)
@@ -117,6 +138,50 @@ class SimpleReportRulesTest {
     }
 
     private val views: List<String> by lazy { fixture["views"]!!.jsonObject.keys.toList() }
+
+    /**
+     * تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰، سؤال ۲): رسید برگشت وجه بی‌`refundCategoryGroup` گروه را از سند اصلی می‌گیرد.
+     * اگر سند اصلی (۱۶) دستهٔ درآمدی «فروش» داشته باشد، WebView `rq` (بدون جست‌وجو) هزینهٔ ماه را ۲۰۰٬۰۰۰ کم می‌کند
+     * ولی Native مثل خانه آن را درآمد می‌شمارد.
+     */
+    @Test
+    fun ownerDecision2RefundReceiptLooksUpTheOriginalDocument() = runBlocking {
+        val changed = transactions.map { if (it.documentNumber?.text == "16") it.copy(category = "فروش") else it }
+        val docs = changed.map(LedgerDocumentMapper::fromTransaction)
+        val refund = docs.single { it.isRefundReceipt }
+        val splitter = com.maymoney.app.domain.usecase.ledger.TransactionSplitter(accounts)
+        // رفتار WebView (سند): بدون فهرست اسناد.
+        val webView = SimpleReportRules.split(refund, splitter)
+        assertEquals(0L, webView.income)
+        assertEquals(-200_000L, webView.expense)
+        val native = SimpleReportRules.split(refund, splitter) { if (it == "16") "فروش" else null }
+        assertEquals(200_000L, native.income)
+        assertEquals(0L, native.expense)
+
+        val ledger = RefundLedger(changed)
+        val repo = FakeTransactions(changed)
+        val stored = FakeStored(stateOf("m09-inc"))
+        val useCase = GetSimpleReportUseCase(repo, LedgerAccountsSource(FakeAccounts(accounts)), stored, LedgerDocumentMapper::fromTransaction, ledger)
+        val nativeReport = useCase(useCase.settings(today), today)
+        val webViewReport = SimpleReportRules.report(nativeReport.settings, nativeReport.period, repo.getBetweenDates("1405/08/01", "1405/10/30").map(LedgerDocumentMapper::fromTransaction), accounts, today)
+        assertEquals(listOf("16"), ledger.asked)
+        assertEquals(webViewReport.current.income + 200_000L, nativeReport.current.income)
+        assertEquals(webViewReport.current.expense + 200_000L, nativeReport.current.expense)
+        assertEquals(0, stored.writes)
+    }
+
+    /** تصمیم سؤال ۷: جمع تفکیک ≤ ۰ ⇒ درصد و نمودار پنهان (مرجع WebView «%۱۰۰.۰» و دایرهٔ کامل را به‌عنوان سند نگه می‌دارد). */
+    @Test
+    fun ownerDecision7SharesHiddenWhenTotalIsNotPositive() {
+        val (daily, _) = compute("d-inc-chart")
+        assertEquals(listOf(-130_000L), daily.categories.map { it.total })
+        assertEquals("%۱۰۰.۰", SimpleReportRules.percentText(daily.categories[0].percentage)) // WebView
+        assertTrue(SimpleReportRules.donut(daily.categories).single().fullCircle) // WebView
+        assertEquals(false, daily.sharesVisible)
+        assertEquals(true, compute("m09-exp").first.sharesVisible)
+        assertEquals(false, compute("d-exp").first.sharesVisible) // بی‌ردیف
+        assertEquals(false, SimpleReportRules.sharesVisible(emptyList(), 100))
+    }
 
     @Test
     fun everyViewMatchesTheWebViewReference() {

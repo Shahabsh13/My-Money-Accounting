@@ -136,6 +136,63 @@ class GetCategoryBarsUseCaseTest {
         assertEquals(listOf(CategoryBarItem("حقوق", 30_000_000, "💰", false)), bars.income.items)
     }
 
+    /**
+     * تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰، سؤال ۱): قاعدهٔ `Cs` هسته در نمودار افقی هم؛ چک `returned` و سند مرکب با چک
+     * `debtCanceled` فقط کارمزدشان را دارند (WebView 159 فقط `bounced` ساده را حذف می‌کرد: خوراک ۲٬۲۹۰٬۰۰۰).
+     */
+    @Test
+    fun ownerDecision1CanceledChecksOnlyKeepTheirFeeInTheBars() {
+        val returned = doc(106, 10, "خوراک", 2_000_000, "expense", "1405/09/16", fee = 10_000)
+            .copy(method = "check", check = check("returned", "1405/10/01"))
+        val compound = doc(107, 11, "پرداخت مرکب", 500_000, "expense", "1405/09/16", fee = 2_000, account = null).copy(
+            isCompound = true, feeAccount = "کارمزد بانکی", method = "check",
+            check = check("issued", "1405/10/01").copy(debtCanceled = true),
+            compoundSourcesJson = """[{"account":"ملت","amount":502000}]""",
+            compoundDestinationsJson = """[{"account":"اجاره","amount":300000},{"account":"قسط وام مسکن","amount":200000}]""",
+        )
+        // رفتار WebView (سند): 159 اصل سند `returned` را هزینه می‌شمارد.
+        val webView = com.maymoney.app.domain.usecase.home.CategoryScriptRules.webViewTotalsFor(LedgerDocumentMapper.fromTransaction(returned), accounts)
+        assertEquals(0L to 2_010_000L, webView)
+        assertEquals(0L to 10_000L, com.maymoney.app.domain.usecase.home.CategoryScriptRules.totalsFor(LedgerDocumentMapper.fromTransaction(returned), accounts))
+
+        val bars = run(seed3 + returned + compound)
+        assertEquals(387_000L, bars.expense.periodTotal)
+        assertEquals(387_000L, bars.expense.itemsTotal)
+        assertEquals(
+            listOf(
+                CategoryBarItem("خوراک", 290_000, "🍔", false),
+                CategoryBarItem("حمل و نقل", 80_000, null, false),
+                CategoryBarItem("هزینه کارمزد و بهره", 15_000, null, false),
+                CategoryBarItem("کارمزد بانکی", 2_000, null, false),
+            ),
+            bars.expense.items,
+        )
+        assertEquals(30_000_000L, bars.income.periodTotal)
+    }
+
+    /**
+     * تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰، سؤال ۴؛ فقط Native): مبلغ غیرعددی صفر شمرده می‌شود و سند پرچم می‌خورد. WebView `bg`
+     * با همین سند جمع کل دوره را NaN («۰») می‌کرد.
+     */
+    @Test
+    fun ownerDecision4InvalidAmountCountsAsZeroAndIsFlagged() {
+        val invalid = doc(108, 12, "خوراک", null, "expense", "1405/09/16", fee = 1_000)
+        val docs = (seed3 + invalid).map(LedgerDocumentMapper::fromTransaction)
+        val splitter = com.maymoney.app.domain.usecase.ledger.TransactionSplitter(accounts)
+        val webView = com.maymoney.app.domain.usecase.home.CoreCategoryRules.compute(docs, splitter, webViewNaN = true) { null }
+        assertEquals(null, webView.periodExpense) // WebView: NaN
+        assertTrue(webView.invalidAmountPositions.isEmpty())
+        val native = com.maymoney.app.domain.usecase.home.CoreCategoryRules.compute(docs, splitter) { null }
+        assertEquals(376_000L, native.periodExpense)
+        assertEquals(30_000_000L, native.periodIncome)
+        assertEquals(listOf(108), native.invalidAmountPositions)
+
+        val bars = run(seed3 + invalid)
+        assertEquals(376_000L, bars.expense.periodTotal)
+        assertEquals(listOf(108), bars.expense.invalidAmountPositions)
+        assertEquals(376_000L, bars.expense.itemsTotal)
+    }
+
     @Test
     fun seed4CompoundReversalTransferAndLoanLogo() {
         val bars = run(seed4)

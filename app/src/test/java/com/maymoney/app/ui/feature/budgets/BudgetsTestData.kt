@@ -65,6 +65,19 @@ object BudgetsTestData {
         override suspend fun save(value: StoredValue) { writes++ }
     }
 
+    /** رسید برگشت وجه بی‌گروه دادهٔ بودجه سند اصلی هزینه‌ای دارد؛ نتیجه با یا بی جست‌وجو یکی است. */
+    object NoRefundLedger : com.maymoney.app.domain.repository.LedgerRepository {
+        override suspend fun balanceAggregates(): com.maymoney.app.domain.model.LedgerBalanceAggregates = error("not used")
+        override suspend fun splitAggregates(fromDate: String?, toDate: String?): com.maymoney.app.domain.model.LedgerSplitAggregates = error("not used")
+        override suspend fun referencedNames(): List<String> = error("not used")
+        override suspend fun documentsReferencing(
+            rawNames: Collection<String>,
+            includeCheckDocuments: Boolean,
+            includePositiveFeeDocuments: Boolean,
+        ): List<LedgerDocument> = error("not used")
+        override suspend fun refundSourceCategory(documentNumber: String): String? = null
+    }
+
     data class Fixture(val vm: BudgetsViewModel, val repo: Repo, val accounts: Accounts, val stored: Stored)
 
     fun viewModel(theme: String? = null, view: String = "budget", currency: String = "rial"): Fixture {
@@ -73,7 +86,7 @@ object BudgetsTestData {
         val stored = Stored(values)
         val repo = Repo(view)
         val accounts = Accounts()
-        val vm = BudgetsViewModel(GetBudgetPageUseCase(repo, LedgerAccountsSource(accounts)), stored) { today }
+        val vm = BudgetsViewModel(GetBudgetPageUseCase(repo, LedgerAccountsSource(accounts), NoRefundLedger), stored) { today }
         return Fixture(vm, repo, accounts, stored)
     }
 }

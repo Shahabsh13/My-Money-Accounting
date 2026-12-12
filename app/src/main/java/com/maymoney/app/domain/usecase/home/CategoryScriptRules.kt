@@ -4,12 +4,18 @@ import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.CategoryBarItem
 import com.maymoney.app.domain.model.LedgerDocument
 import com.maymoney.app.domain.model.Transaction
+import com.maymoney.app.domain.usecase.ledger.LedgerStep
 import java.util.Locale
 
 /**
  * قواعد اسکریپت `159-hesabno-horizontal-category-compound-split` (ردیف‌های دیدنی نمودار افقی سرفصل‌ها)،
- * یک‌به‌یک: تطبیق سرفصل با نام/شناسه (`accountFor`، اولین مورد)، `totalsFor` (بدون لغو چک جز «bounced»)، برگشت
- * سند با منفی کردن سند اصلی، تقسیم سند مرکب بین ردیف‌ها و «سایر …»، و ۷ سرفصل بزرگ‌تر.
+ * یک‌به‌یک: تطبیق سرفصل با نام/شناسه (`accountFor`، اولین مورد)، `totalsFor`، برگشت سند با منفی کردن سند اصلی، تقسیم
+ * سند مرکب بین ردیف‌ها و «سایر …»، و ۷ سرفصل بزرگ‌تر.
+ *
+ * تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰، سؤال ۱ گذر ناسازگاری‌ها): قاعدهٔ `Cs` هسته همه‌جا معیار است — هر چک برگشتی/لغوشده
+ * (`debtCanceled`، `bounced`/`refunded`/`returned`/… یا متن «برگشت/مسترد»؛ [LedgerStep.isCanceledCheck]) اصل سند را خنثی
+ * می‌کند و فقط کارمزد می‌ماند، هم در سند ساده و هم مرکب. `totalsFor` اسکریپت 159 فقط `bounced` سند ساده را حذف می‌کرد
+ * ([webViewTotalsFor] همان رفتار را برای سند آزمون مرجع نگه می‌دارد).
  */
 object CategoryScriptRules {
     private val loanPattern = Regex("(وام|تسهیلات)")
@@ -51,8 +57,19 @@ object CategoryScriptRules {
         return value.ifEmpty { if (expense) "سایر هزینه‌ها" else "سایر درآمدها" }
     }
 
-    /** `totalsFor`: (درآمد، هزینه). مبالغ نامعتبر صفرند (`Number(...) || 0`). */
+    /**
+     * (درآمد، هزینه) Native: سند با چک برگشتی/لغوشده (قاعدهٔ `Cs`) فقط کارمزدش را دارد (همان علامت 159)؛ بقیه
+     * [webViewTotalsFor].
+     */
     fun totalsFor(t: LedgerDocument, accounts: List<Account>): Pair<Long, Long> {
+        if (LedgerStep.isCanceledCheck(t.hasCheck, t.checkStatus, t.checkDebtCanceled)) {
+            return 0L to (t.feeAmount ?: 0L) * (if (t.isReversal) -1L else 1L)
+        }
+        return webViewTotalsFor(t, accounts)
+    }
+
+    /** `totalsFor` خود 159 (فقط سند): (درآمد، هزینه). مبالغ نامعتبر صفرند (`Number(...) || 0`)؛ فقط `bounced` ساده لغو. */
+    fun webViewTotalsFor(t: LedgerDocument, accounts: List<Account>): Pair<Long, Long> {
         var income = 0L
         val direction = if (t.isReversal) -1L else 1L
         var expense = (t.feeAmount ?: 0L) * direction
@@ -108,7 +125,7 @@ object CategoryScriptRules {
             val value = (if (expense) exp else income) * sign
             if (value == 0L) continue
             total += value
-            if (basis.isCompound) {
+            if (basis.isCompound && !LedgerStep.isCanceledCheck(basis.hasCheck, basis.checkStatus, basis.checkDebtCanceled)) {
                 val legs = if (expense) basis.destinations else basis.sources
                 var distributed = 0L
                 legs.forEach { leg ->

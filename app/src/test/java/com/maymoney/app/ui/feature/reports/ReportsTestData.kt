@@ -58,6 +58,24 @@ object ReportsTestData {
         override suspend fun save(value: StoredValue) { writes++ }
     }
 
+
+    /** فقط `refundSourceCategory` (همان `LedgerSql.REFUND_SOURCE_CATEGORY`: اولین سند هزینهٔ غیربرگشتی با آن شماره). */
+    class RefundLedger(private val items: List<Transaction>) : com.maymoney.app.domain.repository.LedgerRepository {
+        val asked = mutableListOf<String>()
+        override suspend fun balanceAggregates(): com.maymoney.app.domain.model.LedgerBalanceAggregates = error("not used")
+        override suspend fun splitAggregates(fromDate: String?, toDate: String?): com.maymoney.app.domain.model.LedgerSplitAggregates = error("not used")
+        override suspend fun referencedNames(): List<String> = error("not used")
+        override suspend fun documentsReferencing(
+            rawNames: Collection<String>,
+            includeCheckDocuments: Boolean,
+            includePositiveFeeDocuments: Boolean,
+        ): List<com.maymoney.app.domain.model.LedgerDocument> = error("not used")
+        override suspend fun refundSourceCategory(documentNumber: String): String? {
+            asked += documentNumber
+            return items.firstOrNull { it.isReversal != true && it.type == "expense" && (it.documentNumber?.text ?: it.id?.text) == documentNumber }?.category
+        }
+    }
+
     fun useCase(repo: Transactions, stored: Stored) =
-        GetSimpleReportUseCase(repo, LedgerAccountsSource(Accounts(accounts)), stored, LedgerDocumentMapper::fromTransaction)
+        GetSimpleReportUseCase(repo, LedgerAccountsSource(Accounts(accounts)), stored, LedgerDocumentMapper::fromTransaction, RefundLedger(transactions))
 }

@@ -1,6 +1,7 @@
 package com.maymoney.app.domain.usecase.home
 
 import com.maymoney.app.domain.model.Transaction
+import com.maymoney.app.domain.usecase.ledger.LedgerStep
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
@@ -14,8 +15,18 @@ object HomeCardRules {
     private val inProgressStatuses = setOf("in_progress", "received", "issued", "in_bank")
     private val dateRegex = Regex("""^(\d{4})/(\d{1,2})/(\d{1,2})$""")
 
-    /** `isOpenCheck`: چک دارد و وضعیتش cleared/bounced/refunded نیست (وضعیت نداشتن یعنی باز). */
+    /**
+     * چک باز (Native): چک دارد، `cleared` نیست و طبق قاعدهٔ `Cs` برگشتی/لغوشده هم نیست ([LedgerStep.isCanceledCheck]:
+     * `debtCanceled`، `bounced`/`refunded`/`returned`/… یا متن «برگشت/مسترد»). تصمیم صاحب پروژه ۱۴۰۵/۰۹/۲۰ (سؤال ۱):
+     * قاعدهٔ `Cs` همه‌جا؛ `isOpenCheck` اسکریپت 090 فقط cleared/bounced/refunded را بسته می‌دانست ([webViewIsOpen]).
+     */
     fun isOpen(transaction: Transaction): Boolean {
+        val check = transaction.check ?: return false
+        return check.status != "cleared" && !LedgerStep.isCanceledCheck(true, check.status, check.debtCanceled)
+    }
+
+    /** `isOpenCheck` خود 090 (فقط سند): چک دارد و وضعیتش cleared/bounced/refunded نیست (وضعیت نداشتن یعنی باز). */
+    fun webViewIsOpen(transaction: Transaction): Boolean {
         val check = transaction.check ?: return false
         return check.status !in closedStatuses
     }
@@ -24,9 +35,9 @@ object HomeCardRules {
     fun isReceived(transaction: Transaction): Boolean = isOpen(transaction) &&
         (transaction.type == "income" || (transaction.type != "expense" && transaction.check?.status == "received"))
 
-    /** شرط بخش چکی `gk`: روش check، شیء چک و وضعیت در جریان. */
+    /** شرط بخش چکی `gk`: روش check، شیء چک و وضعیت در جریان؛ Native: چک `debtCanceled` (لغوشده طبق `Cs`) در جریان نیست. */
     fun isInProgressCheckDocument(transaction: Transaction): Boolean =
-        transaction.method == "check" && transaction.check?.status in inProgressStatuses
+        transaction.method == "check" && transaction.check?.status in inProgressStatuses && transaction.check?.debtCanceled != true
 
     /**
      * `checkDueDate`: [raw] همان `check.dueDate || check.date` است. فقط ارقام فارسی نرمال و `-` به `/` تبدیل

@@ -82,7 +82,9 @@ class BankSmsPageRulesTest {
             }
             assertEquals(a.str("raw"), c.rawText)
             assertEquals(a.str("status"), c.statusLabel)
-            assertEquals(a.str("account"), c.accountName)
+            // تصمیم ۱۰: مرجع WebView (`_0`) با سرفصل‌های هم‌نام هیچ نشان نمی‌دهد (سند)؛ Native تطابق `bankName` را ترجیح می‌دهد.
+            assertEquals(a.str("account"), BankSmsPageRules.webViewMatchAccount(c.bankName, source(view).accounts)?.name)
+            assertEquals(BankSmsPageRules.matchAccount(c.bankName, source(view).accounts)?.name, c.accountName)
             assertEquals(a.str("action"), c.actionLabel)
             assertEquals(c.registered, a.str("cls")!!.contains("opacity-80"))
         }
@@ -121,8 +123,11 @@ class BankSmsPageRulesTest {
 
     @Test fun referenceExercisesTheQuirks() {
         val cards = BankSmsPageRules.view(source("sms")).cards
-        // «بانک ملت» با دو سرفصل («ملت» و bankName «بانک ملت») و «بانک سامان» با دو سرفصل منطبق نیستند؛ «شتاب» هرگز.
-        assertEquals(listOf(null, "بانک ملی", null, null, null), cards.map { it.accountName })
+        // WebView: «بانک ملت» با دو سرفصل («ملت» و bankName «بانک ملت») و «بانک سامان» با دو سرفصل منطبق نیستند؛ «شتاب» هرگز.
+        val accounts = source("sms").accounts
+        assertEquals(listOf(null, "بانک ملی", null, null, null), cards.map { BankSmsPageRules.webViewMatchAccount(it.bankName, accounts)?.name })
+        // تصمیم صاحب پروژه (سؤال ۱۰): «بانک ملت» ← «ملت جاری» (تنها bankName برابر)؛ دو «سامان» هر دو bankName دارند ⇒ هیچ.
+        assertEquals(listOf("ملت جاری", "بانک ملی", null, null, null), cards.map { it.accountName })
         // balance: null صریح — WebView «مانده:» خالی (مرجع)، Native بدون سطر مانده (اصلاح ۵).
         assertEquals("مانده:", ref("sms")["articles"]!!.jsonArray[3].jsonObject.str("balance"))
         assertNull(cards[3].balanceText)

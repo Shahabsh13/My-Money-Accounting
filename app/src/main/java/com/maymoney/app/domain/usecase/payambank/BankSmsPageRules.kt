@@ -26,6 +26,10 @@ import java.util.Locale
  * (`1450000.5` ← «۱۴،۵۰۰،۰۰۵»، ده برابر) و مبلغ منفی را خالی؛ Native [amountDigits]: گرد نیم‌به‌بالا و قدرمطلق (علامت از
  * نوع). (۵) `balance: null` یا بی‌رقم در WebView «مانده:» خالی است؛ Native سطر مانده را نشان نمی‌دهد، و ماندهٔ منفی با «-».
  * [ot] خود رفتار WebView است و برای میانبرها و آزمون مرجع می‌ماند.
+ *
+ * تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰، سؤال ۱۰): وقتی چند سرفصل بانکی به نام بانک پیامک می‌خورند، سرفصلی که `bankName` آن
+ * برابر است ترجیح دارد؛ اگر باز هم بیش از یکی بود، هیچ ([matchAccount]). WebView `_0` با هر تکرار هیچ نشان نمی‌داد
+ * ([webViewMatchAccount]).
  */
 object BankSmsPageRules {
     private const val NO_DATE = "پیامک بانکی"
@@ -124,13 +128,28 @@ object BankSmsPageRules {
         return if (signed && number.signum() < 0 && whole != "0") "-$digits" else digits
     }
 
-    /** `_0(bankName, accounts)`. */
+    /** حساب منطبق Native (تصمیم سؤال ۱۰): مثل `_0`، ولی با چند نامزد آن‌که `bankName` برابر دارد؛ تساوی دوباره ⇒ هیچ. */
     fun matchAccount(bankName: String?, accounts: List<BankSmsBankAccount>): BankSmsBankAccount? {
+        val bank = candidateKey(bankName) ?: return null
+        val candidates = candidates(bank, accounts)
+        if (candidates.size <= 1) return candidates.singleOrNull()
+        return candidates.filter { norm(it.bankName) == bank }.singleOrNull()
+    }
+
+    /** `_0(bankName, accounts)` خود WebView (فقط سند): فقط وقتی دقیقاً یک نامزد هست. */
+    fun webViewMatchAccount(bankName: String?, accounts: List<BankSmsBankAccount>): BankSmsBankAccount? {
+        val bank = candidateKey(bankName) ?: return null
+        return candidates(bank, accounts).singleOrNull()
+    }
+
+    private fun candidateKey(bankName: String?): String? {
         if (bankName.isNullOrEmpty()) return null
         val bank = norm(bankName)
-        if (bank.isEmpty() || bank == "شتاب") return null
-        return accounts.filter { it.group == "bank" && (norm(it.bankName) == bank || norm(it.name) == bank) }.singleOrNull()
+        return if (bank.isEmpty() || bank == "شتاب") null else bank
     }
+
+    private fun candidates(bank: String, accounts: List<BankSmsBankAccount>): List<BankSmsBankAccount> =
+        accounts.filter { it.group == "bank" && (norm(it.bankName) == bank || norm(it.name) == bank) }
 
     private fun norm(v: String?): String = (v ?: "").replace('\u064A', '\u06CC').replace('\u0643', '\u06A9')
         .replace(Regex("[\\s\u200C]+"), "").replace("بانک", "").lowercase(Locale.ROOT)

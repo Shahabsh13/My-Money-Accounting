@@ -9,6 +9,7 @@ import com.maymoney.app.domain.model.ChequeStatusKey
 import com.maymoney.app.domain.model.ChequeTypeFilter
 import com.maymoney.app.domain.model.ChequesPageView
 import com.maymoney.app.domain.model.LegacyId
+import com.maymoney.app.domain.usecase.ledger.LedgerStep
 
 /**
  * قواعد خالص صفحهٔ «مدیریت چک‌ها» (`B9` در `067-inline.js`) همراه با لایه‌های DOM که ظاهر نهایی را می‌سازند:
@@ -29,7 +30,7 @@ object ChequePageRules {
     /** نمای صفحه برای یک انتخاب؛ [query] همان متن خام کادر جست‌وجو (بدون trim، مثل `B9`). */
     fun view(source: ChequePageSource, type: ChequeTypeFilter, status: ChequeStatusFilter, query: String): ChequesPageView {
         val all = source.records
-        val pendingCount = all.count { it.method == "check" && it.check.status in PENDING }
+        val pendingCount = all.count { it.method == "check" && pending(it) }
         val list = all.filter { matches(it, type, status, query) }.sortedWith(Comparator { a, b -> compare(a, b) })
         return ChequesPageView(type, status, query, pendingCount, list.map { card(it, source) })
     }
@@ -44,9 +45,9 @@ object ChequePageRules {
         val s = t.check.status
         when (status) {
             ChequeStatusFilter.ALL -> Unit
-            ChequeStatusFilter.PENDING -> if (s !in PENDING) return false
+            ChequeStatusFilter.PENDING -> if (!pending(t)) return false
             ChequeStatusFilter.CLEARED -> if (s != "cleared") return false
-            ChequeStatusFilter.BOUNCED -> if (s != "bounced") return false
+            ChequeStatusFilter.BOUNCED -> if (!canceled(t)) return false
         }
         if (query.isEmpty()) return true
         val q = query.lowercase()
@@ -55,6 +56,18 @@ object ChequePageRules {
             (!t.check.sayadiId.isNullOrEmpty() && t.check.sayadiId.contains(q)) ||
             (!t.check.bank.isNullOrEmpty() && t.check.bank.lowercase().contains(q))
     }
+
+    /**
+     * «برگشتی» Native = قاعدهٔ `Cs` هسته ([LedgerStep.isCanceledCheck]: `debtCanceled`، `bounced`/`refunded`/`returned`/…
+     * یا متن «برگشت/مسترد»). تصمیم صاحب پروژه ۱۴۰۵/۰۹/۲۰ (سؤال ۱)؛ WebView `B9` فقط `status === "bounced"` را می‌گرفت.
+     */
+    fun canceled(t: ChequeRecord): Boolean = LedgerStep.isCanceledCheck(true, t.check.status, t.check.debtCanceled)
+
+    /** «در جریان»: وضعیت‌های `B9` به‌جز چکی که طبق `Cs` لغو شده (`debtCanceled`) تا در دو فیلتر نیاید. */
+    fun pending(t: ChequeRecord): Boolean = t.check.status in PENDING && !canceled(t)
+
+    /** فیلتر «برگشتی» خود `B9` (فقط سند): فقط `bounced`. */
+    fun webViewBounced(t: ChequeRecord): Boolean = t.check.status == "bounced"
 
     /** مقایسه‌گر `B9`: سررسید (یا تاریخ) نزولی، سپس `(documentNumber || id || 0)` نزولی. */
     private fun compare(a: ChequeRecord, b: ChequeRecord): Int {

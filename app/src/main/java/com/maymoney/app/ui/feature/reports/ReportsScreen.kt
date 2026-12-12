@@ -446,7 +446,7 @@ private fun BreakdownCard(state: ReportsUiState, palette: ReportsPalette, onBrea
         if (state.rows.isEmpty()) {
             EmptyBox(state.emptyText, palette)
         } else {
-            if (state.breakdownView == ReportBreakdownView.CHART) {
+            if (state.breakdownView == ReportBreakdownView.CHART && state.slices.isNotEmpty()) {
                 Box(Modifier.fillMaxWidth().offset(y = (-3.75).dp).padding(bottom = 1.875.dp), contentAlignment = Alignment.Center) {
                     Donut(state.slices, Modifier.size(150.dp))
                 }
@@ -556,8 +556,10 @@ private fun CategoryRow(row: ReportRowUi, index: Int, count: Int, palette: Repor
                         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
                     ),
                 )
-                Box(Modifier.box(palette.Badge, palette.BadgeBorder, 50.dp).padding(horizontal = 5.625.dp, vertical = 1.875.dp)) {
-                    WebText(row.percentText, 9f, palette.BadgeText, FontWeight.Bold, lineHeight = 13.5f)
+                if (row.percentText != null) {
+                    Box(Modifier.box(palette.Badge, palette.BadgeBorder, 50.dp).padding(horizontal = 5.625.dp, vertical = 1.875.dp)) {
+                        WebText(row.percentText, 9f, palette.BadgeText, FontWeight.Bold, lineHeight = 13.5f)
+                    }
                 }
             }
             Spacer(Modifier.width(7.5.dp))
@@ -566,10 +568,13 @@ private fun CategoryRow(row: ReportRowUi, index: Int, count: Int, palette: Repor
                 LucideIcon(Lucide.ChevronLeft, 14.dp, palette.RowChevron)
             }
         }
-        Spacer(Modifier.height(5.625.dp))
-        BoxWithConstraints(Modifier.fillMaxWidth().height(3.75.dp)) {
-            val w = (maxWidth * (row.widthPercent / 100f).coerceIn(0f, 1f)).coerceAtLeast(8.dp)
-            Box(Modifier.width(w).fillMaxHeight().box(row.color, null, 50.dp).align(Alignment.CenterStart))
+        val width = row.widthPercent
+        if (width != null) {
+            Spacer(Modifier.height(5.625.dp))
+            BoxWithConstraints(Modifier.fillMaxWidth().height(3.75.dp)) {
+                val w = (maxWidth * (width / 100f).coerceIn(0f, 1f)).coerceAtLeast(8.dp)
+                Box(Modifier.width(w).fillMaxHeight().box(row.color, null, 50.dp).align(Alignment.CenterStart))
+            }
         }
     }
 }

@@ -201,7 +201,7 @@ class AppContainer(context: Context) {
 
     // صفحهٔ «بیشتر» (۵g، فقط-خواندنی): پروفایل و `hesabno:last_backup_date`.
     val getSimpleReport: GetSimpleReportUseCase by lazy {
-        GetSimpleReportUseCase(transactionRepository, ledgerAccounts, storedValueRepository, LedgerDocumentMapper::fromTransaction)
+        GetSimpleReportUseCase(transactionRepository, ledgerAccounts, storedValueRepository, LedgerDocumentMapper::fromTransaction, ledgerRepository)
     }
 
     val getMorePage: GetMorePageUseCase by lazy { GetMorePageUseCase(userProfileRepository, storedValueRepository) }
@@ -212,7 +212,7 @@ class AppContainer(context: Context) {
     val loanPageRepository: LoanPageRepository by lazy { LoanPageRepositoryImpl(database.loanDao(), database.installmentDao()) }
     val getLoanPage: GetLoanPageUseCase by lazy { GetLoanPageUseCase(loanPageRepository) }
     val budgetPageRepository: BudgetPageRepository by lazy { BudgetPageRepositoryImpl(database.budgetDao(), transactionRepository) }
-    val getBudgetPage: GetBudgetPageUseCase by lazy { GetBudgetPageUseCase(budgetPageRepository, ledgerAccounts) }
+    val getBudgetPage: GetBudgetPageUseCase by lazy { GetBudgetPageUseCase(budgetPageRepository, ledgerAccounts, ledgerRepository) }
 
     /** ۵l: صفحهٔ فقط-خواندنی «پیامبانک هوشمند» (فقط دادهٔ `bank_sms`؛ بدون خواندن پیامک گوشی). */
     val bankSmsPageRepository: BankSmsPageRepository by lazy { BankSmsPageRepositoryImpl(database.bankSmsDao(), accountRepository) }

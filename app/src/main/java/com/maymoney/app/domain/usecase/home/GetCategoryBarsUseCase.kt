@@ -57,8 +57,8 @@ class GetCategoryBarsUseCase(
         val income159 = CategoryScriptRules.categoryTotals(scriptDocs, list, expense = false, reversalSource)
         return CategoryBars(
             period = period,
-            expense = CategoryBarsSide(core.periodExpense, expense159.items, expense159.total, core.expenseCategories),
-            income = CategoryBarsSide(core.periodIncome, income159.items, income159.total, core.incomeCategories),
+            expense = CategoryBarsSide(core.periodExpense, expense159.items, expense159.total, core.expenseCategories, core.invalidAmountPositions),
+            income = CategoryBarsSide(core.periodIncome, income159.items, income159.total, core.incomeCategories, core.invalidAmountPositions),
         )
     }
 }

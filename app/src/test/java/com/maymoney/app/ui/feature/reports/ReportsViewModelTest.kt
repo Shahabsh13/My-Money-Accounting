@@ -28,6 +28,33 @@ class ReportsViewModelTest {
 
     @After fun tearDown() = Dispatchers.resetMain()
 
+    /**
+     * تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰، سؤال ۷): روز ۱۶ آذر فقط «حقوق» منفی (−۱۳۰٬۰۰۰) در درآمد دارد؛ WebView «%۱۰۰.۰»، نوار پر
+     * و دایرهٔ کامل نشان می‌داد. Native ردیف و مبلغ را نشان می‌دهد ولی درصد، نوار سهم و نمودار دایره‌ای را نه.
+     */
+    @Test
+    fun ownerDecision7NonPositiveTotalHidesChartAndPercentages() {
+        val repo = ReportsTestData.Transactions(ReportsTestData.transactions)
+        val stored = ReportsTestData.Stored(
+            mutableMapOf(
+                "hesabno:simpleReports_periodType" to "daily",
+                "hesabno:simpleReports_currentDateStr" to "1405/09/16",
+                "hesabno:simpleReports_activeTab" to "income",
+                "hesabno:simpleReports_breakdownView" to "chart",
+            ),
+        )
+        val today = JalaliDate(1405, 9, 19)
+        val vm = ReportsViewModel(ReportsTestData.useCase(repo, stored), stored, { today }, { today })
+        val s = vm.state.value
+        assertEquals(ReportBreakdownView.CHART, s.breakdownView)
+        assertEquals(listOf("حقوق"), s.rows.map { it.name })
+        assertEquals("-۱۳۰،۰۰۰ ریال", s.rows[0].totalText)
+        assertEquals(null, s.rows[0].percentText)
+        assertEquals(null, s.rows[0].widthPercent)
+        assertTrue(s.slices.isEmpty())
+        assertEquals(0, stored.writes)
+    }
+
     @Test
     fun readsTheStoredSelectionAndNeverWrites() {
         val repo = ReportsTestData.Transactions(ReportsTestData.transactions)

@@ -8,7 +8,11 @@ import kotlin.math.floor
 
 /**
  * بخش سرفصلی `bg` هسته (جمع دوره و `addBreakdown`)، روی اسنادی که رشتهٔ تاریخشان (trim و `-`→`/`) در بازه است.
- * NaN با null نمایش داده می‌شود: جمع دوره NaN می‌شود و سهم سرفصلی NaN نادیده گرفته می‌شود (`if (value)`).
+ * WebView: مبلغ غیرعددی جمع دوره را NaN می‌کند (null) و سهم سرفصلی NaN نادیده گرفته می‌شود (`if (value)`).
+ *
+ * تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰، سؤال ۴؛ فقط Native): مبلغ غیرعددی صفر شمرده می‌شود (بقیهٔ سند مثل کارمزد و جمع دوره
+ * معتبر می‌مانند) و سند در [Result.invalidAmountPositions] پرچم می‌خورد. `webViewNaN = true` رفتار WebView را فقط برای سند
+ * آزمون‌ها نگه می‌دارد. دفترکل (`LedgerStep`/`LedgerTotalsCalculator`، قفل تفاضلی با `ledger.js`) دست نخورده است.
  */
 object CoreCategoryRules {
     private val canceledStatuses = setOf("bounced", "refunded", "returned", "returned_check", "dishonored")
@@ -20,9 +24,17 @@ object CoreCategoryRules {
         val periodExpense: Long?,
         val incomeCategories: List<CoreCategoryItem>,
         val expenseCategories: List<CoreCategoryItem>,
+        /** موقعیت اسنادی که مبلغ غیرعددی داشتند و صفر شمرده شدند (پرچم Native؛ در حالت WebView همیشه خالی). */
+        val invalidAmountPositions: List<Int> = emptyList(),
     )
 
-    fun compute(documents: List<LedgerDocument>, splitter: TransactionSplitter, refundSourceCategory: (String) -> String?): Result {
+    fun compute(
+        documents: List<LedgerDocument>,
+        splitter: TransactionSplitter,
+        webViewNaN: Boolean = false,
+        refundSourceCategory: (String) -> String?,
+    ): Result {
+        val flagged = ArrayList<Int>()
         var periodIncome: Long? = 0L
         var periodExpense: Long? = 0L
         val expenseMap = LinkedHashMap<String, Long>()
@@ -33,8 +45,9 @@ object CoreCategoryRules {
         }
         for (t in documents) {
             val sides = SplitSides.of(t, splitter, refundSourceCategory)
-            val income: Long? = if (sides.incomeNaN) null else sides.split.income
-            val expense: Long? = if (sides.expenseNaN) null else sides.split.expense
+            if (!webViewNaN && sides.split.invalid) flagged += t.position
+            val income: Long? = if (webViewNaN && sides.incomeNaN) null else sides.split.income
+            val expense: Long? = if (webViewNaN && sides.expenseNaN) null else sides.split.expense
             if (income == 0L && expense == 0L) continue
             periodIncome = periodIncome?.let { p -> income?.let { p + it } }
             periodExpense = periodExpense?.let { p -> expense?.let { p + it } }
@@ -61,7 +74,7 @@ object CoreCategoryRules {
             if (fee != 0L) add(expenseMap, feeName, fee)
             add(expenseMap, t.category?.takeIf { it.isNotEmpty() } ?: "سایر هزینه‌ها", expense?.let { it - fee })
         }
-        return Result(periodIncome, periodExpense, categories(incomeMap, periodIncome), categories(expenseMap, periodExpense))
+        return Result(periodIncome, periodExpense, categories(incomeMap, periodIncome), categories(expenseMap, periodExpense), flagged)
     }
 
     private fun categories(map: Map<String, Long>, total: Long?): List<CoreCategoryItem> = map.entries

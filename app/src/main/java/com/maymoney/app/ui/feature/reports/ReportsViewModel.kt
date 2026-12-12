@@ -136,7 +136,7 @@ class ReportsViewModel(
         fun color(hex: String): Color = Color(0xFF000000 or hex.removePrefix("#").toLong(16))
 
         /** ردیف تفکیک با قاعدهٔ آیکون `Fh`. */
-        fun row(c: ReportCategory, settings: HomeSettings): ReportRowUi {
+        fun row(c: ReportCategory, settings: HomeSettings, sharesVisible: Boolean = true): ReportRowUi {
             val account = c.matchedAccount
             val picture = account?.picture?.takeIf { it.isNotEmpty() && !lucideNames.matches(it) }
             val bank = account?.group == "bank"
@@ -152,9 +152,9 @@ class ReportsViewModel(
                 icon = if (bank || emoji != null) null else icon(c.meta.iconKey),
                 bankLogo = bank,
                 color = color(c.meta.color),
-                percentText = SimpleReportRules.percentText(c.percentage),
+                percentText = if (sharesVisible) SimpleReportRules.percentText(c.percentage) else null,
                 totalText = HomeFormatter.money(c.total, settings),
-                widthPercent = SimpleReportRules.rowWidth(c.percentage).toFloat(),
+                widthPercent = if (sharesVisible) SimpleReportRules.rowWidth(c.percentage).toFloat() else null,
             )
         }
 
@@ -228,8 +228,9 @@ class ReportsViewModel(
                 dailyToggleLabel = if (yearly) "ماهانه" else "روزانه",
                 dailyDisabled = s.periodType == ReportPeriodType.DAILY,
                 breakdownTitle = if (expense) "پولم کجا خرج شده؟" else "پولم از کجا اومده؟",
-                rows = report.categories.map { row(it, settings) },
-                slices = SimpleReportRules.donut(report.categories).map {
+                rows = report.categories.map { row(it, settings, report.sharesVisible) },
+                // تصمیم سؤال ۷: با جمع تفکیک ≤ ۰ نمودار دایره‌ای رسم نمی‌شود (فهرست خالی ⇒ بدون Donut).
+                slices = if (!report.sharesVisible) emptyList() else SimpleReportRules.donut(report.categories).map {
                     ReportSliceUi(it.startDegrees.toFloat(), it.sweepDegrees.toFloat(), color(it.color), it.fullCircle)
                 },
                 emptyText = "هیچ تراکنشی برای ${if (expense) "هزینه‌ها" else "درآمدها"} در این دوره ثبت نشده است.",

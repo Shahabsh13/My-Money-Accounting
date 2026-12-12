@@ -61,7 +61,12 @@ class ChequePageRulesTest {
                 "pending" -> ChequeStatusFilter.PENDING; "cleared" -> ChequeStatusFilter.CLEARED; "bounced" -> ChequeStatusFilter.BOUNCED
                 else -> ChequeStatusFilter.ALL
             }
-            val view = ChequePageRules.view(src, type, status, ref.str("query")!!)
+            val native = ChequePageRules.view(src, type, status, ref.str("query")!!)
+            // تصمیم ۱ (قاعدهٔ `Cs`): «برگشتی» Native چک‌های `refunded`/`returned` را هم دارد؛ مرجع WebView (فقط `bounced`)
+            // به‌عنوان سند با همان فیلتر WebView مقایسه می‌شود و افزوده‌ها در ownerDecision1BouncedFilterFollowsCs قفل‌اند.
+            val view = if (status != ChequeStatusFilter.BOUNCED) native else native.copy(
+                cards = native.cards.filter { card -> ChequePageRules.webViewBounced(src.records.single { it.position == card.position }) },
+            )
             assertEquals(name, ref.str("pendingChip"), "در جریان وصول (" + ChequePageRules.te(view.pendingCount.toString()) + ")")
             assertEquals(name, ref.bool("empty"), view.cards.isEmpty())
             val cards = ref["cards"]!!.jsonArray.map { it.jsonObject }
@@ -93,6 +98,27 @@ class ChequePageRulesTest {
                 assertEquals(at, (c["buttons"] as JsonArray).map { it.jsonPrimitive.content }, buttons)
             }
         }
+    }
+
+    /** تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰، سؤال ۱): «برگشتی» = هر وضعیت برگشت/لغو قاعدهٔ `Cs` (WebView `B9`: فقط `bounced`). */
+    @Test
+    fun ownerDecision1BouncedFilterFollowsCs() {
+        val src = source("transactions")
+        val webView = fixture["views"]!!.jsonObject["bounced"]!!.jsonObject["cards"]!!.jsonArray.map { it.jsonObject.str("title") }
+        val native = ChequePageRules.view(src, ChequeTypeFilter.ALL, ChequeStatusFilter.BOUNCED, "").cards.map { it.title }
+        assertEquals(
+            listOf("چک با حساب جایگزین", "چک تسویه جزئی", "چک لغو معامله", "چک قدیمی برگشتی", "چک مسترد شده", "چک اصلاحی قدیمی", "چک برگشتی خرید", "چک برگشتی رضا"),
+            native,
+        )
+        assertEquals(setOf("چک قدیمی برگشتی", "چک مسترد شده"), native.toSet() - webView.toSet())
+        assertTrue(webView.all { it in native })
+        val income = ChequePageRules.view(src, ChequeTypeFilter.INCOME, ChequeStatusFilter.BOUNCED, "").cards.map { it.title }
+        assertEquals(listOf("چک با حساب جایگزین", "چک تسویه جزئی", "چک لغو معامله", "چک قدیمی برگشتی", "چک برگشتی رضا"), income)
+        // پیش‌نویس چک لغوشده با وضعیت «در جریان» (`debtCanceled`) فقط در «برگشتی» است، نه «در جریان».
+        val canceledPending = src.records.first { it.check.status == "issued" }.let { it.copy(check = it.check.copy(debtCanceled = true)) }
+        assertTrue(ChequePageRules.canceled(canceledPending))
+        assertFalse(ChequePageRules.pending(canceledPending))
+        assertFalse(ChequePageRules.webViewBounced(canceledPending))
     }
 
     @Test

@@ -98,6 +98,24 @@ class HomeCardRulesTest {
         assertFalse(HomeCardRules.isInProgressCheckDocument(tx("income", "issued", method = "cash")))
     }
 
+    /** تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰، سؤال ۱): قاعدهٔ `Cs` همه‌جا؛ چک برگشتی/لغوشده هرگز «باز» یا «در جریان» نیست. */
+    @Test
+    fun ownerDecision1CanceledChecksAreNeverOpen() {
+        fun tx(type: String?, status: String?, debtCanceled: Boolean? = null) = transaction(
+            type, "check", check(status).copy(debtCanceled = debtCanceled),
+        )
+        for (status in listOf("returned", "returned_check", "dishonored", "مسترد", "برگشتی", "Bounced")) {
+            assertTrue(HomeCardRules.webViewIsOpen(tx("expense", status))) // اسکریپت 090 (سند)
+            assertFalse(HomeCardRules.isOpen(tx("expense", status)))
+            assertFalse(HomeCardRules.isReceived(tx("income", status)))
+        }
+        assertTrue(HomeCardRules.webViewIsOpen(tx("expense", "issued", debtCanceled = true)))
+        assertFalse(HomeCardRules.isOpen(tx("expense", "issued", debtCanceled = true)))
+        assertFalse(HomeCardRules.isInProgressCheckDocument(tx("income", "received", debtCanceled = true)))
+        assertTrue(HomeCardRules.isInProgressCheckDocument(tx("income", "received", debtCanceled = false)))
+        assertTrue(HomeCardRules.isOpen(tx("expense", "issued", debtCanceled = false)))
+    }
+
     companion object {
         fun check(status: String?, dueDate: String? = null, extraJson: String? = null) = EmbeddedCheck(
             number = null, sayadiId = null, dueDate = dueDate, bank = null, linkedBank = null, status = status,

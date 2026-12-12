@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
@@ -114,6 +115,31 @@ class ReportsScreenScreenshotTest {
             ),
             events,
         )
+    }
+
+    /**
+     * تصمیم صاحب پروژه (سؤال ۷): روز ۱۶ آذر، درآمد با جمع منفی (فقط «حقوق» −۱۳۰٬۰۰۰) در نمای «نمودار تفکیکی»: Native نه
+     * دایره رسم می‌کند نه نشان درصد و نوار سهم؛ فقط ردیف با نام و مبلغ (`reports-negative-dark.png`).
+     */
+    @Test
+    fun reportsNegativeTotalHidesDonutAndPercentages() {
+        val stored = ReportsTestData.Stored(
+            mutableMapOf(
+                "hesabno:simpleReports_periodType" to "daily",
+                "hesabno:simpleReports_currentDateStr" to "1405/09/16",
+                "hesabno:simpleReports_activeTab" to "income",
+                "hesabno:simpleReports_breakdownView" to "chart",
+            ),
+        )
+        val ui = runBlocking {
+            val useCase = ReportsTestData.useCase(ReportsTestData.Transactions(ReportsTestData.transactions), stored)
+            ReportsViewModel.state(useCase(useCase.settings(today.toStorageString()), today.toStorageString()), HomeSettings(), today)
+        }
+        show(ui, mutableListOf())
+        assertTrue(compose.onAllNodesWithText("حقوق").fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodesWithText("-۱۳۰،۰۰۰ ریال").fetchSemanticsNodes().isNotEmpty())
+        compose.onNodeWithText("%۱۰۰.۰").assertDoesNotExist()
+        capture("reports-negative-dark.png")
     }
 
     @Test

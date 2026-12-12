@@ -62,7 +62,9 @@ class BudgetPageRulesTest {
 
     private fun checkView(view: String) {
         val money = { v: Long -> Numbers.webViewFormatMoney(v.toDouble(), currency(view), null) }
-        val page = BudgetPageRules.view(BudgetPageSource(budgets(view), documents, accounts, today))
+        // مرجع WebView به‌عنوان سند: تصمیم‌های ۲، ۸ و ۹ صاحب پروژه این‌جا اعمال نمی‌شوند (ownerDecisions = false)؛ اصلاح‌های
+        // ۱ و ۲ Native (دورهٔ عددی، اسفند کبیسه) همیشه برقرارند. رفتار Native در ownerDecisions8And9* قفل است.
+        val page = BudgetPageRules.view(BudgetPageSource(budgets(view), documents, accounts, today), ownerDecisions = false)
         val r = ref(view)
         assertEquals("دوره فعال:" + page.monthName + " " + ReportCalendar.fa(page.year), r.s("period"))
         val hero = r["hero"]!!.jsonObject
@@ -181,15 +183,102 @@ class BudgetPageRulesTest {
 
     @Test fun categoryMatchingFollowsMq() {
         val d = BudgetPageRules.descendantsByNameLower(accounts)
+        // WebView `Mq` (سند): برابر، فرزند، والد یا `includes`.
+        assertTrue(BudgetPageRules.webViewCategoryMatches("نان و لبنیات", "خوراک", d))
+        assertTrue(BudgetPageRules.webViewCategoryMatches("خوراک", "نان و لبنیات", d))
+        assertTrue(BudgetPageRules.webViewCategoryMatches("قبض برق", "قبض", d))
+        assertFalse(BudgetPageRules.webViewCategoryMatches("حمل و نقل", "خوراک", d))
+        assertFalse(BudgetPageRules.webViewCategoryMatches(null, "خوراک", d))
+        assertTrue(BudgetPageRules.webViewCategoryMatches(null, BudgetPageRules.ALL_EXPENSES, d))
+        // Native (تصمیم ۸): فقط نام برابر و زیرحساب‌ها.
+        assertTrue(BudgetPageRules.categoryMatches("خوراک", "خوراک", d))
         assertTrue(BudgetPageRules.categoryMatches("نان و لبنیات", "خوراک", d))
-        assertTrue(BudgetPageRules.categoryMatches("خوراک", "نان و لبنیات", d))
-        assertTrue(BudgetPageRules.categoryMatches("قبض برق", "قبض", d))
+        assertFalse(BudgetPageRules.categoryMatches("خوراک", "نان و لبنیات", d))
+        assertFalse(BudgetPageRules.categoryMatches("قبض برق", "قبض", d))
         assertFalse(BudgetPageRules.categoryMatches("حمل و نقل", "خوراک", d))
         assertFalse(BudgetPageRules.categoryMatches(null, "خوراک", d))
+        assertFalse(BudgetPageRules.categoryMatches("", "", d))
         assertTrue(BudgetPageRules.categoryMatches(null, BudgetPageRules.ALL_EXPENSES, d))
         assertEquals(31, BudgetPageRules.monthLength(6))
         assertEquals(30, BudgetPageRules.monthLength(11))
         assertEquals(29, BudgetPageRules.monthLength(12))
+    }
+
+
+    /** فقط `refundSourceCategory` (همان `LedgerSql.REFUND_SOURCE_CATEGORY`). */
+    private class RefundLedger(private val items: List<com.maymoney.app.domain.model.Transaction>) : com.maymoney.app.domain.repository.LedgerRepository {
+        val asked = mutableListOf<String>()
+        override suspend fun balanceAggregates(): com.maymoney.app.domain.model.LedgerBalanceAggregates = error("not used")
+        override suspend fun splitAggregates(fromDate: String?, toDate: String?): com.maymoney.app.domain.model.LedgerSplitAggregates = error("not used")
+        override suspend fun referencedNames(): List<String> = error("not used")
+        override suspend fun documentsReferencing(
+            rawNames: Collection<String>,
+            includeCheckDocuments: Boolean,
+            includePositiveFeeDocuments: Boolean,
+        ): List<LedgerDocument> = error("not used")
+        override suspend fun refundSourceCategory(documentNumber: String): String? {
+            asked += documentNumber
+            return items.firstOrNull { it.isReversal != true && it.type == "expense" && (it.documentNumber?.text ?: it.id?.text) == documentNumber }?.category
+        }
+    }
+
+    private val rawTransactions = fixture["transactions"]!!.jsonArray.mapIndexed { i, o -> TransactionJsonMapper.fromJson(o.jsonObject, i) }
+
+    /**
+     * تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰، سؤال ۸): بودجهٔ «قبض» دیگر سند «قبض برق» را با `includes` نمی‌شمارد (WebView: ۱۰٬۰۰۰
+     * کارمزد چک `returned`)؛ بقیهٔ کارت‌ها و کارت کل (که بودجهٔ «کل هزینه‌ها» دارد) همان مرجع‌اند.
+     */
+    @Test fun ownerDecisions8CategoryMatchIsExactPlusSubAccounts() {
+        val source = BudgetPageSource(budgets("budget"), documents, accounts, today)
+        val webView = BudgetPageRules.view(source, ownerDecisions = false)
+        val native = BudgetPageRules.view(source)
+        assertEquals(webView.overview, native.overview)
+        assertEquals(webView.cards.size, native.cards.size)
+        for ((w, n) in webView.cards.zip(native.cards)) {
+            if (w.title == "قبوض") {
+                assertEquals(10_000L, w.spent)
+                assertEquals(0L, n.spent)
+                assertEquals(0L, n.percent)
+                assertEquals(500_000L, n.remaining)
+                assertEquals(BudgetStatusLevel.SAFE, n.level)
+            } else {
+                assertEquals(w, n)
+            }
+        }
+    }
+
+    /**
+     * تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰، سؤال ۹): بدون بودجهٔ «کل هزینه‌ها» سقف ماه جمع سقف سرفصل‌هاست (۲۰٬۹۰۰٬۰۰۰) و «مخارج
+     * واقعی» فقط اسناد سرفصل‌های بودجه‌دار (هر سند یک‌بار): اجاره ۱۵٬۰۰۳٬۰۰۰ + خوراک ۷۸۰٬۰۰۰ + نان و لبنیات ۴۲۰٬۰۰۰ +
+     * پزشکی ۲٬۵۰۰٬۰۰۰ + حمل و نقل ۶۰۰٬۰۰۰ + خوراک ۹۰٬۰۰۰ = ۱۹٬۳۹۳٬۰۰۰ (WebView: کل هزینهٔ ماه ۲۱٬۷۲۴٬۰۰۰).
+     */
+    @Test fun ownerDecisions9OverallSpentCountsOnlyBudgetedCategories() {
+        val withoutTotal = budgets("budget").filter { it.category != BudgetPageRules.ALL_EXPENSES }
+        val source = BudgetPageSource(withoutTotal, documents, accounts, today)
+        val webView = BudgetPageRules.view(source, ownerDecisions = false).overview
+        val native = BudgetPageRules.view(source).overview
+        assertEquals(20_900_000L, webView.limit)
+        assertEquals(21_724_000L, webView.spent)
+        assertEquals(20_900_000L, native.limit)
+        assertEquals(19_393_000L, native.spent)
+        assertEquals(1_507_000L, native.remaining)
+        assertEquals(93L, native.percent)
+        assertEquals(BudgetStatusLevel.NEAR_LIMIT, native.level)
+        // بی‌هیچ بودجه‌ای سقف صفر است و «مخارج واقعی» همان هزینهٔ کل ماه می‌ماند (مثل WebView).
+        val none = BudgetPageRules.view(BudgetPageSource(emptyList(), documents, accounts, today)).overview
+        assertEquals(21_724_000L, none.spent)
+        // با بودجهٔ «کل هزینه‌ها» همیشه کل هزینهٔ ماه.
+        assertEquals(21_724_000L, BudgetPageRules.view(BudgetPageSource(budgets("budget"), documents, accounts, today)).overview.spent)
+    }
+
+    /** تصمیم سؤال ۲: رسید برگشت وجه بی‌گروه با سند اصلی درآمدی دیگر هزینه را کم نمی‌کند (در بودجه فقط هزینهٔ مثبت شمرده می‌شود). */
+    @Test fun ownerDecision2RefundReceiptUsesTheOriginalCategory() {
+        val refund = documents.single { it.isRefundReceipt }
+        val splitter = com.maymoney.app.domain.usecase.ledger.TransactionSplitter(accounts)
+        assertEquals(-200_000L, splitter.split(refund, false) { null }.expense) // WebView `Mq`: بدون فهرست اسناد
+        assertEquals(0L, splitter.split(refund, false) { if (it == "16") "فروش" else null }.expense)
+        val source = BudgetPageSource(budgets("budget"), documents, accounts, today, refundCategories = mapOf("16" to "لوازم التحریر"))
+        assertEquals(BudgetPageRules.view(source.copy(refundCategories = emptyMap())), BudgetPageRules.view(source))
     }
 
     private class FakeRepo(private val budgets: List<BudgetRecord>, private val docs: List<LedgerDocument>) : BudgetPageRepository {
@@ -211,11 +300,14 @@ class BudgetPageRulesTest {
 
     @Test fun useCaseReadsOnlyTheCurrentMonthAndMatchesReference() = runBlocking {
         val repo = FakeRepo(budgets("budget"), documents)
-        val source = GetBudgetPageUseCase(repo, LedgerAccountsSource(FakeAccounts(accounts)))(today)
+        val ledger = RefundLedger(rawTransactions)
+        val source = GetBudgetPageUseCase(repo, LedgerAccountsSource(FakeAccounts(accounts)), ledger)(today)
+        assertEquals(listOf("16"), ledger.asked)
+        assertEquals(mapOf("16" to "لوازم التحریر"), source.refundCategories)
         assertEquals(listOf("1405/09"), repo.prefixes)
         assertEquals(1, repo.budgetReads)
         assertTrue(source.documents.all { (it.date ?: "").startsWith("1405/09") })
         val full = BudgetPageRules.view(BudgetPageSource(budgets("budget"), documents, accounts, today))
-        assertEquals(full, BudgetPageRules.view(source))
+        assertEquals(full, BudgetPageRules.view(source)) // سند اصلی رسید (۱۶) هزینه‌ای است، پس جست‌وجو اثری ندارد
     }
 }

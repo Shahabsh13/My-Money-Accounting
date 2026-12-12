@@ -34,6 +34,13 @@ import com.maymoney.app.domain.usecase.reports.ReportCalendar
  * [JalaliCalendar.daysInMonth] (اسفند کبیسه ۳۰) «روز باقیمانده» و سقف روزانه را حساب می‌کند. [monthLength] تک‌آرگومانی
  * رفتار WebView را برای مستند ماندن آزمون مرجع نگه می‌دارد.
  *
+ * تصمیم‌های صاحب پروژه (۱۴۰۵/۰۹/۲۰، پذیرش پیشنهادهای گذر ناسازگاری‌ها؛ فقط Native، با `ownerDecisions = true` پیش‌فرض):
+ * (سؤال ۸) دستهٔ بودجه فقط با **نام برابر یا زیرحساب‌های** آن تطبیق می‌شود؛ نه `includes` (بودجهٔ «قبض» دیگر «قبض برق» را
+ * نمی‌شمارد) و نه سند با دستهٔ والدِ دستهٔ بودجه. (سؤال ۹) وقتی بودجهٔ «کل هزینه‌ها» نیست و سقف ماه جمع سقف سرفصل‌هاست،
+ * «مخارج واقعی» فقط هزینهٔ اسنادی است که دست‌کم به یکی از سرفصل‌های بودجه‌دار می‌خورند (هر سند یک‌بار)؛ بدون هیچ بودجه‌ای
+ * همان هزینهٔ کل ماه. (سؤال ۲) رسید برگشت وجه بی‌گروه دستهٔ سند اصلی را از [BudgetPageSource.refundCategories] می‌گیرد.
+ * `ownerDecisions = false` رفتار WebView را فقط برای مستند ماندن آزمون مرجع بازتولید می‌کند.
+ *
  * تفاوت‌های مستند (فقط دادهٔ غیرعادی که فرم WebView نمی‌نویسد): سقف گم‌شده/غیرعددی (JS: `NaN`) صفر است؛ بودجهٔ بی‌دسته
  * (JS: سند بی‌دسته را با `undefined === undefined` می‌شمارد) هیچ سندی را نمی‌شمارد.
  */
@@ -102,8 +109,17 @@ object BudgetPageRules {
         return descendants[JsText.nameKey(s)]?.contains(JsText.nameKey(t)) ?: false
     }
 
-    /** شرط دستهٔ `I(c)` برای سند با دستهٔ [docCategory]. */
+    /**
+     * تطبیق دستهٔ Native (تصمیم سؤال ۸): کل هزینه‌ها همه را؛ وگرنه دستهٔ سند برابر دستهٔ بودجه یا از زیرحساب‌های آن.
+     */
     fun categoryMatches(docCategory: String?, budgetCategory: String?, descendants: Map<String, Set<String>>): Boolean {
+        if (budgetCategory == ALL_EXPENSES) return true
+        if (budgetCategory == null) return false
+        return docCategory == budgetCategory || related(docCategory, budgetCategory, descendants)
+    }
+
+    /** شرط دستهٔ `I(c)` خود `Mq` (فقط سند): برابر، فرزند، والد یا `includes`. */
+    fun webViewCategoryMatches(docCategory: String?, budgetCategory: String?, descendants: Map<String, Set<String>>): Boolean {
         if (budgetCategory == ALL_EXPENSES) return true
         if (budgetCategory == null) return false
         return docCategory == budgetCategory ||
@@ -119,13 +135,27 @@ object BudgetPageRules {
         period: BudgetPeriod,
         splitter: TransactionSplitter,
         descendants: Map<String, Set<String>>,
+        refundCategories: Map<String, String?> = emptyMap(),
+        ownerDecisions: Boolean = true,
+    ): Long = spentMatching(documents, period, splitter, refundCategories, ownerDecisions) { docCategory ->
+        if (ownerDecisions) categoryMatches(docCategory, category, descendants) else webViewCategoryMatches(docCategory, category, descendants)
+    }
+
+    /** جمع `Cs(t).expense` مثبت اسناد دوره که دسته‌شان [matches] را برآورده می‌کند (هر سند یک‌بار). */
+    private fun spentMatching(
+        documents: List<LedgerDocument>,
+        period: BudgetPeriod,
+        splitter: TransactionSplitter,
+        refundCategories: Map<String, String?>,
+        ownerDecisions: Boolean,
+        matches: (String?) -> Boolean,
     ): Long {
         var sum = 0L
         for (t in documents) {
             if (!ReportCalendar.dateKey(t.date).startsWith(period.prefix)) continue
-            val expense = splitter.split(t, false) { null }.expense
+            val expense = (if (ownerDecisions) splitter.split(t, false) { refundCategories[it] } else splitter.split(t, false) { null }).expense
             if (expense <= 0L) continue
-            if (!categoryMatches(t.category, category, descendants)) continue
+            if (!matches(t.category)) continue
             sum += expense
         }
         return sum
@@ -157,8 +187,8 @@ object BudgetPageRules {
     fun monthLength(year: Int?, month: Int?): Int =
         if (year != null && month != null && month in 1..12) JalaliCalendar.daysInMonth(year, month) else monthLength(month)
 
-    /** نمای کامل صفحه. */
-    fun view(source: BudgetPageSource): BudgetPageView {
+    /** نمای کامل صفحه؛ [ownerDecisions] = false فقط برای آزمون مرجع WebView (تصمیم‌های ۲، ۸ و ۹ اعمال نمی‌شوند). */
+    fun view(source: BudgetPageSource, ownerDecisions: Boolean = true): BudgetPageView {
         val period = period(source.today)
         val splitter = TransactionSplitter(source.accounts)
         val descendants = descendantsByNameLower(source.accounts)
@@ -166,7 +196,15 @@ object BudgetPageRules {
         val sumOthers = budgets.filter { it.category != ALL_EXPENSES }.sumOf { it.limitAmount ?: 0L }
         val total = budgets.firstOrNull { it.category == ALL_EXPENSES }
         val limit = if (total != null) total.limitAmount ?: 0L else sumOthers
-        val spent = spent(ALL_EXPENSES, source.documents, period, splitter, descendants)
+        val categoryBudgets = budgets.filter { it.category != ALL_EXPENSES }
+        val spent = if (ownerDecisions && total == null && categoryBudgets.isNotEmpty()) {
+            // تصمیم سؤال ۹: سقف = جمع سقف سرفصل‌ها ⇒ مخارج فقط سرفصل‌های بودجه‌دار.
+            spentMatching(source.documents, period, splitter, source.refundCategories, true) { docCategory ->
+                categoryBudgets.any { categoryMatches(docCategory, it.category, descendants) }
+            }
+        } else {
+            spent(ALL_EXPENSES, source.documents, period, splitter, descendants, source.refundCategories, ownerDecisions)
+        }
         val remaining = maxOf(0L, limit - spent)
         val percent = percent(spent, limit)
         val monthNumber = ReportCalendar.parseInt(period.month)
@@ -178,7 +216,7 @@ object BudgetPageRules {
         )
         val cards = budgets.map { b ->
             val cardLimit = b.limitAmount ?: 0L
-            val cardSpent = spent(b.category, source.documents, period, splitter, descendants)
+            val cardSpent = spent(b.category, source.documents, period, splitter, descendants, source.refundCategories, ownerDecisions)
             val cardPercent = percent(cardSpent, cardLimit)
             BudgetCard(
                 id = b.id,

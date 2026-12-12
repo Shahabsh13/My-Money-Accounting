@@ -35,7 +35,8 @@ class BudgetsViewModelTest {
         assertEquals("۷۵۲،۳۶۴ ریال / روز", s.dailyText)
         // WebView «۶ مورد»؛ Native بودجهٔ با سال/ماه عددی را هم نشان می‌دهد (اصلاح ۱ گذر ناسازگاری‌ها).
         assertEquals("۷ مورد", s.countText)
-        assertEquals(listOf("۷۲٪", "۸۶٪", "۱۰۰٪", "۶۰٪", "۱۲۵٪", "۲٪", "۱۴۳٪"), s.cards.map { it.percentText })
+        // تصمیم ۸: «قبوض» (دستهٔ «قبض») دیگر «قبض برق» را با `includes` نمی‌شمارد ⇒ ۰٪ (WebView ۲٪).
+        assertEquals(listOf("۷۲٪", "۸۶٪", "۱۰۰٪", "۶۰٪", "۱۲۵٪", "۰٪", "۱۴۳٪"), s.cards.map { it.percentText })
         assertEquals(listOf("سقف کل هزینه‌های ماهانه", "خوراک و سوپرمارکت", "اجاره", "رفت و آمد", "درمان سالانه", "قبوض", "عددی (نمایش داده نمی‌شود)"), s.cards.map { it.card.title })
         assertEquals("۲۱۰،۰۰۰ ریال", s.cards[1].remainingText)
         assertEquals("۱،۲۹۰،۰۰۰ ریال", s.cards[1].spentText)

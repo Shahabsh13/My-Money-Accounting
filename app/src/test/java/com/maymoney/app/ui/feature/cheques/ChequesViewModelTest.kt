@@ -47,7 +47,11 @@ class ChequesViewModelTest {
         vm.selectType(ChequeTypeFilter.INCOME)
         assertEquals(titles("income"), vm.state.value.cards.map { it.card.title })
         vm.selectStatus(ChequeStatusFilter.BOUNCED)
-        assertEquals(titles("income-bounced"), vm.state.value.cards.map { it.card.title })
+        // تصمیم ۱ (قاعدهٔ `Cs`): «چک قدیمی برگشتی» (`returned`) هم برگشتی است؛ مرجع WebView فقط `bounced` را داشت.
+        assertEquals(
+            titles("income-bounced").toMutableList().apply { add(indexOf("چک برگشتی رضا"), "چک قدیمی برگشتی") },
+            vm.state.value.cards.map { it.card.title },
+        )
         vm.selectType(ChequeTypeFilter.ALL)
         vm.selectStatus(ChequeStatusFilter.ALL)
         vm.setQuery("441")

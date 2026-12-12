@@ -40,6 +40,7 @@ class GetCategoryDonutUseCase(
         val refunds = refundNumbers.associateWith { ledgerRepository.refundSourceCategory(it) }
         val core = CoreCategoryRules.compute(docs, splitter) { refunds[it] }
         fun side(total: Long?, items: List<CoreCategoryItem>, group: String) = DonutSide(
+            invalidAmountPositions = core.invalidAmountPositions,
             total = total,
             slices = if (total == null || total <= 0L) emptyList() else items.take(MAX_SLICES).map {
                 DonutSlice(it.name, it.amount, it.percent, DonutPictureRules.pictureFor(it.name, group, list), DonutPictureRules.isLoan(it.name))

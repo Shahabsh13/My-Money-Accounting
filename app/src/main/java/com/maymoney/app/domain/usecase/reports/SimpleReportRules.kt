@@ -20,15 +20,18 @@ import java.math.RoundingMode
 /**
  * محاسبهٔ گزارش سادهٔ «گزارش‌ها» (`rq` در `067-inline.js`)، خط‌به‌خط و بدون تغییر قاعده:
  * - جمع هر بازه (`Ee`): اسنادی که `St(date || "").replace(/-/g, "/")` آن‌ها (مقایسهٔ **رشته‌ای**) در بازه است، با
- *   `Cs(t, accounts)` هسته **بدون** فهرست کل اسناد؛ پس رسید برگشت وجه بی‌`refundCategoryGroup` همیشه هزینه را کم می‌کند
- *   (جست‌وجوی دستهٔ سند اصلی که `Cs` با آرگومان سوم انجام می‌دهد این‌جا انجام نمی‌شود).
+ *   `Cs(t, accounts)` هسته. WebView `Cs` را **بدون** فهرست کل اسناد صدا می‌زند، پس رسید برگشت وجه بی‌`refundCategoryGroup`
+ *   همیشه هزینه را کم می‌کند. تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰، سؤال ۲): Native مثل خانه دستهٔ سند اصلی را پیدا می‌کند —
+ *   [GetSimpleReportUseCase] نگاشت «شمارهٔ سند اصلی ← دسته» را می‌دهد ([refundSourceCategory])؛ پیش‌فرض `{ null }` همان
+ *   رفتار WebView است و فقط آزمون مرجع از آن استفاده می‌کند.
  * - ستون‌های نمودار (`De`)، میانگین (`Math.round`)، تفکیک (`ze`: سند مرکب با ردیف‌های هم‌گروه، کارمزد، باقی‌مانده به
  *   دسته یا «سایر …»؛ مرتب‌سازی پایدار بر قدرمطلق نزولی؛ مخرج درصد `total || ie || 1`).
  * - هندسهٔ نمودارها (ارتفاع ستون‌ها، پهنای نوار سهم و ردیف‌ها، برش‌های دایره‌ای) همان فرمول‌های style در `rq`.
  */
 object SimpleReportRules {
-    /** `Cs(t, s)` بدون فهرست اسناد (همان فراخوانی `rq`). */
-    fun split(t: LedgerDocument, splitter: TransactionSplitter): TransactionSplit = splitter.split(t, false) { null }
+    /** `Cs(t, s)`؛ [refundSourceCategory] دستهٔ سند اصلی رسید برگشت وجه (پیش‌فرض `{ null }` = فراخوانی `rq` WebView). */
+    fun split(t: LedgerDocument, splitter: TransactionSplitter, refundSourceCategory: (String) -> String? = { null }): TransactionSplit =
+        splitter.split(t, false, refundSourceCategory)
 
     /** آیا کلید نرمال تاریخ سند در بازه است (`me >= L && me <= se`). */
     fun inRange(t: LedgerDocument, range: ReportDateRange): Boolean {
@@ -37,7 +40,12 @@ object SimpleReportRules {
     }
 
     /** `Ee(start, end)`. */
-    fun totals(docs: List<LedgerDocument>, range: ReportDateRange?, splitter: TransactionSplitter): ReportTotals {
+    fun totals(
+        docs: List<LedgerDocument>,
+        range: ReportDateRange?,
+        splitter: TransactionSplitter,
+        refundSourceCategory: (String) -> String? = { null },
+    ): ReportTotals {
         if (range == null) return ReportTotals(0, 0, 0)
         var income = 0L
         var expense = 0L
@@ -45,7 +53,7 @@ object SimpleReportRules {
         for (t in docs) {
             if (!inRange(t, range)) continue
             count++
-            val s = split(t, splitter)
+            val s = split(t, splitter, refundSourceCategory)
             income += s.income
             expense += s.expense
         }
@@ -59,12 +67,13 @@ object SimpleReportRules {
         docs: List<LedgerDocument>,
         accounts: List<Account>,
         today: String,
+        refundSourceCategory: (String) -> String? = { null },
     ): SimpleReport {
         val splitter = TransactionSplitter(accounts)
         val currentDocs = docs.filter { inRange(it, period.range) }
-        val current = totals(currentDocs, period.range, splitter)
-        val previous = totals(docs, period.previous, splitter)
-        val next = totals(docs, period.next, splitter)
+        val current = totals(currentDocs, period.range, splitter, refundSourceCategory)
+        val previous = totals(docs, period.previous, splitter, refundSourceCategory)
+        val next = totals(docs, period.next, splitter, refundSourceCategory)
         val expenseSide = settings.side == ReportSide.EXPENSE
         val value = if (expenseSide) current.expense else current.income
         val previousValue = if (expenseSide) previous.expense else previous.income
@@ -72,15 +81,17 @@ object SimpleReportRules {
         val all = current.income + current.expense
         val incomeShare = if (all > 0) current.income.toDouble() / all * 100 else 50.0
         val expenseShare = if (all > 0) current.expense.toDouble() / all * 100 else 50.0
-        val days = days(settings, period, currentDocs, splitter, today)
+        val days = days(settings, period, currentDocs, splitter, today, refundSourceCategory)
         val maxDay = maxOf(days.maxOfOrNull { it.amount } ?: Long.MIN_VALUE, 1L)
         val divisor = if (settings.periodType == ReportPeriodType.YEARLY) 12 else days.size.coerceAtLeast(1)
         val average = jsRound(value.toDouble() / divisor)
+        val breakdown = categories(currentDocs, accounts, splitter, expenseSide, value, refundSourceCategory)
         return SimpleReport(
             settings = settings, period = period, current = current, previous = previous, next = next,
             value = value, previousValue = previousValue, nextValue = nextValue, difference = value - previousValue,
             expenseShare = expenseShare, incomeShare = incomeShare, days = days, maxDayAmount = maxDay, average = average,
-            categories = categories(currentDocs, accounts, splitter, expenseSide, value),
+            categories = breakdown,
+            sharesVisible = sharesVisible(breakdown, value),
         )
     }
 
@@ -98,11 +109,12 @@ object SimpleReportRules {
         currentDocs: List<LedgerDocument>,
         splitter: TransactionSplitter,
         today: String,
+        refundSourceCategory: (String) -> String? = { null },
     ): List<ReportDayAmount> {
         val expenseSide = settings.side == ReportSide.EXPENSE
         val byDay = LinkedHashMap<String, Long>()
         for (t in currentDocs) {
-            val amount = sideAmount(split(t, splitter), expenseSide)
+            val amount = sideAmount(split(t, splitter, refundSourceCategory), expenseSide)
             if (amount > 0) {
                 val key = ReportCalendar.dateKey(t.date)
                 byDay[key] = (byDay[key] ?: 0L) + amount
@@ -114,7 +126,7 @@ object SimpleReportRules {
                 val byMonth = HashMap<Int, Long>()
                 for (t in currentDocs) {
                     val month = ReportCalendar.parseInt(ReportCalendar.dateKey(t.date).split('/').getOrNull(1)) ?: continue
-                    if (month in 1..12) byMonth[month] = (byMonth[month] ?: 0L) + sideAmount(split(t, splitter), expenseSide)
+                    if (month in 1..12) byMonth[month] = (byMonth[month] ?: 0L) + sideAmount(split(t, splitter, refundSourceCategory), expenseSide)
                 }
                 for (m in 1..12) out += ReportDayAmount("${settings.year}/${pad2(m)}", m, ReportCalendar.monthName(m), byMonth[m] ?: 0L)
             }
@@ -153,6 +165,7 @@ object SimpleReportRules {
         splitter: TransactionSplitter,
         expenseSide: Boolean,
         value: Long,
+        refundSourceCategory: (String) -> String? = { null },
     ): List<ReportCategory> {
         val side = if (expenseSide) "expense" else "income"
         val fallback = if (expenseSide) "سایر هزینه‌ها" else "سایر درآمدها"
@@ -163,7 +176,7 @@ object SimpleReportRules {
             groups.getOrPut(key) { Group(0L) }.total += amount
         }
         for (t in currentDocs) {
-            val totals = split(t, splitter)
+            val totals = split(t, splitter, refundSourceCategory)
             val sign = if (t.isReversal) -1L else 1L
             if (t.isCompound) {
                 val legs = if (expenseSide) (if (t.isReversal) t.sources else t.destinations) else (if (t.isReversal) t.destinations else t.sources)
@@ -209,6 +222,16 @@ object SimpleReportRules {
                 matchedAccount = accounts.firstOrNull { a -> a.name != null && a.name.trim { it.isWhitespace() || it == '\u00A0' || it == '\uFEFF' } == name },
             )
         }.sortedByDescending { kotlin.math.abs(it.total) }
+    }
+
+    /**
+     * تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۰، سؤال ۷): درصدها و نمودار دایره‌ای فقط وقتی مخرج درصد `ze` (جمع ردیف‌ها، وگرنه مقدار
+     * زبانه) مثبت است؛ با جمع ≤ ۰ (مثلاً فقط «اصلاح حقوق» منفی) پنهان می‌شوند، مثل خانه که نمودار را فقط با جمع مثبت می‌کشد.
+     */
+    fun sharesVisible(categories: List<ReportCategory>, value: Long): Boolean {
+        if (categories.isEmpty()) return false
+        val total = categories.sumOf { it.total }
+        return (if (total != 0L) total else value) > 0L
     }
 
     /** `Vx`: درصد ردیف («%۰.۰»، «< %۰.۱» یا `toFixed(1)` با ارقام فارسی). */
