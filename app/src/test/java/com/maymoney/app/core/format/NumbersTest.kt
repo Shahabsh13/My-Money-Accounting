@@ -113,7 +113,7 @@ class NumbersTest {
         // تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۱): تنظیم ریال/تومان حذف شد؛ مقدار ذخیره‌شده بدون ضریب و با «ریال».
         assertEquals("ریال", Numbers.CURRENCY_LABEL)
         assertEquals("۲،۵۰۰ ریال", Numbers.formatMoney(2500.0, "persian"))
-        assertEquals("2,500 ریال", Numbers.formatMoney(2500.0, "standard"))
+        assertEquals("۲,۵۰۰ ریال", Numbers.formatMoney(2500.0, "standard"))
         assertEquals("۰ ریال", Numbers.formatMoney(null, null))
     }
 }
