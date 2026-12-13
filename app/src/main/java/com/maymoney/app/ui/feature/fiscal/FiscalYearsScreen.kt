@@ -76,11 +76,12 @@ fun FiscalYearsScreen(
         LocalDensity provides Density(density.density, fontScale = 1f),
     ) {
         Box(modifier = modifier.fillMaxSize().background(p.Page).windowInsetsPadding(WindowInsets.statusBars)) {
-            Column(Modifier.fillMaxSize()) {
+            // سربرگ `sticky` در WebView عملاً با صفحه اسکرول می‌شود (مرجع `fiscal-list-bottom-*`: پس از ۲۸۱٫۳ اسکرول سربرگ دیده
+            // نمی‌شود)؛ پس سربرگ هم داخل همان ستون اسکرول است. زمینهٔ ستون همان `main` (`flex-1`) است تا زیر محتوای کوتاه هم پر شود.
+            Column(Modifier.fillMaxSize().background(p.Main).verticalScroll(listScroll)) {
                 Header(state.view?.countText.orEmpty(), p, onBack)
                 Column(
-                    Modifier.weight(1f).fillMaxWidth().background(p.Main).verticalScroll(listScroll)
-                        .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
+                    Modifier.fillMaxWidth().padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
                 ) {
                     InfoPill(p)
                     Spacer(Modifier.height(13.125.dp))
