@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.maymoney.app.ui.components.WebText
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /*
@@ -51,7 +52,7 @@ internal fun fiscalStyle(
     textMotion = WebText.Motion,
 )
 
-/** متن یک‌خطی (پیش‌فرض) یا چندخطی با اندازه/ارتفاع خط px وب. */
+/** متن یک‌خطی (پیش‌فرض) یا چندخطی با اندازه/ارتفاع خط px وب؛ ارتفاع دقیقاً جعبهٔ سطر CSS ([webLineBox]). */
 @Composable
 internal fun FT(
     text: String,
@@ -67,7 +68,7 @@ internal fun FT(
 ) {
     Text(
         text = text,
-        modifier = modifier,
+        modifier = modifier.webLineBox(size, lineHeight),
         maxLines = maxLines,
         softWrap = maxLines > 1,
         overflow = if (maxLines > 1) TextOverflow.Ellipsis else TextOverflow.Clip,

@@ -99,6 +99,24 @@ class PermissionsScreenScreenshotTest {
         assertEquals(listOf("details:STORAGE", "unwired:RESET", "unwired:GRANT_ALL", "back", "back"), events)
     }
 
+    /**
+     * پیگیری بند ۵ (اصلاح ارتفاع کارت‌ها): فاصلهٔ مرکز متن‌های کارت پیامک مثل جعبه‌های سطر DOM مرجع موبایل
+     * (`work/ref-item5/mobile/permissions-dark.txt`: عنوان ۳۷۳٫۱+۷٫۵، زیرنویس ۳۹۰٫۲+۱۳٫۱۵، «توضیحات…» ۴۳۲٫۴+۷٫۹). پیش از
+     * `webLineBox` متن با line-height کمتر از ۱٫۵۶۲۵em بلندتر از سطر CSS بود و کارت حدود ۴٫۵dp بلندتر می‌شد.
+     */
+    @Test
+    fun smsCardTextsSitOnTheWebViewLineBoxes() {
+        show(PermissionsUiTestData.viewModel())
+        val title = compose.onNodeWithText("پیامک‌ها (پیامبانک بانکی)").getBoundsInRoot()
+        val subtitle = compose.onNodeWithText("خواندن و استخراج", substring = true).getBoundsInRoot()
+        val details = compose.onAllNodesWithText("توضیحات و دلیل نیاز به این دسترسی")[1].getBoundsInRoot()
+        fun center(top: androidx.compose.ui.unit.Dp, bottom: androidx.compose.ui.unit.Dp) = (top.value + bottom.value) / 2f
+        val titleToSubtitle = center(subtitle.top, subtitle.bottom) - center(title.top, title.bottom)
+        val subtitleToDetails = center(details.top, details.bottom) - center(subtitle.top, subtitle.bottom)
+        assertTrue("$title $subtitle $titleToSubtitle", kotlin.math.abs(titleToSubtitle - 22.75f) <= 0.75f)
+        assertTrue("$subtitle $details $subtitleToDetails", kotlin.math.abs(subtitleToDetails - 36.95f) <= 0.75f)
+    }
+
     @Test
     fun lightRenders() {
         show(PermissionsUiTestData.viewModel("light"))

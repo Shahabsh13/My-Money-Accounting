@@ -43,6 +43,7 @@ import com.maymoney.app.domain.model.FiscalCardTone
 import com.maymoney.app.domain.model.FiscalTrialTab
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.webLineBox
 
 /**
  * صفحهٔ فقط-خواندنی «سال مالی و دوره‌ها» (بند ۶-۲، `Lq` روی مسیر `fiscal-years`) در تم تیره و روشن: سربرگ («‹»، «دوره‌های مالی»،
@@ -251,7 +252,7 @@ private fun Footer(ui: FiscalCardUi, p: FiscalYearsPalette) {
                 append(ui.footerAmountText)
             }
         }
-        Text(text, maxLines = 1, softWrap = false, style = fiscalStyle(11f, color, if (open) FontWeight.Medium else FontWeight.Normal, 16.5f))
+        Text(text, Modifier.webLineBox(11f, 16.5f), maxLines = 1, softWrap = false, style = fiscalStyle(11f, color, if (open) FontWeight.Medium else FontWeight.Normal, 16.5f))
     }
 }
 

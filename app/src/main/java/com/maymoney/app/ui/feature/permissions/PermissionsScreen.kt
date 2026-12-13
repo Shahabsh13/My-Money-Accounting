@@ -63,6 +63,7 @@ import com.maymoney.app.domain.model.PermissionsPageView
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.components.WebText
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
@@ -147,7 +148,10 @@ private fun style(size: Float, color: Color, weight: FontWeight, lineHeight: Flo
  * (کارت ۱۲٫۲۵، کارت وضعیت ۱۴٫۱۲۵، جعبه‌ها و نشان‌ها) تا اندازه و شکست خط‌ها مثل WebView بماند.
  */
 
-/** متن یک‌خطی با اندازه/ارتفاع خط px وب؛ [mono] = `font-mono` WebView (وزیرمتن + `tnum`). */
+/**
+ * متن یک‌خطی با اندازه/ارتفاع خط px وب؛ [mono] = `font-mono` WebView (وزیرمتن + `tnum`). [webLineBox]: ارتفاع دقیقاً جعبهٔ سطر CSS
+ * (پیگیری بند ۵: بی آن، متن با line-height کمتر از ۱٫۵۶۲۵em بلندتر از WebView بود و کارت‌ها حدود ۴٫۵dp بلندتر می‌شدند).
+ */
 @Composable
 private fun T(
     text: String,
@@ -158,13 +162,13 @@ private fun T(
     mono: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
-    Text(text = text, modifier = modifier, maxLines = 1, softWrap = false, style = style(size, color, weight, lineHeight, mono))
+    Text(text = text, modifier = modifier.webLineBox(size, lineHeight), maxLines = 1, softWrap = false, style = style(size, color, weight, lineHeight, mono))
 }
 
 /** متن چندخطی (`leading-relaxed` = ۱٫۶۲۵). */
 @Composable
 private fun Paragraph(text: AnnotatedString, size: Float, color: Color, weight: FontWeight, lineHeight: Float, maxLines: Int = Int.MAX_VALUE, modifier: Modifier = Modifier) {
-    Text(text = text, modifier = modifier, maxLines = maxLines, overflow = TextOverflow.Ellipsis, style = style(size, color, weight, lineHeight))
+    Text(text = text, modifier = modifier.webLineBox(size, lineHeight), maxLines = maxLines, overflow = TextOverflow.Ellipsis, style = style(size, color, weight, lineHeight))
 }
 
 private fun labeled(label: String, labelColor: Color, text: String, textColor: Color?, textWeight: FontWeight): AnnotatedString = buildAnnotatedString {

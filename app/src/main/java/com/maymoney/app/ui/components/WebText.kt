@@ -1,6 +1,12 @@
 package com.maymoney.app.ui.components
 
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.style.TextMotion
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.sp
+import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 /**
  * هم‌ترازی اندازه‌گیری و شکست خط متن Compose با WebView اندروید.
@@ -18,6 +24,9 @@ object WebText {
 
     private const val WORD_JOINER = '\u2060'
 
+    /** ارتفاع طبیعی سطر وزیرمتن (hhea: ascent ۲۱۰۰ + descent ۱۱۰۰ روی ۲۰۴۸ واحد) بر حسب em. */
+    const val NATURAL_LINE_HEIGHT_EM = 3200f / 2048f
+
     /** متن نمایشی با همان فرصت‌های شکست خط Blink در کنار «/»: پیوند‌دهنده فقط وقتی پس از «/» حرف یا رقم بیاید (نه فاصله، پرانتز یا پایان متن). */
     fun blinkLineBreaks(text: String): String {
         if ('/' !in text) return text
@@ -27,5 +36,34 @@ object WebText {
             if (c == '/' && i + 1 < text.length && text[i + 1].isLetterOrDigit()) out.append(WORD_JOINER)
         }
         return out.toString()
+    }
+}
+
+/**
+ * جعبهٔ سطر CSS برای متن وزیرمتن با `line-height` کوچک‌تر از ارتفاع طبیعی قلم (ascent + descent = ۳۲۰۰/۲۰۴۸ = ۱٫۵۶۲۵em).
+ *
+ * Compose (1.7) در این حالت فاصلهٔ سطرها را همان `lineHeight` می‌گذارد ولی بالای سطر اول و پایین سطر آخر را با ascent/descent
+ * طبیعی قلم می‌سازد؛ پس Text به‌اندازهٔ «ارتفاع طبیعی − lineHeight» بلندتر از جعبهٔ سطر CSS است (مثلاً ۱۱٫۲۵/۱۵ ⇒ ۱۷٫۶۷ به‌جای
+ * ۱۵) و متن از بالای جعبه رسم می‌شود. CSS سطر را دقیقاً `line-height` می‌گیرد و جای خالی منفی را نیمانیم بالا و پایین می‌برد
+ * (half-leading). این modifier ارتفاع را n × lineHeight (n = شمار سطرها) گزارش می‌کند و متن را وسط همان جعبه می‌گذارد؛ پس هم
+ * ارتفاع و هم جای خط پایهٔ هر سطر مثل WebView می‌شود. وقتی lineHeight ≥ ارتفاع طبیعی است اثری ندارد.
+ *
+ * فقط صفحه‌هایی که با مرجع موبایل سنجیده شده‌اند (دسترسی‌ها، سال مالی) از آن استفاده می‌کنند؛ اعمالش به بقیه پرسش صاحب پروژه است.
+ */
+fun Modifier.webLineBox(fontSizeSp: Float, lineHeightSp: Float): Modifier = this.layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
+    val lineHeightPx = lineHeightSp.sp.toPx()
+    val pitch = ceil(lineHeightPx)
+    val natural = fontSizeSp.sp.toPx() * WebText.NATURAL_LINE_HEIGHT_EM
+    val measured = placeable.height.toFloat()
+    val lines = if (natural <= pitch) {
+        (measured / pitch).roundToInt()
+    } else {
+        1 + ((measured - natural) / pitch).roundToInt()
+    }.coerceAtLeast(1)
+    val target = (lines * lineHeightPx).roundToInt()
+    val height = target.coerceIn(constraints.minHeight, constraints.maxHeight)
+    layout(placeable.width, height) {
+        placeable.place(0, ((height - placeable.height) / 2f).roundToInt())
     }
 }

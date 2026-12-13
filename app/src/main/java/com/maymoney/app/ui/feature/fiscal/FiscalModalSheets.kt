@@ -60,7 +60,7 @@ private fun ModalFrame(
         Row(Modifier.fillMaxWidth().height(57.5.dp).padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
             LucideIcon(icon, 20.dp, iconColor)
             Spacer(Modifier.width(7.5.dp))
-            FT(title, 13.125f, p.Title, FontWeight.Black, 18.75f, mono = true, modifier = Modifier.weight(1f, fill = false))
+            FT(title, 13.125f, p.Title, FontWeight.Black, 18.75f, mono = true)
             Spacer(Modifier.weight(1f))
             Box(
                 Modifier.size(27.5.dp).clip(CircleShape).fiscalTap(onClose).semantics { contentDescription = "بستن" },
