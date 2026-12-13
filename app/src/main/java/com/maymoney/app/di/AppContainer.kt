@@ -1,5 +1,8 @@
 package com.maymoney.app.di
 
+import com.maymoney.app.data.repository.FiscalYearPageRepositoryImpl
+import com.maymoney.app.domain.repository.FiscalYearPageRepository
+import com.maymoney.app.domain.usecase.fiscal.GetFiscalYearPageUseCase
 import com.maymoney.app.data.repository.LoanPageRepositoryImpl
 import com.maymoney.app.data.repository.BudgetPageRepositoryImpl
 import com.maymoney.app.data.repository.BankSmsPageRepositoryImpl
@@ -241,6 +244,14 @@ class AppContainer(context: Context) {
     val devicePermissionRepository: DevicePermissionRepository by lazy { DevicePermissionRepositoryImpl(appContext) }
     val getSettingsPage: GetSettingsPageUseCase by lazy { GetSettingsPageUseCase(settingsPageRepository) }
     val getPermissionsPage: GetPermissionsPageUseCase by lazy { GetPermissionsPageUseCase(settingsPageRepository, devicePermissionRepository) }
+
+    // بند ۶: «سال مالی و دوره‌ها» (فقط-خواندنی؛ پیش‌نمایش بستن سال با مانده‌های SQL؛ دورهٔ پیش‌فرض هرگز ذخیره نمی‌شود).
+    val fiscalYearPageRepository: FiscalYearPageRepository by lazy {
+        FiscalYearPageRepositoryImpl(database.fiscalYearDao(), database.storedValueDao(), database.transactionDao())
+    }
+    val getFiscalYearPage: GetFiscalYearPageUseCase by lazy {
+        GetFiscalYearPageUseCase(fiscalYearPageRepository, ledgerAccounts, ledgerRepository, AccountExtraFields::isExplicitRoot)
+    }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
     val legacyDataMigrator: LegacyDataMigrator by lazy {

@@ -1,0 +1,6482 @@
+{
+ "source": "067-inline.js Lq (+105 date labels, 212 subtitle hide, 059 sample removal), mobile Chromium 393x873 isMobile + --font-render-hinting=none; harness work/ref-item6 (seed.cjs, extract.cjs)",
+ "scenarios": {
+  "main": {
+   "today": "1405/09/22",
+   "accounts": [
+    {
+     "id": 1,
+     "name": "ملت",
+     "group": "bank",
+     "code": "101",
+     "parentId": null,
+     "active": true,
+     "initialBalance": 20000000
+    },
+    {
+     "id": 2,
+     "name": "بانک ملی",
+     "group": "bank",
+     "code": "102",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 4,
+     "name": "جاری ملت",
+     "group": "bank",
+     "code": "1011",
+     "parentId": 1,
+     "active": true
+    },
+    {
+     "id": 3,
+     "name": "صندوق",
+     "group": "cash",
+     "active": true
+    },
+    {
+     "id": 10,
+     "name": "خوراک",
+     "group": "expense",
+     "active": true,
+     "parentId": null,
+     "picture": "🍔"
+    },
+    {
+     "id": 11,
+     "name": "نان و لبنیات",
+     "group": "expense",
+     "active": true,
+     "parentId": 10
+    },
+    {
+     "id": 12,
+     "name": "حمل و نقل",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 13,
+     "name": "اجاره خانه",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 14,
+     "name": "پزشکی و دارو",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 15,
+     "name": "کارمزد بانکی",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 16,
+     "name": "لوازم التحریر",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 17,
+     "name": "قبض برق",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 20,
+     "name": "حقوق",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 21,
+     "name": "فروش",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 22,
+     "name": "سود سپرده",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 30,
+     "name": "علی",
+     "group": "person",
+     "active": true
+    },
+    {
+     "id": 31,
+     "group": "asset",
+     "code": "106",
+     "name": "اسناد دریافتنی",
+     "picture": "📄",
+     "parentId": null,
+     "active": true,
+     "pinned": false,
+     "system": true
+    },
+    {
+     "id": 32,
+     "group": "liability",
+     "code": "206",
+     "name": "اسناد پرداختنی",
+     "picture": "🧾",
+     "parentId": null,
+     "active": true,
+     "pinned": false,
+     "system": true
+    },
+    {
+     "id": 40,
+     "name": "وام مسکن",
+     "group": "liability",
+     "code": "207",
+     "parentId": null,
+     "active": true,
+     "initialBalance": -50000000
+    },
+    {
+     "id": 41,
+     "name": "سود (زیان) انباشته",
+     "group": "equity",
+     "code": "301",
+     "parentId": null,
+     "active": true,
+     "initialBalance": 0
+    },
+    {
+     "id": 42,
+     "name": "سرمایه اولیه",
+     "group": "equity",
+     "code": "302",
+     "parentId": null,
+     "active": true,
+     "initialBalance": -20000000
+    },
+    {
+     "id": 43,
+     "name": "کتاب و کلاس زبان",
+     "group": "expense",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 44,
+     "name": "تاکسی اینترنتی",
+     "group": "expense",
+     "code": "512",
+     "parentId": 12,
+     "active": true
+    },
+    {
+     "id": 45,
+     "name": "سرگرمی قدیمی",
+     "group": "expense",
+     "code": "599",
+     "parentId": null,
+     "active": false,
+     "initialBalance": 700000
+    },
+    {
+     "id": 46,
+     "name": "رضا",
+     "group": "person",
+     "code": "303"
+    },
+    {
+     "id": 47,
+     "name": "مریم",
+     "group": "person",
+     "code": "304",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 48,
+     "name": "حسن",
+     "group": "person",
+     "code": "305",
+     "active": true
+    }
+   ],
+   "transactions": [
+    {
+     "id": 1,
+     "documentNumber": 1,
+     "type": "income",
+     "title": "سند 1",
+     "amount": 40000000,
+     "date": "1405/07/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 2,
+     "documentNumber": 2,
+     "type": "expense",
+     "title": "سند 2",
+     "amount": 1200000,
+     "date": "1405/07/05",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 3,
+     "documentNumber": 3,
+     "type": "expense",
+     "title": "سند 3",
+     "amount": 15000000,
+     "date": "1405/07/10",
+     "account": "ملت",
+     "category": "اجاره خانه",
+     "feeAmount": 5000
+    },
+    {
+     "id": 4,
+     "documentNumber": 4,
+     "type": "income",
+     "title": "سند 4",
+     "amount": 42000000,
+     "date": "1405/08/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 5,
+     "documentNumber": 5,
+     "type": "expense",
+     "title": "سند 5",
+     "amount": 900000,
+     "date": "1405/08/03",
+     "account": "صندوق",
+     "category": "نان و لبنیات"
+    },
+    {
+     "id": 6,
+     "documentNumber": 6,
+     "type": "expense",
+     "title": "سند 6",
+     "amount": 15000000,
+     "date": "1405/08/10",
+     "account": "ملت",
+     "category": "اجاره خانه"
+    },
+    {
+     "id": 7,
+     "documentNumber": 7,
+     "type": "expense",
+     "title": "سند 7",
+     "amount": 350000,
+     "date": "1405/08/20",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "feeAmount": 2000
+    },
+    {
+     "id": 8,
+     "documentNumber": 8,
+     "type": "income",
+     "title": "سند 8",
+     "amount": 3000000,
+     "date": "1405/08/25",
+     "account": "بانک ملی",
+     "category": "فروش"
+    },
+    {
+     "id": 9,
+     "documentNumber": 9,
+     "type": "income",
+     "title": "سند 9",
+     "amount": 45000000,
+     "date": "1405/09/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 10,
+     "documentNumber": 10,
+     "type": "expense",
+     "title": "سند 10",
+     "amount": 15000000,
+     "date": "1405/09/02",
+     "account": "ملت",
+     "category": "اجاره خانه",
+     "feeAmount": 3000
+    },
+    {
+     "id": 11,
+     "documentNumber": 11,
+     "type": "expense",
+     "title": "سند 11",
+     "amount": 780000,
+     "date": "1405/09/03",
+     "account": "صندوق",
+     "category": "خوراک"
+    },
+    {
+     "id": 12,
+     "documentNumber": 12,
+     "type": "expense",
+     "title": "سند 12",
+     "amount": 420000,
+     "date": "1405/09/03",
+     "account": "ملت",
+     "category": "نان و لبنیات"
+    },
+    {
+     "id": 13,
+     "documentNumber": 13,
+     "type": "expense",
+     "title": "سند 13",
+     "amount": 2500000,
+     "date": "1405/09/05",
+     "account": "ملت",
+     "category": "پزشکی و دارو"
+    },
+    {
+     "id": 14,
+     "documentNumber": 14,
+     "type": "expense",
+     "title": "سند 14",
+     "amount": 600000,
+     "date": "1405/09/06",
+     "account": "ملت",
+     "category": "حمل و نقل"
+    },
+    {
+     "id": 15,
+     "documentNumber": 15,
+     "type": "income",
+     "title": "برگشت حمل",
+     "amount": 600000,
+     "date": "1405/09/07",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "isReversal": true,
+     "reversalOfDocNumber": 14
+    },
+    {
+     "id": 16,
+     "documentNumber": 16,
+     "type": "expense",
+     "title": "سند 16",
+     "amount": 800000,
+     "date": "1405/09/08",
+     "account": "ملت",
+     "category": "لوازم التحریر"
+    },
+    {
+     "id": 17,
+     "documentNumber": 17,
+     "type": "income",
+     "title": "برگشت وجه",
+     "amount": 200000,
+     "date": "1405/09/09",
+     "account": "ملت",
+     "category": "لوازم التحریر",
+     "isRefundReceipt": true,
+     "reversalOfDocNumber": 16
+    },
+    {
+     "id": 18,
+     "documentNumber": 18,
+     "type": "expense",
+     "title": "سند 18",
+     "amount": 3000000,
+     "date": "1405/09/10",
+     "account": "ملت",
+     "category": "خوراک",
+     "method": "check",
+     "check": {
+      "status": "bounced",
+      "dueDate": "1405/10/01",
+      "number": "111"
+     }
+    },
+    {
+     "id": 19,
+     "documentNumber": 19,
+     "type": "expense",
+     "title": "سند 19",
+     "amount": 2000000,
+     "date": "1405/09/11",
+     "account": "ملت",
+     "category": "قبض برق",
+     "method": "check",
+     "check": {
+      "status": "returned",
+      "dueDate": "1405/09/20",
+      "number": "112"
+     },
+     "feeAmount": 10000
+    },
+    {
+     "id": 20,
+     "documentNumber": 20,
+     "type": "expense",
+     "title": "سند 20",
+     "amount": 1700000,
+     "date": "1405/09/12",
+     "account": null,
+     "category": "پرداخت مرکب",
+     "isCompound": true,
+     "feeAmount": 4000,
+     "feeAccount": "کارمزد بانکی",
+     "compoundSources": [
+      {
+       "account": "ملت",
+       "amount": 1704000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "خوراک",
+       "amount": 500000
+      },
+      {
+       "account": "قبض برق",
+       "amount": 700000
+      },
+      {
+       "account": "علی",
+       "amount": 500000
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "documentNumber": 21,
+     "type": "income",
+     "title": "سند 21",
+     "amount": 5000000,
+     "date": "1405/09/13",
+     "account": null,
+     "category": "سند مرکب",
+     "isCompound": true,
+     "compoundSources": [
+      {
+       "account": "فروش",
+       "amount": 4000000
+      },
+      {
+       "account": "سود سپرده",
+       "amount": 1000000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "ملت",
+       "amount": 5000000
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "documentNumber": 22,
+     "type": "transfer",
+     "title": "سند 22",
+     "amount": 10000000,
+     "date": "1405/09/14",
+     "account": "ملت",
+     "destinationAccount": "بانک ملی",
+     "feeAmount": 7000
+    },
+    {
+     "id": 23,
+     "documentNumber": 23,
+     "type": "expense",
+     "title": "سند 23",
+     "amount": 250000,
+     "date": "1405/09/15",
+     "account": "صندوق",
+     "category": null,
+     "destinationAccount": "تاکسی اینترنتی"
+    },
+    {
+     "id": 24,
+     "documentNumber": 24,
+     "type": "income",
+     "title": "سند 24",
+     "amount": 1000000,
+     "date": "1405/09/16",
+     "account": "ملت",
+     "category": "علی"
+    },
+    {
+     "id": 25,
+     "documentNumber": 25,
+     "type": "expense",
+     "title": "اصلاح حقوق",
+     "amount": 130000,
+     "date": "1405/09/16",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 26,
+     "documentNumber": 26,
+     "type": "income",
+     "title": "سند 26",
+     "amount": 950000,
+     "date": "1405/09/17",
+     "account": "بانک ملی",
+     "category": "فروش"
+    },
+    {
+     "id": 27,
+     "documentNumber": 27,
+     "type": "expense",
+     "title": "سند 27",
+     "amount": 60000,
+     "date": "1405/09/17",
+     "account": "صندوق",
+     "category": "کتاب و کلاس زبان"
+    },
+    {
+     "id": 28,
+     "documentNumber": 28,
+     "type": "income",
+     "title": "سند 28",
+     "amount": 150000,
+     "date": "1405/09/18",
+     "account": "ملت",
+     "category": "سود سپرده"
+    },
+    {
+     "id": 29,
+     "documentNumber": 29,
+     "type": "expense",
+     "title": "سند 29",
+     "amount": 90000,
+     "date": "1405/09/30",
+     "account": "صندوق",
+     "category": "خوراک"
+    },
+    {
+     "id": 30,
+     "documentNumber": 30,
+     "type": "expense",
+     "title": "سند 30",
+     "amount": 500000,
+     "date": "1405/10/02",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 31,
+     "documentNumber": 31,
+     "type": "income",
+     "title": "سند 31",
+     "amount": 45000000,
+     "date": "1405/10/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 32,
+     "documentNumber": 32,
+     "type": "expense",
+     "title": "سند 32",
+     "amount": 1000000,
+     "date": "1404/12/20",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 33,
+     "documentNumber": 33,
+     "type": "income",
+     "title": "سند 33",
+     "amount": 30000000,
+     "date": "1404/11/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 34,
+     "documentNumber": 34,
+     "type": "income",
+     "title": "واریز جاری",
+     "amount": 500000,
+     "date": "1405/06/01",
+     "account": "جاری ملت",
+     "category": "فروش"
+    },
+    {
+     "id": 35,
+     "documentNumber": 35,
+     "type": "expense",
+     "title": "برداشت جاری",
+     "amount": 500000,
+     "date": "1405/06/02",
+     "account": "جاری ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 36,
+     "documentNumber": 36,
+     "type": "transfer",
+     "title": "قرض به حسن",
+     "amount": 300000,
+     "date": "1405/06/03",
+     "account": "صندوق",
+     "destinationAccount": "حسن"
+    },
+    {
+     "id": 37,
+     "documentNumber": 37,
+     "type": "transfer",
+     "title": "پس گرفتن از حسن",
+     "amount": 300000,
+     "date": "1405/06/04",
+     "account": "حسن",
+     "destinationAccount": "صندوق"
+    },
+    {
+     "id": 38,
+     "documentNumber": 38,
+     "type": "transfer",
+     "title": "قرض به مریم",
+     "amount": 200000,
+     "date": "1405/06/05",
+     "account": "صندوق",
+     "destinationAccount": "مریم"
+    },
+    {
+     "id": 39,
+     "documentNumber": 39,
+     "type": "transfer",
+     "title": "پس گرفتن از مریم",
+     "amount": 200000,
+     "date": "1405/06/06",
+     "account": "مریم",
+     "destinationAccount": "صندوق"
+    }
+   ],
+   "fiscalYears": [
+    {
+     "id": "fy-1405",
+     "title": "سال مالی 1405",
+     "startDate": "1405/01/01",
+     "endDate": "1405/12/29",
+     "isClosed": false,
+     "status": "active",
+     "previousFiscalYearId": "fy-1404"
+    },
+    {
+     "id": "fy-1404",
+     "title": "سال مالی 1404",
+     "startDate": "1404/01/01",
+     "endDate": "1404/12/29",
+     "isClosed": true,
+     "status": "closed",
+     "closedAt": "1404/12/29 23:59",
+     "closedBy": "auto",
+     "closingDocNumber": 34,
+     "openingDocNumber": 1,
+     "nextFiscalYearId": "fy-1405",
+     "summary": {
+      "totalIncome": 30000000,
+      "totalExpense": 570000,
+      "netProfitLoss": 29430000,
+      "profitDestinationAccount": "سود (زیان) انباشته",
+      "totalPermanentTransferred": 49430000,
+      "permanentAccounts": [
+       {
+        "accountId": 1,
+        "accountName": "ملت",
+        "accountCode": "101",
+        "group": "bank",
+        "endingBalance": 49430000,
+        "openingBalance": 49430000,
+        "nature": "debit"
+       },
+       {
+        "accountId": 40,
+        "accountName": "وام مسکن",
+        "accountCode": "207",
+        "group": "liability",
+        "endingBalance": -50000000,
+        "openingBalance": -50000000,
+        "nature": "credit"
+       },
+       {
+        "accountId": 3,
+        "accountName": "صندوق",
+        "group": "cash",
+        "endingBalance": 0,
+        "openingBalance": 0,
+        "nature": "debit"
+       }
+      ],
+      "temporaryAccounts": [],
+      "closingDate": "1404/12/29"
+     },
+     "archivedTransactions": [
+      {
+       "id": 901,
+       "documentNumber": 1,
+       "type": "income",
+       "title": "حقوق اسفند",
+       "amount": 30000000,
+       "date": "1404/12/01",
+       "account": "ملت",
+       "category": "حقوق"
+      },
+      {
+       "id": 902,
+       "documentNumber": 2,
+       "type": "expense",
+       "title": "خرید نان",
+       "amount": 450000,
+       "date": "1404/12/05",
+       "account": "صندوق",
+       "category": "نان و لبنیات"
+      },
+      {
+       "id": 903,
+       "type": "expense",
+       "title": "بی‌شماره",
+       "amount": 120000,
+       "date": "1404/12/10",
+       "account": "صندوق",
+       "category": "خوراک"
+      },
+      {
+       "id": 904,
+       "documentNumber": 4,
+       "type": "expense",
+       "title": "مبلغ منفی",
+       "amount": -250000,
+       "date": "1404/12/11",
+       "account": "ملت",
+       "category": "قبض برق"
+      },
+      {
+       "id": 905,
+       "documentNumber": 5,
+       "type": "income",
+       "title": "مبلغ متنی",
+       "amount": "12a5",
+       "date": "1404/12/12",
+       "account": "ملت",
+       "category": "فروش"
+      },
+      {
+       "id": 906,
+       "documentNumber": 6,
+       "type": "transfer",
+       "title": "انتقال",
+       "amount": 1000000,
+       "date": "1404/12/13",
+       "account": "ملت",
+       "destinationAccount": "بانک ملی"
+      },
+      {
+       "id": 907,
+       "documentNumber": 34,
+       "title": "سند اختتامیه سال مالی 1404",
+       "category": "بستن حساب‌ها",
+       "account": "سود (زیان) انباشته",
+       "amount": 29430000,
+       "type": "income",
+       "date": "1404/12/29",
+       "time": "23:59"
+      }
+     ]
+    },
+    {
+     "id": "fy-1403",
+     "title": "سال مالی 1403",
+     "startDate": "1403/01/01",
+     "endDate": "1403/12/30",
+     "isClosed": true,
+     "status": "closed",
+     "closedAt": "1403/12/30 23:59",
+     "closedBy": "manual",
+     "closingDocNumber": 12,
+     "openingDocNumber": 1,
+     "summary": {
+      "totalIncome": 1000000,
+      "totalExpense": 3500000,
+      "netProfitLoss": -2500000,
+      "profitDestinationAccount": "سرمایه اولیه",
+      "permanentAccounts": [
+       {
+        "accountId": 2,
+        "accountName": "بانک ملی",
+        "endingBalance": -2500000,
+        "nature": "credit"
+       }
+      ]
+     },
+     "archivedTransactions": []
+    },
+    {
+     "id": "fy-summer",
+     "title": "دوره مالی تابستان",
+     "startDate": "1405/04/01",
+     "endDate": "1405/06/31",
+     "isClosed": false,
+     "status": "closed"
+    },
+    {
+     "id": "fy-x",
+     "title": "سال مالی 1402",
+     "endDate": "1402/12/29",
+     "isClosed": true,
+     "status": "closed"
+    }
+   ],
+   "activeId": "fy-1405",
+   "numFormat": null,
+   "list": {
+    "count": "۵ دوره ثبت‌شده",
+    "infoHidden": true,
+    "cards": [
+     {
+      "title": "دوره مالی تابستان",
+      "badge": null,
+      "status": "بسته - غیرفعال",
+      "start": "دوشنبه، ۱ تیر ۱۴۰۵",
+      "end": "سه‌شنبه، ۳۱ شهریور ۱۴۰۵",
+      "footer": "سود قطعی: ۰ ریال",
+      "footerCls": "text-stone-400 flex items-center gap-1",
+      "open": false,
+      "action": "انتخاب و عملیات"
+     },
+     {
+      "title": "۱۴۰۵",
+      "badge": "سال مالی",
+      "status": "باز- فعال جاری",
+      "start": "شنبه، ۱ فروردین ۱۴۰۵",
+      "end": "شنبه، ۲۹ اسفند ۱۴۰۵",
+      "footer": "سود جاری: ۱۵۵،۰۲۳،۰۰۰ ریال",
+      "footerCls": "text-emerald-400/90 font-medium flex items-center gap-1",
+      "open": true,
+      "action": "انتخاب و عملیات"
+     },
+     {
+      "title": "۱۴۰۴",
+      "badge": "سال مالی",
+      "status": "بسته - غیرفعال",
+      "start": "جمعه، ۱ فروردین ۱۴۰۴",
+      "end": "جمعه، ۲۹ اسفند ۱۴۰۴",
+      "footer": "سود قطعی: ۲۹،۴۳۰،۰۰۰ ریال",
+      "footerCls": "text-stone-400 flex items-center gap-1",
+      "open": false,
+      "action": "انتخاب و عملیات"
+     },
+     {
+      "title": "۱۴۰۳",
+      "badge": "سال مالی",
+      "status": "بسته - غیرفعال",
+      "start": "چهارشنبه، ۱ فروردین ۱۴۰۳",
+      "end": "پنجشنبه، ۳۰ اسفند ۱۴۰۳",
+      "footer": "سود قطعی: ریال",
+      "footerCls": "text-stone-400 flex items-center gap-1",
+      "open": false,
+      "action": "انتخاب و عملیات"
+     },
+     {
+      "title": "۱۴۰۲",
+      "badge": "سال مالی",
+      "status": "بسته - غیرفعال",
+      "start": "—",
+      "end": "سه‌شنبه، ۲۹ اسفند ۱۴۰۲",
+      "footer": "سود قطعی: ۰ ریال",
+      "footerCls": "text-stone-400 flex items-center gap-1",
+      "open": false,
+      "action": "انتخاب و عملیات"
+     }
+    ],
+    "fab": true,
+    "bottom": "باز کردن/بستن اتوماتیک سال های مالی"
+   },
+   "storedAfterOpen": {
+    "fiscal": "[{\"id\":\"fy-1405\",\"title\":\"سال مالی 1405\",\"startDate\":\"1405/01/01\",\"endDate\":\"1405/12/29\",\"isClosed\":false,\"status\":\"active\",\"previousFiscalYearId\":\"fy-1404\"},{\"id\":\"fy-1404\",\"title\":\"سال مالی 1404\",\"startDate\":\"1404/01/01\",\"endDate\":\"1404/12/29\",\"isClosed\":true,\"status\":\"closed\",\"closedAt\":\"1404/12/29 23:59\",\"closedBy\":\"auto\",\"closingDocNumber\":34,\"openingDocNumber\":1,\"nextFiscalYearId\":\"fy-1405\",\"summary\":{\"totalIncome\":30000000,\"totalExpense\":570000,\"netProfitLoss\":29430000,\"profitDestinationAccount\":\"سود (زیان) انباشته\",\"totalPermanentTransferred\":49430000,\"permanentAccounts\":[{\"accountId\":1,\"accountName\":\"ملت\",\"accountCode\":\"101\",\"group\":\"bank\",\"endingBalance\":49430000,\"openingBalance\":49430000,\"nature\":\"debit\"},{\"accountId\":40,\"accountName\":\"وام مسکن\",\"accountCode\":\"207\",\"group\":\"liability\",\"endingBalance\":-50000000,\"openingBalance\":-50000000,\"nature\":\"credit\"},{\"accountId\":3,\"accountName\":\"صندوق\",\"group\":\"cash\",\"endingBalance\":0,\"openingBalance\":0,\"nature\":\"debit\"}],\"temporaryAccounts\":[],\"closingDate\":\"1404/12/29\"},\"archivedTransactions\":[{\"id\":901,\"documentNumber\":1,\"type\":\"income\",\"title\":\"حقوق اسفند\",\"amount\":30000000,\"date\":\"1404/12/01\",\"account\":\"ملت\",\"category\":\"حقوق\"},{\"id\":902,\"documentNumber\":2,\"type\":\"expense\",\"title\":\"خرید نان\",\"amount\":450000,\"date\":\"1404/12/05\",\"account\":\"صندوق\",\"category\":\"نان و لبنیات\"},{\"id\":903,\"type\":\"expense\",\"title\":\"بی‌شماره\",\"amount\":120000,\"date\":\"1404/12/10\",\"account\":\"صندوق\",\"category\":\"خوراک\"},{\"id\":904,\"documentNumber\":4,\"type\":\"expense\",\"title\":\"مبلغ منفی\",\"amount\":-250000,\"date\":\"1404/12/11\",\"account\":\"ملت\",\"category\":\"قبض برق\"},{\"id\":905,\"documentNumber\":5,\"type\":\"income\",\"title\":\"مبلغ متنی\",\"amount\":\"12a5\",\"date\":\"1404/12/12\",\"account\":\"ملت\",\"category\":\"فروش\"},{\"id\":906,\"documentNumber\":6,\"type\":\"transfer\",\"title\":\"انتقال\",\"amount\":1000000,\"date\":\"1404/12/13\",\"account\":\"ملت\",\"destinationAccount\":\"بانک ملی\"},{\"id\":907,\"documentNumber\":34,\"title\":\"سند اختتامیه سال مالی 1404\",\"category\":\"بستن حساب‌ها\",\"account\":\"سود (زیان) انباشته\",\"amount\":29430000,\"type\":\"income\",\"date\":\"1404/12/29\",\"time\":\"23:59\"}]},{\"id\":\"fy-1403\",\"title\":\"سال مالی 1403\",\"startDate\":\"1403/01/01\",\"endDate\":\"1403/12/30\",\"isClosed\":true,\"status\":\"closed\",\"closedAt\":\"1403/12/30 23:59\",\"closedBy\":\"manual\",\"closingDocNumber\":12,\"openingDocNumber\":1,\"summary\":{\"totalIncome\":1000000,\"totalExpense\":3500000,\"netProfitLoss\":-2500000,\"profitDestinationAccount\":\"سرمایه اولیه\",\"permanentAccounts\":[{\"accountId\":2,\"accountName\":\"بانک ملی\",\"endingBalance\":-2500000,\"nature\":\"credit\"}]},\"archivedTransactions\":[]},{\"id\":\"fy-summer\",\"title\":\"دوره مالی تابستان\",\"startDate\":\"1405/04/01\",\"endDate\":\"1405/06/31\",\"isClosed\":false,\"status\":\"closed\"},{\"id\":\"fy-x\",\"title\":\"سال مالی 1402\",\"endDate\":\"1402/12/29\",\"isClosed\":true,\"status\":\"closed\"}]",
+    "active": "fy-1405"
+   },
+   "searchCrash": {
+    "tab": "temporary",
+    "q": "حقوق",
+    "pageGone": true,
+    "error": "Cannot read properties of undefined (reading 'includes')"
+   },
+   "newPeriod": {
+    "title": "سال مالی 1406",
+    "start": "1406/01/01",
+    "end": "1406/12/29"
+   },
+   "details": [
+    {
+     "sub": "۱۴۰۵/۰۴/۰۱ تا ۱۴۰۵/۰۶/۳۱ · باز- فعال جاری",
+     "boxes": [
+      [
+       "مجموع درآمدها",
+       "+۲۱۱،۴۷۰،۰۰۰ ریال"
+      ],
+      [
+       "مجموع هزینه‌ها",
+       "-۵۶،۴۴۷،۰۰۰ ریال"
+      ],
+      [
+       "سود خالص دوره",
+       "+۱۵۵،۰۲۳،۰۰۰ ریال",
+       "۳۹ سند مالی"
+      ]
+     ],
+     "actions": [
+      "چک و بازبینی حساب‌ها (تراز آزمایشی)",
+      "بستن اتوماتیک سال مالی",
+      "بستن دستی سال مالی (گام‌به‌گام)"
+     ],
+     "trial": {
+      "temporary": {
+       "": [
+        [
+         "خوراک",
+         "کد:",
+         "·",
+         "هزینه",
+         "۵،۸۹۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "نان و لبنیات",
+         "کد:",
+         "·",
+         "هزینه",
+         "۱،۳۲۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "حمل و نقل",
+         "کد:",
+         "·",
+         "هزینه",
+         "۳۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "اجاره خانه",
+         "کد:",
+         "·",
+         "هزینه",
+         "۴۵،۰۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "پزشکی و دارو",
+         "کد:",
+         "·",
+         "هزینه",
+         "۲،۵۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "کارمزد بانکی",
+         "کد:",
+         "·",
+         "هزینه",
+         "۲۷،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "لوازم التحریر",
+         "کد:",
+         "·",
+         "هزینه",
+         "۶۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "قبض برق",
+         "کد:",
+         "·",
+         "هزینه",
+         "۷۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "حقوق",
+         "کد:",
+         "·",
+         "درآمد",
+         "۲۰۱،۸۷۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "فروش",
+         "کد:",
+         "·",
+         "درآمد",
+         "۸،۴۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "سود سپرده",
+         "کد:",
+         "·",
+         "درآمد",
+         "۱،۱۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "کتاب و کلاس زبان",
+         "کد:",
+         "·",
+         "هزینه",
+         "۶۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ]
+       ]
+      },
+      "permanent": {
+       "": [
+        [
+         "ملت",
+         "·",
+         "بانک",
+         "۱۶۴،۷۱۹،۰۰۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "بانک ملی",
+         "·",
+         "بانک",
+         "۱۳،۹۵۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "جاری ملت",
+         "۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "صندوق",
+         "کد:",
+         "·",
+         "صندوق",
+         "۲،۰۸۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "علی",
+         "کد:",
+         "·",
+         "شخص",
+         "۵۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "وام مسکن",
+         "·",
+         "دارایی / بدهی",
+         "۵۰،۰۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "سرمایه اولیه",
+         "·",
+         "دارایی / بدهی",
+         "۲۰،۰۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "حسن",
+         "·",
+         "شخص",
+         "۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ]
+       ]
+      }
+     },
+     "auto": [
+      "سود (زیان) خالص دوره:",
+      "+۱۵۵،۰۲۳،۰۰۰ ریال",
+      "تعداد حساب‌های موقت صفر شونده:",
+      "۱۲ حساب",
+      "تعداد حساب‌های دائم انتقالی:",
+      "۸ حساب",
+      "عنوان دوره مالی جدید:",
+      "سال مالی 1406"
+     ],
+     "autoIntro": "با تایید این مرحله، عملیات بستن اتوماتیک دوره مالی سال مالی 1405 به شرح زیر انجام می‌شود:",
+     "wizard": {
+      "step1": [
+       "1405/12/29",
+       "بستن دستی سال مالی سال مالی 1405 و صدور اسناد اختتامیه و افتتاحیه"
+      ],
+      "step2": [
+       "درآمد کل:",
+       "+۲۱۱،۴۷۰،۰۰۰ ریال",
+       "هزینه کل:",
+       "-۵۶،۴۴۷،۰۰۰ ریال",
+       "سود (زیان) خالص:",
+       "۱۵۵،۰۲۳،۰۰۰ ریال"
+      ],
+      "destination": "سود (زیان) انباشته",
+      "step3": [
+       [
+        "ملت",
+        "۱۶۴،۷۱۹،۰۰۰ ریال"
+       ],
+       [
+        "بانک ملی",
+        "۱۳،۹۵۰،۰۰۰ ریال"
+       ],
+       [
+        "جاری ملت",
+        "۰ ریال"
+       ],
+       [
+        "صندوق",
+        "۲،۰۸۰،۰۰۰ ریال"
+       ],
+       [
+        "علی",
+        "۵۰۰،۰۰۰ ریال"
+       ],
+       [
+        "وام مسکن",
+        "۵۰،۰۰۰،۰۰۰ ریال"
+       ],
+       [
+        "سرمایه اولیه",
+        "۲۰،۰۰۰،۰۰۰ ریال"
+       ],
+       [
+        "حسن",
+        "۰ ریال"
+       ]
+      ],
+      "step4": [
+       "سال مالی 1406"
+      ]
+     }
+    },
+    {
+     "sub": "۱۴۰۵/۰۱/۰۱ تا ۱۴۰۵/۱۲/۲۹ · باز- فعال جاری",
+     "boxes": [
+      [
+       "مجموع درآمدها",
+       "+۲۱۱،۴۷۰،۰۰۰ ریال"
+      ],
+      [
+       "مجموع هزینه‌ها",
+       "-۵۶،۴۴۷،۰۰۰ ریال"
+      ],
+      [
+       "سود خالص دوره",
+       "+۱۵۵،۰۲۳،۰۰۰ ریال",
+       "۳۹ سند مالی"
+      ]
+     ],
+     "actions": [
+      "چک و بازبینی حساب‌ها (تراز آزمایشی)",
+      "بستن اتوماتیک سال مالی",
+      "بستن دستی سال مالی (گام‌به‌گام)"
+     ]
+    },
+    {
+     "sub": "۱۴۰۴/۰۱/۰۱ تا ۱۴۰۴/۱۲/۲۹ · بسته - غیرفعال",
+     "boxes": [
+      [
+       "درآمد قطعی سال",
+       "+۳۰،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "هزینه قطعی سال",
+       "-۵۷۰،۰۰۰ ریال"
+      ],
+      [
+       "سود قطعی انتقال‌یافته",
+       "+۲۹،۴۳۰،۰۰۰ ریال",
+       "تاریخ بسته شدن:",
+       "۱۴۰۴/۱۲/۲۹ ۲۳:۵۹"
+      ]
+     ],
+     "actions": [
+      "مشاهده تراز و سند اختتامیه",
+      "مشاهده اسناد و تراکنش‌های این سال",
+      "بازگشایی مجدد سال مالی"
+     ],
+     "closing": {
+      "box": [
+       "سند اختتامیه:",
+       "شماره ۳۴",
+       "سود منتقل شده به:",
+       "سود (زیان) انباشته",
+       "سند افتتاحیه دوره بعد:",
+       "شماره ۱"
+      ],
+      "rows": [
+       [
+        "ملت",
+        "۴۹،۴۳۰،۰۰۰ ریال"
+       ],
+       [
+        "وام مسکن",
+        "ریال"
+       ],
+       [
+        "صندوق",
+        "۰ ریال"
+       ]
+      ],
+      "head": "تراز اختتامیه و اسناد انتقال دوره سال مالی 1404"
+     },
+     "archive": {
+      "7": [],
+      "34": [
+       [
+        "سند اختتامیه سال مالی 1404",
+        "سند #۳۴",
+        "·",
+        "سود (زیان) انباشته",
+        "·",
+        "۱۴۰۴/۱۲/۲۹",
+        "+۲۹،۴۳۰،۰۰۰ ریال"
+       ]
+      ],
+      "": [
+       [
+        "حقوق اسفند",
+        "سند #۱",
+        "·",
+        "ملت",
+        "·",
+        "۱۴۰۴/۱۲/۰۱",
+        "+۳۰،۰۰۰،۰۰۰ ریال"
+       ],
+       [
+        "خرید نان",
+        "سند #۲",
+        "·",
+        "صندوق",
+        "·",
+        "۱۴۰۴/۱۲/۰۵",
+        "-۴۵۰،۰۰۰ ریال"
+       ],
+       [
+        "بی‌شماره",
+        "سند #۹۰۳",
+        "·",
+        "صندوق",
+        "·",
+        "۱۴۰۴/۱۲/۱۰",
+        "-۱۲۰،۰۰۰ ریال"
+       ],
+       [
+        "مبلغ منفی",
+        "سند #۴",
+        "·",
+        "ملت",
+        "·",
+        "۱۴۰۴/۱۲/۱۱",
+        "- ریال"
+       ],
+       [
+        "مبلغ متنی",
+        "سند #۵",
+        "·",
+        "ملت",
+        "·",
+        "۱۴۰۴/۱۲/۱۲",
+        "+۱۲۵ ریال"
+       ],
+       [
+        "انتقال",
+        "سند #۶",
+        "·",
+        "ملت",
+        "·",
+        "۱۴۰۴/۱۲/۱۳",
+        "-۱،۰۰۰،۰۰۰ ریال"
+       ],
+       [
+        "سند اختتامیه سال مالی 1404",
+        "سند #۳۴",
+        "·",
+        "سود (زیان) انباشته",
+        "·",
+        "۱۴۰۴/۱۲/۲۹",
+        "+۲۹،۴۳۰،۰۰۰ ریال"
+       ]
+      ],
+      "حقوق": [
+       [
+        "حقوق اسفند",
+        "سند #۱",
+        "·",
+        "ملت",
+        "·",
+        "۱۴۰۴/۱۲/۰۱",
+        "+۳۰،۰۰۰،۰۰۰ ریال"
+       ]
+      ],
+      "ملت": [
+       [
+        "حقوق اسفند",
+        "سند #۱",
+        "·",
+        "ملت",
+        "·",
+        "۱۴۰۴/۱۲/۰۱",
+        "+۳۰،۰۰۰،۰۰۰ ریال"
+       ],
+       [
+        "مبلغ منفی",
+        "سند #۴",
+        "·",
+        "ملت",
+        "·",
+        "۱۴۰۴/۱۲/۱۱",
+        "- ریال"
+       ],
+       [
+        "مبلغ متنی",
+        "سند #۵",
+        "·",
+        "ملت",
+        "·",
+        "۱۴۰۴/۱۲/۱۲",
+        "+۱۲۵ ریال"
+       ],
+       [
+        "انتقال",
+        "سند #۶",
+        "·",
+        "ملت",
+        "·",
+        "۱۴۰۴/۱۲/۱۳",
+        "-۱،۰۰۰،۰۰۰ ریال"
+       ]
+      ],
+      "zz": []
+     }
+    },
+    {
+     "sub": "۱۴۰۳/۰۱/۰۱ تا ۱۴۰۳/۱۲/۳۰ · بسته - غیرفعال",
+     "boxes": [
+      [
+       "درآمد قطعی سال",
+       "+۱،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "هزینه قطعی سال",
+       "-۳،۵۰۰،۰۰۰ ریال"
+      ],
+      [
+       "سود قطعی انتقال‌یافته",
+       "+ ریال",
+       "تاریخ بسته شدن:",
+       "۱۴۰۳/۱۲/۳۰ ۲۳:۵۹"
+      ]
+     ],
+     "actions": [
+      "مشاهده تراز و سند اختتامیه",
+      "مشاهده اسناد و تراکنش‌های این سال",
+      "بازگشایی مجدد سال مالی"
+     ],
+     "closing": {
+      "box": [
+       "سند اختتامیه:",
+       "شماره ۱۲",
+       "سود منتقل شده به:",
+       "سرمایه اولیه",
+       "سند افتتاحیه دوره بعد:",
+       "شماره ۱"
+      ],
+      "rows": [
+       [
+        "بانک ملی",
+        "ریال"
+       ]
+      ],
+      "head": "تراز اختتامیه و اسناد انتقال دوره سال مالی 1403"
+     },
+     "archive": {
+      "7": [],
+      "34": [],
+      "": [],
+      "حقوق": [],
+      "ملت": [],
+      "zz": []
+     }
+    },
+    {
+     "sub": "تا ۱۴۰۲/۱۲/۲۹ · بسته - غیرفعال",
+     "boxes": [
+      [
+       "درآمد قطعی سال",
+       "+۰ ریال"
+      ],
+      [
+       "هزینه قطعی سال",
+       "-۰ ریال"
+      ],
+      [
+       "سود قطعی انتقال‌یافته",
+       "+۰ ریال",
+       "تاریخ بسته شدن:",
+       "—"
+      ]
+     ],
+     "actions": [
+      "مشاهده تراز و سند اختتامیه",
+      "مشاهده اسناد و تراکنش‌های این سال",
+      "بازگشایی مجدد سال مالی"
+     ],
+     "archive": {
+      "7": [],
+      "34": [],
+      "": [],
+      "حقوق": [],
+      "ملت": [],
+      "zz": []
+     }
+    }
+   ]
+  },
+  "empty": {
+   "today": "1405/09/22",
+   "accounts": [
+    {
+     "id": 1,
+     "name": "ملت",
+     "group": "bank",
+     "code": "101",
+     "parentId": null,
+     "active": true,
+     "initialBalance": 20000000
+    },
+    {
+     "id": 2,
+     "name": "بانک ملی",
+     "group": "bank",
+     "code": "102",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 4,
+     "name": "جاری ملت",
+     "group": "bank",
+     "code": "1011",
+     "parentId": 1,
+     "active": true
+    },
+    {
+     "id": 3,
+     "name": "صندوق",
+     "group": "cash",
+     "active": true
+    },
+    {
+     "id": 10,
+     "name": "خوراک",
+     "group": "expense",
+     "active": true,
+     "parentId": null,
+     "picture": "🍔"
+    },
+    {
+     "id": 11,
+     "name": "نان و لبنیات",
+     "group": "expense",
+     "active": true,
+     "parentId": 10
+    },
+    {
+     "id": 12,
+     "name": "حمل و نقل",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 13,
+     "name": "اجاره خانه",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 14,
+     "name": "پزشکی و دارو",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 15,
+     "name": "کارمزد بانکی",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 16,
+     "name": "لوازم التحریر",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 17,
+     "name": "قبض برق",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 20,
+     "name": "حقوق",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 21,
+     "name": "فروش",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 22,
+     "name": "سود سپرده",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 30,
+     "name": "علی",
+     "group": "person",
+     "active": true
+    },
+    {
+     "id": 31,
+     "group": "asset",
+     "code": "106",
+     "name": "اسناد دریافتنی",
+     "picture": "📄",
+     "parentId": null,
+     "active": true,
+     "pinned": false,
+     "system": true
+    },
+    {
+     "id": 32,
+     "group": "liability",
+     "code": "206",
+     "name": "اسناد پرداختنی",
+     "picture": "🧾",
+     "parentId": null,
+     "active": true,
+     "pinned": false,
+     "system": true
+    },
+    {
+     "id": 40,
+     "name": "وام مسکن",
+     "group": "liability",
+     "code": "207",
+     "parentId": null,
+     "active": true,
+     "initialBalance": -50000000
+    },
+    {
+     "id": 41,
+     "name": "سود (زیان) انباشته",
+     "group": "equity",
+     "code": "301",
+     "parentId": null,
+     "active": true,
+     "initialBalance": 0
+    },
+    {
+     "id": 42,
+     "name": "سرمایه اولیه",
+     "group": "equity",
+     "code": "302",
+     "parentId": null,
+     "active": true,
+     "initialBalance": -20000000
+    },
+    {
+     "id": 43,
+     "name": "کتاب و کلاس زبان",
+     "group": "expense",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 44,
+     "name": "تاکسی اینترنتی",
+     "group": "expense",
+     "code": "512",
+     "parentId": 12,
+     "active": true
+    },
+    {
+     "id": 45,
+     "name": "سرگرمی قدیمی",
+     "group": "expense",
+     "code": "599",
+     "parentId": null,
+     "active": false,
+     "initialBalance": 700000
+    },
+    {
+     "id": 46,
+     "name": "رضا",
+     "group": "person",
+     "code": "303"
+    },
+    {
+     "id": 47,
+     "name": "مریم",
+     "group": "person",
+     "code": "304",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 48,
+     "name": "حسن",
+     "group": "person",
+     "code": "305",
+     "active": true
+    }
+   ],
+   "transactions": [
+    {
+     "id": 1,
+     "documentNumber": 1,
+     "type": "income",
+     "title": "سند 1",
+     "amount": 40000000,
+     "date": "1405/07/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 2,
+     "documentNumber": 2,
+     "type": "expense",
+     "title": "سند 2",
+     "amount": 1200000,
+     "date": "1405/07/05",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 3,
+     "documentNumber": 3,
+     "type": "expense",
+     "title": "سند 3",
+     "amount": 15000000,
+     "date": "1405/07/10",
+     "account": "ملت",
+     "category": "اجاره خانه",
+     "feeAmount": 5000
+    },
+    {
+     "id": 4,
+     "documentNumber": 4,
+     "type": "income",
+     "title": "سند 4",
+     "amount": 42000000,
+     "date": "1405/08/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 5,
+     "documentNumber": 5,
+     "type": "expense",
+     "title": "سند 5",
+     "amount": 900000,
+     "date": "1405/08/03",
+     "account": "صندوق",
+     "category": "نان و لبنیات"
+    },
+    {
+     "id": 6,
+     "documentNumber": 6,
+     "type": "expense",
+     "title": "سند 6",
+     "amount": 15000000,
+     "date": "1405/08/10",
+     "account": "ملت",
+     "category": "اجاره خانه"
+    },
+    {
+     "id": 7,
+     "documentNumber": 7,
+     "type": "expense",
+     "title": "سند 7",
+     "amount": 350000,
+     "date": "1405/08/20",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "feeAmount": 2000
+    },
+    {
+     "id": 8,
+     "documentNumber": 8,
+     "type": "income",
+     "title": "سند 8",
+     "amount": 3000000,
+     "date": "1405/08/25",
+     "account": "بانک ملی",
+     "category": "فروش"
+    },
+    {
+     "id": 9,
+     "documentNumber": 9,
+     "type": "income",
+     "title": "سند 9",
+     "amount": 45000000,
+     "date": "1405/09/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 10,
+     "documentNumber": 10,
+     "type": "expense",
+     "title": "سند 10",
+     "amount": 15000000,
+     "date": "1405/09/02",
+     "account": "ملت",
+     "category": "اجاره خانه",
+     "feeAmount": 3000
+    },
+    {
+     "id": 11,
+     "documentNumber": 11,
+     "type": "expense",
+     "title": "سند 11",
+     "amount": 780000,
+     "date": "1405/09/03",
+     "account": "صندوق",
+     "category": "خوراک"
+    },
+    {
+     "id": 12,
+     "documentNumber": 12,
+     "type": "expense",
+     "title": "سند 12",
+     "amount": 420000,
+     "date": "1405/09/03",
+     "account": "ملت",
+     "category": "نان و لبنیات"
+    },
+    {
+     "id": 13,
+     "documentNumber": 13,
+     "type": "expense",
+     "title": "سند 13",
+     "amount": 2500000,
+     "date": "1405/09/05",
+     "account": "ملت",
+     "category": "پزشکی و دارو"
+    },
+    {
+     "id": 14,
+     "documentNumber": 14,
+     "type": "expense",
+     "title": "سند 14",
+     "amount": 600000,
+     "date": "1405/09/06",
+     "account": "ملت",
+     "category": "حمل و نقل"
+    },
+    {
+     "id": 15,
+     "documentNumber": 15,
+     "type": "income",
+     "title": "برگشت حمل",
+     "amount": 600000,
+     "date": "1405/09/07",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "isReversal": true,
+     "reversalOfDocNumber": 14
+    },
+    {
+     "id": 16,
+     "documentNumber": 16,
+     "type": "expense",
+     "title": "سند 16",
+     "amount": 800000,
+     "date": "1405/09/08",
+     "account": "ملت",
+     "category": "لوازم التحریر"
+    },
+    {
+     "id": 17,
+     "documentNumber": 17,
+     "type": "income",
+     "title": "برگشت وجه",
+     "amount": 200000,
+     "date": "1405/09/09",
+     "account": "ملت",
+     "category": "لوازم التحریر",
+     "isRefundReceipt": true,
+     "reversalOfDocNumber": 16
+    },
+    {
+     "id": 18,
+     "documentNumber": 18,
+     "type": "expense",
+     "title": "سند 18",
+     "amount": 3000000,
+     "date": "1405/09/10",
+     "account": "ملت",
+     "category": "خوراک",
+     "method": "check",
+     "check": {
+      "status": "bounced",
+      "dueDate": "1405/10/01",
+      "number": "111"
+     }
+    },
+    {
+     "id": 19,
+     "documentNumber": 19,
+     "type": "expense",
+     "title": "سند 19",
+     "amount": 2000000,
+     "date": "1405/09/11",
+     "account": "ملت",
+     "category": "قبض برق",
+     "method": "check",
+     "check": {
+      "status": "returned",
+      "dueDate": "1405/09/20",
+      "number": "112"
+     },
+     "feeAmount": 10000
+    },
+    {
+     "id": 20,
+     "documentNumber": 20,
+     "type": "expense",
+     "title": "سند 20",
+     "amount": 1700000,
+     "date": "1405/09/12",
+     "account": null,
+     "category": "پرداخت مرکب",
+     "isCompound": true,
+     "feeAmount": 4000,
+     "feeAccount": "کارمزد بانکی",
+     "compoundSources": [
+      {
+       "account": "ملت",
+       "amount": 1704000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "خوراک",
+       "amount": 500000
+      },
+      {
+       "account": "قبض برق",
+       "amount": 700000
+      },
+      {
+       "account": "علی",
+       "amount": 500000
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "documentNumber": 21,
+     "type": "income",
+     "title": "سند 21",
+     "amount": 5000000,
+     "date": "1405/09/13",
+     "account": null,
+     "category": "سند مرکب",
+     "isCompound": true,
+     "compoundSources": [
+      {
+       "account": "فروش",
+       "amount": 4000000
+      },
+      {
+       "account": "سود سپرده",
+       "amount": 1000000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "ملت",
+       "amount": 5000000
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "documentNumber": 22,
+     "type": "transfer",
+     "title": "سند 22",
+     "amount": 10000000,
+     "date": "1405/09/14",
+     "account": "ملت",
+     "destinationAccount": "بانک ملی",
+     "feeAmount": 7000
+    },
+    {
+     "id": 23,
+     "documentNumber": 23,
+     "type": "expense",
+     "title": "سند 23",
+     "amount": 250000,
+     "date": "1405/09/15",
+     "account": "صندوق",
+     "category": null,
+     "destinationAccount": "تاکسی اینترنتی"
+    },
+    {
+     "id": 24,
+     "documentNumber": 24,
+     "type": "income",
+     "title": "سند 24",
+     "amount": 1000000,
+     "date": "1405/09/16",
+     "account": "ملت",
+     "category": "علی"
+    },
+    {
+     "id": 25,
+     "documentNumber": 25,
+     "type": "expense",
+     "title": "اصلاح حقوق",
+     "amount": 130000,
+     "date": "1405/09/16",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 26,
+     "documentNumber": 26,
+     "type": "income",
+     "title": "سند 26",
+     "amount": 950000,
+     "date": "1405/09/17",
+     "account": "بانک ملی",
+     "category": "فروش"
+    },
+    {
+     "id": 27,
+     "documentNumber": 27,
+     "type": "expense",
+     "title": "سند 27",
+     "amount": 60000,
+     "date": "1405/09/17",
+     "account": "صندوق",
+     "category": "کتاب و کلاس زبان"
+    },
+    {
+     "id": 28,
+     "documentNumber": 28,
+     "type": "income",
+     "title": "سند 28",
+     "amount": 150000,
+     "date": "1405/09/18",
+     "account": "ملت",
+     "category": "سود سپرده"
+    },
+    {
+     "id": 29,
+     "documentNumber": 29,
+     "type": "expense",
+     "title": "سند 29",
+     "amount": 90000,
+     "date": "1405/09/30",
+     "account": "صندوق",
+     "category": "خوراک"
+    },
+    {
+     "id": 30,
+     "documentNumber": 30,
+     "type": "expense",
+     "title": "سند 30",
+     "amount": 500000,
+     "date": "1405/10/02",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 31,
+     "documentNumber": 31,
+     "type": "income",
+     "title": "سند 31",
+     "amount": 45000000,
+     "date": "1405/10/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 32,
+     "documentNumber": 32,
+     "type": "expense",
+     "title": "سند 32",
+     "amount": 1000000,
+     "date": "1404/12/20",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 33,
+     "documentNumber": 33,
+     "type": "income",
+     "title": "سند 33",
+     "amount": 30000000,
+     "date": "1404/11/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 34,
+     "documentNumber": 34,
+     "type": "income",
+     "title": "واریز جاری",
+     "amount": 500000,
+     "date": "1405/06/01",
+     "account": "جاری ملت",
+     "category": "فروش"
+    },
+    {
+     "id": 35,
+     "documentNumber": 35,
+     "type": "expense",
+     "title": "برداشت جاری",
+     "amount": 500000,
+     "date": "1405/06/02",
+     "account": "جاری ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 36,
+     "documentNumber": 36,
+     "type": "transfer",
+     "title": "قرض به حسن",
+     "amount": 300000,
+     "date": "1405/06/03",
+     "account": "صندوق",
+     "destinationAccount": "حسن"
+    },
+    {
+     "id": 37,
+     "documentNumber": 37,
+     "type": "transfer",
+     "title": "پس گرفتن از حسن",
+     "amount": 300000,
+     "date": "1405/06/04",
+     "account": "حسن",
+     "destinationAccount": "صندوق"
+    },
+    {
+     "id": 38,
+     "documentNumber": 38,
+     "type": "transfer",
+     "title": "قرض به مریم",
+     "amount": 200000,
+     "date": "1405/06/05",
+     "account": "صندوق",
+     "destinationAccount": "مریم"
+    },
+    {
+     "id": 39,
+     "documentNumber": 39,
+     "type": "transfer",
+     "title": "پس گرفتن از مریم",
+     "amount": 200000,
+     "date": "1405/06/06",
+     "account": "مریم",
+     "destinationAccount": "صندوق"
+    }
+   ],
+   "fiscalYears": null,
+   "activeId": null,
+   "numFormat": null,
+   "list": {
+    "count": "۱ دوره ثبت‌شده",
+    "infoHidden": true,
+    "cards": [
+     {
+      "title": "۱۴۰۵",
+      "badge": "سال مالی",
+      "status": "باز- فعال جاری",
+      "start": "شنبه، ۱ فروردین ۱۴۰۵",
+      "end": "شنبه، ۲۹ اسفند ۱۴۰۵",
+      "footer": "سود جاری: ۱۵۵،۰۲۳،۰۰۰ ریال",
+      "footerCls": "text-emerald-400/90 font-medium flex items-center gap-1",
+      "open": true,
+      "action": "انتخاب و عملیات"
+     }
+    ],
+    "fab": true,
+    "bottom": "باز کردن/بستن اتوماتیک سال های مالی"
+   },
+   "storedAfterOpen": {
+    "fiscal": "[{\"id\":\"fy-1405\",\"title\":\"سال مالی 1405\",\"startDate\":\"1405/01/01\",\"endDate\":\"1405/12/29\",\"isClosed\":false,\"status\":\"active\"}]",
+    "active": null
+   },
+   "searchCrash": null,
+   "newPeriod": {
+    "title": "سال مالی 1406",
+    "start": "1406/01/01",
+    "end": "1406/12/29"
+   },
+   "details": [
+    {
+     "sub": "۱۴۰۵/۰۱/۰۱ تا ۱۴۰۵/۱۲/۲۹ · باز- فعال جاری",
+     "boxes": [
+      [
+       "مجموع درآمدها",
+       "+۲۱۱،۴۷۰،۰۰۰ ریال"
+      ],
+      [
+       "مجموع هزینه‌ها",
+       "-۵۶،۴۴۷،۰۰۰ ریال"
+      ],
+      [
+       "سود خالص دوره",
+       "+۱۵۵،۰۲۳،۰۰۰ ریال",
+       "۳۹ سند مالی"
+      ]
+     ],
+     "actions": [
+      "چک و بازبینی حساب‌ها (تراز آزمایشی)",
+      "بستن اتوماتیک سال مالی",
+      "بستن دستی سال مالی (گام‌به‌گام)"
+     ],
+     "trial": {
+      "temporary": {
+       "": [
+        [
+         "خوراک",
+         "کد:",
+         "·",
+         "هزینه",
+         "۵،۸۹۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "نان و لبنیات",
+         "کد:",
+         "·",
+         "هزینه",
+         "۱،۳۲۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "حمل و نقل",
+         "کد:",
+         "·",
+         "هزینه",
+         "۳۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "اجاره خانه",
+         "کد:",
+         "·",
+         "هزینه",
+         "۴۵،۰۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "پزشکی و دارو",
+         "کد:",
+         "·",
+         "هزینه",
+         "۲،۵۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "کارمزد بانکی",
+         "کد:",
+         "·",
+         "هزینه",
+         "۲۷،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "لوازم التحریر",
+         "کد:",
+         "·",
+         "هزینه",
+         "۶۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "قبض برق",
+         "کد:",
+         "·",
+         "هزینه",
+         "۷۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "حقوق",
+         "کد:",
+         "·",
+         "درآمد",
+         "۲۰۱،۸۷۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "فروش",
+         "کد:",
+         "·",
+         "درآمد",
+         "۸،۴۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "سود سپرده",
+         "کد:",
+         "·",
+         "درآمد",
+         "۱،۱۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "کتاب و کلاس زبان",
+         "کد:",
+         "·",
+         "هزینه",
+         "۶۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ]
+       ]
+      },
+      "permanent": {
+       "": [
+        [
+         "ملت",
+         "·",
+         "بانک",
+         "۱۶۴،۷۱۹،۰۰۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "بانک ملی",
+         "·",
+         "بانک",
+         "۱۳،۹۵۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "جاری ملت",
+         "۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "صندوق",
+         "کد:",
+         "·",
+         "صندوق",
+         "۲،۰۸۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "علی",
+         "کد:",
+         "·",
+         "شخص",
+         "۵۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "وام مسکن",
+         "·",
+         "دارایی / بدهی",
+         "۵۰،۰۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "سرمایه اولیه",
+         "·",
+         "دارایی / بدهی",
+         "۲۰،۰۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "حسن",
+         "·",
+         "شخص",
+         "۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ]
+       ]
+      }
+     },
+     "auto": [
+      "سود (زیان) خالص دوره:",
+      "+۱۵۵،۰۲۳،۰۰۰ ریال",
+      "تعداد حساب‌های موقت صفر شونده:",
+      "۱۲ حساب",
+      "تعداد حساب‌های دائم انتقالی:",
+      "۸ حساب",
+      "عنوان دوره مالی جدید:",
+      "سال مالی 1406"
+     ],
+     "autoIntro": "با تایید این مرحله، عملیات بستن اتوماتیک دوره مالی سال مالی 1405 به شرح زیر انجام می‌شود:",
+     "wizard": {
+      "step1": [
+       "1405/12/29",
+       "بستن دستی سال مالی سال مالی 1405 و صدور اسناد اختتامیه و افتتاحیه"
+      ],
+      "step2": [
+       "درآمد کل:",
+       "+۲۱۱،۴۷۰،۰۰۰ ریال",
+       "هزینه کل:",
+       "-۵۶،۴۴۷،۰۰۰ ریال",
+       "سود (زیان) خالص:",
+       "۱۵۵،۰۲۳،۰۰۰ ریال"
+      ],
+      "destination": "سود (زیان) انباشته",
+      "step3": [
+       [
+        "ملت",
+        "۱۶۴،۷۱۹،۰۰۰ ریال"
+       ],
+       [
+        "بانک ملی",
+        "۱۳،۹۵۰،۰۰۰ ریال"
+       ],
+       [
+        "جاری ملت",
+        "۰ ریال"
+       ],
+       [
+        "صندوق",
+        "۲،۰۸۰،۰۰۰ ریال"
+       ],
+       [
+        "علی",
+        "۵۰۰،۰۰۰ ریال"
+       ],
+       [
+        "وام مسکن",
+        "۵۰،۰۰۰،۰۰۰ ریال"
+       ],
+       [
+        "سرمایه اولیه",
+        "۲۰،۰۰۰،۰۰۰ ریال"
+       ],
+       [
+        "حسن",
+        "۰ ریال"
+       ]
+      ],
+      "step4": [
+       "سال مالی 1406"
+      ]
+     }
+    }
+   ]
+  },
+  "loss": {
+   "today": "1405/09/22",
+   "accounts": [
+    {
+     "id": 1,
+     "name": "ملت",
+     "group": "bank",
+     "code": "101",
+     "parentId": null,
+     "active": true,
+     "initialBalance": 20000000
+    },
+    {
+     "id": 2,
+     "name": "بانک ملی",
+     "group": "bank",
+     "code": "102",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 4,
+     "name": "جاری ملت",
+     "group": "bank",
+     "code": "1011",
+     "parentId": 1,
+     "active": true
+    },
+    {
+     "id": 3,
+     "name": "صندوق",
+     "group": "cash",
+     "active": true
+    },
+    {
+     "id": 10,
+     "name": "خوراک",
+     "group": "expense",
+     "active": true,
+     "parentId": null,
+     "picture": "🍔"
+    },
+    {
+     "id": 11,
+     "name": "نان و لبنیات",
+     "group": "expense",
+     "active": true,
+     "parentId": 10
+    },
+    {
+     "id": 12,
+     "name": "حمل و نقل",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 13,
+     "name": "اجاره خانه",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 14,
+     "name": "پزشکی و دارو",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 15,
+     "name": "کارمزد بانکی",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 16,
+     "name": "لوازم التحریر",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 17,
+     "name": "قبض برق",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 20,
+     "name": "حقوق",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 21,
+     "name": "فروش",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 22,
+     "name": "سود سپرده",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 30,
+     "name": "علی",
+     "group": "person",
+     "active": true
+    },
+    {
+     "id": 31,
+     "group": "asset",
+     "code": "106",
+     "name": "اسناد دریافتنی",
+     "picture": "📄",
+     "parentId": null,
+     "active": true,
+     "pinned": false,
+     "system": true
+    },
+    {
+     "id": 32,
+     "group": "liability",
+     "code": "206",
+     "name": "اسناد پرداختنی",
+     "picture": "🧾",
+     "parentId": null,
+     "active": true,
+     "pinned": false,
+     "system": true
+    },
+    {
+     "id": 40,
+     "name": "وام مسکن",
+     "group": "liability",
+     "code": "207",
+     "parentId": null,
+     "active": true,
+     "initialBalance": -50000000
+    },
+    {
+     "id": 41,
+     "name": "سود (زیان) انباشته",
+     "group": "equity",
+     "code": "301",
+     "parentId": null,
+     "active": true,
+     "initialBalance": 0
+    },
+    {
+     "id": 42,
+     "name": "سرمایه اولیه",
+     "group": "equity",
+     "code": "302",
+     "parentId": null,
+     "active": true,
+     "initialBalance": -20000000
+    },
+    {
+     "id": 43,
+     "name": "کتاب و کلاس زبان",
+     "group": "expense",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 44,
+     "name": "تاکسی اینترنتی",
+     "group": "expense",
+     "code": "512",
+     "parentId": 12,
+     "active": true
+    },
+    {
+     "id": 45,
+     "name": "سرگرمی قدیمی",
+     "group": "expense",
+     "code": "599",
+     "parentId": null,
+     "active": false,
+     "initialBalance": 700000
+    },
+    {
+     "id": 46,
+     "name": "رضا",
+     "group": "person",
+     "code": "303"
+    },
+    {
+     "id": 47,
+     "name": "مریم",
+     "group": "person",
+     "code": "304",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 48,
+     "name": "حسن",
+     "group": "person",
+     "code": "305",
+     "active": true
+    }
+   ],
+   "transactions": [
+    {
+     "id": 1,
+     "documentNumber": 1,
+     "type": "income",
+     "title": "سند 1",
+     "amount": 40000000,
+     "date": "1405/07/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 2,
+     "documentNumber": 2,
+     "type": "expense",
+     "title": "سند 2",
+     "amount": 1200000,
+     "date": "1405/07/05",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 3,
+     "documentNumber": 3,
+     "type": "expense",
+     "title": "سند 3",
+     "amount": 15000000,
+     "date": "1405/07/10",
+     "account": "ملت",
+     "category": "اجاره خانه",
+     "feeAmount": 5000
+    },
+    {
+     "id": 4,
+     "documentNumber": 4,
+     "type": "income",
+     "title": "سند 4",
+     "amount": 42000000,
+     "date": "1405/08/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 5,
+     "documentNumber": 5,
+     "type": "expense",
+     "title": "سند 5",
+     "amount": 900000,
+     "date": "1405/08/03",
+     "account": "صندوق",
+     "category": "نان و لبنیات"
+    },
+    {
+     "id": 6,
+     "documentNumber": 6,
+     "type": "expense",
+     "title": "سند 6",
+     "amount": 15000000,
+     "date": "1405/08/10",
+     "account": "ملت",
+     "category": "اجاره خانه"
+    },
+    {
+     "id": 7,
+     "documentNumber": 7,
+     "type": "expense",
+     "title": "سند 7",
+     "amount": 350000,
+     "date": "1405/08/20",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "feeAmount": 2000
+    },
+    {
+     "id": 8,
+     "documentNumber": 8,
+     "type": "income",
+     "title": "سند 8",
+     "amount": 3000000,
+     "date": "1405/08/25",
+     "account": "بانک ملی",
+     "category": "فروش"
+    },
+    {
+     "id": 9,
+     "documentNumber": 9,
+     "type": "income",
+     "title": "سند 9",
+     "amount": 45000000,
+     "date": "1405/09/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 10,
+     "documentNumber": 10,
+     "type": "expense",
+     "title": "سند 10",
+     "amount": 15000000,
+     "date": "1405/09/02",
+     "account": "ملت",
+     "category": "اجاره خانه",
+     "feeAmount": 3000
+    },
+    {
+     "id": 11,
+     "documentNumber": 11,
+     "type": "expense",
+     "title": "سند 11",
+     "amount": 780000,
+     "date": "1405/09/03",
+     "account": "صندوق",
+     "category": "خوراک"
+    },
+    {
+     "id": 12,
+     "documentNumber": 12,
+     "type": "expense",
+     "title": "سند 12",
+     "amount": 420000,
+     "date": "1405/09/03",
+     "account": "ملت",
+     "category": "نان و لبنیات"
+    },
+    {
+     "id": 13,
+     "documentNumber": 13,
+     "type": "expense",
+     "title": "سند 13",
+     "amount": 2500000,
+     "date": "1405/09/05",
+     "account": "ملت",
+     "category": "پزشکی و دارو"
+    },
+    {
+     "id": 14,
+     "documentNumber": 14,
+     "type": "expense",
+     "title": "سند 14",
+     "amount": 600000,
+     "date": "1405/09/06",
+     "account": "ملت",
+     "category": "حمل و نقل"
+    },
+    {
+     "id": 15,
+     "documentNumber": 15,
+     "type": "income",
+     "title": "برگشت حمل",
+     "amount": 600000,
+     "date": "1405/09/07",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "isReversal": true,
+     "reversalOfDocNumber": 14
+    },
+    {
+     "id": 16,
+     "documentNumber": 16,
+     "type": "expense",
+     "title": "سند 16",
+     "amount": 800000,
+     "date": "1405/09/08",
+     "account": "ملت",
+     "category": "لوازم التحریر"
+    },
+    {
+     "id": 17,
+     "documentNumber": 17,
+     "type": "income",
+     "title": "برگشت وجه",
+     "amount": 200000,
+     "date": "1405/09/09",
+     "account": "ملت",
+     "category": "لوازم التحریر",
+     "isRefundReceipt": true,
+     "reversalOfDocNumber": 16
+    },
+    {
+     "id": 18,
+     "documentNumber": 18,
+     "type": "expense",
+     "title": "سند 18",
+     "amount": 3000000,
+     "date": "1405/09/10",
+     "account": "ملت",
+     "category": "خوراک",
+     "method": "check",
+     "check": {
+      "status": "bounced",
+      "dueDate": "1405/10/01",
+      "number": "111"
+     }
+    },
+    {
+     "id": 19,
+     "documentNumber": 19,
+     "type": "expense",
+     "title": "سند 19",
+     "amount": 2000000,
+     "date": "1405/09/11",
+     "account": "ملت",
+     "category": "قبض برق",
+     "method": "check",
+     "check": {
+      "status": "returned",
+      "dueDate": "1405/09/20",
+      "number": "112"
+     },
+     "feeAmount": 10000
+    },
+    {
+     "id": 20,
+     "documentNumber": 20,
+     "type": "expense",
+     "title": "سند 20",
+     "amount": 1700000,
+     "date": "1405/09/12",
+     "account": null,
+     "category": "پرداخت مرکب",
+     "isCompound": true,
+     "feeAmount": 4000,
+     "feeAccount": "کارمزد بانکی",
+     "compoundSources": [
+      {
+       "account": "ملت",
+       "amount": 1704000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "خوراک",
+       "amount": 500000
+      },
+      {
+       "account": "قبض برق",
+       "amount": 700000
+      },
+      {
+       "account": "علی",
+       "amount": 500000
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "documentNumber": 21,
+     "type": "income",
+     "title": "سند 21",
+     "amount": 5000000,
+     "date": "1405/09/13",
+     "account": null,
+     "category": "سند مرکب",
+     "isCompound": true,
+     "compoundSources": [
+      {
+       "account": "فروش",
+       "amount": 4000000
+      },
+      {
+       "account": "سود سپرده",
+       "amount": 1000000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "ملت",
+       "amount": 5000000
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "documentNumber": 22,
+     "type": "transfer",
+     "title": "سند 22",
+     "amount": 10000000,
+     "date": "1405/09/14",
+     "account": "ملت",
+     "destinationAccount": "بانک ملی",
+     "feeAmount": 7000
+    },
+    {
+     "id": 23,
+     "documentNumber": 23,
+     "type": "expense",
+     "title": "سند 23",
+     "amount": 250000,
+     "date": "1405/09/15",
+     "account": "صندوق",
+     "category": null,
+     "destinationAccount": "تاکسی اینترنتی"
+    },
+    {
+     "id": 24,
+     "documentNumber": 24,
+     "type": "income",
+     "title": "سند 24",
+     "amount": 1000000,
+     "date": "1405/09/16",
+     "account": "ملت",
+     "category": "علی"
+    },
+    {
+     "id": 25,
+     "documentNumber": 25,
+     "type": "expense",
+     "title": "اصلاح حقوق",
+     "amount": 130000,
+     "date": "1405/09/16",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 26,
+     "documentNumber": 26,
+     "type": "income",
+     "title": "سند 26",
+     "amount": 950000,
+     "date": "1405/09/17",
+     "account": "بانک ملی",
+     "category": "فروش"
+    },
+    {
+     "id": 27,
+     "documentNumber": 27,
+     "type": "expense",
+     "title": "سند 27",
+     "amount": 60000,
+     "date": "1405/09/17",
+     "account": "صندوق",
+     "category": "کتاب و کلاس زبان"
+    },
+    {
+     "id": 28,
+     "documentNumber": 28,
+     "type": "income",
+     "title": "سند 28",
+     "amount": 150000,
+     "date": "1405/09/18",
+     "account": "ملت",
+     "category": "سود سپرده"
+    },
+    {
+     "id": 29,
+     "documentNumber": 29,
+     "type": "expense",
+     "title": "سند 29",
+     "amount": 90000,
+     "date": "1405/09/30",
+     "account": "صندوق",
+     "category": "خوراک"
+    },
+    {
+     "id": 30,
+     "documentNumber": 30,
+     "type": "expense",
+     "title": "سند 30",
+     "amount": 500000,
+     "date": "1405/10/02",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 31,
+     "documentNumber": 31,
+     "type": "income",
+     "title": "سند 31",
+     "amount": 45000000,
+     "date": "1405/10/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 32,
+     "documentNumber": 32,
+     "type": "expense",
+     "title": "سند 32",
+     "amount": 1000000,
+     "date": "1404/12/20",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 33,
+     "documentNumber": 33,
+     "type": "income",
+     "title": "سند 33",
+     "amount": 30000000,
+     "date": "1404/11/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 34,
+     "documentNumber": 34,
+     "type": "income",
+     "title": "واریز جاری",
+     "amount": 500000,
+     "date": "1405/06/01",
+     "account": "جاری ملت",
+     "category": "فروش"
+    },
+    {
+     "id": 35,
+     "documentNumber": 35,
+     "type": "expense",
+     "title": "برداشت جاری",
+     "amount": 500000,
+     "date": "1405/06/02",
+     "account": "جاری ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 36,
+     "documentNumber": 36,
+     "type": "transfer",
+     "title": "قرض به حسن",
+     "amount": 300000,
+     "date": "1405/06/03",
+     "account": "صندوق",
+     "destinationAccount": "حسن"
+    },
+    {
+     "id": 37,
+     "documentNumber": 37,
+     "type": "transfer",
+     "title": "پس گرفتن از حسن",
+     "amount": 300000,
+     "date": "1405/06/04",
+     "account": "حسن",
+     "destinationAccount": "صندوق"
+    },
+    {
+     "id": 38,
+     "documentNumber": 38,
+     "type": "transfer",
+     "title": "قرض به مریم",
+     "amount": 200000,
+     "date": "1405/06/05",
+     "account": "صندوق",
+     "destinationAccount": "مریم"
+    },
+    {
+     "id": 39,
+     "documentNumber": 39,
+     "type": "transfer",
+     "title": "پس گرفتن از مریم",
+     "amount": 200000,
+     "date": "1405/06/06",
+     "account": "مریم",
+     "destinationAccount": "صندوق"
+    },
+    {
+     "id": 50,
+     "documentNumber": 50,
+     "type": "expense",
+     "title": "خرید بزرگ",
+     "amount": 400000000,
+     "date": "1405/09/19",
+     "account": "ملت",
+     "category": "اجاره خانه"
+    }
+   ],
+   "fiscalYears": [
+    {
+     "id": "fy-1403",
+     "title": "سال مالی 1403",
+     "startDate": "1403/01/01",
+     "endDate": "1403/12/30",
+     "isClosed": true,
+     "status": "closed",
+     "closedAt": "1403/12/30 23:59",
+     "closedBy": "manual",
+     "closingDocNumber": 12,
+     "openingDocNumber": 1,
+     "summary": {
+      "totalIncome": 1000000,
+      "totalExpense": 3500000,
+      "netProfitLoss": -2500000,
+      "profitDestinationAccount": "سرمایه اولیه",
+      "permanentAccounts": [
+       {
+        "accountId": 2,
+        "accountName": "بانک ملی",
+        "endingBalance": -2500000,
+        "nature": "credit"
+       }
+      ]
+     },
+     "archivedTransactions": []
+    },
+    {
+     "id": "fy-1405",
+     "title": "سال مالی 1405",
+     "startDate": "1405/01/01",
+     "endDate": "1405/12/29",
+     "isClosed": false,
+     "status": "active",
+     "previousFiscalYearId": "fy-1404"
+    }
+   ],
+   "activeId": null,
+   "numFormat": "slash",
+   "list": {
+    "count": "۲ دوره ثبت‌شده",
+    "infoHidden": true,
+    "cards": [
+     {
+      "title": "۱۴۰۵",
+      "badge": "سال مالی",
+      "status": "باز- فعال جاری",
+      "start": "شنبه، ۱ فروردین ۱۴۰۵",
+      "end": "شنبه، ۲۹ اسفند ۱۴۰۵",
+      "footer": "زیان جاری: ۲۴۴/۹۷۷/۰۰۰ ریال",
+      "footerCls": "text-rose-400/90 font-medium flex items-center gap-1",
+      "open": true,
+      "action": "انتخاب و عملیات"
+     },
+     {
+      "title": "۱۴۰۳",
+      "badge": "سال مالی",
+      "status": "بسته - غیرفعال",
+      "start": "چهارشنبه، ۱ فروردین ۱۴۰۳",
+      "end": "پنجشنبه، ۳۰ اسفند ۱۴۰۳",
+      "footer": "سود قطعی: ریال",
+      "footerCls": "text-stone-400 flex items-center gap-1",
+      "open": false,
+      "action": "انتخاب و عملیات"
+     }
+    ],
+    "fab": true,
+    "bottom": "باز کردن/بستن اتوماتیک سال های مالی"
+   },
+   "storedAfterOpen": {
+    "fiscal": "[{\"id\":\"fy-1403\",\"title\":\"سال مالی 1403\",\"startDate\":\"1403/01/01\",\"endDate\":\"1403/12/30\",\"isClosed\":true,\"status\":\"closed\",\"closedAt\":\"1403/12/30 23:59\",\"closedBy\":\"manual\",\"closingDocNumber\":12,\"openingDocNumber\":1,\"summary\":{\"totalIncome\":1000000,\"totalExpense\":3500000,\"netProfitLoss\":-2500000,\"profitDestinationAccount\":\"سرمایه اولیه\",\"permanentAccounts\":[{\"accountId\":2,\"accountName\":\"بانک ملی\",\"endingBalance\":-2500000,\"nature\":\"credit\"}]},\"archivedTransactions\":[]},{\"id\":\"fy-1405\",\"title\":\"سال مالی 1405\",\"startDate\":\"1405/01/01\",\"endDate\":\"1405/12/29\",\"isClosed\":false,\"status\":\"active\",\"previousFiscalYearId\":\"fy-1404\"}]",
+    "active": null
+   },
+   "searchCrash": null,
+   "newPeriod": {
+    "title": "سال مالی 1406",
+    "start": "1406/01/01",
+    "end": "1406/12/29"
+   },
+   "details": [
+    {
+     "sub": "۱۴۰۵/۰۱/۰۱ تا ۱۴۰۵/۱۲/۲۹ · باز- فعال جاری",
+     "boxes": [
+      [
+       "مجموع درآمدها",
+       "+۲۱۱/۴۷۰/۰۰۰ ریال"
+      ],
+      [
+       "مجموع هزینه‌ها",
+       "-۴۵۶/۴۴۷/۰۰۰ ریال"
+      ],
+      [
+       "زیان خالص دوره",
+       "ریال",
+       "۴۰ سند مالی"
+      ]
+     ],
+     "actions": [
+      "چک و بازبینی حساب‌ها (تراز آزمایشی)",
+      "بستن اتوماتیک سال مالی",
+      "بستن دستی سال مالی (گام‌به‌گام)"
+     ],
+     "trial": {
+      "temporary": {
+       "": [
+        [
+         "خوراک",
+         "کد:",
+         "·",
+         "هزینه",
+         "۵/۸۹۰/۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "نان و لبنیات",
+         "کد:",
+         "·",
+         "هزینه",
+         "۱/۳۲۰/۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "حمل و نقل",
+         "کد:",
+         "·",
+         "هزینه",
+         "۳۵۰/۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "اجاره خانه",
+         "کد:",
+         "·",
+         "هزینه",
+         "۴۴۵/۰۰۰/۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "پزشکی و دارو",
+         "کد:",
+         "·",
+         "هزینه",
+         "۲/۵۰۰/۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "کارمزد بانکی",
+         "کد:",
+         "·",
+         "هزینه",
+         "۲۷/۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "لوازم التحریر",
+         "کد:",
+         "·",
+         "هزینه",
+         "۶۰۰/۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "قبض برق",
+         "کد:",
+         "·",
+         "هزینه",
+         "۷۰۰/۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "حقوق",
+         "کد:",
+         "·",
+         "درآمد",
+         "۲۰۱/۸۷۰/۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "فروش",
+         "کد:",
+         "·",
+         "درآمد",
+         "۸/۴۵۰/۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "سود سپرده",
+         "کد:",
+         "·",
+         "درآمد",
+         "۱/۱۵۰/۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "کتاب و کلاس زبان",
+         "کد:",
+         "·",
+         "هزینه",
+         "۶۰/۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ]
+       ]
+      },
+      "permanent": {
+       "": [
+        [
+         "ملت",
+         "·",
+         "بانک",
+         "۲۳۵/۲۸۱/۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "بانک ملی",
+         "·",
+         "بانک",
+         "۱۳/۹۵۰/۰۰۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "جاری ملت",
+         "۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "صندوق",
+         "کد:",
+         "·",
+         "صندوق",
+         "۲/۰۸۰/۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "علی",
+         "کد:",
+         "·",
+         "شخص",
+         "۵۰۰/۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "وام مسکن",
+         "·",
+         "دارایی / بدهی",
+         "۵۰/۰۰۰/۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "سرمایه اولیه",
+         "·",
+         "دارایی / بدهی",
+         "۲۰/۰۰۰/۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "حسن",
+         "·",
+         "شخص",
+         "۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ]
+       ]
+      }
+     },
+     "auto": [
+      "سود (زیان) خالص دوره:",
+      "ریال",
+      "تعداد حساب‌های موقت صفر شونده:",
+      "۱۲ حساب",
+      "تعداد حساب‌های دائم انتقالی:",
+      "۸ حساب",
+      "عنوان دوره مالی جدید:",
+      "سال مالی 1406"
+     ],
+     "autoIntro": "با تایید این مرحله، عملیات بستن اتوماتیک دوره مالی سال مالی 1405 به شرح زیر انجام می‌شود:",
+     "wizard": {
+      "step1": [
+       "1405/12/29",
+       "بستن دستی سال مالی سال مالی 1405 و صدور اسناد اختتامیه و افتتاحیه"
+      ],
+      "step2": [
+       "درآمد کل:",
+       "+۲۱۱/۴۷۰/۰۰۰ ریال",
+       "هزینه کل:",
+       "-۴۵۶/۴۴۷/۰۰۰ ریال",
+       "سود (زیان) خالص:",
+       "ریال"
+      ],
+      "destination": "سود (زیان) انباشته",
+      "step3": [
+       [
+        "ملت",
+        "۲۳۵/۲۸۱/۰۰۰ ریال"
+       ],
+       [
+        "بانک ملی",
+        "۱۳/۹۵۰/۰۰۰ ریال"
+       ],
+       [
+        "جاری ملت",
+        "۰ ریال"
+       ],
+       [
+        "صندوق",
+        "۲/۰۸۰/۰۰۰ ریال"
+       ],
+       [
+        "علی",
+        "۵۰۰/۰۰۰ ریال"
+       ],
+       [
+        "وام مسکن",
+        "۵۰/۰۰۰/۰۰۰ ریال"
+       ],
+       [
+        "سرمایه اولیه",
+        "۲۰/۰۰۰/۰۰۰ ریال"
+       ],
+       [
+        "حسن",
+        "۰ ریال"
+       ]
+      ],
+      "step4": [
+       "سال مالی 1406"
+      ]
+     }
+    },
+    {
+     "sub": "۱۴۰۳/۰۱/۰۱ تا ۱۴۰۳/۱۲/۳۰ · بسته - غیرفعال",
+     "boxes": [
+      [
+       "درآمد قطعی سال",
+       "+۱/۰۰۰/۰۰۰ ریال"
+      ],
+      [
+       "هزینه قطعی سال",
+       "-۳/۵۰۰/۰۰۰ ریال"
+      ],
+      [
+       "سود قطعی انتقال‌یافته",
+       "+ ریال",
+       "تاریخ بسته شدن:",
+       "۱۴۰۳/۱۲/۳۰ ۲۳:۵۹"
+      ]
+     ],
+     "actions": [
+      "مشاهده تراز و سند اختتامیه",
+      "مشاهده اسناد و تراکنش‌های این سال",
+      "بازگشایی مجدد سال مالی"
+     ],
+     "closing": {
+      "box": [
+       "سند اختتامیه:",
+       "شماره ۱۲",
+       "سود منتقل شده به:",
+       "سرمایه اولیه",
+       "سند افتتاحیه دوره بعد:",
+       "شماره ۱"
+      ],
+      "rows": [
+       [
+        "بانک ملی",
+        "ریال"
+       ]
+      ],
+      "head": "تراز اختتامیه و اسناد انتقال دوره سال مالی 1403"
+     },
+     "archive": {
+      "": []
+     }
+    }
+   ]
+  },
+  "fallback": {
+   "today": "1405/09/22",
+   "accounts": [
+    {
+     "id": 1,
+     "name": "ملت",
+     "group": "bank",
+     "code": "101",
+     "parentId": null,
+     "active": true,
+     "initialBalance": 20000000
+    },
+    {
+     "id": 2,
+     "name": "بانک ملی",
+     "group": "bank",
+     "code": "102",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 4,
+     "name": "جاری ملت",
+     "group": "bank",
+     "code": "1011",
+     "parentId": 1,
+     "active": true
+    },
+    {
+     "id": 3,
+     "name": "صندوق",
+     "group": "cash",
+     "active": true
+    },
+    {
+     "id": 10,
+     "name": "خوراک",
+     "group": "expense",
+     "active": true,
+     "parentId": null,
+     "picture": "🍔"
+    },
+    {
+     "id": 11,
+     "name": "نان و لبنیات",
+     "group": "expense",
+     "active": true,
+     "parentId": 10
+    },
+    {
+     "id": 12,
+     "name": "حمل و نقل",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 13,
+     "name": "اجاره خانه",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 14,
+     "name": "پزشکی و دارو",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 15,
+     "name": "کارمزد بانکی",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 16,
+     "name": "لوازم التحریر",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 17,
+     "name": "قبض برق",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 20,
+     "name": "حقوق",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 21,
+     "name": "فروش",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 22,
+     "name": "سود سپرده",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 30,
+     "name": "علی",
+     "group": "person",
+     "active": true
+    },
+    {
+     "id": 31,
+     "group": "asset",
+     "code": "106",
+     "name": "اسناد دریافتنی",
+     "picture": "📄",
+     "parentId": null,
+     "active": true,
+     "pinned": false,
+     "system": true
+    },
+    {
+     "id": 32,
+     "group": "liability",
+     "code": "206",
+     "name": "اسناد پرداختنی",
+     "picture": "🧾",
+     "parentId": null,
+     "active": true,
+     "pinned": false,
+     "system": true
+    },
+    {
+     "id": 40,
+     "name": "وام مسکن",
+     "group": "liability",
+     "code": "207",
+     "parentId": null,
+     "active": true,
+     "initialBalance": -50000000
+    },
+    {
+     "id": 41,
+     "name": "سود (زیان) انباشته",
+     "group": "equity",
+     "code": "301",
+     "parentId": null,
+     "active": true,
+     "initialBalance": 0
+    },
+    {
+     "id": 42,
+     "name": "سرمایه اولیه",
+     "group": "equity",
+     "code": "302",
+     "parentId": null,
+     "active": true,
+     "initialBalance": -20000000
+    },
+    {
+     "id": 43,
+     "name": "کتاب و کلاس زبان",
+     "group": "expense",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 44,
+     "name": "تاکسی اینترنتی",
+     "group": "expense",
+     "code": "512",
+     "parentId": 12,
+     "active": true
+    },
+    {
+     "id": 45,
+     "name": "سرگرمی قدیمی",
+     "group": "expense",
+     "code": "599",
+     "parentId": null,
+     "active": false,
+     "initialBalance": 700000
+    },
+    {
+     "id": 46,
+     "name": "رضا",
+     "group": "person",
+     "code": "303"
+    },
+    {
+     "id": 47,
+     "name": "مریم",
+     "group": "person",
+     "code": "304",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 48,
+     "name": "حسن",
+     "group": "person",
+     "code": "305",
+     "active": true
+    }
+   ],
+   "transactions": [
+    {
+     "id": 1,
+     "documentNumber": 1,
+     "type": "income",
+     "title": "سند 1",
+     "amount": 40000000,
+     "date": "1405/07/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 2,
+     "documentNumber": 2,
+     "type": "expense",
+     "title": "سند 2",
+     "amount": 1200000,
+     "date": "1405/07/05",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 3,
+     "documentNumber": 3,
+     "type": "expense",
+     "title": "سند 3",
+     "amount": 15000000,
+     "date": "1405/07/10",
+     "account": "ملت",
+     "category": "اجاره خانه",
+     "feeAmount": 5000
+    },
+    {
+     "id": 4,
+     "documentNumber": 4,
+     "type": "income",
+     "title": "سند 4",
+     "amount": 42000000,
+     "date": "1405/08/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 5,
+     "documentNumber": 5,
+     "type": "expense",
+     "title": "سند 5",
+     "amount": 900000,
+     "date": "1405/08/03",
+     "account": "صندوق",
+     "category": "نان و لبنیات"
+    },
+    {
+     "id": 6,
+     "documentNumber": 6,
+     "type": "expense",
+     "title": "سند 6",
+     "amount": 15000000,
+     "date": "1405/08/10",
+     "account": "ملت",
+     "category": "اجاره خانه"
+    },
+    {
+     "id": 7,
+     "documentNumber": 7,
+     "type": "expense",
+     "title": "سند 7",
+     "amount": 350000,
+     "date": "1405/08/20",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "feeAmount": 2000
+    },
+    {
+     "id": 8,
+     "documentNumber": 8,
+     "type": "income",
+     "title": "سند 8",
+     "amount": 3000000,
+     "date": "1405/08/25",
+     "account": "بانک ملی",
+     "category": "فروش"
+    },
+    {
+     "id": 9,
+     "documentNumber": 9,
+     "type": "income",
+     "title": "سند 9",
+     "amount": 45000000,
+     "date": "1405/09/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 10,
+     "documentNumber": 10,
+     "type": "expense",
+     "title": "سند 10",
+     "amount": 15000000,
+     "date": "1405/09/02",
+     "account": "ملت",
+     "category": "اجاره خانه",
+     "feeAmount": 3000
+    },
+    {
+     "id": 11,
+     "documentNumber": 11,
+     "type": "expense",
+     "title": "سند 11",
+     "amount": 780000,
+     "date": "1405/09/03",
+     "account": "صندوق",
+     "category": "خوراک"
+    },
+    {
+     "id": 12,
+     "documentNumber": 12,
+     "type": "expense",
+     "title": "سند 12",
+     "amount": 420000,
+     "date": "1405/09/03",
+     "account": "ملت",
+     "category": "نان و لبنیات"
+    },
+    {
+     "id": 13,
+     "documentNumber": 13,
+     "type": "expense",
+     "title": "سند 13",
+     "amount": 2500000,
+     "date": "1405/09/05",
+     "account": "ملت",
+     "category": "پزشکی و دارو"
+    },
+    {
+     "id": 14,
+     "documentNumber": 14,
+     "type": "expense",
+     "title": "سند 14",
+     "amount": 600000,
+     "date": "1405/09/06",
+     "account": "ملت",
+     "category": "حمل و نقل"
+    },
+    {
+     "id": 15,
+     "documentNumber": 15,
+     "type": "income",
+     "title": "برگشت حمل",
+     "amount": 600000,
+     "date": "1405/09/07",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "isReversal": true,
+     "reversalOfDocNumber": 14
+    },
+    {
+     "id": 16,
+     "documentNumber": 16,
+     "type": "expense",
+     "title": "سند 16",
+     "amount": 800000,
+     "date": "1405/09/08",
+     "account": "ملت",
+     "category": "لوازم التحریر"
+    },
+    {
+     "id": 17,
+     "documentNumber": 17,
+     "type": "income",
+     "title": "برگشت وجه",
+     "amount": 200000,
+     "date": "1405/09/09",
+     "account": "ملت",
+     "category": "لوازم التحریر",
+     "isRefundReceipt": true,
+     "reversalOfDocNumber": 16
+    },
+    {
+     "id": 18,
+     "documentNumber": 18,
+     "type": "expense",
+     "title": "سند 18",
+     "amount": 3000000,
+     "date": "1405/09/10",
+     "account": "ملت",
+     "category": "خوراک",
+     "method": "check",
+     "check": {
+      "status": "bounced",
+      "dueDate": "1405/10/01",
+      "number": "111"
+     }
+    },
+    {
+     "id": 19,
+     "documentNumber": 19,
+     "type": "expense",
+     "title": "سند 19",
+     "amount": 2000000,
+     "date": "1405/09/11",
+     "account": "ملت",
+     "category": "قبض برق",
+     "method": "check",
+     "check": {
+      "status": "returned",
+      "dueDate": "1405/09/20",
+      "number": "112"
+     },
+     "feeAmount": 10000
+    },
+    {
+     "id": 20,
+     "documentNumber": 20,
+     "type": "expense",
+     "title": "سند 20",
+     "amount": 1700000,
+     "date": "1405/09/12",
+     "account": null,
+     "category": "پرداخت مرکب",
+     "isCompound": true,
+     "feeAmount": 4000,
+     "feeAccount": "کارمزد بانکی",
+     "compoundSources": [
+      {
+       "account": "ملت",
+       "amount": 1704000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "خوراک",
+       "amount": 500000
+      },
+      {
+       "account": "قبض برق",
+       "amount": 700000
+      },
+      {
+       "account": "علی",
+       "amount": 500000
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "documentNumber": 21,
+     "type": "income",
+     "title": "سند 21",
+     "amount": 5000000,
+     "date": "1405/09/13",
+     "account": null,
+     "category": "سند مرکب",
+     "isCompound": true,
+     "compoundSources": [
+      {
+       "account": "فروش",
+       "amount": 4000000
+      },
+      {
+       "account": "سود سپرده",
+       "amount": 1000000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "ملت",
+       "amount": 5000000
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "documentNumber": 22,
+     "type": "transfer",
+     "title": "سند 22",
+     "amount": 10000000,
+     "date": "1405/09/14",
+     "account": "ملت",
+     "destinationAccount": "بانک ملی",
+     "feeAmount": 7000
+    },
+    {
+     "id": 23,
+     "documentNumber": 23,
+     "type": "expense",
+     "title": "سند 23",
+     "amount": 250000,
+     "date": "1405/09/15",
+     "account": "صندوق",
+     "category": null,
+     "destinationAccount": "تاکسی اینترنتی"
+    },
+    {
+     "id": 24,
+     "documentNumber": 24,
+     "type": "income",
+     "title": "سند 24",
+     "amount": 1000000,
+     "date": "1405/09/16",
+     "account": "ملت",
+     "category": "علی"
+    },
+    {
+     "id": 25,
+     "documentNumber": 25,
+     "type": "expense",
+     "title": "اصلاح حقوق",
+     "amount": 130000,
+     "date": "1405/09/16",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 26,
+     "documentNumber": 26,
+     "type": "income",
+     "title": "سند 26",
+     "amount": 950000,
+     "date": "1405/09/17",
+     "account": "بانک ملی",
+     "category": "فروش"
+    },
+    {
+     "id": 27,
+     "documentNumber": 27,
+     "type": "expense",
+     "title": "سند 27",
+     "amount": 60000,
+     "date": "1405/09/17",
+     "account": "صندوق",
+     "category": "کتاب و کلاس زبان"
+    },
+    {
+     "id": 28,
+     "documentNumber": 28,
+     "type": "income",
+     "title": "سند 28",
+     "amount": 150000,
+     "date": "1405/09/18",
+     "account": "ملت",
+     "category": "سود سپرده"
+    },
+    {
+     "id": 29,
+     "documentNumber": 29,
+     "type": "expense",
+     "title": "سند 29",
+     "amount": 90000,
+     "date": "1405/09/30",
+     "account": "صندوق",
+     "category": "خوراک"
+    },
+    {
+     "id": 30,
+     "documentNumber": 30,
+     "type": "expense",
+     "title": "سند 30",
+     "amount": 500000,
+     "date": "1405/10/02",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 31,
+     "documentNumber": 31,
+     "type": "income",
+     "title": "سند 31",
+     "amount": 45000000,
+     "date": "1405/10/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 32,
+     "documentNumber": 32,
+     "type": "expense",
+     "title": "سند 32",
+     "amount": 1000000,
+     "date": "1404/12/20",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 33,
+     "documentNumber": 33,
+     "type": "income",
+     "title": "سند 33",
+     "amount": 30000000,
+     "date": "1404/11/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 34,
+     "documentNumber": 34,
+     "type": "income",
+     "title": "واریز جاری",
+     "amount": 500000,
+     "date": "1405/06/01",
+     "account": "جاری ملت",
+     "category": "فروش"
+    },
+    {
+     "id": 35,
+     "documentNumber": 35,
+     "type": "expense",
+     "title": "برداشت جاری",
+     "amount": 500000,
+     "date": "1405/06/02",
+     "account": "جاری ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 36,
+     "documentNumber": 36,
+     "type": "transfer",
+     "title": "قرض به حسن",
+     "amount": 300000,
+     "date": "1405/06/03",
+     "account": "صندوق",
+     "destinationAccount": "حسن"
+    },
+    {
+     "id": 37,
+     "documentNumber": 37,
+     "type": "transfer",
+     "title": "پس گرفتن از حسن",
+     "amount": 300000,
+     "date": "1405/06/04",
+     "account": "حسن",
+     "destinationAccount": "صندوق"
+    },
+    {
+     "id": 38,
+     "documentNumber": 38,
+     "type": "transfer",
+     "title": "قرض به مریم",
+     "amount": 200000,
+     "date": "1405/06/05",
+     "account": "صندوق",
+     "destinationAccount": "مریم"
+    },
+    {
+     "id": 39,
+     "documentNumber": 39,
+     "type": "transfer",
+     "title": "پس گرفتن از مریم",
+     "amount": 200000,
+     "date": "1405/06/06",
+     "account": "مریم",
+     "destinationAccount": "صندوق"
+    }
+   ],
+   "fiscalYears": [
+    {
+     "id": "fy-1404",
+     "title": "سال مالی 1404",
+     "startDate": "1404/01/01",
+     "endDate": "1404/12/29",
+     "isClosed": true,
+     "status": "closed",
+     "closedBy": "auto",
+     "closingDocNumber": 142,
+     "summary": {
+      "totalIncome": 185000000,
+      "totalExpense": 112000000,
+      "netProfitLoss": 73000000
+     },
+     "archivedTransactions": [
+      {
+       "id": 991
+      },
+      {
+       "id": 992
+      },
+      {
+       "id": 993
+      }
+     ]
+    },
+    {
+     "id": "fy-1403",
+     "title": "سال مالی 1403",
+     "startDate": "1403/01/01",
+     "endDate": "1403/12/30",
+     "isClosed": true,
+     "status": "closed",
+     "closedAt": "1403/12/30 23:59",
+     "closedBy": "manual",
+     "closingDocNumber": 12,
+     "openingDocNumber": 1,
+     "summary": {
+      "totalIncome": 1000000,
+      "totalExpense": 3500000,
+      "netProfitLoss": -2500000,
+      "profitDestinationAccount": "سرمایه اولیه",
+      "permanentAccounts": [
+       {
+        "accountId": 2,
+        "accountName": "بانک ملی",
+        "endingBalance": -2500000,
+        "nature": "credit"
+       }
+      ]
+     },
+     "archivedTransactions": []
+    },
+    {
+     "id": 7,
+     "title": "دوره اصلی",
+     "startDate": "1405/01/01",
+     "endDate": "1405/12/29",
+     "isClosed": false,
+     "status": "active"
+    },
+    {
+     "id": "fy-b",
+     "title": "سال مالی ۱۴۰۶",
+     "startDate": "1406/01/01",
+     "endDate": "1406/12/29",
+     "isClosed": false,
+     "status": "active"
+    }
+   ],
+   "activeId": "fy-1403",
+   "numFormat": null,
+   "list": {
+    "count": "۳ دوره ثبت‌شده",
+    "infoHidden": true,
+    "cards": [
+     {
+      "title": "۱۴۰۶",
+      "badge": "سال مالی",
+      "status": "باز- فعال جاری",
+      "start": "یکشنبه، ۱ فروردین ۱۴۰۶",
+      "end": "یکشنبه، ۲۹ اسفند ۱۴۰۶",
+      "footer": "سود جاری: ۱۵۵،۰۲۳،۰۰۰ ریال",
+      "footerCls": "text-emerald-400/90 font-medium flex items-center gap-1",
+      "open": true,
+      "action": "انتخاب و عملیات"
+     },
+     {
+      "title": "دوره اصلی",
+      "badge": null,
+      "status": "باز- فعال جاری",
+      "start": "شنبه، ۱ فروردین ۱۴۰۵",
+      "end": "شنبه، ۲۹ اسفند ۱۴۰۵",
+      "footer": "سود جاری: ۱۵۵،۰۲۳،۰۰۰ ریال",
+      "footerCls": "text-emerald-400/90 font-medium flex items-center gap-1",
+      "open": true,
+      "action": "انتخاب و عملیات"
+     },
+     {
+      "title": "۱۴۰۳",
+      "badge": "سال مالی",
+      "status": "بسته - غیرفعال",
+      "start": "چهارشنبه، ۱ فروردین ۱۴۰۳",
+      "end": "پنجشنبه، ۳۰ اسفند ۱۴۰۳",
+      "footer": "سود قطعی: ریال",
+      "footerCls": "text-stone-400 flex items-center gap-1",
+      "open": false,
+      "action": "انتخاب و عملیات"
+     }
+    ],
+    "fab": true,
+    "bottom": "باز کردن/بستن اتوماتیک سال های مالی"
+   },
+   "storedAfterOpen": {
+    "fiscal": "[{\"id\":\"fy-1403\",\"title\":\"سال مالی 1403\",\"startDate\":\"1403/01/01\",\"endDate\":\"1403/12/30\",\"isClosed\":true,\"status\":\"closed\",\"closedAt\":\"1403/12/30 23:59\",\"closedBy\":\"manual\",\"closingDocNumber\":12,\"openingDocNumber\":1,\"summary\":{\"totalIncome\":1000000,\"totalExpense\":3500000,\"netProfitLoss\":-2500000,\"profitDestinationAccount\":\"سرمایه اولیه\",\"permanentAccounts\":[{\"accountId\":2,\"accountName\":\"بانک ملی\",\"endingBalance\":-2500000,\"nature\":\"credit\"}]},\"archivedTransactions\":[]},{\"id\":7,\"title\":\"دوره اصلی\",\"startDate\":\"1405/01/01\",\"endDate\":\"1405/12/29\",\"isClosed\":false,\"status\":\"active\"},{\"id\":\"fy-b\",\"title\":\"سال مالی ۱۴۰۶\",\"startDate\":\"1406/01/01\",\"endDate\":\"1406/12/29\",\"isClosed\":false,\"status\":\"active\"}]",
+    "active": "fy-1403"
+   },
+   "searchCrash": null,
+   "newPeriod": {
+    "title": "سال مالی 1",
+    "start": "1/01/01",
+    "end": "1/12/29"
+   },
+   "details": [
+    {
+     "sub": "۱۴۰۶/۰۱/۰۱ تا ۱۴۰۶/۱۲/۲۹ · باز- فعال جاری",
+     "boxes": [
+      [
+       "مجموع درآمدها",
+       "+۲۱۱،۴۷۰،۰۰۰ ریال"
+      ],
+      [
+       "مجموع هزینه‌ها",
+       "-۵۶،۴۴۷،۰۰۰ ریال"
+      ],
+      [
+       "سود خالص دوره",
+       "+۱۵۵،۰۲۳،۰۰۰ ریال",
+       "۳۹ سند مالی"
+      ]
+     ],
+     "actions": [
+      "چک و بازبینی حساب‌ها (تراز آزمایشی)",
+      "بستن اتوماتیک سال مالی",
+      "بستن دستی سال مالی (گام‌به‌گام)"
+     ],
+     "trial": {
+      "temporary": {
+       "": [
+        [
+         "خوراک",
+         "کد:",
+         "·",
+         "هزینه",
+         "۵،۸۹۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "نان و لبنیات",
+         "کد:",
+         "·",
+         "هزینه",
+         "۱،۳۲۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "حمل و نقل",
+         "کد:",
+         "·",
+         "هزینه",
+         "۳۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "اجاره خانه",
+         "کد:",
+         "·",
+         "هزینه",
+         "۴۵،۰۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "پزشکی و دارو",
+         "کد:",
+         "·",
+         "هزینه",
+         "۲،۵۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "کارمزد بانکی",
+         "کد:",
+         "·",
+         "هزینه",
+         "۲۷،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "لوازم التحریر",
+         "کد:",
+         "·",
+         "هزینه",
+         "۶۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "قبض برق",
+         "کد:",
+         "·",
+         "هزینه",
+         "۷۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "حقوق",
+         "کد:",
+         "·",
+         "درآمد",
+         "۲۰۱،۸۷۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "فروش",
+         "کد:",
+         "·",
+         "درآمد",
+         "۸،۴۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "سود سپرده",
+         "کد:",
+         "·",
+         "درآمد",
+         "۱،۱۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "کتاب و کلاس زبان",
+         "کد:",
+         "·",
+         "هزینه",
+         "۶۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ]
+       ]
+      },
+      "permanent": {
+       "": [
+        [
+         "ملت",
+         "·",
+         "بانک",
+         "۱۶۴،۷۱۹،۰۰۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "بانک ملی",
+         "·",
+         "بانک",
+         "۱۳،۹۵۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "جاری ملت",
+         "۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "صندوق",
+         "کد:",
+         "·",
+         "صندوق",
+         "۲،۰۸۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "علی",
+         "کد:",
+         "·",
+         "شخص",
+         "۵۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "وام مسکن",
+         "·",
+         "دارایی / بدهی",
+         "۵۰،۰۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "سرمایه اولیه",
+         "·",
+         "دارایی / بدهی",
+         "۲۰،۰۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "حسن",
+         "·",
+         "شخص",
+         "۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ]
+       ]
+      }
+     },
+     "auto": [
+      "سود (زیان) خالص دوره:",
+      "+۱۵۵،۰۲۳،۰۰۰ ریال",
+      "تعداد حساب‌های موقت صفر شونده:",
+      "۱۲ حساب",
+      "تعداد حساب‌های دائم انتقالی:",
+      "۸ حساب",
+      "عنوان دوره مالی جدید:",
+      "سال مالی 1406"
+     ],
+     "autoIntro": "با تایید این مرحله، عملیات بستن اتوماتیک دوره مالی دوره اصلی به شرح زیر انجام می‌شود:"
+    },
+    {
+     "sub": "۱۴۰۵/۰۱/۰۱ تا ۱۴۰۵/۱۲/۲۹ · باز- فعال جاری",
+     "boxes": [
+      [
+       "مجموع درآمدها",
+       "+۲۱۱،۴۷۰،۰۰۰ ریال"
+      ],
+      [
+       "مجموع هزینه‌ها",
+       "-۵۶،۴۴۷،۰۰۰ ریال"
+      ],
+      [
+       "سود خالص دوره",
+       "+۱۵۵،۰۲۳،۰۰۰ ریال",
+       "۳۹ سند مالی"
+      ]
+     ],
+     "actions": [
+      "چک و بازبینی حساب‌ها (تراز آزمایشی)",
+      "بستن اتوماتیک سال مالی",
+      "بستن دستی سال مالی (گام‌به‌گام)"
+     ]
+    },
+    {
+     "sub": "۱۴۰۳/۰۱/۰۱ تا ۱۴۰۳/۱۲/۳۰ · بسته - غیرفعال",
+     "boxes": [
+      [
+       "درآمد قطعی سال",
+       "+۱،۰۰۰،۰۰۰ ریال"
+      ],
+      [
+       "هزینه قطعی سال",
+       "-۳،۵۰۰،۰۰۰ ریال"
+      ],
+      [
+       "سود قطعی انتقال‌یافته",
+       "+ ریال",
+       "تاریخ بسته شدن:",
+       "۱۴۰۳/۱۲/۳۰ ۲۳:۵۹"
+      ]
+     ],
+     "actions": [
+      "مشاهده تراز و سند اختتامیه",
+      "مشاهده اسناد و تراکنش‌های این سال",
+      "بازگشایی مجدد سال مالی"
+     ],
+     "closing": {
+      "box": [
+       "سند اختتامیه:",
+       "شماره ۱۲",
+       "سود منتقل شده به:",
+       "سرمایه اولیه",
+       "سند افتتاحیه دوره بعد:",
+       "شماره ۱"
+      ],
+      "rows": [
+       [
+        "بانک ملی",
+        "ریال"
+       ]
+      ],
+      "head": "تراز اختتامیه و اسناد انتقال دوره سال مالی 1403"
+     },
+     "archive": {
+      "": []
+     }
+    }
+   ]
+  },
+  "invalidAmount": {
+   "today": "1405/09/22",
+   "accounts": [
+    {
+     "id": 1,
+     "name": "ملت",
+     "group": "bank",
+     "code": "101",
+     "parentId": null,
+     "active": true,
+     "initialBalance": 20000000
+    },
+    {
+     "id": 2,
+     "name": "بانک ملی",
+     "group": "bank",
+     "code": "102",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 4,
+     "name": "جاری ملت",
+     "group": "bank",
+     "code": "1011",
+     "parentId": 1,
+     "active": true
+    },
+    {
+     "id": 3,
+     "name": "صندوق",
+     "group": "cash",
+     "active": true
+    },
+    {
+     "id": 10,
+     "name": "خوراک",
+     "group": "expense",
+     "active": true,
+     "parentId": null,
+     "picture": "🍔"
+    },
+    {
+     "id": 11,
+     "name": "نان و لبنیات",
+     "group": "expense",
+     "active": true,
+     "parentId": 10
+    },
+    {
+     "id": 12,
+     "name": "حمل و نقل",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 13,
+     "name": "اجاره خانه",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 14,
+     "name": "پزشکی و دارو",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 15,
+     "name": "کارمزد بانکی",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 16,
+     "name": "لوازم التحریر",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 17,
+     "name": "قبض برق",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 20,
+     "name": "حقوق",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 21,
+     "name": "فروش",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 22,
+     "name": "سود سپرده",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 30,
+     "name": "علی",
+     "group": "person",
+     "active": true
+    },
+    {
+     "id": 31,
+     "group": "asset",
+     "code": "106",
+     "name": "اسناد دریافتنی",
+     "picture": "📄",
+     "parentId": null,
+     "active": true,
+     "pinned": false,
+     "system": true
+    },
+    {
+     "id": 32,
+     "group": "liability",
+     "code": "206",
+     "name": "اسناد پرداختنی",
+     "picture": "🧾",
+     "parentId": null,
+     "active": true,
+     "pinned": false,
+     "system": true
+    },
+    {
+     "id": 40,
+     "name": "وام مسکن",
+     "group": "liability",
+     "code": "207",
+     "parentId": null,
+     "active": true,
+     "initialBalance": -50000000
+    },
+    {
+     "id": 41,
+     "name": "سود (زیان) انباشته",
+     "group": "equity",
+     "code": "301",
+     "parentId": null,
+     "active": true,
+     "initialBalance": 0
+    },
+    {
+     "id": 42,
+     "name": "سرمایه اولیه",
+     "group": "equity",
+     "code": "302",
+     "parentId": null,
+     "active": true,
+     "initialBalance": -20000000
+    },
+    {
+     "id": 43,
+     "name": "کتاب و کلاس زبان",
+     "group": "expense",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 44,
+     "name": "تاکسی اینترنتی",
+     "group": "expense",
+     "code": "512",
+     "parentId": 12,
+     "active": true
+    },
+    {
+     "id": 45,
+     "name": "سرگرمی قدیمی",
+     "group": "expense",
+     "code": "599",
+     "parentId": null,
+     "active": false,
+     "initialBalance": 700000
+    },
+    {
+     "id": 46,
+     "name": "رضا",
+     "group": "person",
+     "code": "303"
+    },
+    {
+     "id": 47,
+     "name": "مریم",
+     "group": "person",
+     "code": "304",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 48,
+     "name": "حسن",
+     "group": "person",
+     "code": "305",
+     "active": true
+    }
+   ],
+   "transactions": [
+    {
+     "id": 1,
+     "documentNumber": 1,
+     "type": "income",
+     "title": "سند 1",
+     "amount": 40000000,
+     "date": "1405/07/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 2,
+     "documentNumber": 2,
+     "type": "expense",
+     "title": "سند 2",
+     "amount": 1200000,
+     "date": "1405/07/05",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 3,
+     "documentNumber": 3,
+     "type": "expense",
+     "title": "سند 3",
+     "amount": 15000000,
+     "date": "1405/07/10",
+     "account": "ملت",
+     "category": "اجاره خانه",
+     "feeAmount": 5000
+    },
+    {
+     "id": 4,
+     "documentNumber": 4,
+     "type": "income",
+     "title": "سند 4",
+     "amount": 42000000,
+     "date": "1405/08/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 5,
+     "documentNumber": 5,
+     "type": "expense",
+     "title": "سند 5",
+     "amount": 900000,
+     "date": "1405/08/03",
+     "account": "صندوق",
+     "category": "نان و لبنیات"
+    },
+    {
+     "id": 6,
+     "documentNumber": 6,
+     "type": "expense",
+     "title": "سند 6",
+     "amount": 15000000,
+     "date": "1405/08/10",
+     "account": "ملت",
+     "category": "اجاره خانه"
+    },
+    {
+     "id": 7,
+     "documentNumber": 7,
+     "type": "expense",
+     "title": "سند 7",
+     "amount": 350000,
+     "date": "1405/08/20",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "feeAmount": 2000
+    },
+    {
+     "id": 8,
+     "documentNumber": 8,
+     "type": "income",
+     "title": "سند 8",
+     "amount": 3000000,
+     "date": "1405/08/25",
+     "account": "بانک ملی",
+     "category": "فروش"
+    },
+    {
+     "id": 9,
+     "documentNumber": 9,
+     "type": "income",
+     "title": "سند 9",
+     "amount": 45000000,
+     "date": "1405/09/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 10,
+     "documentNumber": 10,
+     "type": "expense",
+     "title": "سند 10",
+     "amount": 15000000,
+     "date": "1405/09/02",
+     "account": "ملت",
+     "category": "اجاره خانه",
+     "feeAmount": 3000
+    },
+    {
+     "id": 11,
+     "documentNumber": 11,
+     "type": "expense",
+     "title": "سند 11",
+     "amount": 780000,
+     "date": "1405/09/03",
+     "account": "صندوق",
+     "category": "خوراک"
+    },
+    {
+     "id": 12,
+     "documentNumber": 12,
+     "type": "expense",
+     "title": "سند 12",
+     "amount": 420000,
+     "date": "1405/09/03",
+     "account": "ملت",
+     "category": "نان و لبنیات"
+    },
+    {
+     "id": 13,
+     "documentNumber": 13,
+     "type": "expense",
+     "title": "سند 13",
+     "amount": 2500000,
+     "date": "1405/09/05",
+     "account": "ملت",
+     "category": "پزشکی و دارو"
+    },
+    {
+     "id": 14,
+     "documentNumber": 14,
+     "type": "expense",
+     "title": "سند 14",
+     "amount": 600000,
+     "date": "1405/09/06",
+     "account": "ملت",
+     "category": "حمل و نقل"
+    },
+    {
+     "id": 15,
+     "documentNumber": 15,
+     "type": "income",
+     "title": "برگشت حمل",
+     "amount": 600000,
+     "date": "1405/09/07",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "isReversal": true,
+     "reversalOfDocNumber": 14
+    },
+    {
+     "id": 16,
+     "documentNumber": 16,
+     "type": "expense",
+     "title": "سند 16",
+     "amount": 800000,
+     "date": "1405/09/08",
+     "account": "ملت",
+     "category": "لوازم التحریر"
+    },
+    {
+     "id": 17,
+     "documentNumber": 17,
+     "type": "income",
+     "title": "برگشت وجه",
+     "amount": 200000,
+     "date": "1405/09/09",
+     "account": "ملت",
+     "category": "لوازم التحریر",
+     "isRefundReceipt": true,
+     "reversalOfDocNumber": 16
+    },
+    {
+     "id": 18,
+     "documentNumber": 18,
+     "type": "expense",
+     "title": "سند 18",
+     "amount": 3000000,
+     "date": "1405/09/10",
+     "account": "ملت",
+     "category": "خوراک",
+     "method": "check",
+     "check": {
+      "status": "bounced",
+      "dueDate": "1405/10/01",
+      "number": "111"
+     }
+    },
+    {
+     "id": 19,
+     "documentNumber": 19,
+     "type": "expense",
+     "title": "سند 19",
+     "amount": 2000000,
+     "date": "1405/09/11",
+     "account": "ملت",
+     "category": "قبض برق",
+     "method": "check",
+     "check": {
+      "status": "returned",
+      "dueDate": "1405/09/20",
+      "number": "112"
+     },
+     "feeAmount": 10000
+    },
+    {
+     "id": 20,
+     "documentNumber": 20,
+     "type": "expense",
+     "title": "سند 20",
+     "amount": 1700000,
+     "date": "1405/09/12",
+     "account": null,
+     "category": "پرداخت مرکب",
+     "isCompound": true,
+     "feeAmount": 4000,
+     "feeAccount": "کارمزد بانکی",
+     "compoundSources": [
+      {
+       "account": "ملت",
+       "amount": 1704000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "خوراک",
+       "amount": 500000
+      },
+      {
+       "account": "قبض برق",
+       "amount": 700000
+      },
+      {
+       "account": "علی",
+       "amount": 500000
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "documentNumber": 21,
+     "type": "income",
+     "title": "سند 21",
+     "amount": 5000000,
+     "date": "1405/09/13",
+     "account": null,
+     "category": "سند مرکب",
+     "isCompound": true,
+     "compoundSources": [
+      {
+       "account": "فروش",
+       "amount": 4000000
+      },
+      {
+       "account": "سود سپرده",
+       "amount": 1000000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "ملت",
+       "amount": 5000000
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "documentNumber": 22,
+     "type": "transfer",
+     "title": "سند 22",
+     "amount": 10000000,
+     "date": "1405/09/14",
+     "account": "ملت",
+     "destinationAccount": "بانک ملی",
+     "feeAmount": 7000
+    },
+    {
+     "id": 23,
+     "documentNumber": 23,
+     "type": "expense",
+     "title": "سند 23",
+     "amount": 250000,
+     "date": "1405/09/15",
+     "account": "صندوق",
+     "category": null,
+     "destinationAccount": "تاکسی اینترنتی"
+    },
+    {
+     "id": 24,
+     "documentNumber": 24,
+     "type": "income",
+     "title": "سند 24",
+     "amount": 1000000,
+     "date": "1405/09/16",
+     "account": "ملت",
+     "category": "علی"
+    },
+    {
+     "id": 25,
+     "documentNumber": 25,
+     "type": "expense",
+     "title": "اصلاح حقوق",
+     "amount": 130000,
+     "date": "1405/09/16",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 26,
+     "documentNumber": 26,
+     "type": "income",
+     "title": "سند 26",
+     "amount": 950000,
+     "date": "1405/09/17",
+     "account": "بانک ملی",
+     "category": "فروش"
+    },
+    {
+     "id": 27,
+     "documentNumber": 27,
+     "type": "expense",
+     "title": "سند 27",
+     "amount": 60000,
+     "date": "1405/09/17",
+     "account": "صندوق",
+     "category": "کتاب و کلاس زبان"
+    },
+    {
+     "id": 28,
+     "documentNumber": 28,
+     "type": "income",
+     "title": "سند 28",
+     "amount": 150000,
+     "date": "1405/09/18",
+     "account": "ملت",
+     "category": "سود سپرده"
+    },
+    {
+     "id": 29,
+     "documentNumber": 29,
+     "type": "expense",
+     "title": "سند 29",
+     "amount": 90000,
+     "date": "1405/09/30",
+     "account": "صندوق",
+     "category": "خوراک"
+    },
+    {
+     "id": 30,
+     "documentNumber": 30,
+     "type": "expense",
+     "title": "سند 30",
+     "amount": 500000,
+     "date": "1405/10/02",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 31,
+     "documentNumber": 31,
+     "type": "income",
+     "title": "سند 31",
+     "amount": 45000000,
+     "date": "1405/10/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 32,
+     "documentNumber": 32,
+     "type": "expense",
+     "title": "سند 32",
+     "amount": 1000000,
+     "date": "1404/12/20",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 33,
+     "documentNumber": 33,
+     "type": "income",
+     "title": "سند 33",
+     "amount": 30000000,
+     "date": "1404/11/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 34,
+     "documentNumber": 34,
+     "type": "income",
+     "title": "واریز جاری",
+     "amount": 500000,
+     "date": "1405/06/01",
+     "account": "جاری ملت",
+     "category": "فروش"
+    },
+    {
+     "id": 35,
+     "documentNumber": 35,
+     "type": "expense",
+     "title": "برداشت جاری",
+     "amount": 500000,
+     "date": "1405/06/02",
+     "account": "جاری ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 36,
+     "documentNumber": 36,
+     "type": "transfer",
+     "title": "قرض به حسن",
+     "amount": 300000,
+     "date": "1405/06/03",
+     "account": "صندوق",
+     "destinationAccount": "حسن"
+    },
+    {
+     "id": 37,
+     "documentNumber": 37,
+     "type": "transfer",
+     "title": "پس گرفتن از حسن",
+     "amount": 300000,
+     "date": "1405/06/04",
+     "account": "حسن",
+     "destinationAccount": "صندوق"
+    },
+    {
+     "id": 38,
+     "documentNumber": 38,
+     "type": "transfer",
+     "title": "قرض به مریم",
+     "amount": 200000,
+     "date": "1405/06/05",
+     "account": "صندوق",
+     "destinationAccount": "مریم"
+    },
+    {
+     "id": 39,
+     "documentNumber": 39,
+     "type": "transfer",
+     "title": "پس گرفتن از مریم",
+     "amount": 200000,
+     "date": "1405/06/06",
+     "account": "مریم",
+     "destinationAccount": "صندوق"
+    },
+    {
+     "id": 60,
+     "documentNumber": 60,
+     "type": "expense",
+     "title": "مبلغ خراب",
+     "amount": "abc",
+     "date": "1405/09/19",
+     "account": "صندوق",
+     "category": "خوراک"
+    }
+   ],
+   "fiscalYears": [
+    {
+     "id": "fy-1405",
+     "title": "سال مالی 1405",
+     "startDate": "1405/01/01",
+     "endDate": "1405/12/29",
+     "isClosed": false,
+     "status": "active",
+     "previousFiscalYearId": "fy-1404"
+    }
+   ],
+   "activeId": null,
+   "numFormat": null,
+   "list": {
+    "count": "۱ دوره ثبت‌شده",
+    "infoHidden": true,
+    "cards": [
+     {
+      "title": "۱۴۰۵",
+      "badge": "سال مالی",
+      "status": "باز- فعال جاری",
+      "start": "شنبه، ۱ فروردین ۱۴۰۵",
+      "end": "شنبه، ۲۹ اسفند ۱۴۰۵",
+      "footer": "سود جاری: ۱۶۰،۹۱۳،۰۰۰ ریال",
+      "footerCls": "text-emerald-400/90 font-medium flex items-center gap-1",
+      "open": true,
+      "action": "انتخاب و عملیات"
+     }
+    ],
+    "fab": true,
+    "bottom": "باز کردن/بستن اتوماتیک سال های مالی"
+   },
+   "storedAfterOpen": {
+    "fiscal": "[{\"id\":\"fy-1405\",\"title\":\"سال مالی 1405\",\"startDate\":\"1405/01/01\",\"endDate\":\"1405/12/29\",\"isClosed\":false,\"status\":\"active\",\"previousFiscalYearId\":\"fy-1404\"}]",
+    "active": null
+   },
+   "searchCrash": null,
+   "newPeriod": {
+    "title": "سال مالی 1406",
+    "start": "1406/01/01",
+    "end": "1406/12/29"
+   },
+   "details": [
+    {
+     "sub": "۱۴۰۵/۰۱/۰۱ تا ۱۴۰۵/۱۲/۲۹ · باز- فعال جاری",
+     "boxes": [
+      [
+       "مجموع درآمدها",
+       "+۲۱۱،۴۷۰،۰۰۰ ریال"
+      ],
+      [
+       "مجموع هزینه‌ها",
+       "-۵۰،۵۵۷،۰۰۰ ریال"
+      ],
+      [
+       "سود خالص دوره",
+       "+۱۶۰،۹۱۳،۰۰۰ ریال",
+       "۴۰ سند مالی"
+      ]
+     ],
+     "actions": [
+      "چک و بازبینی حساب‌ها (تراز آزمایشی)",
+      "بستن اتوماتیک سال مالی",
+      "بستن دستی سال مالی (گام‌به‌گام)"
+     ],
+     "trial": {
+      "temporary": {
+       "": [
+        [
+         "نان و لبنیات",
+         "کد:",
+         "·",
+         "هزینه",
+         "۱،۳۲۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "حمل و نقل",
+         "کد:",
+         "·",
+         "هزینه",
+         "۳۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "اجاره خانه",
+         "کد:",
+         "·",
+         "هزینه",
+         "۴۵،۰۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "پزشکی و دارو",
+         "کد:",
+         "·",
+         "هزینه",
+         "۲،۵۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "کارمزد بانکی",
+         "کد:",
+         "·",
+         "هزینه",
+         "۲۷،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "لوازم التحریر",
+         "کد:",
+         "·",
+         "هزینه",
+         "۶۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "قبض برق",
+         "کد:",
+         "·",
+         "هزینه",
+         "۷۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "حقوق",
+         "کد:",
+         "·",
+         "درآمد",
+         "۲۰۱،۸۷۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "فروش",
+         "کد:",
+         "·",
+         "درآمد",
+         "۸،۴۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "سود سپرده",
+         "کد:",
+         "·",
+         "درآمد",
+         "۱،۱۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "کتاب و کلاس زبان",
+         "کد:",
+         "·",
+         "هزینه",
+         "۶۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ]
+       ]
+      },
+      "permanent": {
+       "": [
+        [
+         "ملت",
+         "·",
+         "بانک",
+         "۱۶۴،۷۱۹،۰۰۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "بانک ملی",
+         "·",
+         "بانک",
+         "۱۳،۹۵۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "جاری ملت",
+         "۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "صندوق",
+         "کد:",
+         "·",
+         "صندوق",
+         "ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "علی",
+         "کد:",
+         "·",
+         "شخص",
+         "۵۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "وام مسکن",
+         "·",
+         "دارایی / بدهی",
+         "۵۰،۰۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "سرمایه اولیه",
+         "·",
+         "دارایی / بدهی",
+         "۲۰،۰۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "حسن",
+         "·",
+         "شخص",
+         "۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ]
+       ]
+      }
+     },
+     "auto": [
+      "سود (زیان) خالص دوره:",
+      "+۱۶۰،۹۱۳،۰۰۰ ریال",
+      "تعداد حساب‌های موقت صفر شونده:",
+      "۱۱ حساب",
+      "تعداد حساب‌های دائم انتقالی:",
+      "۸ حساب",
+      "عنوان دوره مالی جدید:",
+      "سال مالی 1406"
+     ],
+     "autoIntro": "با تایید این مرحله، عملیات بستن اتوماتیک دوره مالی سال مالی 1405 به شرح زیر انجام می‌شود:"
+    }
+   ]
+  },
+  "codes": {
+   "today": "1405/09/22",
+   "accounts": [
+    {
+     "id": 1,
+     "name": "ملت",
+     "group": "bank",
+     "code": "101",
+     "parentId": null,
+     "active": true,
+     "initialBalance": 20000000
+    },
+    {
+     "id": 2,
+     "name": "بانک ملی",
+     "group": "bank",
+     "code": "102",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 4,
+     "name": "جاری ملت",
+     "group": "bank",
+     "code": "1011",
+     "parentId": 1,
+     "active": true
+    },
+    {
+     "id": 3,
+     "name": "صندوق",
+     "group": "cash",
+     "active": true,
+     "code": "603"
+    },
+    {
+     "id": 10,
+     "name": "خوراک",
+     "group": "expense",
+     "active": true,
+     "parentId": null,
+     "picture": "🍔",
+     "code": "604"
+    },
+    {
+     "id": 11,
+     "name": "نان و لبنیات",
+     "group": "expense",
+     "active": true,
+     "parentId": 10,
+     "code": "605"
+    },
+    {
+     "id": 12,
+     "name": "حمل و نقل",
+     "group": "expense",
+     "active": true,
+     "parentId": null,
+     "code": "606"
+    },
+    {
+     "id": 13,
+     "name": "اجاره خانه",
+     "group": "expense",
+     "active": true,
+     "parentId": null,
+     "code": "607"
+    },
+    {
+     "id": 14,
+     "name": "پزشکی و دارو",
+     "group": "expense",
+     "active": true,
+     "parentId": null,
+     "code": "608"
+    },
+    {
+     "id": 15,
+     "name": "کارمزد بانکی",
+     "group": "expense",
+     "active": true,
+     "parentId": null,
+     "code": "609"
+    },
+    {
+     "id": 16,
+     "name": "لوازم التحریر",
+     "group": "expense",
+     "active": true,
+     "parentId": null,
+     "code": "610"
+    },
+    {
+     "id": 17,
+     "name": "قبض برق",
+     "group": "expense",
+     "active": true,
+     "parentId": null,
+     "code": "611"
+    },
+    {
+     "id": 20,
+     "name": "حقوق",
+     "group": "income",
+     "active": true,
+     "parentId": null,
+     "code": "612"
+    },
+    {
+     "id": 21,
+     "name": "فروش",
+     "group": "income",
+     "active": true,
+     "parentId": null,
+     "code": "613"
+    },
+    {
+     "id": 22,
+     "name": "سود سپرده",
+     "group": "income",
+     "active": true,
+     "parentId": null,
+     "code": "614"
+    },
+    {
+     "id": 30,
+     "name": "علی",
+     "group": "person",
+     "active": true,
+     "code": "615"
+    },
+    {
+     "id": 31,
+     "group": "asset",
+     "code": "106",
+     "name": "اسناد دریافتنی",
+     "picture": "📄",
+     "parentId": null,
+     "active": true,
+     "pinned": false,
+     "system": true
+    },
+    {
+     "id": 32,
+     "group": "liability",
+     "code": "206",
+     "name": "اسناد پرداختنی",
+     "picture": "🧾",
+     "parentId": null,
+     "active": true,
+     "pinned": false,
+     "system": true
+    },
+    {
+     "id": 40,
+     "name": "وام مسکن",
+     "group": "liability",
+     "code": "207",
+     "parentId": null,
+     "active": true,
+     "initialBalance": -50000000
+    },
+    {
+     "id": 41,
+     "name": "سود (زیان) انباشته",
+     "group": "equity",
+     "code": "301",
+     "parentId": null,
+     "active": true,
+     "initialBalance": 0
+    },
+    {
+     "id": 42,
+     "name": "سرمایه اولیه",
+     "group": "equity",
+     "code": "302",
+     "parentId": null,
+     "active": true,
+     "initialBalance": -20000000
+    },
+    {
+     "id": 43,
+     "name": "کتاب و کلاس زبان",
+     "group": "expense",
+     "parentId": null,
+     "active": true,
+     "code": "621"
+    },
+    {
+     "id": 44,
+     "name": "تاکسی اینترنتی",
+     "group": "expense",
+     "code": "512",
+     "parentId": 12,
+     "active": true
+    },
+    {
+     "id": 45,
+     "name": "سرگرمی قدیمی",
+     "group": "expense",
+     "code": "599",
+     "parentId": null,
+     "active": false,
+     "initialBalance": 700000
+    },
+    {
+     "id": 46,
+     "name": "رضا",
+     "group": "person",
+     "code": "303"
+    },
+    {
+     "id": 47,
+     "name": "مریم",
+     "group": "person",
+     "code": "304",
+     "parentId": null,
+     "active": true
+    },
+    {
+     "id": 48,
+     "name": "حسن",
+     "group": "person",
+     "code": "305",
+     "active": true
+    }
+   ],
+   "transactions": [
+    {
+     "id": 1,
+     "documentNumber": 1,
+     "type": "income",
+     "title": "سند 1",
+     "amount": 40000000,
+     "date": "1405/07/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 2,
+     "documentNumber": 2,
+     "type": "expense",
+     "title": "سند 2",
+     "amount": 1200000,
+     "date": "1405/07/05",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 3,
+     "documentNumber": 3,
+     "type": "expense",
+     "title": "سند 3",
+     "amount": 15000000,
+     "date": "1405/07/10",
+     "account": "ملت",
+     "category": "اجاره خانه",
+     "feeAmount": 5000
+    },
+    {
+     "id": 4,
+     "documentNumber": 4,
+     "type": "income",
+     "title": "سند 4",
+     "amount": 42000000,
+     "date": "1405/08/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 5,
+     "documentNumber": 5,
+     "type": "expense",
+     "title": "سند 5",
+     "amount": 900000,
+     "date": "1405/08/03",
+     "account": "صندوق",
+     "category": "نان و لبنیات"
+    },
+    {
+     "id": 6,
+     "documentNumber": 6,
+     "type": "expense",
+     "title": "سند 6",
+     "amount": 15000000,
+     "date": "1405/08/10",
+     "account": "ملت",
+     "category": "اجاره خانه"
+    },
+    {
+     "id": 7,
+     "documentNumber": 7,
+     "type": "expense",
+     "title": "سند 7",
+     "amount": 350000,
+     "date": "1405/08/20",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "feeAmount": 2000
+    },
+    {
+     "id": 8,
+     "documentNumber": 8,
+     "type": "income",
+     "title": "سند 8",
+     "amount": 3000000,
+     "date": "1405/08/25",
+     "account": "بانک ملی",
+     "category": "فروش"
+    },
+    {
+     "id": 9,
+     "documentNumber": 9,
+     "type": "income",
+     "title": "سند 9",
+     "amount": 45000000,
+     "date": "1405/09/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 10,
+     "documentNumber": 10,
+     "type": "expense",
+     "title": "سند 10",
+     "amount": 15000000,
+     "date": "1405/09/02",
+     "account": "ملت",
+     "category": "اجاره خانه",
+     "feeAmount": 3000
+    },
+    {
+     "id": 11,
+     "documentNumber": 11,
+     "type": "expense",
+     "title": "سند 11",
+     "amount": 780000,
+     "date": "1405/09/03",
+     "account": "صندوق",
+     "category": "خوراک"
+    },
+    {
+     "id": 12,
+     "documentNumber": 12,
+     "type": "expense",
+     "title": "سند 12",
+     "amount": 420000,
+     "date": "1405/09/03",
+     "account": "ملت",
+     "category": "نان و لبنیات"
+    },
+    {
+     "id": 13,
+     "documentNumber": 13,
+     "type": "expense",
+     "title": "سند 13",
+     "amount": 2500000,
+     "date": "1405/09/05",
+     "account": "ملت",
+     "category": "پزشکی و دارو"
+    },
+    {
+     "id": 14,
+     "documentNumber": 14,
+     "type": "expense",
+     "title": "سند 14",
+     "amount": 600000,
+     "date": "1405/09/06",
+     "account": "ملت",
+     "category": "حمل و نقل"
+    },
+    {
+     "id": 15,
+     "documentNumber": 15,
+     "type": "income",
+     "title": "برگشت حمل",
+     "amount": 600000,
+     "date": "1405/09/07",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "isReversal": true,
+     "reversalOfDocNumber": 14
+    },
+    {
+     "id": 16,
+     "documentNumber": 16,
+     "type": "expense",
+     "title": "سند 16",
+     "amount": 800000,
+     "date": "1405/09/08",
+     "account": "ملت",
+     "category": "لوازم التحریر"
+    },
+    {
+     "id": 17,
+     "documentNumber": 17,
+     "type": "income",
+     "title": "برگشت وجه",
+     "amount": 200000,
+     "date": "1405/09/09",
+     "account": "ملت",
+     "category": "لوازم التحریر",
+     "isRefundReceipt": true,
+     "reversalOfDocNumber": 16
+    },
+    {
+     "id": 18,
+     "documentNumber": 18,
+     "type": "expense",
+     "title": "سند 18",
+     "amount": 3000000,
+     "date": "1405/09/10",
+     "account": "ملت",
+     "category": "خوراک",
+     "method": "check",
+     "check": {
+      "status": "bounced",
+      "dueDate": "1405/10/01",
+      "number": "111"
+     }
+    },
+    {
+     "id": 19,
+     "documentNumber": 19,
+     "type": "expense",
+     "title": "سند 19",
+     "amount": 2000000,
+     "date": "1405/09/11",
+     "account": "ملت",
+     "category": "قبض برق",
+     "method": "check",
+     "check": {
+      "status": "returned",
+      "dueDate": "1405/09/20",
+      "number": "112"
+     },
+     "feeAmount": 10000
+    },
+    {
+     "id": 20,
+     "documentNumber": 20,
+     "type": "expense",
+     "title": "سند 20",
+     "amount": 1700000,
+     "date": "1405/09/12",
+     "account": null,
+     "category": "پرداخت مرکب",
+     "isCompound": true,
+     "feeAmount": 4000,
+     "feeAccount": "کارمزد بانکی",
+     "compoundSources": [
+      {
+       "account": "ملت",
+       "amount": 1704000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "خوراک",
+       "amount": 500000
+      },
+      {
+       "account": "قبض برق",
+       "amount": 700000
+      },
+      {
+       "account": "علی",
+       "amount": 500000
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "documentNumber": 21,
+     "type": "income",
+     "title": "سند 21",
+     "amount": 5000000,
+     "date": "1405/09/13",
+     "account": null,
+     "category": "سند مرکب",
+     "isCompound": true,
+     "compoundSources": [
+      {
+       "account": "فروش",
+       "amount": 4000000
+      },
+      {
+       "account": "سود سپرده",
+       "amount": 1000000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "ملت",
+       "amount": 5000000
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "documentNumber": 22,
+     "type": "transfer",
+     "title": "سند 22",
+     "amount": 10000000,
+     "date": "1405/09/14",
+     "account": "ملت",
+     "destinationAccount": "بانک ملی",
+     "feeAmount": 7000
+    },
+    {
+     "id": 23,
+     "documentNumber": 23,
+     "type": "expense",
+     "title": "سند 23",
+     "amount": 250000,
+     "date": "1405/09/15",
+     "account": "صندوق",
+     "category": null,
+     "destinationAccount": "تاکسی اینترنتی"
+    },
+    {
+     "id": 24,
+     "documentNumber": 24,
+     "type": "income",
+     "title": "سند 24",
+     "amount": 1000000,
+     "date": "1405/09/16",
+     "account": "ملت",
+     "category": "علی"
+    },
+    {
+     "id": 25,
+     "documentNumber": 25,
+     "type": "expense",
+     "title": "اصلاح حقوق",
+     "amount": 130000,
+     "date": "1405/09/16",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 26,
+     "documentNumber": 26,
+     "type": "income",
+     "title": "سند 26",
+     "amount": 950000,
+     "date": "1405/09/17",
+     "account": "بانک ملی",
+     "category": "فروش"
+    },
+    {
+     "id": 27,
+     "documentNumber": 27,
+     "type": "expense",
+     "title": "سند 27",
+     "amount": 60000,
+     "date": "1405/09/17",
+     "account": "صندوق",
+     "category": "کتاب و کلاس زبان"
+    },
+    {
+     "id": 28,
+     "documentNumber": 28,
+     "type": "income",
+     "title": "سند 28",
+     "amount": 150000,
+     "date": "1405/09/18",
+     "account": "ملت",
+     "category": "سود سپرده"
+    },
+    {
+     "id": 29,
+     "documentNumber": 29,
+     "type": "expense",
+     "title": "سند 29",
+     "amount": 90000,
+     "date": "1405/09/30",
+     "account": "صندوق",
+     "category": "خوراک"
+    },
+    {
+     "id": 30,
+     "documentNumber": 30,
+     "type": "expense",
+     "title": "سند 30",
+     "amount": 500000,
+     "date": "1405/10/02",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 31,
+     "documentNumber": 31,
+     "type": "income",
+     "title": "سند 31",
+     "amount": 45000000,
+     "date": "1405/10/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 32,
+     "documentNumber": 32,
+     "type": "expense",
+     "title": "سند 32",
+     "amount": 1000000,
+     "date": "1404/12/20",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 33,
+     "documentNumber": 33,
+     "type": "income",
+     "title": "سند 33",
+     "amount": 30000000,
+     "date": "1404/11/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 34,
+     "documentNumber": 34,
+     "type": "income",
+     "title": "واریز جاری",
+     "amount": 500000,
+     "date": "1405/06/01",
+     "account": "جاری ملت",
+     "category": "فروش"
+    },
+    {
+     "id": 35,
+     "documentNumber": 35,
+     "type": "expense",
+     "title": "برداشت جاری",
+     "amount": 500000,
+     "date": "1405/06/02",
+     "account": "جاری ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 36,
+     "documentNumber": 36,
+     "type": "transfer",
+     "title": "قرض به حسن",
+     "amount": 300000,
+     "date": "1405/06/03",
+     "account": "صندوق",
+     "destinationAccount": "حسن"
+    },
+    {
+     "id": 37,
+     "documentNumber": 37,
+     "type": "transfer",
+     "title": "پس گرفتن از حسن",
+     "amount": 300000,
+     "date": "1405/06/04",
+     "account": "حسن",
+     "destinationAccount": "صندوق"
+    },
+    {
+     "id": 38,
+     "documentNumber": 38,
+     "type": "transfer",
+     "title": "قرض به مریم",
+     "amount": 200000,
+     "date": "1405/06/05",
+     "account": "صندوق",
+     "destinationAccount": "مریم"
+    },
+    {
+     "id": 39,
+     "documentNumber": 39,
+     "type": "transfer",
+     "title": "پس گرفتن از مریم",
+     "amount": 200000,
+     "date": "1405/06/06",
+     "account": "مریم",
+     "destinationAccount": "صندوق"
+    }
+   ],
+   "fiscalYears": [
+    {
+     "id": "fy-1405",
+     "title": "سال مالی 1405",
+     "startDate": "1405/01/01",
+     "endDate": "1405/12/29",
+     "isClosed": false,
+     "status": "active",
+     "previousFiscalYearId": "fy-1404"
+    }
+   ],
+   "activeId": null,
+   "numFormat": null,
+   "list": {
+    "count": "۱ دوره ثبت‌شده",
+    "infoHidden": true,
+    "cards": [
+     {
+      "title": "۱۴۰۵",
+      "badge": "سال مالی",
+      "status": "باز- فعال جاری",
+      "start": "شنبه، ۱ فروردین ۱۴۰۵",
+      "end": "شنبه، ۲۹ اسفند ۱۴۰۵",
+      "footer": "سود جاری: ۱۵۵،۰۲۳،۰۰۰ ریال",
+      "footerCls": "text-emerald-400/90 font-medium flex items-center gap-1",
+      "open": true,
+      "action": "انتخاب و عملیات"
+     }
+    ],
+    "fab": true,
+    "bottom": "باز کردن/بستن اتوماتیک سال های مالی"
+   },
+   "storedAfterOpen": {
+    "fiscal": "[{\"id\":\"fy-1405\",\"title\":\"سال مالی 1405\",\"startDate\":\"1405/01/01\",\"endDate\":\"1405/12/29\",\"isClosed\":false,\"status\":\"active\",\"previousFiscalYearId\":\"fy-1404\"}]",
+    "active": null
+   },
+   "searchCrash": null,
+   "newPeriod": {
+    "title": "سال مالی 1406",
+    "start": "1406/01/01",
+    "end": "1406/12/29"
+   },
+   "details": [
+    {
+     "sub": "۱۴۰۵/۰۱/۰۱ تا ۱۴۰۵/۱۲/۲۹ · باز- فعال جاری",
+     "boxes": [
+      [
+       "مجموع درآمدها",
+       "+۲۱۱،۴۷۰،۰۰۰ ریال"
+      ],
+      [
+       "مجموع هزینه‌ها",
+       "-۵۶،۴۴۷،۰۰۰ ریال"
+      ],
+      [
+       "سود خالص دوره",
+       "+۱۵۵،۰۲۳،۰۰۰ ریال",
+       "۳۹ سند مالی"
+      ]
+     ],
+     "actions": [
+      "چک و بازبینی حساب‌ها (تراز آزمایشی)",
+      "بستن اتوماتیک سال مالی",
+      "بستن دستی سال مالی (گام‌به‌گام)"
+     ],
+     "trial": {
+      "temporary": {
+       "10": [
+        [
+         "لوازم التحریر",
+         "·",
+         "هزینه",
+         "۶۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ]
+       ],
+       "": [
+        [
+         "خوراک",
+         "·",
+         "هزینه",
+         "۵،۸۹۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "نان و لبنیات",
+         "۱،۳۲۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "حمل و نقل",
+         "·",
+         "هزینه",
+         "۳۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "اجاره خانه",
+         "·",
+         "هزینه",
+         "۴۵،۰۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "پزشکی و دارو",
+         "·",
+         "هزینه",
+         "۲،۵۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "کارمزد بانکی",
+         "·",
+         "هزینه",
+         "۲۷،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "لوازم التحریر",
+         "·",
+         "هزینه",
+         "۶۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "قبض برق",
+         "·",
+         "هزینه",
+         "۷۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "حقوق",
+         "·",
+         "درآمد",
+         "۲۰۱،۸۷۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "فروش",
+         "·",
+         "درآمد",
+         "۸،۴۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "سود سپرده",
+         "·",
+         "درآمد",
+         "۱،۱۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "کتاب و کلاس زبان",
+         "·",
+         "هزینه",
+         "۶۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ]
+       ],
+       "حقوق": [
+        [
+         "حقوق",
+         "·",
+         "درآمد",
+         "۲۰۱،۸۷۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ]
+       ],
+       "درآمد": [
+        [
+         "حقوق",
+         "·",
+         "درآمد",
+         "۲۰۱،۸۷۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "فروش",
+         "·",
+         "درآمد",
+         "۸،۴۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "سود سپرده",
+         "·",
+         "درآمد",
+         "۱،۱۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ]
+       ],
+       "هزینه": [
+        [
+         "خوراک",
+         "·",
+         "هزینه",
+         "۵،۸۹۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "نان و لبنیات",
+         "۱،۳۲۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "حمل و نقل",
+         "·",
+         "هزینه",
+         "۳۵۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "اجاره خانه",
+         "·",
+         "هزینه",
+         "۴۵،۰۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "پزشکی و دارو",
+         "·",
+         "هزینه",
+         "۲،۵۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "کارمزد بانکی",
+         "·",
+         "هزینه",
+         "۲۷،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "لوازم التحریر",
+         "·",
+         "هزینه",
+         "۶۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "قبض برق",
+         "·",
+         "هزینه",
+         "۷۰۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ],
+        [
+         "کتاب و کلاس زبان",
+         "·",
+         "هزینه",
+         "۶۰،۰۰۰ ریال",
+         "مانده پس از بستن: ۰"
+        ]
+       ],
+       "ملت": [],
+       "۱۰": [],
+       "xyz": []
+      },
+      "permanent": {
+       "10": [
+        [
+         "ملت",
+         "·",
+         "بانک",
+         "۱۶۴،۷۱۹،۰۰۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "بانک ملی",
+         "·",
+         "بانک",
+         "۱۳،۹۵۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "جاری ملت",
+         "۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ]
+       ],
+       "": [
+        [
+         "ملت",
+         "·",
+         "بانک",
+         "۱۶۴،۷۱۹،۰۰۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "بانک ملی",
+         "·",
+         "بانک",
+         "۱۳،۹۵۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "جاری ملت",
+         "۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "صندوق",
+         "·",
+         "صندوق",
+         "۲،۰۸۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "علی",
+         "·",
+         "شخص",
+         "۵۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "وام مسکن",
+         "·",
+         "دارایی / بدهی",
+         "۵۰،۰۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "سرمایه اولیه",
+         "·",
+         "دارایی / بدهی",
+         "۲۰،۰۰۰،۰۰۰ ریال",
+         "انتقال به سال جدید (بستانکار)"
+        ],
+        [
+         "حسن",
+         "·",
+         "شخص",
+         "۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ]
+       ],
+       "حقوق": [],
+       "درآمد": [],
+       "هزینه": [],
+       "ملت": [
+        [
+         "ملت",
+         "·",
+         "بانک",
+         "۱۶۴،۷۱۹،۰۰۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ],
+        [
+         "جاری ملت",
+         "۰ ریال",
+         "انتقال به سال جدید (بدهکار)"
+        ]
+       ],
+       "۱۰": [],
+       "xyz": []
+      }
+     },
+     "auto": [
+      "سود (زیان) خالص دوره:",
+      "+۱۵۵،۰۲۳،۰۰۰ ریال",
+      "تعداد حساب‌های موقت صفر شونده:",
+      "۱۲ حساب",
+      "تعداد حساب‌های دائم انتقالی:",
+      "۸ حساب",
+      "عنوان دوره مالی جدید:",
+      "سال مالی 1406"
+     ],
+     "autoIntro": "با تایید این مرحله، عملیات بستن اتوماتیک دوره مالی سال مالی 1405 به شرح زیر انجام می‌شود:"
+    }
+   ]
+  }
+ }
+}
