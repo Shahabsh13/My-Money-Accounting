@@ -30,15 +30,33 @@ jobs:
       - name: Install test dependencies
         run: npm ci
 
+      # tests/layout-stability.test.cjs (WebView timing tests) runs in its own serial step below, because CPU
+      # contention from the parallel run made it flaky. No test, assertion or timeout is changed (owner decision 2026-12-13).
       - name: Run accounting and UI regression tests
         shell: bash
         run: |
           set +e
-          npm test > /tmp/accounting-tests.log 2>&1
+          parallel_tests=$(ls tests/*.test.cjs | grep -v '^tests/layout-stability\.test\.cjs$')
+          node --test $parallel_tests > /tmp/accounting-tests.log 2>&1
           test_status=$?
           cat /tmp/accounting-tests.log
           if [ "$test_status" -ne 0 ]; then
             grep -E '^not ok |^✖ ' /tmp/accounting-tests.log | while IFS= read -r failure; do
+              echo "::error::$failure"
+            done
+          fi
+          exit "$test_status"
+
+      - name: Run layout stability timing tests (serial)
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          node --test --test-concurrency=1 tests/layout-stability.test.cjs > /tmp/layout-stability-tests.log 2>&1
+          test_status=$?
+          cat /tmp/layout-stability-tests.log
+          if [ "$test_status" -ne 0 ]; then
+            grep -E '^not ok |^✖ ' /tmp/layout-stability-tests.log | while IFS= read -r failure; do
               echo "::error::$failure"
             done
           fi
