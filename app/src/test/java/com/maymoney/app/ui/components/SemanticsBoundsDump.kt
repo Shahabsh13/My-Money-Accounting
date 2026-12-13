@@ -1,0 +1,35 @@
+package com.maymoney.app.ui.components
+
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.junit4.ComposeTestRule
+import androidx.compose.ui.test.onRoot
+import java.io.File
+import java.util.Locale
+
+/**
+ * ابزار آزمون: جای همهٔ گره‌های معنایی (درخت باز نشده) را به dp کنار عکس صفحه در `app/build/home-screenshots` می‌نویسد
+ * (`<name>.bounds.txt` در artifact `native-screenshots`) تا با جای عنصرهای DOM مرجع WebView (`work/ref-*/*.txt`) سنجیده شود.
+ * فقط می‌نویسد؛ هیچ assertion ندارد.
+ */
+object SemanticsBoundsDump {
+    fun write(rule: ComposeTestRule, density: Float, name: String) {
+        val root = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode()
+        val out = StringBuilder()
+        fun visit(node: SemanticsNode, depth: Int) {
+            val b = node.boundsInRoot
+            val text = node.config.getOrNull(SemanticsProperties.Text)?.joinToString(" | ") { it.text }
+            val desc = node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" | ")
+            out.append("  ".repeat(depth))
+                .append(String.format(Locale.US, "[%.2f,%.2f %.2fx%.2f]", b.left / density, b.top / density, b.width / density, b.height / density))
+            if (text != null) out.append(" text=\"").append(text).append('"')
+            if (desc != null) out.append(" desc=\"").append(desc).append('"')
+            out.append('\n')
+            node.children.forEach { visit(it, depth + 1) }
+        }
+        visit(root, 0)
+        val dir = File(System.getProperty("user.dir"), "build/home-screenshots").apply { mkdirs() }
+        File(dir, "$name.bounds.txt").writeText(out.toString())
+    }
+}
