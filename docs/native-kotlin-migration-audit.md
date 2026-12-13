@@ -777,6 +777,7 @@
 - `f80c073` ۶-۲ (رابط Compose) — run 49077752786: هر دو job ✅ سبز.
 - `e9b5f6e` (`webLineBox` + عنوان پنجره) — run 49078608497: هر دو job ✅ سبز.
 - `566bf0e` (سربرگ فهرست با صفحه اسکرول می‌شود؛ کد نهایی ۶-۲) — run 49078793354: هر دو job ✅ سبز (artifact `native-screenshots` 16661462787). نتیجهٔ run همین commit مستندات در گزارش پیام بعدی ثبت می‌شود.
+- `cd82b16` (مستندات ۶-۲؛ کد همان `566bf0e`) — run 49079530989: «Build debug APK» ✅ سبز؛ «Accounting and UI regression tests» قرمز فقط با دو آزمون زمانی شناخته‌شدهٔ `tests/layout-stability.test.cjs` (پنل «چک‌ها» ۲۶٫۱ ثانیه و «every main tab stays still after it has settled» ۲۱٫۲ ثانیه؛ ۴۸۹ از ۴۹۱ سبز)؛ همین کد در run 49078793354 هر دو job سبز بود. طبق قاعدهٔ کار، این commit مستندات دوباره اجرا می‌کند.
 
 ### ۶-۲: رابط Compose (تیره و روشن) و اتصال پیش‌نمایش
 
