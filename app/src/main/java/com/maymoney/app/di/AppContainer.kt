@@ -250,7 +250,9 @@ class AppContainer(context: Context) {
         FiscalYearPageRepositoryImpl(database.fiscalYearDao(), database.storedValueDao(), database.transactionDao())
     }
     val getFiscalYearPage: GetFiscalYearPageUseCase by lazy {
-        GetFiscalYearPageUseCase(fiscalYearPageRepository, ledgerAccounts, ledgerRepository, AccountExtraFields::isExplicitRoot)
+        GetFiscalYearPageUseCase(
+            fiscalYearPageRepository, ledgerAccounts, ledgerRepository, AccountExtraFields::isExplicitRoot, logos = bankLogos,
+        )
     }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.

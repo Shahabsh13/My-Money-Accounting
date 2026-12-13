@@ -10,7 +10,7 @@ import java.util.Locale
 
 /**
  * ابزار آزمون: جای همهٔ گره‌های معنایی (درخت باز نشده) را به dp کنار عکس صفحه در `app/build/home-screenshots` می‌نویسد
- * (`<name>.bounds.txt` در artifact `native-screenshots`) تا با جای عنصرهای DOM مرجع WebView (`work/ref-*/*.txt`) سنجیده شود.
+ * (`<name>.bounds.txt` در artifact `native-screenshots`) تا با جای عنصرهای DOM مرجع WebView (فایل‌های `.txt` پوشه‌های `work/ref-item`) سنجیده شود.
  * فقط می‌نویسد؛ هیچ assertion ندارد.
  */
 object SemanticsBoundsDump {

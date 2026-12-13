@@ -53,6 +53,9 @@ import com.maymoney.app.ui.feature.payambank.PayambankScreen
 import com.maymoney.app.ui.feature.payambank.PayambankViewModel
 import com.maymoney.app.ui.feature.projects.ProjectFamilyScreen
 import com.maymoney.app.ui.feature.projects.ProjectFamilyViewModel
+import com.maymoney.app.ui.feature.fiscal.FiscalOverlay
+import com.maymoney.app.ui.feature.fiscal.FiscalYearsScreen
+import com.maymoney.app.ui.feature.fiscal.FiscalYearsViewModel
 import com.maymoney.app.ui.feature.permissions.PermissionsScreen
 import com.maymoney.app.ui.feature.permissions.PermissionsViewModel
 import com.maymoney.app.ui.feature.settings.SettingsScreen
@@ -197,6 +200,14 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     storedValues = container.storedValueRepository,
                 )
             }
+            // بند ۶-۲: «سال مالی و دوره‌ها» (فقط-خواندنی؛ جزئیات/تراز/آرشیو و جست‌وجو فقط در حافظه؛ هیچ نوشتن).
+            initializer {
+                FiscalYearsViewModel(
+                    getFiscalYearPage = { today -> container.getFiscalYearPage(today) },
+                    storedValues = container.storedValueRepository,
+                    today = { PersianToday.current().toStorageString() },
+                )
+            }
             // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
             initializer {
                 TransactionsViewModel(
@@ -222,6 +233,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val projectFamilyViewModel = provider[ProjectFamilyViewModel::class.java]
         val settingsViewModel = provider[SettingsViewModel::class.java]
         val permissionsViewModel = provider[PermissionsViewModel::class.java]
+        val fiscalYearsViewModel = provider[FiscalYearsViewModel::class.java]
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             var screen by remember { mutableStateOf(SCREEN_MENU) }
@@ -277,6 +289,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             val openPermissions = {
                 permissionsViewModel.open()
                 screen = SCREEN_PERMISSIONS
+            }
+            val openFiscalYears = {
+                fiscalYearsViewModel.open()
+                screen = SCREEN_FISCAL_YEARS
             }
             val openAccounts = { from: Int ->
                 accountsViewModel.open()
@@ -418,6 +434,31 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onBack = openMore,
                     onToggleDetails = permissionsViewModel::toggleDetails,
                 )
+            } else if (screen == SCREEN_FISCAL_YEARS) {
+                val fiscalState by fiscalYearsViewModel.state.collectAsState()
+                // بند ۶-۲: مثل WebView (`fiscal-years` در فهرست صفحه‌های بی‌نوار) نوار پایین ندارد. «‹» و Back سیستم به «بیشتر»؛
+                // Back با پنجرهٔ باز اول لایهٔ تراز/اختتامیه/آرشیو و سپس جزئیات را می‌بندد. «+»، نوار پایین، بستن اتوماتیک/دستی و
+                // بازگشایی وصل‌نشده‌اند (هیچ نوشتن؛ ممیزی بند ۶-۲).
+                BackHandler {
+                    when {
+                        fiscalState.overlay != FiscalOverlay.NONE -> fiscalYearsViewModel.closeOverlay()
+                        fiscalState.selected != null -> fiscalYearsViewModel.closeDetail()
+                        else -> openMore()
+                    }
+                }
+                FiscalYearsScreen(
+                    state = fiscalState,
+                    onBack = openMore,
+                    onSelect = fiscalYearsViewModel::selectPeriod,
+                    onCloseDetail = fiscalYearsViewModel::closeDetail,
+                    onOpenTrial = fiscalYearsViewModel::openTrial,
+                    onTrialTab = fiscalYearsViewModel::selectTrialTab,
+                    onTrialQuery = fiscalYearsViewModel::setTrialQuery,
+                    onOpenClosing = fiscalYearsViewModel::openClosing,
+                    onOpenArchive = fiscalYearsViewModel::openArchive,
+                    onArchiveQuery = fiscalYearsViewModel::setArchiveQuery,
+                    onCloseOverlay = fiscalYearsViewModel::closeOverlay,
+                )
             } else if (screen == SCREEN_REPORTS) {
                 val reportsState by reportsViewModel.state.collectAsState()
                 BackHandler { openHome() }
@@ -467,6 +508,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                             // بند ۵: «تنظیمات پایه» (`onOpenBaseSettings` ← `base-settings`) و «مدیریت دسترسی‌ها» (پنجرهٔ `oq`).
                             "baseSettings" -> openSettings()
                             "permissions" -> openPermissions()
+                            // بند ۶-۲: «سال مالی و دوره‌های مالی» (`onOpenFiscalYear` ← `fiscal-years`).
+                            "fiscalYear" -> openFiscalYears()
                             else -> Unit
                         }
                     },
@@ -562,6 +605,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         const val SCREEN_PROJECT_FAMILY = 12
         const val SCREEN_SETTINGS = 13
         const val SCREEN_PERMISSIONS = 14
+        const val SCREEN_FISCAL_YEARS = 15
     }
 }
 

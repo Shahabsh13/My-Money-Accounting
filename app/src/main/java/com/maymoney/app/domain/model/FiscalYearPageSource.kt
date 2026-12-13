@@ -11,6 +11,7 @@ package com.maymoney.app.domain.model
  * @property documentCount تعداد کل اسناد (`a.length`).
  * @property today امروز تهران `yyyy/MM/dd` (`Rt`).
  * @property numberFormat `hesabno:numFormat || hesabno:number_format` (جداکنندهٔ ارقام `uk`).
+ * @property bankLogos لوگوی بانک (069، `resolveBank`) برای هر نام سرفصل «بانک X» که در فهرست لوگوهای رسمی هست؛ کلید = X (بند ۶-۲).
  */
 data class FiscalYearPageSource(
     val periods: List<FiscalPeriodRecord>,
@@ -21,4 +22,5 @@ data class FiscalYearPageSource(
     val documentCount: Int,
     val today: String,
     val numberFormat: String?,
+    val bankLogos: Map<String, ByteArray> = emptyMap(),
 )
