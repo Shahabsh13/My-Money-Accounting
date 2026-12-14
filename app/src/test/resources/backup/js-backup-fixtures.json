@@ -1,0 +1,1311 @@
+{
+ "generator": "tools/js/native-backup-fixtures.cjs",
+ "version": 1,
+ "today": "1405/09/22",
+ "backupKeys": [
+  "hesabno:accounts_v5",
+  "hesabno:accounts",
+  "hesabno:transactions",
+  "hesabno:checks",
+  "hesabno:loans",
+  "hesabno:installments",
+  "hesabno:recurring_rules",
+  "hesabno:budgets",
+  "hesabno:fiscal_years",
+  "hesabno:active_fiscal_year_id",
+  "hesabno:shortcuts",
+  "hesabno:familyMembers",
+  "hesabno:family_members",
+  "hesabno:projects",
+  "hesabno:homeWidgets",
+  "hesabno:projectMeta",
+  "hesabno:familyMemberMeta",
+  "hesabno:payambank:inbox",
+  "hesabno:payambank:custom_patterns",
+  "hesabno:user_profile",
+  "hesabno:local_snapshots",
+  "hesabno:last_backup_date",
+  "hesabno:exported_files",
+  "hesabno:check_settlement_dates"
+ ],
+ "legacyBackupKeys": [
+  "hesabno:accounts_v5",
+  "hesabno:accounts",
+  "hesabno:transactions",
+  "hesabno:checks",
+  "hesabno:loans",
+  "hesabno:installments",
+  "hesabno:recurring_rules",
+  "hesabno:budgets",
+  "hesabno:fiscal_years",
+  "hesabno:active_fiscal_year_id",
+  "hesabno:shortcuts",
+  "hesabno:familyMembers",
+  "hesabno:family_members",
+  "hesabno:projects",
+  "hesabno:homeWidgets",
+  "hesabno:projectMeta",
+  "hesabno:familyMemberMeta",
+  "hesabno:payambank:inbox",
+  "hesabno:payambank:custom_patterns",
+  "hesabno:user_profile",
+  "hesabno:local_snapshots",
+  "hesabno:last_backup_date",
+  "hesabno:exported_files"
+ ],
+ "existingAccounts": [
+  "بانک ملی",
+  " صندوق ",
+  "حقوق"
+ ],
+ "encryptedEntries": [
+  [
+   "hesabno:accounts_v5",
+   "[{\"id\":1,\"group\":\"bank\",\"code\":\"101\",\"name\":\"بانک ملی\",\"parentId\":null,\"active\":true,\"initialBalance\":20000000},{\"id\":2,\"group\":\"cash\",\"code\":\"102\",\"name\":\"صندوق\",\"parentId\":null,\"active\":true},{\"id\":3,\"group\":\"expense\",\"code\":\"501\",\"name\":\"خرید روزانه و سوپرمارکت\",\"picture\":\"🛒\",\"parentId\":null,\"active\":true,\"locked\":true},{\"id\":4,\"group\":\"income\",\"code\":\"601\",\"name\":\"حقوق\",\"parentId\":null,\"active\":true,\"futureField\":{\"nested\":[1,2]}},{\"id\":\"acc-x\",\"group\":\"person\",\"name\":\"حساب نمونه جدید\",\"parentId\":null}]"
+  ],
+  [
+   "hesabno:transactions",
+   "[{\"id\":1,\"documentNumber\":1,\"title\":\"واریز حقوق\",\"amount\":45000000,\"date\":\"1405/09/01\",\"type\":\"income\",\"account\":\"بانک ملی\",\"category\":\"حقوق\"},{\"id\":2,\"documentNumber\":2,\"title\":\"خرید\",\"amount\":1250000,\"date\":\"1405/09/03\",\"type\":\"expense\",\"account\":\"صندوق\",\"category\":\"خرید روزانه و سوپرمارکت\",\"notes\":\"نقدی\"},{\"id\":\"tx-3\",\"documentNumber\":\"3\",\"amount\":\"350000\",\"date\":\"1405/08/30\",\"type\":\"transfer\",\"account\":\"بانک ملی\",\"destinationAccount\":\"صندوق\",\"feeAmount\":5000},{\"id\":4,\"documentNumber\":4,\"amount\":900000,\"date\":\"1405/09/10\",\"type\":\"expense\",\"isCompound\":true,\"compoundSources\":[{\"id\":\"s1\",\"account\":\"بانک ملی\",\"amount\":900000}],\"compoundDestinations\":[{\"id\":\"d1\",\"account\":\"خرید روزانه و سوپرمارکت\",\"amount\":900000}]},{\"id\":5,\"documentNumber\":5,\"amount\":2000000,\"date\":\"1405/09/12\",\"type\":\"income\",\"method\":\"check\",\"check\":{\"number\":\"77\",\"status\":\"pending\"},\"account\":\"حساب نمونه جدید\"}]"
+  ],
+  [
+   "hesabno:currency",
+   "toman"
+  ],
+  [
+   "hesabno:theme",
+   "light"
+  ]
+ ],
+ "cases": [
+  {
+   "name": "manual 5.1 (vq ge, 24 keys)",
+   "text": "{\n  \"version\": \"5.1\",\n  \"exportDate\": \"۲۲ آذر ۱۴۰۵، ۱۰:۱۵\",\n  \"shamsiDate\": \"1405/09/22\",\n  \"timestamp\": 1765609000000,\n  \"currency\": \"rial\",\n  \"numberFormat\": \"comma\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"documentNumber\": 1,\n      \"title\": \"واریز حقوق\",\n      \"amount\": 45000000,\n      \"date\": \"1405/09/01\",\n      \"type\": \"income\",\n      \"account\": \"بانک ملی\",\n      \"category\": \"حقوق\"\n    },\n    {\n      \"id\": 2,\n      \"documentNumber\": 2,\n      \"title\": \"خرید\",\n      \"amount\": 1250000,\n      \"date\": \"1405/09/03\",\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"notes\": \"نقدی\"\n    },\n    {\n      \"id\": \"tx-3\",\n      \"documentNumber\": \"3\",\n      \"amount\": \"350000\",\n      \"date\": \"1405/08/30\",\n      \"type\": \"transfer\",\n      \"account\": \"بانک ملی\",\n      \"destinationAccount\": \"صندوق\",\n      \"feeAmount\": 5000\n    },\n    {\n      \"id\": 4,\n      \"documentNumber\": 4,\n      \"amount\": 900000,\n      \"date\": \"1405/09/10\",\n      \"type\": \"expense\",\n      \"isCompound\": true,\n      \"compoundSources\": [\n        {\n          \"id\": \"s1\",\n          \"account\": \"بانک ملی\",\n          \"amount\": 900000\n        }\n      ],\n      \"compoundDestinations\": [\n        {\n          \"id\": \"d1\",\n          \"account\": \"خرید روزانه و سوپرمارکت\",\n          \"amount\": 900000\n        }\n      ]\n    },\n    {\n      \"id\": 5,\n      \"documentNumber\": 5,\n      \"amount\": 2000000,\n      \"date\": \"1405/09/12\",\n      \"type\": \"income\",\n      \"method\": \"check\",\n      \"check\": {\n        \"number\": \"77\",\n        \"status\": \"pending\"\n      },\n      \"account\": \"حساب نمونه جدید\"\n    }\n  ],\n  \"checks\": [\n    {\n      \"id\": \"c1\",\n      \"type\": \"received\",\n      \"amount\": 2000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"loans\": [\n    {\n      \"id\": 9,\n      \"type\": \"purchase\",\n      \"name\": \"یخچال\",\n      \"amount\": 90000000,\n      \"installmentsCount\": 2\n    }\n  ],\n  \"installments\": [\n    {\n      \"id\": 901,\n      \"loanId\": 9,\n      \"installmentNumber\": 1,\n      \"amount\": 45000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"budgets\": [\n    {\n      \"id\": 1,\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"amount\": 5000000\n    }\n  ],\n  \"fiscalYears\": [\n    {\n      \"id\": \"fy-1405\",\n      \"title\": \"سال مالی 1405\",\n      \"startDate\": \"1405/01/01\",\n      \"endDate\": \"1405/12/29\",\n      \"isClosed\": false\n    }\n  ],\n  \"activeFiscalYearId\": \"fy-1405\",\n  \"shortcuts\": [\n    {\n      \"id\": 1,\n      \"title\": \"قهوه\",\n      \"amount\": 120000,\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\"\n    }\n  ],\n  \"familyMembers\": [\n    \"سارا\"\n  ],\n  \"projects\": [\n    \"خانه\"\n  ],\n  \"storageData\": {\n    \"hesabno:accounts_v5\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:accounts\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:transactions\": \"[{\\\"id\\\":1,\\\"documentNumber\\\":1,\\\"title\\\":\\\"واریز حقوق\\\",\\\"amount\\\":45000000,\\\"date\\\":\\\"1405/09/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"category\\\":\\\"حقوق\\\"},{\\\"id\\\":2,\\\"documentNumber\\\":2,\\\"title\\\":\\\"خرید\\\",\\\"amount\\\":1250000,\\\"date\\\":\\\"1405/09/03\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"notes\\\":\\\"نقدی\\\"},{\\\"id\\\":\\\"tx-3\\\",\\\"documentNumber\\\":\\\"3\\\",\\\"amount\\\":\\\"350000\\\",\\\"date\\\":\\\"1405/08/30\\\",\\\"type\\\":\\\"transfer\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"destinationAccount\\\":\\\"صندوق\\\",\\\"feeAmount\\\":5000},{\\\"id\\\":4,\\\"documentNumber\\\":4,\\\"amount\\\":900000,\\\"date\\\":\\\"1405/09/10\\\",\\\"type\\\":\\\"expense\\\",\\\"isCompound\\\":true,\\\"compoundSources\\\":[{\\\"id\\\":\\\"s1\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"amount\\\":900000}],\\\"compoundDestinations\\\":[{\\\"id\\\":\\\"d1\\\",\\\"account\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":900000}]},{\\\"id\\\":5,\\\"documentNumber\\\":5,\\\"amount\\\":2000000,\\\"date\\\":\\\"1405/09/12\\\",\\\"type\\\":\\\"income\\\",\\\"method\\\":\\\"check\\\",\\\"check\\\":{\\\"number\\\":\\\"77\\\",\\\"status\\\":\\\"pending\\\"},\\\"account\\\":\\\"حساب نمونه جدید\\\"}]\",\n    \"hesabno:checks\": \"[{\\\"id\\\":\\\"c1\\\",\\\"type\\\":\\\"received\\\",\\\"amount\\\":2000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:loans\": \"[{\\\"id\\\":9,\\\"type\\\":\\\"purchase\\\",\\\"name\\\":\\\"یخچال\\\",\\\"amount\\\":90000000,\\\"installmentsCount\\\":2}]\",\n    \"hesabno:installments\": \"[{\\\"id\\\":901,\\\"loanId\\\":9,\\\"installmentNumber\\\":1,\\\"amount\\\":45000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:recurring_rules\": \"[]\",\n    \"hesabno:budgets\": \"[{\\\"id\\\":1,\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":5000000}]\",\n    \"hesabno:fiscal_years\": \"[{\\\"id\\\":\\\"fy-1405\\\",\\\"title\\\":\\\"سال مالی 1405\\\",\\\"startDate\\\":\\\"1405/01/01\\\",\\\"endDate\\\":\\\"1405/12/29\\\",\\\"isClosed\\\":false}]\",\n    \"hesabno:active_fiscal_year_id\": \"fy-1405\",\n    \"hesabno:shortcuts\": \"[{\\\"id\\\":1,\\\"title\\\":\\\"قهوه\\\",\\\"amount\\\":120000,\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\"}]\",\n    \"hesabno:familyMembers\": \"[\\\"سارا\\\"]\",\n    \"hesabno:family_members\": null,\n    \"hesabno:projects\": \"[\\\"خانه\\\"]\",\n    \"hesabno:homeWidgets\": \"[\\\"todayExpenses\\\",\\\"recent\\\"]\",\n    \"hesabno:projectMeta\": \"{\\\"خانه\\\":{\\\"icon\\\":\\\"🏠\\\"}}\",\n    \"hesabno:familyMemberMeta\": null,\n    \"hesabno:payambank:inbox\": \"[{\\\"id\\\":\\\"s1\\\",\\\"date\\\":\\\"1405/09/01\\\",\\\"body\\\":\\\"برداشت ۱۲۰۰۰۰۰\\\"}]\",\n    \"hesabno:payambank:custom_patterns\": null,\n    \"hesabno:user_profile\": \"{\\\"fullName\\\":\\\"کاربر نمونه\\\",\\\"plan\\\":\\\"free\\\"}\",\n    \"hesabno:local_snapshots\": null,\n    \"hesabno:last_backup_date\": \"۲۰ آذر ۱۴۰۵، ۱۴:۳۲\",\n    \"hesabno:exported_files\": null,\n    \"hesabno:check_settlement_dates\": \"{\\\"c1\\\":\\\"1405/10/02\\\"}\"\n  },\n  \"settingsData\": {\n    \"hesabno:reminder\": \"true\",\n    \"hesabno:reminderTime\": \"21:00\",\n    \"hesabno:checkAlertDays\": null,\n    \"hesabno:currency\": \"rial\",\n    \"hesabno:theme\": \"dark\",\n    \"hesabno:calendar\": null,\n    \"hesabno:numFormat\": \"comma\",\n    \"hesabno:dashboardPeriod\": null,\n    \"hesabno:includeCashInDashboard\": null,\n    \"hesabno:always_show_more_tx_options\": null\n  },\n  \"attachments\": {}\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": true,
+    "errorMessage": null,
+    "healthVerified": true,
+    "sourceType": "hesabno",
+    "sourceTitle": "پشتیبان رسمی نرم‌افزار My Money (JSON)",
+    "sourceDescription": "تأییدشده توسط سپر سلامت فایل پشتیبان (نسخه 5.1)",
+    "transactionsCount": 5,
+    "newAccounts": [
+     {
+      "name": "خرید روزانه و سوپرمارکت",
+      "group": "expense"
+     },
+     {
+      "name": "حساب نمونه جدید",
+      "group": "person"
+     }
+    ],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "1405/08/30",
+     "to": "1405/09/12"
+    },
+    "totalTurnover": 49500000,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 5,
+    "rawRowCount": 5
+   },
+   "validateResetData": true,
+   "validateEnvelope": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "accounts": 5,
+    "transactions": 5,
+    "storageKeys": 24,
+    "legacy": false
+   },
+   "planRestore": {
+    "ok": true,
+    "legacy": false,
+    "writes": [
+     "hesabno:accounts_v5",
+     "hesabno:accounts",
+     "hesabno:transactions",
+     "hesabno:checks",
+     "hesabno:loans",
+     "hesabno:installments",
+     "hesabno:recurring_rules",
+     "hesabno:budgets",
+     "hesabno:fiscal_years",
+     "hesabno:active_fiscal_year_id",
+     "hesabno:shortcuts",
+     "hesabno:familyMembers",
+     "hesabno:projects",
+     "hesabno:homeWidgets",
+     "hesabno:projectMeta",
+     "hesabno:payambank:inbox",
+     "hesabno:user_profile",
+     "hesabno:last_backup_date",
+     "hesabno:check_settlement_dates"
+    ],
+    "deletes": [
+     "hesabno:family_members",
+     "hesabno:familyMemberMeta",
+     "hesabno:payambank:custom_patterns",
+     "hesabno:local_snapshots",
+     "hesabno:exported_files"
+    ],
+    "untouched": []
+   }
+  },
+  {
+   "name": "reset backup 5.1 (108, toman, snapshots kept)",
+   "text": "{\n  \"version\": \"5.1\",\n  \"exportDate\": \"۲۲ آذر ۱۴۰۵، ۱۰:۱۵\",\n  \"timestamp\": 1765609000000,\n  \"currency\": \"toman\",\n  \"numberFormat\": \"comma\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"documentNumber\": 1,\n      \"title\": \"واریز حقوق\",\n      \"amount\": 45000000,\n      \"date\": \"1405/09/01\",\n      \"type\": \"income\",\n      \"account\": \"بانک ملی\",\n      \"category\": \"حقوق\"\n    },\n    {\n      \"id\": 2,\n      \"documentNumber\": 2,\n      \"title\": \"خرید\",\n      \"amount\": 1250000,\n      \"date\": \"1405/09/03\",\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"notes\": \"نقدی\"\n    },\n    {\n      \"id\": \"tx-3\",\n      \"documentNumber\": \"3\",\n      \"amount\": \"350000\",\n      \"date\": \"1405/08/30\",\n      \"type\": \"transfer\",\n      \"account\": \"بانک ملی\",\n      \"destinationAccount\": \"صندوق\",\n      \"feeAmount\": 5000\n    },\n    {\n      \"id\": 4,\n      \"documentNumber\": 4,\n      \"amount\": 900000,\n      \"date\": \"1405/09/10\",\n      \"type\": \"expense\",\n      \"isCompound\": true,\n      \"compoundSources\": [\n        {\n          \"id\": \"s1\",\n          \"account\": \"بانک ملی\",\n          \"amount\": 900000\n        }\n      ],\n      \"compoundDestinations\": [\n        {\n          \"id\": \"d1\",\n          \"account\": \"خرید روزانه و سوپرمارکت\",\n          \"amount\": 900000\n        }\n      ]\n    },\n    {\n      \"id\": 5,\n      \"documentNumber\": 5,\n      \"amount\": 2000000,\n      \"date\": \"1405/09/12\",\n      \"type\": \"income\",\n      \"method\": \"check\",\n      \"check\": {\n        \"number\": \"77\",\n        \"status\": \"pending\"\n      },\n      \"account\": \"حساب نمونه جدید\"\n    }\n  ],\n  \"checks\": [\n    {\n      \"id\": \"c1\",\n      \"type\": \"received\",\n      \"amount\": 2000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"loans\": [\n    {\n      \"id\": 9,\n      \"type\": \"purchase\",\n      \"name\": \"یخچال\",\n      \"amount\": 90000000,\n      \"installmentsCount\": 2\n    }\n  ],\n  \"installments\": [\n    {\n      \"id\": 901,\n      \"loanId\": 9,\n      \"installmentNumber\": 1,\n      \"amount\": 45000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"budgets\": [\n    {\n      \"id\": 1,\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"amount\": 5000000\n    }\n  ],\n  \"fiscalYears\": [\n    {\n      \"id\": \"fy-1405\",\n      \"title\": \"سال مالی 1405\",\n      \"startDate\": \"1405/01/01\",\n      \"endDate\": \"1405/12/29\",\n      \"isClosed\": false\n    }\n  ],\n  \"activeFiscalYearId\": \"fy-1405\",\n  \"shortcuts\": [\n    {\n      \"id\": 1,\n      \"title\": \"قهوه\",\n      \"amount\": 120000,\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\"\n    }\n  ],\n  \"familyMembers\": [\n    \"سارا\"\n  ],\n  \"projects\": [\n    \"خانه\"\n  ],\n  \"storageData\": {\n    \"hesabno:accounts_v5\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:accounts\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:transactions\": \"[{\\\"id\\\":1,\\\"documentNumber\\\":1,\\\"title\\\":\\\"واریز حقوق\\\",\\\"amount\\\":45000000,\\\"date\\\":\\\"1405/09/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"category\\\":\\\"حقوق\\\"},{\\\"id\\\":2,\\\"documentNumber\\\":2,\\\"title\\\":\\\"خرید\\\",\\\"amount\\\":1250000,\\\"date\\\":\\\"1405/09/03\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"notes\\\":\\\"نقدی\\\"},{\\\"id\\\":\\\"tx-3\\\",\\\"documentNumber\\\":\\\"3\\\",\\\"amount\\\":\\\"350000\\\",\\\"date\\\":\\\"1405/08/30\\\",\\\"type\\\":\\\"transfer\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"destinationAccount\\\":\\\"صندوق\\\",\\\"feeAmount\\\":5000},{\\\"id\\\":4,\\\"documentNumber\\\":4,\\\"amount\\\":900000,\\\"date\\\":\\\"1405/09/10\\\",\\\"type\\\":\\\"expense\\\",\\\"isCompound\\\":true,\\\"compoundSources\\\":[{\\\"id\\\":\\\"s1\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"amount\\\":900000}],\\\"compoundDestinations\\\":[{\\\"id\\\":\\\"d1\\\",\\\"account\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":900000}]},{\\\"id\\\":5,\\\"documentNumber\\\":5,\\\"amount\\\":2000000,\\\"date\\\":\\\"1405/09/12\\\",\\\"type\\\":\\\"income\\\",\\\"method\\\":\\\"check\\\",\\\"check\\\":{\\\"number\\\":\\\"77\\\",\\\"status\\\":\\\"pending\\\"},\\\"account\\\":\\\"حساب نمونه جدید\\\"}]\",\n    \"hesabno:checks\": \"[{\\\"id\\\":\\\"c1\\\",\\\"type\\\":\\\"received\\\",\\\"amount\\\":2000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:loans\": \"[{\\\"id\\\":9,\\\"type\\\":\\\"purchase\\\",\\\"name\\\":\\\"یخچال\\\",\\\"amount\\\":90000000,\\\"installmentsCount\\\":2}]\",\n    \"hesabno:installments\": \"[{\\\"id\\\":901,\\\"loanId\\\":9,\\\"installmentNumber\\\":1,\\\"amount\\\":45000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:recurring_rules\": \"[]\",\n    \"hesabno:budgets\": \"[{\\\"id\\\":1,\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":5000000}]\",\n    \"hesabno:fiscal_years\": \"[{\\\"id\\\":\\\"fy-1405\\\",\\\"title\\\":\\\"سال مالی 1405\\\",\\\"startDate\\\":\\\"1405/01/01\\\",\\\"endDate\\\":\\\"1405/12/29\\\",\\\"isClosed\\\":false}]\",\n    \"hesabno:active_fiscal_year_id\": \"fy-1405\",\n    \"hesabno:shortcuts\": \"[{\\\"id\\\":1,\\\"title\\\":\\\"قهوه\\\",\\\"amount\\\":120000,\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\"}]\",\n    \"hesabno:familyMembers\": \"[\\\"سارا\\\"]\",\n    \"hesabno:family_members\": null,\n    \"hesabno:projects\": \"[\\\"خانه\\\"]\",\n    \"hesabno:homeWidgets\": \"[\\\"todayExpenses\\\",\\\"recent\\\"]\",\n    \"hesabno:projectMeta\": \"{\\\"خانه\\\":{\\\"icon\\\":\\\"🏠\\\"}}\",\n    \"hesabno:familyMemberMeta\": null,\n    \"hesabno:payambank:inbox\": \"[{\\\"id\\\":\\\"s1\\\",\\\"date\\\":\\\"1405/09/01\\\",\\\"body\\\":\\\"برداشت ۱۲۰۰۰۰۰\\\"}]\",\n    \"hesabno:payambank:custom_patterns\": null,\n    \"hesabno:user_profile\": \"{\\\"fullName\\\":\\\"کاربر نمونه\\\",\\\"plan\\\":\\\"free\\\"}\",\n    \"hesabno:local_snapshots\": \"[{\\\"id\\\":\\\"snap-1\\\",\\\"data\\\":\\\"{}\\\"}]\",\n    \"hesabno:last_backup_date\": \"۲۰ آذر ۱۴۰۵، ۱۴:۳۲\",\n    \"hesabno:exported_files\": \"[]\",\n    \"hesabno:check_settlement_dates\": \"{\\\"c1\\\":\\\"1405/10/02\\\"}\"\n  },\n  \"attachments\": {}\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": true,
+    "errorMessage": null,
+    "healthVerified": true,
+    "sourceType": "hesabno",
+    "sourceTitle": "پشتیبان رسمی نرم‌افزار My Money (JSON)",
+    "sourceDescription": "تأییدشده توسط سپر سلامت فایل پشتیبان (نسخه 5.1)",
+    "transactionsCount": 5,
+    "newAccounts": [
+     {
+      "name": "خرید روزانه و سوپرمارکت",
+      "group": "expense"
+     },
+     {
+      "name": "حساب نمونه جدید",
+      "group": "person"
+     }
+    ],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "1405/08/30",
+     "to": "1405/09/12"
+    },
+    "totalTurnover": 49500000,
+    "detectedCurrency": "toman",
+    "samplePreviewCount": 5,
+    "rawRowCount": 5
+   },
+   "validateResetData": true,
+   "validateEnvelope": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "accounts": 5,
+    "transactions": 5,
+    "storageKeys": 24,
+    "legacy": false
+   },
+   "planRestore": {
+    "ok": true,
+    "legacy": false,
+    "writes": [
+     "hesabno:accounts_v5",
+     "hesabno:accounts",
+     "hesabno:transactions",
+     "hesabno:checks",
+     "hesabno:loans",
+     "hesabno:installments",
+     "hesabno:recurring_rules",
+     "hesabno:budgets",
+     "hesabno:fiscal_years",
+     "hesabno:active_fiscal_year_id",
+     "hesabno:shortcuts",
+     "hesabno:familyMembers",
+     "hesabno:projects",
+     "hesabno:homeWidgets",
+     "hesabno:projectMeta",
+     "hesabno:payambank:inbox",
+     "hesabno:user_profile",
+     "hesabno:local_snapshots",
+     "hesabno:last_backup_date",
+     "hesabno:exported_files",
+     "hesabno:check_settlement_dates"
+    ],
+    "deletes": [
+     "hesabno:family_members",
+     "hesabno:familyMemberMeta",
+     "hesabno:payambank:custom_patterns"
+    ],
+    "untouched": []
+   }
+  },
+  {
+   "name": "legacy 23-key storageData",
+   "text": "{\n  \"version\": \"5.1\",\n  \"exportDate\": \"۲۲ آذر ۱۴۰۵، ۱۰:۱۵\",\n  \"shamsiDate\": \"1405/09/22\",\n  \"timestamp\": 1765609000000,\n  \"currency\": \"rial\",\n  \"numberFormat\": \"comma\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"documentNumber\": 1,\n      \"title\": \"واریز حقوق\",\n      \"amount\": 45000000,\n      \"date\": \"1405/09/01\",\n      \"type\": \"income\",\n      \"account\": \"بانک ملی\",\n      \"category\": \"حقوق\"\n    },\n    {\n      \"id\": 2,\n      \"documentNumber\": 2,\n      \"title\": \"خرید\",\n      \"amount\": 1250000,\n      \"date\": \"1405/09/03\",\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"notes\": \"نقدی\"\n    },\n    {\n      \"id\": \"tx-3\",\n      \"documentNumber\": \"3\",\n      \"amount\": \"350000\",\n      \"date\": \"1405/08/30\",\n      \"type\": \"transfer\",\n      \"account\": \"بانک ملی\",\n      \"destinationAccount\": \"صندوق\",\n      \"feeAmount\": 5000\n    },\n    {\n      \"id\": 4,\n      \"documentNumber\": 4,\n      \"amount\": 900000,\n      \"date\": \"1405/09/10\",\n      \"type\": \"expense\",\n      \"isCompound\": true,\n      \"compoundSources\": [\n        {\n          \"id\": \"s1\",\n          \"account\": \"بانک ملی\",\n          \"amount\": 900000\n        }\n      ],\n      \"compoundDestinations\": [\n        {\n          \"id\": \"d1\",\n          \"account\": \"خرید روزانه و سوپرمارکت\",\n          \"amount\": 900000\n        }\n      ]\n    },\n    {\n      \"id\": 5,\n      \"documentNumber\": 5,\n      \"amount\": 2000000,\n      \"date\": \"1405/09/12\",\n      \"type\": \"income\",\n      \"method\": \"check\",\n      \"check\": {\n        \"number\": \"77\",\n        \"status\": \"pending\"\n      },\n      \"account\": \"حساب نمونه جدید\"\n    }\n  ],\n  \"checks\": [\n    {\n      \"id\": \"c1\",\n      \"type\": \"received\",\n      \"amount\": 2000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"loans\": [\n    {\n      \"id\": 9,\n      \"type\": \"purchase\",\n      \"name\": \"یخچال\",\n      \"amount\": 90000000,\n      \"installmentsCount\": 2\n    }\n  ],\n  \"installments\": [\n    {\n      \"id\": 901,\n      \"loanId\": 9,\n      \"installmentNumber\": 1,\n      \"amount\": 45000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"budgets\": [\n    {\n      \"id\": 1,\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"amount\": 5000000\n    }\n  ],\n  \"fiscalYears\": [\n    {\n      \"id\": \"fy-1405\",\n      \"title\": \"سال مالی 1405\",\n      \"startDate\": \"1405/01/01\",\n      \"endDate\": \"1405/12/29\",\n      \"isClosed\": false\n    }\n  ],\n  \"activeFiscalYearId\": \"fy-1405\",\n  \"shortcuts\": [\n    {\n      \"id\": 1,\n      \"title\": \"قهوه\",\n      \"amount\": 120000,\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\"\n    }\n  ],\n  \"familyMembers\": [\n    \"سارا\"\n  ],\n  \"projects\": [\n    \"خانه\"\n  ],\n  \"storageData\": {\n    \"hesabno:accounts_v5\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:accounts\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:transactions\": \"[{\\\"id\\\":1,\\\"documentNumber\\\":1,\\\"title\\\":\\\"واریز حقوق\\\",\\\"amount\\\":45000000,\\\"date\\\":\\\"1405/09/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"category\\\":\\\"حقوق\\\"},{\\\"id\\\":2,\\\"documentNumber\\\":2,\\\"title\\\":\\\"خرید\\\",\\\"amount\\\":1250000,\\\"date\\\":\\\"1405/09/03\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"notes\\\":\\\"نقدی\\\"},{\\\"id\\\":\\\"tx-3\\\",\\\"documentNumber\\\":\\\"3\\\",\\\"amount\\\":\\\"350000\\\",\\\"date\\\":\\\"1405/08/30\\\",\\\"type\\\":\\\"transfer\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"destinationAccount\\\":\\\"صندوق\\\",\\\"feeAmount\\\":5000},{\\\"id\\\":4,\\\"documentNumber\\\":4,\\\"amount\\\":900000,\\\"date\\\":\\\"1405/09/10\\\",\\\"type\\\":\\\"expense\\\",\\\"isCompound\\\":true,\\\"compoundSources\\\":[{\\\"id\\\":\\\"s1\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"amount\\\":900000}],\\\"compoundDestinations\\\":[{\\\"id\\\":\\\"d1\\\",\\\"account\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":900000}]},{\\\"id\\\":5,\\\"documentNumber\\\":5,\\\"amount\\\":2000000,\\\"date\\\":\\\"1405/09/12\\\",\\\"type\\\":\\\"income\\\",\\\"method\\\":\\\"check\\\",\\\"check\\\":{\\\"number\\\":\\\"77\\\",\\\"status\\\":\\\"pending\\\"},\\\"account\\\":\\\"حساب نمونه جدید\\\"}]\",\n    \"hesabno:checks\": \"[{\\\"id\\\":\\\"c1\\\",\\\"type\\\":\\\"received\\\",\\\"amount\\\":2000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:loans\": \"[{\\\"id\\\":9,\\\"type\\\":\\\"purchase\\\",\\\"name\\\":\\\"یخچال\\\",\\\"amount\\\":90000000,\\\"installmentsCount\\\":2}]\",\n    \"hesabno:installments\": \"[{\\\"id\\\":901,\\\"loanId\\\":9,\\\"installmentNumber\\\":1,\\\"amount\\\":45000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:recurring_rules\": \"[]\",\n    \"hesabno:budgets\": \"[{\\\"id\\\":1,\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":5000000}]\",\n    \"hesabno:fiscal_years\": \"[{\\\"id\\\":\\\"fy-1405\\\",\\\"title\\\":\\\"سال مالی 1405\\\",\\\"startDate\\\":\\\"1405/01/01\\\",\\\"endDate\\\":\\\"1405/12/29\\\",\\\"isClosed\\\":false}]\",\n    \"hesabno:active_fiscal_year_id\": \"fy-1405\",\n    \"hesabno:shortcuts\": \"[{\\\"id\\\":1,\\\"title\\\":\\\"قهوه\\\",\\\"amount\\\":120000,\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\"}]\",\n    \"hesabno:familyMembers\": \"[\\\"سارا\\\"]\",\n    \"hesabno:family_members\": null,\n    \"hesabno:projects\": \"[\\\"خانه\\\"]\",\n    \"hesabno:homeWidgets\": \"[\\\"todayExpenses\\\",\\\"recent\\\"]\",\n    \"hesabno:projectMeta\": \"{\\\"خانه\\\":{\\\"icon\\\":\\\"🏠\\\"}}\",\n    \"hesabno:familyMemberMeta\": null,\n    \"hesabno:payambank:inbox\": \"[{\\\"id\\\":\\\"s1\\\",\\\"date\\\":\\\"1405/09/01\\\",\\\"body\\\":\\\"برداشت ۱۲۰۰۰۰۰\\\"}]\",\n    \"hesabno:payambank:custom_patterns\": null,\n    \"hesabno:user_profile\": \"{\\\"fullName\\\":\\\"کاربر نمونه\\\",\\\"plan\\\":\\\"free\\\"}\",\n    \"hesabno:local_snapshots\": null,\n    \"hesabno:last_backup_date\": \"۲۰ آذر ۱۴۰۵، ۱۴:۳۲\",\n    \"hesabno:exported_files\": null\n  },\n  \"settingsData\": {\n    \"hesabno:reminder\": \"true\",\n    \"hesabno:reminderTime\": \"21:00\",\n    \"hesabno:checkAlertDays\": null,\n    \"hesabno:currency\": \"rial\",\n    \"hesabno:theme\": \"dark\",\n    \"hesabno:calendar\": null,\n    \"hesabno:numFormat\": \"comma\",\n    \"hesabno:dashboardPeriod\": null,\n    \"hesabno:includeCashInDashboard\": null,\n    \"hesabno:always_show_more_tx_options\": null\n  },\n  \"attachments\": {}\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": true,
+    "errorMessage": null,
+    "healthVerified": true,
+    "sourceType": "hesabno",
+    "sourceTitle": "پشتیبان رسمی نرم‌افزار My Money (JSON)",
+    "sourceDescription": "تأییدشده توسط سپر سلامت فایل پشتیبان (نسخه 5.1)",
+    "transactionsCount": 5,
+    "newAccounts": [
+     {
+      "name": "خرید روزانه و سوپرمارکت",
+      "group": "expense"
+     },
+     {
+      "name": "حساب نمونه جدید",
+      "group": "person"
+     }
+    ],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "1405/08/30",
+     "to": "1405/09/12"
+    },
+    "totalTurnover": 49500000,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 5,
+    "rawRowCount": 5
+   },
+   "validateResetData": true,
+   "validateEnvelope": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "storage-legacy-version"
+    ],
+    "accounts": 5,
+    "transactions": 5,
+    "storageKeys": 23,
+    "legacy": true
+   },
+   "planRestore": {
+    "ok": true,
+    "legacy": true,
+    "writes": [
+     "hesabno:accounts_v5",
+     "hesabno:accounts",
+     "hesabno:transactions",
+     "hesabno:checks",
+     "hesabno:loans",
+     "hesabno:installments",
+     "hesabno:recurring_rules",
+     "hesabno:budgets",
+     "hesabno:fiscal_years",
+     "hesabno:active_fiscal_year_id",
+     "hesabno:shortcuts",
+     "hesabno:familyMembers",
+     "hesabno:projects",
+     "hesabno:homeWidgets",
+     "hesabno:projectMeta",
+     "hesabno:payambank:inbox",
+     "hesabno:user_profile",
+     "hesabno:last_backup_date"
+    ],
+    "deletes": [
+     "hesabno:family_members",
+     "hesabno:familyMemberMeta",
+     "hesabno:payambank:custom_patterns",
+     "hesabno:local_snapshots",
+     "hesabno:exported_files"
+    ],
+    "untouched": [
+     "hesabno:check_settlement_dates"
+    ]
+   }
+  },
+  {
+   "name": "5.1 without storageData",
+   "text": "{\n  \"version\": \"5.1\",\n  \"exportDate\": \"1404/12/01\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"documentNumber\": 1,\n      \"title\": \"واریز حقوق\",\n      \"amount\": 45000000,\n      \"date\": \"1405/09/01\",\n      \"type\": \"income\",\n      \"account\": \"بانک ملی\",\n      \"category\": \"حقوق\"\n    },\n    {\n      \"id\": 2,\n      \"documentNumber\": 2,\n      \"title\": \"خرید\",\n      \"amount\": 1250000,\n      \"date\": \"1405/09/03\",\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"notes\": \"نقدی\"\n    },\n    {\n      \"id\": \"tx-3\",\n      \"documentNumber\": \"3\",\n      \"amount\": \"350000\",\n      \"date\": \"1405/08/30\",\n      \"type\": \"transfer\",\n      \"account\": \"بانک ملی\",\n      \"destinationAccount\": \"صندوق\",\n      \"feeAmount\": 5000\n    },\n    {\n      \"id\": 4,\n      \"documentNumber\": 4,\n      \"amount\": 900000,\n      \"date\": \"1405/09/10\",\n      \"type\": \"expense\",\n      \"isCompound\": true,\n      \"compoundSources\": [\n        {\n          \"id\": \"s1\",\n          \"account\": \"بانک ملی\",\n          \"amount\": 900000\n        }\n      ],\n      \"compoundDestinations\": [\n        {\n          \"id\": \"d1\",\n          \"account\": \"خرید روزانه و سوپرمارکت\",\n          \"amount\": 900000\n        }\n      ]\n    },\n    {\n      \"id\": 5,\n      \"documentNumber\": 5,\n      \"amount\": 2000000,\n      \"date\": \"1405/09/12\",\n      \"type\": \"income\",\n      \"method\": \"check\",\n      \"check\": {\n        \"number\": \"77\",\n        \"status\": \"pending\"\n      },\n      \"account\": \"حساب نمونه جدید\"\n    }\n  ]\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": true,
+    "errorMessage": null,
+    "healthVerified": true,
+    "sourceType": "hesabno",
+    "sourceTitle": "پشتیبان رسمی نرم‌افزار My Money (JSON)",
+    "sourceDescription": "تأییدشده توسط سپر سلامت فایل پشتیبان (نسخه 5.1)",
+    "transactionsCount": 5,
+    "newAccounts": [
+     {
+      "name": "خرید روزانه و سوپرمارکت",
+      "group": "expense"
+     },
+     {
+      "name": "حساب نمونه جدید",
+      "group": "person"
+     }
+    ],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "1405/08/30",
+     "to": "1405/09/12"
+    },
+    "totalTurnover": 49500000,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 5,
+    "rawRowCount": 5
+   },
+   "validateResetData": null,
+   "validateEnvelope": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "no-storage-data"
+    ],
+    "accounts": 5,
+    "transactions": 5,
+    "storageKeys": 0,
+    "legacy": false
+   },
+   "planRestore": null
+  },
+  {
+   "name": "auto/rolling backup (000a, entries)",
+   "text": "{\n  \"version\": \"5.1\",\n  \"updatedAt\": 1765609000000,\n  \"timestamp\": 1765609000000,\n  \"currency\": \"rial\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"documentNumber\": 1,\n      \"title\": \"واریز حقوق\",\n      \"amount\": 45000000,\n      \"date\": \"1405/09/01\",\n      \"type\": \"income\",\n      \"account\": \"بانک ملی\",\n      \"category\": \"حقوق\"\n    },\n    {\n      \"id\": 2,\n      \"documentNumber\": 2,\n      \"title\": \"خرید\",\n      \"amount\": 1250000,\n      \"date\": \"1405/09/03\",\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"notes\": \"نقدی\"\n    },\n    {\n      \"id\": \"tx-3\",\n      \"documentNumber\": \"3\",\n      \"amount\": \"350000\",\n      \"date\": \"1405/08/30\",\n      \"type\": \"transfer\",\n      \"account\": \"بانک ملی\",\n      \"destinationAccount\": \"صندوق\",\n      \"feeAmount\": 5000\n    },\n    {\n      \"id\": 4,\n      \"documentNumber\": 4,\n      \"amount\": 900000,\n      \"date\": \"1405/09/10\",\n      \"type\": \"expense\",\n      \"isCompound\": true,\n      \"compoundSources\": [\n        {\n          \"id\": \"s1\",\n          \"account\": \"بانک ملی\",\n          \"amount\": 900000\n        }\n      ],\n      \"compoundDestinations\": [\n        {\n          \"id\": \"d1\",\n          \"account\": \"خرید روزانه و سوپرمارکت\",\n          \"amount\": 900000\n        }\n      ]\n    },\n    {\n      \"id\": 5,\n      \"documentNumber\": 5,\n      \"amount\": 2000000,\n      \"date\": \"1405/09/12\",\n      \"type\": \"income\",\n      \"method\": \"check\",\n      \"check\": {\n        \"number\": \"77\",\n        \"status\": \"pending\"\n      },\n      \"account\": \"حساب نمونه جدید\"\n    }\n  ],\n  \"storageData\": {\n    \"hesabno:accounts_v5\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:accounts\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:transactions\": \"[{\\\"id\\\":1,\\\"documentNumber\\\":1,\\\"title\\\":\\\"واریز حقوق\\\",\\\"amount\\\":45000000,\\\"date\\\":\\\"1405/09/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"category\\\":\\\"حقوق\\\"},{\\\"id\\\":2,\\\"documentNumber\\\":2,\\\"title\\\":\\\"خرید\\\",\\\"amount\\\":1250000,\\\"date\\\":\\\"1405/09/03\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"notes\\\":\\\"نقدی\\\"},{\\\"id\\\":\\\"tx-3\\\",\\\"documentNumber\\\":\\\"3\\\",\\\"amount\\\":\\\"350000\\\",\\\"date\\\":\\\"1405/08/30\\\",\\\"type\\\":\\\"transfer\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"destinationAccount\\\":\\\"صندوق\\\",\\\"feeAmount\\\":5000},{\\\"id\\\":4,\\\"documentNumber\\\":4,\\\"amount\\\":900000,\\\"date\\\":\\\"1405/09/10\\\",\\\"type\\\":\\\"expense\\\",\\\"isCompound\\\":true,\\\"compoundSources\\\":[{\\\"id\\\":\\\"s1\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"amount\\\":900000}],\\\"compoundDestinations\\\":[{\\\"id\\\":\\\"d1\\\",\\\"account\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":900000}]},{\\\"id\\\":5,\\\"documentNumber\\\":5,\\\"amount\\\":2000000,\\\"date\\\":\\\"1405/09/12\\\",\\\"type\\\":\\\"income\\\",\\\"method\\\":\\\"check\\\",\\\"check\\\":{\\\"number\\\":\\\"77\\\",\\\"status\\\":\\\"pending\\\"},\\\"account\\\":\\\"حساب نمونه جدید\\\"}]\",\n    \"hesabno:checks\": \"[{\\\"id\\\":\\\"c1\\\",\\\"type\\\":\\\"received\\\",\\\"amount\\\":2000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:loans\": \"[{\\\"id\\\":9,\\\"type\\\":\\\"purchase\\\",\\\"name\\\":\\\"یخچال\\\",\\\"amount\\\":90000000,\\\"installmentsCount\\\":2}]\",\n    \"hesabno:installments\": \"[{\\\"id\\\":901,\\\"loanId\\\":9,\\\"installmentNumber\\\":1,\\\"amount\\\":45000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:recurring_rules\": \"[]\",\n    \"hesabno:budgets\": \"[{\\\"id\\\":1,\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":5000000}]\",\n    \"hesabno:fiscal_years\": \"[{\\\"id\\\":\\\"fy-1405\\\",\\\"title\\\":\\\"سال مالی 1405\\\",\\\"startDate\\\":\\\"1405/01/01\\\",\\\"endDate\\\":\\\"1405/12/29\\\",\\\"isClosed\\\":false}]\",\n    \"hesabno:active_fiscal_year_id\": \"fy-1405\",\n    \"hesabno:shortcuts\": \"[{\\\"id\\\":1,\\\"title\\\":\\\"قهوه\\\",\\\"amount\\\":120000,\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\"}]\",\n    \"hesabno:familyMembers\": \"[\\\"سارا\\\"]\",\n    \"hesabno:family_members\": null,\n    \"hesabno:projects\": \"[\\\"خانه\\\"]\",\n    \"hesabno:homeWidgets\": \"[\\\"todayExpenses\\\",\\\"recent\\\"]\",\n    \"hesabno:projectMeta\": \"{\\\"خانه\\\":{\\\"icon\\\":\\\"🏠\\\"}}\",\n    \"hesabno:familyMemberMeta\": null,\n    \"hesabno:payambank:inbox\": \"[{\\\"id\\\":\\\"s1\\\",\\\"date\\\":\\\"1405/09/01\\\",\\\"body\\\":\\\"برداشت ۱۲۰۰۰۰۰\\\"}]\",\n    \"hesabno:payambank:custom_patterns\": null,\n    \"hesabno:user_profile\": \"{\\\"fullName\\\":\\\"کاربر نمونه\\\",\\\"plan\\\":\\\"free\\\"}\",\n    \"hesabno:local_snapshots\": null,\n    \"hesabno:last_backup_date\": \"۲۰ آذر ۱۴۰۵، ۱۴:۳۲\",\n    \"hesabno:exported_files\": null,\n    \"hesabno:check_settlement_dates\": \"{\\\"c1\\\":\\\"1405/10/02\\\"}\"\n  },\n  \"entries\": {\n    \"hesabno:accounts_v5\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:accounts\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:transactions\": \"[{\\\"id\\\":1,\\\"documentNumber\\\":1,\\\"title\\\":\\\"واریز حقوق\\\",\\\"amount\\\":45000000,\\\"date\\\":\\\"1405/09/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"category\\\":\\\"حقوق\\\"},{\\\"id\\\":2,\\\"documentNumber\\\":2,\\\"title\\\":\\\"خرید\\\",\\\"amount\\\":1250000,\\\"date\\\":\\\"1405/09/03\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"notes\\\":\\\"نقدی\\\"},{\\\"id\\\":\\\"tx-3\\\",\\\"documentNumber\\\":\\\"3\\\",\\\"amount\\\":\\\"350000\\\",\\\"date\\\":\\\"1405/08/30\\\",\\\"type\\\":\\\"transfer\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"destinationAccount\\\":\\\"صندوق\\\",\\\"feeAmount\\\":5000},{\\\"id\\\":4,\\\"documentNumber\\\":4,\\\"amount\\\":900000,\\\"date\\\":\\\"1405/09/10\\\",\\\"type\\\":\\\"expense\\\",\\\"isCompound\\\":true,\\\"compoundSources\\\":[{\\\"id\\\":\\\"s1\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"amount\\\":900000}],\\\"compoundDestinations\\\":[{\\\"id\\\":\\\"d1\\\",\\\"account\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":900000}]},{\\\"id\\\":5,\\\"documentNumber\\\":5,\\\"amount\\\":2000000,\\\"date\\\":\\\"1405/09/12\\\",\\\"type\\\":\\\"income\\\",\\\"method\\\":\\\"check\\\",\\\"check\\\":{\\\"number\\\":\\\"77\\\",\\\"status\\\":\\\"pending\\\"},\\\"account\\\":\\\"حساب نمونه جدید\\\"}]\",\n    \"hesabno:checks\": \"[{\\\"id\\\":\\\"c1\\\",\\\"type\\\":\\\"received\\\",\\\"amount\\\":2000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:loans\": \"[{\\\"id\\\":9,\\\"type\\\":\\\"purchase\\\",\\\"name\\\":\\\"یخچال\\\",\\\"amount\\\":90000000,\\\"installmentsCount\\\":2}]\",\n    \"hesabno:installments\": \"[{\\\"id\\\":901,\\\"loanId\\\":9,\\\"installmentNumber\\\":1,\\\"amount\\\":45000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:recurring_rules\": \"[]\",\n    \"hesabno:budgets\": \"[{\\\"id\\\":1,\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":5000000}]\",\n    \"hesabno:fiscal_years\": \"[{\\\"id\\\":\\\"fy-1405\\\",\\\"title\\\":\\\"سال مالی 1405\\\",\\\"startDate\\\":\\\"1405/01/01\\\",\\\"endDate\\\":\\\"1405/12/29\\\",\\\"isClosed\\\":false}]\",\n    \"hesabno:active_fiscal_year_id\": \"fy-1405\",\n    \"hesabno:shortcuts\": \"[{\\\"id\\\":1,\\\"title\\\":\\\"قهوه\\\",\\\"amount\\\":120000,\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\"}]\",\n    \"hesabno:familyMembers\": \"[\\\"سارا\\\"]\",\n    \"hesabno:projects\": \"[\\\"خانه\\\"]\",\n    \"hesabno:homeWidgets\": \"[\\\"todayExpenses\\\",\\\"recent\\\"]\",\n    \"hesabno:projectMeta\": \"{\\\"خانه\\\":{\\\"icon\\\":\\\"🏠\\\"}}\",\n    \"hesabno:payambank:inbox\": \"[{\\\"id\\\":\\\"s1\\\",\\\"date\\\":\\\"1405/09/01\\\",\\\"body\\\":\\\"برداشت ۱۲۰۰۰۰۰\\\"}]\",\n    \"hesabno:user_profile\": \"{\\\"fullName\\\":\\\"کاربر نمونه\\\",\\\"plan\\\":\\\"free\\\"}\",\n    \"hesabno:last_backup_date\": \"۲۰ آذر ۱۴۰۵، ۱۴:۳۲\",\n    \"hesabno:check_settlement_dates\": \"{\\\"c1\\\":\\\"1405/10/02\\\"}\",\n    \"hesabno:currency\": \"rial\",\n    \"hesabno:theme\": \"dark\"\n  },\n  \"attachments\": {}\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": true,
+    "errorMessage": null,
+    "healthVerified": true,
+    "sourceType": "hesabno",
+    "sourceTitle": "پشتیبان رسمی نرم‌افزار My Money (JSON)",
+    "sourceDescription": "تأییدشده توسط سپر سلامت فایل پشتیبان (نسخه 5.1)",
+    "transactionsCount": 5,
+    "newAccounts": [
+     {
+      "name": "خرید روزانه و سوپرمارکت",
+      "group": "expense"
+     },
+     {
+      "name": "حساب نمونه جدید",
+      "group": "person"
+     }
+    ],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "1405/08/30",
+     "to": "1405/09/12"
+    },
+    "totalTurnover": 49500000,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 5,
+    "rawRowCount": 5
+   },
+   "validateResetData": true,
+   "validateEnvelope": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "accounts": 5,
+    "transactions": 5,
+    "storageKeys": 24,
+    "legacy": false
+   },
+   "planRestore": {
+    "ok": true,
+    "legacy": false,
+    "writes": [
+     "hesabno:accounts_v5",
+     "hesabno:accounts",
+     "hesabno:transactions",
+     "hesabno:checks",
+     "hesabno:loans",
+     "hesabno:installments",
+     "hesabno:recurring_rules",
+     "hesabno:budgets",
+     "hesabno:fiscal_years",
+     "hesabno:active_fiscal_year_id",
+     "hesabno:shortcuts",
+     "hesabno:familyMembers",
+     "hesabno:projects",
+     "hesabno:homeWidgets",
+     "hesabno:projectMeta",
+     "hesabno:payambank:inbox",
+     "hesabno:user_profile",
+     "hesabno:last_backup_date",
+     "hesabno:check_settlement_dates"
+    ],
+    "deletes": [
+     "hesabno:family_members",
+     "hesabno:familyMemberMeta",
+     "hesabno:payambank:custom_patterns",
+     "hesabno:local_snapshots",
+     "hesabno:exported_files"
+    ],
+    "untouched": []
+   }
+  },
+  {
+   "name": "numeric version 5 and null storageData",
+   "text": "{\n  \"version\": 5,\n  \"exportDate\": \"۲۲ آذر ۱۴۰۵، ۱۰:۱۵\",\n  \"shamsiDate\": \"1405/09/22\",\n  \"timestamp\": 1765609000000,\n  \"currency\": \"rial\",\n  \"numberFormat\": \"comma\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"documentNumber\": 1,\n      \"title\": \"واریز حقوق\",\n      \"amount\": 45000000,\n      \"date\": \"1405/09/01\",\n      \"type\": \"income\",\n      \"account\": \"بانک ملی\",\n      \"category\": \"حقوق\"\n    },\n    {\n      \"id\": 2,\n      \"documentNumber\": 2,\n      \"title\": \"خرید\",\n      \"amount\": 1250000,\n      \"date\": \"1405/09/03\",\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"notes\": \"نقدی\"\n    },\n    {\n      \"id\": \"tx-3\",\n      \"documentNumber\": \"3\",\n      \"amount\": \"350000\",\n      \"date\": \"1405/08/30\",\n      \"type\": \"transfer\",\n      \"account\": \"بانک ملی\",\n      \"destinationAccount\": \"صندوق\",\n      \"feeAmount\": 5000\n    },\n    {\n      \"id\": 4,\n      \"documentNumber\": 4,\n      \"amount\": 900000,\n      \"date\": \"1405/09/10\",\n      \"type\": \"expense\",\n      \"isCompound\": true,\n      \"compoundSources\": [\n        {\n          \"id\": \"s1\",\n          \"account\": \"بانک ملی\",\n          \"amount\": 900000\n        }\n      ],\n      \"compoundDestinations\": [\n        {\n          \"id\": \"d1\",\n          \"account\": \"خرید روزانه و سوپرمارکت\",\n          \"amount\": 900000\n        }\n      ]\n    },\n    {\n      \"id\": 5,\n      \"documentNumber\": 5,\n      \"amount\": 2000000,\n      \"date\": \"1405/09/12\",\n      \"type\": \"income\",\n      \"method\": \"check\",\n      \"check\": {\n        \"number\": \"77\",\n        \"status\": \"pending\"\n      },\n      \"account\": \"حساب نمونه جدید\"\n    }\n  ],\n  \"checks\": [\n    {\n      \"id\": \"c1\",\n      \"type\": \"received\",\n      \"amount\": 2000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"loans\": [\n    {\n      \"id\": 9,\n      \"type\": \"purchase\",\n      \"name\": \"یخچال\",\n      \"amount\": 90000000,\n      \"installmentsCount\": 2\n    }\n  ],\n  \"installments\": [\n    {\n      \"id\": 901,\n      \"loanId\": 9,\n      \"installmentNumber\": 1,\n      \"amount\": 45000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"budgets\": [\n    {\n      \"id\": 1,\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"amount\": 5000000\n    }\n  ],\n  \"fiscalYears\": [\n    {\n      \"id\": \"fy-1405\",\n      \"title\": \"سال مالی 1405\",\n      \"startDate\": \"1405/01/01\",\n      \"endDate\": \"1405/12/29\",\n      \"isClosed\": false\n    }\n  ],\n  \"activeFiscalYearId\": \"fy-1405\",\n  \"shortcuts\": [\n    {\n      \"id\": 1,\n      \"title\": \"قهوه\",\n      \"amount\": 120000,\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\"\n    }\n  ],\n  \"familyMembers\": [\n    \"سارا\"\n  ],\n  \"projects\": [\n    \"خانه\"\n  ],\n  \"storageData\": null,\n  \"settingsData\": {\n    \"hesabno:reminder\": \"true\",\n    \"hesabno:reminderTime\": \"21:00\",\n    \"hesabno:checkAlertDays\": null,\n    \"hesabno:currency\": \"rial\",\n    \"hesabno:theme\": \"dark\",\n    \"hesabno:calendar\": null,\n    \"hesabno:numFormat\": \"comma\",\n    \"hesabno:dashboardPeriod\": null,\n    \"hesabno:includeCashInDashboard\": null,\n    \"hesabno:always_show_more_tx_options\": null\n  },\n  \"attachments\": {}\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": true,
+    "errorMessage": null,
+    "healthVerified": true,
+    "sourceType": "hesabno",
+    "sourceTitle": "پشتیبان رسمی نرم‌افزار My Money (JSON)",
+    "sourceDescription": "تأییدشده توسط سپر سلامت فایل پشتیبان (نسخه 5)",
+    "transactionsCount": 5,
+    "newAccounts": [
+     {
+      "name": "خرید روزانه و سوپرمارکت",
+      "group": "expense"
+     },
+     {
+      "name": "حساب نمونه جدید",
+      "group": "person"
+     }
+    ],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "1405/08/30",
+     "to": "1405/09/12"
+    },
+    "totalTurnover": 49500000,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 5,
+    "rawRowCount": 5
+   },
+   "validateResetData": null,
+   "validateEnvelope": {
+    "ok": false,
+    "errors": [
+     "version"
+    ],
+    "warnings": [
+     "no-storage-data"
+    ],
+    "accounts": 5,
+    "transactions": 5,
+    "storageKeys": 0,
+    "legacy": false
+   },
+   "planRestore": null
+  },
+  {
+   "name": "numeric version 5.1, no dates",
+   "text": "{\n  \"version\": 5.1,\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"amount\": 100\n    },\n    {\n      \"id\": 2,\n      \"amount\": \"\"\n    },\n    {\n      \"id\": 3,\n      \"amount\": null\n    },\n    {\n      \"id\": 4\n    }\n  ]\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": true,
+    "errorMessage": null,
+    "healthVerified": true,
+    "sourceType": "hesabno",
+    "sourceTitle": "پشتیبان رسمی نرم‌افزار My Money (JSON)",
+    "sourceDescription": "تأییدشده توسط سپر سلامت فایل پشتیبان (نسخه 5.1)",
+    "transactionsCount": 4,
+    "newAccounts": [
+     {
+      "name": "خرید روزانه و سوپرمارکت",
+      "group": "expense"
+     },
+     {
+      "name": "حساب نمونه جدید",
+      "group": "person"
+     }
+    ],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "1405/09/22",
+     "to": "1405/09/22"
+    },
+    "totalTurnover": 100,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 4,
+    "rawRowCount": 4
+   },
+   "validateResetData": null,
+   "validateEnvelope": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "no-storage-data"
+    ],
+    "accounts": 5,
+    "transactions": 4,
+    "storageKeys": 0,
+    "legacy": false
+   },
+   "planRestore": null
+  },
+  {
+   "name": "no version, arrays only",
+   "text": "{\n  \"accounts\": [],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"amount\": 5,\n      \"date\": \"1405/01/01\"\n    }\n  ]\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": true,
+    "errorMessage": null,
+    "healthVerified": true,
+    "sourceType": "hesabno",
+    "sourceTitle": "پشتیبان رسمی نرم‌افزار My Money (JSON)",
+    "sourceDescription": "تأییدشده توسط سپر سلامت فایل پشتیبان (نسخه 5.1)",
+    "transactionsCount": 1,
+    "newAccounts": [],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "1405/01/01",
+     "to": "1405/01/01"
+    },
+    "totalTurnover": 5,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 1,
+    "rawRowCount": 1
+   },
+   "validateResetData": null,
+   "validateEnvelope": {
+    "ok": false,
+    "errors": [
+     "version"
+    ],
+    "warnings": [
+     "no-storage-data"
+    ],
+    "accounts": 0,
+    "transactions": 1,
+    "storageKeys": 0,
+    "legacy": false
+   },
+   "planRestore": null
+  },
+  {
+   "name": "empty backup",
+   "text": "{\n  \"version\": \"5.1\",\n  \"accounts\": [],\n  \"transactions\": []\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": true,
+    "errorMessage": null,
+    "healthVerified": true,
+    "sourceType": "hesabno",
+    "sourceTitle": "پشتیبان رسمی نرم‌افزار My Money (JSON)",
+    "sourceDescription": "تأییدشده توسط سپر سلامت فایل پشتیبان (نسخه 5.1)",
+    "transactionsCount": 0,
+    "newAccounts": [],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "1405/09/22",
+     "to": "1405/09/22"
+    },
+    "totalTurnover": 0,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 0,
+    "rawRowCount": 0
+   },
+   "validateResetData": null,
+   "validateEnvelope": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "no-storage-data"
+    ],
+    "accounts": 0,
+    "transactions": 0,
+    "storageKeys": 0,
+    "legacy": false
+   },
+   "planRestore": null
+  },
+  {
+   "name": "encrypted (203)",
+   "text": "{\n  \"format\": \"hesabno-encrypted-backup\",\n  \"version\": 1,\n  \"kdf\": {\n    \"name\": \"PBKDF2\",\n    \"hash\": \"SHA-256\",\n    \"iterations\": 310000,\n    \"salt\": \"AAECAwQFBgcICQoLDA0ODw==\"\n  },\n  \"cipher\": {\n    \"name\": \"AES-GCM\",\n    \"iv\": \"oKGio6Slpqeoqaqr\"\n  },\n  \"ciphertext\": \"jk1QASMZIm4ItXZUr8UjxRT0u0DyMcQwbQP2A7ifbJlSMRdmC6AwVafVLV/hPZX2iX+y+o7hIJUmXoSMpa7HBabTd4V8nDggSt4EKM1WJeNTxKmS7ychrra72vbawObTHy6h+lucw1nkL80hp5xFzISOmJ63aM7MAJaJNZSrYYwj1Ee7e/NyGNg0APAqg5d5NcUzNy+hWReTlfhrNmw/aWZUiFkXKiIhz43XQwCdBMufBmvrlfm6Bg5Cl7O62athKZWgAgBTmaxV8q/cJE6BShyXLY642daa8P+R6AwVP7G0PSSayFr/DAZThItyK/nIEEqL/Qkr6vzuT2fqYdGBcvbMIb2Rp41SQLR9EJL0fe2Uja8cYNbsJpO37LT64JvxR+3/8eBa9SEi1PRdv/iVvd6I+MRIvbQrkyLkBev3GOJXTp9O1/SmQBWSZ/vQdmaYdoL6nvJpuN3o0FFNVvbRRrYbg6oSTiIJz17j475GsvcFzBhx660MAArlub6yo5yBWekuDRMmSs4M18f84RC+PRF+ihp0eEO9twkdpbB+OC2eHpRE2AI0oOdalXDavvW/xSUBVJk1C3r1akpfav0DBVLG9AJQf6eebAYo1dKayoQ11CtYIHB81iTS+Xppr8xaJY0Fj21XG4qCF2UYuz70+gemad44KvM4S07cAhAvIg49rCw9BhQP2+cFIDdxFeKnbdaWai4FNOIzriRHLdemW3PNrElh+uT0pDWIYNkes7Esh6c1/YbaM+Buke3jJGcT0DE0r/l5IbUfMHMhGcISJbEtPEEsaVcxqM6ZcqT54NAatbz+quI3aOJZ6yCFDR8g9r7EKLvWzIRksH9D3a9IjTpztlBxyttgx2LGY/kmqefxYfKES0+tCuwbvHmk5BgPP1GISK0JBe9YtpQJNWkprpTQQVk9pnf1AF5Ea7fnFk0dj8FnBZozSlL1a/jvgk3MoZhFyg7Ds/aXyfoPIQnVjSV+04wAFxhEV39zLgeJ36bcJD7OTp0Ax3dcjcv4AYNQnLvl4ebXsI4Qt9Bpj15x0N9GoAEyQvL7vrf7r3mp00Hr6NMDjZYTP2PEMil9QS1lCcNGk6Qx+vWTqelBsCGVgrGrpe839I5O3hPhx0cgjqwKAZ7zl+tlWHCjcWkVDsB0gdWj6PnDxtp8RTJ79lpJbdpEzz/VFKDzVuOf7AxAQruXXgTkVq9HJsyjK2zfJHf+JGBs7ydbH8ltZZPNF7cIGOrXzBaQpL/RjCgeW4RHBGhlltNrAvntU3CMDqF9xn6QUruI836MPF0TfX3cdfwfY0v0a3+H4yhmuQ0ni3ztSLpxUEwH/0GBliMXk+TnQhCvOP84+rk3zkihJUBIQ93IraKUM/xCCLKMRJtGG+ieKOQCtmRcePI7OWg05vQVTQ5OzSCJAp5gNBBKaNZAZCWRyu/xm3wHfilhyYDzWxVTg6u4wziVL70MSFGfdy0wLQPHWhEKGKhoBlG5AAcpZCJFjCeHe96xfpVo/GTWe8DrnZGRvOjN31+T5EBAKbVGfv1kNdnH5JJfMVLLdc/KBf5bu78XfTIHb9HS4O38hpDuxVOBvNgvEffP7gwl/Ew9hac4M6bNgcudHJ1g7CGlk70QSJ3xSamzIVFQHflHbuKjNqzuRSDD+HkBJIO/gidiEhNDZNfbSLBO3PjEJxLb5LDwJ/e0fhkQPexvFC3Zki0MQ6iwTw/AF0QUvfIq7FOCLu+NJ3oCv/aOJo2JGu8a1uo8DjRiFQCrcbBA6/CcK1isRcCS+zZDj279NS7sB/9vANz6ct7ZP5BfYv6wK0XfC5shT8vhmuPm3EXCvPoFZ0BekUy39eitUOGTs44Kb3VCY4QyPxdNJuMzKx3F3sTinJJ/VibD63rObFLJjCaGQrGm7cIT0evs268UfCCDnAY3NZcEcMqikb4UM6SGxr2acfiQqbsmGrTBvEQn01SyVdZHkcgDTQSV5HQcpdlOr861mqQQ/TV38xJMC9BFSo+7uMfYBfJUtshxsJizVhzo/dEU7ayFfDt++mwf+8GwRL4t3X2UIbD879FwQkIu9N+JEfE8s8F9cM997mueIip1Al/O0+NCSncizQ2q/fZ/OHITw0QvxZZv085RLETEBpqi0oHxj2lH/dwNGuDeiBtLFB5ze6DqDscTBfgV35BiJP+A2HHtnZF+dnhp903ifjz/4PzuRsj3RYTZoOv1wZkhGvyUfFtW0uEDFIKaG7Lum0mDthyYYKT0vSQENFQIoqVfWe2g5lkweAOFiT/TFmX+EvhqcykyBuS5zE2Si4qUiaOmbL/2Mmvu0keuVOCFSIs+fjVGjD6FtFizoqdpTA3pHWpIaf5GcfEbhFhKJK1vLAhzUCz8ffKyfN5GgKqiDChgKSH/OeLLNEKS1qWD7gl6MDeRCvVhwgq1Xe/hFmovgJveNkKDZJNQMyLUUZh2vkCHfihrWPdDdHyhHIFfYnoQTvEQOg+floc9dEUNHUhZKFJ0C+yHhUhKSr9JyNpaOeFOW7t/episb3DM12LsOszxJw2JYublVZnINaVovT1gPA+UEfmST9+Rq2g1Y41rwqZgZWaadIDy6Uf26Tqyl2WsHsI6ZxuYsyTtaj6XsW7285UZIhSzrh9y5N/rBSdBvDfG/AWBnhwdiqvUVrc+G44subBXq0J9NibWO++OIew=\"\n}",
+   "passphrase": "synthetic-test-passphrase",
+   "routesToGq": true,
+   "gq": {
+    "success": false,
+    "errorMessage": "این فایل یک پشتیبان رمزگذاری‌شده است. برای بازیابی آن از بخش «پشتیبان رمزگذاری‌شده» در تب پشتیبان‌گیری استفاده کنید.",
+    "healthVerified": false,
+    "sourceType": "hesabno",
+    "sourceTitle": "سپر سلامت فایل پشتیبان",
+    "sourceDescription": "بررسی یکپارچگی و سلامت ساختار فایل پشتیبان",
+    "transactionsCount": 0,
+    "newAccounts": [],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "",
+     "to": ""
+    },
+    "totalTurnover": 0,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 0,
+    "rawRowCount": 0
+   },
+   "validateResetData": null,
+   "validateEnvelope": {
+    "ok": false,
+    "errors": [
+     "version",
+     "missing-field",
+     "missing-field"
+    ],
+    "warnings": [
+     "no-storage-data"
+    ],
+    "accounts": 0,
+    "transactions": 0,
+    "storageKeys": 0,
+    "legacy": false
+   },
+   "planRestore": null
+  },
+  {
+   "name": "unsupported version",
+   "text": "{\n  \"version\": \"4.0\",\n  \"exportDate\": \"۲۲ آذر ۱۴۰۵، ۱۰:۱۵\",\n  \"shamsiDate\": \"1405/09/22\",\n  \"timestamp\": 1765609000000,\n  \"currency\": \"rial\",\n  \"numberFormat\": \"comma\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"documentNumber\": 1,\n      \"title\": \"واریز حقوق\",\n      \"amount\": 45000000,\n      \"date\": \"1405/09/01\",\n      \"type\": \"income\",\n      \"account\": \"بانک ملی\",\n      \"category\": \"حقوق\"\n    },\n    {\n      \"id\": 2,\n      \"documentNumber\": 2,\n      \"title\": \"خرید\",\n      \"amount\": 1250000,\n      \"date\": \"1405/09/03\",\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"notes\": \"نقدی\"\n    },\n    {\n      \"id\": \"tx-3\",\n      \"documentNumber\": \"3\",\n      \"amount\": \"350000\",\n      \"date\": \"1405/08/30\",\n      \"type\": \"transfer\",\n      \"account\": \"بانک ملی\",\n      \"destinationAccount\": \"صندوق\",\n      \"feeAmount\": 5000\n    },\n    {\n      \"id\": 4,\n      \"documentNumber\": 4,\n      \"amount\": 900000,\n      \"date\": \"1405/09/10\",\n      \"type\": \"expense\",\n      \"isCompound\": true,\n      \"compoundSources\": [\n        {\n          \"id\": \"s1\",\n          \"account\": \"بانک ملی\",\n          \"amount\": 900000\n        }\n      ],\n      \"compoundDestinations\": [\n        {\n          \"id\": \"d1\",\n          \"account\": \"خرید روزانه و سوپرمارکت\",\n          \"amount\": 900000\n        }\n      ]\n    },\n    {\n      \"id\": 5,\n      \"documentNumber\": 5,\n      \"amount\": 2000000,\n      \"date\": \"1405/09/12\",\n      \"type\": \"income\",\n      \"method\": \"check\",\n      \"check\": {\n        \"number\": \"77\",\n        \"status\": \"pending\"\n      },\n      \"account\": \"حساب نمونه جدید\"\n    }\n  ],\n  \"checks\": [\n    {\n      \"id\": \"c1\",\n      \"type\": \"received\",\n      \"amount\": 2000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"loans\": [\n    {\n      \"id\": 9,\n      \"type\": \"purchase\",\n      \"name\": \"یخچال\",\n      \"amount\": 90000000,\n      \"installmentsCount\": 2\n    }\n  ],\n  \"installments\": [\n    {\n      \"id\": 901,\n      \"loanId\": 9,\n      \"installmentNumber\": 1,\n      \"amount\": 45000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"budgets\": [\n    {\n      \"id\": 1,\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"amount\": 5000000\n    }\n  ],\n  \"fiscalYears\": [\n    {\n      \"id\": \"fy-1405\",\n      \"title\": \"سال مالی 1405\",\n      \"startDate\": \"1405/01/01\",\n      \"endDate\": \"1405/12/29\",\n      \"isClosed\": false\n    }\n  ],\n  \"activeFiscalYearId\": \"fy-1405\",\n  \"shortcuts\": [\n    {\n      \"id\": 1,\n      \"title\": \"قهوه\",\n      \"amount\": 120000,\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\"\n    }\n  ],\n  \"familyMembers\": [\n    \"سارا\"\n  ],\n  \"projects\": [\n    \"خانه\"\n  ],\n  \"storageData\": {\n    \"hesabno:accounts_v5\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:accounts\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:transactions\": \"[{\\\"id\\\":1,\\\"documentNumber\\\":1,\\\"title\\\":\\\"واریز حقوق\\\",\\\"amount\\\":45000000,\\\"date\\\":\\\"1405/09/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"category\\\":\\\"حقوق\\\"},{\\\"id\\\":2,\\\"documentNumber\\\":2,\\\"title\\\":\\\"خرید\\\",\\\"amount\\\":1250000,\\\"date\\\":\\\"1405/09/03\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"notes\\\":\\\"نقدی\\\"},{\\\"id\\\":\\\"tx-3\\\",\\\"documentNumber\\\":\\\"3\\\",\\\"amount\\\":\\\"350000\\\",\\\"date\\\":\\\"1405/08/30\\\",\\\"type\\\":\\\"transfer\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"destinationAccount\\\":\\\"صندوق\\\",\\\"feeAmount\\\":5000},{\\\"id\\\":4,\\\"documentNumber\\\":4,\\\"amount\\\":900000,\\\"date\\\":\\\"1405/09/10\\\",\\\"type\\\":\\\"expense\\\",\\\"isCompound\\\":true,\\\"compoundSources\\\":[{\\\"id\\\":\\\"s1\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"amount\\\":900000}],\\\"compoundDestinations\\\":[{\\\"id\\\":\\\"d1\\\",\\\"account\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":900000}]},{\\\"id\\\":5,\\\"documentNumber\\\":5,\\\"amount\\\":2000000,\\\"date\\\":\\\"1405/09/12\\\",\\\"type\\\":\\\"income\\\",\\\"method\\\":\\\"check\\\",\\\"check\\\":{\\\"number\\\":\\\"77\\\",\\\"status\\\":\\\"pending\\\"},\\\"account\\\":\\\"حساب نمونه جدید\\\"}]\",\n    \"hesabno:checks\": \"[{\\\"id\\\":\\\"c1\\\",\\\"type\\\":\\\"received\\\",\\\"amount\\\":2000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:loans\": \"[{\\\"id\\\":9,\\\"type\\\":\\\"purchase\\\",\\\"name\\\":\\\"یخچال\\\",\\\"amount\\\":90000000,\\\"installmentsCount\\\":2}]\",\n    \"hesabno:installments\": \"[{\\\"id\\\":901,\\\"loanId\\\":9,\\\"installmentNumber\\\":1,\\\"amount\\\":45000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:recurring_rules\": \"[]\",\n    \"hesabno:budgets\": \"[{\\\"id\\\":1,\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":5000000}]\",\n    \"hesabno:fiscal_years\": \"[{\\\"id\\\":\\\"fy-1405\\\",\\\"title\\\":\\\"سال مالی 1405\\\",\\\"startDate\\\":\\\"1405/01/01\\\",\\\"endDate\\\":\\\"1405/12/29\\\",\\\"isClosed\\\":false}]\",\n    \"hesabno:active_fiscal_year_id\": \"fy-1405\",\n    \"hesabno:shortcuts\": \"[{\\\"id\\\":1,\\\"title\\\":\\\"قهوه\\\",\\\"amount\\\":120000,\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\"}]\",\n    \"hesabno:familyMembers\": \"[\\\"سارا\\\"]\",\n    \"hesabno:family_members\": null,\n    \"hesabno:projects\": \"[\\\"خانه\\\"]\",\n    \"hesabno:homeWidgets\": \"[\\\"todayExpenses\\\",\\\"recent\\\"]\",\n    \"hesabno:projectMeta\": \"{\\\"خانه\\\":{\\\"icon\\\":\\\"🏠\\\"}}\",\n    \"hesabno:familyMemberMeta\": null,\n    \"hesabno:payambank:inbox\": \"[{\\\"id\\\":\\\"s1\\\",\\\"date\\\":\\\"1405/09/01\\\",\\\"body\\\":\\\"برداشت ۱۲۰۰۰۰۰\\\"}]\",\n    \"hesabno:payambank:custom_patterns\": null,\n    \"hesabno:user_profile\": \"{\\\"fullName\\\":\\\"کاربر نمونه\\\",\\\"plan\\\":\\\"free\\\"}\",\n    \"hesabno:local_snapshots\": null,\n    \"hesabno:last_backup_date\": \"۲۰ آذر ۱۴۰۵، ۱۴:۳۲\",\n    \"hesabno:exported_files\": null,\n    \"hesabno:check_settlement_dates\": \"{\\\"c1\\\":\\\"1405/10/02\\\"}\"\n  },\n  \"settingsData\": {\n    \"hesabno:reminder\": \"true\",\n    \"hesabno:reminderTime\": \"21:00\",\n    \"hesabno:checkAlertDays\": null,\n    \"hesabno:currency\": \"rial\",\n    \"hesabno:theme\": \"dark\",\n    \"hesabno:calendar\": null,\n    \"hesabno:numFormat\": \"comma\",\n    \"hesabno:dashboardPeriod\": null,\n    \"hesabno:includeCashInDashboard\": null,\n    \"hesabno:always_show_more_tx_options\": null\n  },\n  \"attachments\": {}\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": false,
+    "errorMessage": "نسخهٔ فایل پشتیبان پشتیبانی نمی‌شود (انتظار: نسخه 5.1).",
+    "healthVerified": false,
+    "sourceType": "hesabno",
+    "sourceTitle": "سپر سلامت فایل پشتیبان",
+    "sourceDescription": "بررسی یکپارچگی و سلامت ساختار فایل پشتیبان",
+    "transactionsCount": 0,
+    "newAccounts": [],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "",
+     "to": ""
+    },
+    "totalTurnover": 0,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 0,
+    "rawRowCount": 0
+   },
+   "validateResetData": true,
+   "validateEnvelope": {
+    "ok": false,
+    "errors": [
+     "version"
+    ],
+    "warnings": [],
+    "accounts": 5,
+    "transactions": 5,
+    "storageKeys": 24,
+    "legacy": false
+   },
+   "planRestore": {
+    "ok": true,
+    "legacy": false,
+    "writes": [
+     "hesabno:accounts_v5",
+     "hesabno:accounts",
+     "hesabno:transactions",
+     "hesabno:checks",
+     "hesabno:loans",
+     "hesabno:installments",
+     "hesabno:recurring_rules",
+     "hesabno:budgets",
+     "hesabno:fiscal_years",
+     "hesabno:active_fiscal_year_id",
+     "hesabno:shortcuts",
+     "hesabno:familyMembers",
+     "hesabno:projects",
+     "hesabno:homeWidgets",
+     "hesabno:projectMeta",
+     "hesabno:payambank:inbox",
+     "hesabno:user_profile",
+     "hesabno:last_backup_date",
+     "hesabno:check_settlement_dates"
+    ],
+    "deletes": [
+     "hesabno:family_members",
+     "hesabno:familyMemberMeta",
+     "hesabno:payambank:custom_patterns",
+     "hesabno:local_snapshots",
+     "hesabno:exported_files"
+    ],
+    "untouched": []
+   }
+  },
+  {
+   "name": "missing transactions",
+   "text": "{\n  \"version\": \"5.1\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ]\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": false,
+    "errorMessage": "ساختار فایل پشتیبان ناقص است: بخش حساب‌ها یا تراکنش‌ها در فایل وجود ندارد.",
+    "healthVerified": false,
+    "sourceType": "hesabno",
+    "sourceTitle": "سپر سلامت فایل پشتیبان",
+    "sourceDescription": "بررسی یکپارچگی و سلامت ساختار فایل پشتیبان",
+    "transactionsCount": 0,
+    "newAccounts": [],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "",
+     "to": ""
+    },
+    "totalTurnover": 0,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 0,
+    "rawRowCount": 0
+   },
+   "validateResetData": null,
+   "validateEnvelope": {
+    "ok": false,
+    "errors": [
+     "missing-field"
+    ],
+    "warnings": [
+     "no-storage-data"
+    ],
+    "accounts": 5,
+    "transactions": 0,
+    "storageKeys": 0,
+    "legacy": false
+   },
+   "planRestore": null
+  },
+  {
+   "name": "checks not an array",
+   "text": "{\n  \"version\": \"5.1\",\n  \"exportDate\": \"۲۲ آذر ۱۴۰۵، ۱۰:۱۵\",\n  \"shamsiDate\": \"1405/09/22\",\n  \"timestamp\": 1765609000000,\n  \"currency\": \"rial\",\n  \"numberFormat\": \"comma\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"documentNumber\": 1,\n      \"title\": \"واریز حقوق\",\n      \"amount\": 45000000,\n      \"date\": \"1405/09/01\",\n      \"type\": \"income\",\n      \"account\": \"بانک ملی\",\n      \"category\": \"حقوق\"\n    },\n    {\n      \"id\": 2,\n      \"documentNumber\": 2,\n      \"title\": \"خرید\",\n      \"amount\": 1250000,\n      \"date\": \"1405/09/03\",\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"notes\": \"نقدی\"\n    },\n    {\n      \"id\": \"tx-3\",\n      \"documentNumber\": \"3\",\n      \"amount\": \"350000\",\n      \"date\": \"1405/08/30\",\n      \"type\": \"transfer\",\n      \"account\": \"بانک ملی\",\n      \"destinationAccount\": \"صندوق\",\n      \"feeAmount\": 5000\n    },\n    {\n      \"id\": 4,\n      \"documentNumber\": 4,\n      \"amount\": 900000,\n      \"date\": \"1405/09/10\",\n      \"type\": \"expense\",\n      \"isCompound\": true,\n      \"compoundSources\": [\n        {\n          \"id\": \"s1\",\n          \"account\": \"بانک ملی\",\n          \"amount\": 900000\n        }\n      ],\n      \"compoundDestinations\": [\n        {\n          \"id\": \"d1\",\n          \"account\": \"خرید روزانه و سوپرمارکت\",\n          \"amount\": 900000\n        }\n      ]\n    },\n    {\n      \"id\": 5,\n      \"documentNumber\": 5,\n      \"amount\": 2000000,\n      \"date\": \"1405/09/12\",\n      \"type\": \"income\",\n      \"method\": \"check\",\n      \"check\": {\n        \"number\": \"77\",\n        \"status\": \"pending\"\n      },\n      \"account\": \"حساب نمونه جدید\"\n    }\n  ],\n  \"checks\": {\n    \"a\": 1\n  },\n  \"loans\": [\n    {\n      \"id\": 9,\n      \"type\": \"purchase\",\n      \"name\": \"یخچال\",\n      \"amount\": 90000000,\n      \"installmentsCount\": 2\n    }\n  ],\n  \"installments\": [\n    {\n      \"id\": 901,\n      \"loanId\": 9,\n      \"installmentNumber\": 1,\n      \"amount\": 45000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"budgets\": [\n    {\n      \"id\": 1,\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"amount\": 5000000\n    }\n  ],\n  \"fiscalYears\": [\n    {\n      \"id\": \"fy-1405\",\n      \"title\": \"سال مالی 1405\",\n      \"startDate\": \"1405/01/01\",\n      \"endDate\": \"1405/12/29\",\n      \"isClosed\": false\n    }\n  ],\n  \"activeFiscalYearId\": \"fy-1405\",\n  \"shortcuts\": [\n    {\n      \"id\": 1,\n      \"title\": \"قهوه\",\n      \"amount\": 120000,\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\"\n    }\n  ],\n  \"familyMembers\": [\n    \"سارا\"\n  ],\n  \"projects\": [\n    \"خانه\"\n  ],\n  \"storageData\": {\n    \"hesabno:accounts_v5\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:accounts\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:transactions\": \"[{\\\"id\\\":1,\\\"documentNumber\\\":1,\\\"title\\\":\\\"واریز حقوق\\\",\\\"amount\\\":45000000,\\\"date\\\":\\\"1405/09/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"category\\\":\\\"حقوق\\\"},{\\\"id\\\":2,\\\"documentNumber\\\":2,\\\"title\\\":\\\"خرید\\\",\\\"amount\\\":1250000,\\\"date\\\":\\\"1405/09/03\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"notes\\\":\\\"نقدی\\\"},{\\\"id\\\":\\\"tx-3\\\",\\\"documentNumber\\\":\\\"3\\\",\\\"amount\\\":\\\"350000\\\",\\\"date\\\":\\\"1405/08/30\\\",\\\"type\\\":\\\"transfer\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"destinationAccount\\\":\\\"صندوق\\\",\\\"feeAmount\\\":5000},{\\\"id\\\":4,\\\"documentNumber\\\":4,\\\"amount\\\":900000,\\\"date\\\":\\\"1405/09/10\\\",\\\"type\\\":\\\"expense\\\",\\\"isCompound\\\":true,\\\"compoundSources\\\":[{\\\"id\\\":\\\"s1\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"amount\\\":900000}],\\\"compoundDestinations\\\":[{\\\"id\\\":\\\"d1\\\",\\\"account\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":900000}]},{\\\"id\\\":5,\\\"documentNumber\\\":5,\\\"amount\\\":2000000,\\\"date\\\":\\\"1405/09/12\\\",\\\"type\\\":\\\"income\\\",\\\"method\\\":\\\"check\\\",\\\"check\\\":{\\\"number\\\":\\\"77\\\",\\\"status\\\":\\\"pending\\\"},\\\"account\\\":\\\"حساب نمونه جدید\\\"}]\",\n    \"hesabno:checks\": \"[{\\\"id\\\":\\\"c1\\\",\\\"type\\\":\\\"received\\\",\\\"amount\\\":2000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:loans\": \"[{\\\"id\\\":9,\\\"type\\\":\\\"purchase\\\",\\\"name\\\":\\\"یخچال\\\",\\\"amount\\\":90000000,\\\"installmentsCount\\\":2}]\",\n    \"hesabno:installments\": \"[{\\\"id\\\":901,\\\"loanId\\\":9,\\\"installmentNumber\\\":1,\\\"amount\\\":45000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:recurring_rules\": \"[]\",\n    \"hesabno:budgets\": \"[{\\\"id\\\":1,\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":5000000}]\",\n    \"hesabno:fiscal_years\": \"[{\\\"id\\\":\\\"fy-1405\\\",\\\"title\\\":\\\"سال مالی 1405\\\",\\\"startDate\\\":\\\"1405/01/01\\\",\\\"endDate\\\":\\\"1405/12/29\\\",\\\"isClosed\\\":false}]\",\n    \"hesabno:active_fiscal_year_id\": \"fy-1405\",\n    \"hesabno:shortcuts\": \"[{\\\"id\\\":1,\\\"title\\\":\\\"قهوه\\\",\\\"amount\\\":120000,\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\"}]\",\n    \"hesabno:familyMembers\": \"[\\\"سارا\\\"]\",\n    \"hesabno:family_members\": null,\n    \"hesabno:projects\": \"[\\\"خانه\\\"]\",\n    \"hesabno:homeWidgets\": \"[\\\"todayExpenses\\\",\\\"recent\\\"]\",\n    \"hesabno:projectMeta\": \"{\\\"خانه\\\":{\\\"icon\\\":\\\"🏠\\\"}}\",\n    \"hesabno:familyMemberMeta\": null,\n    \"hesabno:payambank:inbox\": \"[{\\\"id\\\":\\\"s1\\\",\\\"date\\\":\\\"1405/09/01\\\",\\\"body\\\":\\\"برداشت ۱۲۰۰۰۰۰\\\"}]\",\n    \"hesabno:payambank:custom_patterns\": null,\n    \"hesabno:user_profile\": \"{\\\"fullName\\\":\\\"کاربر نمونه\\\",\\\"plan\\\":\\\"free\\\"}\",\n    \"hesabno:local_snapshots\": null,\n    \"hesabno:last_backup_date\": \"۲۰ آذر ۱۴۰۵، ۱۴:۳۲\",\n    \"hesabno:exported_files\": null,\n    \"hesabno:check_settlement_dates\": \"{\\\"c1\\\":\\\"1405/10/02\\\"}\"\n  },\n  \"settingsData\": {\n    \"hesabno:reminder\": \"true\",\n    \"hesabno:reminderTime\": \"21:00\",\n    \"hesabno:checkAlertDays\": null,\n    \"hesabno:currency\": \"rial\",\n    \"hesabno:theme\": \"dark\",\n    \"hesabno:calendar\": null,\n    \"hesabno:numFormat\": \"comma\",\n    \"hesabno:dashboardPeriod\": null,\n    \"hesabno:includeCashInDashboard\": null,\n    \"hesabno:always_show_more_tx_options\": null\n  },\n  \"attachments\": {}\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": false,
+    "errorMessage": "ساختار فایل پشتیبان آسیب دیده است: بخش «checks» باید آرایه باشد.",
+    "healthVerified": false,
+    "sourceType": "hesabno",
+    "sourceTitle": "سپر سلامت فایل پشتیبان",
+    "sourceDescription": "بررسی یکپارچگی و سلامت ساختار فایل پشتیبان",
+    "transactionsCount": 0,
+    "newAccounts": [],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "",
+     "to": ""
+    },
+    "totalTurnover": 0,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 0,
+    "rawRowCount": 0
+   },
+   "validateResetData": true,
+   "validateEnvelope": {
+    "ok": false,
+    "errors": [
+     "field-type"
+    ],
+    "warnings": [],
+    "accounts": 5,
+    "transactions": 5,
+    "storageKeys": 24,
+    "legacy": false
+   },
+   "planRestore": {
+    "ok": true,
+    "legacy": false,
+    "writes": [
+     "hesabno:accounts_v5",
+     "hesabno:accounts",
+     "hesabno:transactions",
+     "hesabno:checks",
+     "hesabno:loans",
+     "hesabno:installments",
+     "hesabno:recurring_rules",
+     "hesabno:budgets",
+     "hesabno:fiscal_years",
+     "hesabno:active_fiscal_year_id",
+     "hesabno:shortcuts",
+     "hesabno:familyMembers",
+     "hesabno:projects",
+     "hesabno:homeWidgets",
+     "hesabno:projectMeta",
+     "hesabno:payambank:inbox",
+     "hesabno:user_profile",
+     "hesabno:last_backup_date",
+     "hesabno:check_settlement_dates"
+    ],
+    "deletes": [
+     "hesabno:family_members",
+     "hesabno:familyMemberMeta",
+     "hesabno:payambank:custom_patterns",
+     "hesabno:local_snapshots",
+     "hesabno:exported_files"
+    ],
+    "untouched": []
+   }
+  },
+  {
+   "name": "non-object document",
+   "text": "{\n  \"version\": \"5.1\",\n  \"exportDate\": \"۲۲ آذر ۱۴۰۵، ۱۰:۱۵\",\n  \"shamsiDate\": \"1405/09/22\",\n  \"timestamp\": 1765609000000,\n  \"currency\": \"rial\",\n  \"numberFormat\": \"comma\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"documentNumber\": 1,\n      \"title\": \"واریز حقوق\",\n      \"amount\": 45000000,\n      \"date\": \"1405/09/01\",\n      \"type\": \"income\",\n      \"account\": \"بانک ملی\",\n      \"category\": \"حقوق\"\n    },\n    \"bad\"\n  ],\n  \"checks\": [\n    {\n      \"id\": \"c1\",\n      \"type\": \"received\",\n      \"amount\": 2000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"loans\": [\n    {\n      \"id\": 9,\n      \"type\": \"purchase\",\n      \"name\": \"یخچال\",\n      \"amount\": 90000000,\n      \"installmentsCount\": 2\n    }\n  ],\n  \"installments\": [\n    {\n      \"id\": 901,\n      \"loanId\": 9,\n      \"installmentNumber\": 1,\n      \"amount\": 45000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"budgets\": [\n    {\n      \"id\": 1,\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"amount\": 5000000\n    }\n  ],\n  \"fiscalYears\": [\n    {\n      \"id\": \"fy-1405\",\n      \"title\": \"سال مالی 1405\",\n      \"startDate\": \"1405/01/01\",\n      \"endDate\": \"1405/12/29\",\n      \"isClosed\": false\n    }\n  ],\n  \"activeFiscalYearId\": \"fy-1405\",\n  \"shortcuts\": [\n    {\n      \"id\": 1,\n      \"title\": \"قهوه\",\n      \"amount\": 120000,\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\"\n    }\n  ],\n  \"familyMembers\": [\n    \"سارا\"\n  ],\n  \"projects\": [\n    \"خانه\"\n  ],\n  \"storageData\": {\n    \"hesabno:accounts_v5\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:accounts\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:transactions\": \"[{\\\"id\\\":1,\\\"documentNumber\\\":1,\\\"title\\\":\\\"واریز حقوق\\\",\\\"amount\\\":45000000,\\\"date\\\":\\\"1405/09/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"category\\\":\\\"حقوق\\\"},{\\\"id\\\":2,\\\"documentNumber\\\":2,\\\"title\\\":\\\"خرید\\\",\\\"amount\\\":1250000,\\\"date\\\":\\\"1405/09/03\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"notes\\\":\\\"نقدی\\\"},{\\\"id\\\":\\\"tx-3\\\",\\\"documentNumber\\\":\\\"3\\\",\\\"amount\\\":\\\"350000\\\",\\\"date\\\":\\\"1405/08/30\\\",\\\"type\\\":\\\"transfer\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"destinationAccount\\\":\\\"صندوق\\\",\\\"feeAmount\\\":5000},{\\\"id\\\":4,\\\"documentNumber\\\":4,\\\"amount\\\":900000,\\\"date\\\":\\\"1405/09/10\\\",\\\"type\\\":\\\"expense\\\",\\\"isCompound\\\":true,\\\"compoundSources\\\":[{\\\"id\\\":\\\"s1\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"amount\\\":900000}],\\\"compoundDestinations\\\":[{\\\"id\\\":\\\"d1\\\",\\\"account\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":900000}]},{\\\"id\\\":5,\\\"documentNumber\\\":5,\\\"amount\\\":2000000,\\\"date\\\":\\\"1405/09/12\\\",\\\"type\\\":\\\"income\\\",\\\"method\\\":\\\"check\\\",\\\"check\\\":{\\\"number\\\":\\\"77\\\",\\\"status\\\":\\\"pending\\\"},\\\"account\\\":\\\"حساب نمونه جدید\\\"}]\",\n    \"hesabno:checks\": \"[{\\\"id\\\":\\\"c1\\\",\\\"type\\\":\\\"received\\\",\\\"amount\\\":2000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:loans\": \"[{\\\"id\\\":9,\\\"type\\\":\\\"purchase\\\",\\\"name\\\":\\\"یخچال\\\",\\\"amount\\\":90000000,\\\"installmentsCount\\\":2}]\",\n    \"hesabno:installments\": \"[{\\\"id\\\":901,\\\"loanId\\\":9,\\\"installmentNumber\\\":1,\\\"amount\\\":45000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:recurring_rules\": \"[]\",\n    \"hesabno:budgets\": \"[{\\\"id\\\":1,\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":5000000}]\",\n    \"hesabno:fiscal_years\": \"[{\\\"id\\\":\\\"fy-1405\\\",\\\"title\\\":\\\"سال مالی 1405\\\",\\\"startDate\\\":\\\"1405/01/01\\\",\\\"endDate\\\":\\\"1405/12/29\\\",\\\"isClosed\\\":false}]\",\n    \"hesabno:active_fiscal_year_id\": \"fy-1405\",\n    \"hesabno:shortcuts\": \"[{\\\"id\\\":1,\\\"title\\\":\\\"قهوه\\\",\\\"amount\\\":120000,\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\"}]\",\n    \"hesabno:familyMembers\": \"[\\\"سارا\\\"]\",\n    \"hesabno:family_members\": null,\n    \"hesabno:projects\": \"[\\\"خانه\\\"]\",\n    \"hesabno:homeWidgets\": \"[\\\"todayExpenses\\\",\\\"recent\\\"]\",\n    \"hesabno:projectMeta\": \"{\\\"خانه\\\":{\\\"icon\\\":\\\"🏠\\\"}}\",\n    \"hesabno:familyMemberMeta\": null,\n    \"hesabno:payambank:inbox\": \"[{\\\"id\\\":\\\"s1\\\",\\\"date\\\":\\\"1405/09/01\\\",\\\"body\\\":\\\"برداشت ۱۲۰۰۰۰۰\\\"}]\",\n    \"hesabno:payambank:custom_patterns\": null,\n    \"hesabno:user_profile\": \"{\\\"fullName\\\":\\\"کاربر نمونه\\\",\\\"plan\\\":\\\"free\\\"}\",\n    \"hesabno:local_snapshots\": null,\n    \"hesabno:last_backup_date\": \"۲۰ آذر ۱۴۰۵، ۱۴:۳۲\",\n    \"hesabno:exported_files\": null,\n    \"hesabno:check_settlement_dates\": \"{\\\"c1\\\":\\\"1405/10/02\\\"}\"\n  },\n  \"settingsData\": {\n    \"hesabno:reminder\": \"true\",\n    \"hesabno:reminderTime\": \"21:00\",\n    \"hesabno:checkAlertDays\": null,\n    \"hesabno:currency\": \"rial\",\n    \"hesabno:theme\": \"dark\",\n    \"hesabno:calendar\": null,\n    \"hesabno:numFormat\": \"comma\",\n    \"hesabno:dashboardPeriod\": null,\n    \"hesabno:includeCashInDashboard\": null,\n    \"hesabno:always_show_more_tx_options\": null\n  },\n  \"attachments\": {}\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": false,
+    "errorMessage": "سند نامعتبر در فایل پشتیبان شناسایی شد؛ برای حفاظت از اطلاعات فعلی، بازیابی متوقف شد.",
+    "healthVerified": false,
+    "sourceType": "hesabno",
+    "sourceTitle": "سپر سلامت فایل پشتیبان",
+    "sourceDescription": "بررسی یکپارچگی و سلامت ساختار فایل پشتیبان",
+    "transactionsCount": 0,
+    "newAccounts": [],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "",
+     "to": ""
+    },
+    "totalTurnover": 0,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 0,
+    "rawRowCount": 0
+   },
+   "validateResetData": true,
+   "validateEnvelope": {
+    "ok": false,
+    "errors": [
+     "transaction-shape"
+    ],
+    "warnings": [],
+    "accounts": 5,
+    "transactions": 2,
+    "storageKeys": 24,
+    "legacy": false
+   },
+   "planRestore": {
+    "ok": true,
+    "legacy": false,
+    "writes": [
+     "hesabno:accounts_v5",
+     "hesabno:accounts",
+     "hesabno:transactions",
+     "hesabno:checks",
+     "hesabno:loans",
+     "hesabno:installments",
+     "hesabno:recurring_rules",
+     "hesabno:budgets",
+     "hesabno:fiscal_years",
+     "hesabno:active_fiscal_year_id",
+     "hesabno:shortcuts",
+     "hesabno:familyMembers",
+     "hesabno:projects",
+     "hesabno:homeWidgets",
+     "hesabno:projectMeta",
+     "hesabno:payambank:inbox",
+     "hesabno:user_profile",
+     "hesabno:last_backup_date",
+     "hesabno:check_settlement_dates"
+    ],
+    "deletes": [
+     "hesabno:family_members",
+     "hesabno:familyMemberMeta",
+     "hesabno:payambank:custom_patterns",
+     "hesabno:local_snapshots",
+     "hesabno:exported_files"
+    ],
+    "untouched": []
+   }
+  },
+  {
+   "name": "invalid amount",
+   "text": "{\n  \"version\": \"5.1\",\n  \"exportDate\": \"۲۲ آذر ۱۴۰۵، ۱۰:۱۵\",\n  \"shamsiDate\": \"1405/09/22\",\n  \"timestamp\": 1765609000000,\n  \"currency\": \"rial\",\n  \"numberFormat\": \"comma\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"documentNumber\": 1,\n      \"title\": \"واریز حقوق\",\n      \"amount\": 45000000,\n      \"date\": \"1405/09/01\",\n      \"type\": \"income\",\n      \"account\": \"بانک ملی\",\n      \"category\": \"حقوق\"\n    },\n    {\n      \"id\": 9,\n      \"amount\": \"12a5\"\n    }\n  ],\n  \"checks\": [\n    {\n      \"id\": \"c1\",\n      \"type\": \"received\",\n      \"amount\": 2000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"loans\": [\n    {\n      \"id\": 9,\n      \"type\": \"purchase\",\n      \"name\": \"یخچال\",\n      \"amount\": 90000000,\n      \"installmentsCount\": 2\n    }\n  ],\n  \"installments\": [\n    {\n      \"id\": 901,\n      \"loanId\": 9,\n      \"installmentNumber\": 1,\n      \"amount\": 45000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"budgets\": [\n    {\n      \"id\": 1,\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"amount\": 5000000\n    }\n  ],\n  \"fiscalYears\": [\n    {\n      \"id\": \"fy-1405\",\n      \"title\": \"سال مالی 1405\",\n      \"startDate\": \"1405/01/01\",\n      \"endDate\": \"1405/12/29\",\n      \"isClosed\": false\n    }\n  ],\n  \"activeFiscalYearId\": \"fy-1405\",\n  \"shortcuts\": [\n    {\n      \"id\": 1,\n      \"title\": \"قهوه\",\n      \"amount\": 120000,\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\"\n    }\n  ],\n  \"familyMembers\": [\n    \"سارا\"\n  ],\n  \"projects\": [\n    \"خانه\"\n  ],\n  \"storageData\": {\n    \"hesabno:accounts_v5\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:accounts\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:transactions\": \"[{\\\"id\\\":1,\\\"documentNumber\\\":1,\\\"title\\\":\\\"واریز حقوق\\\",\\\"amount\\\":45000000,\\\"date\\\":\\\"1405/09/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"category\\\":\\\"حقوق\\\"},{\\\"id\\\":2,\\\"documentNumber\\\":2,\\\"title\\\":\\\"خرید\\\",\\\"amount\\\":1250000,\\\"date\\\":\\\"1405/09/03\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"notes\\\":\\\"نقدی\\\"},{\\\"id\\\":\\\"tx-3\\\",\\\"documentNumber\\\":\\\"3\\\",\\\"amount\\\":\\\"350000\\\",\\\"date\\\":\\\"1405/08/30\\\",\\\"type\\\":\\\"transfer\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"destinationAccount\\\":\\\"صندوق\\\",\\\"feeAmount\\\":5000},{\\\"id\\\":4,\\\"documentNumber\\\":4,\\\"amount\\\":900000,\\\"date\\\":\\\"1405/09/10\\\",\\\"type\\\":\\\"expense\\\",\\\"isCompound\\\":true,\\\"compoundSources\\\":[{\\\"id\\\":\\\"s1\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"amount\\\":900000}],\\\"compoundDestinations\\\":[{\\\"id\\\":\\\"d1\\\",\\\"account\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":900000}]},{\\\"id\\\":5,\\\"documentNumber\\\":5,\\\"amount\\\":2000000,\\\"date\\\":\\\"1405/09/12\\\",\\\"type\\\":\\\"income\\\",\\\"method\\\":\\\"check\\\",\\\"check\\\":{\\\"number\\\":\\\"77\\\",\\\"status\\\":\\\"pending\\\"},\\\"account\\\":\\\"حساب نمونه جدید\\\"}]\",\n    \"hesabno:checks\": \"[{\\\"id\\\":\\\"c1\\\",\\\"type\\\":\\\"received\\\",\\\"amount\\\":2000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:loans\": \"[{\\\"id\\\":9,\\\"type\\\":\\\"purchase\\\",\\\"name\\\":\\\"یخچال\\\",\\\"amount\\\":90000000,\\\"installmentsCount\\\":2}]\",\n    \"hesabno:installments\": \"[{\\\"id\\\":901,\\\"loanId\\\":9,\\\"installmentNumber\\\":1,\\\"amount\\\":45000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:recurring_rules\": \"[]\",\n    \"hesabno:budgets\": \"[{\\\"id\\\":1,\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":5000000}]\",\n    \"hesabno:fiscal_years\": \"[{\\\"id\\\":\\\"fy-1405\\\",\\\"title\\\":\\\"سال مالی 1405\\\",\\\"startDate\\\":\\\"1405/01/01\\\",\\\"endDate\\\":\\\"1405/12/29\\\",\\\"isClosed\\\":false}]\",\n    \"hesabno:active_fiscal_year_id\": \"fy-1405\",\n    \"hesabno:shortcuts\": \"[{\\\"id\\\":1,\\\"title\\\":\\\"قهوه\\\",\\\"amount\\\":120000,\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\"}]\",\n    \"hesabno:familyMembers\": \"[\\\"سارا\\\"]\",\n    \"hesabno:family_members\": null,\n    \"hesabno:projects\": \"[\\\"خانه\\\"]\",\n    \"hesabno:homeWidgets\": \"[\\\"todayExpenses\\\",\\\"recent\\\"]\",\n    \"hesabno:projectMeta\": \"{\\\"خانه\\\":{\\\"icon\\\":\\\"🏠\\\"}}\",\n    \"hesabno:familyMemberMeta\": null,\n    \"hesabno:payambank:inbox\": \"[{\\\"id\\\":\\\"s1\\\",\\\"date\\\":\\\"1405/09/01\\\",\\\"body\\\":\\\"برداشت ۱۲۰۰۰۰۰\\\"}]\",\n    \"hesabno:payambank:custom_patterns\": null,\n    \"hesabno:user_profile\": \"{\\\"fullName\\\":\\\"کاربر نمونه\\\",\\\"plan\\\":\\\"free\\\"}\",\n    \"hesabno:local_snapshots\": null,\n    \"hesabno:last_backup_date\": \"۲۰ آذر ۱۴۰۵، ۱۴:۳۲\",\n    \"hesabno:exported_files\": null,\n    \"hesabno:check_settlement_dates\": \"{\\\"c1\\\":\\\"1405/10/02\\\"}\"\n  },\n  \"settingsData\": {\n    \"hesabno:reminder\": \"true\",\n    \"hesabno:reminderTime\": \"21:00\",\n    \"hesabno:checkAlertDays\": null,\n    \"hesabno:currency\": \"rial\",\n    \"hesabno:theme\": \"dark\",\n    \"hesabno:calendar\": null,\n    \"hesabno:numFormat\": \"comma\",\n    \"hesabno:dashboardPeriod\": null,\n    \"hesabno:includeCashInDashboard\": null,\n    \"hesabno:always_show_more_tx_options\": null\n  },\n  \"attachments\": {}\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": false,
+    "errorMessage": "مبلغ نامعتبر در اسناد فایل پشتیبان شناسایی شد؛ بازیابی متوقف شد.",
+    "healthVerified": false,
+    "sourceType": "hesabno",
+    "sourceTitle": "سپر سلامت فایل پشتیبان",
+    "sourceDescription": "بررسی یکپارچگی و سلامت ساختار فایل پشتیبان",
+    "transactionsCount": 0,
+    "newAccounts": [],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "",
+     "to": ""
+    },
+    "totalTurnover": 0,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 0,
+    "rawRowCount": 0
+   },
+   "validateResetData": true,
+   "validateEnvelope": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "transaction-amount"
+    ],
+    "accounts": 5,
+    "transactions": 2,
+    "storageKeys": 24,
+    "legacy": false
+   },
+   "planRestore": {
+    "ok": true,
+    "legacy": false,
+    "writes": [
+     "hesabno:accounts_v5",
+     "hesabno:accounts",
+     "hesabno:transactions",
+     "hesabno:checks",
+     "hesabno:loans",
+     "hesabno:installments",
+     "hesabno:recurring_rules",
+     "hesabno:budgets",
+     "hesabno:fiscal_years",
+     "hesabno:active_fiscal_year_id",
+     "hesabno:shortcuts",
+     "hesabno:familyMembers",
+     "hesabno:projects",
+     "hesabno:homeWidgets",
+     "hesabno:projectMeta",
+     "hesabno:payambank:inbox",
+     "hesabno:user_profile",
+     "hesabno:last_backup_date",
+     "hesabno:check_settlement_dates"
+    ],
+    "deletes": [
+     "hesabno:family_members",
+     "hesabno:familyMemberMeta",
+     "hesabno:payambank:custom_patterns",
+     "hesabno:local_snapshots",
+     "hesabno:exported_files"
+    ],
+    "untouched": []
+   }
+  },
+  {
+   "name": "storageData unknown key",
+   "text": "{\n  \"version\": \"5.1\",\n  \"exportDate\": \"۲۲ آذر ۱۴۰۵، ۱۰:۱۵\",\n  \"shamsiDate\": \"1405/09/22\",\n  \"timestamp\": 1765609000000,\n  \"currency\": \"rial\",\n  \"numberFormat\": \"comma\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"documentNumber\": 1,\n      \"title\": \"واریز حقوق\",\n      \"amount\": 45000000,\n      \"date\": \"1405/09/01\",\n      \"type\": \"income\",\n      \"account\": \"بانک ملی\",\n      \"category\": \"حقوق\"\n    },\n    {\n      \"id\": 2,\n      \"documentNumber\": 2,\n      \"title\": \"خرید\",\n      \"amount\": 1250000,\n      \"date\": \"1405/09/03\",\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"notes\": \"نقدی\"\n    },\n    {\n      \"id\": \"tx-3\",\n      \"documentNumber\": \"3\",\n      \"amount\": \"350000\",\n      \"date\": \"1405/08/30\",\n      \"type\": \"transfer\",\n      \"account\": \"بانک ملی\",\n      \"destinationAccount\": \"صندوق\",\n      \"feeAmount\": 5000\n    },\n    {\n      \"id\": 4,\n      \"documentNumber\": 4,\n      \"amount\": 900000,\n      \"date\": \"1405/09/10\",\n      \"type\": \"expense\",\n      \"isCompound\": true,\n      \"compoundSources\": [\n        {\n          \"id\": \"s1\",\n          \"account\": \"بانک ملی\",\n          \"amount\": 900000\n        }\n      ],\n      \"compoundDestinations\": [\n        {\n          \"id\": \"d1\",\n          \"account\": \"خرید روزانه و سوپرمارکت\",\n          \"amount\": 900000\n        }\n      ]\n    },\n    {\n      \"id\": 5,\n      \"documentNumber\": 5,\n      \"amount\": 2000000,\n      \"date\": \"1405/09/12\",\n      \"type\": \"income\",\n      \"method\": \"check\",\n      \"check\": {\n        \"number\": \"77\",\n        \"status\": \"pending\"\n      },\n      \"account\": \"حساب نمونه جدید\"\n    }\n  ],\n  \"checks\": [\n    {\n      \"id\": \"c1\",\n      \"type\": \"received\",\n      \"amount\": 2000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"loans\": [\n    {\n      \"id\": 9,\n      \"type\": \"purchase\",\n      \"name\": \"یخچال\",\n      \"amount\": 90000000,\n      \"installmentsCount\": 2\n    }\n  ],\n  \"installments\": [\n    {\n      \"id\": 901,\n      \"loanId\": 9,\n      \"installmentNumber\": 1,\n      \"amount\": 45000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"budgets\": [\n    {\n      \"id\": 1,\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"amount\": 5000000\n    }\n  ],\n  \"fiscalYears\": [\n    {\n      \"id\": \"fy-1405\",\n      \"title\": \"سال مالی 1405\",\n      \"startDate\": \"1405/01/01\",\n      \"endDate\": \"1405/12/29\",\n      \"isClosed\": false\n    }\n  ],\n  \"activeFiscalYearId\": \"fy-1405\",\n  \"shortcuts\": [\n    {\n      \"id\": 1,\n      \"title\": \"قهوه\",\n      \"amount\": 120000,\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\"\n    }\n  ],\n  \"familyMembers\": [\n    \"سارا\"\n  ],\n  \"projects\": [\n    \"خانه\"\n  ],\n  \"storageData\": {\n    \"hesabno:accounts_v5\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:accounts\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:transactions\": \"[{\\\"id\\\":1,\\\"documentNumber\\\":1,\\\"title\\\":\\\"واریز حقوق\\\",\\\"amount\\\":45000000,\\\"date\\\":\\\"1405/09/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"category\\\":\\\"حقوق\\\"},{\\\"id\\\":2,\\\"documentNumber\\\":2,\\\"title\\\":\\\"خرید\\\",\\\"amount\\\":1250000,\\\"date\\\":\\\"1405/09/03\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"notes\\\":\\\"نقدی\\\"},{\\\"id\\\":\\\"tx-3\\\",\\\"documentNumber\\\":\\\"3\\\",\\\"amount\\\":\\\"350000\\\",\\\"date\\\":\\\"1405/08/30\\\",\\\"type\\\":\\\"transfer\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"destinationAccount\\\":\\\"صندوق\\\",\\\"feeAmount\\\":5000},{\\\"id\\\":4,\\\"documentNumber\\\":4,\\\"amount\\\":900000,\\\"date\\\":\\\"1405/09/10\\\",\\\"type\\\":\\\"expense\\\",\\\"isCompound\\\":true,\\\"compoundSources\\\":[{\\\"id\\\":\\\"s1\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"amount\\\":900000}],\\\"compoundDestinations\\\":[{\\\"id\\\":\\\"d1\\\",\\\"account\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":900000}]},{\\\"id\\\":5,\\\"documentNumber\\\":5,\\\"amount\\\":2000000,\\\"date\\\":\\\"1405/09/12\\\",\\\"type\\\":\\\"income\\\",\\\"method\\\":\\\"check\\\",\\\"check\\\":{\\\"number\\\":\\\"77\\\",\\\"status\\\":\\\"pending\\\"},\\\"account\\\":\\\"حساب نمونه جدید\\\"}]\",\n    \"hesabno:checks\": \"[{\\\"id\\\":\\\"c1\\\",\\\"type\\\":\\\"received\\\",\\\"amount\\\":2000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:loans\": \"[{\\\"id\\\":9,\\\"type\\\":\\\"purchase\\\",\\\"name\\\":\\\"یخچال\\\",\\\"amount\\\":90000000,\\\"installmentsCount\\\":2}]\",\n    \"hesabno:installments\": \"[{\\\"id\\\":901,\\\"loanId\\\":9,\\\"installmentNumber\\\":1,\\\"amount\\\":45000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:recurring_rules\": \"[]\",\n    \"hesabno:budgets\": \"[{\\\"id\\\":1,\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":5000000}]\",\n    \"hesabno:fiscal_years\": \"[{\\\"id\\\":\\\"fy-1405\\\",\\\"title\\\":\\\"سال مالی 1405\\\",\\\"startDate\\\":\\\"1405/01/01\\\",\\\"endDate\\\":\\\"1405/12/29\\\",\\\"isClosed\\\":false}]\",\n    \"hesabno:active_fiscal_year_id\": \"fy-1405\",\n    \"hesabno:shortcuts\": \"[{\\\"id\\\":1,\\\"title\\\":\\\"قهوه\\\",\\\"amount\\\":120000,\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\"}]\",\n    \"hesabno:familyMembers\": \"[\\\"سارا\\\"]\",\n    \"hesabno:family_members\": null,\n    \"hesabno:projects\": \"[\\\"خانه\\\"]\",\n    \"hesabno:homeWidgets\": \"[\\\"todayExpenses\\\",\\\"recent\\\"]\",\n    \"hesabno:projectMeta\": \"{\\\"خانه\\\":{\\\"icon\\\":\\\"🏠\\\"}}\",\n    \"hesabno:familyMemberMeta\": null,\n    \"hesabno:payambank:inbox\": \"[{\\\"id\\\":\\\"s1\\\",\\\"date\\\":\\\"1405/09/01\\\",\\\"body\\\":\\\"برداشت ۱۲۰۰۰۰۰\\\"}]\",\n    \"hesabno:payambank:custom_patterns\": null,\n    \"hesabno:user_profile\": \"{\\\"fullName\\\":\\\"کاربر نمونه\\\",\\\"plan\\\":\\\"free\\\"}\",\n    \"hesabno:local_snapshots\": null,\n    \"hesabno:last_backup_date\": \"۲۰ آذر ۱۴۰۵، ۱۴:۳۲\",\n    \"hesabno:exported_files\": null,\n    \"hesabno:check_settlement_dates\": \"{\\\"c1\\\":\\\"1405/10/02\\\"}\",\n    \"hesabno:other\": \"x\"\n  },\n  \"settingsData\": {\n    \"hesabno:reminder\": \"true\",\n    \"hesabno:reminderTime\": \"21:00\",\n    \"hesabno:checkAlertDays\": null,\n    \"hesabno:currency\": \"rial\",\n    \"hesabno:theme\": \"dark\",\n    \"hesabno:calendar\": null,\n    \"hesabno:numFormat\": \"comma\",\n    \"hesabno:dashboardPeriod\": null,\n    \"hesabno:includeCashInDashboard\": null,\n    \"hesabno:always_show_more_tx_options\": null\n  },\n  \"attachments\": {}\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": false,
+    "errorMessage": "بخش ذخیره‌سازی فایل پشتیبان دستکاری یا ناقص شده است؛ برای حفاظت از اطلاعات فعلی، بازیابی متوقف شد.",
+    "healthVerified": false,
+    "sourceType": "hesabno",
+    "sourceTitle": "سپر سلامت فایل پشتیبان",
+    "sourceDescription": "بررسی یکپارچگی و سلامت ساختار فایل پشتیبان",
+    "transactionsCount": 0,
+    "newAccounts": [],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "",
+     "to": ""
+    },
+    "totalTurnover": 0,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 0,
+    "rawRowCount": 0
+   },
+   "validateResetData": false,
+   "validateEnvelope": {
+    "ok": false,
+    "errors": [
+     "storage-unknown-key"
+    ],
+    "warnings": [],
+    "accounts": 5,
+    "transactions": 5,
+    "storageKeys": 25,
+    "legacy": false
+   },
+   "planRestore": {
+    "ok": false,
+    "legacy": false,
+    "writes": [],
+    "deletes": [],
+    "untouched": []
+   }
+  },
+  {
+   "name": "storageData non-string value",
+   "text": "{\n  \"version\": \"5.1\",\n  \"exportDate\": \"۲۲ آذر ۱۴۰۵، ۱۰:۱۵\",\n  \"shamsiDate\": \"1405/09/22\",\n  \"timestamp\": 1765609000000,\n  \"currency\": \"rial\",\n  \"numberFormat\": \"comma\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"documentNumber\": 1,\n      \"title\": \"واریز حقوق\",\n      \"amount\": 45000000,\n      \"date\": \"1405/09/01\",\n      \"type\": \"income\",\n      \"account\": \"بانک ملی\",\n      \"category\": \"حقوق\"\n    },\n    {\n      \"id\": 2,\n      \"documentNumber\": 2,\n      \"title\": \"خرید\",\n      \"amount\": 1250000,\n      \"date\": \"1405/09/03\",\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"notes\": \"نقدی\"\n    },\n    {\n      \"id\": \"tx-3\",\n      \"documentNumber\": \"3\",\n      \"amount\": \"350000\",\n      \"date\": \"1405/08/30\",\n      \"type\": \"transfer\",\n      \"account\": \"بانک ملی\",\n      \"destinationAccount\": \"صندوق\",\n      \"feeAmount\": 5000\n    },\n    {\n      \"id\": 4,\n      \"documentNumber\": 4,\n      \"amount\": 900000,\n      \"date\": \"1405/09/10\",\n      \"type\": \"expense\",\n      \"isCompound\": true,\n      \"compoundSources\": [\n        {\n          \"id\": \"s1\",\n          \"account\": \"بانک ملی\",\n          \"amount\": 900000\n        }\n      ],\n      \"compoundDestinations\": [\n        {\n          \"id\": \"d1\",\n          \"account\": \"خرید روزانه و سوپرمارکت\",\n          \"amount\": 900000\n        }\n      ]\n    },\n    {\n      \"id\": 5,\n      \"documentNumber\": 5,\n      \"amount\": 2000000,\n      \"date\": \"1405/09/12\",\n      \"type\": \"income\",\n      \"method\": \"check\",\n      \"check\": {\n        \"number\": \"77\",\n        \"status\": \"pending\"\n      },\n      \"account\": \"حساب نمونه جدید\"\n    }\n  ],\n  \"checks\": [\n    {\n      \"id\": \"c1\",\n      \"type\": \"received\",\n      \"amount\": 2000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"loans\": [\n    {\n      \"id\": 9,\n      \"type\": \"purchase\",\n      \"name\": \"یخچال\",\n      \"amount\": 90000000,\n      \"installmentsCount\": 2\n    }\n  ],\n  \"installments\": [\n    {\n      \"id\": 901,\n      \"loanId\": 9,\n      \"installmentNumber\": 1,\n      \"amount\": 45000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"budgets\": [\n    {\n      \"id\": 1,\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"amount\": 5000000\n    }\n  ],\n  \"fiscalYears\": [\n    {\n      \"id\": \"fy-1405\",\n      \"title\": \"سال مالی 1405\",\n      \"startDate\": \"1405/01/01\",\n      \"endDate\": \"1405/12/29\",\n      \"isClosed\": false\n    }\n  ],\n  \"activeFiscalYearId\": \"fy-1405\",\n  \"shortcuts\": [\n    {\n      \"id\": 1,\n      \"title\": \"قهوه\",\n      \"amount\": 120000,\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\"\n    }\n  ],\n  \"familyMembers\": [\n    \"سارا\"\n  ],\n  \"projects\": [\n    \"خانه\"\n  ],\n  \"storageData\": {\n    \"hesabno:accounts_v5\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:accounts\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:transactions\": \"[{\\\"id\\\":1,\\\"documentNumber\\\":1,\\\"title\\\":\\\"واریز حقوق\\\",\\\"amount\\\":45000000,\\\"date\\\":\\\"1405/09/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"category\\\":\\\"حقوق\\\"},{\\\"id\\\":2,\\\"documentNumber\\\":2,\\\"title\\\":\\\"خرید\\\",\\\"amount\\\":1250000,\\\"date\\\":\\\"1405/09/03\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"notes\\\":\\\"نقدی\\\"},{\\\"id\\\":\\\"tx-3\\\",\\\"documentNumber\\\":\\\"3\\\",\\\"amount\\\":\\\"350000\\\",\\\"date\\\":\\\"1405/08/30\\\",\\\"type\\\":\\\"transfer\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"destinationAccount\\\":\\\"صندوق\\\",\\\"feeAmount\\\":5000},{\\\"id\\\":4,\\\"documentNumber\\\":4,\\\"amount\\\":900000,\\\"date\\\":\\\"1405/09/10\\\",\\\"type\\\":\\\"expense\\\",\\\"isCompound\\\":true,\\\"compoundSources\\\":[{\\\"id\\\":\\\"s1\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"amount\\\":900000}],\\\"compoundDestinations\\\":[{\\\"id\\\":\\\"d1\\\",\\\"account\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":900000}]},{\\\"id\\\":5,\\\"documentNumber\\\":5,\\\"amount\\\":2000000,\\\"date\\\":\\\"1405/09/12\\\",\\\"type\\\":\\\"income\\\",\\\"method\\\":\\\"check\\\",\\\"check\\\":{\\\"number\\\":\\\"77\\\",\\\"status\\\":\\\"pending\\\"},\\\"account\\\":\\\"حساب نمونه جدید\\\"}]\",\n    \"hesabno:checks\": \"[{\\\"id\\\":\\\"c1\\\",\\\"type\\\":\\\"received\\\",\\\"amount\\\":2000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:loans\": \"[{\\\"id\\\":9,\\\"type\\\":\\\"purchase\\\",\\\"name\\\":\\\"یخچال\\\",\\\"amount\\\":90000000,\\\"installmentsCount\\\":2}]\",\n    \"hesabno:installments\": \"[{\\\"id\\\":901,\\\"loanId\\\":9,\\\"installmentNumber\\\":1,\\\"amount\\\":45000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:recurring_rules\": \"[]\",\n    \"hesabno:budgets\": 5,\n    \"hesabno:fiscal_years\": \"[{\\\"id\\\":\\\"fy-1405\\\",\\\"title\\\":\\\"سال مالی 1405\\\",\\\"startDate\\\":\\\"1405/01/01\\\",\\\"endDate\\\":\\\"1405/12/29\\\",\\\"isClosed\\\":false}]\",\n    \"hesabno:active_fiscal_year_id\": \"fy-1405\",\n    \"hesabno:shortcuts\": \"[{\\\"id\\\":1,\\\"title\\\":\\\"قهوه\\\",\\\"amount\\\":120000,\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\"}]\",\n    \"hesabno:familyMembers\": \"[\\\"سارا\\\"]\",\n    \"hesabno:family_members\": null,\n    \"hesabno:projects\": \"[\\\"خانه\\\"]\",\n    \"hesabno:homeWidgets\": \"[\\\"todayExpenses\\\",\\\"recent\\\"]\",\n    \"hesabno:projectMeta\": \"{\\\"خانه\\\":{\\\"icon\\\":\\\"🏠\\\"}}\",\n    \"hesabno:familyMemberMeta\": null,\n    \"hesabno:payambank:inbox\": \"[{\\\"id\\\":\\\"s1\\\",\\\"date\\\":\\\"1405/09/01\\\",\\\"body\\\":\\\"برداشت ۱۲۰۰۰۰۰\\\"}]\",\n    \"hesabno:payambank:custom_patterns\": null,\n    \"hesabno:user_profile\": \"{\\\"fullName\\\":\\\"کاربر نمونه\\\",\\\"plan\\\":\\\"free\\\"}\",\n    \"hesabno:local_snapshots\": null,\n    \"hesabno:last_backup_date\": \"۲۰ آذر ۱۴۰۵، ۱۴:۳۲\",\n    \"hesabno:exported_files\": null,\n    \"hesabno:check_settlement_dates\": \"{\\\"c1\\\":\\\"1405/10/02\\\"}\"\n  },\n  \"settingsData\": {\n    \"hesabno:reminder\": \"true\",\n    \"hesabno:reminderTime\": \"21:00\",\n    \"hesabno:checkAlertDays\": null,\n    \"hesabno:currency\": \"rial\",\n    \"hesabno:theme\": \"dark\",\n    \"hesabno:calendar\": null,\n    \"hesabno:numFormat\": \"comma\",\n    \"hesabno:dashboardPeriod\": null,\n    \"hesabno:includeCashInDashboard\": null,\n    \"hesabno:always_show_more_tx_options\": null\n  },\n  \"attachments\": {}\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": false,
+    "errorMessage": "بخش ذخیره‌سازی فایل پشتیبان دستکاری یا ناقص شده است؛ برای حفاظت از اطلاعات فعلی، بازیابی متوقف شد.",
+    "healthVerified": false,
+    "sourceType": "hesabno",
+    "sourceTitle": "سپر سلامت فایل پشتیبان",
+    "sourceDescription": "بررسی یکپارچگی و سلامت ساختار فایل پشتیبان",
+    "transactionsCount": 0,
+    "newAccounts": [],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "",
+     "to": ""
+    },
+    "totalTurnover": 0,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 0,
+    "rawRowCount": 0
+   },
+   "validateResetData": false,
+   "validateEnvelope": {
+    "ok": false,
+    "errors": [
+     "storage-value-type"
+    ],
+    "warnings": [],
+    "accounts": 5,
+    "transactions": 5,
+    "storageKeys": 24,
+    "legacy": false
+   },
+   "planRestore": {
+    "ok": false,
+    "legacy": false,
+    "writes": [],
+    "deletes": [],
+    "untouched": []
+   }
+  },
+  {
+   "name": "storageData corrupted JSON",
+   "text": "{\n  \"version\": \"5.1\",\n  \"exportDate\": \"۲۲ آذر ۱۴۰۵، ۱۰:۱۵\",\n  \"shamsiDate\": \"1405/09/22\",\n  \"timestamp\": 1765609000000,\n  \"currency\": \"rial\",\n  \"numberFormat\": \"comma\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"documentNumber\": 1,\n      \"title\": \"واریز حقوق\",\n      \"amount\": 45000000,\n      \"date\": \"1405/09/01\",\n      \"type\": \"income\",\n      \"account\": \"بانک ملی\",\n      \"category\": \"حقوق\"\n    },\n    {\n      \"id\": 2,\n      \"documentNumber\": 2,\n      \"title\": \"خرید\",\n      \"amount\": 1250000,\n      \"date\": \"1405/09/03\",\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"notes\": \"نقدی\"\n    },\n    {\n      \"id\": \"tx-3\",\n      \"documentNumber\": \"3\",\n      \"amount\": \"350000\",\n      \"date\": \"1405/08/30\",\n      \"type\": \"transfer\",\n      \"account\": \"بانک ملی\",\n      \"destinationAccount\": \"صندوق\",\n      \"feeAmount\": 5000\n    },\n    {\n      \"id\": 4,\n      \"documentNumber\": 4,\n      \"amount\": 900000,\n      \"date\": \"1405/09/10\",\n      \"type\": \"expense\",\n      \"isCompound\": true,\n      \"compoundSources\": [\n        {\n          \"id\": \"s1\",\n          \"account\": \"بانک ملی\",\n          \"amount\": 900000\n        }\n      ],\n      \"compoundDestinations\": [\n        {\n          \"id\": \"d1\",\n          \"account\": \"خرید روزانه و سوپرمارکت\",\n          \"amount\": 900000\n        }\n      ]\n    },\n    {\n      \"id\": 5,\n      \"documentNumber\": 5,\n      \"amount\": 2000000,\n      \"date\": \"1405/09/12\",\n      \"type\": \"income\",\n      \"method\": \"check\",\n      \"check\": {\n        \"number\": \"77\",\n        \"status\": \"pending\"\n      },\n      \"account\": \"حساب نمونه جدید\"\n    }\n  ],\n  \"checks\": [\n    {\n      \"id\": \"c1\",\n      \"type\": \"received\",\n      \"amount\": 2000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"loans\": [\n    {\n      \"id\": 9,\n      \"type\": \"purchase\",\n      \"name\": \"یخچال\",\n      \"amount\": 90000000,\n      \"installmentsCount\": 2\n    }\n  ],\n  \"installments\": [\n    {\n      \"id\": 901,\n      \"loanId\": 9,\n      \"installmentNumber\": 1,\n      \"amount\": 45000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"budgets\": [\n    {\n      \"id\": 1,\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"amount\": 5000000\n    }\n  ],\n  \"fiscalYears\": [\n    {\n      \"id\": \"fy-1405\",\n      \"title\": \"سال مالی 1405\",\n      \"startDate\": \"1405/01/01\",\n      \"endDate\": \"1405/12/29\",\n      \"isClosed\": false\n    }\n  ],\n  \"activeFiscalYearId\": \"fy-1405\",\n  \"shortcuts\": [\n    {\n      \"id\": 1,\n      \"title\": \"قهوه\",\n      \"amount\": 120000,\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\"\n    }\n  ],\n  \"familyMembers\": [\n    \"سارا\"\n  ],\n  \"projects\": [\n    \"خانه\"\n  ],\n  \"storageData\": {\n    \"hesabno:accounts_v5\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:accounts\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:transactions\": \"[{\\\"id\\\":1,\\\"documentNumber\\\":1,\\\"title\\\":\\\"واریز حقوق\\\",\\\"amount\\\":45000000,\\\"date\\\":\\\"1405/09/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"category\\\":\\\"حقوق\\\"},{\\\"id\\\":2,\\\"documentNumber\\\":2,\\\"title\\\":\\\"خرید\\\",\\\"amount\\\":1250000,\\\"date\\\":\\\"1405/09/03\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"notes\\\":\\\"نقدی\\\"},{\\\"id\\\":\\\"tx-3\\\",\\\"documentNumber\\\":\\\"3\\\",\\\"amount\\\":\\\"350000\\\",\\\"date\\\":\\\"1405/08/30\\\",\\\"type\\\":\\\"transfer\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"destinationAccount\\\":\\\"صندوق\\\",\\\"feeAmount\\\":5000},{\\\"id\\\":4,\\\"documentNumber\\\":4,\\\"amount\\\":900000,\\\"date\\\":\\\"1405/09/10\\\",\\\"type\\\":\\\"expense\\\",\\\"isCompound\\\":true,\\\"compoundSources\\\":[{\\\"id\\\":\\\"s1\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"amount\\\":900000}],\\\"compoundDestinations\\\":[{\\\"id\\\":\\\"d1\\\",\\\"account\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":900000}]},{\\\"id\\\":5,\\\"documentNumber\\\":5,\\\"amount\\\":2000000,\\\"date\\\":\\\"1405/09/12\\\",\\\"type\\\":\\\"income\\\",\\\"method\\\":\\\"check\\\",\\\"check\\\":{\\\"number\\\":\\\"77\\\",\\\"status\\\":\\\"pending\\\"},\\\"account\\\":\\\"حساب نمونه جدید\\\"}]\",\n    \"hesabno:checks\": \"[{\\\"id\\\":\\\"c1\\\",\\\"type\\\":\\\"received\\\",\\\"amount\\\":2000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:loans\": \"[{\\\"id\\\":9,\\\"type\\\":\\\"purchase\\\",\\\"name\\\":\\\"یخچال\\\",\\\"amount\\\":90000000,\\\"installmentsCount\\\":2}]\",\n    \"hesabno:installments\": \"[{\\\"id\\\":901,\\\"loanId\\\":9,\\\"installmentNumber\\\":1,\\\"amount\\\":45000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:recurring_rules\": \"[]\",\n    \"hesabno:budgets\": \"[{bad\",\n    \"hesabno:fiscal_years\": \"[{\\\"id\\\":\\\"fy-1405\\\",\\\"title\\\":\\\"سال مالی 1405\\\",\\\"startDate\\\":\\\"1405/01/01\\\",\\\"endDate\\\":\\\"1405/12/29\\\",\\\"isClosed\\\":false}]\",\n    \"hesabno:active_fiscal_year_id\": \"fy-1405\",\n    \"hesabno:shortcuts\": \"[{\\\"id\\\":1,\\\"title\\\":\\\"قهوه\\\",\\\"amount\\\":120000,\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\"}]\",\n    \"hesabno:familyMembers\": \"[\\\"سارا\\\"]\",\n    \"hesabno:family_members\": null,\n    \"hesabno:projects\": \"[\\\"خانه\\\"]\",\n    \"hesabno:homeWidgets\": \"[\\\"todayExpenses\\\",\\\"recent\\\"]\",\n    \"hesabno:projectMeta\": \"{\\\"خانه\\\":{\\\"icon\\\":\\\"🏠\\\"}}\",\n    \"hesabno:familyMemberMeta\": null,\n    \"hesabno:payambank:inbox\": \"[{\\\"id\\\":\\\"s1\\\",\\\"date\\\":\\\"1405/09/01\\\",\\\"body\\\":\\\"برداشت ۱۲۰۰۰۰۰\\\"}]\",\n    \"hesabno:payambank:custom_patterns\": null,\n    \"hesabno:user_profile\": \"{\\\"fullName\\\":\\\"کاربر نمونه\\\",\\\"plan\\\":\\\"free\\\"}\",\n    \"hesabno:local_snapshots\": null,\n    \"hesabno:last_backup_date\": \"۲۰ آذر ۱۴۰۵، ۱۴:۳۲\",\n    \"hesabno:exported_files\": null,\n    \"hesabno:check_settlement_dates\": \"{\\\"c1\\\":\\\"1405/10/02\\\"}\"\n  },\n  \"settingsData\": {\n    \"hesabno:reminder\": \"true\",\n    \"hesabno:reminderTime\": \"21:00\",\n    \"hesabno:checkAlertDays\": null,\n    \"hesabno:currency\": \"rial\",\n    \"hesabno:theme\": \"dark\",\n    \"hesabno:calendar\": null,\n    \"hesabno:numFormat\": \"comma\",\n    \"hesabno:dashboardPeriod\": null,\n    \"hesabno:includeCashInDashboard\": null,\n    \"hesabno:always_show_more_tx_options\": null\n  },\n  \"attachments\": {}\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": false,
+    "errorMessage": "داده‌های داخلی کلید «hesabno:budgets» در فایل پشتیبان آسیب دیده است؛ بازیابی متوقف شد.",
+    "healthVerified": false,
+    "sourceType": "hesabno",
+    "sourceTitle": "سپر سلامت فایل پشتیبان",
+    "sourceDescription": "بررسی یکپارچگی و سلامت ساختار فایل پشتیبان",
+    "transactionsCount": 0,
+    "newAccounts": [],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "",
+     "to": ""
+    },
+    "totalTurnover": 0,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 0,
+    "rawRowCount": 0
+   },
+   "validateResetData": true,
+   "validateEnvelope": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "accounts": 5,
+    "transactions": 5,
+    "storageKeys": 24,
+    "legacy": false
+   },
+   "planRestore": {
+    "ok": true,
+    "legacy": false,
+    "writes": [
+     "hesabno:accounts_v5",
+     "hesabno:accounts",
+     "hesabno:transactions",
+     "hesabno:checks",
+     "hesabno:loans",
+     "hesabno:installments",
+     "hesabno:recurring_rules",
+     "hesabno:budgets",
+     "hesabno:fiscal_years",
+     "hesabno:active_fiscal_year_id",
+     "hesabno:shortcuts",
+     "hesabno:familyMembers",
+     "hesabno:projects",
+     "hesabno:homeWidgets",
+     "hesabno:projectMeta",
+     "hesabno:payambank:inbox",
+     "hesabno:user_profile",
+     "hesabno:last_backup_date",
+     "hesabno:check_settlement_dates"
+    ],
+    "deletes": [
+     "hesabno:family_members",
+     "hesabno:familyMemberMeta",
+     "hesabno:payambank:custom_patterns",
+     "hesabno:local_snapshots",
+     "hesabno:exported_files"
+    ],
+    "untouched": []
+   }
+  },
+  {
+   "name": "storageData whitespace JSON",
+   "text": "{\n  \"version\": \"5.1\",\n  \"exportDate\": \"۲۲ آذر ۱۴۰۵، ۱۰:۱۵\",\n  \"shamsiDate\": \"1405/09/22\",\n  \"timestamp\": 1765609000000,\n  \"currency\": \"rial\",\n  \"numberFormat\": \"comma\",\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"group\": \"bank\",\n      \"code\": \"101\",\n      \"name\": \"بانک ملی\",\n      \"parentId\": null,\n      \"active\": true,\n      \"initialBalance\": 20000000\n    },\n    {\n      \"id\": 2,\n      \"group\": \"cash\",\n      \"code\": \"102\",\n      \"name\": \"صندوق\",\n      \"parentId\": null,\n      \"active\": true\n    },\n    {\n      \"id\": 3,\n      \"group\": \"expense\",\n      \"code\": \"501\",\n      \"name\": \"خرید روزانه و سوپرمارکت\",\n      \"picture\": \"🛒\",\n      \"parentId\": null,\n      \"active\": true,\n      \"locked\": true\n    },\n    {\n      \"id\": 4,\n      \"group\": \"income\",\n      \"code\": \"601\",\n      \"name\": \"حقوق\",\n      \"parentId\": null,\n      \"active\": true,\n      \"futureField\": {\n        \"nested\": [\n          1,\n          2\n        ]\n      }\n    },\n    {\n      \"id\": \"acc-x\",\n      \"group\": \"person\",\n      \"name\": \"حساب نمونه جدید\",\n      \"parentId\": null\n    }\n  ],\n  \"transactions\": [\n    {\n      \"id\": 1,\n      \"documentNumber\": 1,\n      \"title\": \"واریز حقوق\",\n      \"amount\": 45000000,\n      \"date\": \"1405/09/01\",\n      \"type\": \"income\",\n      \"account\": \"بانک ملی\",\n      \"category\": \"حقوق\"\n    },\n    {\n      \"id\": 2,\n      \"documentNumber\": 2,\n      \"title\": \"خرید\",\n      \"amount\": 1250000,\n      \"date\": \"1405/09/03\",\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"notes\": \"نقدی\"\n    },\n    {\n      \"id\": \"tx-3\",\n      \"documentNumber\": \"3\",\n      \"amount\": \"350000\",\n      \"date\": \"1405/08/30\",\n      \"type\": \"transfer\",\n      \"account\": \"بانک ملی\",\n      \"destinationAccount\": \"صندوق\",\n      \"feeAmount\": 5000\n    },\n    {\n      \"id\": 4,\n      \"documentNumber\": 4,\n      \"amount\": 900000,\n      \"date\": \"1405/09/10\",\n      \"type\": \"expense\",\n      \"isCompound\": true,\n      \"compoundSources\": [\n        {\n          \"id\": \"s1\",\n          \"account\": \"بانک ملی\",\n          \"amount\": 900000\n        }\n      ],\n      \"compoundDestinations\": [\n        {\n          \"id\": \"d1\",\n          \"account\": \"خرید روزانه و سوپرمارکت\",\n          \"amount\": 900000\n        }\n      ]\n    },\n    {\n      \"id\": 5,\n      \"documentNumber\": 5,\n      \"amount\": 2000000,\n      \"date\": \"1405/09/12\",\n      \"type\": \"income\",\n      \"method\": \"check\",\n      \"check\": {\n        \"number\": \"77\",\n        \"status\": \"pending\"\n      },\n      \"account\": \"حساب نمونه جدید\"\n    }\n  ],\n  \"checks\": [\n    {\n      \"id\": \"c1\",\n      \"type\": \"received\",\n      \"amount\": 2000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"loans\": [\n    {\n      \"id\": 9,\n      \"type\": \"purchase\",\n      \"name\": \"یخچال\",\n      \"amount\": 90000000,\n      \"installmentsCount\": 2\n    }\n  ],\n  \"installments\": [\n    {\n      \"id\": 901,\n      \"loanId\": 9,\n      \"installmentNumber\": 1,\n      \"amount\": 45000000,\n      \"dueDate\": \"1405/10/01\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"budgets\": [\n    {\n      \"id\": 1,\n      \"category\": \"خرید روزانه و سوپرمارکت\",\n      \"amount\": 5000000\n    }\n  ],\n  \"fiscalYears\": [\n    {\n      \"id\": \"fy-1405\",\n      \"title\": \"سال مالی 1405\",\n      \"startDate\": \"1405/01/01\",\n      \"endDate\": \"1405/12/29\",\n      \"isClosed\": false\n    }\n  ],\n  \"activeFiscalYearId\": \"fy-1405\",\n  \"shortcuts\": [\n    {\n      \"id\": 1,\n      \"title\": \"قهوه\",\n      \"amount\": 120000,\n      \"type\": \"expense\",\n      \"account\": \"صندوق\",\n      \"category\": \"خرید روزانه و سوپرمارکت\"\n    }\n  ],\n  \"familyMembers\": [\n    \"سارا\"\n  ],\n  \"projects\": [\n    \"خانه\"\n  ],\n  \"storageData\": {\n    \"hesabno:accounts_v5\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:accounts\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:transactions\": \"[{\\\"id\\\":1,\\\"documentNumber\\\":1,\\\"title\\\":\\\"واریز حقوق\\\",\\\"amount\\\":45000000,\\\"date\\\":\\\"1405/09/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"category\\\":\\\"حقوق\\\"},{\\\"id\\\":2,\\\"documentNumber\\\":2,\\\"title\\\":\\\"خرید\\\",\\\"amount\\\":1250000,\\\"date\\\":\\\"1405/09/03\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"notes\\\":\\\"نقدی\\\"},{\\\"id\\\":\\\"tx-3\\\",\\\"documentNumber\\\":\\\"3\\\",\\\"amount\\\":\\\"350000\\\",\\\"date\\\":\\\"1405/08/30\\\",\\\"type\\\":\\\"transfer\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"destinationAccount\\\":\\\"صندوق\\\",\\\"feeAmount\\\":5000},{\\\"id\\\":4,\\\"documentNumber\\\":4,\\\"amount\\\":900000,\\\"date\\\":\\\"1405/09/10\\\",\\\"type\\\":\\\"expense\\\",\\\"isCompound\\\":true,\\\"compoundSources\\\":[{\\\"id\\\":\\\"s1\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"amount\\\":900000}],\\\"compoundDestinations\\\":[{\\\"id\\\":\\\"d1\\\",\\\"account\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":900000}]},{\\\"id\\\":5,\\\"documentNumber\\\":5,\\\"amount\\\":2000000,\\\"date\\\":\\\"1405/09/12\\\",\\\"type\\\":\\\"income\\\",\\\"method\\\":\\\"check\\\",\\\"check\\\":{\\\"number\\\":\\\"77\\\",\\\"status\\\":\\\"pending\\\"},\\\"account\\\":\\\"حساب نمونه جدید\\\"}]\",\n    \"hesabno:checks\": \"[{\\\"id\\\":\\\"c1\\\",\\\"type\\\":\\\"received\\\",\\\"amount\\\":2000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:loans\": \"   \",\n    \"hesabno:installments\": \"[{\\\"id\\\":901,\\\"loanId\\\":9,\\\"installmentNumber\\\":1,\\\"amount\\\":45000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:recurring_rules\": \"[]\",\n    \"hesabno:budgets\": \"[{\\\"id\\\":1,\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":5000000}]\",\n    \"hesabno:fiscal_years\": \"[{\\\"id\\\":\\\"fy-1405\\\",\\\"title\\\":\\\"سال مالی 1405\\\",\\\"startDate\\\":\\\"1405/01/01\\\",\\\"endDate\\\":\\\"1405/12/29\\\",\\\"isClosed\\\":false}]\",\n    \"hesabno:active_fiscal_year_id\": \"fy-1405\",\n    \"hesabno:shortcuts\": \"[{\\\"id\\\":1,\\\"title\\\":\\\"قهوه\\\",\\\"amount\\\":120000,\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\"}]\",\n    \"hesabno:familyMembers\": \"[\\\"سارا\\\"]\",\n    \"hesabno:family_members\": null,\n    \"hesabno:projects\": \"[\\\"خانه\\\"]\",\n    \"hesabno:homeWidgets\": \"[\\\"todayExpenses\\\",\\\"recent\\\"]\",\n    \"hesabno:projectMeta\": \"{\\\"خانه\\\":{\\\"icon\\\":\\\"🏠\\\"}}\",\n    \"hesabno:familyMemberMeta\": null,\n    \"hesabno:payambank:inbox\": \"[{\\\"id\\\":\\\"s1\\\",\\\"date\\\":\\\"1405/09/01\\\",\\\"body\\\":\\\"برداشت ۱۲۰۰۰۰۰\\\"}]\",\n    \"hesabno:payambank:custom_patterns\": null,\n    \"hesabno:user_profile\": \"{\\\"fullName\\\":\\\"کاربر نمونه\\\",\\\"plan\\\":\\\"free\\\"}\",\n    \"hesabno:local_snapshots\": null,\n    \"hesabno:last_backup_date\": \"۲۰ آذر ۱۴۰۵، ۱۴:۳۲\",\n    \"hesabno:exported_files\": null,\n    \"hesabno:check_settlement_dates\": \"{\\\"c1\\\":\\\"1405/10/02\\\"}\"\n  },\n  \"settingsData\": {\n    \"hesabno:reminder\": \"true\",\n    \"hesabno:reminderTime\": \"21:00\",\n    \"hesabno:checkAlertDays\": null,\n    \"hesabno:currency\": \"rial\",\n    \"hesabno:theme\": \"dark\",\n    \"hesabno:calendar\": null,\n    \"hesabno:numFormat\": \"comma\",\n    \"hesabno:dashboardPeriod\": null,\n    \"hesabno:includeCashInDashboard\": null,\n    \"hesabno:always_show_more_tx_options\": null\n  },\n  \"attachments\": {}\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": true,
+    "errorMessage": null,
+    "healthVerified": true,
+    "sourceType": "hesabno",
+    "sourceTitle": "پشتیبان رسمی نرم‌افزار My Money (JSON)",
+    "sourceDescription": "تأییدشده توسط سپر سلامت فایل پشتیبان (نسخه 5.1)",
+    "transactionsCount": 5,
+    "newAccounts": [
+     {
+      "name": "خرید روزانه و سوپرمارکت",
+      "group": "expense"
+     },
+     {
+      "name": "حساب نمونه جدید",
+      "group": "person"
+     }
+    ],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "1405/08/30",
+     "to": "1405/09/12"
+    },
+    "totalTurnover": 49500000,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 5,
+    "rawRowCount": 5
+   },
+   "validateResetData": true,
+   "validateEnvelope": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "accounts": 5,
+    "transactions": 5,
+    "storageKeys": 24,
+    "legacy": false
+   },
+   "planRestore": {
+    "ok": true,
+    "legacy": false,
+    "writes": [
+     "hesabno:accounts_v5",
+     "hesabno:accounts",
+     "hesabno:transactions",
+     "hesabno:checks",
+     "hesabno:loans",
+     "hesabno:installments",
+     "hesabno:recurring_rules",
+     "hesabno:budgets",
+     "hesabno:fiscal_years",
+     "hesabno:active_fiscal_year_id",
+     "hesabno:shortcuts",
+     "hesabno:familyMembers",
+     "hesabno:projects",
+     "hesabno:homeWidgets",
+     "hesabno:projectMeta",
+     "hesabno:payambank:inbox",
+     "hesabno:user_profile",
+     "hesabno:last_backup_date",
+     "hesabno:check_settlement_dates"
+    ],
+    "deletes": [
+     "hesabno:family_members",
+     "hesabno:familyMemberMeta",
+     "hesabno:payambank:custom_patterns",
+     "hesabno:local_snapshots",
+     "hesabno:exported_files"
+    ],
+    "untouched": []
+   }
+  },
+  {
+   "name": "local snapshot data (envelope without arrays)",
+   "text": "{\n  \"version\": \"5.1\",\n  \"exportDate\": \"x\",\n  \"currency\": \"rial\",\n  \"storageData\": {\n    \"hesabno:accounts_v5\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:accounts\": \"[{\\\"id\\\":1,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"name\\\":\\\"بانک ملی\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"group\\\":\\\"cash\\\",\\\"code\\\":\\\"102\\\",\\\"name\\\":\\\"صندوق\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":3,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"501\\\",\\\"name\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"picture\\\":\\\"🛒\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"locked\\\":true},{\\\"id\\\":4,\\\"group\\\":\\\"income\\\",\\\"code\\\":\\\"601\\\",\\\"name\\\":\\\"حقوق\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"futureField\\\":{\\\"nested\\\":[1,2]}},{\\\"id\\\":\\\"acc-x\\\",\\\"group\\\":\\\"person\\\",\\\"name\\\":\\\"حساب نمونه جدید\\\",\\\"parentId\\\":null}]\",\n    \"hesabno:transactions\": \"[{\\\"id\\\":1,\\\"documentNumber\\\":1,\\\"title\\\":\\\"واریز حقوق\\\",\\\"amount\\\":45000000,\\\"date\\\":\\\"1405/09/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"category\\\":\\\"حقوق\\\"},{\\\"id\\\":2,\\\"documentNumber\\\":2,\\\"title\\\":\\\"خرید\\\",\\\"amount\\\":1250000,\\\"date\\\":\\\"1405/09/03\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"notes\\\":\\\"نقدی\\\"},{\\\"id\\\":\\\"tx-3\\\",\\\"documentNumber\\\":\\\"3\\\",\\\"amount\\\":\\\"350000\\\",\\\"date\\\":\\\"1405/08/30\\\",\\\"type\\\":\\\"transfer\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"destinationAccount\\\":\\\"صندوق\\\",\\\"feeAmount\\\":5000},{\\\"id\\\":4,\\\"documentNumber\\\":4,\\\"amount\\\":900000,\\\"date\\\":\\\"1405/09/10\\\",\\\"type\\\":\\\"expense\\\",\\\"isCompound\\\":true,\\\"compoundSources\\\":[{\\\"id\\\":\\\"s1\\\",\\\"account\\\":\\\"بانک ملی\\\",\\\"amount\\\":900000}],\\\"compoundDestinations\\\":[{\\\"id\\\":\\\"d1\\\",\\\"account\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":900000}]},{\\\"id\\\":5,\\\"documentNumber\\\":5,\\\"amount\\\":2000000,\\\"date\\\":\\\"1405/09/12\\\",\\\"type\\\":\\\"income\\\",\\\"method\\\":\\\"check\\\",\\\"check\\\":{\\\"number\\\":\\\"77\\\",\\\"status\\\":\\\"pending\\\"},\\\"account\\\":\\\"حساب نمونه جدید\\\"}]\",\n    \"hesabno:checks\": \"[{\\\"id\\\":\\\"c1\\\",\\\"type\\\":\\\"received\\\",\\\"amount\\\":2000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:loans\": \"[{\\\"id\\\":9,\\\"type\\\":\\\"purchase\\\",\\\"name\\\":\\\"یخچال\\\",\\\"amount\\\":90000000,\\\"installmentsCount\\\":2}]\",\n    \"hesabno:installments\": \"[{\\\"id\\\":901,\\\"loanId\\\":9,\\\"installmentNumber\\\":1,\\\"amount\\\":45000000,\\\"dueDate\\\":\\\"1405/10/01\\\",\\\"status\\\":\\\"pending\\\"}]\",\n    \"hesabno:recurring_rules\": \"[]\",\n    \"hesabno:budgets\": \"[{\\\"id\\\":1,\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\",\\\"amount\\\":5000000}]\",\n    \"hesabno:fiscal_years\": \"[{\\\"id\\\":\\\"fy-1405\\\",\\\"title\\\":\\\"سال مالی 1405\\\",\\\"startDate\\\":\\\"1405/01/01\\\",\\\"endDate\\\":\\\"1405/12/29\\\",\\\"isClosed\\\":false}]\",\n    \"hesabno:active_fiscal_year_id\": \"fy-1405\",\n    \"hesabno:shortcuts\": \"[{\\\"id\\\":1,\\\"title\\\":\\\"قهوه\\\",\\\"amount\\\":120000,\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"صندوق\\\",\\\"category\\\":\\\"خرید روزانه و سوپرمارکت\\\"}]\",\n    \"hesabno:familyMembers\": \"[\\\"سارا\\\"]\",\n    \"hesabno:family_members\": null,\n    \"hesabno:projects\": \"[\\\"خانه\\\"]\",\n    \"hesabno:homeWidgets\": \"[\\\"todayExpenses\\\",\\\"recent\\\"]\",\n    \"hesabno:projectMeta\": \"{\\\"خانه\\\":{\\\"icon\\\":\\\"🏠\\\"}}\",\n    \"hesabno:familyMemberMeta\": null,\n    \"hesabno:payambank:inbox\": \"[{\\\"id\\\":\\\"s1\\\",\\\"date\\\":\\\"1405/09/01\\\",\\\"body\\\":\\\"برداشت ۱۲۰۰۰۰۰\\\"}]\",\n    \"hesabno:payambank:custom_patterns\": null,\n    \"hesabno:user_profile\": \"{\\\"fullName\\\":\\\"کاربر نمونه\\\",\\\"plan\\\":\\\"free\\\"}\",\n    \"hesabno:local_snapshots\": null,\n    \"hesabno:last_backup_date\": \"۲۰ آذر ۱۴۰۵، ۱۴:۳۲\",\n    \"hesabno:exported_files\": null,\n    \"hesabno:check_settlement_dates\": \"{\\\"c1\\\":\\\"1405/10/02\\\"}\"\n  }\n}",
+   "passphrase": null,
+   "routesToGq": true,
+   "gq": {
+    "success": false,
+    "errorMessage": "ساختار فایل پشتیبان ناقص است: بخش حساب‌ها یا تراکنش‌ها در فایل وجود ندارد.",
+    "healthVerified": false,
+    "sourceType": "hesabno",
+    "sourceTitle": "سپر سلامت فایل پشتیبان",
+    "sourceDescription": "بررسی یکپارچگی و سلامت ساختار فایل پشتیبان",
+    "transactionsCount": 0,
+    "newAccounts": [],
+    "existingAccountsCount": 3,
+    "dateRange": {
+     "from": "",
+     "to": ""
+    },
+    "totalTurnover": 0,
+    "detectedCurrency": "rial",
+    "samplePreviewCount": 0,
+    "rawRowCount": 0
+   },
+   "validateResetData": true,
+   "validateEnvelope": {
+    "ok": false,
+    "errors": [
+     "missing-field",
+     "missing-field"
+    ],
+    "warnings": [],
+    "accounts": 0,
+    "transactions": 0,
+    "storageKeys": 24,
+    "legacy": false
+   },
+   "planRestore": {
+    "ok": true,
+    "legacy": false,
+    "writes": [
+     "hesabno:accounts_v5",
+     "hesabno:accounts",
+     "hesabno:transactions",
+     "hesabno:checks",
+     "hesabno:loans",
+     "hesabno:installments",
+     "hesabno:recurring_rules",
+     "hesabno:budgets",
+     "hesabno:fiscal_years",
+     "hesabno:active_fiscal_year_id",
+     "hesabno:shortcuts",
+     "hesabno:familyMembers",
+     "hesabno:projects",
+     "hesabno:homeWidgets",
+     "hesabno:projectMeta",
+     "hesabno:payambank:inbox",
+     "hesabno:user_profile",
+     "hesabno:last_backup_date",
+     "hesabno:check_settlement_dates"
+    ],
+    "deletes": [
+     "hesabno:family_members",
+     "hesabno:familyMemberMeta",
+     "hesabno:payambank:custom_patterns",
+     "hesabno:local_snapshots",
+     "hesabno:exported_files"
+    ],
+    "untouched": []
+   }
+  },
+  {
+   "name": "top-level array",
+   "text": "[\n  1,\n  2\n]",
+   "passphrase": null,
+   "routesToGq": false,
+   "gq": null,
+   "validateResetData": null,
+   "validateEnvelope": null,
+   "planRestore": null
+  },
+  {
+   "name": "parmis-like json",
+   "text": "{\n  \"accounts\": [\n    {\n      \"id\": 1,\n      \"title\": \"ملی\"\n    }\n  ],\n  \"transactions\": []\n}",
+   "passphrase": null,
+   "routesToGq": false,
+   "gq": null,
+   "validateResetData": null,
+   "validateEnvelope": {
+    "ok": false,
+    "errors": [
+     "version"
+    ],
+    "warnings": [
+     "no-storage-data"
+    ],
+    "accounts": 1,
+    "transactions": 0,
+    "storageKeys": 0,
+    "legacy": false
+   },
+   "planRestore": null
+  }
+ ]
+}
