@@ -267,7 +267,7 @@ class AppContainer(context: Context) {
         val prefs = appContext.getSharedPreferences(CloudDriveStatusRepositoryImpl.PREFS, Context.MODE_PRIVATE)
         CloudDriveStatusRepositoryImpl { key -> prefs.getString(key, null) }
     }
-    val getBackupPage: GetBackupPageUseCase by lazy { GetBackupPageUseCase(backupPageRepository, cloudDriveStatusRepository) }
+    val getBackupPage: GetBackupPageUseCase by lazy { GetBackupPageUseCase(backupPageRepository, cloudDriveStatusRepository, bankLogos) }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
     val legacyDataMigrator: LegacyDataMigrator by lazy {

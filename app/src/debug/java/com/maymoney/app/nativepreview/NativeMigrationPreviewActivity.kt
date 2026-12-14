@@ -53,6 +53,10 @@ import com.maymoney.app.ui.feature.payambank.PayambankScreen
 import com.maymoney.app.ui.feature.payambank.PayambankViewModel
 import com.maymoney.app.ui.feature.projects.ProjectFamilyScreen
 import com.maymoney.app.ui.feature.projects.ProjectFamilyViewModel
+import com.maymoney.app.ui.feature.backup.BackupScreen
+import com.maymoney.app.ui.feature.backup.BackupViewModel
+import com.maymoney.app.ui.feature.exported.ExportedFilesScreen
+import com.maymoney.app.ui.feature.exported.ExportedFilesViewModel
 import com.maymoney.app.ui.feature.fiscal.FiscalOverlay
 import com.maymoney.app.ui.feature.fiscal.FiscalYearsScreen
 import com.maymoney.app.ui.feature.fiscal.FiscalYearsViewModel
@@ -208,6 +212,23 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     today = { PersianToday.current().toStorageString() },
                 )
             }
+            // بند ۷-۲: «پشتیبان‌گیری و بازیابی» و «فایل‌های خروجی» (فقط-خواندنی؛ «بررسی سلامت داده‌ها» فقط شمارش؛ هیچ نوشتن).
+            initializer {
+                BackupViewModel(
+                    getPage = { container.getBackupPage() },
+                    checkHealth = { container.getBackupPage.checkHealth() },
+                    storedValues = container.storedValueRepository,
+                    today = PersianToday::current,
+                )
+            }
+            initializer {
+                ExportedFilesViewModel(
+                    getFiles = { container.getBackupPage.exportedFiles() },
+                    getLogos = { files -> container.getBackupPage.summaryLogos(files) },
+                    storedValues = container.storedValueRepository,
+                    today = PersianToday::current,
+                )
+            }
             // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
             initializer {
                 TransactionsViewModel(
@@ -234,6 +255,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val settingsViewModel = provider[SettingsViewModel::class.java]
         val permissionsViewModel = provider[PermissionsViewModel::class.java]
         val fiscalYearsViewModel = provider[FiscalYearsViewModel::class.java]
+        val backupViewModel = provider[BackupViewModel::class.java]
+        val exportedFilesViewModel = provider[ExportedFilesViewModel::class.java]
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             var screen by remember { mutableStateOf(SCREEN_MENU) }
@@ -293,6 +316,19 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             val openFiscalYears = {
                 fiscalYearsViewModel.open()
                 screen = SCREEN_FISCAL_YEARS
+            }
+            // بند ۷-۲: صفحه‌ای که Back از پنجرهٔ پشتیبان‌گیری / «فایل‌های خروجی» به آن برمی‌گردد (دو صفحه به هم پیوند دارند).
+            var backupReturn by remember { mutableStateOf(SCREEN_MORE) }
+            var exportedReturn by remember { mutableStateOf(SCREEN_MORE) }
+            val openBackup = { from: Int ->
+                backupViewModel.open()
+                backupReturn = from
+                screen = SCREEN_BACKUP
+            }
+            val openExported = { from: Int ->
+                exportedFilesViewModel.open()
+                exportedReturn = from
+                screen = SCREEN_EXPORTED
             }
             val openAccounts = { from: Int ->
                 accountsViewModel.open()
@@ -459,6 +495,47 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onArchiveQuery = fiscalYearsViewModel::setArchiveQuery,
                     onCloseOverlay = fiscalYearsViewModel::closeOverlay,
                 )
+            } else if (screen == SCREEN_BACKUP) {
+                val backupState by backupViewModel.state.collectAsState()
+                // بند ۷-۲: پنجرهٔ تمام‌صفحهٔ `vq`؛ Back اول لایهٔ ریست را می‌بندد. اتصال/همگام‌سازی درایو، دانلود JSON/اکسل، پارمیس،
+                // انتخاب فایل، ریست‌ها و «تعمیر ایمن» وصل نیستند (هیچ نوشتن؛ ممیزی بند ۷).
+                val closeBackup = {
+                    if (backupReturn == SCREEN_EXPORTED) openExported(SCREEN_MORE) else openMore()
+                }
+                BackHandler { if (backupState.resetOpen) backupViewModel.closeReset() else closeBackup() }
+                BackupScreen(
+                    state = backupState,
+                    onClose = closeBackup,
+                    onOpenExportedFiles = { openExported(SCREEN_BACKUP) },
+                    onTab = backupViewModel::selectTab,
+                    onHealthCheck = backupViewModel::runHealthCheck,
+                    onOpenReset = backupViewModel::openReset,
+                    onCloseReset = backupViewModel::closeReset,
+                )
+            } else if (screen == SCREEN_EXPORTED) {
+                val exportedState by exportedFilesViewModel.state.collectAsState()
+                // بند ۷-۲: `yq`؛ Back اول لایهٔ پاک‌سازی و نمایشگر را می‌بندد. «ذخیره»، حذف و «حذف همه» وصل نیستند (ممیزی بند ۷).
+                val closeExported = {
+                    if (exportedReturn == SCREEN_BACKUP) openBackup(SCREEN_MORE) else openMore()
+                }
+                BackHandler {
+                    when {
+                        exportedState.clearOpen -> exportedFilesViewModel.closeClear()
+                        exportedState.viewer != null -> exportedFilesViewModel.closeViewer()
+                        else -> closeExported()
+                    }
+                }
+                ExportedFilesScreen(
+                    state = exportedState,
+                    onBack = closeExported,
+                    onOpenBackup = { openBackup(SCREEN_EXPORTED) },
+                    onTab = exportedFilesViewModel::selectTab,
+                    onQuery = exportedFilesViewModel::setQuery,
+                    onOpenViewer = exportedFilesViewModel::openViewer,
+                    onCloseViewer = exportedFilesViewModel::closeViewer,
+                    onOpenClear = exportedFilesViewModel::openClear,
+                    onCloseClear = exportedFilesViewModel::closeClear,
+                )
             } else if (screen == SCREEN_REPORTS) {
                 val reportsState by reportsViewModel.state.collectAsState()
                 BackHandler { openHome() }
@@ -510,6 +587,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                             "permissions" -> openPermissions()
                             // بند ۶-۲: «سال مالی و دوره‌های مالی» (`onOpenFiscalYear` ← `fiscal-years`).
                             "fiscalYear" -> openFiscalYears()
+                            // بند ۷-۲: «فایل‌های خروجی و گزارش‌ها» (`yq`) و «پشتیبان‌گیری و بازیابی داده‌ها» (پنجرهٔ `vq`).
+                            "exportedFiles" -> openExported(SCREEN_MORE)
+                            "backup" -> openBackup(SCREEN_MORE)
                             else -> Unit
                         }
                     },
@@ -606,6 +686,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         const val SCREEN_SETTINGS = 13
         const val SCREEN_PERMISSIONS = 14
         const val SCREEN_FISCAL_YEARS = 15
+        const val SCREEN_BACKUP = 16
+        const val SCREEN_EXPORTED = 17
     }
 }
 
