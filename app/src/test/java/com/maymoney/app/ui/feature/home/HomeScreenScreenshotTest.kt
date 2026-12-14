@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.home
 
+import com.maymoney.app.ui.components.SemanticsBoundsDump
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
@@ -234,5 +235,6 @@ class HomeScreenScreenshotTest {
     private fun save(name: String, bitmap: Bitmap) {
         val dir = File(System.getProperty("user.dir"), "build/home-screenshots").apply { mkdirs() }
         File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, name)
     }
 }

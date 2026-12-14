@@ -4,7 +4,7 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.junit4.ComposeTestRule
-import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.isRoot
 import java.io.File
 import java.util.Locale
 
@@ -15,7 +15,8 @@ import java.util.Locale
  */
 object SemanticsBoundsDump {
     fun write(rule: ComposeTestRule, density: Float, name: String) {
-        val root = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode()
+        // صفحه‌ای با Popup/Dialog چند ریشهٔ معنایی دارد (مثلاً برگهٔ انتخابگر)؛ همه پشت‌سرهم نوشته می‌شوند.
+        val roots = rule.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes()
         val out = StringBuilder()
         fun visit(node: SemanticsNode, depth: Int) {
             val b = node.boundsInRoot
@@ -28,7 +29,7 @@ object SemanticsBoundsDump {
             out.append('\n')
             node.children.forEach { visit(it, depth + 1) }
         }
-        visit(root, 0)
+        roots.forEach { visit(it, 0) }
         val dir = File(System.getProperty("user.dir"), "build/home-screenshots").apply { mkdirs() }
         File(dir, "$name.bounds.txt").writeText(out.toString())
     }

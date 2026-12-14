@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.recurring
 
+import com.maymoney.app.ui.components.SemanticsBoundsDump
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
@@ -54,6 +55,7 @@ class RecurringScreenScreenshotTest {
         compose.runOnUiThread { root.draw(Canvas(bitmap)) }
         val dir = File(System.getProperty("user.dir"), "build/home-screenshots").apply { mkdirs() }
         File(dir, name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, name.removeSuffix(".png"))
         return bitmap
     }
 

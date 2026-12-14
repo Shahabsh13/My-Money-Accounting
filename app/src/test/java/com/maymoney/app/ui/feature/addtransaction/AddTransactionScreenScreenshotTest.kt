@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.addtransaction
 
+import com.maymoney.app.ui.components.SemanticsBoundsDump
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
@@ -62,6 +63,7 @@ class AddTransactionScreenScreenshotTest {
         compose.runOnUiThread { root.draw(Canvas(bitmap)) }
         val dir = File(System.getProperty("user.dir"), "build/home-screenshots").apply { mkdirs() }
         File(dir, "add-expense-dark.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, "add-expense-dark")
         // زمینهٔ صفحه (#0B111A) در حاشیهٔ چپ زیر سربرگ.
         val density = compose.activity.resources.displayMetrics.density
         val pixel = bitmap.getPixel((3 * density).toInt(), (130 * density).toInt())
@@ -100,6 +102,7 @@ class AddTransactionScreenScreenshotTest {
         compose.runOnUiThread { root.draw(Canvas(bitmap)) }
         val dir = File(System.getProperty("user.dir"), "build/home-screenshots").apply { mkdirs() }
         File(dir, "add-keypad-dark.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, "add-keypad-dark")
         compose.onNodeWithText("۷").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("۰۰۰").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("⌫").performSemanticsAction(SemanticsActions.OnClick)
@@ -129,6 +132,7 @@ class AddTransactionScreenScreenshotTest {
         compose.runOnUiThread { root.draw(Canvas(bitmap)) }
         val dir = File(System.getProperty("user.dir"), "build/home-screenshots").apply { mkdirs() }
         File(dir, "add-expense-light.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, "add-expense-light")
         // زمینهٔ صفحه در تم روشن (#DFE8EE).
         val density = compose.activity.resources.displayMetrics.density
         val pixel = bitmap.getPixel((3 * density).toInt(), (130 * density).toInt())
