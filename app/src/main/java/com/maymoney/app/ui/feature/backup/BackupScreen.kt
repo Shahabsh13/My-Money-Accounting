@@ -442,7 +442,7 @@ private fun ResetDialog(p: BackupPalette, onClose: () -> Unit, onUnwired: (Backu
 
 @Composable
 private fun RowScope.DialogButton(label: String, bg: Color, color: Color, modifier: Modifier, onClick: () -> Unit) {
-    Box(modifier.fillMaxHeight().fiscalBox(bg, null, RoundedCornerShape(11.25.dp)).fiscalTap(onClick).padding(horizontal = 4.dp), Alignment.Center) {
+    Box(modifier.fillMaxHeight().fiscalBox(bg, null, RoundedCornerShape(11.25.dp)).fiscalTap(onClick), Alignment.Center) { // مرجع: padding 9.375px 0 (بی‌فاصلهٔ افقی)
         FT(label, 11.25f, color, FontWeight.Bold, 15f, maxLines = 2, align = TextAlign.Center)
     }
 }

@@ -253,7 +253,8 @@ private fun FileCard(item: ExportedFileUi, p: ExportedFilesPalette, onOpen: (Int
                     overflow = TextOverflow.Ellipsis,
                     style = fiscalStyle(10f, p.Meta, p.Normal, 15f, mono = true, align = TextAlign.Right).copy(textDirection = TextDirection.Ltr),
                 )
-                Spacer(Modifier.height(5.625.dp))
+                // فاصلهٔ اندازه‌گیری‌شدهٔ مرجع: پایین نام فایل ۲۸۸٫۹ ← متن ردیف زمان/حجم ۳۰۳ (۱۴٫۱؛ space-y-1 + mb + pt-0.5 و جعبهٔ truncate).
+                Spacer(Modifier.height(14.1.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LucideIcon(Lucide.Clock, 11.dp, p.Meta)
                     Spacer(Modifier.width(3.75.dp))
