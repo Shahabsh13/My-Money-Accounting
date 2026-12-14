@@ -59,7 +59,10 @@ import com.maymoney.app.domain.model.RecentKind
 import com.maymoney.app.domain.model.TransactionListFilter
 import com.maymoney.app.domain.model.TransactionListIcon
 import com.maymoney.app.ui.components.Lucide
+import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.home.HomeAction
 import com.maymoney.app.ui.feature.home.HomeBottomNav
 import com.maymoney.app.ui.feature.home.HomePalette
@@ -89,6 +92,8 @@ fun TransactionsScreen(
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalTransactionsPalette provides TransactionsPalette.forTheme(state.themeRaw),
         LocalHomePalette provides HomePalette.forTheme(state.themeRaw),
+        // گذر میانی: دفتر تراکنش‌ها با مرجع موبایل سنجیده شده است.
+        LocalWebTextMetrics provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(TransactionsColors.Main)) {
             LazyColumn(
@@ -170,6 +175,7 @@ private fun SearchField(query: String, onQuery: (String) -> Unit) {
         color = colors.InputText,
         textDirection = TextDirection.Rtl,
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+        textMotion = WebMetrics.Motion,
     )
     BasicTextField(
         value = query,
@@ -191,7 +197,7 @@ private fun SearchField(query: String, onQuery: (String) -> Unit) {
             ) {
                 LucideIcon(Lucide.Search, 17.dp, colors.Muted)
                 Box(modifier = Modifier.weight(1f)) {
-                    if (query.isEmpty()) Text("جستجو", style = style.copy(color = colors.Placeholder))
+                    if (query.isEmpty()) Text("جستجو", Modifier.webLineBox(12f, 18f), style = style.copy(color = colors.Placeholder))
                     inner()
                 }
                 if (query.isNotEmpty()) {
@@ -336,8 +342,9 @@ private fun TransactionCard(row: TransactionListRowUi.Item, onClick: () -> Unit)
                     row.title,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
+                    modifier = Modifier.weight(1f, fill = false).webLineBox(12f, 18.6f),
                     style = TextStyle(
+                        textMotion = WebMetrics.Motion,
                         fontFamily = Vazirmatn,
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp,
@@ -484,7 +491,7 @@ private fun StyledText(
 ) {
     Text(
         text = text,
-        modifier = modifier,
+        modifier = modifier.webLineBox(sizePx, lineHeight),
         maxLines = 1,
         softWrap = false,
         style = TextStyle(
@@ -495,6 +502,7 @@ private fun StyledText(
             color = color,
             textDirection = TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+            textMotion = WebMetrics.Motion,
         ),
     )
 }
