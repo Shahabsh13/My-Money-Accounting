@@ -333,8 +333,9 @@ private fun HeroBalance(hero: HomeHeroUi, modifier: Modifier, onClick: () -> Uni
                         verticalAlignment = Alignment.Bottom,
                         horizontalArrangement = Arrangement.spacedBy(3.75.dp),
                     ) {
-                        WebText(hero.currencyLabel, 10f, HomeColors.HeroBalanceCurrency, FontWeight.Medium, lineHeight = 15f)
-                        WebText(hero.balanceText, valueSize, HomeColors.HeroBalanceValue, FontWeight.Bold, lineHeight = valueSize * 1.4f, ltr = true)
+                        // `items-baseline` مثل WebView (مرجع موبایل): «ریال» روی خط پایهٔ عدد، نه پایین جعبهٔ آن (۵dp پایین‌تر بود).
+                        WebText(hero.currencyLabel, 10f, HomeColors.HeroBalanceCurrency, FontWeight.Medium, lineHeight = 15f, modifier = Modifier.alignByBaseline())
+                        WebText(hero.balanceText, valueSize, HomeColors.HeroBalanceValue, FontWeight.Bold, lineHeight = valueSize * 1.4f, ltr = true, modifier = Modifier.alignByBaseline())
                     }
                 }
                 WebText(hero.balanceKind, 10.2f, HomeColors.HeroBalanceKind, FontWeight.Bold, lineHeight = 14.28f)

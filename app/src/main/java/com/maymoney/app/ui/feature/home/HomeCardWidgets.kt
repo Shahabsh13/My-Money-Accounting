@@ -118,6 +118,16 @@ private fun FixedCard(title: String, rows: List<Pair<String, String>>, modifier:
  * پوستهٔ مشترک ویجت‌ها (`Ji`): دکمهٔ «…» در گوشهٔ چپ، آیکون و عنوان (و نشان) در راست، دکمهٔ عنوان در چپ، سپس بدنه.
  * [compact] همان `hesabno-compact-widget-header` اسکریپت 127 (عنوان چندخطی با line-height ۱٫۴، تراز بالا، فاصلهٔ ۶).
  */
+/** قلم نشان عنوان ویجت (`text-[10px]`)، همه‌جا، حتی وقتی نشان در عنوان فشرده به سطر دوم می‌رود. */
+internal const val WIDGET_BADGE_FONT_PX = 10f
+
+/**
+ * اشکال WebView (فقط سند؛ گذر میانی): اسکریپت 240 (`numeric-text-auto-fit`) پهنای در دسترس هر `.font-mono` را «پهنای والد flex منهای
+ * پهنای خواهرها» می‌گیرد و `flex-wrap` را نمی‌بیند؛ نشان «۱ وام فعال» کارت وام‌ها که زیر عنوان به سطر دوم رفته و جا دارد، تا کف
+ * ۷px کوچک می‌شود (مرجع موبایل `home-*.txt`: `text-[10px]` با computed ۷px). Native همان ۱۰px را نگه می‌دارد.
+ */
+internal const val WEBVIEW_WRAPPED_BADGE_FONT_PX = 7f
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun WidgetCard(
@@ -184,7 +194,7 @@ internal fun WidgetCard(
                                     .background(badgeStyle.background())
                                     .padding(horizontal = 5.625.dp),
                             ) {
-                                WebText(badge, 10f, badgeStyle.text(), if (badgeStyle.bold) FontWeight.Bold else FontWeight.Normal, lineHeight = 15f)
+                                WebText(badge, WIDGET_BADGE_FONT_PX, badgeStyle.text(), if (badgeStyle.bold) FontWeight.Bold else FontWeight.Normal, lineHeight = 15f)
                             }
                         }
                     }

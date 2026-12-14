@@ -98,4 +98,15 @@ class HomePaletteTest {
         listOf(light.WidgetSurface, light.Chip, light.WidgetMenuButton, light.ListRowBackground, light.TodayRowBackground, light.RecentLogoBg)
             .forEach { assertEquals(1f, it.alpha) }
     }
+
+    /**
+     * گذر میانی: اسکریپت 240 WebView نشان پیچیده‌شده به سطر دوم («۱ وام فعال») را تا ۷px کوچک می‌کند چون `flex-wrap` را نمی‌بیند
+     * (سند رفتار WebView)؛ Native نشان را همیشه با قلم ۱۰px خود CSS (`text-[10px]`) می‌کشد.
+     */
+    @Test
+    fun wrappedWidgetBadgeKeepsItsCssSizeUnlikeTheWebViewAutoFit() {
+        assertEquals(7f, WEBVIEW_WRAPPED_BADGE_FONT_PX)
+        assertEquals(10f, WIDGET_BADGE_FONT_PX)
+        assertTrue(WIDGET_BADGE_FONT_PX > WEBVIEW_WRAPPED_BADGE_FONT_PX)
+    }
 }
