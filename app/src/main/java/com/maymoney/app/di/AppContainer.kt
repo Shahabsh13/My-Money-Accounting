@@ -1,7 +1,12 @@
 package com.maymoney.app.di
 
+import com.maymoney.app.data.repository.BackupPageRepositoryImpl
+import com.maymoney.app.data.repository.CloudDriveStatusRepositoryImpl
 import com.maymoney.app.data.repository.FiscalYearPageRepositoryImpl
+import com.maymoney.app.domain.repository.BackupPageRepository
+import com.maymoney.app.domain.repository.CloudDriveStatusRepository
 import com.maymoney.app.domain.repository.FiscalYearPageRepository
+import com.maymoney.app.domain.usecase.backup.GetBackupPageUseCase
 import com.maymoney.app.domain.usecase.fiscal.GetFiscalYearPageUseCase
 import com.maymoney.app.data.repository.LoanPageRepositoryImpl
 import com.maymoney.app.data.repository.BudgetPageRepositoryImpl
@@ -254,6 +259,15 @@ class AppContainer(context: Context) {
             fiscalYearPageRepository, ledgerAccounts, ledgerRepository, AccountExtraFields::isExplicitRoot, logos = bankLogos,
         )
     }
+
+    // بند ۷: «پشتیبان‌گیری و بازیابی» و «فایل‌های خروجی» (فقط-خواندنی؛ وضعیت درایو فقط getString روی hesabno_cloud_prefs؛
+    // هیچ نوشتن در kv_store/Room/فایل، هیچ hesabno:currency).
+    val backupPageRepository: BackupPageRepository by lazy { BackupPageRepositoryImpl(database.storedValueDao(), database.dataHealthDao()) }
+    val cloudDriveStatusRepository: CloudDriveStatusRepository by lazy {
+        val prefs = appContext.getSharedPreferences(CloudDriveStatusRepositoryImpl.PREFS, Context.MODE_PRIVATE)
+        CloudDriveStatusRepositoryImpl { key -> prefs.getString(key, null) }
+    }
+    val getBackupPage: GetBackupPageUseCase by lazy { GetBackupPageUseCase(backupPageRepository, cloudDriveStatusRepository) }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
     val legacyDataMigrator: LegacyDataMigrator by lazy {

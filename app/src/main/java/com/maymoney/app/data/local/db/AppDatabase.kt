@@ -8,6 +8,7 @@ import com.maymoney.app.data.local.dao.BudgetDao
 import com.maymoney.app.data.local.dao.CatalogItemDao
 import com.maymoney.app.data.local.dao.CatalogMetaDao
 import com.maymoney.app.data.local.dao.ChequeDao
+import com.maymoney.app.data.local.dao.DataHealthDao
 import com.maymoney.app.data.local.dao.FiscalYearDao
 import com.maymoney.app.data.local.dao.InstallmentDao
 import com.maymoney.app.data.local.dao.LedgerDao
@@ -85,10 +86,14 @@ abstract class AppDatabase : RoomDatabase() {
 
     /** نام‌های پروژه/عضو به‌کاررفته در اسناد (بند ۴؛ بدون تغییر شِما). */
     abstract fun projectFamilyDao(): ProjectFamilyDao
+
     abstract fun recurringRuleDao(): RecurringRuleDao
     abstract fun bankSmsDao(): BankSmsDao
     abstract fun userProfileDao(): UserProfileDao
     abstract fun storedValueDao(): StoredValueDao
+
+    /** بند ۷: شمارش‌های فقط-خواندنی «بررسی سلامت داده‌ها» (بدون تغییر شِما). */
+    abstract fun dataHealthDao(): DataHealthDao
 
     companion object {
         /** نام فایل جدید؛ با دیتابیس نسخهٔ WebView هیچ اشتراکی ندارد. */
