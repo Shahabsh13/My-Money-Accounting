@@ -142,6 +142,20 @@ object BackupAnalysisRules {
         return BackupRestorePlan(true, legacy, writes, deletes, untouched, skipped)
     }
 
+    /**
+     * نقشهٔ خشک پشتیبان‌های کلید/مقداری (`entries` پشتیبان خودکار 000a و پشتیبان رمزگذاری‌شدهٔ 203 پس از رمزگشایی): همهٔ
+     * کلیدهای `hesabno:` نوشتنی‌اند جز `hesabno:currency` که در [BackupRestorePlan.skipped] می‌ماند (WebView آن را هم
+     * می‌نویسد و نمایش را ×۱۰ می‌کند؛ Native کاملاً ریالی). هیچ چیز اجرا نمی‌شود (فاز ج).
+     */
+    fun entriesPlan(keys: List<String>): BackupRestorePlan {
+        val valid = keys.filter { it.startsWith("hesabno:") }
+        return BackupRestorePlan(
+            ok = valid.isNotEmpty(), legacy = false,
+            writes = valid.filter { it != BackupStorageKeys.CURRENCY }, deletes = emptyList(), untouched = emptyList(),
+            skipped = valid.filter { it == BackupStorageKeys.CURRENCY },
+        )
+    }
+
     private fun amountPresent(amount: BackupField): Boolean =
         amount.kind != BackupFieldKind.ABSENT && amount.kind != BackupFieldKind.NULL &&
             !(amount.kind == BackupFieldKind.STRING && amount.text == "")

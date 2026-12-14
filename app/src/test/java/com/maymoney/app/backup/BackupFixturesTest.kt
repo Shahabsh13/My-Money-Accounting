@@ -219,6 +219,16 @@ class BackupFixturesTest {
         assertEquals(BackupStorageSnapshot.Source.ENCRYPTED_ENTRIES, snapshot.source)
         assertEquals("toman", snapshot.values[BackupStorageKeys.CURRENCY])
         assertLossless("encrypted", snapshot)
+        // اصلاح: WebView پشتیبان رمزگذاری‌شده را در زبانهٔ بازیابی رد می‌کند و به بخشی می‌فرستد که در رابط وجود ندارد؛ Native
+        // آن را رمزگشایی و برای فاز ج نقشه می‌کند — بی‌نوشتن `hesabno:currency` (WebView «toman» را می‌نویسد و ×۱۰ نشان می‌دهد).
+        val plan = BackupAnalysisRules.entriesPlan(snapshot.values.keys.toList())
+        assertTrue(plan.ok)
+        assertEquals(listOf("hesabno:accounts_v5", "hesabno:transactions", "hesabno:theme"), plan.writes)
+        assertEquals(listOf(BackupStorageKeys.CURRENCY), plan.skipped)
+        val autoEntries = LegacyJson.parseToJsonElement(text(case("auto/rolling"))).jsonObject.getValue("entries").jsonObject.keys.toList()
+        val autoPlan = BackupAnalysisRules.entriesPlan(autoEntries)
+        assertFalse(BackupStorageKeys.CURRENCY in autoPlan.writes)
+        assertEquals(listOf(BackupStorageKeys.CURRENCY), autoPlan.skipped)
         assertThrows(EncryptedBackupDecoder.DecodeException::class.java) { EncryptedBackupDecoder.decode(text(c), "wrong-passphrase-123") }
         val a = BackupAnalysisRules.analyze(BackupFileParser.parse(text(c)), existing, today)
         assertTrue(a.encrypted)
