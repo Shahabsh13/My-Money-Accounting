@@ -36,6 +36,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
@@ -160,12 +162,14 @@ internal fun WidgetCard(
                         if (compact) {
                             Text(
                                 title,
+                                modifier = Modifier.webLineBox(13.125f, 18.375f),
                                 style = TextStyle(
                                     fontSize = 13.125.sp,
                                     lineHeight = 18.375.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = HomeColors.TextPrimary,
                                     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+                                    textMotion = WebMetrics.Motion,
                                 ),
                             )
                         } else {

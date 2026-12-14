@@ -50,6 +50,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
 import androidx.compose.material3.Text
 
@@ -419,7 +421,10 @@ private fun NavItem(label: String, icon: Lucide, active: Boolean, modifier: Modi
     }
 }
 
-/** متن با اندازه/ارتفاع خط به px وب (dp)، قلم وزیرمتن و بدون padding اضافهٔ فونت. */
+/**
+ * متن با اندازه/ارتفاع خط به px وب (dp)، قلم وزیرمتن و بدون padding اضافهٔ فونت. مثل صفحه‌های سنجیده با مرجع موبایل (گذر میانی):
+ * advanceهای خطی WebView (`WebText.Motion`) و ارتفاع دقیق جعبهٔ سطر CSS (`webLineBox`).
+ */
 @Composable
 internal fun WebText(
     text: String,
@@ -433,7 +438,7 @@ internal fun WebText(
 ) {
     Text(
         text = text,
-        modifier = modifier,
+        modifier = modifier.webLineBox(sizePx, lineHeight),
         maxLines = 1,
         softWrap = false,
         overflow = overflow,
@@ -445,6 +450,7 @@ internal fun WebText(
             color = color,
             textDirection = if (ltr) TextDirection.Ltr else TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+            textMotion = WebMetrics.Motion,
         ),
     )
 }

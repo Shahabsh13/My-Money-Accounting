@@ -33,6 +33,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
@@ -196,7 +198,7 @@ private fun TodayRow(row: TodayRowUi, expense: Boolean, tone: HomeTone, onOpen: 
                         }
                         withStyle(SpanStyle(color = HomeColors.TextSecondary, fontWeight = FontWeight.Medium)) { append(row.account) }
                     },
-                    modifier = Modifier.padding(top = 1.dp),
+                    modifier = Modifier.padding(top = 1.dp).webLineBox(10f, 12.5f),
                     maxLines = 1,
                     softWrap = false,
                     overflow = TextOverflow.Ellipsis,
@@ -206,6 +208,7 @@ private fun TodayRow(row: TodayRowUi, expense: Boolean, tone: HomeTone, onOpen: 
                         lineHeight = 12.5.sp,
                         textDirection = TextDirection.Rtl,
                         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+                        textMotion = WebMetrics.Motion,
                     ),
                 )
             }
