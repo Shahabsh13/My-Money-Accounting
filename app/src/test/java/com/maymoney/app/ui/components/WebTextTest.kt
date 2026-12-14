@@ -7,6 +7,14 @@ import org.junit.Test
 
 class WebTextTest {
     @Test
+    fun relativeDateLabelStaysInOnePieceLikeTheWebViewSpan() {
+        assertEquals("دیروز،\u00A0۲۱\u00A0آذر\u00A0۱۴۰۵", WebText.nowrapDateLabel("دیروز، ۲۱ آذر ۱۴۰۵"))
+        assertEquals("یکشنبه،\u00A0۱\u00A0آذر\u00A0۱۴۰۵", WebText.nowrapDateLabel("یکشنبه، ۱ آذر ۱۴۰۵"))
+        assertEquals("بانک ملی", WebText.nowrapDateLabel("بانک ملی"))
+        assertEquals("۲ سند", WebText.nowrapDateLabel("۲ سند"))
+    }
+
+    @Test
     fun hyphenBetweenLettersGetsABreakOpportunityLikeBlink() {
         assertEquals("فایل متصل: MyMoney-\u200BGoogleDrive-\u200BBackup.json", WebText.blinkHyphenBreaks("فایل متصل: MyMoney-GoogleDrive-Backup.json"))
         // پیش از/پس از رقم (UAX #14: HY × NU) و «-» تنها یا در پایان بی‌تغییر می‌مانند.

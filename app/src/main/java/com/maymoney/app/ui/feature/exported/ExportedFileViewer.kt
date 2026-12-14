@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import com.maymoney.app.domain.model.ExportedHtmlReport
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText
 import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.fiscal.FT
 import com.maymoney.app.ui.feature.fiscal.fiscalBox
@@ -242,7 +243,7 @@ private fun MetaBox(items: List<Pair<String, String>>, bg: Color, border: Color?
             Text(
                 text = buildAnnotatedString {
                     withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("$k: ") }
-                    withStyle(valueStyle) { append(v) }
+                    withStyle(valueStyle) { append(WebText.nowrapDateLabel(v)) }
                 },
                 modifier = Modifier.webLineBox(11f, 14.667f),
                 maxLines = 3,

@@ -44,6 +44,15 @@ object WebText {
         return out.toString()
     }
 
+    /**
+     * برچسب تاریخ نسبی لایهٔ 105 («دیروز، ۲۱ آذر ۱۴۰۵») در WebView یک span جداست که میانش نمی‌شکند و یک‌تکه به سطر بعد می‌رود؛
+     * فاصله‌های درون آن با NO-BREAK SPACE (U+00A0، هم‌پهنای فاصله) همان رفتار را می‌دهد. متن غیرتاریخ بی‌تغییر می‌ماند.
+     */
+    fun nowrapDateLabel(text: String): String =
+        if (DATE_LABEL.matches(text)) text.replace(' ', '\u00A0') else text
+
+    private val DATE_LABEL = Regex("^[^\\s،]+، [0-9۰-۹]+ \\S+ [0-9۰-۹]{4}$")
+
     /** متن نمایشی با همان فرصت‌های شکست خط Blink در کنار «/»: پیوند‌دهنده فقط وقتی پس از «/» حرف یا رقم بیاید (نه فاصله، پرانتز یا پایان متن). */
     fun blinkLineBreaks(text: String): String {
         if ('/' !in text) return text

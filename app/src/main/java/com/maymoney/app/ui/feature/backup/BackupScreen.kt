@@ -217,7 +217,7 @@ private fun BackupTabContent(state: BackupUiState, p: BackupPalette, onOpenReset
                         Text(
                             text = buildAnnotatedString {
                                 append(WebText.blinkHyphenBreaks(state.driveFileText) + " ")
-                                withStyle(SpanStyle(color = p.SyncDate)) { append(state.driveSyncDate) }
+                                withStyle(SpanStyle(color = p.SyncDate)) { append(WebText.nowrapDateLabel(state.driveSyncDate)) }
                                 append(" " + state.driveSyncTime)
                             },
                             modifier = Modifier.webLineBox(10.5f, 17.0625f),
