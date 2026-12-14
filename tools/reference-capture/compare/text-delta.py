@@ -2,7 +2,7 @@
 """Text-centre deltas between a reference dump (<name>.txt from capture.cjs) and a Native bounds file
 (<name>.bounds.txt written by SemanticsBoundsDump in the screenshot tests). All values are dp (= CSS px).
 
-usage: text-delta.py REF_DIR NATIVE_DIR name [name ...] [--limit=2] [--quiet]
+usage: text-delta.py REF_DIR NATIVE_DIR name [name ...] [--limit=2] [--miny=Y] [--maxy=Y] [--quiet]
 For every Native text node whose exact text also occurs in the reference, the nearest reference element with that text is
 paired; dCy = vertical centre delta, dR/dL = right/left edge deltas. Lines with |dCy| > limit, or both edges > limit, are
 listed. The summary line per name: matched, max |dCy|, mean |dCy|, count over the limit, Native-only texts.
@@ -14,6 +14,8 @@ import sys
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 opts = dict(a[2:].split('=', 1) if '=' in a else (a[2:], '1') for a in sys.argv[1:] if a.startswith('--'))
 limit = float(opts.get('limit', 2))
+miny = float(opts.get('miny', '-1e9'))
+maxy = float(opts.get('maxy', '1e9'))  # only Native texts whose top lies in [miny, maxy] (e.g. above the bottom bar)
 ref_dir, nat_dir, names = args[0], args[1], args[2:]
 R = re.compile(r'<(\w+)> "(.+?)" \[([\d.\-]+),([\d.\-]+) ([\d.]+)x([\d.]+)\]')
 N = re.compile(r'\[([\d.\-]+),([\d.\-]+) ([\d.]+)x([\d.]+)\] text="(.*?)"')
@@ -40,7 +42,10 @@ for n in names:
     for line in open(bpath, encoding='utf8'):
         m = N.search(line)
         if m:
-            nat.setdefault(norm(m.group(5)), []).append(tuple(map(float, m.group(1, 2, 3, 4))))
+            box = tuple(map(float, m.group(1, 2, 3, 4)))
+            if (box[2] == 0 and box[3] == 0) or not (miny <= box[1] <= maxy):
+                continue  # not placed (e.g. a LazyColumn item outside the viewport)
+            nat.setdefault(norm(m.group(5)), []).append(box)
     bad, cys = [], []
     for t, boxes in nat.items():
         if t not in ref:

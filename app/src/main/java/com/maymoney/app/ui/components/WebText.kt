@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.components
 
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.style.TextMotion
@@ -64,6 +65,17 @@ object WebText {
         return out.toString()
     }
 }
+
+/**
+ * گذر میانی (تصمیم مالک ۱۴۰۵/۰۹/۲۲ — اعمال صفحه‌به‌صفحه): ابزارهای متن مشترک صفحه‌های پیش از بند ۵ (`WebText` خانه و
+ * همتاهای محلی) [WebText.Motion] و [webLineBox] را فقط وقتی به کار می‌برند که صفحهٔ دربرگیرنده این مقدار را `true` بدهد؛ هر صفحه پس
+ * از مقایسهٔ تصویری با مرجع موبایل آن را روشن می‌کند، پس صفحه‌های دیگری که همان ابزار را به اشتراک دارند دست نمی‌خورند.
+ */
+val LocalWebTextMetrics = staticCompositionLocalOf { false }
+
+/** [webLineBox] فقط وقتی [enabled]. */
+fun Modifier.webLineBox(fontSizeSp: Float, lineHeightSp: Float, enabled: Boolean): Modifier =
+    if (enabled) webLineBox(fontSizeSp, lineHeightSp) else this
 
 /**
  * جعبهٔ سطر CSS برای متن وزیرمتن با `line-height` کوچک‌تر از ارتفاع طبیعی قلم (ascent + descent = ۳۲۰۰/۲۰۴۸ = ۱٫۵۶۲۵em).

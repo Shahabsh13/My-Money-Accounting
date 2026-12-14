@@ -19,7 +19,9 @@ object SemanticsBoundsDump {
         val roots = rule.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes()
         val out = StringBuilder()
         fun visit(node: SemanticsNode, depth: Int) {
-            val b = node.boundsInRoot
+            // جای بریده‌نشده (positionInRoot + size): گره‌های بیرون از پنجرهٔ اسکرول هم با جای واقعی‌شان در صفحه نوشته می‌شوند.
+            val p = node.positionInRoot
+            val b = androidx.compose.ui.geometry.Rect(p.x, p.y, p.x + node.size.width, p.y + node.size.height)
             val text = node.config.getOrNull(SemanticsProperties.Text)?.joinToString(" | ") { it.text }
             val desc = node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" | ")
             out.append("  ".repeat(depth))

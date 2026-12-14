@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.WebText as WebMetrics
 import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
@@ -85,6 +86,8 @@ fun HomeScreen(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalHomePalette provides HomePalette.forTheme(state.themeRaw),
+        // گذر میانی: خانه با مرجع موبایل سنجیده شده است.
+        LocalWebTextMetrics provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(HomeColors.ShellBackground)) {
             Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
@@ -422,8 +425,8 @@ private fun NavItem(label: String, icon: Lucide, active: Boolean, modifier: Modi
 }
 
 /**
- * متن با اندازه/ارتفاع خط به px وب (dp)، قلم وزیرمتن و بدون padding اضافهٔ فونت. مثل صفحه‌های سنجیده با مرجع موبایل (گذر میانی):
- * advanceهای خطی WebView (`WebText.Motion`) و ارتفاع دقیق جعبهٔ سطر CSS (`webLineBox`).
+ * متن با اندازه/ارتفاع خط به px وب (dp)، قلم وزیرمتن و بدون padding اضافهٔ فونت. در صفحه‌ای که [LocalWebTextMetrics] را روشن
+ * کرده (گذر میانی، صفحه‌به‌صفحه): advanceهای خطی WebView (`WebText.Motion`) و ارتفاع دقیق جعبهٔ سطر CSS (`webLineBox`).
  */
 @Composable
 internal fun WebText(
@@ -436,9 +439,10 @@ internal fun WebText(
     modifier: Modifier = Modifier,
     overflow: TextOverflow = TextOverflow.Clip,
 ) {
+    val metrics = LocalWebTextMetrics.current
     Text(
         text = text,
-        modifier = modifier.webLineBox(sizePx, lineHeight),
+        modifier = modifier.webLineBox(sizePx, lineHeight, metrics),
         maxLines = 1,
         softWrap = false,
         overflow = overflow,
@@ -450,7 +454,7 @@ internal fun WebText(
             color = color,
             textDirection = if (ltr) TextDirection.Ltr else TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-            textMotion = WebMetrics.Motion,
+            textMotion = if (metrics) WebMetrics.Motion else null,
         ),
     )
 }
