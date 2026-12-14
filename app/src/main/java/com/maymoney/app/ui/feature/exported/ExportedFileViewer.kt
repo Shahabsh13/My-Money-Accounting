@@ -29,6 +29,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -36,6 +37,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.maymoney.app.domain.model.ExportedHtmlReport
 import com.maymoney.app.ui.components.Lucide
@@ -118,7 +120,8 @@ private fun Summary(item: ExportedFileUi, p: ExportedFilesPalette) {
             Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
                 pair.forEach { (label, value, logo) ->
                     Column(Modifier.weight(1f)) {
-                        FT("$label:", 10.5f, p.SummaryLabel, p.Normal, 14f, modifier = Modifier.height(17.dp))
+                        // برچسب inline در جعبهٔ سطر ۱۵px والد (`space-y-0.5` با مقدار ۱۸px نشان بانک ⇒ خانه ۳۳ و ۳۰ مثل مرجع).
+                        FT("$label:", 10.5f, p.SummaryLabel, p.Normal, 14f, modifier = Modifier.height(15.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if (logo != null) {
                                 BankMark(logo, value, p)
@@ -172,17 +175,18 @@ private fun DataTable(item: ExportedFileUi, p: ExportedFilesPalette) {
  */
 @Composable
 private fun HtmlReport(r: ExportedHtmlReport, p: ExportedFilesPalette) {
+    // جعبه‌های سطر از computed style مرجع `exported-html-*.txt`: h1 ۱۸/۲۴، زیرعنوان ۱۲/۱۶، meta-box ۱۱/۱۴٫۶۷، پانویس ۱۰/۱۳٫۳۳.
     Column(Modifier.fillMaxWidth().fiscalBox(Color.White, p.HtmlBorder, RoundedCornerShape(15.dp)).padding(16.dp)) {
-        Column(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            FT(r.title, 18f, ExportedFilesPalette.ReportGreen, FontWeight.Bold, 27f, align = TextAlign.Center)
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            FT(r.title, 18f, ExportedFilesPalette.ReportGreen, FontWeight.Bold, 24f, align = TextAlign.Center)
             Spacer(Modifier.height(4.dp))
             Text(
                 text = buildAnnotatedString {
                     append(r.subtitle + " ")
                     withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(r.subtitleStrong) }
                 },
-                modifier = Modifier.webLineBox(12f, 18f),
-                style = fiscalStyle(12f, ExportedFilesPalette.ReportSub, FontWeight.Normal, 18f, align = TextAlign.Center),
+                modifier = Modifier.webLineBox(12f, 16f),
+                style = fiscalStyle(12f, ExportedFilesPalette.ReportSub, FontWeight.Normal, 16f, align = TextAlign.Center),
             )
             Spacer(Modifier.height(12.dp))
             Box(Modifier.fillMaxWidth().height(2.dp).background(ExportedFilesPalette.ReportGreen))
@@ -222,17 +226,17 @@ private fun HtmlReport(r: ExportedHtmlReport, p: ExportedFilesPalette) {
             Box(Modifier.fillMaxWidth().height(1.dp).background(ExportedFilesPalette.ReportTdBorder))
         }
         Spacer(Modifier.height(8.dp))
-        FT(r.footer, 10f, ExportedFilesPalette.ReportFooter, FontWeight.Normal, 15f, maxLines = 2, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        FT(r.footer, 10f, ExportedFilesPalette.ReportFooter, FontWeight.Normal, 13.333f, maxLines = 2, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
     }
 }
 
-/** `.meta-box` (flex، justify-between، wrap): «کلید:» پررنگ و مقدار. */
+/**
+ * `.meta-box` (flex، justify-between): «کلید:» پررنگ و مقدار با ۱۱/۱۴٫۶۷. وقتی پهنای max-content قلم‌ها از جعبه بیشتر است، CSS
+ * هر قلم را به نسبت پهنای خودش کوچک می‌کند (flex-shrink: 1)؛ همان تقسیم این‌جا با [MetaRow] انجام می‌شود (مرجع: ۵۹٫۶/۱۱۷٫۳/۸۳٫۳/۵۰٫۸).
+ */
 @Composable
 private fun MetaBox(items: List<Pair<String, String>>, bg: Color, border: Color?, highlightLast: Boolean = false) {
-    Row(
-        Modifier.fillMaxWidth().fiscalBox(bg, border, RoundedCornerShape(8.dp)).padding(10.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
+    MetaRow(Modifier.fillMaxWidth().fiscalBox(bg, border, RoundedCornerShape(8.dp)).padding(10.dp)) {
         items.forEachIndexed { i, (k, v) ->
             val valueStyle = if (highlightLast && i == items.size - 1) SpanStyle(color = ExportedFilesPalette.ReportGreen, fontWeight = FontWeight.Bold) else SpanStyle()
             Text(
@@ -240,10 +244,33 @@ private fun MetaBox(items: List<Pair<String, String>>, bg: Color, border: Color?
                     withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("$k: ") }
                     withStyle(valueStyle) { append(v) }
                 },
-                modifier = Modifier.weight(1f, fill = false).padding(horizontal = 2.dp),
+                modifier = Modifier.webLineBox(11f, 14.667f),
                 maxLines = 3,
-                style = fiscalStyle(11f, ExportedFilesPalette.ReportText, FontWeight.Normal, 16.5f, mono = true),
+                style = fiscalStyle(11f, ExportedFilesPalette.ReportText, FontWeight.Normal, 14.667f, mono = true),
             )
+        }
+    }
+}
+
+/** ردیف flex با justify-between و flex-shrink نسبی (پهنای هر فرزند = max-content × جای موجود ÷ جمع max-contentها، اگر جا نشود). */
+@Composable
+private fun MetaRow(modifier: Modifier, content: @Composable () -> Unit) {
+    Layout(content, modifier) { measurables, constraints ->
+        val avail = constraints.maxWidth
+        val natural = measurables.map { it.maxIntrinsicWidth(Constraints.Infinity) }
+        val total = natural.sum().coerceAtLeast(1)
+        val widths = if (total <= avail) natural else natural.map { (it.toLong() * avail / total).toInt() }
+        val placeables = measurables.mapIndexed { i, m -> m.measure(Constraints(minWidth = 0, maxWidth = widths[i].coerceAtLeast(0))) }
+        val height = (placeables.maxOfOrNull { it.height } ?: 0).coerceIn(constraints.minHeight, constraints.maxHeight)
+        val gap = if (placeables.size > 1) ((avail - widths.sum()).coerceAtLeast(0)) / (placeables.size - 1) else 0
+        layout(avail, height) {
+            // RTL: اولین قلم در راست.
+            var x = avail
+            placeables.forEachIndexed { i, pl ->
+                x -= widths[i]
+                pl.place(x + (widths[i] - pl.width), 0)
+                x -= gap
+            }
         }
     }
 }

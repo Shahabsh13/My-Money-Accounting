@@ -7,6 +7,16 @@ import org.junit.Test
 
 class WebTextTest {
     @Test
+    fun hyphenBetweenLettersGetsABreakOpportunityLikeBlink() {
+        assertEquals("فایل متصل: MyMoney-\u200BGoogleDrive-\u200BBackup.json", WebText.blinkHyphenBreaks("فایل متصل: MyMoney-GoogleDrive-Backup.json"))
+        // پیش از/پس از رقم (UAX #14: HY × NU) و «-» تنها یا در پایان بی‌تغییر می‌مانند.
+        assertEquals("1405-09-22", WebText.blinkHyphenBreaks("1405-09-22"))
+        assertEquals("a - b", WebText.blinkHyphenBreaks("a - b"))
+        assertEquals("a-", WebText.blinkHyphenBreaks("a-"))
+        assertEquals("-a", WebText.blinkHyphenBreaks("-a"))
+    }
+
+    @Test
     fun slashBeforeTextGetsAWordJoinerLikeBlink() {
         assertEquals("خروجی اکسل/\u2060CSV", WebText.blinkLineBreaks("خروجی اکسل/CSV"))
         assertEquals("a/\u2060b/\u2060c", WebText.blinkLineBreaks("a/b/c"))

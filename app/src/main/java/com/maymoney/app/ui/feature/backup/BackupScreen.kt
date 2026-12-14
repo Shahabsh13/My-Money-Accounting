@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText
 import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.fiscal.FT
 import com.maymoney.app.ui.feature.fiscal.fiscalBox
@@ -215,7 +216,7 @@ private fun BackupTabContent(state: BackupUiState, p: BackupPalette, onOpenReset
                     if (state.driveConnected && state.driveSyncDate.isNotEmpty()) {
                         Text(
                             text = buildAnnotatedString {
-                                append(state.driveFileText + " ")
+                                append(WebText.blinkHyphenBreaks(state.driveFileText) + " ")
                                 withStyle(SpanStyle(color = p.SyncDate)) { append(state.driveSyncDate) }
                                 append(" " + state.driveSyncTime)
                             },
@@ -224,7 +225,7 @@ private fun BackupTabContent(state: BackupUiState, p: BackupPalette, onOpenReset
                             style = fiscalStyle(10.5f, p.Desc, p.Normal, 17.0625f, mono = true),
                         )
                     } else {
-                        FT(state.driveFileText, 10.5f, p.Desc, p.Normal, 17.0625f, maxLines = 4)
+                        FT(WebText.blinkHyphenBreaks(state.driveFileText), 10.5f, p.Desc, p.Normal, 17.0625f, maxLines = 4)
                     }
                 },
                 p,
@@ -281,6 +282,8 @@ private fun BackupTabContent(state: BackupUiState, p: BackupPalette, onOpenReset
             IconBox(Lucide.Trash2, 30f, 16f, p.RoseBoxBg, null, p.RoseIcon)
             Spacer(Modifier.width(9.375.dp))
             Column(Modifier.weight(1f)) {
+                // نشان inline-block در جعبهٔ سطر ۲۲٫۵px والد روی خط پایه می‌نشیند: ۳px پایین‌تر از بالای ستون (مرجع: ستون ۴۰، نشان +۳).
+                Spacer(Modifier.height(3.dp))
                 Box(Modifier.fiscalBox(p.WarnBg, p.WarnBorder, RoundedCornerShape(7.dp)).padding(horizontal = 7.dp, vertical = 3.dp)) {
                     FT("غیرقابل‌بازگشت", 8f, p.WarnText, p.WarnWeight, 12f)
                 }

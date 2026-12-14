@@ -23,9 +23,26 @@ object WebText {
     val Motion: TextMotion = TextMotion.Animated
 
     private const val WORD_JOINER = '\u2060'
+    private const val ZERO_WIDTH_SPACE = '\u200B'
 
     /** ارتفاع طبیعی سطر وزیرمتن (hhea: ascent ۲۱۰۰ + descent ۱۱۰۰ روی ۲۰۴۸ واحد) بر حسب em. */
     const val NATURAL_LINE_HEIGHT_EM = 3200f / 2048f
+
+    /**
+     * فرصت شکست خط Blink پس از «-» میان دو حرف (UAX #14: «HY ÷ AL»؛ پیش از رقم نمی‌شکند): Blink نام فایل
+     * «MyMoney-GoogleDrive-Backup.json» را پس از «GoogleDrive-» می‌شکند، ولی شکست‌دهندهٔ خط اندروید در این متن آن‌جا نمی‌شکند و کل
+     * نام را به سطر بعد می‌برد (بند ۷-۲، کارت درایو پشتیبان‌گیری). ZERO WIDTH SPACE (U+200B، نامرئی و بی‌پهنا) همان فرصت را می‌دهد.
+     * فقط برای متن‌هایی که مرجعشان این شکست را نشان می‌دهد؛ [blinkLineBreaks] و صفحه‌های قبلی دست نخورده‌اند.
+     */
+    fun blinkHyphenBreaks(text: String): String {
+        if ('-' !in text) return text
+        val out = StringBuilder(text.length + 4)
+        text.forEachIndexed { i, c ->
+            out.append(c)
+            if (c == '-' && i > 0 && text[i - 1].isLetter() && i + 1 < text.length && text[i + 1].isLetter()) out.append(ZERO_WIDTH_SPACE)
+        }
+        return out.toString()
+    }
 
     /** متن نمایشی با همان فرصت‌های شکست خط Blink در کنار «/»: پیوند‌دهنده فقط وقتی پس از «/» حرف یا رقم بیاید (نه فاصله، پرانتز یا پایان متن). */
     fun blinkLineBreaks(text: String): String {

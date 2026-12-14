@@ -99,10 +99,10 @@ class BackupScreenScreenshotTest {
         compose.onNodeWithText("آماده اتصال").assertExists()
         val bitmap = capture("backup-${suffix(dark)}")
         if (dark) {
-            assertPixel(bitmap, 200f, 30f, 0xFF181B20)
+            assertPixel(bitmap, 130f, 30f, 0xFF181B20) // زمینهٔ سربرگ میان دکمه‌ها و عنوان (۲۰۰dp روی متن عنوان می‌افتاد)
             assertPixel(bitmap, 200f, 130f, 0xFF252A32)
         } else {
-            assertPixel(bitmap, 200f, 30f, 0xFFEEF3F6)
+            assertPixel(bitmap, 130f, 30f, 0xFFEEF3F6)
             assertPixel(bitmap, 200f, 130f, 0xFFE1E8ED)
         }
         compose.onNodeWithText("اتصال و ذخیره در گوگل درایو").performSemanticsAction(SemanticsActions.OnClick)

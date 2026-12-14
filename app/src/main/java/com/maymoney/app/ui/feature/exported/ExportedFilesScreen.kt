@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -36,6 +37,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -43,6 +46,7 @@ import com.maymoney.app.domain.model.ExportedFileBadge
 import com.maymoney.app.domain.model.ExportedFileTab
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.fiscal.FT
 import com.maymoney.app.ui.feature.fiscal.fiscalBox
 import com.maymoney.app.ui.feature.fiscal.fiscalStyle
@@ -170,14 +174,14 @@ private fun Controls(state: ExportedFilesUiState, p: ExportedFilesPalette, onTab
             Modifier.fillMaxWidth().fiscalBox(p.InfoBg, p.InfoBorder, RoundedCornerShape(15.dp)).padding(12.25.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            LucideIcon(Lucide.HardDrive, 15.dp, p.TitleIcon)
+            // در WebView آیکون ۱۵px با flex-shrink به جعبهٔ ۸×۱۵ فشرده و ۸×۸ رسم می‌شود و متن (۲۸۴٫۳) بی‌فاصله کنار شمارنده (۴۶٫۳) است.
+            LucideIcon(Lucide.HardDrive, 8.dp, p.TitleIcon)
             Spacer(Modifier.width(7.5.dp))
             FT(
                 "تمامی خروجی‌های تهیه‌شده به صورت دائمی در این بخش ذخیره می‌شوند تا در هر زمان بتوانید آن‌ها را مشاهده یا ذخیره کنید.",
                 11f, p.InfoText, p.Normal, 16.5f, modifier = Modifier.weight(1f), maxLines = 3,
             )
-            Spacer(Modifier.width(15.dp))
-            FT(state.savedLabel, 11f, p.InfoCount, FontWeight.Bold, 16.5f, modifier = Modifier.width(47.dp), maxLines = 2, mono = true)
+            FT(state.savedLabel, 11f, p.InfoCount, FontWeight.Bold, 16.5f, modifier = Modifier.width(46.25.dp), maxLines = 2, mono = true)
         }
     }
 }
@@ -239,7 +243,16 @@ private fun FileCard(item: ExportedFileUi, p: ExportedFilesPalette, onOpen: (Int
                     FileBadge(item.badge, p)
                 }
                 Spacer(Modifier.height(3.75.dp))
-                FT(item.filename, 10f, p.Meta, p.Normal, 15f, mono = true, modifier = Modifier.fillMaxWidth())
+                // `<p dir="ltr" class="truncate">`: نام فایل با جهت چپ‌به‌راست (ترتیب bidi «22-09-1405_…ملی.pdf.html» مثل WebView)، چسبیده
+                // به راست ستون و با «…» در انتهای راست وقتی جا نشود.
+                Text(
+                    text = item.filename,
+                    modifier = Modifier.fillMaxWidth().webLineBox(10f, 15f),
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                    style = fiscalStyle(10f, p.Meta, p.Normal, 15f, mono = true, align = TextAlign.Right).copy(textDirection = TextDirection.Ltr),
+                )
                 Spacer(Modifier.height(5.625.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LucideIcon(Lucide.Clock, 11.dp, p.Meta)

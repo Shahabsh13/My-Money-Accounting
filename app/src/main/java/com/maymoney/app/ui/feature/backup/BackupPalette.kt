@@ -131,7 +131,10 @@ class BackupPalette(
             SkyBoxBg = Color(0xFFE8F1F6), SkyBoxBorder = Color(0xFFB6CCD9), ReadyChip = Color(0xFF26536F),
             ConnChipText = Color(0xFF14574A), ConnChipBg = Color(0xFFE3F1EB), ConnChipBorder = Color(0xFF9BCFBA),
             CardTitle = Color(0xFF26343E), Desc = Color(0xFF475569), SyncDate = Color(0xFF526875), SkyButton = Color(0xFF0284C7),
-            ChangeBg = Color(0xCC44403B), ChangeText = Color(0xFF475569),
+            // اصلاح موقت فقط Native (در انتظار تأیید مالک؛ مثل «حذف» بند ۴): تم روشن WebView متن `text-stone-200` را slate-600
+            // (#475569) می‌کند ولی زمینهٔ `bg-stone-700/80` تیره می‌ماند (کنتراست ~۱٫۳:۱، «تغییر مسیر» خوانا نیست)؛ Native متن
+            // تم تیره (#E5E7EB) را روی همان زمینه می‌گذارد. مقدار WebView در [WEBVIEW_LIGHT_CHANGE_TEXT] و `BackupPaletteTest`.
+            ChangeBg = Color(0xCC44403B), ChangeText = Color(0xFFE5E7EB),
             CutBg = Color(0xFFF7E8E9), CutBorder = Color(0xFFE2B4BA), CutText = Color(0xFF813041),
             ResetBg = Color(0xFFFFF1F2), ResetBorder = Color(0xFFF1A6A6), RoseBoxBg = Color(0xFFF7E8E9), RoseIcon = Color(0xFFB23A4B),
             WarnText = Color(0xFF8F1A2B), WarnBg = Color(0xFFFFE0E3), WarnBorder = Color(0xFFF1A6A6), WarnWeight = FontWeight.Medium,
@@ -144,6 +147,9 @@ class BackupPalette(
             DialogWarn = Color(0xFF9B1B33), CancelBg = Color(0xFFE1E8ED), CancelText = Color(0xFF475569),
             Amber = Color(0xFFE17100), Rose = Color(0xFFEC003F),
         )
+
+        /** رنگ متن «تغییر مسیر» در تم روشن WebView (computed style `backup-connected-light.txt`: rgb(71, 85, 105))؛ فقط سند اصلاح. */
+        val WEBVIEW_LIGHT_CHANGE_TEXT = Color(0xFF475569)
 
         fun forTheme(themeRaw: String?): BackupPalette = if (themeRaw == "light") Light else Dark
     }
