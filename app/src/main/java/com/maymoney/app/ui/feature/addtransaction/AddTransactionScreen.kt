@@ -44,9 +44,12 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maymoney.app.domain.JalaliDate
+import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.datepicker.JalaliDatePickerSheet
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.home.WebText
 import com.maymoney.app.ui.theme.Vazirmatn
 
@@ -91,6 +94,8 @@ fun AddTransactionScreen(
         LocalAddTransactionPalette provides AddTransactionPalette.forTheme(state.themeRaw),
     ) {
         Box(modifier = modifier.fillMaxSize().background(AddTransactionColors.Main)) {
+          // گذر میانی: فرم ثبت و صفحه‌کلید مبلغ با مرجع موبایل سنجیده شده‌اند (انتخابگر حساب و تقویم جدا، صفحه‌به‌صفحه).
+          CompositionLocalProvider(LocalWebTextMetrics provides true) {
             Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
                 Header(state, onClose)
                 Column(
@@ -114,6 +119,7 @@ fun AddTransactionScreen(
                 }
             }
             SubmitBar(state, onSubmit, Modifier.align(Alignment.BottomCenter))
+          }
             state.pickerState?.let { picker ->
                 AccountPickerSheet(
                     state = picker,
@@ -126,6 +132,7 @@ fun AddTransactionScreen(
                 )
             }
             state.keypad?.let { keypad ->
+              CompositionLocalProvider(LocalWebTextMetrics provides true) {
                 AmountKeypadPanel(
                     state = keypad,
                     palette = AmountKeypadPalette.forTheme(state.themeRaw),
@@ -135,6 +142,7 @@ fun AddTransactionScreen(
                     onConfirm = onKeypadConfirm,
                     onClose = onKeypadClose,
                 )
+              }
             }
             state.datePicker?.let { picker ->
                 JalaliDatePickerSheet(
@@ -159,6 +167,7 @@ private fun webStyle(size: Float, color: Color, weight: FontWeight = FontWeight.
     textAlign = align,
     textDirection = TextDirection.Rtl,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    textMotion = WebMetrics.Motion,
 )
 
 private fun Modifier.panel(background: Color, border: Color, radius: Dp): Modifier {
@@ -291,6 +300,7 @@ private fun AmountInput(value: String, onTap: () -> Unit, size: Float, weight: F
     ) {
         Text(
             value.ifEmpty { "۰" },
+            modifier = Modifier.webLineBox(size, size * 1.2f),
             style = webStyle(size, AddTransactionColors.AmountText, weight, lineHeight = size * 1.2f, align = TextAlign.Center)
                 .copy(textDirection = if (value.isEmpty()) TextDirection.Rtl else TextDirection.Ltr),
             maxLines = 1,
@@ -373,7 +383,7 @@ private fun DescriptionField(text: String, onChange: (String) -> Unit) {
                         .panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 11.25.dp)
                         .padding(horizontal = 12.25.dp, vertical = 7.75.dp),
                 ) {
-                    if (text.isEmpty()) Text("توضیحاتی درباره این پرداخت یا دریافت بنویسید...", style = style.copy(color = AddTransactionColors.Faint))
+                    if (text.isEmpty()) Text("توضیحاتی درباره این پرداخت یا دریافت بنویسید...", Modifier.webLineBox(12f, 16f), style = style.copy(color = AddTransactionColors.Faint))
                     inner()
                 }
             },
@@ -477,7 +487,7 @@ private fun ErrorList(errors: List<String>) {
         verticalArrangement = Arrangement.spacedBy(5.625.dp),
     ) {
         errors.forEach { message ->
-            Text(message, style = webStyle(11.25f, AddTransactionColors.ErrorText, FontWeight.Bold, lineHeight = 16.875f))
+            Text(message, Modifier.webLineBox(11.25f, 16.875f), style = webStyle(11.25f, AddTransactionColors.ErrorText, FontWeight.Bold, lineHeight = 16.875f))
         }
     }
 }
