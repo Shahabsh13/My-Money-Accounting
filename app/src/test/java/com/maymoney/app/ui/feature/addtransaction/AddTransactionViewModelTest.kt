@@ -138,6 +138,13 @@ class AddTransactionViewModelTest {
         assertTrue(vm.state.value.showErrors)
         assertEquals(listOf("مبلغ تراکنش مشخص نشده است.", "پرداخت به: انتخاب نشده است.", "از حساب: انتخاب نشده است."), vm.state.value.errors)
         assertTrue(writer.written.isEmpty())
+        // خطاهای درون‌فیلد WebView و فوکوس نخستین خطا (مبلغ) که صفحه‌کلید مبلغ را باز می‌کند (`Bt` در 067 + 214).
+        assertEquals(
+            mapOf("amount" to "لطفاً مبلغ تراکنش را وارد فرمایید.", "party" to "لطفاً پرداخت به: را انتخاب کنید.", "wallet" to "لطفاً از حساب: را مشخص کنید."),
+            vm.state.value.fieldErrors,
+        )
+        assertEquals(1, vm.state.value.keypad?.field)
+        vm.keypadClose()
 
         vm.setAmount("۲۵۰۰۰۰")
         assertEquals("۲۵۰،۰۰۰", vm.state.value.amountText)
@@ -160,6 +167,9 @@ class AddTransactionViewModelTest {
         vm.toggleFee()
         vm.submit()
         assertEquals(listOf("مبلغ کارمزد مشخص نشده است."), vm.state.value.errors)
+        assertEquals(mapOf("fee" to "لطفاً مبلغ کارمزد را وارد کنید."), vm.state.value.fieldErrors)
+        assertEquals(2, vm.state.value.keypad?.field)
+        vm.keypadClose()
         vm.setFee("5000")
         vm.setDescription("نان")
         vm.submit()

@@ -36,7 +36,13 @@ class AddTransactionScreenScreenshotTest {
             dateRaw = "1405/09/17",
             dateLabel = "(امروز) سه\u200cشنبه ۱۷ آذر ۱۴۰۵",
             showErrors = true,
-            errors = listOf("مبلغ تراکنش مشخص نشده است."),
+            errors = listOf("مبلغ تراکنش مشخص نشده است.", "پرداخت به: انتخاب نشده است.", "از حساب: انتخاب نشده است."),
+            // گذر میانی: مثل مرجع موبایل (فرم خالی، «ثبت»، بستن صفحه‌کلید)، خطاها درون فیلدها (067 + 054–056).
+            fieldErrors = mapOf(
+                "amount" to "لطفاً مبلغ تراکنش را وارد فرمایید.",
+                "party" to "لطفاً پرداخت به: را انتخاب کنید.",
+                "wallet" to "لطفاً از حساب: را مشخص کنید.",
+            ),
         )
         compose.setContent {
             AddTransactionScreen(
@@ -58,6 +64,11 @@ class AddTransactionScreenScreenshotTest {
         compose.onNodeWithText("مبلغ تراکنش").assertExists()
         compose.onNodeWithText("انتخاب سرفصل / شخص...").assertExists()
         compose.onNodeWithText("ثبت سند هزینه").assertExists()
+        compose.onNodeWithText("لطفاً مبلغ تراکنش را وارد فرمایید.").assertExists()
+        compose.onNodeWithText("لطفاً پرداخت به: را انتخاب کنید.", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("لطفاً از حساب: را مشخص کنید.", useUnmergedTree = true).assertExists()
+        // فهرست جدای خطا (پیش از گذر میانی) دیگر نیست؛ متن دامنه فقط در وضعیت است.
+        compose.onNodeWithText("مبلغ تراکنش مشخص نشده است.").assertDoesNotExist()
         val root = compose.activity.window.decorView.rootView
         val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
         compose.runOnUiThread { root.draw(Canvas(bitmap)) }

@@ -55,9 +55,23 @@ class AddTransactionPalette(
     val BadgeBg: Color,
     val BadgeBorder: Color,
     val FeeIcon: Color,
-    val ErrorBg: Color,
-    val ErrorBorder: Color,
-    val ErrorText: Color,
+    /**
+     * خطاهای درون‌فیلد پس از «ثبت» (`gt` در 067 + 054–056 `040-settings-and-validation.css`): متن خطا ([InlineError])، قاب
+     * بخش مبلغ ([AmountErrorBorder] و حلقهٔ ۱px بیرونی [AmountErrorRing]، `ring-rose-500/40`) و قاب دکمهٔ انتخاب حساب
+     * ([FieldErrorBorder] و حلقهٔ [FieldErrorRing]، `ring-rose-500/30`). در تیره `border-rose-*` با قاب لایهٔ ظاهر پوشانده شده و
+     * فقط حلقه دیده می‌شود؛ در روشن قاب صورتی است و بخش مبلغ حلقه ندارد.
+     */
+    val InlineError: Color,
+    val AmountErrorBorder: Color,
+    val AmountErrorRing: Color,
+    val FieldErrorBorder: Color,
+    val FieldErrorRing: Color,
+    /** آیکون‌های زمردی گیرهٔ پیوست و «گزینه‌ها و امکانات بیشتر» (`text-emerald-400`). */
+    val AttachIcon: Color,
+    /** متن «انتخاب تصویر» (تیره `text-stone-200` ۷۰۰، روشن ۵۰۰). */
+    val AttachButtonText: Color,
+    /** متن «گزینه‌ها و امکانات بیشتر» (`text-stone-300`). */
+    val MoreText: Color,
     private val solidExpense: Color,
     private val solidIncome: Color,
     private val solidTransfer: Color,
@@ -102,7 +116,9 @@ class AddTransactionPalette(
             ToggleOff = Color(0xFF374151), ToggleOffBorder = Color(0xFF64748B), ToggleOn = Color(0xFF00BC7D),
             ToggleOnBorder = Color(0xFF00BC7D), Knob = Color(0xFF0B111A), KnobBorder = Color(0xFF94A3B8), KnobOn = Color(0xFF0B111A),
             BadgeText = Color(0xFFFFD230), BadgeBg = Color(0x26FE9A00), BadgeBorder = Color(0x4DFE9A00), FeeIcon = Color(0xFFFFB900),
-            ErrorBg = Color(0x26FF2056), ErrorBorder = Color(0x4DFF2056), ErrorText = Color(0xFFFFA1AD),
+            InlineError = Color(0xFFFDA4AF), AmountErrorBorder = Color(0xFF46515F), AmountErrorRing = Color(0x66FF2056),
+            FieldErrorBorder = Color(0xFF39414D), FieldErrorRing = Color(0x4DFF2056),
+            AttachIcon = Color(0xFF00D492), AttachButtonText = Color(0xFFE5E7EB), MoreText = Color(0xFFCBD5E1),
             solidExpense = Color(0xFFFF2056), solidIncome = Color(0xFF00BC7D), solidTransfer = Color(0xFF00A6F4),
             onSolidIncome = Color(0xFF0C0A09),
             accentExpense = Color(0xFFFF637E), accentIncome = Color(0xFF00D492), accentTransfer = Color(0xFF00BCFF),
@@ -121,7 +137,9 @@ class AddTransactionPalette(
             ToggleOff = Color(0xFFCBD5E1), ToggleOffBorder = Color(0xFF94A3B8), ToggleOn = Color(0xFF059669),
             ToggleOnBorder = Color(0xFF047857), Knob = Color(0xFFFFFFFF), KnobBorder = Color(0xFF64748B), KnobOn = Color(0xFFD9E3E9),
             BadgeText = Color(0xFF614C1D), BadgeBg = Color(0xFFF5EFE0), BadgeBorder = Color(0xFFD9C28C), FeeIcon = Color(0xFF986F14),
-            ErrorBg = Color(0x14B42318), ErrorBorder = Color(0x40B42318), ErrorText = Color(0xFFB42318),
+            InlineError = Color(0xFFB42318), AmountErrorBorder = Color(0xFFE2B4BA), AmountErrorRing = Color(0x00000000),
+            FieldErrorBorder = Color(0xFFE2B4BA), FieldErrorRing = Color(0x4DFF2056),
+            AttachIcon = Color(0xFF007B40), AttachButtonText = Color(0xFF3F4C60), MoreText = Color(0xFF3F4C60),
             solidExpense = Color(0xFFC75C6C), solidIncome = Color(0xFF2B8A73), solidTransfer = Color(0xFF5C90AC),
             onSolidIncome = Color(0xFFFFFFFF),
             accentExpense = Color(0xFFC91C36), accentIncome = Color(0xFF007B40), accentTransfer = Color(0xFF2E6786),

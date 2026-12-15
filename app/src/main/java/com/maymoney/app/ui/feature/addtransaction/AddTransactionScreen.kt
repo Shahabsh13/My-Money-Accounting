@@ -29,6 +29,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
@@ -38,6 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -109,13 +115,14 @@ fun AddTransactionScreen(
                     ModeTabs(state.type)
                     DateRow(state, onPreviousDay, onNextDay, onOpenDatePicker)
                     MethodTabs()
-                    AmountPanel(state) { onOpenKeypad(1) }
-                    AccountsPanel(state, onOpenPicker)
+                    // خطاها مثل WebView درون هر فیلد (067 `gt &&` + 054–056)؛ فهرست جدای خطا در WebView نیست.
+                    val fieldErrors = if (state.showErrors) state.fieldErrors else emptyMap()
+                    AmountPanel(state, fieldErrors["amount"]) { onOpenKeypad(1) }
+                    AccountsPanel(state, fieldErrors, onOpenPicker)
                     DescriptionField(state.description, onDescription)
-                    if (state.feeApplies) FeePanel(state, onToggleFee) { onOpenKeypad(2) }
+                    if (state.feeApplies) FeePanel(state, fieldErrors["fee"], onToggleFee) { onOpenKeypad(2) }
                     AttachmentPanel()
                     MoreOptions()
-                    if (state.showErrors && state.errors.isNotEmpty()) ErrorList(state.errors)
                 }
             }
             SubmitBar(state, onSubmit, Modifier.align(Alignment.BottomCenter))
@@ -173,6 +180,18 @@ private fun webStyle(size: Float, color: Color, weight: FontWeight = FontWeight.
 private fun Modifier.panel(background: Color, border: Color, radius: Dp): Modifier {
     val shape = RoundedCornerShape(radius)
     return this.clip(shape).background(background).border(1.dp, border, shape)
+}
+
+/** `ring-1` تیل‌ویند: سایهٔ ۱px بیرون قاب (پیش از [panel] بگذارید تا بریده نشود). شفاف ⇒ بی‌اثر. */
+private fun Modifier.ring(color: Color, radius: Dp): Modifier = if (color.alpha == 0f) this else this.drawBehind {
+    val w = 1.dp.toPx()
+    drawRoundRect(
+        color = color,
+        topLeft = Offset(-w / 2f, -w / 2f),
+        size = Size(size.width + w, size.height + w),
+        cornerRadius = CornerRadius(radius.toPx() + w / 2f),
+        style = Stroke(w),
+    )
 }
 
 @Composable
@@ -298,20 +317,34 @@ private fun AmountInput(value: String, onTap: () -> Unit, size: Float, weight: F
         modifier.background(AddTransactionColors.InputBg).clickable(onClick = onTap),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            value.ifEmpty { "۰" },
-            modifier = Modifier.webLineBox(size, size * 1.2f),
-            style = webStyle(size, AddTransactionColors.AmountText, weight, lineHeight = size * 1.2f, align = TextAlign.Center)
-                .copy(textDirection = if (value.isEmpty()) TextDirection.Rtl else TextDirection.Ltr),
-            maxLines = 1,
-        )
+        if (value.isEmpty()) {
+            // placeholder «۰» (`::placeholder` مرجع موبایل: ۱۲px/۹۰۰، تیره #64748B، روشن #8796A3) در همان جعبهٔ سطر input.
+            Text(
+                "۰",
+                modifier = Modifier.webLineBox(12f, size * 1.2f),
+                style = webStyle(12f, AddTransactionColors.Faint, weight, lineHeight = size * 1.2f, align = TextAlign.Center),
+                maxLines = 1,
+            )
+        } else {
+            Text(
+                value,
+                modifier = Modifier.webLineBox(size, size * 1.2f),
+                style = webStyle(size, AddTransactionColors.AmountText, weight, lineHeight = size * 1.2f, align = TextAlign.Center)
+                    .copy(textDirection = TextDirection.Ltr),
+                maxLines = 1,
+            )
+        }
     }
 }
 
 @Composable
-private fun AmountPanel(state: AddTransactionUiState, onTap: () -> Unit) {
+private fun AmountPanel(state: AddTransactionUiState, error: String?, onTap: () -> Unit) {
     Column(
-        modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(12.25.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .ring(if (error != null) AddTransactionColors.AmountErrorRing else Color.Transparent, 15.dp)
+            .panel(AddTransactionColors.Panel, if (error != null) AddTransactionColors.AmountErrorBorder else AddTransactionColors.PanelBorder, 15.dp)
+            .padding(12.25.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
@@ -322,41 +355,68 @@ private fun AmountPanel(state: AddTransactionUiState, onTap: () -> Unit) {
             AmountInput(state.amountText, onTap, 14f, FontWeight.Black, Modifier.weight(1f).height(20.5.dp))
             WebText(state.currency, 11.25f, AddTransactionColors.Muted, FontWeight.Bold, lineHeight = 15f)
         }
+        if (error != null) {
+            // `space-y-1` (فاصلهٔ ۳٫۷۵ زیر ردیف مبلغ) + `pt-1`؛ ۱۱px/۵۰۰، سطر ۱۶٫۵، وسط‌چین.
+            Text(
+                error,
+                Modifier.fillMaxWidth().padding(top = 7.5.dp).webLineBox(11f, 16.5f),
+                style = webStyle(11f, AddTransactionColors.InlineError, FontWeight.Medium, lineHeight = 16.5f, align = TextAlign.Center),
+            )
+        }
     }
 }
 
 @Composable
-private fun AccountsPanel(state: AddTransactionUiState, onOpenPicker: (Int) -> Unit) {
+private fun AccountsPanel(state: AddTransactionUiState, fieldErrors: Map<String, String>, onOpenPicker: (Int) -> Unit) {
+    // بالا: padding ۱۱٫۲۵ + margin ۸٫۲۵ ردیف اول + قاب؛ پایین فقط padding ۱۱٫۲۵ + قاب (مرجع موبایل: بخش ۱۲۰٫۹، نه ۱۲۹).
     Column(
-        modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(horizontal = 12.25.dp, vertical = 20.5.dp),
+        modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp)
+            .padding(start = 12.25.dp, end = 12.25.dp, top = 20.5.dp, bottom = 12.25.dp),
         verticalArrangement = Arrangement.spacedBy(13.1.dp),
     ) {
-        AccountRow(state.partyLabel, state.partyName, state.partyPlaceholder) { onOpenPicker(1) }
-        AccountRow(state.walletLabel, state.walletName, state.walletPlaceholder) { onOpenPicker(2) }
+        AccountRow(state.partyLabel, state.partyName, state.partyPlaceholder, fieldErrors["party"]) { onOpenPicker(1) }
+        AccountRow(state.walletLabel, state.walletName, state.walletPlaceholder, fieldErrors["wallet"]) { onOpenPicker(2) }
     }
 }
 
+/**
+ * ردیف انتخاب حساب. با [error] مثل 054–056 (`div:has(> label + button + p)`): متن خطا در همان خانهٔ grid روی دکمه می‌نشیند
+ * (padding افقی ۰٫۷۵rem، ۱۱px، سطر ۱٫۴۵، راست‌چین، وسط عمودی) و محتوای دکمه `visibility: hidden` است؛ دکمه حلقهٔ صورتی دارد.
+ */
 @Composable
-private fun AccountRow(label: String, value: String?, placeholder: String, onClick: () -> Unit) {
+private fun AccountRow(label: String, value: String?, placeholder: String, error: String?, onClick: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
         WebText(label, 11.25f, AddTransactionColors.Muted, FontWeight.Medium, lineHeight = 15f, modifier = Modifier.width(63.8.dp))
-        Row(
+        Box(
             modifier = Modifier
                 .weight(1f)
                 .height(37.5.dp)
-                .panel(AddTransactionColors.FieldBg, AddTransactionColors.InputBorder, 11.25.dp)
-                .clickable(onClick = onClick)
-                .padding(horizontal = 12.25.dp),
-            verticalAlignment = Alignment.CenterVertically,
+                .ring(if (error != null) AddTransactionColors.FieldErrorRing else Color.Transparent, 11.25.dp)
+                .panel(AddTransactionColors.FieldBg, if (error != null) AddTransactionColors.FieldErrorBorder else AddTransactionColors.InputBorder, 11.25.dp)
+                .clickable(onClick = onClick),
+            contentAlignment = Alignment.CenterStart,
         ) {
-            Box(Modifier.weight(1f)) {
-                if (value != null) {
-                    WebText(value, 11.25f, AddTransactionColors.Title, FontWeight.Bold, lineHeight = 15f)
-                } else {
-                    WebText(placeholder, 11.25f, AddTransactionColors.Placeholder, AddTransactionColors.PlainWeight, lineHeight = 15f)
+            Row(
+                modifier = Modifier.fillMaxSize().padding(horizontal = 12.25.dp).alpha(if (error != null) 0f else 1f),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.weight(1f)) {
+                    if (value != null) {
+                        WebText(value, 11.25f, AddTransactionColors.Title, FontWeight.Bold, lineHeight = 15f)
+                    } else {
+                        WebText(placeholder, 11.25f, AddTransactionColors.Placeholder, AddTransactionColors.PlainWeight, lineHeight = 15f)
+                    }
                 }
+                LucideIcon(Lucide.ChevronLeft, 15.dp, AddTransactionColors.Faint)
             }
-            LucideIcon(Lucide.ChevronLeft, 15.dp, AddTransactionColors.Faint)
+            if (error != null) {
+                Text(
+                    error,
+                    Modifier.fillMaxWidth().padding(horizontal = 11.25.dp).webLineBox(11f, 15.95f),
+                    style = webStyle(11f, AddTransactionColors.InlineError, FontWeight.Medium, lineHeight = 15.95f),
+                    overflow = TextOverflow.Clip,
+                )
+            }
         }
     }
 }
@@ -415,14 +475,14 @@ private fun Toggle(on: Boolean, onToggle: () -> Unit) {
 }
 
 @Composable
-private fun FeePanel(state: AddTransactionUiState, onToggleFee: () -> Unit, onTapFee: () -> Unit) {
+private fun FeePanel(state: AddTransactionUiState, error: String?, onToggleFee: () -> Unit, onTapFee: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(12.25.dp),
         verticalArrangement = Arrangement.spacedBy(11.25.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
-                LucideIcon(Lucide.CircleDollarSign, 18.dp, AddTransactionColors.FeeIcon)
+                LucideIcon(Lucide.BadgeDollarSign, 18.dp, AddTransactionColors.FeeIcon)
                 WebText("این عملیات کارمزد دارد", 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f)
             }
             // کلید در WebView سمت چپ ردیف است؛ خاموش دایره را سمت راست (`justify-start` در RTL) دارد.
@@ -440,7 +500,8 @@ private fun FeePanel(state: AddTransactionUiState, onToggleFee: () -> Unit, onTa
                     Modifier
                         .fillMaxWidth()
                         .height(33.dp)
-                        .panel(AddTransactionColors.InputBg, AddTransactionColors.FeeInputBorder, 11.25.dp)
+                        .ring(if (error != null) AddTransactionColors.FieldErrorRing else Color.Transparent, 11.25.dp)
+                        .panel(AddTransactionColors.InputBg, if (error != null) AddTransactionColors.FieldErrorBorder else AddTransactionColors.FeeInputBorder, 11.25.dp)
                         .clickable(onClick = onTapFee)
                         .padding(horizontal = 12.25.dp),
                     contentAlignment = Alignment.CenterStart,
@@ -448,6 +509,10 @@ private fun FeePanel(state: AddTransactionUiState, onToggleFee: () -> Unit, onTa
                     if (state.feeText.isNotEmpty()) {
                         WebText(state.feeText, 12f, AddTransactionColors.AmountText, FontWeight.Bold, lineHeight = 16f, ltr = true)
                     }
+                }
+                if (error != null) {
+                    // `text-[10px] text-rose-400 font-medium mt-1` زیر فیلد کارمزد (input، نه دکمه؛ پس روی فیلد نمی‌نشیند).
+                    Text(error, Modifier.padding(top = 3.75.dp).webLineBox(10f, 15f), style = webStyle(10f, AddTransactionColors.InlineError, FontWeight.Medium, lineHeight = 15f))
                 }
             }
         }
@@ -461,9 +526,17 @@ private fun AttachmentPanel() {
         modifier = Modifier.fillMaxWidth().height(56.5.dp).panel(AddTransactionColors.AttachBg, AddTransactionColors.DateBorder, 15.dp).padding(horizontal = 14.125.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        WebText("تصویر فیش / سند پیوست", 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f, modifier = Modifier.weight(1f))
-        Box(Modifier.height(28.3.dp).panel(AddTransactionColors.AttachButtonBg, AddTransactionColors.DateBorder, 11.25.dp).padding(horizontal = 12.25.dp), contentAlignment = Alignment.Center) {
-            WebText("انتخاب تصویر", 11.25f, AddTransactionColors.MutedLabel, AddTransactionColors.LabelWeight, lineHeight = 15f)
+        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
+            LucideIcon(Lucide.Paperclip, 18.dp, AddTransactionColors.AttachIcon)
+            WebText("تصویر فیش / سند پیوست", 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f)
+        }
+        Row(
+            Modifier.height(28.3.dp).panel(AddTransactionColors.AttachButtonBg, AddTransactionColors.DateBorder, 11.25.dp).padding(horizontal = 12.25.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.625.dp),
+        ) {
+            LucideIcon(Lucide.Paperclip, 14.dp, AddTransactionColors.AttachIcon)
+            WebText("انتخاب تصویر", 11.25f, AddTransactionColors.AttachButtonText, AddTransactionColors.LabelWeight, lineHeight = 15f)
         }
     }
 }
@@ -475,20 +548,11 @@ private fun MoreOptions() {
         modifier = Modifier.fillMaxWidth().height(41.5.dp).panel(AddTransactionColors.MoreBg, AddTransactionColors.PanelBorder, 15.dp).padding(horizontal = 12.25.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        WebText("گزینه‌ها و امکانات بیشتر (پیوست، پروژه، تنظیمات)", 11.25f, AddTransactionColors.MutedLabel, AddTransactionColors.LabelWeight, lineHeight = 15f, modifier = Modifier.weight(1f))
-        LucideIcon(Lucide.ChevronDown, 16.dp, AddTransactionColors.Soft)
-    }
-}
-
-@Composable
-private fun ErrorList(errors: List<String>) {
-    Column(
-        modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.ErrorBg, AddTransactionColors.ErrorBorder, 15.dp).padding(12.25.dp),
-        verticalArrangement = Arrangement.spacedBy(5.625.dp),
-    ) {
-        errors.forEach { message ->
-            Text(message, Modifier.webLineBox(11.25f, 16.875f), style = webStyle(11.25f, AddTransactionColors.ErrorText, FontWeight.Bold, lineHeight = 16.875f))
+        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
+            LucideIcon(Lucide.SlidersHorizontal, 16.dp, AddTransactionColors.AttachIcon)
+            WebText("گزینه‌ها و امکانات بیشتر (پیوست، پروژه، تنظیمات)", 11.25f, AddTransactionColors.MoreText, AddTransactionColors.LabelWeight, lineHeight = 15f)
         }
+        LucideIcon(Lucide.ChevronDown, 17.dp, AddTransactionColors.Soft)
     }
 }
 

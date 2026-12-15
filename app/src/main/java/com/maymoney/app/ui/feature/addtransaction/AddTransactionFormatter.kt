@@ -3,6 +3,7 @@ package com.maymoney.app.ui.feature.addtransaction
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.JalaliCalendar
 import com.maymoney.app.domain.JalaliDate
+import com.maymoney.app.domain.model.TransactionDraftError
 
 /** متن‌های فرم ثبت سند، مثل `Uq` و ردیف تاریخ `067-inline.js`. */
 object AddTransactionFormatter {
@@ -58,4 +59,24 @@ object AddTransactionFormatter {
     /** نمایش مبلغ ورودی با جداکنندهٔ تنظیم کاربر؛ خالی برای صفر. */
     fun amount(digits: String, numberFormatRaw: String?): String =
         if (digits.isEmpty()) "" else Numbers.formatAmount(digits.toDouble(), numberFormatRaw)
+
+    /**
+     * متن‌های خطای درون‌فیلد فرم WebView (067، `gt &&` زیر هر فیلد) برای خطاهای `nt` ([TransactionDraftError])؛ کلید همان فیلدی
+     * است که خطا را نشان می‌دهد: `amount` (بخش مبلغ)، `party` و `wallet` (روی دکمهٔ انتخاب، 054–056)، `fee` (زیر فیلد کارمزد).
+     * خطای تاریخ متن درون‌فیلد ندارد (فرم بومی تاریخ خالی ندارد).
+     */
+    fun inlineErrors(errors: List<TransactionDraftError>, partyLabel: String, walletLabel: String, partyName: String?): Map<String, String> {
+        val out = LinkedHashMap<String, String>()
+        for (e in errors) {
+            when (e.field) {
+                "amount" -> out["amount"] = "لطفاً مبلغ تراکنش را وارد فرمایید."
+                "party" -> out["party"] = "لطفاً $partyLabel را انتخاب کنید."
+                "partyDetailed" -> out["party"] = "سرفصل «${partyName.orEmpty()}» سرفصل کلی است؛ لطفاً یکی از زیرمجموعه‌های آن را انتخاب فرمایید."
+                "wallet" -> out["wallet"] = "لطفاً $walletLabel را مشخص کنید."
+                "walletSame" -> out["wallet"] = "حساب مبدأ و مقصد نمی‌توانند یکسان باشند."
+                "fee" -> out["fee"] = "لطفاً مبلغ کارمزد را وارد کنید."
+            }
+        }
+        return out
+    }
 }

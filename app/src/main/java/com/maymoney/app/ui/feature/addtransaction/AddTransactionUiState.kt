@@ -30,6 +30,11 @@ data class AddTransactionUiState(
     val submitLabel: String = "ثبت سند هزینه",
     val errors: List<String> = emptyList(),
     val showErrors: Boolean = false,
+    /**
+     * متن خطای درون‌فیلد WebView برای هر فیلد (`amount`، `party`، `wallet`، `fee`)؛ [AddTransactionFormatter.inlineErrors] از
+     * همان خطاهای [errors] می‌سازد. فقط با [showErrors] دیده می‌شود.
+     */
+    val fieldErrors: Map<String, String> = emptyMap(),
     val saved: Boolean = false,
     val busy: Boolean = false,
     /** صفحه‌کلید مبلغ باز (۵ه-۳)؛ null یعنی بسته. */

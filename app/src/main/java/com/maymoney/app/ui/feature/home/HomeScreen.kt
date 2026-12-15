@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
@@ -439,6 +440,9 @@ internal fun WebText(
     ltr: Boolean = false,
     modifier: Modifier = Modifier,
     overflow: TextOverflow = TextOverflow.Clip,
+    /** `font-mono` (وزیرمتن + `tnum`) و `letter-spacing` به px وب؛ پیش‌فرض‌ها رفتار قبلی را نگه می‌دارند. */
+    mono: Boolean = false,
+    letterSpacingPx: Float = 0f,
 ) {
     val metrics = LocalWebTextMetrics.current
     Text(
@@ -456,6 +460,8 @@ internal fun WebText(
             textDirection = if (ltr) TextDirection.Ltr else TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             textMotion = if (metrics) WebMetrics.Motion else null,
+            fontFeatureSettings = if (mono) "tnum" else null,
+            letterSpacing = if (letterSpacingPx != 0f) letterSpacingPx.sp else TextUnit.Unspecified,
         ),
     )
 }

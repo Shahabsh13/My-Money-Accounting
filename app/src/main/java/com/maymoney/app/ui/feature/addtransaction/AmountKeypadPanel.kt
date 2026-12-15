@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -130,11 +132,16 @@ private fun RowScope.Display(state: AmountKeypadUiState, palette: AmountKeypadPa
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        // `input.hkap-value`: عرض ذاتی ۱۸۳px، چپ‌به‌راست و راست‌چین، با زمینهٔ خود input.
-        Box(Modifier.width(183.dp).height(16.8.dp).background(palette.valueBg), contentAlignment = Alignment.CenterEnd) {
-            WebText(state.display, 14f, palette.value, FontWeight.ExtraBold, lineHeight = 16.8f, ltr = true, overflow = TextOverflow.Ellipsis)
+        // `input.hkap-value`: عرض ذاتی ۱۸۳px، چپ‌به‌راست و `text-align: right` (فیزیکی راست؛ در Row راست‌به‌چپ `CenterEnd` چپ بود)،
+        // `font-mono` با `tabular-nums` و `letter-spacing: -0.5px`، با زمینهٔ خود input.
+        Box(Modifier.width(183.dp).height(16.8.dp).background(palette.valueBg), contentAlignment = AbsoluteAlignment.CenterRight) {
+            WebText(state.display, 14f, palette.value, FontWeight.ExtraBold, lineHeight = 16.8f, ltr = true, overflow = TextOverflow.Ellipsis, mono = true, letterSpacingPx = -0.5f)
         }
-        WebText(state.currency, 12f, palette.currency, FontWeight.Bold, lineHeight = 18f, modifier = Modifier.padding(start = 10.dp))
+        // `.hkap-currency`: `padding-inline-start: 10px` و `border-inline-start` (خط ۱px سمت راست «ریال»، میان آن و مبلغ).
+        Row(Modifier.height(18.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.width(1.dp).fillMaxHeight().background(palette.currencyDivider))
+            WebText(state.currency, 12f, palette.currency, FontWeight.Bold, lineHeight = 18f, modifier = Modifier.padding(start = 10.dp))
+        }
     }
 }
 

@@ -16,6 +16,8 @@ class AmountKeypadPalette(
     val valueBg: Color,
     val value: Color,
     val currency: Color,
+    /** `border-inline-start` «ریال» (تیره `rgba(52,211,153,.3)`، روشن `rgba(5,150,105,.3)`). */
+    val currencyDivider: Color = Color(0x4D34D399),
     val closeBg: Color,
     val closeBorder: Color,
     val closeText: Color,
@@ -74,6 +76,7 @@ class AmountKeypadPalette(
             valueBg = Color(0xFFF8FAFB),
             value = Color(0xFF0F172A),
             currency = Color(0xFF059669),
+            currencyDivider = Color(0x4D059669),
             closeBg = Color(0xFFFEE2E2),
             closeBorder = Color(0xFFFCA5A5),
             closeText = Color(0xFFDC2626),

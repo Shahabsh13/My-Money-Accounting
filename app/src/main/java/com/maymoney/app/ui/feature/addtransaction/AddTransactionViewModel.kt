@@ -311,14 +311,23 @@ class AddTransactionViewModel(
                     onSuccess = { r ->
                         when (r) {
                             is AddTransactionResult.Saved -> s.copy(saved = true, busy = false, errors = emptyList())
-                            is AddTransactionResult.Invalid -> s.copy(errors = r.errors.map { it.message }, busy = false)
+                            is AddTransactionResult.Invalid -> s.copy(errors = r.errors.map { it.message }, fieldErrors = fieldErrorsFor(r.errors), busy = false)
                         }
                     },
                     onFailure = { e -> s.copy(errors = listOf(e.message ?: e::class.java.simpleName), busy = false) },
                 )
             }
+            // مثل `Bt` در 067: نخستین خطای دارای `refId` فوکوس می‌گیرد؛ فیلد مبلغ (و کارمزد) با فوکوس صفحه‌کلید مبلغ (214) را باز می‌کند.
+            val invalid = result.getOrNull() as? AddTransactionResult.Invalid
+            when (invalid?.errors?.firstOrNull()?.field) {
+                "amount" -> openKeypad(1)
+                "fee" -> openKeypad(2)
+            }
         }
     }
+
+    private fun fieldErrorsFor(errors: List<com.maymoney.app.domain.model.TransactionDraftError>): Map<String, String> =
+        _state.value.let { AddTransactionFormatter.inlineErrors(errors, it.partyLabel, it.walletLabel, it.partyName) }
 
     private fun draft() = TransactionDraft(
         type = _state.value.type,
@@ -332,8 +341,8 @@ class AddTransactionViewModel(
     )
 
     private fun revalidate() {
-        val errors = AddTransactionRules.validate(draft(), accounts).map { it.message }
-        _state.update { it.copy(errors = errors) }
+        val errors = AddTransactionRules.validate(draft(), accounts)
+        _state.update { it.copy(errors = errors.map { e -> e.message }, fieldErrors = fieldErrorsFor(errors)) }
     }
 
     private fun refreshDate() {
