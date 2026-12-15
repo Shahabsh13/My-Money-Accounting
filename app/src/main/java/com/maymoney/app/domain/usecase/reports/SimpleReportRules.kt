@@ -3,6 +3,7 @@ package com.maymoney.app.domain.usecase.reports
 import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.LedgerDocument
 import com.maymoney.app.domain.model.ReportCategory
+import com.maymoney.app.domain.model.ReportContribution
 import com.maymoney.app.domain.model.ReportDateRange
 import com.maymoney.app.domain.model.ReportDayAmount
 import com.maymoney.app.domain.model.ReportDonutSlice
@@ -158,6 +159,71 @@ object SimpleReportRules {
 
     private fun jsOr(vararg values: String?): String? = values.firstOrNull { !it.isNullOrEmpty() }
 
+    private fun fallback(expenseSide: Boolean) = if (expenseSide) "سایر هزینه‌ها" else "سایر درآمدها"
+
+    /** کلید ردیف `ze`: trim و «سایر …» برای نام خالی. */
+    fun rowKey(name: String?, expenseSide: Boolean): String =
+        (name ?: "").trim { it.isWhitespace() || it == '\u00A0' || it == '\uFEFF' }.ifEmpty { fallback(expenseSide) }
+
+    /**
+     * سهم‌های [t] از ردیف‌های تفکیک یک طرف (همان فراخوانی‌های `add` در `ze`، با کلید نرمال؛ سهم صفر حذف می‌شود). این تنها
+     * قاعدهٔ عضویت ردیف است: هم [categories] و هم «ریز سرفصل» ([ReportDrillDownRules]) از آن می‌خوانند (اصلاح B12).
+     * سند ساده با مبلغ غیرعددی (تصمیم ۴) سهم صفری با `invalidAmount` در ردیفی می‌گیرد که مبلغش به آن می‌رفت.
+     */
+    fun contributions(
+        t: LedgerDocument,
+        splitter: TransactionSplitter,
+        expenseSide: Boolean,
+        refundSourceCategory: (String) -> String? = { null },
+    ): List<ReportContribution> {
+        val out = ArrayList<ReportContribution>()
+        fun add(name: String?, amount: Long) {
+            if (amount != 0L) out += ReportContribution(rowKey(name, expenseSide), amount)
+        }
+        val side = if (expenseSide) "expense" else "income"
+        val totals = splitter.split(t, t.amount == null, refundSourceCategory)
+        val sign = if (t.isReversal) -1L else 1L
+        if (t.isCompound) {
+            val legs = if (expenseSide) (if (t.isReversal) t.sources else t.destinations) else (if (t.isReversal) t.destinations else t.sources)
+            var categorized = 0L
+            for (leg in legs) {
+                val account = leg.account
+                val amount = leg.amount
+                if (account.isNullOrEmpty() || amount == null || amount == 0L) continue
+                val group = splitter.groupOf(account)
+                if (group != side && group != "") continue
+                val signed = amount * sign
+                add(account, signed)
+                categorized += signed
+            }
+            val category = t.category?.takeIf { it.isNotEmpty() && it != "پرداخت مرکب" && it != "سند مرکب" }
+            if (expenseSide) {
+                if (totals.fee != 0L) add(jsOr(t.feeAccount) ?: "کارمزد بانکی", totals.fee)
+                val remainder = totals.expense - totals.fee - categorized
+                if (remainder != 0L) add(category ?: "سایر هزینه‌ها", remainder)
+            } else {
+                val remainder = totals.income - categorized
+                if (remainder != 0L) add(category ?: "سایر درآمدها", remainder)
+            }
+            return out
+        }
+        val principalName = if (expenseSide) jsOr(t.category, t.destinationAccount) else jsOr(t.category, t.account)
+        if (expenseSide) {
+            if (totals.fee != 0L) add(jsOr(t.feeAccount) ?: "کارمزد بانکی", totals.fee)
+            val principal = totals.expense - totals.fee
+            if (principal != 0L) add(principalName ?: "سایر هزینه‌ها", principal)
+        } else if (totals.income != 0L) {
+            add(principalName ?: "سایر درآمدها", totals.income)
+        }
+        if (totals.invalid) {
+            // همان سند با مبلغ ۱: آیا مبلغ اصلی به همین طرف می‌رفت؟
+            val probe = splitter.split(t.copy(amount = 1L), false, refundSourceCategory)
+            val onSide = if (expenseSide) probe.expense - probe.fee != 0L else probe.income != 0L
+            if (onSide) out += ReportContribution(rowKey(principalName, expenseSide), 0L, invalidAmount = true)
+        }
+        return out
+    }
+
     /** ردیف‌های `ze`. */
     fun categories(
         currentDocs: List<LedgerDocument>,
@@ -167,47 +233,10 @@ object SimpleReportRules {
         value: Long,
         refundSourceCategory: (String) -> String? = { null },
     ): List<ReportCategory> {
-        val side = if (expenseSide) "expense" else "income"
-        val fallback = if (expenseSide) "سایر هزینه‌ها" else "سایر درآمدها"
         val groups = LinkedHashMap<String, Group>()
-        fun add(name: String?, amount: Long) {
-            if (amount == 0L) return
-            val key = (name ?: "").trim { it.isWhitespace() || it == '\u00A0' || it == '\uFEFF' }.ifEmpty { fallback }
-            groups.getOrPut(key) { Group(0L) }.total += amount
-        }
         for (t in currentDocs) {
-            val totals = split(t, splitter, refundSourceCategory)
-            val sign = if (t.isReversal) -1L else 1L
-            if (t.isCompound) {
-                val legs = if (expenseSide) (if (t.isReversal) t.sources else t.destinations) else (if (t.isReversal) t.destinations else t.sources)
-                var categorized = 0L
-                for (leg in legs) {
-                    val account = leg.account
-                    val amount = leg.amount
-                    if (account.isNullOrEmpty() || amount == null || amount == 0L) continue
-                    val group = splitter.groupOf(account)
-                    if (group != side && group != "") continue
-                    val signed = amount * sign
-                    add(account, signed)
-                    categorized += signed
-                }
-                val category = t.category?.takeIf { it.isNotEmpty() && it != "پرداخت مرکب" && it != "سند مرکب" }
-                if (expenseSide) {
-                    if (totals.fee != 0L) add(jsOr(t.feeAccount) ?: "کارمزد بانکی", totals.fee)
-                    val remainder = totals.expense - totals.fee - categorized
-                    if (remainder != 0L) add(category ?: "سایر هزینه‌ها", remainder)
-                } else {
-                    val remainder = totals.income - categorized
-                    if (remainder != 0L) add(category ?: "سایر درآمدها", remainder)
-                }
-                continue
-            }
-            if (expenseSide) {
-                if (totals.fee != 0L) add(jsOr(t.feeAccount) ?: "کارمزد بانکی", totals.fee)
-                val principal = totals.expense - totals.fee
-                if (principal != 0L) add(jsOr(t.category, t.destinationAccount) ?: "سایر هزینه‌ها", principal)
-            } else if (totals.income != 0L) {
-                add(jsOr(t.category, t.account) ?: "سایر درآمدها", totals.income)
+            for (c in contributions(t, splitter, expenseSide, refundSourceCategory)) {
+                if (c.amount != 0L) groups.getOrPut(c.name) { Group(0L) }.total += c.amount
             }
         }
         val entries = groups.entries.filter { it.value.total != 0L }

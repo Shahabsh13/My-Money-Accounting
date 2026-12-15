@@ -72,4 +72,22 @@ const seedFor = ({ mode = 'simple', state = {}, extra = {}, invalidAmount = fals
   ...extra,
 });
 
-module.exports = { seedFor, withBankName, extraAccounts, extraTransactions };
+/**
+ * B12 fixture (item 9-1): the reference documents plus آبان 1405 documents whose drill-down membership differs from the
+ * breakdown row they come from in WebView `sq` (category vs. `account`/`destinationAccount`, the «سایر هزینه‌ها» fallback,
+ * the two fee row names, a compound document whose category gets the whole principal, and a document listed with 0).
+ */
+const b12Documents = [
+  { id: 201, documentNumber: 201, type: 'income', title: 'دریافت بی‌دسته', amount: 1000000, date: '1405/08/03', account: 'ملت', category: '' },
+  { id: 202, documentNumber: 202, type: 'income', title: 'فروش نقدی', amount: 2000000, date: '1405/08/04', account: 'ملت', category: 'فروش' },
+  { id: 203, documentNumber: 203, type: 'expense', title: 'پارک بی‌دسته', amount: 300000, date: '1405/08/05', account: 'صندوق', category: '', destinationAccount: 'پارکینگ' },
+  { id: 204, documentNumber: 204, type: 'expense', title: 'غذای پارکینگ', amount: 500000, date: '1405/08/06', account: 'صندوق', category: 'خوراک', destinationAccount: 'پارکینگ' },
+  { id: 205, documentNumber: 205, type: 'expense', title: 'بی‌دسته', amount: 200000, date: '1405/08/07', account: 'صندوق' },
+  { id: 206, documentNumber: 206, type: 'expense', title: 'خوراک با کارمزد', amount: 150000, date: '1405/08/08', account: 'ملت', category: 'خوراک', feeAmount: 5000, feeAccount: 'هزینه کارمزد و بهره' },
+  { id: 207, documentNumber: 207, type: 'expense', title: 'حمل با کارمزد', amount: 250000, date: '1405/08/09', account: 'ملت', category: 'حمل و نقل', feeAmount: 7000 },
+  { id: 208, documentNumber: 208, type: 'expense', title: 'واریز به ملت', amount: 400000, date: '1405/08/11', account: 'صندوق', category: '', destinationAccount: 'ملت' },
+  { id: 209, documentNumber: 209, type: 'expense', title: 'مرکب خوراک', amount: 600000, date: '1405/08/12', category: 'خوراک', isCompound: true, compoundSources: [{ account: 'ملت', amount: 600000 }], compoundDestinations: [{ account: 'حمل و نقل', amount: 600000 }] },
+];
+const b12Transactions = () => [...JSON.parse(transactions).filter((t) => t.id !== 109), ...b12Documents];
+
+module.exports = { seedFor, withBankName, extraAccounts, extraTransactions, b12Documents, b12Transactions };

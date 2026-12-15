@@ -4,10 +4,12 @@ import com.maymoney.app.data.repository.BackupPageRepositoryImpl
 import com.maymoney.app.data.repository.CloudDriveStatusRepositoryImpl
 import com.maymoney.app.data.repository.FiscalYearPageRepositoryImpl
 import com.maymoney.app.data.repository.ProfilePageRepositoryImpl
+import com.maymoney.app.data.repository.ReportsAdvancedRepositoryImpl
 import com.maymoney.app.domain.repository.BackupPageRepository
 import com.maymoney.app.domain.repository.CloudDriveStatusRepository
 import com.maymoney.app.domain.repository.FiscalYearPageRepository
 import com.maymoney.app.domain.repository.ProfilePageRepository
+import com.maymoney.app.domain.repository.ReportsAdvancedRepository
 import com.maymoney.app.domain.usecase.backup.GetBackupPageUseCase
 import com.maymoney.app.domain.usecase.fiscal.GetFiscalYearPageUseCase
 import com.maymoney.app.domain.usecase.profile.GetProfilePageUseCase
@@ -99,6 +101,8 @@ import com.maymoney.app.domain.usecase.GetPeriodTotalsUseCase
 import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
 import com.maymoney.app.domain.usecase.more.GetMorePageUseCase
 import com.maymoney.app.domain.usecase.reports.GetSimpleReportUseCase
+import com.maymoney.app.domain.usecase.reports.GetReportDrillDownUseCase
+import com.maymoney.app.domain.usecase.reports.advanced.GetReportsModeUseCase
 
 /**
  * ظرف ساده و دستی وابستگی‌ها (بدون Hilt). یک نمونه برای کل برنامه کافی است و همه‌چیز lazy ساخته می‌شود،
@@ -220,6 +224,13 @@ class AppContainer(context: Context) {
     val getSimpleReport: GetSimpleReportUseCase by lazy {
         GetSimpleReportUseCase(transactionRepository, ledgerAccounts, storedValueRepository, LedgerDocumentMapper::fromTransaction, ledgerRepository)
     }
+
+    // بند ۹ (فقط-خواندنی): «ریز سرفصل»، حالت «ساده/پیشرفته» و گزارش‌های پیشرفته؛ خواندن محدود اسناد، بدون هیچ نوشتن.
+    val reportsAdvancedRepository: ReportsAdvancedRepository by lazy {
+        ReportsAdvancedRepositoryImpl(transactionRepository, ledgerRepository, storedValueRepository)
+    }
+    val getReportDrillDown: GetReportDrillDownUseCase by lazy { GetReportDrillDownUseCase(reportsAdvancedRepository, ledgerAccounts) }
+    val getReportsMode: GetReportsModeUseCase by lazy { GetReportsModeUseCase(reportsAdvancedRepository) }
 
     val getMorePage: GetMorePageUseCase by lazy { GetMorePageUseCase(userProfileRepository, storedValueRepository) }
 

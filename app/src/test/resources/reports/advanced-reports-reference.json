@@ -1,0 +1,10509 @@
+{
+ "_source": "docs/references/item9/reference.cjs (real WebView 067 in mobile Chromium, clock 2026-12-10 11:00 Tehran = 1405/09/19; synthetic seeds tools/reference-capture/seeds/reports-advanced.cjs)",
+ "today": "1405/09/19",
+ "periodFilters": {
+  "todays": [
+   "1405/09/03",
+   "1405/09/19",
+   "1405/09/30",
+   "1405/12/29",
+   "1406/01/02",
+   "1403/12/30"
+  ],
+  "kinds": [
+   "all",
+   "today",
+   "week",
+   "month",
+   "quarter",
+   "year",
+   "custom",
+   "bogus"
+  ],
+  "custom": {
+   "start": "1405/09/05",
+   "end": "1405/۰۹/۱۵"
+  },
+  "reports": {
+   "balances": {
+    "1405/09/03": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "today": {
+      "start": "1405/09/03",
+      "end": "1405/09/03",
+      "label": "امروز (۱۴۰۵/۰۹/۰۳)"
+     },
+     "week": {
+      "start": "1405/09/01",
+      "end": "1405/09/03",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1405/09/01",
+      "end": "1405/09/31",
+      "label": "ماه جاری (آذر)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     }
+    },
+    "1405/09/19": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "today": {
+      "start": "1405/09/19",
+      "end": "1405/09/19",
+      "label": "امروز (۱۴۰۵/۰۹/۱۹)"
+     },
+     "week": {
+      "start": "1405/09/13",
+      "end": "1405/09/19",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1405/09/01",
+      "end": "1405/09/31",
+      "label": "ماه جاری (آذر)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     }
+    },
+    "1405/09/30": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "today": {
+      "start": "1405/09/30",
+      "end": "1405/09/30",
+      "label": "امروز (۱۴۰۵/۰۹/۳۰)"
+     },
+     "week": {
+      "start": "1405/09/24",
+      "end": "1405/09/30",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1405/09/01",
+      "end": "1405/09/31",
+      "label": "ماه جاری (آذر)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     }
+    },
+    "1405/12/29": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "today": {
+      "start": "1405/12/29",
+      "end": "1405/12/29",
+      "label": "امروز (۱۴۰۵/۱۲/۲۹)"
+     },
+     "week": {
+      "start": "1405/12/23",
+      "end": "1405/12/29",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1405/12/01",
+      "end": "1405/12/31",
+      "label": "ماه جاری (اسفند)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     }
+    },
+    "1406/01/02": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "today": {
+      "start": "1406/01/02",
+      "end": "1406/01/02",
+      "label": "امروز (۱۴۰۶/۰۱/۰۲)"
+     },
+     "week": {
+      "start": "1406/01/01",
+      "end": "1406/01/02",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1406/01/01",
+      "end": "1406/01/31",
+      "label": "ماه جاری (فروردین)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "year": {
+      "start": "1406/01/01",
+      "end": "1406/12/29",
+      "label": "سال ۱۴۰۶"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     }
+    },
+    "1403/12/30": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "today": {
+      "start": "1403/12/30",
+      "end": "1403/12/30",
+      "label": "امروز (۱۴۰۳/۱۲/۳۰)"
+     },
+     "week": {
+      "start": "1403/12/24",
+      "end": "1403/12/30",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1403/12/01",
+      "end": "1403/12/31",
+      "label": "ماه جاری (اسفند)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "year": {
+      "start": "1403/01/01",
+      "end": "1403/12/30",
+      "label": "سال ۱۴۰۳"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     }
+    }
+   },
+   "familyReact": {
+    "1405/09/03": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "today": {
+      "start": "1405/09/03",
+      "end": "1405/09/03",
+      "label": "امروز (۱۴۰۵/۰۹/۰۳)"
+     },
+     "week": {
+      "start": "1405/09/01",
+      "end": "1405/09/03",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1405/09/01",
+      "end": "1405/09/31",
+      "label": "ماه جاری (آذر)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     }
+    },
+    "1405/09/19": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "today": {
+      "start": "1405/09/19",
+      "end": "1405/09/19",
+      "label": "امروز (۱۴۰۵/۰۹/۱۹)"
+     },
+     "week": {
+      "start": "1405/09/13",
+      "end": "1405/09/19",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1405/09/01",
+      "end": "1405/09/31",
+      "label": "ماه جاری (آذر)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     }
+    },
+    "1405/09/30": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "today": {
+      "start": "1405/09/30",
+      "end": "1405/09/30",
+      "label": "امروز (۱۴۰۵/۰۹/۳۰)"
+     },
+     "week": {
+      "start": "1405/09/24",
+      "end": "1405/09/30",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1405/09/01",
+      "end": "1405/09/31",
+      "label": "ماه جاری (آذر)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     }
+    },
+    "1405/12/29": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "today": {
+      "start": "1405/12/29",
+      "end": "1405/12/29",
+      "label": "امروز (۱۴۰۵/۱۲/۲۹)"
+     },
+     "week": {
+      "start": "1405/12/23",
+      "end": "1405/12/29",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1405/12/01",
+      "end": "1405/12/31",
+      "label": "ماه جاری (اسفند)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     }
+    },
+    "1406/01/02": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "today": {
+      "start": "1406/01/02",
+      "end": "1406/01/02",
+      "label": "امروز (۱۴۰۶/۰۱/۰۲)"
+     },
+     "week": {
+      "start": "1406/01/01",
+      "end": "1406/01/02",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1406/01/01",
+      "end": "1406/01/31",
+      "label": "ماه جاری (فروردین)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "year": {
+      "start": "1406/01/01",
+      "end": "1406/12/29",
+      "label": "سال ۱۴۰۶"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     }
+    },
+    "1403/12/30": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "today": {
+      "start": "1403/12/30",
+      "end": "1403/12/30",
+      "label": "امروز (۱۴۰۳/۱۲/۳۰)"
+     },
+     "week": {
+      "start": "1403/12/24",
+      "end": "1403/12/30",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1403/12/01",
+      "end": "1403/12/31",
+      "label": "ماه جاری (اسفند)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     },
+     "year": {
+      "start": "1403/01/01",
+      "end": "1403/12/30",
+      "label": "سال ۱۴۰۳"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام تراکنش‌ها"
+     }
+    }
+   },
+   "trialBalance": {
+    "1405/09/03": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     },
+     "today": {
+      "start": "1405/09/03",
+      "end": "1405/09/03",
+      "label": "امروز (۱۴۰۵/۰۹/۰۳)"
+     },
+     "week": {
+      "start": "1405/09/01",
+      "end": "1405/09/03",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1405/09/01",
+      "end": "1405/09/31",
+      "label": "ماه جاری (آذر)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     }
+    },
+    "1405/09/19": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     },
+     "today": {
+      "start": "1405/09/19",
+      "end": "1405/09/19",
+      "label": "امروز (۱۴۰۵/۰۹/۱۹)"
+     },
+     "week": {
+      "start": "1405/09/13",
+      "end": "1405/09/19",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1405/09/01",
+      "end": "1405/09/31",
+      "label": "ماه جاری (آذر)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     }
+    },
+    "1405/09/30": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     },
+     "today": {
+      "start": "1405/09/30",
+      "end": "1405/09/30",
+      "label": "امروز (۱۴۰۵/۰۹/۳۰)"
+     },
+     "week": {
+      "start": "1405/09/24",
+      "end": "1405/09/30",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1405/09/01",
+      "end": "1405/09/31",
+      "label": "ماه جاری (آذر)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     }
+    },
+    "1405/12/29": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     },
+     "today": {
+      "start": "1405/12/29",
+      "end": "1405/12/29",
+      "label": "امروز (۱۴۰۵/۱۲/۲۹)"
+     },
+     "week": {
+      "start": "1405/12/23",
+      "end": "1405/12/29",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1405/12/01",
+      "end": "1405/12/31",
+      "label": "ماه جاری (اسفند)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     }
+    },
+    "1406/01/02": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     },
+     "today": {
+      "start": "1406/01/02",
+      "end": "1406/01/02",
+      "label": "امروز (۱۴۰۶/۰۱/۰۲)"
+     },
+     "week": {
+      "start": "1406/01/01",
+      "end": "1406/01/02",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1406/01/01",
+      "end": "1406/01/31",
+      "label": "ماه جاری (فروردین)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     },
+     "year": {
+      "start": "1406/01/01",
+      "end": "1406/12/29",
+      "label": "سال ۱۴۰۶"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     }
+    },
+    "1403/12/30": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     },
+     "today": {
+      "start": "1403/12/30",
+      "end": "1403/12/30",
+      "label": "امروز (۱۴۰۳/۱۲/۳۰)"
+     },
+     "week": {
+      "start": "1403/12/24",
+      "end": "1403/12/30",
+      "label": "این هفته"
+     },
+     "month": {
+      "start": "1403/12/01",
+      "end": "1403/12/31",
+      "label": "ماه جاری (اسفند)"
+     },
+     "quarter": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     },
+     "year": {
+      "start": "1403/01/01",
+      "end": "1403/12/30",
+      "label": "سال ۱۴۰۳"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "تمام اسناد مالی"
+     }
+    }
+   },
+   "statement": {
+    "1405/09/03": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "همه زمان‌ها"
+     },
+     "today": {
+      "start": "1405/09/03",
+      "end": "1405/09/03",
+      "label": "امروز (۱۴۰۵/۰۹/۰۳)"
+     },
+     "week": {
+      "start": "1405/09/03",
+      "end": "1405/09/03",
+      "label": "هفته جاری"
+     },
+     "month": {
+      "start": "1405/09/01",
+      "end": "1405/09/03",
+      "label": "ماه جاری (آذر)"
+     },
+     "quarter": {
+      "start": "1405/07/01",
+      "end": "1405/09/03",
+      "label": "۳ ماه اخیر"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "همه زمان‌ها"
+     }
+    },
+    "1405/09/19": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "همه زمان‌ها"
+     },
+     "today": {
+      "start": "1405/09/19",
+      "end": "1405/09/19",
+      "label": "امروز (۱۴۰۵/۰۹/۱۹)"
+     },
+     "week": {
+      "start": "1405/09/19",
+      "end": "1405/09/19",
+      "label": "هفته جاری"
+     },
+     "month": {
+      "start": "1405/09/01",
+      "end": "1405/09/19",
+      "label": "ماه جاری (آذر)"
+     },
+     "quarter": {
+      "start": "1405/07/01",
+      "end": "1405/09/19",
+      "label": "۳ ماه اخیر"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "همه زمان‌ها"
+     }
+    },
+    "1405/09/30": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "همه زمان‌ها"
+     },
+     "today": {
+      "start": "1405/09/30",
+      "end": "1405/09/30",
+      "label": "امروز (۱۴۰۵/۰۹/۳۰)"
+     },
+     "week": {
+      "start": "1405/09/30",
+      "end": "1405/09/30",
+      "label": "هفته جاری"
+     },
+     "month": {
+      "start": "1405/09/01",
+      "end": "1405/09/30",
+      "label": "ماه جاری (آذر)"
+     },
+     "quarter": {
+      "start": "1405/07/01",
+      "end": "1405/09/30",
+      "label": "۳ ماه اخیر"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "همه زمان‌ها"
+     }
+    },
+    "1405/12/29": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "همه زمان‌ها"
+     },
+     "today": {
+      "start": "1405/12/29",
+      "end": "1405/12/29",
+      "label": "امروز (۱۴۰۵/۱۲/۲۹)"
+     },
+     "week": {
+      "start": "1405/12/29",
+      "end": "1405/12/29",
+      "label": "هفته جاری"
+     },
+     "month": {
+      "start": "1405/12/01",
+      "end": "1405/12/29",
+      "label": "ماه جاری (اسفند)"
+     },
+     "quarter": {
+      "start": "1405/10/01",
+      "end": "1405/12/29",
+      "label": "۳ ماه اخیر"
+     },
+     "year": {
+      "start": "1405/01/01",
+      "end": "1405/12/29",
+      "label": "سال ۱۴۰۵"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "همه زمان‌ها"
+     }
+    },
+    "1406/01/02": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "همه زمان‌ها"
+     },
+     "today": {
+      "start": "1406/01/02",
+      "end": "1406/01/02",
+      "label": "امروز (۱۴۰۶/۰۱/۰۲)"
+     },
+     "week": {
+      "start": "1406/01/02",
+      "end": "1406/01/02",
+      "label": "هفته جاری"
+     },
+     "month": {
+      "start": "1406/01/01",
+      "end": "1406/01/02",
+      "label": "ماه جاری (فروردین)"
+     },
+     "quarter": {
+      "start": "1406/01/01",
+      "end": "1406/01/02",
+      "label": "۳ ماه اخیر"
+     },
+     "year": {
+      "start": "1406/01/01",
+      "end": "1406/12/29",
+      "label": "سال ۱۴۰۶"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "همه زمان‌ها"
+     }
+    },
+    "1403/12/30": {
+     "all": {
+      "start": "",
+      "end": "",
+      "label": "همه زمان‌ها"
+     },
+     "today": {
+      "start": "1403/12/30",
+      "end": "1403/12/30",
+      "label": "امروز (۱۴۰۳/۱۲/۳۰)"
+     },
+     "week": {
+      "start": "1403/12/30",
+      "end": "1403/12/30",
+      "label": "هفته جاری"
+     },
+     "month": {
+      "start": "1403/12/01",
+      "end": "1403/12/30",
+      "label": "ماه جاری (اسفند)"
+     },
+     "quarter": {
+      "start": "1403/10/01",
+      "end": "1403/12/30",
+      "label": "۳ ماه اخیر"
+     },
+     "year": {
+      "start": "1403/01/01",
+      "end": "1403/12/30",
+      "label": "سال ۱۴۰۳"
+     },
+     "custom": {
+      "start": "1405/09/05",
+      "end": "1405/09/15",
+      "label": "۱۴۰۵/۰۹/۰۵ تا ۱۴۰۵/۰۹/۱۵"
+     },
+     "bogus": {
+      "start": "",
+      "end": "",
+      "label": "همه زمان‌ها"
+     }
+    }
+   }
+  },
+  "trialChips": [
+   {
+    "id": "all",
+    "label": "تمام اسناد"
+   },
+   {
+    "id": "today",
+    "label": "امروز"
+   },
+   {
+    "id": "week",
+    "label": "این هفته"
+   },
+   {
+    "id": "month",
+    "label": "این ماه"
+   },
+   {
+    "id": "year",
+    "label": "سال ۱۴۰۵"
+   },
+   {
+    "id": "custom",
+    "label": "بازه دستی"
+   }
+  ]
+ },
+ "modes": {
+  "null": {
+   "active": [
+    "ساده"
+   ],
+   "menu": false,
+   "simple": true,
+   "storedAfterOpen": null
+  },
+  "": {
+   "active": [
+    "ساده"
+   ],
+   "menu": false,
+   "simple": true,
+   "storedAfterOpen": ""
+  },
+  "simple": {
+   "active": [
+    "ساده"
+   ],
+   "menu": false,
+   "simple": true,
+   "storedAfterOpen": "simple"
+  },
+  "advanced": {
+   "active": [
+    "پیشرفته"
+   ],
+   "menu": true,
+   "simple": false,
+   "storedAfterOpen": "advanced"
+  },
+  "foo": {
+   "active": [],
+   "menu": true,
+   "simple": false,
+   "storedAfterOpen": "foo"
+  }
+ },
+ "menu": {
+  "searchBoxDisplay": "none",
+  "": [
+   [
+    "خلاصه گزارش مالی",
+    "سود و زیان و نقدینگی"
+   ],
+   [
+    "گزارش هزینه و درآمد",
+    "تفکیک سرفصل‌ها"
+   ],
+   [
+    "گزارش مانده و دارایی‌ها",
+    "بانک‌ها، صندوق‌ها و مطالبات"
+   ],
+   [
+    "گزارش صورتحساب و گردش",
+    "ریز گردش و دفتر حساب"
+   ],
+   [
+    "اعضای خانواده و پروژه‌ها",
+    "مراکز هزینه و خانواده"
+   ],
+   [
+    "ترازنامه آزمایشی استاندارد",
+    "تراز ۴ ستونی"
+   ]
+  ],
+  "گزارش": [
+   [
+    "خلاصه گزارش مالی",
+    "سود و زیان و نقدینگی"
+   ],
+   [
+    "گزارش هزینه و درآمد",
+    "تفکیک سرفصل‌ها"
+   ],
+   [
+    "گزارش مانده و دارایی‌ها",
+    "بانک‌ها، صندوق‌ها و مطالبات"
+   ],
+   [
+    "گزارش صورتحساب و گردش",
+    "ریز گردش و دفتر حساب"
+   ]
+  ],
+  "خانواده": [
+   [
+    "اعضای خانواده و پروژه‌ها",
+    "مراکز هزینه و خانواده"
+   ]
+  ],
+  "تراز": [
+   [
+    "ترازنامه آزمایشی استاندارد",
+    "تراز ۴ ستونی"
+   ]
+  ],
+  "دفتر": [
+   [
+    "گزارش صورتحساب و گردش",
+    "ریز گردش و دفتر حساب"
+   ]
+  ],
+  "مراکز": [
+   [
+    "اعضای خانواده و پروژه‌ها",
+    "مراکز هزینه و خانواده"
+   ]
+  ],
+  " ": [
+   [
+    "خلاصه گزارش مالی",
+    "سود و زیان و نقدینگی"
+   ],
+   [
+    "گزارش هزینه و درآمد",
+    "تفکیک سرفصل‌ها"
+   ],
+   [
+    "گزارش مانده و دارایی‌ها",
+    "بانک‌ها، صندوق‌ها و مطالبات"
+   ],
+   [
+    "گزارش صورتحساب و گردش",
+    "ریز گردش و دفتر حساب"
+   ],
+   [
+    "اعضای خانواده و پروژه‌ها",
+    "مراکز هزینه و خانواده"
+   ],
+   [
+    "ترازنامه آزمایشی استاندارد",
+    "تراز ۴ ستونی"
+   ]
+  ],
+  "گزارش ": [
+   [
+    "خلاصه گزارش مالی",
+    "سود و زیان و نقدینگی"
+   ],
+   [
+    "گزارش هزینه و درآمد",
+    "تفکیک سرفصل‌ها"
+   ],
+   [
+    "گزارش مانده و دارایی‌ها",
+    "بانک‌ها، صندوق‌ها و مطالبات"
+   ],
+   [
+    "گزارش صورتحساب و گردش",
+    "ریز گردش و دفتر حساب"
+   ]
+  ],
+  "xyz": [
+   [
+    "گزارشی با این عنوان یافت نشد."
+   ]
+  ]
+ },
+ "tooltips": {
+  "expense": [
+   {
+    "index": 0,
+    "columns": 30,
+    "text": [
+     "۱ آذر",
+     "۰"
+    ],
+    "position": "left",
+    "inline": {
+     "bottom": "73%",
+     "left": "0px",
+     "right": "auto",
+     "transform": "translateX(0px)"
+    },
+    "computed": {
+     "left": "0px",
+     "right": "-28.0312px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   },
+   {
+    "index": 1,
+    "columns": 30,
+    "text": [
+     "۲ آذر",
+     "۱۵،۰۰۳،۰۰۰ ریال"
+    ],
+    "position": "left",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "0px",
+     "right": "-88.8438px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "68%",
+     "height": "5%"
+    }
+   },
+   {
+    "index": 2,
+    "columns": 30,
+    "text": [
+     "۳ آذر",
+     "۱،۲۰۰،۰۰۰ ریال"
+    ],
+    "position": "left",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "0px",
+     "right": "-82.0625px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "7%",
+     "height": "66%"
+    }
+   },
+   {
+    "index": 9,
+    "columns": 30,
+    "text": [
+     "۱۰ آذر",
+     "۰"
+    ],
+    "position": "left",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "0px",
+     "right": "-34.0625px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   },
+   {
+    "index": 10,
+    "columns": 30,
+    "text": [
+     "۱۱ آذر",
+     "۱۰،۰۰۰ ریال"
+    ],
+    "position": "center",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "3.57812px",
+     "right": "-69.0938px",
+     "transform": "matrix(1, 0, 0, 1, -36.3359, 0)"
+    },
+    "line": {
+     "bottom": "7%",
+     "height": "66%"
+    }
+   },
+   {
+    "index": 15,
+    "columns": 30,
+    "text": [
+     "۱۶ آذر",
+     "۰"
+    ],
+    "position": "center",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "3.57812px",
+     "right": "-37.6406px",
+     "transform": "matrix(1, 0, 0, 1, -20.6094, 0)"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   },
+   {
+    "index": 19,
+    "columns": 30,
+    "text": [
+     "۲۰ آذر",
+     "۰"
+    ],
+    "position": "center",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "3.57812px",
+     "right": "-37.6406px",
+     "transform": "matrix(1, 0, 0, 1, -20.6094, 0)"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   },
+   {
+    "index": 20,
+    "columns": 30,
+    "text": [
+     "۲۱ آذر",
+     "۰"
+    ],
+    "position": "right",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "-34.0625px",
+     "right": "0px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   },
+   {
+    "index": 28,
+    "columns": 30,
+    "text": [
+     "۲۹ آذر",
+     "۰"
+    ],
+    "position": "right",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "-34.0625px",
+     "right": "0px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   },
+   {
+    "index": 29,
+    "columns": 30,
+    "text": [
+     "۳۰ آذر",
+     "۹۰،۰۰۰ ریال"
+    ],
+    "position": "right",
+    "inline": {
+     "bottom": "73%",
+     "left": "auto",
+     "right": "0px",
+     "transform": "translateX(0px)"
+    },
+    "computed": {
+     "left": "-65.5156px",
+     "right": "0px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "7%",
+     "height": "66%"
+    }
+   }
+  ],
+  "expenseClosed": null,
+  "income": [
+   {
+    "index": 0,
+    "columns": 30,
+    "text": [
+     "۱ آذر",
+     "۴۵،۰۰۰،۰۰۰ ریال"
+    ],
+    "position": "left",
+    "inline": {
+     "bottom": "73%",
+     "left": "0px",
+     "right": "auto",
+     "transform": "translateX(0px)"
+    },
+    "computed": {
+     "left": "0px",
+     "right": "-88.8594px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "68%",
+     "height": "5%"
+    }
+   },
+   {
+    "index": 15,
+    "columns": 30,
+    "text": [
+     "۱۶ آذر",
+     "۰"
+    ],
+    "position": "center",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "3.57812px",
+     "right": "-37.6406px",
+     "transform": "matrix(1, 0, 0, 1, -20.6094, 0)"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   },
+   {
+    "index": 29,
+    "columns": 30,
+    "text": [
+     "۳۰ آذر",
+     "۰"
+    ],
+    "position": "right",
+    "inline": {
+     "bottom": "73%",
+     "left": "auto",
+     "right": "0px",
+     "transform": "translateX(0px)"
+    },
+    "computed": {
+     "left": "-34.0625px",
+     "right": "0px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   }
+  ],
+  "incomeClosed": null,
+  "weekly": [
+   {
+    "index": 0,
+    "columns": 7,
+    "text": [
+     "۱۴ آذر",
+     "۷،۰۰۰ ریال"
+    ],
+    "position": "left",
+    "inline": {
+     "bottom": "73%",
+     "left": "0px",
+     "right": "auto",
+     "transform": "translateX(0px)"
+    },
+    "computed": {
+     "left": "0px",
+     "right": "-49.875px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "7%",
+     "height": "66%"
+    }
+   },
+   {
+    "index": 2,
+    "columns": 7,
+    "text": [
+     "۱۶ آذر",
+     "۰"
+    ],
+    "position": "left",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "0px",
+     "right": "-25.2188px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   },
+   {
+    "index": 3,
+    "columns": 7,
+    "text": [
+     "۱۷ آذر",
+     "۶۰،۰۰۰ ریال"
+    ],
+    "position": "center",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "8px",
+     "right": "-64.6719px",
+     "transform": "matrix(1, 0, 0, 1, -36.3359, 0)"
+    },
+    "line": {
+     "bottom": "16.32%",
+     "height": "56.68%"
+    }
+   },
+   {
+    "index": 4,
+    "columns": 7,
+    "text": [
+     "۱۸ آذر",
+     "۰"
+    ],
+    "position": "center",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "8px",
+     "right": "-33.2188px",
+     "transform": "matrix(1, 0, 0, 1, -20.6094, 0)"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   },
+   {
+    "index": 5,
+    "columns": 7,
+    "text": [
+     "۱۹ آذر",
+     "۰"
+    ],
+    "position": "right",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "-25.2188px",
+     "right": "0px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   },
+   {
+    "index": 6,
+    "columns": 7,
+    "text": [
+     "۲۰ آذر",
+     "۰"
+    ],
+    "position": "right",
+    "inline": {
+     "bottom": "73%",
+     "left": "auto",
+     "right": "0px",
+     "transform": "translateX(0px)"
+    },
+    "computed": {
+     "left": "-25.2188px",
+     "right": "0px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   }
+  ],
+  "weeklyClosed": null,
+  "yearly": [
+   {
+    "index": 0,
+    "columns": 12,
+    "text": [
+     "فروردین",
+     "۰"
+    ],
+    "position": "left",
+    "inline": {
+     "bottom": "73%",
+     "left": "0px",
+     "right": "auto",
+     "transform": "translateX(0px)"
+    },
+    "computed": {
+     "left": "0px",
+     "right": "-21.7188px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   },
+   {
+    "index": 3,
+    "columns": 12,
+    "text": [
+     "تیر",
+     "۰"
+    ],
+    "position": "left",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "0px",
+     "right": "-3.375px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   },
+   {
+    "index": 4,
+    "columns": 12,
+    "text": [
+     "مرداد",
+     "۰"
+    ],
+    "position": "center",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "11.75px",
+     "right": "-23.9375px",
+     "transform": "matrix(1, 0, 0, 1, -17.8516, 0)"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   },
+   {
+    "index": 8,
+    "columns": 12,
+    "text": [
+     "آذر",
+     "۲۵،۸۲۵،۰۰۰ ریال"
+    ],
+    "position": "right",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "-72.5px",
+     "right": "0px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "68%",
+     "height": "5%"
+    }
+   },
+   {
+    "index": 11,
+    "columns": 12,
+    "text": [
+     "اسفند",
+     "۰"
+    ],
+    "position": "right",
+    "inline": {
+     "bottom": "73%",
+     "left": "auto",
+     "right": "0px",
+     "transform": "translateX(0px)"
+    },
+    "computed": {
+     "left": "-15.2031px",
+     "right": "0px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   }
+  ],
+  "yearlyClosed": null,
+  "drillFood": [
+   {
+    "index": 0,
+    "columns": 30,
+    "text": [
+     "۱ آذر",
+     "۰"
+    ],
+    "position": "left",
+    "inline": {
+     "bottom": "73%",
+     "left": "0px",
+     "right": "auto",
+     "transform": "translateX(0px)"
+    },
+    "computed": {
+     "left": "0px",
+     "right": "-28.0312px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "4%",
+     "height": "69%"
+    }
+   },
+   {
+    "index": 2,
+    "columns": 30,
+    "text": [
+     "۳ آذر",
+     "۷۸۰،۰۰۰ ریال"
+    ],
+    "position": "left",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "0px",
+     "right": "-72.2969px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "68%",
+     "height": "5%"
+    }
+   },
+   {
+    "index": 11,
+    "columns": 30,
+    "text": [
+     "۱۲ آذر",
+     "۵۰۰،۰۰۰ ریال"
+    ],
+    "position": "center",
+    "inline": {
+     "bottom": "73%",
+     "left": "50%",
+     "right": "auto",
+     "transform": "translateX(-50%)"
+    },
+    "computed": {
+     "left": "3.57812px",
+     "right": "-75.875px",
+     "transform": "matrix(1, 0, 0, 1, -39.7266, 0)"
+    },
+    "line": {
+     "bottom": "43.5897%",
+     "height": "29.4103%"
+    }
+   },
+   {
+    "index": 29,
+    "columns": 30,
+    "text": [
+     "۳۰ آذر",
+     "۹۰،۰۰۰ ریال"
+    ],
+    "position": "right",
+    "inline": {
+     "bottom": "73%",
+     "left": "auto",
+     "right": "0px",
+     "transform": "translateX(0px)"
+    },
+    "computed": {
+     "left": "-65.5156px",
+     "right": "0px",
+     "transform": "none"
+    },
+    "line": {
+     "bottom": "7.84615%",
+     "height": "65.1538%"
+    }
+   }
+  ],
+  "drillFoodClosed": null
+ },
+ "rangePicker": {
+  "endAfterStart": [
+   {
+    "action": [
+     "open"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "start"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    }
+   },
+   {
+    "action": [
+     "day",
+     "۵"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۲ از ۲: انتخاب «تا تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "پنجشنبه، ۵ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "plain"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "start"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "day",
+     "۱۵"
+    ],
+    "picker": {
+     "open": false
+    },
+    "periodLabel": "۰۹/۰۵ تا ۰۹/۱۵"
+   }
+  ],
+  "endBeforeStart": [
+   {
+    "action": [
+     "open"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "start"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    }
+   },
+   {
+    "action": [
+     "day",
+     "۱۵"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۲ از ۲: انتخاب «تا تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱۵ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "plain"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "friday"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "plain"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "friday"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "start"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "day",
+     "۳"
+    ],
+    "picker": {
+     "open": false
+    },
+    "periodLabel": "۰۹/۰۳ تا ۰۹/۱۵"
+   }
+  ],
+  "startAfterEnd": [
+   {
+    "action": [
+     "open"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "start"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    }
+   },
+   {
+    "action": [
+     "day",
+     "۲۰"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۲ از ۲: انتخاب «تا تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "جمعه، ۲۰ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "جمعه، ۲۰ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "plain"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "friday"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "plain"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "friday"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "plain"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "today"
+      ],
+      [
+       "۲۰",
+       "start"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "day",
+     "۲۵"
+    ],
+    "picker": {
+     "open": false
+    },
+    "periodLabel": "۰۹/۲۰ تا ۰۹/۲۵"
+   }
+  ],
+  "startAfterEndConfirm": [
+   {
+    "action": [
+     "open"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "start"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    }
+   },
+   {
+    "action": [
+     "day",
+     "۲۵"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۲ از ۲: انتخاب «تا تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "چهارشنبه، ۲۵ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "چهارشنبه، ۲۵ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "plain"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "friday"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "plain"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "friday"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "plain"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "today"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "start"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "confirm"
+    ],
+    "picker": {
+     "open": false
+    },
+    "periodLabel": "۰۹/۲۵ تا ۰۹/۲۵"
+   }
+  ],
+  "cards": [
+   {
+    "action": [
+     "open"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "start"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    }
+   },
+   {
+    "action": [
+     "card",
+     1
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۲ از ۲: انتخاب «تا تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "start"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "prev"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۲ از ۲: انتخاب «تا تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آبان",
+     "leadingBlanks": 6,
+     "cells": [
+      [
+       "۱",
+       "friday"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "plain"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "friday"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "plain"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "friday"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "plain"
+      ],
+      [
+       "۲۰",
+       "plain"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "friday"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "plain"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "friday"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "card",
+     0
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "start"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "day",
+     "۲"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۲ از ۲: انتخاب «تا تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "دوشنبه، ۲ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "plain"
+      ],
+      [
+       "۲",
+       "start"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "day",
+     "۴"
+    ],
+    "picker": {
+     "open": false
+    },
+    "periodLabel": "۰۹/۰۲ تا ۰۹/۰۴"
+   }
+  ],
+  "monthNavigation": [
+   {
+    "action": [
+     "open"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "start"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    }
+   },
+   {
+    "action": [
+     "prev"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آبان",
+     "leadingBlanks": 6,
+     "cells": [
+      [
+       "۱",
+       "friday"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "plain"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "friday"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "plain"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "friday"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "plain"
+      ],
+      [
+       "۲۰",
+       "plain"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "friday"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "plain"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "friday"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "prev"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "مهر",
+     "leadingBlanks": 4,
+     "cells": [
+      [
+       "۱",
+       "plain"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "friday"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "plain"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "plain"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "friday"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "plain"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "plain"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "friday"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "plain"
+      ],
+      [
+       "۲۰",
+       "plain"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "friday"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "plain"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "next"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آبان",
+     "leadingBlanks": 6,
+     "cells": [
+      [
+       "۱",
+       "friday"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "plain"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "friday"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "plain"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "friday"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "plain"
+      ],
+      [
+       "۲۰",
+       "plain"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "friday"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "plain"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "friday"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "day",
+     "۱۰"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۲ از ۲: انتخاب «تا تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱۰ آبان ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آبان",
+     "leadingBlanks": 6,
+     "cells": [
+      [
+       "۱",
+       "friday"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "plain"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "friday"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "start"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "inRange"
+      ],
+      [
+       "۲۰",
+       "inRange"
+      ],
+      [
+       "۲۱",
+       "inRange"
+      ],
+      [
+       "۲۲",
+       "inRange"
+      ],
+      [
+       "۲۳",
+       "inRange"
+      ],
+      [
+       "۲۴",
+       "inRange"
+      ],
+      [
+       "۲۵",
+       "inRange"
+      ],
+      [
+       "۲۶",
+       "inRange"
+      ],
+      [
+       "۲۷",
+       "inRange"
+      ],
+      [
+       "۲۸",
+       "inRange"
+      ],
+      [
+       "۲۹",
+       "inRange"
+      ],
+      [
+       "۳۰",
+       "inRange"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "next"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۲ از ۲: انتخاب «تا تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱۰ آبان ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "inRange"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "day",
+     "۲"
+    ],
+    "picker": {
+     "open": false
+    },
+    "periodLabel": "۰۸/۱۰ تا ۰۹/۰۲"
+   }
+  ],
+  "chipToday": [
+   {
+    "action": [
+     "open"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "start"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    }
+   },
+   {
+    "action": [
+     "chip",
+     "امروز"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "plain"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "friday"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "plain"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "friday"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "plain"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "start"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "confirm"
+    ],
+    "picker": {
+     "open": false
+    },
+    "periodLabel": "۰۹/۱۹ تا ۰۹/۱۹"
+   }
+  ],
+  "chipMonth": [
+   {
+    "action": [
+     "open"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "start"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    }
+   },
+   {
+    "action": [
+     "chip",
+     "از اول ماه جاری"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "start"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "confirm"
+    ],
+    "picker": {
+     "open": false
+    },
+    "periodLabel": "۰۹/۰۱ تا ۰۹/۱۹"
+   }
+  ],
+  "chipYear": [
+   {
+    "action": [
+     "open"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "start"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    }
+   },
+   {
+    "action": [
+     "chip",
+     "از اول امسال"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "شنبه، ۱ فروردین ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "inRange"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "confirm"
+    ],
+    "picker": {
+     "open": false
+    },
+    "periodLabel": "۰۱/۰۱ تا ۰۹/۱۹"
+   }
+  ],
+  "cancel": [
+   {
+    "action": [
+     "open"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "start"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    }
+   },
+   {
+    "action": [
+     "day",
+     "۸"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۲ از ۲: انتخاب «تا تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۸ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "plain"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "friday"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "start"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "cancel"
+    ],
+    "picker": {
+     "open": false
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   }
+  ],
+  "yearBoundary": [
+   {
+    "action": [
+     "open"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آذر",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "start"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "end"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    }
+   },
+   {
+    "action": [
+     "prev"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "آبان",
+     "leadingBlanks": 6,
+     "cells": [
+      [
+       "۱",
+       "friday"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "plain"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "friday"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "plain"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "friday"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "plain"
+      ],
+      [
+       "۲۰",
+       "plain"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "friday"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "plain"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "friday"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "prev"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "مهر",
+     "leadingBlanks": 4,
+     "cells": [
+      [
+       "۱",
+       "plain"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "friday"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "plain"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "plain"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "friday"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "plain"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "plain"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "friday"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "plain"
+      ],
+      [
+       "۲۰",
+       "plain"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "friday"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "plain"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "prev"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "شهریور",
+     "leadingBlanks": 1,
+     "cells": [
+      [
+       "۱",
+       "plain"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "friday"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "plain"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "friday"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "plain"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "plain"
+      ],
+      [
+       "۲۰",
+       "friday"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "friday"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ],
+      [
+       "۳۱",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "prev"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "مرداد",
+     "leadingBlanks": 5,
+     "cells": [
+      [
+       "۱",
+       "plain"
+      ],
+      [
+       "۲",
+       "friday"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "plain"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "plain"
+      ],
+      [
+       "۹",
+       "friday"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "plain"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "plain"
+      ],
+      [
+       "۱۶",
+       "friday"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "plain"
+      ],
+      [
+       "۲۰",
+       "plain"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "friday"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "plain"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "friday"
+      ],
+      [
+       "۳۱",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "prev"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "تیر",
+     "leadingBlanks": 2,
+     "cells": [
+      [
+       "۱",
+       "plain"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "friday"
+      ],
+      [
+       "۶",
+       "plain"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "plain"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "friday"
+      ],
+      [
+       "۱۳",
+       "plain"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "plain"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "friday"
+      ],
+      [
+       "۲۰",
+       "plain"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "friday"
+      ],
+      [
+       "۲۷",
+       "plain"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ],
+      [
+       "۳۱",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "prev"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "خرداد",
+     "leadingBlanks": 6,
+     "cells": [
+      [
+       "۱",
+       "friday"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "plain"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "friday"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "plain"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "friday"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "plain"
+      ],
+      [
+       "۲۰",
+       "plain"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "friday"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "plain"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "friday"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ],
+      [
+       "۳۱",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "prev"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "اردیبهشت",
+     "leadingBlanks": 3,
+     "cells": [
+      [
+       "۱",
+       "plain"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "friday"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "plain"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "plain"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "friday"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "plain"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "plain"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "friday"
+      ],
+      [
+       "۱۹",
+       "plain"
+      ],
+      [
+       "۲۰",
+       "plain"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "friday"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "plain"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ],
+      [
+       "۳۱",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "prev"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "فروردین",
+     "leadingBlanks": 0,
+     "cells": [
+      [
+       "۱",
+       "plain"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "plain"
+      ],
+      [
+       "۷",
+       "friday"
+      ],
+      [
+       "۸",
+       "plain"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "plain"
+      ],
+      [
+       "۱۴",
+       "friday"
+      ],
+      [
+       "۱۵",
+       "plain"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "plain"
+      ],
+      [
+       "۲۰",
+       "plain"
+      ],
+      [
+       "۲۱",
+       "friday"
+      ],
+      [
+       "۲۲",
+       "plain"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "plain"
+      ],
+      [
+       "۲۸",
+       "friday"
+      ],
+      [
+       "۲۹",
+       "plain"
+      ],
+      [
+       "۳۰",
+       "plain"
+      ],
+      [
+       "۳۱",
+       "plain"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "prev"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۱ از ۲: انتخاب «از تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "یکشنبه، ۱ آذر ۱۴۰۵"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۴",
+     "month": "اسفند",
+     "leadingBlanks": 6,
+     "cells": [
+      [
+       "۱",
+       "friday"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "plain"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "friday"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "plain"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "friday"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "plain"
+      ],
+      [
+       "۲۰",
+       "plain"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "friday"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "plain"
+      ],
+      [
+       "۲۸",
+       "plain"
+      ],
+      [
+       "۲۹",
+       "friday"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "day",
+     "۲۸"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۲ از ۲: انتخاب «تا تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "پنجشنبه، ۲۸ اسفند ۱۴۰۴"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۴",
+     "month": "اسفند",
+     "leadingBlanks": 6,
+     "cells": [
+      [
+       "۱",
+       "friday"
+      ],
+      [
+       "۲",
+       "plain"
+      ],
+      [
+       "۳",
+       "plain"
+      ],
+      [
+       "۴",
+       "plain"
+      ],
+      [
+       "۵",
+       "plain"
+      ],
+      [
+       "۶",
+       "plain"
+      ],
+      [
+       "۷",
+       "plain"
+      ],
+      [
+       "۸",
+       "friday"
+      ],
+      [
+       "۹",
+       "plain"
+      ],
+      [
+       "۱۰",
+       "plain"
+      ],
+      [
+       "۱۱",
+       "plain"
+      ],
+      [
+       "۱۲",
+       "plain"
+      ],
+      [
+       "۱۳",
+       "plain"
+      ],
+      [
+       "۱۴",
+       "plain"
+      ],
+      [
+       "۱۵",
+       "friday"
+      ],
+      [
+       "۱۶",
+       "plain"
+      ],
+      [
+       "۱۷",
+       "plain"
+      ],
+      [
+       "۱۸",
+       "plain"
+      ],
+      [
+       "۱۹",
+       "plain"
+      ],
+      [
+       "۲۰",
+       "plain"
+      ],
+      [
+       "۲۱",
+       "plain"
+      ],
+      [
+       "۲۲",
+       "friday"
+      ],
+      [
+       "۲۳",
+       "plain"
+      ],
+      [
+       "۲۴",
+       "plain"
+      ],
+      [
+       "۲۵",
+       "plain"
+      ],
+      [
+       "۲۶",
+       "plain"
+      ],
+      [
+       "۲۷",
+       "plain"
+      ],
+      [
+       "۲۸",
+       "start"
+      ],
+      [
+       "۲۹",
+       "inRange"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "next"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۲ از ۲: انتخاب «تا تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "پنجشنبه، ۲۸ اسفند ۱۴۰۴"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "فروردین",
+     "leadingBlanks": 0,
+     "cells": [
+      [
+       "۱",
+       "inRange"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "inRange"
+      ],
+      [
+       "۲۰",
+       "inRange"
+      ],
+      [
+       "۲۱",
+       "inRange"
+      ],
+      [
+       "۲۲",
+       "inRange"
+      ],
+      [
+       "۲۳",
+       "inRange"
+      ],
+      [
+       "۲۴",
+       "inRange"
+      ],
+      [
+       "۲۵",
+       "inRange"
+      ],
+      [
+       "۲۶",
+       "inRange"
+      ],
+      [
+       "۲۷",
+       "inRange"
+      ],
+      [
+       "۲۸",
+       "inRange"
+      ],
+      [
+       "۲۹",
+       "inRange"
+      ],
+      [
+       "۳۰",
+       "inRange"
+      ],
+      [
+       "۳۱",
+       "inRange"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "next"
+    ],
+    "picker": {
+     "open": true,
+     "step": "مرحله ۲ از ۲: انتخاب «تا تاریخ»",
+     "cards": [
+      [
+       "۱. از تاریخ (شروع)",
+       "پنجشنبه، ۲۸ اسفند ۱۴۰۴"
+      ],
+      [
+       "۲. تا تاریخ (پایان)",
+       "امروز، ۱۹ آذر ۱۴۰۵"
+      ]
+     ],
+     "year": "۱۴۰۵",
+     "month": "اردیبهشت",
+     "leadingBlanks": 3,
+     "cells": [
+      [
+       "۱",
+       "inRange"
+      ],
+      [
+       "۲",
+       "inRange"
+      ],
+      [
+       "۳",
+       "inRange"
+      ],
+      [
+       "۴",
+       "inRange"
+      ],
+      [
+       "۵",
+       "inRange"
+      ],
+      [
+       "۶",
+       "inRange"
+      ],
+      [
+       "۷",
+       "inRange"
+      ],
+      [
+       "۸",
+       "inRange"
+      ],
+      [
+       "۹",
+       "inRange"
+      ],
+      [
+       "۱۰",
+       "inRange"
+      ],
+      [
+       "۱۱",
+       "inRange"
+      ],
+      [
+       "۱۲",
+       "inRange"
+      ],
+      [
+       "۱۳",
+       "inRange"
+      ],
+      [
+       "۱۴",
+       "inRange"
+      ],
+      [
+       "۱۵",
+       "inRange"
+      ],
+      [
+       "۱۶",
+       "inRange"
+      ],
+      [
+       "۱۷",
+       "inRange"
+      ],
+      [
+       "۱۸",
+       "inRange"
+      ],
+      [
+       "۱۹",
+       "inRange"
+      ],
+      [
+       "۲۰",
+       "inRange"
+      ],
+      [
+       "۲۱",
+       "inRange"
+      ],
+      [
+       "۲۲",
+       "inRange"
+      ],
+      [
+       "۲۳",
+       "inRange"
+      ],
+      [
+       "۲۴",
+       "inRange"
+      ],
+      [
+       "۲۵",
+       "inRange"
+      ],
+      [
+       "۲۶",
+       "inRange"
+      ],
+      [
+       "۲۷",
+       "inRange"
+      ],
+      [
+       "۲۸",
+       "inRange"
+      ],
+      [
+       "۲۹",
+       "inRange"
+      ],
+      [
+       "۳۰",
+       "inRange"
+      ],
+      [
+       "۳۱",
+       "inRange"
+      ]
+     ]
+    },
+    "periodLabel": "آذر ۱۴۰۵"
+   },
+   {
+    "action": [
+     "day",
+     "۱"
+    ],
+    "picker": {
+     "open": false
+    },
+    "periodLabel": "۱۲/۲۸ تا ۰۲/۰۱"
+   }
+  ]
+ },
+ "drillDowns": {
+  "expenseFood": {
+   "open": {
+    "label": "آذر ۱۴۰۵",
+    "caption": "هزینه آذر ۱۴۰۵",
+    "amount": "۱،۳۷۰،۰۰۰ ریال",
+    "diffLine": "اختلاف با ماه قبل ۱،۳۷۰،۰۰۰ ریال",
+    "count": "۳ مورد",
+    "rows": [
+     [
+      "دوشنبه،",
+      "۳۰",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۹۰،۰۰۰ ریال",
+      "‹",
+      "29"
+     ],
+     [
+      "پنجشنبه،",
+      "۱۲",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "بدون حساب",
+      "۵۰۰،۰۰۰ ریال",
+      "‹",
+      "20"
+     ],
+     [
+      "سه‌شنبه،",
+      "۳",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۷۸۰،۰۰۰ ریال",
+      "‹",
+      "11"
+     ]
+    ],
+    "empty": null,
+    "columns": null,
+    "compare": [
+     "8%",
+     "82%",
+     "29.927%"
+    ],
+    "average": null
+   },
+   "daily": {
+    "label": "آذر ۱۴۰۵",
+    "caption": "هزینه آذر ۱۴۰۵",
+    "amount": "۱،۳۷۰،۰۰۰ ریال",
+    "diffLine": "میانگین روزانه ۴۵۶،۶۶۷ ریال",
+    "count": "۳ مورد",
+    "rows": [
+     [
+      "دوشنبه،",
+      "۳۰",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۹۰،۰۰۰ ریال",
+      "‹",
+      "29"
+     ],
+     [
+      "پنجشنبه،",
+      "۱۲",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "بدون حساب",
+      "۵۰۰،۰۰۰ ریال",
+      "‹",
+      "20"
+     ],
+     [
+      "سه‌شنبه،",
+      "۳",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۷۸۰،۰۰۰ ریال",
+      "‹",
+      "11"
+     ]
+    ],
+    "empty": null,
+    "columns": [
+     "0",
+     "0",
+     "68%",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "43.5897%",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "7.84615%"
+    ],
+    "compare": null,
+    "average": "میانگین روزانه ۴۵۶،۶۶۷ ریال"
+   },
+   "previous": {
+    "label": "آبان ۱۴۰۵",
+    "caption": "هزینه آذر ۱۴۰۵",
+    "amount": "۰ ریال",
+    "diffLine": "میانگین روزانه ۰ ریال",
+    "count": "۰ مورد",
+    "rows": [],
+    "empty": "هیچ تراکنشی برای این حساب در این دوره ثبت نشده است.",
+    "columns": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "compare": null,
+    "average": "میانگین روزانه ۰ ریال"
+   },
+   "next": {
+    "label": "آذر ۱۴۰۵",
+    "caption": "هزینه آذر ۱۴۰۵",
+    "amount": "۱،۳۷۰،۰۰۰ ریال",
+    "diffLine": "میانگین روزانه ۴۵۶،۶۶۷ ریال",
+    "count": "۳ مورد",
+    "rows": [
+     [
+      "دوشنبه،",
+      "۳۰",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۹۰،۰۰۰ ریال",
+      "‹",
+      "29"
+     ],
+     [
+      "پنجشنبه،",
+      "۱۲",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "بدون حساب",
+      "۵۰۰،۰۰۰ ریال",
+      "‹",
+      "20"
+     ],
+     [
+      "سه‌شنبه،",
+      "۳",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۷۸۰،۰۰۰ ریال",
+      "‹",
+      "11"
+     ]
+    ],
+    "empty": null,
+    "columns": [
+     "0",
+     "0",
+     "68%",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "43.5897%",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "7.84615%"
+    ],
+    "compare": null,
+    "average": "میانگین روزانه ۴۵۶،۶۶۷ ریال"
+   }
+  },
+  "incomeSalary": {
+   "open": {
+    "label": "آذر ۱۴۰۵",
+    "caption": "درآمد آذر ۱۴۰۵",
+    "amount": "۴۴،۸۷۰،۰۰۰ ریال",
+    "diffLine": "اختلاف با ماه قبل ۲،۸۷۰،۰۰۰ ریال",
+    "count": "۲ مورد",
+    "rows": [
+     [
+      "دوشنبه،",
+      "۱۶",
+      "آذر",
+      "۱۴۰۵",
+      "ملت",
+      "-۱۳۰،۰۰۰ ریال",
+      "‹",
+      "اصلاح حقوق"
+     ],
+     [
+      "یکشنبه،",
+      "۱",
+      "آذر",
+      "۱۴۰۵",
+      "ملت",
+      "۴۵،۰۰۰،۰۰۰ ریال",
+      "‹",
+      "9"
+     ]
+    ],
+    "empty": null,
+    "columns": null,
+    "compare": [
+     "76.5333%",
+     "81.7631%",
+     "82%",
+     "18px",
+     "18px"
+    ],
+    "average": null
+   },
+   "daily": {
+    "label": "آذر ۱۴۰۵",
+    "caption": "درآمد آذر ۱۴۰۵",
+    "amount": "۴۴،۸۷۰،۰۰۰ ریال",
+    "diffLine": "میانگین روزانه ۴۴،۸۷۰،۰۰۰ ریال",
+    "count": "۲ مورد",
+    "rows": [
+     [
+      "دوشنبه،",
+      "۱۶",
+      "آذر",
+      "۱۴۰۵",
+      "ملت",
+      "-۱۳۰،۰۰۰ ریال",
+      "‹",
+      "اصلاح حقوق"
+     ],
+     [
+      "یکشنبه،",
+      "۱",
+      "آذر",
+      "۱۴۰۵",
+      "ملت",
+      "۴۵،۰۰۰،۰۰۰ ریال",
+      "‹",
+      "9"
+     ]
+    ],
+    "empty": null,
+    "columns": [
+     "68%",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "compare": null,
+    "average": "میانگین روزانه ۴۴،۸۷۰،۰۰۰ ریال"
+   }
+  },
+  "incomeSales": {
+   "open": {
+    "label": "آذر ۱۴۰۵",
+    "caption": "درآمد آذر ۱۴۰۵",
+    "amount": "۱۳،۴۵۰،۰۰۰ ریال",
+    "diffLine": "اختلاف با ماه قبل ۱۰،۴۵۰،۰۰۰ ریال",
+    "count": "۵ مورد",
+    "rows": [
+     [
+      "سه‌شنبه،",
+      "۱۷",
+      "آذر",
+      "۱۴۰۵",
+      "بانک ملی",
+      "۹۵۰،۰۰۰ ریال",
+      "‹",
+      "26"
+     ],
+     [
+      "جمعه،",
+      "۱۳",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "بدون حساب",
+      "۴،۰۰۰،۰۰۰ ریال",
+      "‹",
+      "21"
+     ],
+     [
+      "چهارشنبه،",
+      "۱۱",
+      "آذر",
+      "۱۴۰۵",
+      "ملت",
+      "۰ ریال",
+      "‹",
+      "برگشت وجه فروش"
+     ],
+     [
+      "دوشنبه،",
+      "۹",
+      "آذر",
+      "۱۴۰۵",
+      "ملت",
+      "۲،۵۰۰،۰۰۰ ریال",
+      "‹",
+      "چک وصول‌شده"
+     ],
+     [
+      "پنجشنبه،",
+      "۵",
+      "آذر",
+      "۱۴۰۵",
+      "ملت",
+      "۶،۰۰۰،۰۰۰ ریال",
+      "‹",
+      "پیش‌پرداخت"
+     ]
+    ],
+    "empty": null,
+    "columns": null,
+    "compare": [
+     "18.29%",
+     "82%",
+     "8%",
+     "18px",
+     "18px",
+     "18px",
+     "18px"
+    ],
+    "average": null
+   }
+  },
+  "expenseWeekly": {
+   "open": {
+    "label": "۹/۱۴ تا ۹/۲۰",
+    "caption": "هزینه ۹/۱۴ تا ۹/۲۰",
+    "amount": "۲۵۰،۰۰۰ ریال",
+    "diffLine": "اختلاف با هفته قبل ۲۵۰،۰۰۰ ریال",
+    "count": "۱ مورد",
+    "rows": [
+     [
+      "یکشنبه،",
+      "۱۵",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۲۵۰،۰۰۰ ریال",
+      "‹",
+      "23"
+     ]
+    ],
+    "empty": null,
+    "columns": null,
+    "compare": [
+     "8%",
+     "82%",
+     "8%"
+    ],
+    "average": null
+   },
+   "daily": {
+    "label": "۹/۱۴ تا ۹/۲۰",
+    "caption": "هزینه ۹/۱۴ تا ۹/۲۰",
+    "amount": "۲۵۰،۰۰۰ ریال",
+    "diffLine": "میانگین روزانه ۲۵۰،۰۰۰ ریال",
+    "count": "۱ مورد",
+    "rows": [
+     [
+      "یکشنبه،",
+      "۱۵",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۲۵۰،۰۰۰ ریال",
+      "‹",
+      "23"
+     ]
+    ],
+    "empty": null,
+    "columns": [
+     "0",
+     "68%",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "compare": null,
+    "average": "میانگین روزانه ۲۵۰،۰۰۰ ریال"
+   }
+  },
+  "expenseYearly": {
+   "open": {
+    "label": "سال ۱۴۰۵",
+    "caption": "هزینه سال ۱۴۰۵",
+    "amount": "۴۵،۰۰۰،۰۰۰ ریال",
+    "diffLine": "سال مالی ۱۴۰۵",
+    "count": "۳ مورد",
+    "rows": [
+     [
+      "دوشنبه،",
+      "۲",
+      "آذر",
+      "۱۴۰۵",
+      "ملت",
+      "۱۵،۰۰۰،۰۰۰ ریال",
+      "‹",
+      "10"
+     ],
+     [
+      "یکشنبه،",
+      "۱۰",
+      "آبان",
+      "۱۴۰۵",
+      "ملت",
+      "۱۵،۰۰۰،۰۰۰ ریال",
+      "‹",
+      "6"
+     ],
+     [
+      "جمعه،",
+      "۱۰",
+      "مهر",
+      "۱۴۰۵",
+      "ملت",
+      "۱۵،۰۰۰،۰۰۰ ریال",
+      "‹",
+      "3"
+     ]
+    ],
+    "empty": null,
+    "columns": null,
+    "compare": [
+     "82%",
+     "18px",
+     "18px",
+     "18px"
+    ],
+    "average": null
+   },
+   "monthly": {
+    "label": "سال ۱۴۰۵",
+    "caption": "هزینه سال ۱۴۰۵",
+    "amount": "۴۵،۰۰۰،۰۰۰ ریال",
+    "diffLine": "میانگین ۱۴۰۵ ۱۵،۰۰۰،۰۰۰ ریال",
+    "count": "۳ مورد",
+    "rows": [
+     [
+      "دوشنبه،",
+      "۲",
+      "آذر",
+      "۱۴۰۵",
+      "ملت",
+      "۱۵،۰۰۰،۰۰۰ ریال",
+      "‹",
+      "10"
+     ],
+     [
+      "یکشنبه،",
+      "۱۰",
+      "آبان",
+      "۱۴۰۵",
+      "ملت",
+      "۱۵،۰۰۰،۰۰۰ ریال",
+      "‹",
+      "6"
+     ],
+     [
+      "جمعه،",
+      "۱۰",
+      "مهر",
+      "۱۴۰۵",
+      "ملت",
+      "۱۵،۰۰۰،۰۰۰ ریال",
+      "‹",
+      "3"
+     ]
+    ],
+    "empty": null,
+    "columns": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "68%",
+     "68%",
+     "68%",
+     "0",
+     "0",
+     "0"
+    ],
+    "compare": null,
+    "average": "میانگین ۱۴۰۵ ۱۵،۰۰۰،۰۰۰ ریال"
+   },
+   "previous": {
+    "label": "سال ۱۴۰۴",
+    "caption": "هزینه سال ۱۴۰۵",
+    "amount": "۰ ریال",
+    "diffLine": "میانگین ۱۴۰۵ ۰ ریال",
+    "count": "۰ مورد",
+    "rows": [],
+    "empty": "هیچ تراکنشی برای این حساب در این دوره ثبت نشده است.",
+    "columns": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "compare": null,
+    "average": "میانگین ۱۴۰۵ ۰ ریال"
+   }
+  },
+  "expenseDailyType": {
+   "open": {
+    "label": "آذر ۱۴۰۵",
+    "caption": "هزینه آذر ۱۴۰۵",
+    "amount": "۱،۳۷۰،۰۰۰ ریال",
+    "diffLine": "اختلاف با ماه قبل ۱،۳۷۰،۰۰۰ ریال",
+    "count": "۳ مورد",
+    "rows": [
+     [
+      "دوشنبه،",
+      "۳۰",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۹۰،۰۰۰ ریال",
+      "‹",
+      "29"
+     ],
+     [
+      "پنجشنبه،",
+      "۱۲",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "بدون حساب",
+      "۵۰۰،۰۰۰ ریال",
+      "‹",
+      "20"
+     ],
+     [
+      "سه‌شنبه،",
+      "۳",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۷۸۰،۰۰۰ ریال",
+      "‹",
+      "11"
+     ]
+    ],
+    "empty": null,
+    "columns": null,
+    "compare": [
+     "8%",
+     "82%",
+     "29.927%"
+    ],
+    "average": null
+   },
+   "daily": {
+    "label": "۱۹ آذر ۱۴۰۵",
+    "caption": "هزینه آذر ۱۴۰۵",
+    "amount": "۰ ریال",
+    "diffLine": "اختلاف با روز قبل ۰ ریال",
+    "count": "۰ مورد",
+    "rows": [],
+    "empty": "هیچ تراکنشی برای این حساب در این دوره ثبت نشده است.",
+    "columns": null,
+    "compare": [
+     "8%",
+     "12%",
+     "8%"
+    ],
+    "average": null
+   },
+   "previous": {
+    "label": "۱۸ آذر ۱۴۰۵",
+    "caption": "هزینه آذر ۱۴۰۵",
+    "amount": "۰ ریال",
+    "diffLine": "اختلاف با روز قبل ۰ ریال",
+    "count": "۰ مورد",
+    "rows": [],
+    "empty": "هیچ تراکنشی برای این حساب در این دوره ثبت نشده است.",
+    "columns": null,
+    "compare": [
+     "8%",
+     "12%",
+     "8%"
+    ],
+    "average": null
+   }
+  },
+  "expenseCustom": {
+   "open": {
+    "label": "آذر ۱۴۰۵",
+    "caption": "هزینه آذر ۱۴۰۵",
+    "amount": "۱،۳۷۰،۰۰۰ ریال",
+    "diffLine": "اختلاف با ماه قبل ۱،۳۷۰،۰۰۰ ریال",
+    "count": "۳ مورد",
+    "rows": [
+     [
+      "دوشنبه،",
+      "۳۰",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۹۰،۰۰۰ ریال",
+      "‹",
+      "29"
+     ],
+     [
+      "پنجشنبه،",
+      "۱۲",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "بدون حساب",
+      "۵۰۰،۰۰۰ ریال",
+      "‹",
+      "20"
+     ],
+     [
+      "سه‌شنبه،",
+      "۳",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۷۸۰،۰۰۰ ریال",
+      "‹",
+      "11"
+     ]
+    ],
+    "empty": null,
+    "columns": null,
+    "compare": [
+     "8%",
+     "82%",
+     "29.927%"
+    ],
+    "average": null
+   },
+   "custom": {
+    "label": "۰۹/۰۳ تا ۰۹/۱۵",
+    "caption": "هزینه آذر ۱۴۰۵",
+    "amount": "۱،۲۸۰،۰۰۰ ریال",
+    "diffLine": "اختلاف با دوره قبل ۱،۲۸۰،۰۰۰ ریال",
+    "count": "۲ مورد",
+    "rows": [
+     [
+      "پنجشنبه،",
+      "۱۲",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "بدون حساب",
+      "۵۰۰،۰۰۰ ریال",
+      "‹",
+      "20"
+     ],
+     [
+      "سه‌شنبه،",
+      "۳",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۷۸۰،۰۰۰ ریال",
+      "‹",
+      "11"
+     ]
+    ],
+    "empty": null,
+    "columns": null,
+    "compare": [
+     "82%"
+    ],
+    "average": null
+   }
+  },
+  "invalidAmount": {
+   "open": {
+    "label": "آذر ۱۴۰۵",
+    "caption": "هزینه آذر ۱۴۰۵",
+    "amount": "۰ ریال",
+    "diffLine": "اختلاف با ماه قبل ۰ ریال",
+    "count": "۴ مورد",
+    "rows": [
+     [
+      "دوشنبه،",
+      "۳۰",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۹۰،۰۰۰ ریال",
+      "‹",
+      "29"
+     ],
+     [
+      "پنجشنبه،",
+      "۱۲",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۰ ریال",
+      "‹",
+      "مبلغ خراب"
+     ],
+     [
+      "💵",
+      "بدون حساب",
+      "۵۰۰،۰۰۰ ریال",
+      "‹",
+      "20"
+     ],
+     [
+      "سه‌شنبه،",
+      "۳",
+      "آذر",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۷۸۰،۰۰۰ ریال",
+      "‹",
+      "11"
+     ]
+    ],
+    "empty": null,
+    "columns": null,
+    "compare": [
+     "0px",
+     "0px",
+     "0px"
+    ],
+    "average": null
+   }
+  },
+  "b12IncomeBank": {
+   "open": {
+    "label": "آبان ۱۴۰۵",
+    "caption": "درآمد آبان ۱۴۰۵",
+    "amount": "۴۵،۶۰۰،۰۰۰ ریال",
+    "diffLine": "اختلاف با ماه قبل ۵،۶۰۰،۰۰۰ ریال",
+    "count": "۵ مورد",
+    "rows": [
+     [
+      "سه‌شنبه،",
+      "۱۲",
+      "آبان",
+      "۱۴۰۵",
+      "💵",
+      "بدون حساب",
+      "۶۰۰،۰۰۰ ریال",
+      "‹",
+      "مرکب خوراک"
+     ],
+     [
+      "دوشنبه،",
+      "۱۱",
+      "آبان",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۰ ریال",
+      "‹",
+      "واریز به ملت"
+     ],
+     [
+      "دوشنبه،",
+      "۴",
+      "آبان",
+      "۱۴۰۵",
+      "ملت",
+      "۲،۰۰۰،۰۰۰ ریال",
+      "‹",
+      "فروش نقدی"
+     ],
+     [
+      "یکشنبه،",
+      "۳",
+      "آبان",
+      "۱۴۰۵",
+      "ملت",
+      "۱،۰۰۰،۰۰۰ ریال",
+      "‹",
+      "دریافت بی‌دسته"
+     ],
+     [
+      "جمعه،",
+      "۱",
+      "آبان",
+      "۱۴۰۵",
+      "ملت",
+      "۴۲،۰۰۰،۰۰۰ ریال",
+      "‹",
+      "4"
+     ]
+    ],
+    "empty": null,
+    "columns": null,
+    "compare": [
+     "26px",
+     "59.3945%",
+     "67.7097%",
+     "82%",
+     "18px",
+     "18px",
+     "18px",
+     "18px"
+    ],
+    "average": null
+   }
+  },
+  "b12ExpenseDestination": {
+   "open": {
+    "label": "آبان ۱۴۰۵",
+    "caption": "هزینه آبان ۱۴۰۵",
+    "amount": "۸۰۰،۰۰۰ ریال",
+    "diffLine": "اختلاف با ماه قبل ۸۰۰،۰۰۰ ریال",
+    "count": "۲ مورد",
+    "rows": [
+     [
+      "چهارشنبه،",
+      "۶",
+      "آبان",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۵۰۰،۰۰۰ ریال",
+      "‹",
+      "غذای پارکینگ"
+     ],
+     [
+      "سه‌شنبه،",
+      "۵",
+      "آبان",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۳۰۰،۰۰۰ ریال",
+      "‹",
+      "پارک بی‌دسته"
+     ]
+    ],
+    "empty": null,
+    "columns": null,
+    "compare": [
+     "8%",
+     "82%",
+     "8%"
+    ],
+    "average": null
+   }
+  },
+  "b12ExpenseOther": {
+   "open": {
+    "label": "آبان ۱۴۰۵",
+    "caption": "هزینه آبان ۱۴۰۵",
+    "amount": "۰ ریال",
+    "diffLine": "اختلاف با ماه قبل ۰ ریال",
+    "count": "۰ مورد",
+    "rows": [],
+    "empty": "هیچ تراکنشی برای این حساب در این دوره ثبت نشده است.",
+    "columns": null,
+    "compare": [
+     "26px",
+     "8%",
+     "12%",
+     "8%"
+    ],
+    "average": null
+   }
+  },
+  "b12ExpenseBankFee": {
+   "open": {
+    "label": "آبان ۱۴۰۵",
+    "caption": "هزینه آبان ۱۴۰۵",
+    "amount": "۱۴،۰۰۰ ریال",
+    "diffLine": "اختلاف با ماه قبل ۹،۰۰۰ ریال",
+    "count": "۳ مورد",
+    "rows": [
+     [
+      "چهارشنبه،",
+      "۲۰",
+      "آبان",
+      "۱۴۰۵",
+      "ملت",
+      "۲،۰۰۰ ریال",
+      "‹",
+      "7"
+     ],
+     [
+      "شنبه،",
+      "۹",
+      "آبان",
+      "۱۴۰۵",
+      "ملت",
+      "۷،۰۰۰ ریال",
+      "‹",
+      "حمل با کارمزد"
+     ],
+     [
+      "جمعه،",
+      "۸",
+      "آبان",
+      "۱۴۰۵",
+      "ملت",
+      "۵،۰۰۰ ریال",
+      "‹",
+      "خوراک با کارمزد"
+     ]
+    ],
+    "empty": null,
+    "columns": null,
+    "compare": [
+     "16.4%",
+     "45.92%",
+     "82%",
+     "18px",
+     "18px",
+     "18px"
+    ],
+    "average": null
+   }
+  },
+  "b12ExpenseFeeAccount": {
+   "open": {
+    "label": "آبان ۱۴۰۵",
+    "caption": "هزینه آبان ۱۴۰۵",
+    "amount": "۱۴،۰۰۰ ریال",
+    "diffLine": "اختلاف با ماه قبل ۹،۰۰۰ ریال",
+    "count": "۳ مورد",
+    "rows": [
+     [
+      "چهارشنبه،",
+      "۲۰",
+      "آبان",
+      "۱۴۰۵",
+      "ملت",
+      "۲،۰۰۰ ریال",
+      "‹",
+      "7"
+     ],
+     [
+      "شنبه،",
+      "۹",
+      "آبان",
+      "۱۴۰۵",
+      "ملت",
+      "۷،۰۰۰ ریال",
+      "‹",
+      "حمل با کارمزد"
+     ],
+     [
+      "جمعه،",
+      "۸",
+      "آبان",
+      "۱۴۰۵",
+      "ملت",
+      "۵،۰۰۰ ریال",
+      "‹",
+      "خوراک با کارمزد"
+     ]
+    ],
+    "empty": null,
+    "columns": null,
+    "compare": [
+     "19.5238%",
+     "54.6667%",
+     "82%",
+     "18px",
+     "18px",
+     "18px"
+    ],
+    "average": null
+   }
+  },
+  "b12ExpenseFood": {
+   "open": {
+    "label": "آبان ۱۴۰۵",
+    "caption": "هزینه آبان ۱۴۰۵",
+    "amount": "۱،۲۵۰،۰۰۰ ریال",
+    "diffLine": "اختلاف با ماه قبل ۵۰،۰۰۰ ریال",
+    "count": "۳ مورد",
+    "rows": [
+     [
+      "سه‌شنبه،",
+      "۱۲",
+      "آبان",
+      "۱۴۰۵",
+      "💵",
+      "بدون حساب",
+      "۶۰۰،۰۰۰ ریال",
+      "‹",
+      "مرکب خوراک"
+     ],
+     [
+      "جمعه،",
+      "۸",
+      "آبان",
+      "۱۴۰۵",
+      "ملت",
+      "۱۵۰،۰۰۰ ریال",
+      "‹",
+      "خوراک با کارمزد"
+     ],
+     [
+      "چهارشنبه،",
+      "۶",
+      "آبان",
+      "۱۴۰۵",
+      "💵",
+      "صندوق",
+      "۵۰۰،۰۰۰ ریال",
+      "‹",
+      "غذای پارکینگ"
+     ]
+    ],
+    "empty": null,
+    "columns": null,
+    "compare": [
+     "71.8248%",
+     "74.8175%",
+     "82%",
+     "18px"
+    ],
+    "average": null
+   }
+  }
+ },
+ "simpleRows": {
+  "b12Expense": [
+   "پولم کجا خرج شده؟",
+   "اجاره خانه",
+   "%۸۰.۴",
+   "۱۵،۰۰۰،۰۰۰ ریال",
+   "حمل و نقل",
+   "%۶.۴",
+   "۱،۲۰۰،۰۰۰ ریال",
+   "نان و لبنیات",
+   "%۴.۸",
+   "۹۰۰،۰۰۰ ریال",
+   "🍔",
+   "خوراک",
+   "%۳.۵",
+   "۶۵۰،۰۰۰ ریال",
+   "ملت",
+   "%۲.۱",
+   "۴۰۰،۰۰۰ ریال",
+   "پارکینگ",
+   "%۱.۶",
+   "۳۰۰،۰۰۰ ریال",
+   "سایر هزینه‌ها",
+   "%۱.۱",
+   "۲۰۰،۰۰۰ ریال",
+   "کارمزد بانکی",
+   "< %۰.۱",
+   "۹،۰۰۰ ریال",
+   "هزینه کارمزد و بهره",
+   "< %۰.۱",
+   "۵،۰۰۰ ریال"
+  ],
+  "b12Stored": {
+   "transactions": [
+    {
+     "id": 1,
+     "documentNumber": 1,
+     "type": "income",
+     "title": "سند 1",
+     "amount": 40000000,
+     "date": "1405/07/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 2,
+     "documentNumber": 2,
+     "type": "expense",
+     "title": "سند 2",
+     "amount": 1200000,
+     "date": "1405/07/05",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 3,
+     "documentNumber": 3,
+     "type": "expense",
+     "title": "سند 3",
+     "amount": 15000000,
+     "date": "1405/07/10",
+     "account": "ملت",
+     "category": "اجاره خانه",
+     "feeAmount": 5000
+    },
+    {
+     "id": 4,
+     "documentNumber": 4,
+     "type": "income",
+     "title": "سند 4",
+     "amount": 42000000,
+     "date": "1405/08/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 5,
+     "documentNumber": 5,
+     "type": "expense",
+     "title": "سند 5",
+     "amount": 900000,
+     "date": "1405/08/03",
+     "account": "صندوق",
+     "category": "نان و لبنیات"
+    },
+    {
+     "id": 6,
+     "documentNumber": 6,
+     "type": "expense",
+     "title": "سند 6",
+     "amount": 15000000,
+     "date": "1405/08/10",
+     "account": "ملت",
+     "category": "اجاره خانه"
+    },
+    {
+     "id": 7,
+     "documentNumber": 7,
+     "type": "expense",
+     "title": "سند 7",
+     "amount": 350000,
+     "date": "1405/08/20",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "feeAmount": 2000
+    },
+    {
+     "id": 8,
+     "documentNumber": 8,
+     "type": "income",
+     "title": "سند 8",
+     "amount": 3000000,
+     "date": "1405/08/25",
+     "account": "بانک ملی",
+     "category": "فروش"
+    },
+    {
+     "id": 9,
+     "documentNumber": 9,
+     "type": "income",
+     "title": "سند 9",
+     "amount": 45000000,
+     "date": "1405/09/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 10,
+     "documentNumber": 10,
+     "type": "expense",
+     "title": "سند 10",
+     "amount": 15000000,
+     "date": "1405/09/02",
+     "account": "ملت",
+     "category": "اجاره خانه",
+     "feeAmount": 3000
+    },
+    {
+     "id": 11,
+     "documentNumber": 11,
+     "type": "expense",
+     "title": "سند 11",
+     "amount": 780000,
+     "date": "1405/09/03",
+     "account": "صندوق",
+     "category": "خوراک"
+    },
+    {
+     "id": 12,
+     "documentNumber": 12,
+     "type": "expense",
+     "title": "سند 12",
+     "amount": 420000,
+     "date": "1405/09/03",
+     "account": "ملت",
+     "category": "نان و لبنیات"
+    },
+    {
+     "id": 13,
+     "documentNumber": 13,
+     "type": "expense",
+     "title": "سند 13",
+     "amount": 2500000,
+     "date": "1405/09/05",
+     "account": "ملت",
+     "category": "پزشکی و دارو"
+    },
+    {
+     "id": 14,
+     "documentNumber": 14,
+     "type": "expense",
+     "title": "سند 14",
+     "amount": 600000,
+     "date": "1405/09/06",
+     "account": "ملت",
+     "category": "حمل و نقل"
+    },
+    {
+     "id": 15,
+     "documentNumber": 15,
+     "type": "income",
+     "title": "برگشت حمل",
+     "amount": 600000,
+     "date": "1405/09/07",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "isReversal": true,
+     "reversalOfDocNumber": 14
+    },
+    {
+     "id": 16,
+     "documentNumber": 16,
+     "type": "expense",
+     "title": "سند 16",
+     "amount": 800000,
+     "date": "1405/09/08",
+     "account": "ملت",
+     "category": "لوازم التحریر"
+    },
+    {
+     "id": 17,
+     "documentNumber": 17,
+     "type": "income",
+     "title": "برگشت وجه",
+     "amount": 200000,
+     "date": "1405/09/09",
+     "account": "ملت",
+     "category": "لوازم التحریر",
+     "isRefundReceipt": true,
+     "reversalOfDocNumber": 16
+    },
+    {
+     "id": 18,
+     "documentNumber": 18,
+     "type": "expense",
+     "title": "سند 18",
+     "amount": 3000000,
+     "date": "1405/09/10",
+     "account": "ملت",
+     "category": "خوراک",
+     "method": "check",
+     "check": {
+      "status": "bounced",
+      "dueDate": "1405/10/01",
+      "number": "111"
+     }
+    },
+    {
+     "id": 19,
+     "documentNumber": 19,
+     "type": "expense",
+     "title": "سند 19",
+     "amount": 2000000,
+     "date": "1405/09/11",
+     "account": "ملت",
+     "category": "قبض برق",
+     "method": "check",
+     "check": {
+      "status": "returned",
+      "dueDate": "1405/09/20",
+      "number": "112"
+     },
+     "feeAmount": 10000
+    },
+    {
+     "id": 20,
+     "documentNumber": 20,
+     "type": "expense",
+     "title": "سند 20",
+     "amount": 1700000,
+     "date": "1405/09/12",
+     "account": null,
+     "category": "پرداخت مرکب",
+     "isCompound": true,
+     "feeAmount": 4000,
+     "feeAccount": "کارمزد بانکی",
+     "compoundSources": [
+      {
+       "account": "ملت",
+       "amount": 1704000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "خوراک",
+       "amount": 500000
+      },
+      {
+       "account": "قبض برق",
+       "amount": 700000
+      },
+      {
+       "account": "علی",
+       "amount": 500000
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "documentNumber": 21,
+     "type": "income",
+     "title": "سند 21",
+     "amount": 5000000,
+     "date": "1405/09/13",
+     "account": null,
+     "category": "سند مرکب",
+     "isCompound": true,
+     "compoundSources": [
+      {
+       "account": "فروش",
+       "amount": 4000000
+      },
+      {
+       "account": "سود سپرده",
+       "amount": 1000000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "ملت",
+       "amount": 5000000
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "documentNumber": 22,
+     "type": "transfer",
+     "title": "سند 22",
+     "amount": 10000000,
+     "date": "1405/09/14",
+     "account": "ملت",
+     "destinationAccount": "بانک ملی",
+     "feeAmount": 7000
+    },
+    {
+     "id": 23,
+     "documentNumber": 23,
+     "type": "expense",
+     "title": "سند 23",
+     "amount": 250000,
+     "date": "1405/09/15",
+     "account": "صندوق",
+     "category": null,
+     "destinationAccount": "تاکسی اینترنتی"
+    },
+    {
+     "id": 24,
+     "documentNumber": 24,
+     "type": "income",
+     "title": "سند 24",
+     "amount": 1000000,
+     "date": "1405/09/16",
+     "account": "ملت",
+     "category": "علی"
+    },
+    {
+     "id": 25,
+     "documentNumber": 25,
+     "type": "expense",
+     "title": "اصلاح حقوق",
+     "amount": 130000,
+     "date": "1405/09/16",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 26,
+     "documentNumber": 26,
+     "type": "income",
+     "title": "سند 26",
+     "amount": 950000,
+     "date": "1405/09/17",
+     "account": "بانک ملی",
+     "category": "فروش"
+    },
+    {
+     "id": 27,
+     "documentNumber": 27,
+     "type": "expense",
+     "title": "سند 27",
+     "amount": 60000,
+     "date": "1405/09/17",
+     "account": "صندوق",
+     "category": "کتاب و کلاس زبان"
+    },
+    {
+     "id": 28,
+     "documentNumber": 28,
+     "type": "income",
+     "title": "سند 28",
+     "amount": 150000,
+     "date": "1405/09/18",
+     "account": "ملت",
+     "category": "سود سپرده"
+    },
+    {
+     "id": 29,
+     "documentNumber": 29,
+     "type": "expense",
+     "title": "سند 29",
+     "amount": 90000,
+     "date": "1405/09/30",
+     "account": "صندوق",
+     "category": "خوراک"
+    },
+    {
+     "id": 30,
+     "documentNumber": 30,
+     "type": "expense",
+     "title": "سند 30",
+     "amount": 500000,
+     "date": "1405/10/02",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 31,
+     "documentNumber": 31,
+     "type": "income",
+     "title": "سند 31",
+     "amount": 45000000,
+     "date": "1405/10/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 32,
+     "documentNumber": 32,
+     "type": "expense",
+     "title": "سند 32",
+     "amount": 1000000,
+     "date": "1404/12/20",
+     "account": "ملت",
+     "category": "خوراک"
+    },
+    {
+     "id": 33,
+     "documentNumber": 33,
+     "type": "income",
+     "title": "سند 33",
+     "amount": 30000000,
+     "date": "1404/11/01",
+     "account": "ملت",
+     "category": "حقوق"
+    },
+    {
+     "id": 101,
+     "documentNumber": 101,
+     "type": "expense",
+     "title": "مصالح",
+     "amount": 4000000,
+     "date": "1405/09/04",
+     "account": "ملت",
+     "category": "لوازم التحریر",
+     "project": "بازسازی",
+     "familyMember": "سارا"
+    },
+    {
+     "id": 102,
+     "documentNumber": 102,
+     "type": "income",
+     "title": "پیش‌پرداخت",
+     "amount": 6000000,
+     "date": "1405/09/05",
+     "account": "ملت",
+     "category": "فروش",
+     "project": "بازسازی"
+    },
+    {
+     "id": 103,
+     "documentNumber": 103,
+     "type": "expense",
+     "title": "کلاس سارا",
+     "amount": 700000,
+     "date": "1405/09/06",
+     "account": "صندوق",
+     "category": "کتاب و کلاس زبان",
+     "notes": "برای سارا"
+    },
+    {
+     "id": 104,
+     "documentNumber": 104,
+     "type": "expense",
+     "title": "دارو پدر",
+     "amount": 300000,
+     "date": "1405/09/07",
+     "account": "صندوق",
+     "category": "پزشکی و دارو",
+     "familyMember": "پدر"
+    },
+    {
+     "id": 105,
+     "documentNumber": 105,
+     "type": "expense",
+     "title": "چک لغوشده",
+     "amount": 1500000,
+     "date": "1405/09/08",
+     "account": "ملت",
+     "category": "خوراک",
+     "method": "check",
+     "check": {
+      "status": "in_progress",
+      "dueDate": "1405/10/05",
+      "number": "113",
+      "debtCanceled": true
+     },
+     "project": "بازسازی",
+     "familyMember": "سارا",
+     "feeAmount": 1000
+    },
+    {
+     "id": 106,
+     "documentNumber": 106,
+     "type": "income",
+     "title": "چک وصول‌شده",
+     "amount": 2500000,
+     "date": "1405/09/09",
+     "account": "ملت",
+     "category": "فروش",
+     "method": "check",
+     "check": {
+      "status": "cleared",
+      "dueDate": "1405/09/09",
+      "number": "114",
+      "linkedBank": "ملت"
+     }
+    },
+    {
+     "id": 107,
+     "documentNumber": 107,
+     "type": "expense",
+     "title": "چک مسترد",
+     "amount": 800000,
+     "date": "1405/09/10",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "method": "check",
+     "check": {
+      "status": "refunded",
+      "dueDate": "1405/09/25",
+      "number": "115"
+     },
+     "familyMember": "پدر"
+    },
+    {
+     "id": 108,
+     "documentNumber": 108,
+     "type": "income",
+     "title": "برگشت وجه فروش",
+     "amount": 100000,
+     "date": "1405/09/11",
+     "account": "ملت",
+     "category": "فروش",
+     "isRefundReceipt": true,
+     "reversalOfDocNumber": 26
+    },
+    {
+     "id": 110,
+     "documentNumber": 110,
+     "type": "transfer",
+     "title": "قرض به رضا",
+     "amount": 3000000,
+     "date": "1405/09/13",
+     "account": "ملت",
+     "destinationAccount": "رضا"
+    },
+    {
+     "id": 201,
+     "documentNumber": 201,
+     "type": "income",
+     "title": "دریافت بی‌دسته",
+     "amount": 1000000,
+     "date": "1405/08/03",
+     "account": "ملت",
+     "category": ""
+    },
+    {
+     "id": 202,
+     "documentNumber": 202,
+     "type": "income",
+     "title": "فروش نقدی",
+     "amount": 2000000,
+     "date": "1405/08/04",
+     "account": "ملت",
+     "category": "فروش"
+    },
+    {
+     "id": 203,
+     "documentNumber": 203,
+     "type": "expense",
+     "title": "پارک بی‌دسته",
+     "amount": 300000,
+     "date": "1405/08/05",
+     "account": "صندوق",
+     "category": "",
+     "destinationAccount": "پارکینگ"
+    },
+    {
+     "id": 204,
+     "documentNumber": 204,
+     "type": "expense",
+     "title": "غذای پارکینگ",
+     "amount": 500000,
+     "date": "1405/08/06",
+     "account": "صندوق",
+     "category": "خوراک",
+     "destinationAccount": "پارکینگ"
+    },
+    {
+     "id": 205,
+     "documentNumber": 205,
+     "type": "expense",
+     "title": "بی‌دسته",
+     "amount": 200000,
+     "date": "1405/08/07",
+     "account": "صندوق"
+    },
+    {
+     "id": 206,
+     "documentNumber": 206,
+     "type": "expense",
+     "title": "خوراک با کارمزد",
+     "amount": 150000,
+     "date": "1405/08/08",
+     "account": "ملت",
+     "category": "خوراک",
+     "feeAmount": 5000,
+     "feeAccount": "هزینه کارمزد و بهره"
+    },
+    {
+     "id": 207,
+     "documentNumber": 207,
+     "type": "expense",
+     "title": "حمل با کارمزد",
+     "amount": 250000,
+     "date": "1405/08/09",
+     "account": "ملت",
+     "category": "حمل و نقل",
+     "feeAmount": 7000
+    },
+    {
+     "id": 208,
+     "documentNumber": 208,
+     "type": "expense",
+     "title": "واریز به ملت",
+     "amount": 400000,
+     "date": "1405/08/11",
+     "account": "صندوق",
+     "category": "",
+     "destinationAccount": "ملت"
+    },
+    {
+     "id": 209,
+     "documentNumber": 209,
+     "type": "expense",
+     "title": "مرکب خوراک",
+     "amount": 600000,
+     "date": "1405/08/12",
+     "category": "خوراک",
+     "isCompound": true,
+     "compoundSources": [
+      {
+       "account": "ملت",
+       "amount": 600000
+      }
+     ],
+     "compoundDestinations": [
+      {
+       "account": "حمل و نقل",
+       "amount": 600000
+      }
+     ]
+    }
+   ],
+   "accounts": [
+    {
+     "id": 3,
+     "name": "صندوق",
+     "group": "cash",
+     "active": true
+    },
+    {
+     "id": 10,
+     "name": "خوراک",
+     "group": "expense",
+     "active": true,
+     "parentId": null,
+     "picture": "🍔"
+    },
+    {
+     "id": 11,
+     "name": "نان و لبنیات",
+     "group": "expense",
+     "active": true,
+     "parentId": 10
+    },
+    {
+     "id": 12,
+     "name": "حمل و نقل",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 13,
+     "name": "اجاره خانه",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 14,
+     "name": "پزشکی و دارو",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 15,
+     "name": "کارمزد بانکی",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 16,
+     "name": "لوازم التحریر",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 17,
+     "name": "قبض برق",
+     "group": "expense",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 20,
+     "name": "حقوق",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 21,
+     "name": "فروش",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 22,
+     "name": "سود سپرده",
+     "group": "income",
+     "active": true,
+     "parentId": null
+    },
+    {
+     "id": 30,
+     "name": "علی",
+     "group": "person",
+     "active": true
+    },
+    {
+     "id": 31,
+     "group": "asset",
+     "code": "106",
+     "name": "اسناد دریافتنی",
+     "picture": "📄",
+     "parentId": null,
+     "active": true,
+     "pinned": false,
+     "system": true
+    },
+    {
+     "id": 32,
+     "group": "liability",
+     "code": "206",
+     "name": "اسناد پرداختنی",
+     "picture": "🧾",
+     "parentId": null,
+     "active": true,
+     "pinned": false,
+     "system": true
+    },
+    {
+     "id": 40,
+     "name": "ملت",
+     "group": "bank",
+     "active": true,
+     "initialBalance": 50000000,
+     "code": "1101"
+    },
+    {
+     "id": 41,
+     "name": "بانک ملی",
+     "group": "bank",
+     "active": true,
+     "bankName": "بانک ملی",
+     "initialBalance": 5000000,
+     "code": "1102"
+    },
+    {
+     "id": 42,
+     "name": "رضا",
+     "group": "person",
+     "active": true,
+     "initialBalance": -2000000
+    },
+    {
+     "id": 43,
+     "name": "سرمایه اولیه",
+     "group": "equity",
+     "active": true
+    }
+   ]
+  },
+  "b12Income": [
+   "پولم از کجا اومده؟",
+   "حقوق",
+   "%۸۷.۵",
+   "۴۲،۰۰۰،۰۰۰ ریال",
+   "فروش",
+   "%۱۰.۴",
+   "۵،۰۰۰،۰۰۰ ریال",
+   "ملت",
+   "%۲.۱",
+   "۱،۰۰۰،۰۰۰ ریال"
+  ]
+ },
+ "stored": {
+  "transactions": [
+   {
+    "id": 1,
+    "documentNumber": 1,
+    "type": "income",
+    "title": "سند 1",
+    "amount": 40000000,
+    "date": "1405/07/01",
+    "account": "ملت",
+    "category": "حقوق"
+   },
+   {
+    "id": 2,
+    "documentNumber": 2,
+    "type": "expense",
+    "title": "سند 2",
+    "amount": 1200000,
+    "date": "1405/07/05",
+    "account": "ملت",
+    "category": "خوراک"
+   },
+   {
+    "id": 3,
+    "documentNumber": 3,
+    "type": "expense",
+    "title": "سند 3",
+    "amount": 15000000,
+    "date": "1405/07/10",
+    "account": "ملت",
+    "category": "اجاره خانه",
+    "feeAmount": 5000
+   },
+   {
+    "id": 4,
+    "documentNumber": 4,
+    "type": "income",
+    "title": "سند 4",
+    "amount": 42000000,
+    "date": "1405/08/01",
+    "account": "ملت",
+    "category": "حقوق"
+   },
+   {
+    "id": 5,
+    "documentNumber": 5,
+    "type": "expense",
+    "title": "سند 5",
+    "amount": 900000,
+    "date": "1405/08/03",
+    "account": "صندوق",
+    "category": "نان و لبنیات"
+   },
+   {
+    "id": 6,
+    "documentNumber": 6,
+    "type": "expense",
+    "title": "سند 6",
+    "amount": 15000000,
+    "date": "1405/08/10",
+    "account": "ملت",
+    "category": "اجاره خانه"
+   },
+   {
+    "id": 7,
+    "documentNumber": 7,
+    "type": "expense",
+    "title": "سند 7",
+    "amount": 350000,
+    "date": "1405/08/20",
+    "account": "ملت",
+    "category": "حمل و نقل",
+    "feeAmount": 2000
+   },
+   {
+    "id": 8,
+    "documentNumber": 8,
+    "type": "income",
+    "title": "سند 8",
+    "amount": 3000000,
+    "date": "1405/08/25",
+    "account": "بانک ملی",
+    "category": "فروش"
+   },
+   {
+    "id": 9,
+    "documentNumber": 9,
+    "type": "income",
+    "title": "سند 9",
+    "amount": 45000000,
+    "date": "1405/09/01",
+    "account": "ملت",
+    "category": "حقوق"
+   },
+   {
+    "id": 10,
+    "documentNumber": 10,
+    "type": "expense",
+    "title": "سند 10",
+    "amount": 15000000,
+    "date": "1405/09/02",
+    "account": "ملت",
+    "category": "اجاره خانه",
+    "feeAmount": 3000
+   },
+   {
+    "id": 11,
+    "documentNumber": 11,
+    "type": "expense",
+    "title": "سند 11",
+    "amount": 780000,
+    "date": "1405/09/03",
+    "account": "صندوق",
+    "category": "خوراک"
+   },
+   {
+    "id": 12,
+    "documentNumber": 12,
+    "type": "expense",
+    "title": "سند 12",
+    "amount": 420000,
+    "date": "1405/09/03",
+    "account": "ملت",
+    "category": "نان و لبنیات"
+   },
+   {
+    "id": 13,
+    "documentNumber": 13,
+    "type": "expense",
+    "title": "سند 13",
+    "amount": 2500000,
+    "date": "1405/09/05",
+    "account": "ملت",
+    "category": "پزشکی و دارو"
+   },
+   {
+    "id": 14,
+    "documentNumber": 14,
+    "type": "expense",
+    "title": "سند 14",
+    "amount": 600000,
+    "date": "1405/09/06",
+    "account": "ملت",
+    "category": "حمل و نقل"
+   },
+   {
+    "id": 15,
+    "documentNumber": 15,
+    "type": "income",
+    "title": "برگشت حمل",
+    "amount": 600000,
+    "date": "1405/09/07",
+    "account": "ملت",
+    "category": "حمل و نقل",
+    "isReversal": true,
+    "reversalOfDocNumber": 14
+   },
+   {
+    "id": 16,
+    "documentNumber": 16,
+    "type": "expense",
+    "title": "سند 16",
+    "amount": 800000,
+    "date": "1405/09/08",
+    "account": "ملت",
+    "category": "لوازم التحریر"
+   },
+   {
+    "id": 17,
+    "documentNumber": 17,
+    "type": "income",
+    "title": "برگشت وجه",
+    "amount": 200000,
+    "date": "1405/09/09",
+    "account": "ملت",
+    "category": "لوازم التحریر",
+    "isRefundReceipt": true,
+    "reversalOfDocNumber": 16
+   },
+   {
+    "id": 18,
+    "documentNumber": 18,
+    "type": "expense",
+    "title": "سند 18",
+    "amount": 3000000,
+    "date": "1405/09/10",
+    "account": "ملت",
+    "category": "خوراک",
+    "method": "check",
+    "check": {
+     "status": "bounced",
+     "dueDate": "1405/10/01",
+     "number": "111"
+    }
+   },
+   {
+    "id": 19,
+    "documentNumber": 19,
+    "type": "expense",
+    "title": "سند 19",
+    "amount": 2000000,
+    "date": "1405/09/11",
+    "account": "ملت",
+    "category": "قبض برق",
+    "method": "check",
+    "check": {
+     "status": "returned",
+     "dueDate": "1405/09/20",
+     "number": "112"
+    },
+    "feeAmount": 10000
+   },
+   {
+    "id": 20,
+    "documentNumber": 20,
+    "type": "expense",
+    "title": "سند 20",
+    "amount": 1700000,
+    "date": "1405/09/12",
+    "account": null,
+    "category": "پرداخت مرکب",
+    "isCompound": true,
+    "feeAmount": 4000,
+    "feeAccount": "کارمزد بانکی",
+    "compoundSources": [
+     {
+      "account": "ملت",
+      "amount": 1704000
+     }
+    ],
+    "compoundDestinations": [
+     {
+      "account": "خوراک",
+      "amount": 500000
+     },
+     {
+      "account": "قبض برق",
+      "amount": 700000
+     },
+     {
+      "account": "علی",
+      "amount": 500000
+     }
+    ]
+   },
+   {
+    "id": 21,
+    "documentNumber": 21,
+    "type": "income",
+    "title": "سند 21",
+    "amount": 5000000,
+    "date": "1405/09/13",
+    "account": null,
+    "category": "سند مرکب",
+    "isCompound": true,
+    "compoundSources": [
+     {
+      "account": "فروش",
+      "amount": 4000000
+     },
+     {
+      "account": "سود سپرده",
+      "amount": 1000000
+     }
+    ],
+    "compoundDestinations": [
+     {
+      "account": "ملت",
+      "amount": 5000000
+     }
+    ]
+   },
+   {
+    "id": 22,
+    "documentNumber": 22,
+    "type": "transfer",
+    "title": "سند 22",
+    "amount": 10000000,
+    "date": "1405/09/14",
+    "account": "ملت",
+    "destinationAccount": "بانک ملی",
+    "feeAmount": 7000
+   },
+   {
+    "id": 23,
+    "documentNumber": 23,
+    "type": "expense",
+    "title": "سند 23",
+    "amount": 250000,
+    "date": "1405/09/15",
+    "account": "صندوق",
+    "category": null,
+    "destinationAccount": "تاکسی اینترنتی"
+   },
+   {
+    "id": 24,
+    "documentNumber": 24,
+    "type": "income",
+    "title": "سند 24",
+    "amount": 1000000,
+    "date": "1405/09/16",
+    "account": "ملت",
+    "category": "علی"
+   },
+   {
+    "id": 25,
+    "documentNumber": 25,
+    "type": "expense",
+    "title": "اصلاح حقوق",
+    "amount": 130000,
+    "date": "1405/09/16",
+    "account": "ملت",
+    "category": "حقوق"
+   },
+   {
+    "id": 26,
+    "documentNumber": 26,
+    "type": "income",
+    "title": "سند 26",
+    "amount": 950000,
+    "date": "1405/09/17",
+    "account": "بانک ملی",
+    "category": "فروش"
+   },
+   {
+    "id": 27,
+    "documentNumber": 27,
+    "type": "expense",
+    "title": "سند 27",
+    "amount": 60000,
+    "date": "1405/09/17",
+    "account": "صندوق",
+    "category": "کتاب و کلاس زبان"
+   },
+   {
+    "id": 28,
+    "documentNumber": 28,
+    "type": "income",
+    "title": "سند 28",
+    "amount": 150000,
+    "date": "1405/09/18",
+    "account": "ملت",
+    "category": "سود سپرده"
+   },
+   {
+    "id": 29,
+    "documentNumber": 29,
+    "type": "expense",
+    "title": "سند 29",
+    "amount": 90000,
+    "date": "1405/09/30",
+    "account": "صندوق",
+    "category": "خوراک"
+   },
+   {
+    "id": 30,
+    "documentNumber": 30,
+    "type": "expense",
+    "title": "سند 30",
+    "amount": 500000,
+    "date": "1405/10/02",
+    "account": "ملت",
+    "category": "خوراک"
+   },
+   {
+    "id": 31,
+    "documentNumber": 31,
+    "type": "income",
+    "title": "سند 31",
+    "amount": 45000000,
+    "date": "1405/10/01",
+    "account": "ملت",
+    "category": "حقوق"
+   },
+   {
+    "id": 32,
+    "documentNumber": 32,
+    "type": "expense",
+    "title": "سند 32",
+    "amount": 1000000,
+    "date": "1404/12/20",
+    "account": "ملت",
+    "category": "خوراک"
+   },
+   {
+    "id": 33,
+    "documentNumber": 33,
+    "type": "income",
+    "title": "سند 33",
+    "amount": 30000000,
+    "date": "1404/11/01",
+    "account": "ملت",
+    "category": "حقوق"
+   },
+   {
+    "id": 101,
+    "documentNumber": 101,
+    "type": "expense",
+    "title": "مصالح",
+    "amount": 4000000,
+    "date": "1405/09/04",
+    "account": "ملت",
+    "category": "لوازم التحریر",
+    "project": "بازسازی",
+    "familyMember": "سارا"
+   },
+   {
+    "id": 102,
+    "documentNumber": 102,
+    "type": "income",
+    "title": "پیش‌پرداخت",
+    "amount": 6000000,
+    "date": "1405/09/05",
+    "account": "ملت",
+    "category": "فروش",
+    "project": "بازسازی"
+   },
+   {
+    "id": 103,
+    "documentNumber": 103,
+    "type": "expense",
+    "title": "کلاس سارا",
+    "amount": 700000,
+    "date": "1405/09/06",
+    "account": "صندوق",
+    "category": "کتاب و کلاس زبان",
+    "notes": "برای سارا"
+   },
+   {
+    "id": 104,
+    "documentNumber": 104,
+    "type": "expense",
+    "title": "دارو پدر",
+    "amount": 300000,
+    "date": "1405/09/07",
+    "account": "صندوق",
+    "category": "پزشکی و دارو",
+    "familyMember": "پدر"
+   },
+   {
+    "id": 105,
+    "documentNumber": 105,
+    "type": "expense",
+    "title": "چک لغوشده",
+    "amount": 1500000,
+    "date": "1405/09/08",
+    "account": "ملت",
+    "category": "خوراک",
+    "method": "check",
+    "check": {
+     "status": "in_progress",
+     "dueDate": "1405/10/05",
+     "number": "113",
+     "debtCanceled": true
+    },
+    "project": "بازسازی",
+    "familyMember": "سارا",
+    "feeAmount": 1000
+   },
+   {
+    "id": 106,
+    "documentNumber": 106,
+    "type": "income",
+    "title": "چک وصول‌شده",
+    "amount": 2500000,
+    "date": "1405/09/09",
+    "account": "ملت",
+    "category": "فروش",
+    "method": "check",
+    "check": {
+     "status": "cleared",
+     "dueDate": "1405/09/09",
+     "number": "114",
+     "linkedBank": "ملت"
+    }
+   },
+   {
+    "id": 107,
+    "documentNumber": 107,
+    "type": "expense",
+    "title": "چک مسترد",
+    "amount": 800000,
+    "date": "1405/09/10",
+    "account": "ملت",
+    "category": "حمل و نقل",
+    "method": "check",
+    "check": {
+     "status": "refunded",
+     "dueDate": "1405/09/25",
+     "number": "115"
+    },
+    "familyMember": "پدر"
+   },
+   {
+    "id": 108,
+    "documentNumber": 108,
+    "type": "income",
+    "title": "برگشت وجه فروش",
+    "amount": 100000,
+    "date": "1405/09/11",
+    "account": "ملت",
+    "category": "فروش",
+    "isRefundReceipt": true,
+    "reversalOfDocNumber": 26
+   },
+   {
+    "id": 110,
+    "documentNumber": 110,
+    "type": "transfer",
+    "title": "قرض به رضا",
+    "amount": 3000000,
+    "date": "1405/09/13",
+    "account": "ملت",
+    "destinationAccount": "رضا"
+   }
+  ],
+  "accounts": [
+   {
+    "id": 3,
+    "name": "صندوق",
+    "group": "cash",
+    "active": true
+   },
+   {
+    "id": 10,
+    "name": "خوراک",
+    "group": "expense",
+    "active": true,
+    "parentId": null,
+    "picture": "🍔"
+   },
+   {
+    "id": 11,
+    "name": "نان و لبنیات",
+    "group": "expense",
+    "active": true,
+    "parentId": 10
+   },
+   {
+    "id": 12,
+    "name": "حمل و نقل",
+    "group": "expense",
+    "active": true,
+    "parentId": null
+   },
+   {
+    "id": 13,
+    "name": "اجاره خانه",
+    "group": "expense",
+    "active": true,
+    "parentId": null
+   },
+   {
+    "id": 14,
+    "name": "پزشکی و دارو",
+    "group": "expense",
+    "active": true,
+    "parentId": null
+   },
+   {
+    "id": 15,
+    "name": "کارمزد بانکی",
+    "group": "expense",
+    "active": true,
+    "parentId": null
+   },
+   {
+    "id": 16,
+    "name": "لوازم التحریر",
+    "group": "expense",
+    "active": true,
+    "parentId": null
+   },
+   {
+    "id": 17,
+    "name": "قبض برق",
+    "group": "expense",
+    "active": true,
+    "parentId": null
+   },
+   {
+    "id": 20,
+    "name": "حقوق",
+    "group": "income",
+    "active": true,
+    "parentId": null
+   },
+   {
+    "id": 21,
+    "name": "فروش",
+    "group": "income",
+    "active": true,
+    "parentId": null
+   },
+   {
+    "id": 22,
+    "name": "سود سپرده",
+    "group": "income",
+    "active": true,
+    "parentId": null
+   },
+   {
+    "id": 30,
+    "name": "علی",
+    "group": "person",
+    "active": true
+   },
+   {
+    "id": 31,
+    "group": "asset",
+    "code": "106",
+    "name": "اسناد دریافتنی",
+    "picture": "📄",
+    "parentId": null,
+    "active": true,
+    "pinned": false,
+    "system": true
+   },
+   {
+    "id": 32,
+    "group": "liability",
+    "code": "206",
+    "name": "اسناد پرداختنی",
+    "picture": "🧾",
+    "parentId": null,
+    "active": true,
+    "pinned": false,
+    "system": true
+   },
+   {
+    "id": 40,
+    "name": "ملت",
+    "group": "bank",
+    "active": true,
+    "initialBalance": 50000000,
+    "code": "1101"
+   },
+   {
+    "id": 41,
+    "name": "بانک ملی",
+    "group": "bank",
+    "active": true,
+    "bankName": "بانک ملی",
+    "initialBalance": 5000000,
+    "code": "1102"
+   },
+   {
+    "id": 42,
+    "name": "رضا",
+    "group": "person",
+    "active": true,
+    "initialBalance": -2000000
+   },
+   {
+    "id": 43,
+    "name": "سرمایه اولیه",
+    "group": "equity",
+    "active": true
+   }
+  ]
+ },
+ "storedInvalid": [
+  {
+   "id": 109,
+   "documentNumber": 109,
+   "type": "expense",
+   "title": "مبلغ خراب",
+   "amount": "abc",
+   "date": "1405/09/12",
+   "account": "صندوق",
+   "category": "خوراک"
+  }
+ ]
+}
