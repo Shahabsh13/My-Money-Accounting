@@ -5,6 +5,7 @@ import com.maymoney.app.domain.model.MorePageSection
 import com.maymoney.app.domain.model.MorePageView
 import com.maymoney.app.domain.model.MoreProfileCard
 import com.maymoney.app.domain.model.UserProfile
+import com.maymoney.app.domain.usecase.profile.ProfileAvatarColors
 
 /**
  * قواعد خالص صفحهٔ «بیشتر و امکانات»، پورت خط‌به‌خط `jq` در `067-inline.js` همراه با اسکریپت‌های 077 (کارت
@@ -26,8 +27,18 @@ object MorePageRules {
     private const val PLACEHOLDER_MOBILE = "همراه: ۰۹۱۲۳۴۵۶۷۸۹"
     private const val PERSONAL_PROFILE = "پروفایل شخصی"
 
-    /** کلیدهای جدول رنگ آواتار `ee` در `jq`؛ هر مقدار دیگر زمردی می‌شود. */
-    val AVATAR_COLORS: List<String> = listOf("emerald", "violet", "sky", "amber", "rose", "indigo")
+    /**
+     * کلیدهای رنگ آواتار: جدول واحد ۹ رنگی `mb` ([ProfileAvatarColors]، اصلاح B10 بند ۸)؛ هر مقدار دیگر زمردی می‌شود.
+     * WebView در `jq` فقط ۶ رنگ دارد ([WEBVIEW_AVATAR_COLORS]) و teal/purple/stone را زمردی نشان می‌دهد.
+     */
+    val AVATAR_COLORS: List<String> = ProfileAvatarColors.IDS
+
+    /** جدول ۶ رنگی `ee` در `jq` (رفتار WebView، فقط برای مستندسازی). */
+    val WEBVIEW_AVATAR_COLORS: List<String> = listOf("emerald", "violet", "sky", "amber", "rose", "indigo")
+
+    /** رنگ کارت «بیشتر» در WebView (B10): خارج از ۶ رنگ ⇒ زمردی. */
+    fun webViewMoreAvatarColor(raw: String?): String =
+        raw.orEmpty().ifEmpty { DEFAULT_COLOR }.takeIf { it in WEBVIEW_AVATAR_COLORS } ?: DEFAULT_COLOR
 
     const val ACCOUNTS = "accounts"
     const val CHECKS = "checks"

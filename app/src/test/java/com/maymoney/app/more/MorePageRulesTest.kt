@@ -97,6 +97,19 @@ class MorePageRulesTest {
         assertEquals(MorePageRules.DEFAULT_NAME, MorePageRules.profileCard(null).name)
     }
 
+    @Test
+    fun avatarColoursUseTheNineColourProfileTable() {
+        val base = UserProfileJsonMapper.fromJson(JsonObject(emptyMap()))
+        // B10 (بند ۸): Native همان ۹ رنگ `mb`؛ WebView در `jq` فقط ۶ رنگ دارد و teal/purple/stone را زمردی نشان می‌دهد.
+        for (id in listOf("teal", "purple", "stone")) {
+            assertEquals(id, MorePageRules.profileCard(base.copy(avatarColor = id)).avatarColor)
+            assertEquals("emerald", MorePageRules.webViewMoreAvatarColor(id))
+        }
+        assertEquals("violet", MorePageRules.webViewMoreAvatarColor("violet"))
+        assertEquals("emerald", MorePageRules.webViewMoreAvatarColor(null))
+        assertEquals(9, MorePageRules.AVATAR_COLORS.size)
+    }
+
     private class Profiles(private val profile: UserProfile?) : UserProfileRepository {
         var writes = 0
         override suspend fun get() = profile

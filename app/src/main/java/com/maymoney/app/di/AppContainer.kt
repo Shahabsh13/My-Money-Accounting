@@ -3,11 +3,14 @@ package com.maymoney.app.di
 import com.maymoney.app.data.repository.BackupPageRepositoryImpl
 import com.maymoney.app.data.repository.CloudDriveStatusRepositoryImpl
 import com.maymoney.app.data.repository.FiscalYearPageRepositoryImpl
+import com.maymoney.app.data.repository.ProfilePageRepositoryImpl
 import com.maymoney.app.domain.repository.BackupPageRepository
 import com.maymoney.app.domain.repository.CloudDriveStatusRepository
 import com.maymoney.app.domain.repository.FiscalYearPageRepository
+import com.maymoney.app.domain.repository.ProfilePageRepository
 import com.maymoney.app.domain.usecase.backup.GetBackupPageUseCase
 import com.maymoney.app.domain.usecase.fiscal.GetFiscalYearPageUseCase
+import com.maymoney.app.domain.usecase.profile.GetProfilePageUseCase
 import com.maymoney.app.data.repository.LoanPageRepositoryImpl
 import com.maymoney.app.data.repository.BudgetPageRepositoryImpl
 import com.maymoney.app.data.repository.BankSmsPageRepositoryImpl
@@ -268,6 +271,12 @@ class AppContainer(context: Context) {
         CloudDriveStatusRepositoryImpl { key -> prefs.getString(key, null) }
     }
     val getBackupPage: GetBackupPageUseCase by lazy { GetBackupPageUseCase(backupPageRepository, cloudDriveStatusRepository, bankLogos) }
+
+    // بند ۸: «ویرایش پروفایل» (فقط-خواندنی؛ فقط user_profile و hesabno:theme؛ ذخیره در فاز A وصل نیست، هیچ hesabno:currency).
+    val profilePageRepository: ProfilePageRepository by lazy {
+        ProfilePageRepositoryImpl(database.userProfileDao(), database.storedValueDao())
+    }
+    val getProfilePage: GetProfilePageUseCase by lazy { GetProfilePageUseCase(profilePageRepository) }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
     val legacyDataMigrator: LegacyDataMigrator by lazy {

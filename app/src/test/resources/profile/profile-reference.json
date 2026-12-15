@@ -1,0 +1,237 @@
+{
+ "fixedNow": "2026-12-13T07:30:00Z (1405/09/22 Asia/Tehran)",
+ "scenarios": {
+  "none": {
+   "headerTitle": "کاربر",
+   "cardName": "کاربر",
+   "avatarEmoji": "👤",
+   "avatarGradient": "from-emerald-600 to-teal-500",
+   "userCodeText": "کد کاربر: HN-84920",
+   "membershipDate": "۱۴۰۵/۰۹/۲۲",
+   "fields": {
+    "مثلاً علی": "",
+    "مثلاً حسینی": "",
+    "۰۹۱۲۳۴۵۶۷۸۹": "",
+    "name@example.com": ""
+   },
+   "moreCard": {
+    "text": [
+     "👤",
+     "کاربر",
+     "سیستم جامع حسابداری شخصی و کسب‌وکار",
+     "ویرایش"
+    ],
+    "gradient": "from-emerald-600 to-teal-500"
+   },
+   "storedAfterOpen": null,
+   "stored": null
+  },
+  "filled": {
+   "headerTitle": "علی حسینی",
+   "cardName": "علی حسینی",
+   "avatarEmoji": "💼",
+   "avatarGradient": "from-violet-600 to-purple-500",
+   "userCodeText": "کد کاربر: HN-84920",
+   "membershipDate": "۱۴۰۴/۰۳/۱۵",
+   "fields": {
+    "مثلاً علی": "علی",
+    "مثلاً حسینی": "حسینی",
+    "۰۹۱۲۳۴۵۶۷۸۹": "۰۹۱۲۰۰۰۱۱۲۲",
+    "name@example.com": "ali.test@example.com"
+   },
+   "moreCard": {
+    "text": [
+     "💼",
+     "علی حسینی",
+     "همراه: ۰۹۱۲۰۰۰۱۱۲۲",
+     "ویرایش"
+    ],
+    "gradient": "from-violet-600 to-purple-500"
+   },
+   "storedAfterOpen": "{\"fullName\":\"علی حسینی\",\"firstName\":\"علی\",\"lastName\":\"حسینی\",\"mobile\":\"۰۹۱۲۰۰۰۱۱۲۲\",\"email\":\"ali.test@example.com\",\"accountType\":\"personal\",\"avatarColor\":\"violet\",\"avatarEmoji\":\"💼\",\"joinDate\":\"1404/03/15\",\"userCode\":\"HN-84920\"}",
+   "stored": {
+    "fullName": "علی حسینی",
+    "firstName": "علی",
+    "lastName": "حسینی",
+    "mobile": "۰۹۱۲۰۰۰۱۱۲۲",
+    "email": "ali.test@example.com",
+    "accountType": "personal",
+    "avatarColor": "violet",
+    "avatarEmoji": "💼",
+    "joinDate": "1404/03/15",
+    "userCode": "HN-84920"
+   }
+  },
+  "legacy": {
+   "headerTitle": "رضا محمدی نژاد",
+   "cardName": "رضا محمدی نژاد",
+   "avatarEmoji": "👤",
+   "avatarGradient": "from-emerald-600 to-teal-500",
+   "userCodeText": "کد کاربر: HN-84920",
+   "membershipDate": "۱۴۰۵/۰۹/۲۲",
+   "fields": {
+    "مثلاً علی": "",
+    "مثلاً حسینی": "",
+    "۰۹۱۲۳۴۵۶۷۸۹": "09120002233",
+    "name@example.com": ""
+   },
+   "moreCard": {
+    "text": [
+     "👤",
+     "رضا محمدی نژاد",
+     "همراه: 09120002233",
+     "ویرایش"
+    ],
+    "gradient": "from-emerald-600 to-teal-500"
+   },
+   "storedAfterOpen": "{\"fullName\":\"رضا محمدی نژاد\",\"firstName\":\"\",\"lastName\":\"\",\"mobile\":\"09120002233\",\"email\":\"\",\"accountType\":\"personal\",\"businessName\":\"\",\"nationalId\":\"\",\"businessPhone\":\"\",\"jobTitle\":\"\",\"avatarColor\":\"emerald\",\"avatarEmoji\":\"👤\",\"joinDate\":\"1405/09/22\",\"userCode\":\"HN-84920\",\"plan\":\"free\",\"subscriptionTitle\":\"\",\"subscriptionStartDate\":\"۱۴۰۳/۰۱/۱۵\",\"subscriptionExpireDate\":\"۱۴۰۴/۰۱/۱۵\",\"subscriptionDaysLeft\":215,\"subscriptionOrderCode\":\"\",\"bio\":\"مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی\",\"syncStatus\":\"local\",\"lastBackupDate\":\"امروز\"}",
+   "stored": {
+    "fullName": "رضا محمدی نژاد",
+    "mobile": "09120002233",
+    "joinDate": "1402/01/15"
+   }
+  },
+  "long": {
+   "headerTitle": "محمدامیرحسین عبدالرحیم‌زاده اصفهانی",
+   "cardName": "محمدامیرحسین عبدالرحیم‌زاده اصفهانی",
+   "avatarEmoji": "🦉",
+   "avatarGradient": "from-teal-600 to-emerald-500",
+   "userCodeText": "کد کاربر: HN-84920",
+   "membershipDate": "۱۴۰۴/۰۳/۱۵",
+   "fields": {
+    "مثلاً علی": "محمدامیرحسین",
+    "مثلاً حسینی": "عبدالرحیم‌زاده اصفهانی",
+    "۰۹۱۲۳۴۵۶۷۸۹": "۰۹۱۲۰۰۰۱۱۲۲",
+    "name@example.com": "very.long.address.for.testing@subdomain.example.com"
+   },
+   "moreCard": {
+    "text": [
+     "🦉",
+     "محمدامیرحسین عبدالرحیم‌زاده اصفهانی",
+     "همراه: ۰۹۱۲۰۰۰۱۱۲۲",
+     "ویرایش"
+    ],
+    "gradient": "from-emerald-600 to-teal-500"
+   },
+   "storedAfterOpen": "{\"fullName\":\"محمدامیرحسین عبدالرحیم‌زاده اصفهانی\",\"firstName\":\"محمدامیرحسین\",\"lastName\":\"عبدالرحیم‌زاده اصفهانی\",\"mobile\":\"۰۹۱۲۰۰۰۱۱۲۲\",\"email\":\"very.long.address.for.testing@subdomain.example.com\",\"accountType\":\"personal\",\"avatarColor\":\"teal\",\"avatarEmoji\":\"🦉\",\"joinDate\":\"1404/03/15\",\"userCode\":\"HN-84920\"}",
+   "stored": {
+    "fullName": "محمدامیرحسین عبدالرحیم‌زاده اصفهانی",
+    "firstName": "محمدامیرحسین",
+    "lastName": "عبدالرحیم‌زاده اصفهانی",
+    "mobile": "۰۹۱۲۰۰۰۱۱۲۲",
+    "email": "very.long.address.for.testing@subdomain.example.com",
+    "accountType": "personal",
+    "avatarColor": "teal",
+    "avatarEmoji": "🦉",
+    "joinDate": "1404/03/15",
+    "userCode": "HN-84920"
+   }
+  },
+  "twoWordFirst": {
+   "headerTitle": "علی رضا",
+   "cardName": "علی رضا",
+   "avatarEmoji": "💼",
+   "avatarGradient": "from-violet-600 to-purple-500",
+   "userCodeText": "کد کاربر: HN-84920",
+   "membershipDate": "۱۴۰۴/۰۳/۱۵",
+   "fields": {
+    "مثلاً علی": "علی رضا",
+    "مثلاً حسینی": "",
+    "۰۹۱۲۳۴۵۶۷۸۹": "۰۹۱۲۰۰۰۱۱۲۲",
+    "name@example.com": "ali.test@example.com"
+   },
+   "moreCard": {
+    "text": [
+     "💼",
+     "علی رضا",
+     "همراه: ۰۹۱۲۰۰۰۱۱۲۲",
+     "ویرایش"
+    ],
+    "gradient": "from-violet-600 to-purple-500"
+   },
+   "storedAfterOpen": "{\"fullName\":\"علی رضا\",\"firstName\":\"علی رضا\",\"lastName\":\"\",\"mobile\":\"۰۹۱۲۰۰۰۱۱۲۲\",\"email\":\"ali.test@example.com\",\"accountType\":\"personal\",\"avatarColor\":\"violet\",\"avatarEmoji\":\"💼\",\"joinDate\":\"1404/03/15\",\"userCode\":\"HN-84920\"}",
+   "stored": {
+    "fullName": "علی رضا",
+    "firstName": "علی رضا",
+    "lastName": "",
+    "mobile": "۰۹۱۲۰۰۰۱۱۲۲",
+    "email": "ali.test@example.com",
+    "accountType": "personal",
+    "avatarColor": "violet",
+    "avatarEmoji": "💼",
+    "joinDate": "1404/03/15",
+    "userCode": "HN-84920"
+   }
+  },
+  "stone": {
+   "headerTitle": "علی حسینی",
+   "cardName": "علی حسینی",
+   "avatarEmoji": "👤",
+   "avatarGradient": "from-stone-700 to-stone-900",
+   "userCodeText": "کد کاربر: HN-84920",
+   "membershipDate": "۱۴۰۴/۰۳/۱۵",
+   "fields": {
+    "مثلاً علی": "علی",
+    "مثلاً حسینی": "حسینی",
+    "۰۹۱۲۳۴۵۶۷۸۹": "۰۹۱۲۰۰۰۱۱۲۲",
+    "name@example.com": "ali.test@example.com"
+   },
+   "moreCard": {
+    "text": [
+     "👤",
+     "علی حسینی",
+     "همراه: ۰۹۱۲۰۰۰۱۱۲۲",
+     "ویرایش"
+    ],
+    "gradient": "from-emerald-600 to-teal-500"
+   },
+   "storedAfterOpen": "{\"fullName\":\"علی حسینی\",\"firstName\":\"علی\",\"lastName\":\"حسینی\",\"mobile\":\"۰۹۱۲۰۰۰۱۱۲۲\",\"email\":\"ali.test@example.com\",\"accountType\":\"personal\",\"avatarColor\":\"stone\",\"avatarEmoji\":\"👤\",\"joinDate\":\"1404/03/15\",\"userCode\":\"HN-84920\"}",
+   "stored": {
+    "fullName": "علی حسینی",
+    "firstName": "علی",
+    "lastName": "حسینی",
+    "mobile": "۰۹۱۲۰۰۰۱۱۲۲",
+    "email": "ali.test@example.com",
+    "accountType": "personal",
+    "avatarColor": "stone",
+    "avatarEmoji": "👤",
+    "joinDate": "1404/03/15",
+    "userCode": "HN-84920"
+   }
+  },
+  "nulls": {
+   "headerTitle": "null null",
+   "cardName": "null null",
+   "avatarEmoji": "👤",
+   "avatarGradient": "from-emerald-600 to-teal-500",
+   "userCodeText": "کد کاربر:",
+   "membershipDate": "۱۴۰۴/۱۲/۲۹",
+   "fields": {
+    "مثلاً علی": "",
+    "مثلاً حسینی": "",
+    "۰۹۱۲۳۴۵۶۷۸۹": "",
+    "name@example.com": ""
+   },
+   "moreCard": {
+    "text": [
+     "👤",
+     "کاربر",
+     "سیستم جامع حسابداری شخصی و کسب‌وکار",
+     "ویرایش"
+    ]
+   },
+   "storedAfterOpen": "{\"fullName\":null,\"firstName\":null,\"lastName\":null,\"mobile\":null,\"email\":null,\"avatarColor\":\"constructor\",\"avatarEmoji\":\"\",\"joinDate\":\"1404/12/29\",\"userCode\":null}",
+   "stored": {
+    "fullName": null,
+    "firstName": null,
+    "lastName": null,
+    "mobile": null,
+    "email": null,
+    "avatarColor": "constructor",
+    "avatarEmoji": "",
+    "joinDate": "1404/12/29",
+    "userCode": null
+   }
+  }
+ }
+}

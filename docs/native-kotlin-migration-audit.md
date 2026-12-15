@@ -897,3 +897,31 @@
 **اختلاف‌های شناخته‌شده (عمدی/پذیرفته):** رانش ~۰٫۶dp/ردیف Robolectric (موقت، در انتظار مالک)؛ 📈 برای انتقال/اصلاحی طبق اسکریپت 129 (موقت)؛ رنگ خطای کارمزد = رنگ خطای انتخابگر (موقت)؛ نقطهٔ پینگ متحرک نشان پیامبانک (انیمیشن) — صفحهٔ معوق؛ حساب منطبق پیامبانک با `bankName` برابر (تصمیم ۱۰، «ملت جاری») — عمدی.
 
 **صفحه‌های معوق (تصمیم مالک ۱۴۰۵/۰۹/۲۴ — همراه بندهای بعدی سنجیده می‌شوند، پرچم‌ها خاموش):** چک‌ها، پیامبانک، دوره‌ای و میانبرها، پروژه‌ها و اعضای خانواده، انتخابگر حساب، انتخابگر تاریخ، «بیشتر»، وام‌ها و اقساط، بودجه، تنظیمات (`webLineBox`). jobهای مرجع موجود برای این کار: `screens/cheques.cjs`، `screens/payambank.cjs` (صندوق در `hesabno:payambank:inbox`)، `screens/settings.cjs`؛ سنجش‌های اولیه (پیش از هر تغییری): چک‌ها ~۱٫۵dp/کارت رو به پایین، تاریخ سررسید و جعبه‌های ::before/::after غیرجدول‌وار؛ پیامبانک ~−۲dp/کارت، همهٔ رقم‌ها جدول‌وار.
+
+## بند ۸ (فاز الف): «ویرایش پروفایل» (`Gq`، مسیر `profile`)
+
+اجازهٔ شروع: مالک، ۱۴۰۵/۰۹/۲۴ (2026-12-15). برنامه، مرجع‌ها و ده تصمیم پذیرفته‌شده: `docs/references/item8/PLAN.md`.
+
+### 8-1: دامنه + مخزن فقط‌خواندنی + آزمون‌های JVM
+- مدل‌ها (`domain/model`): `ProfilePageSource`، `ProfilePageView`، `ProfileForm`، `ProfileField`، `ProfileFieldError`، `ProfileAvatarColor`، `ProfileEmojiGroup`، `ProfileSavePlan`.
+- `domain/repository/ProfilePageRepository` (فقط `profile()` و `theme()`؛ بی‌متد نوشتن) و `data/repository/ProfilePageRepositoryImpl` (`UserProfileDao.get`، `StoredValueDao.get("hesabno:theme")`)؛ `AppContainer.getProfilePage`. هیچ خواندن/نوشتن `hesabno:currency`.
+- `domain/usecase/profile`: `ProfileAvatarColors` (۹ رنگ `mb` و سه گروه `Hq`)، `ProfilePageRules` (پورت `m9`+`Gq`، ویرایش درون‌حافظه، `webViewView` برای رفتار دقیق WebView)، `ProfileSaveRules` (اعتبارسنجی و برنامهٔ ذخیرهٔ فاز C، `webViewSaveNames`)، `GetProfilePageUseCase`.
+- `MorePageRules.AVATAR_COLORS` = جدول ۹ رنگی (B10)؛ جدول ۶ رنگی WebView در `WEBVIEW_AVATAR_COLORS`/`webViewMoreAvatarColor` مستند ماند. `MorePalette` هنوز teal/purple/stone را زمردی می‌کشد تا 8-2 (بی‌تغییر دیداری در این برش).
+- منابع آزمون: `test/resources/profile/profile-reference.json` و `profile-behavior.json` (کپی `docs/references/item8/`، داده ساختگی).
+
+| # | WebView | Native (8-1) | آزمون |
+|---|---|---|---|
+| B1 | پروفایل فقط `fullName` ⇒ فیلدهای نام خالی | کلمهٔ اول ⇒ نام، بقیه ⇒ نام خانوادگی، فقط وقتی هر دو خالی‌اند | `fix1LegacyFullNameOnlyPrefillsBothFields`، `fix1LegacySaveWithoutTypingKeepsTheWholeName` |
+| B2 | null صریح ⇒ «null null»، کد کاربر خالی | null = خالی ⇒ «کاربر»، «HN-84920» | `fix2ExplicitNullsAreEmpty` |
+| B3 | نام دوکلمه‌ای ⇒ کلمهٔ دوم به نام خانوادگی، fullName هر ذخیره خراب‌تر | نام خانوادگی دقیقاً همان تایپ‌شده؛ ذخیرهٔ دوم بی‌تغییر | `fix3TwoWordFirstNameStaysStable` |
+| B4 | بی‌trim | trim و اتصال با یک فاصله | `fix4NamesAreTrimmed` |
+| B5 | موبایل/ایمیل بی‌اعتبارسنجی | قاعدهٔ موبایل 217 (ارقام فارسی/عربی، حذف فاصله و خط تیره، `^\+?\d{7,15}$`) و بررسی سبک ایمیل، فقط وقتی ناخالی؛ پیام‌ها «شماره موبایل معتبر نیست» / «ایمیل معتبر نیست»؛ موبایل فقط trim | `fix5MobileAndEmailValidation` |
+| B6 | ذخیره همهٔ پیش‌فرض‌های `Lj` و `__invalidFirstName` | فقط کلیدهای تغییرکرده؛ `extraJson` دست‌نخورده؛ شکلک/رنگ فقط اگر عوض شده | `fix6UnknownKeysPreservedAndNoUiJunk`، `saveUnchangedWritesNothing` |
+| B7/B8 | `m9` هنگام بارگذاری `joinDate` می‌نویسد؛ بی‌پروفایل هر روز «امروز» | باز شدن هرگز نمی‌نویسد؛ امروز فقط در حافظه؛ نوشتن یک‌باره در برنامهٔ ذخیره (تصمیم ۷) | `membershipDateRules`، `fix7NoProfileWritesOnlyEditedFieldsAndJoinDateOnce`، `useCase*` |
+| B10 | کارت «بیشتر» ۶ رنگ | یک جدول ۹ رنگی | `fix10OneNineColourTableForProfileAndMore`، `MorePageRulesTest.avatarColoursUseTheNineColourProfileTable` |
+
+- B9 (کپی) و B11 (حلقهٔ صورتی در تم روشن) دیداری‌اند و در 8-2 پیاده می‌شوند.
+- جزئیات کوچک Native: عنوان سربرگ فاصله‌های تکراری را مثل HTML یکی می‌کند؛ رنگ ناشناخته (مثلاً `"constructor"`) در انتخابگر زمردی انتخاب‌شده نشان داده می‌شود (WebView هیچ رنگی را انتخاب‌شده نشان نمی‌دهد) و ذخیره نمی‌شود مگر کاربر عوضش کند؛ اگر چند فیلد نامعتبر باشند، همه حلقه می‌گیرند و پیام اولین خطا نمایش داده می‌شود.
+- فاز A: ذخیرهٔ معتبر به هیچ نوشتنی وصل نیست؛ `ProfileSavePlan.Valid.changedKeys` را نویسندهٔ فاز C باید از `extraJson` هم بردارد (null صریح قدیمی).
+- CI: در انتظار.
+
