@@ -59,8 +59,12 @@ import com.maymoney.app.domain.model.ReportBreakdownView
 import com.maymoney.app.domain.model.ReportChartMode
 import com.maymoney.app.domain.model.ReportPeriodType
 import com.maymoney.app.domain.model.ReportSide
+import com.maymoney.app.ui.components.LocalWebTabularDigits
+import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.home.HomeAction
 import com.maymoney.app.ui.feature.home.HomeBottomNav
 import com.maymoney.app.ui.feature.home.HomePalette
@@ -97,6 +101,9 @@ fun ReportsScreen(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalHomePalette provides HomePalette.forTheme(state.themeRaw),
+        // گذر میانی: گزارش‌ها با مرجع موبایل سنجیده شده است؛ همهٔ متن‌های رقم‌دار WebView tabular-nums دارند (کاوش fvn).
+        LocalWebTextMetrics provides true,
+        LocalWebTabularDigits provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(palette.Page)) {
             Column(
@@ -158,7 +165,8 @@ private fun Header(palette: ReportsPalette, onAdvanced: () -> Unit) {
     ) {
         WebText("گزارش‌ها", 18.75f, palette.Title, FontWeight.Black, lineHeight = 26.25f)
         Row(
-            Modifier.box(palette.ModeBox, palette.ModeBoxBorder, 15.dp).padding(3.75.dp),
+            // p-[4px] + حاشیهٔ ۱px (حاشیهٔ Compose داخل جعبه رسم می‌شود؛ جعبه ۳۸٫۳dp مثل WebView).
+            Modifier.box(palette.ModeBox, palette.ModeBoxBorder, 15.dp).padding(5.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -171,7 +179,7 @@ private fun Header(palette: ReportsPalette, onAdvanced: () -> Unit) {
 @Composable
 private fun ModeButton(label: String, icon: Lucide, bg: Color, border: Color, text: Color, weight: FontWeight, onClick: () -> Unit) {
     Row(
-        Modifier.box(bg, border, 11.25.dp).tap(onClick).padding(horizontal = 11.25.dp, vertical = 5.625.dp),
+        Modifier.box(bg, border, 11.25.dp).tap(onClick).padding(horizontal = 11.25.dp + 1.dp, vertical = 5.625.dp + 1.dp),
         horizontalArrangement = Arrangement.spacedBy(5.625.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -189,11 +197,11 @@ private fun PeriodRow(state: ReportsUiState, palette: ReportsPalette, onPrevious
     ) {
         SquareButton(Lucide.ChevronRight, palette, "دوره قبل", onPrevious)
         Row(
-            Modifier.box(palette.PeriodButton, palette.PeriodBorder, 15.dp).tap(onOpenSheet).padding(horizontal = 18.75.dp, vertical = 9.375.dp),
+            Modifier.box(palette.PeriodButton, palette.PeriodBorder, 15.dp).tap(onOpenSheet).padding(horizontal = 18.75.dp + 1.dp, vertical = 9.375.dp + 1.dp),
             horizontalArrangement = Arrangement.spacedBy(7.5.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            WebText(state.periodLabel, 13.125f, palette.PeriodText, FontWeight.Black, lineHeight = 18.75f)
+            WebText(state.periodLabel, 13.125f, palette.PeriodText, FontWeight.Black, lineHeight = 18.75f, letterSpacingPx = TRACKING_TIGHT * 13.125f)
             LucideIcon(Lucide.ChevronDown, 16.dp, palette.PeriodChevron)
         }
         SquareButton(Lucide.ChevronLeft, palette, "دوره بعد", onNext)
@@ -270,7 +278,7 @@ private fun Summary(state: ReportsUiState, palette: ReportsPalette) {
     Column(Modifier.fillMaxWidth().padding(top = 3.75.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(verticalAlignment = Alignment.Bottom) {
             WebText(state.caption, 11.25f, palette.Caption, FontWeight.Medium, lineHeight = 15f, modifier = Modifier.padding(bottom = 4.dp))
-            WebText(state.valueText, 22.5f, palette.Value, FontWeight.Black, lineHeight = 30f)
+            WebText(state.valueText, 22.5f, palette.Value, FontWeight.Black, lineHeight = 30f, letterSpacingPx = TRACKING_TIGHT * 22.5f)
         }
         Spacer(Modifier.height(1.875.dp))
         Row(
@@ -536,7 +544,12 @@ private fun CategoryRow(row: ReportRowUi, index: Int, count: Int, palette: Repor
                 }
             }
             .tap(onClick)
-            .padding(start = 3.75.dp, end = 3.75.dp, top = 9.375.dp, bottom = 7.5.dp),
+            // `divide-y`: خط ۱px جزو جعبهٔ ردیف است (ردیف ۴۶٫۵dp، نه ۴۵٫۵).
+            .padding(
+                start = 3.75.dp, end = 3.75.dp,
+                top = 9.375.dp + if (drawDivider && palette.RowDividerOnTop) 1.dp else 0.dp,
+                bottom = 7.5.dp + if (drawDivider && !palette.RowDividerOnTop) 1.dp else 0.dp,
+            ),
     ) {
         Row(Modifier.fillMaxWidth().height(19.3.dp), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -550,21 +563,22 @@ private fun CategoryRow(row: ReportRowUi, index: Int, count: Int, palette: Repor
                     text = row.name,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
+                    modifier = Modifier.weight(1f, fill = false).webLineBox(11f, 13.75f),
                     style = TextStyle(
                         fontFamily = Vazirmatn, fontWeight = FontWeight.SemiBold, fontSize = 11.sp, lineHeight = 13.75.sp, color = palette.RowName,
                         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+                        textMotion = WebMetrics.Motion,
                     ),
                 )
                 if (row.percentText != null) {
                     Box(Modifier.box(palette.Badge, palette.BadgeBorder, 50.dp).padding(horizontal = 5.625.dp, vertical = 1.875.dp)) {
-                        WebText(row.percentText, 9f, palette.BadgeText, FontWeight.Bold, lineHeight = 13.5f)
+                        WebText(row.percentText, 9f, palette.BadgeText, FontWeight.Bold, lineHeight = 13.5f, letterSpacingPx = TRACKING_TIGHT * 9f)
                     }
                 }
             }
             Spacer(Modifier.width(7.5.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalAlignment = Alignment.CenterVertically) {
-                WebText(row.totalText, 11f, palette.RowAmount, FontWeight.Black, lineHeight = 16.5f)
+                WebText(row.totalText, 11f, palette.RowAmount, FontWeight.Black, lineHeight = 16.5f, letterSpacingPx = TRACKING_TIGHT * 11f)
                 LucideIcon(Lucide.ChevronLeft, 14.dp, palette.RowChevron)
             }
         }
@@ -632,3 +646,6 @@ private fun PeriodSheet(
         }
     }
 }
+
+/** `tracking-tight` تیلویند: −۰٫۰۲۵em. */
+private const val TRACKING_TIGHT = -0.025f
