@@ -309,14 +309,14 @@ private fun Summary(state: ReportsUiState, palette: ReportsPalette) {
 
 @Composable
 private fun ChartCard(state: ReportsUiState, palette: ReportsPalette, onChartMode: (ReportChartMode) -> Unit) {
-    Column(Modifier.fillMaxWidth().box(palette.Card, palette.CardBorder, 22.5.dp).padding(15.dp)) {
+    Column(Modifier.fillMaxWidth().box(palette.Card, palette.CardBorder, 22.5.dp).padding(15.dp + 1.dp)) {
         Box(Modifier.fillMaxWidth().height(195.dp).clip(RoundedCornerShape(0.dp))) {
             if (state.chartMode == ReportChartMode.COMPARE) CompareChart(state, palette) else DailyChart(state, palette)
         }
         Spacer(Modifier.height(11.25.dp))
         Row(Modifier.fillMaxWidth().padding(top = 7.5.dp), horizontalArrangement = Arrangement.Center) {
             Row(
-                Modifier.box(palette.ToggleBox, palette.ToggleBorder, 15.dp).padding(3.75.dp),
+                Modifier.box(palette.ToggleBox, palette.ToggleBorder, 15.dp).padding(3.75.dp + 1.dp),
                 horizontalArrangement = Arrangement.spacedBy(3.75.dp),
             ) {
                 ToggleButton("مقایسه", Lucide.ChartPie, state.chartMode == ReportChartMode.COMPARE, false, palette) { onChartMode(ReportChartMode.COMPARE) }
@@ -442,7 +442,7 @@ private fun DailyChart(state: ReportsUiState, palette: ReportsPalette) {
 
 @Composable
 private fun BreakdownCard(state: ReportsUiState, palette: ReportsPalette, onBreakdown: (ReportBreakdownView) -> Unit, onCategory: (String) -> Unit) {
-    Column(Modifier.fillMaxWidth().box(palette.Card, palette.CardBorder, 22.5.dp).padding(15.dp)) {
+    Column(Modifier.fillMaxWidth().box(palette.Card, palette.CardBorder, 22.5.dp).padding(15.dp + 1.dp)) {
         Row(Modifier.fillMaxWidth().height(33.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             WebText(state.breakdownTitle, 15f, palette.BreakdownTitle, FontWeight.Black, lineHeight = 22.5f)
             Row(Modifier.box(palette.ViewBox, palette.ViewBoxBorder, 50.dp).padding(1.875.dp)) {
