@@ -4,6 +4,9 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.maymoney.app.ui.feature.more.MorePalette
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -94,7 +97,7 @@ fun HomeScreen(
     ) {
         Box(modifier = modifier.fillMaxSize().background(HomeColors.ShellBackground)) {
             Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
-                HomeHeader(hidden = state.hidden, onToggleHidden = onToggleHidden, onAction = onAction)
+                HomeHeader(state, onToggleHidden = onToggleHidden, onAction = onAction)
                 // border-b سربرگ (۱px داخل ارتفاع ۵۹٫۱ WebView).
                 Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.HeaderBorder))
                 Column(
@@ -136,10 +139,11 @@ fun HomeScreen(
 }
 
 /** کارهایی که از خانه درخواست می‌شوند؛ تا بومی شدن صفحه‌های مقصد، میزبان تصمیم می‌گیرد چه کند. */
-enum class HomeAction { Income, Expense, Transfer, Calendar, Notifications, Theme, HeroIncome, HeroExpense, HeroBalance, Checks, PayamBank, Accounts, TabTransactions, TabReports, TabMore, ShortcutSettings, Recurring, Loans, BankStatement, AllTransactions }
+enum class HomeAction { Profile, Income, Expense, Transfer, Calendar, Notifications, Theme, HeroIncome, HeroExpense, HeroBalance, Checks, PayamBank, Accounts, TabTransactions, TabReports, TabMore, ShortcutSettings, Recurring, Loans, BankStatement, AllTransactions }
 
 @Composable
-private fun HomeHeader(hidden: Boolean, onToggleHidden: () -> Unit, onAction: (HomeAction) -> Unit) {
+private fun HomeHeader(state: HomeUiState, onToggleHidden: () -> Unit, onAction: (HomeAction) -> Unit) {
+    val hidden = state.hidden
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -149,15 +153,22 @@ private fun HomeHeader(hidden: Boolean, onToggleHidden: () -> Unit, onAction: (H
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.25.dp)) {
-            Box(modifier = Modifier.size(37.5.dp)) {
+            // دکمهٔ «مشاهده و ویرایش پروفایل کاربری» (`i9`): شکلک و گرادیان از پروفایل (تصمیم ۸ بند ۸؛ جدول ۹ رنگی مشترک،
+            // سنگی در تم روشن سفید مثل CSS 013).
+            Box(
+                modifier = Modifier
+                    .size(37.5.dp)
+                    .clickable(onClick = { onAction(HomeAction.Profile) })
+                    .semantics { contentDescription = "مشاهده و ویرایش پروفایل کاربری" },
+            ) {
                 Box(
                     modifier = Modifier
                         .matchParentSize()
                         .clip(RoundedCornerShape(15.dp))
                         // to right top در LTR: از پایین‌چپ به بالاراست
-                        .background(Brush.linearGradient(listOf(HomeColors.Emerald600, HomeColors.Teal500), start = androidx.compose.ui.geometry.Offset(0f, Float.POSITIVE_INFINITY), end = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f))),
+                        .background(Brush.linearGradient(MorePalette.avatarGradient(state.avatarColor, HomeColors.isLight), start = androidx.compose.ui.geometry.Offset(0f, Float.POSITIVE_INFINITY), end = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f))),
                     contentAlignment = Alignment.Center,
-                ) { WebText("👤", 16.875f, HomeColors.White, FontWeight.Bold, lineHeight = 26.25f) }
+                ) { WebText(state.avatarEmoji, 16.875f, HomeColors.White, FontWeight.Bold, lineHeight = 26.25f) }
                 Box(
                     modifier = Modifier
                         .align(Alignment.BottomStart)

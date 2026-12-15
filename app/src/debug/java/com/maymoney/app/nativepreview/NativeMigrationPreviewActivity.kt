@@ -61,6 +61,9 @@ import com.maymoney.app.ui.feature.fiscal.FiscalOverlay
 import com.maymoney.app.ui.feature.fiscal.FiscalYearsScreen
 import com.maymoney.app.ui.feature.fiscal.FiscalYearsViewModel
 import com.maymoney.app.ui.feature.permissions.PermissionsScreen
+import com.maymoney.app.ui.feature.profile.ProfileClipboard
+import com.maymoney.app.ui.feature.profile.ProfileScreen
+import com.maymoney.app.ui.feature.profile.ProfileViewModel
 import com.maymoney.app.ui.feature.permissions.PermissionsViewModel
 import com.maymoney.app.ui.feature.settings.SettingsScreen
 import com.maymoney.app.ui.feature.settings.SettingsViewModel
@@ -229,6 +232,14 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     today = PersianToday::current,
                 )
             }
+            // بند ۸-۲: «ویرایش پروفایل» (فاز A: ویرایش فقط در حافظه، ذخیرهٔ معتبر وصل نیست؛ هیچ نوشتن؛ کپی کد در کلیپ‌بورد).
+            initializer {
+                ProfileViewModel(
+                    getProfilePage = { today -> container.getProfilePage(today) },
+                    today = { PersianToday.current().toStorageString() },
+                    copyToClipboard = { text -> ProfileClipboard.copy(applicationContext, text) },
+                )
+            }
             // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
             initializer {
                 TransactionsViewModel(
@@ -257,6 +268,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val fiscalYearsViewModel = provider[FiscalYearsViewModel::class.java]
         val backupViewModel = provider[BackupViewModel::class.java]
         val exportedFilesViewModel = provider[ExportedFilesViewModel::class.java]
+        val profileViewModel = provider[ProfileViewModel::class.java]
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             var screen by remember { mutableStateOf(SCREEN_MENU) }
@@ -329,6 +341,13 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 exportedFilesViewModel.open()
                 exportedReturn = from
                 screen = SCREEN_EXPORTED
+            }
+            // بند ۸-۲: صفحه‌ای که «‹» و Back از «ویرایش پروفایل» به آن برمی‌گردند (کارت پروفایل «بیشتر» یا آواتار سربرگ خانه).
+            var profileReturn by remember { mutableStateOf(SCREEN_MORE) }
+            val openProfile = { from: Int ->
+                profileViewModel.open()
+                profileReturn = from
+                screen = SCREEN_PROFILE
             }
             val openAccounts = { from: Int ->
                 accountsViewModel.open()
@@ -536,6 +555,26 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onOpenClear = exportedFilesViewModel::openClear,
                     onCloseClear = exportedFilesViewModel::closeClear,
                 )
+            } else if (screen == SCREEN_PROFILE) {
+                val profileState by profileViewModel.state.collectAsState()
+                // بند ۸-۲: مثل WebView (`profile` در فهرست صفحه‌های بی‌نوار) نوار پایین ندارد؛ «‹» و Back سیستم (073) بی پرسش به صفحهٔ
+                // مبدأ و ویرایش‌های ذخیره‌نشده کنار گذاشته می‌شوند. «ذخیره و تأیید» با فرم معتبر وصل نیست (هیچ نوشتن؛ ممیزی بند ۸).
+                val closeProfile = { if (profileReturn == SCREEN_HOME) openHome() else openMore() }
+                BackHandler { closeProfile() }
+                ProfileScreen(
+                    state = profileState,
+                    onBack = closeProfile,
+                    onTogglePicker = profileViewModel::togglePicker,
+                    onEmoji = profileViewModel::selectEmoji,
+                    onColor = profileViewModel::selectColor,
+                    onFirstName = profileViewModel::setFirstName,
+                    onLastName = profileViewModel::setLastName,
+                    onMobile = profileViewModel::setMobile,
+                    onEmail = profileViewModel::setEmail,
+                    onCopy = profileViewModel::copyCode,
+                    onSave = { profileViewModel.save() },
+                    onDismissToast = profileViewModel::dismissToast,
+                )
             } else if (screen == SCREEN_REPORTS) {
                 val reportsState by reportsViewModel.state.collectAsState()
                 BackHandler { openHome() }
@@ -593,6 +632,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                             else -> Unit
                         }
                     },
+                    // بند ۸-۲: کارت پروفایل (`jq`، «ویرایش …») صفحهٔ بومی «ویرایش پروفایل» را باز می‌کند.
+                    onProfile = { openProfile(SCREEN_MORE) },
                     onAction = { action ->
                         when (action) {
                             HomeAction.TabTransactions -> openTransactions()
@@ -655,6 +696,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                             // بند ۳: کارت‌ها/«مشاهده سررسیدها» و «تنظیم میانبرها» مثل `onOpenRecurring`/`onManageShortcuts`.
                             HomeAction.Recurring -> openRecurring(RecurringTab.RECURRING, SCREEN_HOME)
                             HomeAction.ShortcutSettings -> openRecurring(RecurringTab.SHORTCUTS, SCREEN_HOME)
+                            // بند ۸-۲: آواتار سربرگ (`i9`، «مشاهده و ویرایش پروفایل کاربری») ← «ویرایش پروفایل».
+                            HomeAction.Profile -> openProfile(SCREEN_HOME)
                             else -> Unit
                         }
                     },
@@ -688,6 +731,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         const val SCREEN_FISCAL_YEARS = 15
         const val SCREEN_BACKUP = 16
         const val SCREEN_EXPORTED = 17
+        const val SCREEN_PROFILE = 18
     }
 }
 

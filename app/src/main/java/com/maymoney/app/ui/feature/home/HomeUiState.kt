@@ -6,6 +6,9 @@ package com.maymoney.app.ui.feature.home
  */
 data class HomeUiState(
     val greetingName: String = "کاربر",
+    /** شکلک و کلید رنگ آواتار سربرگ از پروفایل (`i9`؛ تصمیم ۸ بند ۸): پیش‌فرض 👤 و زمردی. */
+    val avatarEmoji: String = "👤",
+    val avatarColor: String = "emerald",
     val dateLabel: String = "",
     val hidden: Boolean = false,
     /** مقدار خام `hesabno:theme`؛ پالت با [HomePalette.forTheme] انتخاب می‌شود (null = تیره). */

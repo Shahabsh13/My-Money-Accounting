@@ -116,7 +116,7 @@ private fun ProfileCard(state: MoreUiState, palette: MorePalette, onProfile: () 
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-            Avatar(state.avatarEmoji, state.avatarColor)
+            Avatar(state.avatarEmoji, state.avatarColor, state.themeRaw == "light")
             Column(Modifier.padding(start = 11.25.dp).weight(1f, fill = false)) {
                 WebText(state.name, 13.125f, palette.Name, FontWeight.Black, lineHeight = 18.75f, overflow = TextOverflow.Ellipsis)
                 WebText(
@@ -134,8 +134,8 @@ private fun ProfileCard(state: MoreUiState, palette: MorePalette, onProfile: () 
 }
 
 @Composable
-private fun Avatar(emoji: String, color: String) {
-    val colors = MorePalette.avatarGradient(color)
+private fun Avatar(emoji: String, color: String, light: Boolean) {
+    val colors = MorePalette.avatarGradient(color, light)
     Box(
         modifier = Modifier
             .size(45.dp)

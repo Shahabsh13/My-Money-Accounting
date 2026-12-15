@@ -73,13 +73,21 @@ class MorePalette(
         /** قاعدهٔ `pg`: فقط `"light"` روشن است. */
         fun forTheme(raw: String?): MorePalette = if (raw == "light") Light else Dark
 
-        /** گرادیان `bg-gradient-to-tr` آواتار (جدول `ee` در `jq`)؛ اندازه‌گیری‌شده در مرجع ۵g-1. */
-        fun avatarGradient(color: String): List<Color> = when (color) {
+        /**
+         * گرادیان `bg-gradient-to-tr` آواتار: جدول ۹ رنگی `mb`/`Jj` (اصلاح B10 بند ۸؛ کارت «بیشتر» WebView فقط ۶ رنگ دارد و
+         * teal/purple/stone را زمردی می‌کشد). رنگ‌ها oklch تیلویند به sRGB (مرجع‌های ۵g-1 و `docs/references/item8`). در تم روشن
+         * CSS 013 (`html[data-theme="light"] [class*="from-stone-"]`) گرادیان سنگی را حذف و زمینه را سفید می‌کند (تصمیم ۹ بند ۸):
+         * [light] = true برای «stone» دو رنگ سفید می‌دهد.
+         */
+        fun avatarGradient(color: String, light: Boolean = false): List<Color> = when (color) {
             "violet" -> listOf(Color(0xFF7F22FE), Color(0xFFAD46FF))
             "sky" -> listOf(Color(0xFF0084D1), Color(0xFF2B7FFF))
             "amber" -> listOf(Color(0xFFE17100), Color(0xFFF0B100))
             "rose" -> listOf(Color(0xFFEC003F), Color(0xFFF6339A))
             "indigo" -> listOf(Color(0xFF4F39F6), Color(0xFF00B8DB))
+            "teal" -> listOf(Color(0xFF009689), Color(0xFF00BC7D))
+            "purple" -> listOf(Color(0xFF9810FA), Color(0xFFE12AFB))
+            "stone" -> if (light) listOf(Color.White, Color.White) else listOf(Color(0xFF44403B), Color(0xFF1C1917))
             else -> listOf(Color(0xFF009966), Color(0xFF00BBA7))
         }
     }

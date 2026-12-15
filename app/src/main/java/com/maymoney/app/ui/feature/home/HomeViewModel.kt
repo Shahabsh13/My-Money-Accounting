@@ -15,6 +15,7 @@ import com.maymoney.app.domain.model.ReceivablesPayables
 import com.maymoney.app.domain.model.TodayTransactions
 import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.repository.UserProfileRepository
+import com.maymoney.app.domain.usecase.profile.ProfileAvatarColors
 import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryDonutUseCase
@@ -110,6 +111,9 @@ class HomeViewModel(
                     it.copy(
                         themeRaw = settings.themeRaw,
                         greetingName = HomeFormatter.greetingName(profile),
+                        // تصمیم ۸ بند ۸: آواتار سربرگ مثل `i9` (`avatarEmoji || "👤"`، جدول ۹ رنگی `Jj`؛ کلید ناشناخته ⇒ زمردی).
+                        avatarEmoji = profile?.avatarEmoji.orEmpty().ifEmpty { ProfileAvatarColors.DEFAULT_EMOJI },
+                        avatarColor = ProfileAvatarColors.of(profile?.avatarColor).id,
                         dateLabel = HomeFormatter.dateLabel(date),
                         hero = HomeFormatter.hero(loaded, settings, it.hidden),
                         cards = cardsUi(loaded, loadedCards, it.hidden),
