@@ -53,6 +53,9 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -63,6 +66,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import com.maymoney.app.ui.components.LocalWebTabularDigits
+import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.feature.addtransaction.PickerTabUi
@@ -85,7 +90,16 @@ fun AccountsScreen(
     onMenu: (Int) -> Unit,
     onCloseMenu: () -> Unit,
 ) {
-    CompositionLocalProvider(LocalAccountsPalette provides AccountsPalette.forTheme(state.themeRaw)) {
+    val density = LocalDensity.current
+    CompositionLocalProvider(
+        LocalAccountsPalette provides AccountsPalette.forTheme(state.themeRaw),
+        // راست‌به‌چپ مثل بقیهٔ صفحه‌ها (بی آن، با زبان دستگاه/آزمون انگلیسی، ردیف‌ها، زبانه‌ها و منو آینه می‌شدند؛ مرجع موبایل گذر میانی).
+        LocalLayoutDirection provides LayoutDirection.Rtl,
+        LocalDensity provides Density(density.density, fontScale = 1f),
+        // گذر میانی: سرفصل حساب‌ها با مرجع موبایل سنجیده شده است.
+        LocalWebTextMetrics provides true,
+        LocalWebTabularDigits provides true,
+    ) {
         AccountsContent(state, onBack, onTab, onSearch, onToggle, onMenu, onCloseMenu)
     }
 }
