@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
@@ -154,7 +155,8 @@ class ProfileScreenScreenshotTest {
     private fun scenario(name: String, scenario: String, dark: Boolean, vararg texts: String) {
         val f = fixture(scenario, dark)
         show(f)
-        texts.forEach { compose.onNodeWithText(it).assertExists() }
+        // عنوان سربرگ و نام کارت یک متن‌اند؛ هر متن دست‌کم یک‌بار.
+        texts.forEach { assertTrue(it, compose.onAllNodesWithText(it).fetchSemanticsNodes().isNotEmpty()) }
         capture("profile-$name-${suffix(dark)}")
         assertNoWrites(f)
     }
