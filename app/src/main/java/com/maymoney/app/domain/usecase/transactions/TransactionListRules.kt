@@ -124,6 +124,38 @@ object TransactionListRules {
         return EMOJI_RULES.firstOrNull { it.first.containsMatchIn(text) }?.second
     }
 
+    /**
+     * آیکون نهایی کارت در WebView (اسکریپت 129 `final-transaction-card-guard`، روی 104): برای هر سند غیروامی، نخستین نامزد
+     * (`category`، `title`، `destinationAccount`، `account`) که با نام سرفصلی غیر بانک/صندوق برابر است (یا یکی دیگری را با نام
+     * بلندتر از ۲ حرف در بر دارد) سرفصل طرف حساب است؛ آیکون `picture` آن، وگرنه 📉 برای پرداخت و 📈 برای هر نوع دیگر (دریافت،
+     * انتقال، اصلاحیه). این آیکون جای لوگوی بانک و نشانهٔ `Ee` را می‌گیرد (`.hesabno-counterparty-icon` در 235 فرزندان را پنهان
+     * می‌کند). اسناد وام/قسط (`isLoanTransaction`، `loanId`، `installmentId`) دست نمی‌خورند ⇒ null.
+     */
+    fun counterpartyIcon(transaction: Transaction, accounts: List<Account>): String? {
+        if (isLoanTransaction(transaction.extraJson)) return null
+        val clean = { v: String? -> v.orEmpty().replace(Regex("\\s+"), " ").trim() }
+        val nonBank = accounts.filter { it.group != "bank" && it.group != "cash" }
+        val candidates = listOf(transaction.category, transaction.title, transaction.destinationAccount, transaction.account)
+            .map(clean).filter { it.isNotEmpty() }
+        var match: Account? = null
+        for (candidate in candidates) {
+            match = nonBank.firstOrNull { clean(it.name) == candidate } ?: nonBank.firstOrNull {
+                val name = clean(it.name)
+                name.length > 2 && (candidate.contains(name) || name.contains(candidate))
+            }
+            if (match != null) break
+        }
+        val picture = match?.picture
+        return if (!picture.isNullOrEmpty()) picture else if (transaction.type == "expense") "📉" else "📈"
+    }
+
+    private val LOAN_TRUTHY = Regex("\"isLoanTransaction\"\\s*:\\s*(?!false\\b|null\\b|0[,}\\s]|\"\")")
+    private val LOAN_ID = Regex("\"(loanId|installmentId)\"\\s*:\\s*(?!null\\b)")
+
+    /** `isLoanTransaction` truthy یا `loanId`/`installmentId` غیر null در کلیدهای نگه‌داشتهٔ `extraJson`. */
+    internal fun isLoanTransaction(extraJson: String?): Boolean =
+        extraJson != null && (LOAN_TRUTHY.containsMatchIn(extraJson) || LOAN_ID.containsMatchIn(extraJson))
+
     /** برچسب وضعیت چک کارت (`oe` در کامپوننت). */
     fun checkStatusLabel(transaction: Transaction): String = when (transaction.check?.status) {
         "cleared" -> if (transaction.type == "income") "چک وصول‌شده" else "چک پاس‌شده"

@@ -45,7 +45,10 @@ class GetTransactionListUseCase(
         return positions.mapNotNull { byPosition[it] }.map { t ->
             val bank = BankCatalog.find(t.account) ?: BankCatalog.find(t.destinationAccount)
             val kind = TransactionListRules.kind(t)
+            // اسکریپت 129 آیکون همهٔ کارت‌های غیروامی را با شکلک طرف حساب (یا 📉/📈) جایگزین می‌کند؛ لوگو و نشانهٔ نوع فقط برای وام.
+            val counterparty = TransactionListRules.counterpartyIcon(t, accountList)
             val icon = when {
+                counterparty != null -> TransactionListIcon.Emoji(counterparty)
                 bank != null -> TransactionListIcon.Bank(
                     bank.shortName,
                     logoCache.getOrPut(bank.shortName) { logos.logo(bank.shortName) },

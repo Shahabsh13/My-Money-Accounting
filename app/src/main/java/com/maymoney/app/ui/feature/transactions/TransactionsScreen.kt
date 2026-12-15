@@ -59,6 +59,7 @@ import com.maymoney.app.domain.model.RecentKind
 import com.maymoney.app.domain.model.TransactionListFilter
 import com.maymoney.app.domain.model.TransactionListIcon
 import com.maymoney.app.ui.components.Lucide
+import com.maymoney.app.ui.components.LocalWebTabularDigits
 import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.components.WebText as WebMetrics
@@ -94,6 +95,7 @@ fun TransactionsScreen(
         LocalHomePalette provides HomePalette.forTheme(state.themeRaw),
         // گذر میانی: دفتر تراکنش‌ها با مرجع موبایل سنجیده شده است.
         LocalWebTextMetrics provides true,
+        LocalWebTabularDigits provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(TransactionsColors.Main)) {
             LazyColumn(
@@ -299,10 +301,11 @@ private fun DayHeader(row: TransactionListRowUi.Day) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
             LucideIcon(Lucide.Calendar, 13.dp, palette.DayIcon)
-            StyledText(digitStyled(row.label, SpanStyle(color = palette.DayDateDigits)), 13f, palette.DayDate, FontWeight.Bold, lineHeight = 17.3f)
+            // رقم‌های تاریخ `font-mono` (`tabular-nums`) دارند.
+            StyledText(digitStyled(row.label, SpanStyle(color = palette.DayDateDigits, fontFeatureSettings = "tnum")), 13f, palette.DayDate, FontWeight.Bold, lineHeight = 17.3f)
         }
         Box(Modifier.weight(1f).widthIn(min = 20.dp).height(1.dp).background(palette.DayRule))
-        WebText(row.balanceText, 12f, palette.DayBalance, palette.DayBalanceWeight, lineHeight = 18f)
+        WebText(row.balanceText, 12f, palette.DayBalance, palette.DayBalanceWeight, lineHeight = 18f, mono = true)
     }
 }
 
@@ -364,6 +367,8 @@ private fun TransactionCard(row: TransactionListRowUi.Item, onClick: () -> Unit)
                     kindColor(palette, row.kind),
                     FontWeight.Black,
                     lineHeight = 12f,
+                    // علامت، مبلغ و «ریال» هر سه `font-mono` (`tabular-nums`؛ مرجع موبایل: «۷۰،۰۰۰،۰۰۰» ۷۲٫۳px، بی tnum ۵۱٫۶px).
+                    mono = true,
                 )
                 if (row.fee) {
                     Box(
@@ -419,7 +424,8 @@ private fun IconBox(row: TransactionListRowUi.Item) {
                     if (bitmap != null) Image(bitmap, icon.shortName, Modifier.fillMaxSize().padding(1.875.dp), contentScale = ContentScale.Fit)
                 }
             }
-            is TransactionListIcon.Emoji -> Text(icon.text, style = TextStyle(fontSize = 14.sp, lineHeight = 14.sp, textAlign = TextAlign.Center))
+            // `.hesabno-counterparty-icon::after`: `font-size: var(--hesabno-counterparty-icon-size)` = 1rem (۱۵px)، `line-height: 1`.
+            is TransactionListIcon.Emoji -> Text(icon.text, style = TextStyle(fontSize = 15.sp, lineHeight = 15.sp, textAlign = TextAlign.Center))
             is TransactionListIcon.Kind -> LucideIcon(
                 when {
                     icon.compound -> Lucide.Layers
@@ -488,6 +494,7 @@ private fun StyledText(
     weight: FontWeight,
     lineHeight: Float,
     modifier: Modifier = Modifier,
+    mono: Boolean = false,
 ) {
     Text(
         text = text,
@@ -503,6 +510,7 @@ private fun StyledText(
             textDirection = TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             textMotion = WebMetrics.Motion,
+            fontFeatureSettings = if (mono || LocalWebTabularDigits.current) "tnum" else null,
         ),
     )
 }

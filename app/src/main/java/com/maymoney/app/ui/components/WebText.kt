@@ -73,6 +73,14 @@ object WebText {
  */
 val LocalWebTextMetrics = staticCompositionLocalOf { false }
 
+/**
+ * رقم‌های جدول‌وار WebView (`font-variant-numeric: tabular-nums` روی `.font-mono` و `.hesabno-unified-number-font`؛ ۲۳۵ و ۰۶۰).
+ * در صفحه‌هایی که مرجع موبایلشان نشان می‌دهد هر متن رقم‌دار جدول‌وار است (کاوش `fvn` گذر میانی: خانه، تراکنش‌ها، فرم ثبت)، صفحه این
+ * را `true` می‌دهد و ابزارهای متن مشترک `tnum` وزیرمتن را روشن می‌کنند (بی آن «۷۰،۰۰۰،۰۰۰» ۱۲px/۹۰۰ ۵۱٫۶px است، با آن ۷۲٫۳px).
+ * `font-feature-settings` در WebView همیشه `"calt","kern","liga"` با `!important` است؛ پس فقط `font-variant-numeric` اثر دارد.
+ */
+val LocalWebTabularDigits = staticCompositionLocalOf { false }
+
 /** [webLineBox] فقط وقتی [enabled]. */
 fun Modifier.webLineBox(fontSizeSp: Float, lineHeightSp: Float, enabled: Boolean): Modifier =
     if (enabled) webLineBox(fontSizeSp, lineHeightSp) else this

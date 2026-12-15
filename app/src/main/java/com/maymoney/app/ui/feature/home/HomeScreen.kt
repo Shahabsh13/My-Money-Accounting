@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.LocalWebTabularDigits
 import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.WebText as WebMetrics
 import com.maymoney.app.ui.components.webLineBox
@@ -89,6 +90,7 @@ fun HomeScreen(
         LocalHomePalette provides HomePalette.forTheme(state.themeRaw),
         // گذر میانی: خانه با مرجع موبایل سنجیده شده است.
         LocalWebTextMetrics provides true,
+        LocalWebTabularDigits provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(HomeColors.ShellBackground)) {
             Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
@@ -460,7 +462,7 @@ internal fun WebText(
             textDirection = if (ltr) TextDirection.Ltr else TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             textMotion = if (metrics) WebMetrics.Motion else null,
-            fontFeatureSettings = if (mono) "tnum" else null,
+            fontFeatureSettings = if (mono || LocalWebTabularDigits.current) "tnum" else null,
             letterSpacing = if (letterSpacingPx != 0f) letterSpacingPx.sp else TextUnit.Unspecified,
         ),
     )

@@ -39,23 +39,27 @@ class TransactionsScreenScreenshotTest {
 
     private fun item(
         position: Int, title: String, kind: RecentKind, amount: String, fee: Boolean = false, struck: Boolean = false,
-        reversal: String? = null, corrected: String? = null, check: String? = null,
-    ) = TransactionListRowUi.Item(position, title, struck, kind, amount, fee, false, reversal, corrected, check, TransactionListIcon.Kind(kind, false))
+        reversal: String? = null, corrected: String? = null, check: String? = null, emoji: String? = null,
+    ) = TransactionListRowUi.Item(
+        position, title, struck, kind, amount, fee, false, reversal, corrected, check,
+        emoji?.let { TransactionListIcon.Emoji(it) } ?: TransactionListIcon.Kind(kind, false),
+    )
 
+    // آیکون‌ها مثل اسکریپت 129 در مرجع موبایل (گذر میانی؛ `TransactionListRules.counterpartyIcon`).
     private val rows = listOf(
         TransactionListRowUi.Day("1405/09/17", "سه\u200cشنبه، ۱۷ آذر ۱۴۰۵", "۷۱٬۷۴۵٬۰۰۰ ریال"),
-        item(11, "هدیه", RecentKind.Income, "+ ۷۰،۰۰۰،۰۰۰ ریال"),
-        item(10, "نان", RecentKind.Expense, "− ۵۰،۰۰۰ ریال"),
-        item(7, "فروش", RecentKind.Income, "+ ۳،۰۰۰،۰۰۰ ریال"),
-        item(6, "قبض برق", RecentKind.Expense, "− ۱،۲۰۵،۰۰۰ ریال", fee = true),
+        item(11, "هدیه", RecentKind.Income, "+ ۷۰،۰۰۰،۰۰۰ ریال", emoji = "📈"),
+        item(10, "نان", RecentKind.Expense, "− ۵۰،۰۰۰ ریال", emoji = "📉"),
+        item(7, "فروش", RecentKind.Income, "+ ۳،۰۰۰،۰۰۰ ریال", emoji = "📈"),
+        item(6, "قبض برق", RecentKind.Expense, "− ۱،۲۰۵،۰۰۰ ریال", fee = true, emoji = "🍔"),
         TransactionListRowUi.Day("1405/09/16", "امروز، ۱۶ آذر ۱۴۰۵", "۰ ریال"),
-        item(4, "برگشت تاکسی", RecentKind.Reversal, "↺ ۱۲۰،۰۰۰ ریال", reversal = "عطف به #۴"),
-        item(3, "تاکسی", RecentKind.Expense, "− ۱۲۰،۰۰۰ ریال", struck = true, corrected = "۵"),
-        item(2, "ملی", RecentKind.Transfer, "⇄ ۲،۰۰۰،۰۰۰ ریال"),
+        item(4, "برگشت تاکسی", RecentKind.Reversal, "↺ ۱۲۰،۰۰۰ ریال", reversal = "عطف به #۴", emoji = "📈"),
+        item(3, "تاکسی", RecentKind.Expense, "− ۱۲۰،۰۰۰ ریال", struck = true, corrected = "۵", emoji = "📉"),
+        item(2, "ملی", RecentKind.Transfer, "⇄ ۲،۰۰۰،۰۰۰ ریال", emoji = "📈"),
         TransactionListRowUi.Day("1405/09/15", "دیروز، ۱۵ آذر ۱۴۰۵", "−۳۵۰٬۰۰۰ ریال"),
-        item(1, "ناهار", RecentKind.Expense, "− ۳۵۰،۰۰۰ ریال"),
+        item(1, "ناهار", RecentKind.Expense, "− ۳۵۰،۰۰۰ ریال", emoji = "🍔"),
         TransactionListRowUi.Day("1405/09/12", "پنجشنبه، ۱۲ آذر ۱۴۰۵", "−۳٬۰۰۰٬۰۰۰ ریال"),
-        item(9, "چک اجاره", RecentKind.Expense, "− ۳،۰۰۰،۰۰۰ ریال", check = "وضعیت چک: در جریان"),
+        item(9, "چک اجاره", RecentKind.Expense, "− ۳،۰۰۰،۰۰۰ ریال", check = "وضعیت چک: در جریان", emoji = "🍔"),
     )
 
     private val state = TransactionsUiState(countText = "۱۳ سند مالی ثبت‌شده در سیستم", reversalCount = "۱")

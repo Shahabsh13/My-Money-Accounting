@@ -174,4 +174,29 @@ class TransactionListWebViewReferenceTest {
         assertEquals(listOf(firstPage), repo.loaded)
         assertEquals(1, index.reversalCount)
     }
+
+    /**
+     * گذر میانی: آیکون کارت‌ها همان شکلک اسکریپت 129 در مرجع موبایل seed9 (`transactions-dark.png`): طرف حساب غیر بانک/صندوق با
+     * `picture` (خوراک 🍔)، وگرنه 📉 پرداخت و 📈 بقیه (دریافت، انتقال بانک به بانک، اصلاحیه)؛ لوگوی بانک دیگر نشان داده نمی‌شود.
+     */
+    @Test
+    fun cardIconsFollowScript129() {
+        val byTitle = transactions.associateBy { it.title }
+        val icon = { title: String -> com.maymoney.app.domain.usecase.transactions.TransactionListRules.counterpartyIcon(byTitle.getValue(title), accounts) }
+        assertEquals("📈", icon("هدیه"))
+        assertEquals("📉", icon("نان"))
+        assertEquals("📈", icon("فروش"))
+        assertEquals("🍔", icon("قبض برق"))
+        assertEquals("📈", icon("برگشت تاکسی"))
+        assertEquals("📉", icon("تاکسی"))
+        assertEquals("📈", icon("انتقال به ملی"))
+        assertEquals("🍔", icon("ناهار"))
+        // سند وام/قسط دست نمی‌خورد.
+        val loan = byTitle.getValue("نان").copy(extraJson = "{\"isLoanTransaction\":true}")
+        assertEquals(null, com.maymoney.app.domain.usecase.transactions.TransactionListRules.counterpartyIcon(loan, accounts))
+        val installment = byTitle.getValue("نان").copy(extraJson = "{\"installmentId\":7}")
+        assertEquals(null, com.maymoney.app.domain.usecase.transactions.TransactionListRules.counterpartyIcon(installment, accounts))
+        val plain = byTitle.getValue("نان").copy(extraJson = "{\"loanId\":null,\"isLoanTransaction\":false}")
+        assertEquals("📉", com.maymoney.app.domain.usecase.transactions.TransactionListRules.counterpartyIcon(plain, accounts))
+    }
 }

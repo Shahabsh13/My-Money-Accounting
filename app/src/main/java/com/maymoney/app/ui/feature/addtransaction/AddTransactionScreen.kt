@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maymoney.app.domain.JalaliDate
+import com.maymoney.app.ui.components.LocalWebTabularDigits
 import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.datepicker.JalaliDatePickerSheet
@@ -101,7 +102,7 @@ fun AddTransactionScreen(
     ) {
         Box(modifier = modifier.fillMaxSize().background(AddTransactionColors.Main)) {
           // گذر میانی: فرم ثبت و صفحه‌کلید مبلغ با مرجع موبایل سنجیده شده‌اند (انتخابگر حساب و تقویم جدا، صفحه‌به‌صفحه).
-          CompositionLocalProvider(LocalWebTextMetrics provides true) {
+          CompositionLocalProvider(LocalWebTextMetrics provides true, LocalWebTabularDigits provides true) {
             Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
                 Header(state, onClose)
                 Column(
@@ -139,7 +140,7 @@ fun AddTransactionScreen(
                 )
             }
             state.keypad?.let { keypad ->
-              CompositionLocalProvider(LocalWebTextMetrics provides true) {
+              CompositionLocalProvider(LocalWebTextMetrics provides true, LocalWebTabularDigits provides true) {
                 AmountKeypadPanel(
                     state = keypad,
                     palette = AmountKeypadPalette.forTheme(state.themeRaw),
@@ -175,6 +176,8 @@ private fun webStyle(size: Float, color: Color, weight: FontWeight = FontWeight.
     textDirection = TextDirection.Rtl,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
     textMotion = WebMetrics.Motion,
+    // فرم ثبت فقط با مرجع موبایل سنجیده می‌شود؛ هر متن رقم‌دار آن در WebView `tabular-nums` دارد.
+    fontFeatureSettings = "tnum",
 )
 
 private fun Modifier.panel(background: Color, border: Color, radius: Dp): Modifier {
