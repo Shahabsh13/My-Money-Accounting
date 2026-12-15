@@ -61,7 +61,7 @@ Re-capture: `PLAYWRIGHT_MODULE=/tmp/pw/node_modules/playwright node tools/refere
 | B9 | 109 totals use raw `amount` by `type`: compound documents by total, the reversal document of an expense counted as **income**, refund receipts as income, transfers ignored (their fee still added), every `feeAmount` added to expense, no refund-source lookup. Different numbers from every other report for the same documents. | See Q4 (recommend `TransactionSplitter` like the other reports). | `familyProjects`, 109 lines 31–41 |
 | B10 | The React family/projects report `sU` (and the unused `aq` memo) assign documents by `notes.includes(name)` / `title.includes(name)` and put the rest into «مشترک / کل خانواده» / «پروژه عمومی / جاری». Invisible today behind 109, but it is the rule the owner rejected. | Explicit field only (owner rule, GUIDE §7 item 9). | `sU` source; seed doc 103 «برای سارا» is not counted for سارا |
 | B11 | Every advanced report calls `Cs(t, accounts)` without the document list, so a refund receipt without `refundCategoryGroup` always reduces **expense**, even when its source document is income (seed doc 108 → doc 26 «فروش»). | Owner rule 2 (`refundSourceCategory`). | `Cs(…, s)` calls in `U9/V9/sU/sq` |
-| B12 | Drill-down `sq` matches documents more widely than the list row it came from: `category === name` **or** `destinationAccount === name` (expense) / `account === name` (income), case-insensitive, while the row uses `category || destinationAccount` / `category || account`, trim only; and it lists documents whose amount on the active side is 0 (`$e !== 0 \|\| pe !== 0`). A row and its drill-down can show different totals. | Drill-down uses exactly the row's membership rule (the same split as the list) and lists only non-zero amounts. **To be proven with a fixture in 9-1** (suspected from source; the reference data does not trigger it). | `sq` source (`F`, `H`) |
+| B12 ✅ proven in 9-1 (§7) | Drill-down `sq` matches documents more widely than the list row it came from: `category === name` **or** `destinationAccount === name` (expense) / `account === name` (income), case-insensitive, while the row uses `category || destinationAccount` / `category || account`, trim only; and it lists documents whose amount on the active side is 0 (`$e !== 0 \|\| pe !== 0`). A row and its drill-down can show different totals. | Drill-down uses exactly the row's membership rule (the same split as the list) and lists only non-zero amounts. **To be proven with a fixture in 9-1** (suspected from source; the reference data does not trigger it). | `sq` source (`F`, `H`) |
 
 Observed and kept (visual parity, not bugs): tooltip bubble anchored left/centre/right by thirds (122) and «۰» for an empty day; end-date
 tap in `ul` confirms immediately and swaps a reversed range; `ul` allows future dates; custom period has no previous/next bars; the
@@ -72,8 +72,8 @@ Native, as the mid pass decided for item 9).
 ### Discrepancies
 - D1: for آذر 1405 «خلاصه گزارش مالی → کل هزینه‌ها» shows 25 800 000 while «گزارش هزینه و درآمد» and the simple report show 25 825 000;
   the difference is exactly the month's bank fees (3 000 + 4 000 + 7 000 + 10 000 + 1 000). See Q6. (`summaryVsPnl`)
-- D2: GUIDE §7 item 9 attributes the text matching to «067 + 109»; 109 is actually field-only — the text matching lives only in 067
-  (`sU`, `aq`), which is never visible. GUIDE wording to be corrected when Q3 is answered.
+- D2: GUIDE §7 item 9 attributed the text matching to «067 + 109»; 109 is actually field-only — the text matching lives only in 067
+  (`sU`, `aq`), which is never visible. **Corrected in GUIDE on 2026-12-15 (decision 3).**
 
 ## 4. Slices (each: both CI jobs green on its final head; visual comparison against these references)
 The item is about 215 KB of minified WebView UI (six full reports + four simple-mode extras), so two slices are not enough.
@@ -116,7 +116,56 @@ buttons and every document-row tap that opens the edit form are visual-only (`on
 8. **Remembered mode:** *Recommend: Native reads `hesabno:reportsMode` (and 5h's `simpleReports_*`) to open the same mode as WebView,
    never writes it in phase A (switching is in memory); persistence in the Native DB comes with phase C.*
 
-## 6. Notes
+## 6. Owner decisions (2026-12-15 13:58 Tehran, 1405/09/24) — all 8 accepted exactly as recommended
+1. **Slicing:** 9-1 … 9-6 as in §4; each slice green on both CI jobs before the next.
+2. **Transaction details:** in phase A a document-row tap does nothing (logged as unwired, `onUnwired`); phase C connects it to the
+   Native form. The reachable detail 109 «جزئیات «X»» of family/projects is built in 9-6. No new read-only detail sheet.
+3. **Family & projects reference = the visible script-109 overlay** (look and flow, opens on «پروژه‌ها»), not the hidden React `sU`.
+   GUIDE §7 item 9 wording corrected (D2): the notes/title text matching lives only in 067 (`sU`, `aq` memo), never visible; 109 is
+   field-only.
+4. **Family & projects sums use the same rules as every other report** (`TransactionSplitter`: canceled checks via
+   `LedgerStep.isCanceledCheck`, refund source via `refundSourceCategory`, compound legs, reversals, transfer fee only as expense);
+   «N سند مرتبط» = documents carrying the field (B4, B9).
+5. **«این هفته» in advanced filters = Saturday of the current week → today**, crossing month/year boundaries (same as the simple
+   report's «هفتگی»). Implemented in 9-1: `AdvancedPeriodRules.thisWeek` (B7).
+6. **One expense rule everywhere, bank fees included** (D1): prove with a differential fixture at the start of 9-3, then align
+   «خلاصه گزارش مالی» to `TransactionSplitter`.
+7. **Invalid-amount badge** in item-9 document lists (drill-down, day lists, statement rows, 109 details): a small amber ⚠ before the
+   amount, content description «مبلغ نامعتبر»; totals count the document as 0. Domain flag in 9-1 (`ReportDrillDownRow.invalidAmount`),
+   badge drawn from 9-2.
+8. **Remembered mode:** Native reads `hesabno:reportsMode` (and 5h's `simpleReports_*`) and never writes them in phase A; switching
+   is in memory; persistence comes with phase C. Implemented in 9-1: `ReportsModeRules`, `GetReportsModeUseCase`.
+
+## 7. Slice 9-1 (domain + JVM tests) — what was built and found
+- Reference generator `docs/references/item9/reference.cjs` → `app/src/test/resources/reports/advanced-reports-reference.json`
+  (real WebView in mobile Chromium, clock 1405/09/19): 24 drill-down states (incl. the B12 fixture `seeds/reports-advanced.cjs →
+  b12Documents`, آبان 1405), 11 range-picker tap sequences, 28 daily bubbles (simple monthly/weekly/yearly expense+income and the
+  drill-down), menu rows + hidden search, 5 stored modes, and the period filters of `tU`/`sU`/`tq`/`mS` evaluated from the exact
+  source slices of 067 with the real core helpers (`te`, `St`, `us`, `f9`, `rn`) for 6 «today»s × 8 kinds.
+- **B12 proven** (all six sub-cases differ from their row in WebView; Native drill-down total = row total):
+  income «ملت» 45 600 000 vs row 1 000 000 (any document whose `account` is «ملت», incl. the bank leg of a compound expense and an
+  expense listed with «۰»); «پارکینگ» 800 000 vs 300 000 (another category with the same `destinationAccount`); «سایر هزینه‌ها» empty
+  vs 200 000; «کارمزد بانکی» 14 000 vs 9 000 and «هزینه کارمزد و بهره» 14 000 vs 5 000 (both fee names match every fee); «خوراک»
+  1 250 000 vs 650 000 (a compound document whose category gets the whole principal).
+- **New WebView bugs (fixed in Native only):**
+  - **B13** «ریز سرفصل» keeps the caption of the period it opened with («هزینه آذر ۱۴۰۵») after «دوره قبل/بعد», the period sheet or
+    a custom range, while the label, total and list change (a DOM layer replaced React's text node). Native: caption = side + current
+    period label.
+  - **B14** a stored `hesabno:reportsMode` other than `simple`/`advanced` (e.g. `foo`) opens the advanced menu with **neither**
+    «ساده» nor «پیشرفته» highlighted. Native: only `advanced` opens advanced; anything else opens simple (the WebView default).
+- **Observed and kept:** the advanced menu's «جستجو» box is always hidden by style 070
+  (`main:has(.hesabno-report-mode-tabs > button:nth-child(2).bg-amber-400) .relative:has(input[placeholder*="جستجو"])`), so Native
+  draws no search box (the hidden filter is documented as `AdvancedReportMenuRules.webViewSearch`); the drill-down's own
+  «میانگین» = round(sum of columns / number of positive columns) (different from the simple report's divisor); a negative drill-down
+  day shows «۰» in the bubble; `mS` «۳ ماه اخیر» = start of the quarter → today; `mS` has no «week» chip (its unreachable `week` is
+  today only; Native gives the B7 week).
+- **Correction to B11:** the advanced reports do call `Cs` without the document list, but the core lookup (`Cs(t, s, all)`, and Native
+  `REFUND_SOURCE_CATEGORY`) only searches **expense** originals. Seed doc 108 (original 26 is income) is therefore treated the same
+  way by WebView and Native (the refund reduces expense). The difference only appears when the original expense document has an
+  income-group category (proved in `ReportDrillDownRulesTest.ownerDecision2RefundOfAnIncomeCategoryExpense`). Owner rule 2 is
+  applied unchanged.
+
+## 8. Notes
 - Playwright in `/tmp/pw` (outside the repo); `npx --prefix /tmp/pw playwright install --with-deps chromium`.
 - Native architecture follows GUIDE §4: `domain/model/*Report*`, `domain/usecase/reports/advanced/*`, `data/repository/*RepositoryImpl`,
   `ui/feature/reports/advanced/*`; aggregate reads in SQL where possible (ledger use cases already exist), never the whole table.
