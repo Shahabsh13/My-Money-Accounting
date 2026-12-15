@@ -56,9 +56,6 @@ import com.maymoney.app.domain.model.ChequeCard
 import com.maymoney.app.domain.model.ChequeStatusFilter
 import com.maymoney.app.domain.model.ChequeStatusKey
 import com.maymoney.app.domain.model.ChequeTypeFilter
-import com.maymoney.app.ui.components.LocalWebTextMetrics
-import com.maymoney.app.ui.components.WebText as WebMetrics
-import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.feature.home.WebText
@@ -85,9 +82,6 @@ fun ChequesScreen(
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
-        // گذر میانی: چک‌ها با مرجع موبایل سنجیده شده است. رقم‌ها فقط در `font-mono` جدول‌وارند (شناسهٔ صیاد، شمار چیپ، مبلغ‌های
-        // یادداشت تسویه)؛ تاریخ سررسید و جعبه‌های ::before/::after چنین نیستند (کاوش fvn)، پس LocalWebTabularDigits روشن نمی‌شود.
-        LocalWebTextMetrics provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(p.Page)) {
             Column(
@@ -129,11 +123,10 @@ private fun WrapText(
     lineHeight: Float,
     modifier: Modifier = Modifier,
     align: TextAlign = TextAlign.Start,
-    mono: Boolean = false,
 ) {
     Text(
         text = text,
-        modifier = modifier.webLineBox(sizePx, lineHeight),
+        modifier = modifier,
         style = TextStyle(
             fontFamily = Vazirmatn,
             fontWeight = weight,
@@ -143,8 +136,6 @@ private fun WrapText(
             textAlign = align,
             textDirection = TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-            textMotion = WebMetrics.Motion,
-            fontFeatureSettings = if (mono) "tnum" else null,
         ),
     )
 }
@@ -238,7 +229,7 @@ private fun StatusChips(state: ChequesUiState, p: ChequesPalette, onStatus: (Che
                     .padding(horizontal = 12.25.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                WebText(label, 11f, if (on) colors.second else p.ChipText, FontWeight.Bold, lineHeight = 16.5f, mono = label.any { it.isDigit() })
+                WebText(label, 11f, if (on) colors.second else p.ChipText, FontWeight.Bold, lineHeight = 16.5f)
             }
         }
     }
@@ -261,7 +252,7 @@ private fun SearchField(query: String, p: ChequesPalette, onQuery: (String) -> U
             modifier = Modifier.fillMaxWidth().padding(start = 37.5.dp, end = 11.25.dp),
             decorationBox = { inner ->
                 Box(contentAlignment = Alignment.CenterStart) {
-                    if (query.isEmpty()) Text("جستجو", Modifier.webLineBox(12f, 16f), style = style.copy(color = p.Placeholder, textMotion = WebMetrics.Motion))
+                    if (query.isEmpty()) Text("جستجو", style = style.copy(color = p.Placeholder))
                     inner()
                 }
             },
@@ -353,8 +344,8 @@ private fun TopRow(card: ChequeCard, p: ChequesPalette) {
             WebText(card.title, 11.25f, p.CardTitle, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
             card.sayadiText?.let {
                 Spacer(Modifier.height(1.875.dp))
-                if (chip != null) WebText(it, 7f, p.Sayadi, lineHeight = 10.5f, overflow = TextOverflow.Clip, mono = true)
-                else WebText(it, 10f, p.Sayadi, lineHeight = 15f, overflow = TextOverflow.Clip, mono = true)
+                if (chip != null) WebText(it, 7f, p.Sayadi, lineHeight = 10.5f, overflow = TextOverflow.Clip)
+                else WebText(it, 10f, p.Sayadi, lineHeight = 15f, overflow = TextOverflow.Clip)
             }
         }
         if (chip != null) {
@@ -458,7 +449,7 @@ private fun ResolutionNote(text: String, button: Boolean, p: ChequesPalette, onB
         modifier = Modifier.fillMaxWidth().clip(shape).background(p.ResolutionBg).border(1.dp, p.ResolutionBorder, shape)
             .padding(horizontal = 10.375.dp, vertical = 6.625.dp),
     ) {
-        WrapText(text, 10f, p.ResolutionText, FontWeight.Bold, 15f, mono = true)
+        WrapText(text, 10f, p.ResolutionText, FontWeight.Bold, 15f)
         if (button) {
             Spacer(Modifier.height(3.75.dp))
             val buttonShape = RoundedCornerShape(5.625.dp)

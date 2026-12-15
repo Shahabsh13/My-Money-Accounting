@@ -59,10 +59,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maymoney.app.domain.model.BankSmsCard
 import com.maymoney.app.domain.model.BankSmsFilter
-import com.maymoney.app.ui.components.LocalWebTabularDigits
-import com.maymoney.app.ui.components.LocalWebTextMetrics
-import com.maymoney.app.ui.components.WebText as WebMetrics
-import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.feature.home.WebText
@@ -88,9 +84,6 @@ fun PayambankScreen(
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
-        // گذر میانی: پیامبانک با مرجع موبایل سنجیده شده است؛ همهٔ متن‌های رقم‌دار WebView tabular-nums دارند (کاوش fvn).
-        LocalWebTextMetrics provides true,
-        LocalWebTabularDigits provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(p.Page)) {
             Column(
@@ -209,13 +202,12 @@ private fun androidx.compose.foundation.layout.RowScope.Tab(
         Spacer(Modifier.width(5.625.dp))
         Text(
             text = lines,
-            modifier = Modifier.widthIn(max = textWidth).clearAndSetSemantics { text = AnnotatedString(label) }.webLineBox(11.25f, 15f),
+            modifier = Modifier.widthIn(max = textWidth).clearAndSetSemantics { text = AnnotatedString(label) },
             maxLines = 2,
             style = TextStyle(
                 fontFamily = Vazirmatn, fontWeight = FontWeight.Bold, fontSize = 11.25.sp, lineHeight = 15.sp, color = fg,
                 textAlign = TextAlign.Center, textDirection = TextDirection.Rtl,
                 lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-                textMotion = WebMetrics.Motion,
             ),
         )
         if (badge != null) {
@@ -289,7 +281,7 @@ private fun SearchField(query: String, p: PayambankPalette, onQuery: (String) ->
             modifier = Modifier.fillMaxWidth().padding(start = 33.75.dp, end = 11.25.dp),
             decorationBox = { inner ->
                 Box(contentAlignment = Alignment.CenterStart) {
-                    if (query.isEmpty()) Text("جستجو", Modifier.webLineBox(style.fontSize.value, style.lineHeight.value), style = style.copy(color = p.Placeholder, textMotion = WebMetrics.Motion))
+                    if (query.isEmpty()) Text("جستجو", style = style.copy(color = p.Placeholder))
                     inner()
                 }
             },
@@ -325,15 +317,15 @@ private fun SmsCard(card: BankSmsCard, currency: String, p: PayambankPalette, on
             Row(Modifier.height(22.5.dp)) {
                 Text(
                     text = card.amountText,
-                    modifier = Modifier.alignByBaseline().webLineBox(15f, 22.5f),
+                    modifier = Modifier.alignByBaseline(),
                     maxLines = 1,
                     style = numberStyle(15f, 22.5f, tone.amount, FontWeight.Black).copy(letterSpacing = (-0.375).sp),
                 )
                 Spacer(Modifier.width(3.75.dp))
-                Text(currency, Modifier.alignByBaseline().webLineBox(10f, 15f), maxLines = 1, style = numberStyle(10f, 15f, p.Muted, FontWeight.Normal))
+                Text(currency, Modifier.alignByBaseline(), maxLines = 1, style = numberStyle(10f, 15f, p.Muted, FontWeight.Normal))
                 val balance = card.balanceText
                 if (balance != null) {
-                    Text(balance, Modifier.alignByBaseline().webLineBox(10f, 15f), maxLines = 1, style = numberStyle(10f, 15f, p.Muted, FontWeight.Normal))
+                    Text(balance, Modifier.alignByBaseline(), maxLines = 1, style = numberStyle(10f, 15f, p.Muted, FontWeight.Normal))
                 }
             }
         }
@@ -421,9 +413,6 @@ private fun numberStyle(size: Float, lineHeight: Float, color: Color, weight: Fo
     fontFamily = Vazirmatn, fontWeight = weight, fontSize = size.sp, lineHeight = lineHeight.sp, color = color,
     textDirection = TextDirection.Rtl,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-    // `font-mono` (۲۳۵): رقم‌های جدول‌وار؛ advanceهای خطی WebView.
-    fontFeatureSettings = "tnum",
-    textMotion = WebMetrics.Motion,
 )
 
 /**
@@ -499,7 +488,6 @@ private fun EmptyBox(p: PayambankPalette, onUnwired: (PayambankUnwiredAction) ->
                 fontFamily = Vazirmatn, fontSize = 11.25.sp, lineHeight = 18.28.sp, color = p.EmptyBody, textAlign = TextAlign.Center,
                 textDirection = TextDirection.Rtl,
                 lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-                textMotion = WebMetrics.Motion,
             ),
         )
         Row(
