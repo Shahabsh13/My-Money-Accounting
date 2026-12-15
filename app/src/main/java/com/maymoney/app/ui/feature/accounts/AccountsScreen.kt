@@ -40,6 +40,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -145,6 +148,19 @@ private fun AccountsContent(
             item(key = "add") { AddButton("افزودن حساب جدید به «${state.groupLabel}» +") }
         }
     }
+}
+
+/**
+ * `opacity-40` حساب غیرفعال: شفافیت گروهی (کارت و محتوا با هم، مثل CSS) ولی بدون بریدن به اندازهٔ کارت. `Modifier.alpha` لایهٔ
+ * جدا به اندازهٔ کارت می‌سازد و منوی ⋮ بازِ همان ردیف (که بیرون کارت، روی ردیف‌های بعدی رسم می‌شود) بریده و ناپدید می‌شد (گذر
+ * میانی، «میوه و سبزیجات»)؛ در WebView منو با همان شفافیت ۴۰٪ روی ردیف‌های بعدی دیده می‌شود.
+ */
+private fun Modifier.dimmed(dimmed: Boolean): Modifier = if (!dimmed) this else this.drawWithContent {
+    val paint = Paint().apply { alpha = 0.4f }
+    val canvas = drawContext.canvas
+    canvas.saveLayer(Rect(-size.width, -size.height * 4f, size.width * 2f, size.height * 8f), paint)
+    drawContent()
+    canvas.restore()
 }
 
 /** لمس بدون موج (مثل دکمه‌های WebView که فقط رنگ hover دارند). */
@@ -320,7 +336,8 @@ private fun PictureBox(item: AccountRowUi) {
 private fun NameLines(item: AccountRowUi, nameColor: Color, modifier: Modifier) {
     Column(modifier) {
         WebText(item.name, 11.25f, nameColor, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
-        item.detail?.let { WebText(it, 10f, AccountsColors.Muted, lineHeight = 15f, ltr = false, modifier = Modifier.padding(top = 4.dp)) }
+        // `text-[10px] font-mono mt-0.5`: فاصلهٔ ۱٫۸۷۵ و رقم جدول‌وار (مرجع موبایل گذر میانی؛ ۴dp بود).
+        item.detail?.let { WebText(it, 10f, AccountsColors.Muted, lineHeight = 15f, ltr = false, modifier = Modifier.padding(top = 1.875.dp), mono = true) }
         item.description?.let {
             WebText(it, 10f, AccountsColors.Description, lineHeight = 15f, modifier = Modifier.padding(top = 1.875.dp), overflow = TextOverflow.Ellipsis)
         }
@@ -418,7 +435,7 @@ private fun FlatCard(item: AccountRowUi, menuOpen: Boolean, onMenu: (Int) -> Uni
     Row(
         modifier
             .fillMaxWidth()
-            .alpha(if (item.dimmed) 0.4f else 1f)
+            .dimmed(item.dimmed)
             .background(AccountsColors.Card, shape)
             .border(1.dp, AccountsColors.CardBorder, shape)
             .padding(12.25.dp),
@@ -452,7 +469,7 @@ private fun ParentCard(
     Column(
         modifier
             .fillMaxWidth()
-            .alpha(if (item.dimmed) 0.4f else 1f)
+            .dimmed(item.dimmed)
             .background(AccountsColors.Card, shape)
             .border(1.dp, AccountsColors.CardBorder, shape)
             .padding(1.dp),
@@ -469,7 +486,8 @@ private fun ParentCard(
                 )
             }
             PictureBox(item)
-            NameLines(item, AccountsColors.Name, Modifier.weight(1f))
+            // نام سرگروه در `<button class="grow">` هم‌قد تصویر است و متن از بالای آن شروع می‌شود (نه وسط).
+            NameLines(item, AccountsColors.Name, Modifier.weight(1f).align(Alignment.Top))
             if (item.system) {
                 SystemChip()
             } else {
@@ -497,7 +515,7 @@ private fun ChildRow(item: AccountRowUi, menuOpen: Boolean, last: Boolean, onMen
     Row(
         modifier
             .fillMaxWidth()
-            .alpha(if (item.dimmed) 0.4f else 1f)
+            .dimmed(item.dimmed)
             .background(AccountsColors.ChildRow, RoundedCornerShape(11.25.dp))
             .padding(horizontal = 11.25.dp, vertical = 7.5.dp),
         verticalAlignment = Alignment.CenterVertically,
