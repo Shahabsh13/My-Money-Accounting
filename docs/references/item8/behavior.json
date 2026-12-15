@@ -1,0 +1,321 @@
+{
+ "saveUnchanged": {
+  "stored": {
+   "fullName": "علی حسینی",
+   "firstName": "علی",
+   "lastName": "حسینی",
+   "mobile": "۰۹۱۲۰۰۰۱۱۲۲",
+   "email": "ali.test@example.com",
+   "accountType": "personal",
+   "businessName": "",
+   "nationalId": "",
+   "businessPhone": "",
+   "jobTitle": "",
+   "avatarColor": "violet",
+   "avatarEmoji": "💼",
+   "joinDate": "1404/03/15",
+   "userCode": "HN-84920",
+   "plan": "free",
+   "subscriptionTitle": "",
+   "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+   "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+   "subscriptionDaysLeft": 215,
+   "subscriptionOrderCode": "",
+   "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+   "syncStatus": "local",
+   "lastBackupDate": "امروز",
+   "__invalidFirstName": false
+  },
+  "toast": "مشخصات حساب کاربری و آواتار با موفقیت ذخیره شد ✨",
+  "pageAfter": "بیشتر و امکانات"
+ },
+ "twoWordFirstName": {
+  "firstSave": {
+   "fullName": "علی رضا",
+   "firstName": "علی رضا",
+   "lastName": "رضا",
+   "mobile": "۰۹۱۲۰۰۰۱۱۲۲",
+   "email": "ali.test@example.com",
+   "accountType": "personal",
+   "businessName": "",
+   "nationalId": "",
+   "businessPhone": "",
+   "jobTitle": "",
+   "avatarColor": "violet",
+   "avatarEmoji": "💼",
+   "joinDate": "1404/03/15",
+   "userCode": "HN-84920",
+   "plan": "free",
+   "subscriptionTitle": "",
+   "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+   "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+   "subscriptionDaysLeft": 215,
+   "subscriptionOrderCode": "",
+   "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+   "syncStatus": "local",
+   "lastBackupDate": "امروز",
+   "__invalidFirstName": false
+  },
+  "reopenedFields": {
+   "مثلاً علی": "علی رضا",
+   "مثلاً حسینی": "رضا",
+   "۰۹۱۲۳۴۵۶۷۸۹": "۰۹۱۲۰۰۰۱۱۲۲",
+   "name@example.com": "ali.test@example.com",
+   "": "۰"
+  },
+  "secondSave": {
+   "fullName": "علی رضا رضا",
+   "firstName": "علی رضا",
+   "lastName": "رضا",
+   "mobile": "۰۹۱۲۰۰۰۱۱۲۲",
+   "email": "ali.test@example.com",
+   "accountType": "personal",
+   "businessName": "",
+   "nationalId": "",
+   "businessPhone": "",
+   "jobTitle": "",
+   "avatarColor": "violet",
+   "avatarEmoji": "💼",
+   "joinDate": "1404/03/15",
+   "userCode": "HN-84920",
+   "plan": "free",
+   "subscriptionTitle": "",
+   "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+   "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+   "subscriptionDaysLeft": 215,
+   "subscriptionOrderCode": "",
+   "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+   "syncStatus": "local",
+   "lastBackupDate": "امروز",
+   "__invalidFirstName": false
+  }
+ },
+ "legacyTypeFirstName": {
+  "fieldsOnOpen": {
+   "مثلاً علی": "",
+   "مثلاً حسینی": "",
+   "۰۹۱۲۳۴۵۶۷۸۹": "09120002233",
+   "name@example.com": "",
+   "": "۰"
+  },
+  "headerOnOpen": "رضا محمدی نژاد",
+  "stored": {
+   "fullName": "رضا",
+   "firstName": "رضا",
+   "lastName": "",
+   "mobile": "09120002233",
+   "email": "",
+   "accountType": "personal",
+   "businessName": "",
+   "nationalId": "",
+   "businessPhone": "",
+   "jobTitle": "",
+   "avatarColor": "emerald",
+   "avatarEmoji": "👤",
+   "joinDate": "1405/09/22",
+   "userCode": "HN-84920",
+   "plan": "free",
+   "subscriptionTitle": "",
+   "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+   "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+   "subscriptionDaysLeft": 215,
+   "subscriptionOrderCode": "",
+   "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+   "syncStatus": "local",
+   "lastBackupDate": "امروز",
+   "__invalidFirstName": false
+  }
+ },
+ "legacySaveWithoutTyping": {
+  "toast": "⚠️ لطفاً نام خود را وارد کنید",
+  "stored": {
+   "fullName": "رضا محمدی نژاد",
+   "firstName": "",
+   "lastName": "",
+   "mobile": "09120002233",
+   "email": "",
+   "accountType": "personal",
+   "businessName": "",
+   "nationalId": "",
+   "businessPhone": "",
+   "jobTitle": "",
+   "avatarColor": "emerald",
+   "avatarEmoji": "👤",
+   "joinDate": "1405/09/22",
+   "userCode": "HN-84920",
+   "plan": "free",
+   "subscriptionTitle": "",
+   "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+   "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+   "subscriptionDaysLeft": 215,
+   "subscriptionOrderCode": "",
+   "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+   "syncStatus": "local",
+   "lastBackupDate": "امروز"
+  }
+ },
+ "spacesAndNoValidation": {
+  "stored": {
+   "fullName": "علی    حسینی",
+   "firstName": "  علی  ",
+   "lastName": " حسینی ",
+   "mobile": "abc-12",
+   "email": "not-an-email",
+   "accountType": "personal",
+   "businessName": "",
+   "nationalId": "",
+   "businessPhone": "",
+   "jobTitle": "",
+   "avatarColor": "violet",
+   "avatarEmoji": "💼",
+   "joinDate": "1404/03/15",
+   "userCode": "HN-84920",
+   "plan": "free",
+   "subscriptionTitle": "",
+   "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+   "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+   "subscriptionDaysLeft": 215,
+   "subscriptionOrderCode": "",
+   "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+   "syncStatus": "local",
+   "lastBackupDate": "امروز",
+   "__invalidFirstName": false
+  },
+  "toast": "مشخصات حساب کاربری و آواتار با موفقیت ذخیره شد ✨"
+ },
+ "onlySpacesFirstName": {
+  "toast": "⚠️ لطفاً نام خود را وارد کنید",
+  "stored": {
+   "fullName": "علی حسینی",
+   "firstName": "علی",
+   "lastName": "حسینی",
+   "mobile": "۰۹۱۲۰۰۰۱۱۲۲",
+   "email": "ali.test@example.com",
+   "accountType": "personal",
+   "avatarColor": "violet",
+   "avatarEmoji": "💼",
+   "joinDate": "1404/03/15",
+   "userCode": "HN-84920"
+  },
+  "invalidAttr": "true"
+ },
+ "copyCode": {
+  "toast": "کد کاربری در کلیپ‌بورد کپی شد",
+  "icon": "lucide lucide-check text-emerald-400",
+  "clipboardPermission": "denied in headless (writeText rejects asynchronously)",
+  "errors": [
+   "Failed to execute 'writeText' on 'Clipboard': Write permission denied."
+  ]
+ },
+ "backWithoutSave": {
+  "stored": {
+   "fullName": "علی حسینی",
+   "firstName": "علی",
+   "lastName": "حسینی",
+   "mobile": "۰۹۱۲۰۰۰۱۱۲۲",
+   "email": "ali.test@example.com",
+   "accountType": "personal",
+   "avatarColor": "violet",
+   "avatarEmoji": "💼",
+   "joinDate": "1404/03/15",
+   "userCode": "HN-84920"
+  },
+  "pageAfter": "بیشتر و امکانات"
+ },
+ "avatarTealSaved": {
+  "stored": {
+   "fullName": "علی حسینی",
+   "firstName": "علی",
+   "lastName": "حسینی",
+   "mobile": "۰۹۱۲۰۰۰۱۱۲۲",
+   "email": "ali.test@example.com",
+   "accountType": "personal",
+   "businessName": "",
+   "nationalId": "",
+   "businessPhone": "",
+   "jobTitle": "",
+   "avatarColor": "teal",
+   "avatarEmoji": "🦉",
+   "joinDate": "1404/03/15",
+   "userCode": "HN-84920",
+   "plan": "free",
+   "subscriptionTitle": "",
+   "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+   "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+   "subscriptionDaysLeft": 215,
+   "subscriptionOrderCode": "",
+   "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+   "syncStatus": "local",
+   "lastBackupDate": "امروز",
+   "__invalidFirstName": false
+  },
+  "moreCard": {
+   "text": "🦉\nعلی حسینی\n\nهمراه: ۰۹۱۲۰۰۰۱۱۲۲\n\nویرایش",
+   "avatarClass": "w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-black text-xl shadow-md shadow-emerald-950/40 shrink-0 group-hover:scale-105 transition-transform"
+  },
+  "homeHeaderAvatarClass": "w-10 h-10 rounded-2xl bg-gradient-to-tr from-teal-600 to-emerald-500 text-white flex items-center justify-center font-bold text-lg shadow-md shadow-emerald-950/40"
+ },
+ "fromHomeBack": {
+  "profileTitle": "علی حسینی",
+  "afterBack": true,
+  "h1": null
+ },
+ "nullsOpen": {
+  "header": "null null",
+  "fields": {
+   "مثلاً علی": "",
+   "مثلاً حسینی": "",
+   "۰۹۱۲۳۴۵۶۷۸۹": "",
+   "name@example.com": "",
+   "": "۰"
+  },
+  "stored": {
+   "fullName": null,
+   "firstName": null,
+   "lastName": null,
+   "mobile": null,
+   "email": null,
+   "avatarColor": "constructor",
+   "avatarEmoji": "",
+   "joinDate": "1404/12/29",
+   "userCode": null
+  }
+ },
+ "emptyOpenNoWrite": {
+  "stored": null,
+  "fields": {
+   "مثلاً علی": "",
+   "مثلاً حسینی": "",
+   "۰۹۱۲۳۴۵۶۷۸۹": "",
+   "name@example.com": "",
+   "": "۰"
+  }
+ },
+ "legacyJoinDateRewriteOnLoad": {
+  "storedRightAfterLoad": {
+   "fullName": "رضا محمدی نژاد",
+   "firstName": "",
+   "lastName": "",
+   "mobile": "09120002233",
+   "email": "",
+   "accountType": "personal",
+   "businessName": "",
+   "nationalId": "",
+   "businessPhone": "",
+   "jobTitle": "",
+   "avatarColor": "emerald",
+   "avatarEmoji": "👤",
+   "joinDate": "1405/09/22",
+   "userCode": "HN-84920",
+   "plan": "free",
+   "subscriptionTitle": "",
+   "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+   "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+   "subscriptionDaysLeft": 215,
+   "subscriptionOrderCode": "",
+   "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+   "syncStatus": "local",
+   "lastBackupDate": "امروز"
+  }
+ }
+}
