@@ -186,7 +186,8 @@ class HomeScreenScreenshotTest {
         assertTrue(actions.takeLast(3) == listOf(HomeAction.ShortcutSettings, HomeAction.Recurring, HomeAction.Recurring))
         compose.onNodeWithText("۱ وام فعال").assertExists()
         // نشان پیچیده‌شده زیر عنوان فشرده جعبهٔ سطر ۱۰px/۱۵ خود را دارد (WebView آن را با اسکریپت 240 تا ۷px کوچک می‌کند؛ فقط سند).
-        val badgeHeight = compose.onNodeWithText("۱ وام فعال").fetchSemanticsNode().size.height / compose.activity.resources.displayMetrics.density
+        // درخت ادغام‌نشده: سربرگ کارت وام‌ها قابل لمس است و در درخت ادغام‌شده گرهٔ سربرگ (نه خود نشان) برمی‌گردد.
+        val badgeHeight = compose.onNodeWithText("۱ وام فعال", useUnmergedTree = true).fetchSemanticsNode().size.height / compose.activity.resources.displayMetrics.density
         assertTrue("badge line box $badgeHeight", kotlin.math.abs(badgeHeight - 15f) <= 0.75f)
         compose.onNodeWithText("مشاهده وام‌ها").performSemanticsAction(SemanticsActions.OnClick)
         assertTrue(opened == HomeAction.Loans)
