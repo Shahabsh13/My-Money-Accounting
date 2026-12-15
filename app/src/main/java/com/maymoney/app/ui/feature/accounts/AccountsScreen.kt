@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -332,6 +333,13 @@ private fun PictureBox(item: AccountRowUi) {
     }
 }
 
+/**
+ * در کارت‌های سطح اول (سرگروه و حساب تخت) بلوک نام با خط جزئیات در WebView هم‌قد تصویر (۳۷٫۵) است و متن از بالای آن شروع
+ * می‌شود؛ بی خط جزئیات، نام وسط کارت است (مرجع موبایل گذر میانی: «اغذیه»، «خودرو» در برابر «ویلا و باغ»).
+ */
+private fun Modifier.cardNameBlock(item: AccountRowUi): Modifier =
+    if (item.detail != null) this.heightIn(min = 37.5.dp) else this
+
 @Composable
 private fun NameLines(item: AccountRowUi, nameColor: Color, modifier: Modifier) {
     Column(modifier) {
@@ -443,7 +451,7 @@ private fun FlatCard(item: AccountRowUi, menuOpen: Boolean, onMenu: (Int) -> Uni
         horizontalArrangement = Arrangement.spacedBy(11.25.dp),
     ) {
         PictureBox(item)
-        NameLines(item, AccountsColors.Name, Modifier.weight(1f))
+        NameLines(item, AccountsColors.Name, Modifier.weight(1f).cardNameBlock(item))
         if (item.system) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
                 PinButton(item, 15.dp)
@@ -486,8 +494,7 @@ private fun ParentCard(
                 )
             }
             PictureBox(item)
-            // نام سرگروه در `<button class="grow">` هم‌قد تصویر است و متن از بالای آن شروع می‌شود (نه وسط).
-            NameLines(item, AccountsColors.Name, Modifier.weight(1f).align(Alignment.Top))
+            NameLines(item, AccountsColors.Name, Modifier.weight(1f).cardNameBlock(item))
             if (item.system) {
                 SystemChip()
             } else {
@@ -502,8 +509,8 @@ private fun ParentCard(
                         val last = index == parent.children.lastIndex
                         ChildRow(child, menuKey == child.key, last, onMenu, onCloseMenu, Modifier.zIndex(if (menuKey == child.key) 1f else 0f))
                     }
-                    Spacer(Modifier.height(1.875.dp))
-                    AddChildButton(item.name)
+                    // `mt-0.5` دکمه: فاصله از ردیف آخر ۳٫۷۵ + ۱٫۸۷۵ (Spacer جدا در spacedBy دو بار ۳٫۷۵ می‌گرفت و ۳٫۷۵dp پایین‌تر بود).
+                    AddChildButton(item.name, Modifier.padding(top = 1.875.dp))
                 }
             }
         }
@@ -539,10 +546,10 @@ private fun ChildRow(item: AccountRowUi, menuOpen: Boolean, last: Boolean, onMen
 }
 
 @Composable
-private fun AddChildButton(parentName: String) {
+private fun AddChildButton(parentName: String, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(11.25.dp)
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .height(38.8.dp)
             .background(AccountsColors.AddChildBg, shape)
