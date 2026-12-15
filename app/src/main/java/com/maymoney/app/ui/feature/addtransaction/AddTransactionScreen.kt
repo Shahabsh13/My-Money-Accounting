@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
@@ -451,6 +452,8 @@ private fun DescriptionField(text: String, onChange: (String) -> Unit) {
                 }
             },
         )
+        // textarea در WebView inline-block است: زیر آن خط‌کادر ۲۲٫۵px (۱۵px) تا خط پایه ۸٫۵dp جا می‌گیرد (بلوک شرح ۶۶٫۶dp؛ گذر میانی، کارمزد ۷٫۱dp بالا بود).
+        Spacer(Modifier.height(8.5.dp - 5.625.dp))
     }
 }
 
