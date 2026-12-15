@@ -103,9 +103,14 @@ class ProfilePageRulesTest {
         assertEquals(listOf(9, 14, 9), ProfileAvatarColors.EMOJI_GROUPS.map { it.emojis.size })
         for ((name, s) in ProfileTestData.scenarios) {
             val profile = ProfileTestData.profile(ProfileTestData.storedJson(s))
-            val moreGradient = s["moreCard"]!!.jsonObject.str("gradient")
+            // مرجع «nulls» کلاس گرادیان ندارد (WebView با avatarColor=null کلاسی ثبت نکرد)؛ فقط وقتی مرجع دارد مقایسه می‌شود.
+            val moreGradient = s["moreCard"]!!.jsonObject["gradient"]?.jsonPrimitive?.content
             // WebView: جدول ۶ رنگی کارت «بیشتر» (teal و stone ⇒ زمردی).
-            assertEquals(name, moreGradient, ProfileAvatarColors.of(MorePageRules.webViewMoreAvatarColor(profile?.avatarColor)).gradientClass)
+            if (moreGradient != null) {
+                assertEquals(name, moreGradient, ProfileAvatarColors.of(MorePageRules.webViewMoreAvatarColor(profile?.avatarColor)).gradientClass)
+            } else {
+                assertEquals("nulls", name)
+            }
             // Native: کارت «بیشتر» همان رنگ صفحهٔ پروفایل.
             assertEquals(name, nativeView(name).avatarColor.id, MorePageRules.profileCard(profile).avatarColor)
         }
