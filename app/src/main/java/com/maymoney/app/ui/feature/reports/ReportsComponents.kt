@@ -191,9 +191,11 @@ internal fun CompareChart(state: ReportsUiState, palette: ReportsPalette) {
             if (!state.yearly) SideBar(state.nextHeight, barArea, palette)
         }
         // ردیف برچسب‌ها در WebView بلوکی می‌شود (اثر CSS اپ) و فقط سطر اول در جعبهٔ overflow-hidden دیده می‌شود.
+        // برچسب کناری `<button>` درون‌خطی است و در خط ۲۲٫۵px پایین‌تر می‌نشیند (۷٫۸)؛ برچسب میانی `<div>` بلوکی است و
+        // درست زیر `padding-top` ردیف (۳٫۷۵) قرار می‌گیرد (مرجع `reports-custom-*`).
         Box(Modifier.fillMaxWidth().height(22.5.dp).padding(start = 7.5.dp, end = 7.5.dp)) {
             if (state.compareAxisIsCenter) {
-                Box(Modifier.padding(top = 7.8.dp).width(if (state.yearly) 160.dp else 92.dp).align(Alignment.TopStart).padding(horizontal = 3.75.dp)) {
+                Box(Modifier.padding(top = 3.75.dp).width(if (state.yearly) 160.dp else 92.dp).align(Alignment.TopStart).padding(horizontal = 3.75.dp)) {
                     WebText(
                         state.compareAxisLabel, 11.25f, palette.AxisCenter, FontWeight.Black, lineHeight = 15f,
                         modifier = Modifier.align(Alignment.Center), overflow = TextOverflow.Ellipsis,

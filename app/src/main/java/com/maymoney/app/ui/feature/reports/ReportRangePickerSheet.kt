@@ -60,8 +60,10 @@ fun ReportRangePickerSheet(
 ) {
     Box(Modifier.fillMaxSize().background(extras.Sheet).tap {}) {
         Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars)) {
+            // دستگیره در WebView با سبک 235 (`[data-hesabno-range-picker="true"] > div > div:first-child { visibility: hidden }`)
+            // پنهان است ولی جایش را نگه می‌دارد؛ Native هم فقط فاصلهٔ آن را می‌گذارد.
             Box(Modifier.fillMaxWidth().padding(top = 9.375.dp, bottom = 3.75.dp), contentAlignment = Alignment.Center) {
-                Box(Modifier.width(45.dp).height(3.8.dp).box(extras.Handle, null, 50.dp))
+                Spacer(Modifier.width(45.dp).height(3.8.dp))
             }
             StepHeader(picker, extras, onCancel)
             Divider(extras.Divider)
