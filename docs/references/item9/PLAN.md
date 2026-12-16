@@ -77,7 +77,7 @@ Native, as the mid pass decided for item 9).
 
 ## 4. Slices (each: both CI jobs green on its final head; visual comparison against these references)
 The item is about 215 KB of minified WebView UI (six full reports + four simple-mode extras), so two slices are not enough.
-- **9-1 domain + JVM tests — simple-mode extras and shared advanced plumbing:** `ReportDrillDownRules` (`sq` port + B12 fix),
+- ✅ **9-1 domain + JVM tests — simple-mode extras and shared advanced plumbing** (`56f6fe8`, run 49524459978 green)**:** `ReportDrillDownRules` (`sq` port + B12 fix),
   custom range rules (`ul`: swap, chips, labels «۰۹/۰۵ تا ۰۹/۱۵»), daily bubble model (label, amount, anchor thirds, dotted-line
   height), advanced menu model + search, the shared advanced period filters (B6/B7), invalid-amount flags (rule 4), canceled checks
   (rule 1) and refund source (rule 2) wired through `TransactionSplitter`; read-only `ReportsAdvancedRepository` (`Dispatchers.IO`,
@@ -137,6 +137,7 @@ buttons and every document-row tap that opens the edit form are visual-only (`on
    is in memory; persistence comes with phase C. Implemented in 9-1: `ReportsModeRules`, `GetReportsModeUseCase`.
 
 ## 7. Slice 9-1 (domain + JVM tests) — what was built and found
+**Status: ✅ done** — `b8c22df` (decision docs) + `56f6fe8` (code + tests); CI run 49524459978 on `56f6fe8`, both jobs green.
 - Reference generator `docs/references/item9/reference.cjs` → `app/src/test/resources/reports/advanced-reports-reference.json`
   (real WebView in mobile Chromium, clock 1405/09/19): 24 drill-down states (incl. the B12 fixture `seeds/reports-advanced.cjs →
   b12Documents`, آبان 1405), 11 range-picker tap sequences, 28 daily bubbles (simple monthly/weekly/yearly expense+income and the
