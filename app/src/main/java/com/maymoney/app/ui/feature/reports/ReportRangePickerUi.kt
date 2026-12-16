@@ -5,7 +5,7 @@ import com.maymoney.app.domain.model.ReportRangeStep
 
 /**
  * انتخابگر «بازه زمانی دلخواه» (`ul`) برای رسم: عنوان و راهنمای مرحله، برچسب‌های «از/تا تاریخ» (105)، سال و ماه تقویم،
- * خانه‌های خالی پیش از روز اول و روزها ([com.maymoney.app.domain.usecase.reports.ReportRangePickerRules.grid]).
+ * خانه‌های خالی پیش از روز اول و روزها (`ReportRangePickerRules.grid` دامنه).
  */
 data class ReportRangePickerUi(
     val step: ReportRangeStep,

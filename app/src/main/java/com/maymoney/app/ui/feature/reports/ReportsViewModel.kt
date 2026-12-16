@@ -26,6 +26,7 @@ import com.maymoney.app.domain.usecase.reports.ReportDayTooltipRules
 import com.maymoney.app.domain.usecase.reports.ReportDrillDownListRules
 import com.maymoney.app.domain.usecase.reports.ReportDrillDownRules
 import com.maymoney.app.domain.usecase.reports.ReportRangePickerRules
+import com.maymoney.app.domain.usecase.reports.advanced.AdvancedReportMenuRules
 import com.maymoney.app.domain.usecase.reports.advanced.GetReportsModeUseCase
 import com.maymoney.app.domain.usecase.reports.GetSimpleReportUseCase
 import com.maymoney.app.domain.usecase.reports.ReportCalendar
@@ -60,7 +61,7 @@ class ReportsViewModel(
     private val getMode: GetReportsModeUseCase? = null,
     private val bankLogos: BankLogoRepository? = null,
 ) : ViewModel() {
-    private val _state = MutableStateFlow(ReportsUiState())
+    private val _state = MutableStateFlow(ReportsUiState(menu = AdvancedReportMenuRules.entries))
     val state: StateFlow<ReportsUiState> = _state.asStateFlow()
 
     /** کارهای فقط-ظاهر فاز A که کاربر زده است (برای آزمون؛ هیچ اثری ندارند). */
@@ -308,7 +309,7 @@ class ReportsViewModel(
             val m = mode ?: (getMode?.invoke() ?: ReportsMode.SIMPLE).also { mode = it }
             val s = settings ?: getSimpleReport.settings(todayKey()).also { settings = it }
             val report = getSimpleReport(s, todayKey())
-            var ui = state(report, display, localToday(), sheetOpen, selectedDay).copy(advanced = m == ReportsMode.ADVANCED)
+            var ui = state(report, display, localToday(), sheetOpen, selectedDay).copy(advanced = m == ReportsMode.ADVANCED, menu = AdvancedReportMenuRules.entries)
             val name = drillName
             val ds = drillSettings
             val drillUseCase = getDrillDown

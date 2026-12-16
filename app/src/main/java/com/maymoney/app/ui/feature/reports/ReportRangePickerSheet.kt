@@ -29,10 +29,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.model.ReportRangeDay
 import com.maymoney.app.domain.model.ReportRangeDayKind
 import com.maymoney.app.domain.model.ReportRangeStep
-import com.maymoney.app.domain.usecase.reports.ReportCalendar
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.feature.home.WebText
@@ -42,7 +42,7 @@ import com.maymoney.app.ui.feature.home.WebText
  * `reports-custom-sheet-*`: دستگیره، سربرگ مرحله (آیکون تقویم، عنوان، راهنما، ✕)، دو برگهٔ «۱. از تاریخ (شروع)» و
  * «۲. تا تاریخ (پایان)»، سال و ماه با «‹ ›»، نام روزهای هفته (جمعه صورتی)، شبکهٔ روزها (شروع و پایان آبی با بزرگ‌نمایی ۱٫۰۵،
  * درون بازه بنفش کم‌رنگ، جمعه صورتی)، میانبرهای «امروز / از اول ماه جاری / از اول امسال» و «انصراف» / «تأیید و اعمال بازه».
- * همه در حافظه؛ قواعد در [com.maymoney.app.domain.usecase.reports.ReportRangePickerRules].
+ * همه در حافظه؛ قواعد در `ReportRangePickerRules` (دامنه، از راه ViewModel).
  */
 @Composable
 fun ReportRangePickerSheet(
@@ -257,7 +257,7 @@ private fun DayCell(day: ReportRangeDay, extras: ReportsExtrasPalette, onClick: 
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             // در WebView span رقم ۱۸px است و ۰٫۴۵ بالای مرکز خانه می‌نشیند.
-            WebText(ReportCalendar.fa(day.day), 11.25f, text, extras.DayWeight, lineHeight = 15f, mono = true, modifier = Modifier.offset(y = (-0.5).dp))
+            WebText(Numbers.toPersianDigits(day.day.toString()), 11.25f, text, extras.DayWeight, lineHeight = 15f, mono = true, modifier = Modifier.offset(y = (-0.5).dp))
             if (day.todayDot) {
                 Spacer(Modifier.height(1.dp))
                 Box(Modifier.size(4.dp).clip(CircleShape).background(extras.TodayDot))
