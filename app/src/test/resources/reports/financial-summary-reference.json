@@ -1,0 +1,3834 @@
+{
+ "_source": "docs/references/item9/reference-summary.cjs (real WebView 067 «خلاصه گزارش مالی» U9 + DOM layers in mobile Chromium, clock 1405/09/19 Tehran; synthetic seeds tools/reference-capture/seeds/reports-advanced.cjs)",
+ "today": "1405/09/19",
+ "d1": {
+  "summaryExpense": "۲۵،۸۰۰،۰۰۰ ریال",
+  "simpleExpense": "۲۵،۸۲۵،۰۰۰ ریال",
+  "fees": [
+   {
+    "id": 10,
+    "fee": 3000,
+    "check": null
+   },
+   {
+    "id": 19,
+    "fee": 10000,
+    "check": "returned"
+   },
+   {
+    "id": 20,
+    "fee": 4000,
+    "check": null
+   },
+   {
+    "id": 22,
+    "fee": 7000,
+    "check": null
+   },
+   {
+    "id": 105,
+    "fee": 1000,
+    "check": "in_progress"
+   }
+  ]
+ },
+ "picker": {
+  "هزینه‌ها": {
+   "title": "خلاصه گزارشات",
+   "subtitle": "از سرگروه کل تا گروه‌های اصلی و حساب‌های تفصیلی",
+   "tabs": [
+    {
+     "label": "هزینه‌ها",
+     "active": true
+    },
+    {
+     "label": "درآمدها",
+     "active": false
+    },
+    {
+     "label": "بانک‌ها",
+     "active": false
+    },
+    {
+     "label": "صندوق‌ها",
+     "active": false
+    },
+    {
+     "label": "اشخاص",
+     "active": false
+    },
+    {
+     "label": "دارایی‌ها",
+     "active": false
+    },
+    {
+     "label": "بدهی‌ها",
+     "active": false
+    },
+    {
+     "label": "سرمایه",
+     "active": false
+    }
+   ],
+   "top": "Σ گزارش تجمیعی کل هزینه‌ها سرگروه",
+   "heading": "سرفصل‌های معین و حساب‌های تفصیلی هزینه‌ها:",
+   "rows": [
+    {
+     "lines": [
+      "🍔",
+      "خوراک",
+      "تفصیلی ۱"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "حمل و نقل",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "اجاره خانه",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "پزشکی و دارو",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "کارمزد بانکی",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "لوازم التحریر",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "قبض برق",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    }
+   ],
+   "footer": "حساب در حال انتخاب: هیچ حسابی انتخاب نشده انصراف تأیید و اعمال در گزارش"
+  },
+  "expandedFood": {
+   "title": "خلاصه گزارشات",
+   "subtitle": "از سرگروه کل تا گروه‌های اصلی و حساب‌های تفصیلی",
+   "tabs": [
+    {
+     "label": "هزینه‌ها",
+     "active": true
+    },
+    {
+     "label": "درآمدها",
+     "active": false
+    },
+    {
+     "label": "بانک‌ها",
+     "active": false
+    },
+    {
+     "label": "صندوق‌ها",
+     "active": false
+    },
+    {
+     "label": "اشخاص",
+     "active": false
+    },
+    {
+     "label": "دارایی‌ها",
+     "active": false
+    },
+    {
+     "label": "بدهی‌ها",
+     "active": false
+    },
+    {
+     "label": "سرمایه",
+     "active": false
+    }
+   ],
+   "top": "Σ گزارش تجمیعی کل هزینه‌ها سرگروه",
+   "heading": "سرفصل‌های معین و حساب‌های تفصیلی هزینه‌ها:",
+   "rows": [
+    {
+     "lines": [
+      "🍔",
+      "خوراک",
+      "تفصیلی ۱",
+      "📄",
+      "نان و لبنیات",
+      "کد"
+     ],
+     "children": [
+      [
+       "📄",
+       "نان و لبنیات",
+       "کد"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      "📁",
+      "حمل و نقل",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "اجاره خانه",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "پزشکی و دارو",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "کارمزد بانکی",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "لوازم التحریر",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "قبض برق",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    }
+   ],
+   "footer": "حساب در حال انتخاب: هیچ حسابی انتخاب نشده انصراف تأیید و اعمال در گزارش"
+  },
+  "topSelected": {
+   "title": "خلاصه گزارشات",
+   "subtitle": "از سرگروه کل تا گروه‌های اصلی و حساب‌های تفصیلی",
+   "tabs": [
+    {
+     "label": "هزینه‌ها",
+     "active": true
+    },
+    {
+     "label": "درآمدها",
+     "active": false
+    },
+    {
+     "label": "بانک‌ها",
+     "active": false
+    },
+    {
+     "label": "صندوق‌ها",
+     "active": false
+    },
+    {
+     "label": "اشخاص",
+     "active": false
+    },
+    {
+     "label": "دارایی‌ها",
+     "active": false
+    },
+    {
+     "label": "بدهی‌ها",
+     "active": false
+    },
+    {
+     "label": "سرمایه",
+     "active": false
+    }
+   ],
+   "top": "Σ گزارش تجمیعی کل هزینه‌ها سرگروه",
+   "heading": "سرفصل‌های معین و حساب‌های تفصیلی هزینه‌ها:",
+   "rows": [
+    {
+     "lines": [
+      "🍔",
+      "خوراک",
+      "تفصیلی ۱",
+      "📄",
+      "نان و لبنیات",
+      "کد"
+     ],
+     "children": [
+      [
+       "📄",
+       "نان و لبنیات",
+       "کد"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      "📁",
+      "حمل و نقل",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "اجاره خانه",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "پزشکی و دارو",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "کارمزد بانکی",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "لوازم التحریر",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "قبض برق",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    }
+   ],
+   "footer": "حساب در حال انتخاب: کل هزینه‌ها انصراف تأیید و اعمال در گزارش"
+  },
+  "درآمدها": {
+   "title": "خلاصه گزارشات",
+   "subtitle": "از سرگروه کل تا گروه‌های اصلی و حساب‌های تفصیلی",
+   "tabs": [
+    {
+     "label": "هزینه‌ها",
+     "active": false
+    },
+    {
+     "label": "درآمدها",
+     "active": true
+    },
+    {
+     "label": "بانک‌ها",
+     "active": false
+    },
+    {
+     "label": "صندوق‌ها",
+     "active": false
+    },
+    {
+     "label": "اشخاص",
+     "active": false
+    },
+    {
+     "label": "دارایی‌ها",
+     "active": false
+    },
+    {
+     "label": "بدهی‌ها",
+     "active": false
+    },
+    {
+     "label": "سرمایه",
+     "active": false
+    }
+   ],
+   "top": "Σ گزارش تجمیعی کل درآمدها سرگروه",
+   "heading": "سرفصل‌های معین و حساب‌های تفصیلی درآمدها:",
+   "rows": [
+    {
+     "lines": [
+      "📁",
+      "حقوق",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "فروش",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📁",
+      "سود سپرده",
+      "معین",
+      "کد • ۰ زیرمجموعه"
+     ],
+     "children": []
+    }
+   ],
+   "footer": "حساب در حال انتخاب: کل هزینه‌ها انصراف تأیید و اعمال در گزارش"
+  },
+  "بانک‌ها": {
+   "title": "خلاصه گزارشات",
+   "subtitle": "از سرگروه کل تا گروه‌های اصلی و حساب‌های تفصیلی",
+   "tabs": [
+    {
+     "label": "هزینه‌ها",
+     "active": false
+    },
+    {
+     "label": "درآمدها",
+     "active": false
+    },
+    {
+     "label": "بانک‌ها",
+     "active": true
+    },
+    {
+     "label": "صندوق‌ها",
+     "active": false
+    },
+    {
+     "label": "اشخاص",
+     "active": false
+    },
+    {
+     "label": "دارایی‌ها",
+     "active": false
+    },
+    {
+     "label": "بدهی‌ها",
+     "active": false
+    },
+    {
+     "label": "سرمایه",
+     "active": false
+    }
+   ],
+   "top": "Σ گزارش تجمیعی کل بانک‌ها سرگروه",
+   "heading": "حساب‌های تعریف‌شده در بانک‌ها:",
+   "rows": [
+    {
+     "lines": [
+      "📄",
+      "ملت",
+      "کد ۱۱۰۱"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📄",
+      "بانک ملی",
+      "کد ۱۱۰۲"
+     ],
+     "children": []
+    }
+   ],
+   "footer": "حساب در حال انتخاب: کل هزینه‌ها انصراف تأیید و اعمال در گزارش"
+  },
+  "صندوق‌ها": {
+   "title": "خلاصه گزارشات",
+   "subtitle": "از سرگروه کل تا گروه‌های اصلی و حساب‌های تفصیلی",
+   "tabs": [
+    {
+     "label": "هزینه‌ها",
+     "active": false
+    },
+    {
+     "label": "درآمدها",
+     "active": false
+    },
+    {
+     "label": "بانک‌ها",
+     "active": false
+    },
+    {
+     "label": "صندوق‌ها",
+     "active": true
+    },
+    {
+     "label": "اشخاص",
+     "active": false
+    },
+    {
+     "label": "دارایی‌ها",
+     "active": false
+    },
+    {
+     "label": "بدهی‌ها",
+     "active": false
+    },
+    {
+     "label": "سرمایه",
+     "active": false
+    }
+   ],
+   "top": "Σ گزارش تجمیعی کل صندوق‌ها سرگروه",
+   "heading": "حساب‌های تعریف‌شده در صندوق‌ها:",
+   "rows": [
+    {
+     "lines": [
+      "📄",
+      "صندوق",
+      "کد"
+     ],
+     "children": []
+    }
+   ],
+   "footer": "حساب در حال انتخاب: کل هزینه‌ها انصراف تأیید و اعمال در گزارش"
+  },
+  "اشخاص": {
+   "title": "خلاصه گزارشات",
+   "subtitle": "از سرگروه کل تا گروه‌های اصلی و حساب‌های تفصیلی",
+   "tabs": [
+    {
+     "label": "هزینه‌ها",
+     "active": false
+    },
+    {
+     "label": "درآمدها",
+     "active": false
+    },
+    {
+     "label": "بانک‌ها",
+     "active": false
+    },
+    {
+     "label": "صندوق‌ها",
+     "active": false
+    },
+    {
+     "label": "اشخاص",
+     "active": true
+    },
+    {
+     "label": "دارایی‌ها",
+     "active": false
+    },
+    {
+     "label": "بدهی‌ها",
+     "active": false
+    },
+    {
+     "label": "سرمایه",
+     "active": false
+    }
+   ],
+   "top": "Σ گزارش تجمیعی کل اشخاص سرگروه",
+   "heading": "حساب‌های تعریف‌شده در اشخاص:",
+   "rows": [
+    {
+     "lines": [
+      "📄",
+      "علی",
+      "کد"
+     ],
+     "children": []
+    },
+    {
+     "lines": [
+      "📄",
+      "رضا",
+      "کد"
+     ],
+     "children": []
+    }
+   ],
+   "footer": "حساب در حال انتخاب: کل هزینه‌ها انصراف تأیید و اعمال در گزارش"
+  },
+  "دارایی‌ها": {
+   "title": "خلاصه گزارشات",
+   "subtitle": "از سرگروه کل تا گروه‌های اصلی و حساب‌های تفصیلی",
+   "tabs": [
+    {
+     "label": "هزینه‌ها",
+     "active": false
+    },
+    {
+     "label": "درآمدها",
+     "active": false
+    },
+    {
+     "label": "بانک‌ها",
+     "active": false
+    },
+    {
+     "label": "صندوق‌ها",
+     "active": false
+    },
+    {
+     "label": "اشخاص",
+     "active": false
+    },
+    {
+     "label": "دارایی‌ها",
+     "active": true
+    },
+    {
+     "label": "بدهی‌ها",
+     "active": false
+    },
+    {
+     "label": "سرمایه",
+     "active": false
+    }
+   ],
+   "top": "Σ گزارش تجمیعی کل دارایی‌ها سرگروه",
+   "heading": "حساب‌های تعریف‌شده در دارایی‌ها:",
+   "rows": [
+    {
+     "lines": [
+      "📄",
+      "اسناد دریافتنی",
+      "کد ۱۰۶"
+     ],
+     "children": []
+    }
+   ],
+   "footer": "حساب در حال انتخاب: کل هزینه‌ها انصراف تأیید و اعمال در گزارش"
+  },
+  "بدهی‌ها": {
+   "title": "خلاصه گزارشات",
+   "subtitle": "از سرگروه کل تا گروه‌های اصلی و حساب‌های تفصیلی",
+   "tabs": [
+    {
+     "label": "هزینه‌ها",
+     "active": false
+    },
+    {
+     "label": "درآمدها",
+     "active": false
+    },
+    {
+     "label": "بانک‌ها",
+     "active": false
+    },
+    {
+     "label": "صندوق‌ها",
+     "active": false
+    },
+    {
+     "label": "اشخاص",
+     "active": false
+    },
+    {
+     "label": "دارایی‌ها",
+     "active": false
+    },
+    {
+     "label": "بدهی‌ها",
+     "active": true
+    },
+    {
+     "label": "سرمایه",
+     "active": false
+    }
+   ],
+   "top": "Σ گزارش تجمیعی کل بدهی‌ها سرگروه",
+   "heading": "حساب‌های تعریف‌شده در بدهی‌ها:",
+   "rows": [
+    {
+     "lines": [
+      "🧾",
+      "اسناد پرداختنی",
+      "کد ۲۰۶"
+     ],
+     "children": []
+    }
+   ],
+   "footer": "حساب در حال انتخاب: کل هزینه‌ها انصراف تأیید و اعمال در گزارش"
+  },
+  "سرمایه": {
+   "title": "خلاصه گزارشات",
+   "subtitle": "از سرگروه کل تا گروه‌های اصلی و حساب‌های تفصیلی",
+   "tabs": [
+    {
+     "label": "هزینه‌ها",
+     "active": false
+    },
+    {
+     "label": "درآمدها",
+     "active": false
+    },
+    {
+     "label": "بانک‌ها",
+     "active": false
+    },
+    {
+     "label": "صندوق‌ها",
+     "active": false
+    },
+    {
+     "label": "اشخاص",
+     "active": false
+    },
+    {
+     "label": "دارایی‌ها",
+     "active": false
+    },
+    {
+     "label": "بدهی‌ها",
+     "active": false
+    },
+    {
+     "label": "سرمایه",
+     "active": true
+    }
+   ],
+   "top": "Σ گزارش تجمیعی کل سرمایه سرگروه",
+   "heading": "حساب‌های تعریف‌شده در سرمایه:",
+   "rows": [
+    {
+     "lines": [
+      "📄",
+      "سرمایه اولیه",
+      "کد"
+     ],
+     "children": []
+    }
+   ],
+   "footer": "حساب در حال انتخاب: کل هزینه‌ها انصراف تأیید و اعمال در گزارش"
+  },
+  "search:خو": {
+   "crashed": true,
+   "errors": [
+    "Cannot read properties of undefined (reading 'includes')"
+   ],
+   "page": ""
+  },
+  "search:501": {
+   "crashed": true,
+   "errors": [
+    "Cannot read properties of undefined (reading 'includes')"
+   ],
+   "page": ""
+  }
+ },
+ "summaries": {
+  "empty": {
+   "selection": "انتخاب حساب",
+   "periodLabel": "این ماه",
+   "periodSub": "آذر ۱۴۰۵",
+   "days": "۳۰ روز",
+   "changeAccount": false,
+   "empty": "حسابی برای گزارش انتخاب نشده است"
+  },
+  "expenseMonth": {
+   "selection": "کل هزینه‌ها",
+   "periodLabel": "این ماه",
+   "periodSub": "آذر ۱۴۰۵",
+   "days": "۳۰ روز",
+   "changeAccount": true,
+   "balance": "۲۵،۸۰۰،۰۰۰ ریال",
+   "statementCount": "۱۷ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "سند 29 - خوراک",
+     "shown": "🍔 سند 29 - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "دوشنبه، ۳۰ آذر ۱۴۰۵",
+     "amount": "۹۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 27 - کتاب و کلاس زبان",
+     "shown": "📄 سند 27 - کتاب و کلاس زبان",
+     "icon": "📄",
+     "badges": [],
+     "date": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "amount": "۶۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 23",
+     "shown": "📄 سند 23",
+     "icon": "📄",
+     "badges": [],
+     "date": "یکشنبه، ۱۵ آذر ۱۴۰۵",
+     "amount": "۲۵۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "خوراک",
+     "shown": "🍔 خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "amount": "۵۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "قبض برق",
+     "shown": "🧾 قبض برق",
+     "icon": "🧾",
+     "badges": [],
+     "date": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "amount": "۷۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت وجه فروش - فروش",
+     "shown": "💰 برگشت وجه فروش - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "چهارشنبه، ۱۱ آذر ۱۴۰۵",
+     "amount": "- ۱۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت وجه - لوازم التحریر",
+     "shown": "🧾 برگشت وجه - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "دوشنبه، ۹ آذر ۱۴۰۵",
+     "amount": "- ۲۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 16 - لوازم التحریر",
+     "shown": "🧾 سند 16 - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "یکشنبه، ۸ آذر ۱۴۰۵",
+     "amount": "۸۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "دارو پدر - پزشکی و دارو",
+     "shown": "🧾 دارو پدر - پزشکی و دارو",
+     "icon": "🧾",
+     "badges": [],
+     "date": "شنبه، ۷ آذر ۱۴۰۵",
+     "amount": "۳۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت حمل - حمل و نقل",
+     "shown": "🧾 برگشت حمل - حمل و نقل",
+     "icon": "🧾",
+     "badges": [
+      "اصلاحیه #۱۴"
+     ],
+     "date": "شنبه، ۷ آذر ۱۴۰۵",
+     "amount": "- ۶۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": true,
+     "struck": false
+    },
+    {
+     "title": "کلاس سارا - کتاب و کلاس زبان",
+     "shown": "📄 کلاس سارا - کتاب و کلاس زبان",
+     "icon": "📄",
+     "badges": [],
+     "date": "جمعه، ۶ آذر ۱۴۰۵",
+     "amount": "۷۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 14 - حمل و نقل",
+     "shown": "🧾 سند 14 - حمل و نقل",
+     "icon": "🧾",
+     "badges": [
+      "برگشت‌خورده"
+     ],
+     "date": "جمعه، ۶ آذر ۱۴۰۵",
+     "amount": "۶۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": true
+    },
+    {
+     "title": "سند 13 - پزشکی و دارو",
+     "shown": "🧾 سند 13 - پزشکی و دارو",
+     "icon": "🧾",
+     "badges": [],
+     "date": "پنجشنبه، ۵ آذر ۱۴۰۵",
+     "amount": "۲،۵۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "مصالح - لوازم التحریر",
+     "shown": "🧾 مصالح - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "چهارشنبه، ۴ آذر ۱۴۰۵",
+     "amount": "۴،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 12 - نان و لبنیات",
+     "shown": "🧾 سند 12 - نان و لبنیات",
+     "icon": "🧾",
+     "badges": [],
+     "date": "سه‌شنبه، ۳ آذر ۱۴۰۵",
+     "amount": "۴۲۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 11 - خوراک",
+     "shown": "🍔 سند 11 - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "سه‌شنبه، ۳ آذر ۱۴۰۵",
+     "amount": "۷۸۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 10 - اجاره خانه",
+     "shown": "🧾 سند 10 - اجاره خانه",
+     "icon": "🧾",
+     "badges": [],
+     "date": "دوشنبه، ۲ آذر ۱۴۰۵",
+     "amount": "۱۵،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    }
+   ],
+   "moreButton": "بستن ریز اسناد ↑",
+   "overall": {
+    "name": "کل هزینه‌ها",
+    "amount": "۲۵،۸۰۰،۰۰۰ ریال",
+    "hint": "تفکیک سرفصل‌ها برای دیدن ریز تفصیلی، سرفصل را انتخاب کنید",
+    "message": "به‌دلیل تعدیلات اصلاحی، نمودار دایره‌ای نمایش داده نمی‌شود؛ فهرست مبالغ خالص را ببینید.",
+    "legend": [],
+    "labels": []
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۱۵٬۰۰۰٬۰۰۰",
+     "۱۱٬۲۵۰٬۰۰۰",
+     "۷٬۵۰۰٬۰۰۰",
+     "۳٬۷۵۰٬۰۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "اجاره خانه",
+      "height": "100%",
+      "color": "rgb(249, 115, 22)",
+      "tip": "۱۵،۰۰۰،۰۰۰ ریال(۵۸٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "لوازم التحریر",
+      "height": "31%",
+      "color": "rgb(236, 72, 153)",
+      "tip": "۴،۶۰۰،۰۰۰ ریال(۱۸٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "پزشکی و دارو",
+      "height": "19%",
+      "color": "rgb(20, 184, 166)",
+      "tip": "۲،۸۰۰،۰۰۰ ریال(۱۱٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "خوراک",
+      "height": "12%",
+      "color": "rgb(16, 185, 129)",
+      "tip": "۱،۷۹۰،۰۰۰ ریال(۷٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "کتاب و کلاس زبان",
+      "height": "5%",
+      "color": "rgb(6, 182, 212)",
+      "tip": "۷۶۰،۰۰۰ ریال(۳٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "قبض برق",
+      "height": "5%",
+      "color": "rgb(239, 68, 68)",
+      "tip": "۷۰۰،۰۰۰ ریال(۳٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "علی",
+      "height": "4%",
+      "color": "rgb(139, 92, 246)",
+      "tip": "۵۰۰،۰۰۰ ریال(۲٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "سایر سرفصل‌ها",
+      "height": "4%",
+      "color": "rgb(245, 158, 11)",
+      "tip": "۲۵۰،۰۰۰ ریال(۱٪) کلیک جهت تفصیلی"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با ماه قبل",
+    "previous": [
+     "۱۶،۲۵۰،۰۰۰ ریال",
+     "ماه قبل"
+    ],
+    "current": [
+     "۲۵،۸۰۰،۰۰۰ ریال",
+     "این ماه"
+    ],
+    "change": "↑ +۹،۵۵۰،۰۰۰ ریال",
+    "percent": "(۵۹٪)",
+    "tone": "rose"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۸۶۰،۰۰۰ ریال",
+    "days": "میانگین در ۳۰ روز"
+   },
+   "horizontal": [
+    {
+     "text": "اجاره خانه ← تفصیلی ۵۸٪۱۵،۰۰۰،۰۰۰ ریال",
+     "width": "100%"
+    },
+    {
+     "text": "لوازم التحریر ← تفصیلی ۱۸٪۴،۶۰۰،۰۰۰ ریال",
+     "width": "31%"
+    },
+    {
+     "text": "پزشکی و دارو ← تفصیلی ۱۱٪۲،۸۰۰،۰۰۰ ریال",
+     "width": "19%"
+    },
+    {
+     "text": "خوراک ← تفصیلی ۷٪۱،۷۹۰،۰۰۰ ریال",
+     "width": "12%"
+    },
+    {
+     "text": "کتاب و کلاس زبان ← تفصیلی ۳٪۷۶۰،۰۰۰ ریال",
+     "width": "5%"
+    },
+    {
+     "text": "قبض برق ← تفصیلی ۳٪۷۰۰،۰۰۰ ریال",
+     "width": "5%"
+    },
+    {
+     "text": "علی ← تفصیلی ۲٪۵۰۰،۰۰۰ ریال",
+     "width": "4%"
+    },
+    {
+     "text": "سایر سرفصل‌ها ← تفصیلی ۱٪۲۵۰،۰۰۰ ریال",
+     "width": "4%"
+    }
+   ]
+  },
+  "incomeMonth": {
+   "selection": "کل درآمدها",
+   "periodLabel": "این ماه",
+   "periodSub": "آذر ۱۴۰۵",
+   "days": "۳۰ روز",
+   "changeAccount": true,
+   "balance": "۵۹،۴۷۰،۰۰۰ ریال",
+   "statementCount": "۸ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "سند 28 - سود سپرده",
+     "shown": "💰 سند 28 - سود سپرده",
+     "icon": "💰",
+     "badges": [],
+     "date": "دیروز، ۱۸ آذر ۱۴۰۵",
+     "amount": "+ ۱۵۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 26 - فروش",
+     "shown": "💰 سند 26 - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "amount": "+ ۹۵۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "اصلاح حقوق - حقوق",
+     "shown": "💰 اصلاح حقوق - حقوق",
+     "icon": "💰",
+     "badges": [],
+     "date": "دوشنبه، ۱۶ آذر ۱۴۰۵",
+     "amount": "- ۱۳۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "فروش",
+     "shown": "💰 فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "جمعه، ۱۳ آذر ۱۴۰۵",
+     "amount": "+ ۴،۰۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سود سپرده",
+     "shown": "💰 سود سپرده",
+     "icon": "💰",
+     "badges": [],
+     "date": "جمعه، ۱۳ آذر ۱۴۰۵",
+     "amount": "+ ۱،۰۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "چک وصول‌شده - فروش",
+     "shown": "💰 چک وصول‌شده - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "دوشنبه، ۹ آذر ۱۴۰۵",
+     "amount": "+ ۲،۵۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "پیش‌پرداخت - فروش",
+     "shown": "💰 پیش‌پرداخت - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "پنجشنبه، ۵ آذر ۱۴۰۵",
+     "amount": "+ ۶،۰۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 9 - حقوق",
+     "shown": "💰 سند 9 - حقوق",
+     "icon": "💰",
+     "badges": [],
+     "date": "یکشنبه، ۱ آذر ۱۴۰۵",
+     "amount": "+ ۴۵،۰۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    }
+   ],
+   "moreButton": "بستن ریز اسناد ↑",
+   "overall": {
+    "name": "کل درآمدها",
+    "amount": "۵۹،۴۷۰،۰۰۰ ریال",
+    "hint": "تفکیک سرفصل‌ها برای دیدن ریز تفصیلی، سرفصل را انتخاب کنید",
+    "message": null,
+    "legend": [
+     "حقوق ← تفصیلی (۷۵٪)۴۴،۸۷۰،۰۰۰ ریال",
+     "فروش ← تفصیلی (۲۳٪)۱۳،۴۵۰،۰۰۰ ریال",
+     "سود سپرده ← تفصیلی (۲٪)۱،۱۵۰،۰۰۰ ریال"
+    ],
+    "labels": [
+     "۷۵/۴٪",
+     "۲۲/۶٪"
+    ]
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۴۴٬۸۷۰٬۰۰۰",
+     "۳۳٬۶۵۲٬۵۰۰",
+     "۲۲٬۴۳۵٬۰۰۰",
+     "۱۱٬۲۱۷٬۵۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "حقوق",
+      "height": "100%",
+      "color": "rgb(245, 158, 11)",
+      "tip": "۴۴،۸۷۰،۰۰۰ ریال(۷۵٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "فروش",
+      "height": "30%",
+      "color": "rgb(6, 182, 212)",
+      "tip": "۱۳،۴۵۰،۰۰۰ ریال(۲۳٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "سود سپرده",
+      "height": "4%",
+      "color": "rgb(16, 185, 129)",
+      "tip": "۱،۱۵۰،۰۰۰ ریال(۲٪) کلیک جهت تفصیلی"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با ماه قبل",
+    "previous": [
+     "۴۵،۰۰۰،۰۰۰ ریال",
+     "ماه قبل"
+    ],
+    "current": [
+     "۵۹،۴۷۰،۰۰۰ ریال",
+     "این ماه"
+    ],
+    "change": "↑ +۱۴،۴۷۰،۰۰۰ ریال",
+    "percent": "(۳۲٪)",
+    "tone": "rose"
+   },
+   "average": {
+    "title": "متوسط درآمد روزانه",
+    "amount": "۱،۹۸۲،۳۳۳ ریال",
+    "days": "میانگین در ۳۰ روز"
+   },
+   "horizontal": [
+    {
+     "text": "حقوق ← تفصیلی ۷۵٪۴۴،۸۷۰،۰۰۰ ریال",
+     "width": "100%"
+    },
+    {
+     "text": "فروش ← تفصیلی ۲۳٪۱۳،۴۵۰،۰۰۰ ریال",
+     "width": "30%"
+    },
+    {
+     "text": "سود سپرده ← تفصیلی ۲٪۱،۱۵۰،۰۰۰ ریال",
+     "width": "4%"
+    }
+   ]
+  },
+  "parentFood": {
+   "selection": "خوراک",
+   "periodLabel": "این ماه",
+   "periodSub": "آذر ۱۴۰۵",
+   "days": "۳۰ روز",
+   "changeAccount": true,
+   "balance": "۱،۷۹۰،۰۰۰ ریال",
+   "statementCount": "۴ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "سند 29 - خوراک",
+     "shown": "🍔 سند 29 - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "دوشنبه، ۳۰ آذر ۱۴۰۵",
+     "amount": "۹۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "خوراک",
+     "shown": "🍔 خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "amount": "۵۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 12 - نان و لبنیات",
+     "shown": "🧾 سند 12 - نان و لبنیات",
+     "icon": "🧾",
+     "badges": [],
+     "date": "سه‌شنبه، ۳ آذر ۱۴۰۵",
+     "amount": "۴۲۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 11 - خوراک",
+     "shown": "🍔 سند 11 - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "سه‌شنبه، ۳ آذر ۱۴۰۵",
+     "amount": "۷۸۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    }
+   ],
+   "moreButton": null,
+   "overall": {
+    "name": "خوراک",
+    "amount": "۱،۷۹۰،۰۰۰ ریال",
+    "hint": "تفکیک سرفصل خوراک به حساب‌های تفصیلی",
+    "message": null,
+    "legend": [
+     "سند 11 (۴۴٪)۷۸۰،۰۰۰ ریال",
+     "مستقیم (خوراک) (۲۸٪)۵۰۰،۰۰۰ ریال",
+     "نان و لبنیات (۲۳٪)۴۲۰،۰۰۰ ریال",
+     "سند 29 (۵٪)۹۰،۰۰۰ ریال"
+    ],
+    "labels": [
+     "۴۳/۶٪",
+     "۲۷/۹٪",
+     "۲۳/۵٪",
+     "۵/۰٪"
+    ]
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۷۸۰٬۰۰۰",
+     "۵۸۵٬۰۰۰",
+     "۳۹۰٬۰۰۰",
+     "۱۹۵٬۰۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "سند 11",
+      "height": "100%",
+      "color": "rgb(239, 68, 68)",
+      "tip": "۷۸۰،۰۰۰ ریال(۴۴٪)"
+     },
+     {
+      "name": "مستقیم (خوراک)",
+      "height": "64%",
+      "color": "rgb(6, 182, 212)",
+      "tip": "۵۰۰،۰۰۰ ریال(۲۸٪)"
+     },
+     {
+      "name": "نان و لبنیات",
+      "height": "54%",
+      "color": "rgb(245, 158, 11)",
+      "tip": "۴۲۰،۰۰۰ ریال(۲۳٪)"
+     },
+     {
+      "name": "سند 29",
+      "height": "12%",
+      "color": "rgb(16, 185, 129)",
+      "tip": "۹۰،۰۰۰ ریال(۵٪)"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با ماه قبل",
+    "previous": [
+     "۹۰۰،۰۰۰ ریال",
+     "ماه قبل"
+    ],
+    "current": [
+     "۱،۷۹۰،۰۰۰ ریال",
+     "این ماه"
+    ],
+    "change": "↑ +۸۹۰،۰۰۰ ریال",
+    "percent": "(۹۹٪)",
+    "tone": "rose"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۵۹،۶۶۷ ریال",
+    "days": "میانگین در ۳۰ روز"
+   },
+   "horizontal": [
+    {
+     "text": "سند 11 ۴۴٪۷۸۰،۰۰۰ ریال",
+     "width": "100%"
+    },
+    {
+     "text": "مستقیم (خوراک) ۲۸٪۵۰۰،۰۰۰ ریال",
+     "width": "64%"
+    },
+    {
+     "text": "نان و لبنیات ۲۳٪۴۲۰،۰۰۰ ریال",
+     "width": "54%"
+    },
+    {
+     "text": "سند 29 ۵٪۹۰،۰۰۰ ریال",
+     "width": "12%"
+    }
+   ]
+  },
+  "childBread": {
+   "selection": "نان و لبنیات",
+   "periodLabel": "این ماه",
+   "periodSub": "آذر ۱۴۰۵",
+   "days": "۳۰ روز",
+   "changeAccount": true,
+   "balance": "۴۲۰،۰۰۰ ریال",
+   "statementCount": "۱ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "سند 12 - نان و لبنیات",
+     "shown": "🧾 سند 12 - نان و لبنیات",
+     "icon": "🧾",
+     "badges": [],
+     "date": "سه‌شنبه، ۳ آذر ۱۴۰۵",
+     "amount": "۴۲۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    }
+   ],
+   "moreButton": null,
+   "overall": {
+    "name": "نان و لبنیات",
+    "amount": "۴۲۰،۰۰۰ ریال",
+    "hint": null,
+    "message": null,
+    "legend": [
+     "سند 12 (۱۰۰٪)۴۲۰،۰۰۰ ریال"
+    ],
+    "labels": [
+     "۱۰۰/۰٪"
+    ]
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۴۲۰٬۰۰۰",
+     "۳۱۵٬۰۰۰",
+     "۲۱۰٬۰۰۰",
+     "۱۰۵٬۰۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "سند 12",
+      "height": "100%",
+      "color": "rgb(16, 185, 129)",
+      "tip": "۴۲۰،۰۰۰ ریال(۱۰۰٪)"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با ماه قبل",
+    "previous": [
+     "۹۰۰،۰۰۰ ریال",
+     "ماه قبل"
+    ],
+    "current": [
+     "۴۲۰،۰۰۰ ریال",
+     "این ماه"
+    ],
+    "change": "↓ ۴۸۰،۰۰۰ ریال",
+    "percent": "(-۵۳٪)",
+    "tone": "emerald"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۱۴،۰۰۰ ریال",
+    "days": "میانگین در ۳۰ روز"
+   }
+  },
+  "parentTransport": {
+   "selection": "حمل و نقل",
+   "periodLabel": "این ماه",
+   "periodSub": "آذر ۱۴۰۵",
+   "days": "۳۰ روز",
+   "changeAccount": true,
+   "balance": "۰ ریال",
+   "statementCount": "۲ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "برگشت حمل - حمل و نقل",
+     "shown": "🧾 برگشت حمل - حمل و نقل",
+     "icon": "🧾",
+     "badges": [
+      "اصلاحیه #۱۴"
+     ],
+     "date": "شنبه، ۷ آذر ۱۴۰۵",
+     "amount": "- ۶۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": true,
+     "struck": false
+    },
+    {
+     "title": "سند 14 - حمل و نقل",
+     "shown": "🧾 سند 14 - حمل و نقل",
+     "icon": "🧾",
+     "badges": [
+      "برگشت‌خورده"
+     ],
+     "date": "جمعه، ۶ آذر ۱۴۰۵",
+     "amount": "۶۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": true
+    }
+   ],
+   "moreButton": null,
+   "overall": {
+    "name": "حمل و نقل",
+    "amount": "۰ ریال",
+    "hint": "تفکیک سرفصل حمل و نقل به حساب‌های تفصیلی",
+    "message": "داده‌ای برای ترسیم نمودار در این بازه ثبت نشده است.",
+    "legend": [],
+    "labels": []
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۶۰۰٬۰۰۰",
+     "۴۵۰٬۰۰۰",
+     "۳۰۰٬۰۰۰",
+     "۱۵۰٬۰۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "برگشت حمل",
+      "height": "4%",
+      "color": "rgb(16, 185, 129)",
+      "tip": "-۶۰۰،۰۰۰ ریال(۰٪)"
+     },
+     {
+      "name": "سند 14",
+      "height": "100%",
+      "color": "rgb(6, 182, 212)",
+      "tip": "۶۰۰،۰۰۰ ریال(۰٪)"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با ماه قبل",
+    "previous": [
+     "۳۵۰،۰۰۰ ریال",
+     "ماه قبل"
+    ],
+    "current": [
+     "۰ ریال",
+     "این ماه"
+    ],
+    "change": "↓ ۳۵۰،۰۰۰ ریال",
+    "percent": "(-۱۰۰٪)",
+    "tone": "emerald"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۰ ریال",
+    "days": "میانگین در ۳۰ روز"
+   }
+  },
+  "incomeSales": {
+   "selection": "فروش",
+   "periodLabel": "این ماه",
+   "periodSub": "آذر ۱۴۰۵",
+   "days": "۳۰ روز",
+   "changeAccount": true,
+   "balance": "۱۳،۴۵۰،۰۰۰ ریال",
+   "statementCount": "۴ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "سند 26 - فروش",
+     "shown": "💰 سند 26 - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "amount": "+ ۹۵۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "فروش",
+     "shown": "💰 فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "جمعه، ۱۳ آذر ۱۴۰۵",
+     "amount": "+ ۴،۰۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "چک وصول‌شده - فروش",
+     "shown": "💰 چک وصول‌شده - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "دوشنبه، ۹ آذر ۱۴۰۵",
+     "amount": "+ ۲،۵۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "پیش‌پرداخت - فروش",
+     "shown": "💰 پیش‌پرداخت - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "پنجشنبه، ۵ آذر ۱۴۰۵",
+     "amount": "+ ۶،۰۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    }
+   ],
+   "moreButton": null,
+   "overall": {
+    "name": "فروش",
+    "amount": "۱۳،۴۵۰،۰۰۰ ریال",
+    "hint": "تفکیک سرفصل فروش به حساب‌های تفصیلی",
+    "message": null,
+    "legend": [
+     "پیش‌پرداخت (۴۵٪)۶،۰۰۰،۰۰۰ ریال",
+     "مستقیم (فروش) (۳۰٪)۴،۰۰۰،۰۰۰ ریال",
+     "چک وصول‌شده (۱۹٪)۲،۵۰۰،۰۰۰ ریال",
+     "سند 26 (۷٪)۹۵۰،۰۰۰ ریال"
+    ],
+    "labels": [
+     "۴۴/۶٪",
+     "۲۹/۷٪",
+     "۱۸/۶٪",
+     "۷/۱٪"
+    ]
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۶٬۰۰۰٬۰۰۰",
+     "۴٬۵۰۰٬۰۰۰",
+     "۳٬۰۰۰٬۰۰۰",
+     "۱٬۵۰۰٬۰۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "پیش‌پرداخت",
+      "height": "100%",
+      "color": "rgb(239, 68, 68)",
+      "tip": "۶،۰۰۰،۰۰۰ ریال(۴۵٪)"
+     },
+     {
+      "name": "مستقیم (فروش)",
+      "height": "67%",
+      "color": "rgb(6, 182, 212)",
+      "tip": "۴،۰۰۰،۰۰۰ ریال(۳۰٪)"
+     },
+     {
+      "name": "چک وصول‌شده",
+      "height": "42%",
+      "color": "rgb(245, 158, 11)",
+      "tip": "۲،۵۰۰،۰۰۰ ریال(۱۹٪)"
+     },
+     {
+      "name": "سند 26",
+      "height": "16%",
+      "color": "rgb(16, 185, 129)",
+      "tip": "۹۵۰،۰۰۰ ریال(۷٪)"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با ماه قبل",
+    "previous": [
+     "۳،۰۰۰،۰۰۰ ریال",
+     "ماه قبل"
+    ],
+    "current": [
+     "۱۳،۴۵۰،۰۰۰ ریال",
+     "این ماه"
+    ],
+    "change": "↑ +۱۰،۴۵۰،۰۰۰ ریال",
+    "percent": "(۳۴۸٪)",
+    "tone": "rose"
+   },
+   "average": {
+    "title": "متوسط درآمد روزانه",
+    "amount": "۴۴۸،۳۳۳ ریال",
+    "days": "میانگین در ۳۰ روز"
+   }
+  },
+  "bankGroup": {
+   "selection": "کل بانک‌ها",
+   "periodLabel": "این ماه",
+   "periodSub": "آذر ۱۴۰۵",
+   "days": "۳۰ روز",
+   "changeAccount": true,
+   "balance": "۱۰۵،۷۵۴،۰۰۰ ریال",
+   "statementCount": "۲۴ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "سند 28 - سود سپرده",
+     "shown": "💰 سند 28 - سود سپرده",
+     "icon": "💰",
+     "badges": [],
+     "date": "دیروز، ۱۸ آذر ۱۴۰۵",
+     "amount": "+ ۱۵۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 26 - فروش",
+     "shown": "💰 سند 26 - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "amount": "+ ۹۵۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "اصلاح حقوق - حقوق",
+     "shown": "💰 اصلاح حقوق - حقوق",
+     "icon": "💰",
+     "badges": [],
+     "date": "دوشنبه، ۱۶ آذر ۱۴۰۵",
+     "amount": "۱۳۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 24 - علی",
+     "shown": "🧾 سند 24 - علی",
+     "icon": "🧾",
+     "badges": [],
+     "date": "دوشنبه، ۱۶ آذر ۱۴۰۵",
+     "amount": "+ ۱،۰۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 22",
+     "shown": "📄 سند 22",
+     "icon": "📄",
+     "badges": [],
+     "date": "شنبه، ۱۴ آذر ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "قرض به رضا",
+     "shown": "🧾 قرض به رضا",
+     "icon": "🧾",
+     "badges": [],
+     "date": "جمعه، ۱۳ آذر ۱۴۰۵",
+     "amount": "۳،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "ملت",
+     "shown": "🏦 ملت",
+     "icon": "🏦",
+     "badges": [],
+     "date": "جمعه، ۱۳ آذر ۱۴۰۵",
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "ملت",
+     "shown": "🏦 ملت",
+     "icon": "🏦",
+     "badges": [],
+     "date": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "amount": "۱،۷۰۴،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت وجه فروش - فروش",
+     "shown": "💰 برگشت وجه فروش - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "چهارشنبه، ۱۱ آذر ۱۴۰۵",
+     "amount": "+ ۱۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 19 - قبض برق",
+     "shown": "🧾 سند 19 - قبض برق",
+     "icon": "🧾",
+     "badges": [],
+     "date": "چهارشنبه، ۱۱ آذر ۱۴۰۵",
+     "amount": "۲،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "چک مسترد - حمل و نقل",
+     "shown": "🧾 چک مسترد - حمل و نقل",
+     "icon": "🧾",
+     "badges": [],
+     "date": "سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "amount": "۸۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 18 - خوراک",
+     "shown": "🍔 سند 18 - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "amount": "۳،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "چک وصول‌شده - فروش",
+     "shown": "💰 چک وصول‌شده - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "دوشنبه، ۹ آذر ۱۴۰۵",
+     "amount": "+ ۲،۵۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت وجه - لوازم التحریر",
+     "shown": "🧾 برگشت وجه - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "دوشنبه، ۹ آذر ۱۴۰۵",
+     "amount": "+ ۲۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "چک لغوشده - خوراک",
+     "shown": "🍔 چک لغوشده - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "یکشنبه، ۸ آذر ۱۴۰۵",
+     "amount": "۱،۵۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 16 - لوازم التحریر",
+     "shown": "🧾 سند 16 - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "یکشنبه، ۸ آذر ۱۴۰۵",
+     "amount": "۸۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت حمل - حمل و نقل",
+     "shown": "🧾 برگشت حمل - حمل و نقل",
+     "icon": "🧾",
+     "badges": [
+      "اصلاحیه #۱۴"
+     ],
+     "date": "شنبه، ۷ آذر ۱۴۰۵",
+     "amount": "- ۶۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": true,
+     "struck": false
+    },
+    {
+     "title": "سند 14 - حمل و نقل",
+     "shown": "🧾 سند 14 - حمل و نقل",
+     "icon": "🧾",
+     "badges": [
+      "برگشت‌خورده"
+     ],
+     "date": "جمعه، ۶ آذر ۱۴۰۵",
+     "amount": "۶۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": true
+    },
+    {
+     "title": "پیش‌پرداخت - فروش",
+     "shown": "💰 پیش‌پرداخت - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "پنجشنبه، ۵ آذر ۱۴۰۵",
+     "amount": "+ ۶،۰۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 13 - پزشکی و دارو",
+     "shown": "🧾 سند 13 - پزشکی و دارو",
+     "icon": "🧾",
+     "badges": [],
+     "date": "پنجشنبه، ۵ آذر ۱۴۰۵",
+     "amount": "۲،۵۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "مصالح - لوازم التحریر",
+     "shown": "🧾 مصالح - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "چهارشنبه، ۴ آذر ۱۴۰۵",
+     "amount": "۴،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 12 - نان و لبنیات",
+     "shown": "🧾 سند 12 - نان و لبنیات",
+     "icon": "🧾",
+     "badges": [],
+     "date": "سه‌شنبه، ۳ آذر ۱۴۰۵",
+     "amount": "۴۲۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 10 - اجاره خانه",
+     "shown": "🧾 سند 10 - اجاره خانه",
+     "icon": "🧾",
+     "badges": [],
+     "date": "دوشنبه، ۲ آذر ۱۴۰۵",
+     "amount": "۱۵،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 9 - حقوق",
+     "shown": "💰 سند 9 - حقوق",
+     "icon": "💰",
+     "badges": [],
+     "date": "یکشنبه، ۱ آذر ۱۴۰۵",
+     "amount": "+ ۴۵،۰۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    }
+   ],
+   "moreButton": "بستن ریز اسناد ↑",
+   "overall": {
+    "name": "کل بانک‌ها",
+    "amount": "۱۰۵،۷۵۴،۰۰۰ ریال",
+    "hint": "تفکیک سرفصل‌ها برای دیدن ریز تفصیلی، سرفصل را انتخاب کنید",
+    "message": null,
+    "legend": [
+     "حقوق ← تفصیلی (۴۳٪)۴۵،۱۳۰،۰۰۰ ریال",
+     "اجاره خانه ← تفصیلی (۱۴٪)۱۵،۰۰۰،۰۰۰ ریال",
+     "فروش ← تفصیلی (۱۳٪)۱۳،۵۵۰،۰۰۰ ریال",
+     "سایر سرفصل‌ها ← تفصیلی (۱۲٪)۱۳،۰۰۰،۰۰۰ ریال",
+     "ملت ← تفصیلی (۶٪)۶،۷۰۴،۰۰۰ ریال",
+     "خوراک ← تفصیلی (۵٪)۵،۴۲۰،۰۰۰ ریال"
+    ],
+    "labels": [
+     "۴۲/۷٪",
+     "۱۴/۲٪",
+     "۱۲/۸٪",
+     "۱۲/۳٪",
+     "۶/۳٪",
+     "۵/۱٪"
+    ]
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۴۵٬۱۳۰٬۰۰۰",
+     "۳۳٬۸۴۷٬۵۰۰",
+     "۲۲٬۵۶۵٬۰۰۰",
+     "۱۱٬۲۸۲٬۵۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "حقوق",
+      "height": "100%",
+      "color": "rgb(245, 158, 11)",
+      "tip": "۴۵،۱۳۰،۰۰۰ ریال(۴۳٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "اجاره خانه",
+      "height": "33%",
+      "color": "rgb(6, 182, 212)",
+      "tip": "۱۵،۰۰۰،۰۰۰ ریال(۱۴٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "فروش",
+      "height": "30%",
+      "color": "rgb(6, 182, 212)",
+      "tip": "۱۳،۵۵۰،۰۰۰ ریال(۱۳٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "سایر سرفصل‌ها",
+      "height": "29%",
+      "color": "rgb(139, 92, 246)",
+      "tip": "۱۳،۰۰۰،۰۰۰ ریال(۱۲٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "ملت",
+      "height": "15%",
+      "color": "rgb(59, 130, 246)",
+      "tip": "۶،۷۰۴،۰۰۰ ریال(۶٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "خوراک",
+      "height": "12%",
+      "color": "rgb(236, 72, 153)",
+      "tip": "۵،۴۲۰،۰۰۰ ریال(۵٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "لوازم التحریر",
+      "height": "11%",
+      "color": "rgb(99, 102, 241)",
+      "tip": "۵،۰۰۰،۰۰۰ ریال(۵٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "قبض برق",
+      "height": "6%",
+      "color": "rgb(20, 184, 166)",
+      "tip": "۲،۷۰۰،۰۰۰ ریال(۳٪) کلیک جهت تفصیلی"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با ماه قبل",
+    "previous": [
+     "۶۰،۳۵۰،۰۰۰ ریال",
+     "ماه قبل"
+    ],
+    "current": [
+     "۱۰۵،۷۵۴،۰۰۰ ریال",
+     "این ماه"
+    ],
+    "change": "↑ +۴۵،۴۰۴،۰۰۰ ریال",
+    "percent": "(۷۵٪)",
+    "tone": "rose"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۳،۵۲۵،۱۳۳ ریال",
+    "days": "میانگین در ۳۰ روز"
+   },
+   "horizontal": [
+    {
+     "text": "حقوق ← تفصیلی ۴۳٪۴۵،۱۳۰،۰۰۰ ریال",
+     "width": "100%"
+    },
+    {
+     "text": "اجاره خانه ← تفصیلی ۱۴٪۱۵،۰۰۰،۰۰۰ ریال",
+     "width": "33%"
+    },
+    {
+     "text": "فروش ← تفصیلی ۱۳٪۱۳،۵۵۰،۰۰۰ ریال",
+     "width": "30%"
+    },
+    {
+     "text": "سایر سرفصل‌ها ← تفصیلی ۱۲٪۱۳،۰۰۰،۰۰۰ ریال",
+     "width": "29%"
+    },
+    {
+     "text": "ملت ← تفصیلی ۶٪۶،۷۰۴،۰۰۰ ریال",
+     "width": "15%"
+    },
+    {
+     "text": "خوراک ← تفصیلی ۵٪۵،۴۲۰،۰۰۰ ریال",
+     "width": "12%"
+    },
+    {
+     "text": "لوازم التحریر ← تفصیلی ۵٪۵،۰۰۰،۰۰۰ ریال",
+     "width": "11%"
+    },
+    {
+     "text": "قبض برق ← تفصیلی ۳٪۲،۷۰۰،۰۰۰ ریال",
+     "width": "6%"
+    }
+   ]
+  },
+  "bankMellat": {
+   "selection": "ملت",
+   "periodLabel": "این ماه",
+   "periodSub": "آذر ۱۴۰۵",
+   "days": "۳۰ روز",
+   "changeAccount": true,
+   "balance": "۱۰۴،۸۰۴،۰۰۰ ریال",
+   "statementCount": "۲۳ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "سند 28 - سود سپرده",
+     "shown": "💰 سند 28 - سود سپرده",
+     "icon": "💰",
+     "badges": [],
+     "date": "دیروز، ۱۸ آذر ۱۴۰۵",
+     "amount": "+ ۱۵۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "اصلاح حقوق - حقوق",
+     "shown": "💰 اصلاح حقوق - حقوق",
+     "icon": "💰",
+     "badges": [],
+     "date": "دوشنبه، ۱۶ آذر ۱۴۰۵",
+     "amount": "۱۳۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 24 - علی",
+     "shown": "🧾 سند 24 - علی",
+     "icon": "🧾",
+     "badges": [],
+     "date": "دوشنبه، ۱۶ آذر ۱۴۰۵",
+     "amount": "+ ۱،۰۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 22",
+     "shown": "📄 سند 22",
+     "icon": "📄",
+     "badges": [],
+     "date": "شنبه، ۱۴ آذر ۱۴۰۵",
+     "amount": "۱۰،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "قرض به رضا",
+     "shown": "🧾 قرض به رضا",
+     "icon": "🧾",
+     "badges": [],
+     "date": "جمعه، ۱۳ آذر ۱۴۰۵",
+     "amount": "۳،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "ملت",
+     "shown": "🏦 ملت",
+     "icon": "🏦",
+     "badges": [],
+     "date": "جمعه، ۱۳ آذر ۱۴۰۵",
+     "amount": "۵،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "ملت",
+     "shown": "🏦 ملت",
+     "icon": "🏦",
+     "badges": [],
+     "date": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "amount": "۱،۷۰۴،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت وجه فروش - فروش",
+     "shown": "💰 برگشت وجه فروش - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "چهارشنبه، ۱۱ آذر ۱۴۰۵",
+     "amount": "+ ۱۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 19 - قبض برق",
+     "shown": "🧾 سند 19 - قبض برق",
+     "icon": "🧾",
+     "badges": [],
+     "date": "چهارشنبه، ۱۱ آذر ۱۴۰۵",
+     "amount": "۲،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "چک مسترد - حمل و نقل",
+     "shown": "🧾 چک مسترد - حمل و نقل",
+     "icon": "🧾",
+     "badges": [],
+     "date": "سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "amount": "۸۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 18 - خوراک",
+     "shown": "🍔 سند 18 - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "amount": "۳،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "چک وصول‌شده - فروش",
+     "shown": "💰 چک وصول‌شده - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "دوشنبه، ۹ آذر ۱۴۰۵",
+     "amount": "+ ۲،۵۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت وجه - لوازم التحریر",
+     "shown": "🧾 برگشت وجه - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "دوشنبه، ۹ آذر ۱۴۰۵",
+     "amount": "+ ۲۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "چک لغوشده - خوراک",
+     "shown": "🍔 چک لغوشده - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "یکشنبه، ۸ آذر ۱۴۰۵",
+     "amount": "۱،۵۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 16 - لوازم التحریر",
+     "shown": "🧾 سند 16 - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "یکشنبه، ۸ آذر ۱۴۰۵",
+     "amount": "۸۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت حمل - حمل و نقل",
+     "shown": "🧾 برگشت حمل - حمل و نقل",
+     "icon": "🧾",
+     "badges": [
+      "اصلاحیه #۱۴"
+     ],
+     "date": "شنبه، ۷ آذر ۱۴۰۵",
+     "amount": "- ۶۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": true,
+     "struck": false
+    },
+    {
+     "title": "سند 14 - حمل و نقل",
+     "shown": "🧾 سند 14 - حمل و نقل",
+     "icon": "🧾",
+     "badges": [
+      "برگشت‌خورده"
+     ],
+     "date": "جمعه، ۶ آذر ۱۴۰۵",
+     "amount": "۶۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": true
+    },
+    {
+     "title": "پیش‌پرداخت - فروش",
+     "shown": "💰 پیش‌پرداخت - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "پنجشنبه، ۵ آذر ۱۴۰۵",
+     "amount": "+ ۶،۰۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 13 - پزشکی و دارو",
+     "shown": "🧾 سند 13 - پزشکی و دارو",
+     "icon": "🧾",
+     "badges": [],
+     "date": "پنجشنبه، ۵ آذر ۱۴۰۵",
+     "amount": "۲،۵۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "مصالح - لوازم التحریر",
+     "shown": "🧾 مصالح - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "چهارشنبه، ۴ آذر ۱۴۰۵",
+     "amount": "۴،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 12 - نان و لبنیات",
+     "shown": "🧾 سند 12 - نان و لبنیات",
+     "icon": "🧾",
+     "badges": [],
+     "date": "سه‌شنبه، ۳ آذر ۱۴۰۵",
+     "amount": "۴۲۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 10 - اجاره خانه",
+     "shown": "🧾 سند 10 - اجاره خانه",
+     "icon": "🧾",
+     "badges": [],
+     "date": "دوشنبه، ۲ آذر ۱۴۰۵",
+     "amount": "۱۵،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 9 - حقوق",
+     "shown": "💰 سند 9 - حقوق",
+     "icon": "💰",
+     "badges": [],
+     "date": "یکشنبه، ۱ آذر ۱۴۰۵",
+     "amount": "+ ۴۵،۰۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "reversal": false,
+     "struck": false
+    }
+   ],
+   "moreButton": "بستن ریز اسناد ↑",
+   "overall": {
+    "name": "ملت",
+    "amount": "۱۰۴،۸۰۴،۰۰۰ ریال",
+    "hint": null,
+    "message": "به‌دلیل تعدیلات اصلاحی، نمودار دایره‌ای نمایش داده نمی‌شود؛ فهرست مبالغ خالص را ببینید.",
+    "legend": [],
+    "labels": []
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۴۵٬۰۰۰٬۰۰۰",
+     "۳۳٬۷۵۰٬۰۰۰",
+     "۲۲٬۵۰۰٬۰۰۰",
+     "۱۱٬۲۵۰٬۰۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "سند 9",
+      "height": "100%",
+      "color": "rgb(16, 185, 129)",
+      "tip": "۴۵،۰۰۰،۰۰۰ ریال(۴۳٪)"
+     },
+     {
+      "name": "سند 10",
+      "height": "33%",
+      "color": "rgb(99, 102, 241)",
+      "tip": "۱۵،۰۰۰،۰۰۰ ریال(۱۴٪)"
+     },
+     {
+      "name": "سند 22",
+      "height": "22%",
+      "color": "rgb(239, 68, 68)",
+      "tip": "۱۰،۰۰۰،۰۰۰ ریال(۱۰٪)"
+     },
+     {
+      "name": "پیش‌پرداخت",
+      "height": "13%",
+      "color": "rgb(59, 130, 246)",
+      "tip": "۶،۰۰۰،۰۰۰ ریال(۶٪)"
+     },
+     {
+      "name": "مصالح",
+      "height": "9%",
+      "color": "rgb(20, 184, 166)",
+      "tip": "۴،۰۰۰،۰۰۰ ریال(۴٪)"
+     },
+     {
+      "name": "قرض به رضا",
+      "height": "7%",
+      "color": "rgb(139, 92, 246)",
+      "tip": "۳،۰۰۰،۰۰۰ ریال(۳٪)"
+     },
+     {
+      "name": "سند 18",
+      "height": "7%",
+      "color": "rgb(249, 115, 22)",
+      "tip": "۳،۰۰۰،۰۰۰ ریال(۳٪)"
+     },
+     {
+      "name": "چک وصول‌شده",
+      "height": "6%",
+      "color": "rgb(99, 102, 241)",
+      "tip": "۲،۵۰۰،۰۰۰ ریال(۲٪)"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با ماه قبل",
+    "previous": [
+     "۵۷،۳۵۰،۰۰۰ ریال",
+     "ماه قبل"
+    ],
+    "current": [
+     "۱۰۴،۸۰۴،۰۰۰ ریال",
+     "این ماه"
+    ],
+    "change": "↑ +۴۷،۴۵۴،۰۰۰ ریال",
+    "percent": "(۸۳٪)",
+    "tone": "rose"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۳،۴۹۳،۴۶۷ ریال",
+    "days": "میانگین در ۳۰ روز"
+   }
+  },
+  "personReza": {
+   "selection": "رضا",
+   "periodLabel": "این ماه",
+   "periodSub": "آذر ۱۴۰۵",
+   "days": "۳۰ روز",
+   "changeAccount": true,
+   "balance": "۳،۰۰۰،۰۰۰ ریال",
+   "statementCount": "۱ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "قرض به رضا",
+     "shown": "🧾 قرض به رضا",
+     "icon": "🧾",
+     "badges": [],
+     "date": "جمعه، ۱۳ آذر ۱۴۰۵",
+     "amount": "۳،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    }
+   ],
+   "moreButton": null,
+   "overall": {
+    "name": "رضا",
+    "amount": "۳،۰۰۰،۰۰۰ ریال",
+    "hint": null,
+    "message": null,
+    "legend": [
+     "قرض به رضا (۱۰۰٪)۳،۰۰۰،۰۰۰ ریال"
+    ],
+    "labels": [
+     "۱۰۰/۰٪"
+    ]
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۳٬۰۰۰٬۰۰۰",
+     "۲٬۲۵۰٬۰۰۰",
+     "۱٬۵۰۰٬۰۰۰",
+     "۷۵۰٬۰۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "قرض به رضا",
+      "height": "100%",
+      "color": "rgb(16, 185, 129)",
+      "tip": "۳،۰۰۰،۰۰۰ ریال(۱۰۰٪)"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با ماه قبل",
+    "previous": [
+     "۰ ریال",
+     "ماه قبل"
+    ],
+    "current": [
+     "۳،۰۰۰،۰۰۰ ریال",
+     "این ماه"
+    ],
+    "change": "↑ +۳،۰۰۰،۰۰۰ ریال",
+    "percent": "(۱۰۰٪)",
+    "tone": "rose"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۱۰۰،۰۰۰ ریال",
+    "days": "میانگین در ۳۰ روز"
+   }
+  },
+  "expense_today": {
+   "selection": "کل هزینه‌ها",
+   "periodLabel": "امروز",
+   "periodSub": "امروز، ۱۹ آذر ۱۴۰۵",
+   "days": "۱ روز",
+   "changeAccount": true,
+   "balance": "۰ ریال",
+   "statementCount": "۰ قلم سند ثبت‌شده",
+   "statementEmpty": "تراکنشی برای این حساب در بازه انتخابی ثبت نشده است.",
+   "rows": [],
+   "moreButton": null,
+   "overall": {
+    "name": "کل هزینه‌ها",
+    "amount": "۰ ریال",
+    "hint": "تفکیک سرفصل‌ها برای دیدن ریز تفصیلی، سرفصل را انتخاب کنید",
+    "message": "داده‌ای برای ترسیم نمودار در این بازه ثبت نشده است.",
+    "legend": [],
+    "labels": []
+   },
+   "detail": {
+    "message": "داده‌ای برای مقایسه جزیی وجود ندارد."
+   },
+   "compare": {
+    "title": "مقایسه با دیروز",
+    "previous": [
+     "۰ ریال",
+     "دیروز"
+    ],
+    "current": [
+     "۰ ریال",
+     "امروز"
+    ],
+    "change": "۰ ریال",
+    "percent": "(۰٪)",
+    "tone": "neutral"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۰ ریال",
+    "days": "میانگین در ۱ روز"
+   }
+  },
+  "expense_yesterday": {
+   "selection": "کل هزینه‌ها",
+   "periodLabel": "دیروز",
+   "periodSub": "دیروز، ۱۸ آذر ۱۴۰۵",
+   "days": "۱ روز",
+   "changeAccount": true,
+   "balance": "۰ ریال",
+   "statementCount": "۰ قلم سند ثبت‌شده",
+   "statementEmpty": "تراکنشی برای این حساب در بازه انتخابی ثبت نشده است.",
+   "rows": [],
+   "moreButton": null,
+   "overall": {
+    "name": "کل هزینه‌ها",
+    "amount": "۰ ریال",
+    "hint": "تفکیک سرفصل‌ها برای دیدن ریز تفصیلی، سرفصل را انتخاب کنید",
+    "message": "داده‌ای برای ترسیم نمودار در این بازه ثبت نشده است.",
+    "legend": [],
+    "labels": []
+   },
+   "detail": {
+    "message": "داده‌ای برای مقایسه جزیی وجود ندارد."
+   },
+   "compare": {
+    "title": "مقایسه با پریروز",
+    "previous": [
+     "۶۰،۰۰۰ ریال",
+     "پریروز"
+    ],
+    "current": [
+     "۰ ریال",
+     "دیروز"
+    ],
+    "change": "↓ ۶۰،۰۰۰ ریال",
+    "percent": "(-۱۰۰٪)",
+    "tone": "emerald"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۰ ریال",
+    "days": "میانگین در ۱ روز"
+   }
+  },
+  "expense_thisWeek": {
+   "selection": "کل هزینه‌ها",
+   "periodLabel": "این هفته",
+   "periodSub": "از جمعه، ۱۳ آذر ۱۴۰۵ تا امروز",
+   "days": "۷ روز",
+   "changeAccount": true,
+   "balance": "۳۱۰،۰۰۰ ریال",
+   "statementCount": "۲ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "سند 27 - کتاب و کلاس زبان",
+     "shown": "📄 سند 27 - کتاب و کلاس زبان",
+     "icon": "📄",
+     "badges": [],
+     "date": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "amount": "۶۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 23",
+     "shown": "📄 سند 23",
+     "icon": "📄",
+     "badges": [],
+     "date": "یکشنبه، ۱۵ آذر ۱۴۰۵",
+     "amount": "۲۵۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    }
+   ],
+   "moreButton": null,
+   "overall": {
+    "name": "کل هزینه‌ها",
+    "amount": "۳۱۰،۰۰۰ ریال",
+    "hint": "تفکیک سرفصل‌ها برای دیدن ریز تفصیلی، سرفصل را انتخاب کنید",
+    "message": null,
+    "legend": [
+     "سایر سرفصل‌ها ← تفصیلی (۸۱٪)۲۵۰،۰۰۰ ریال",
+     "کتاب و کلاس زبان ← تفصیلی (۱۹٪)۶۰،۰۰۰ ریال"
+    ],
+    "labels": [
+     "۸۰/۶٪",
+     "۱۹/۴٪"
+    ]
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۲۵۰٬۰۰۰",
+     "۱۸۷٬۵۰۰",
+     "۱۲۵٬۰۰۰",
+     "۶۲٬۵۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "سایر سرفصل‌ها",
+      "height": "100%",
+      "color": "rgb(6, 182, 212)",
+      "tip": "۲۵۰،۰۰۰ ریال(۸۱٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "کتاب و کلاس زبان",
+      "height": "24%",
+      "color": "rgb(16, 185, 129)",
+      "tip": "۶۰،۰۰۰ ریال(۱۹٪) کلیک جهت تفصیلی"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با هفته قبل",
+    "previous": [
+     "۲،۷۰۰،۰۰۰ ریال",
+     "هفته قبل"
+    ],
+    "current": [
+     "۳۱۰،۰۰۰ ریال",
+     "این هفته"
+    ],
+    "change": "↓ ۲،۳۹۰،۰۰۰ ریال",
+    "percent": "(-۸۹٪)",
+    "tone": "emerald"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۴۴،۲۸۶ ریال",
+    "days": "میانگین در ۷ روز"
+   }
+  },
+  "expense_lastWeek": {
+   "selection": "کل هزینه‌ها",
+   "periodLabel": "هفته قبل",
+   "periodSub": "از جمعه، ۶ آذر ۱۴۰۵ تا پنجشنبه، ۱۲ آذر ۱۴۰۵",
+   "days": "۷ روز",
+   "changeAccount": true,
+   "balance": "۲،۷۰۰،۰۰۰ ریال",
+   "statementCount": "۹ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "خوراک",
+     "shown": "🍔 خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "amount": "۵۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "قبض برق",
+     "shown": "🧾 قبض برق",
+     "icon": "🧾",
+     "badges": [],
+     "date": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "amount": "۷۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت وجه فروش - فروش",
+     "shown": "💰 برگشت وجه فروش - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "چهارشنبه، ۱۱ آذر ۱۴۰۵",
+     "amount": "- ۱۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت وجه - لوازم التحریر",
+     "shown": "🧾 برگشت وجه - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "دوشنبه، ۹ آذر ۱۴۰۵",
+     "amount": "- ۲۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 16 - لوازم التحریر",
+     "shown": "🧾 سند 16 - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "یکشنبه، ۸ آذر ۱۴۰۵",
+     "amount": "۸۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "دارو پدر - پزشکی و دارو",
+     "shown": "🧾 دارو پدر - پزشکی و دارو",
+     "icon": "🧾",
+     "badges": [],
+     "date": "شنبه، ۷ آذر ۱۴۰۵",
+     "amount": "۳۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت حمل - حمل و نقل",
+     "shown": "🧾 برگشت حمل - حمل و نقل",
+     "icon": "🧾",
+     "badges": [
+      "اصلاحیه #۱۴"
+     ],
+     "date": "شنبه، ۷ آذر ۱۴۰۵",
+     "amount": "- ۶۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": true,
+     "struck": false
+    },
+    {
+     "title": "کلاس سارا - کتاب و کلاس زبان",
+     "shown": "📄 کلاس سارا - کتاب و کلاس زبان",
+     "icon": "📄",
+     "badges": [],
+     "date": "جمعه، ۶ آذر ۱۴۰۵",
+     "amount": "۷۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 14 - حمل و نقل",
+     "shown": "🧾 سند 14 - حمل و نقل",
+     "icon": "🧾",
+     "badges": [
+      "برگشت‌خورده"
+     ],
+     "date": "جمعه، ۶ آذر ۱۴۰۵",
+     "amount": "۶۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": true
+    }
+   ],
+   "moreButton": "بستن ریز اسناد ↑",
+   "overall": {
+    "name": "کل هزینه‌ها",
+    "amount": "۲،۷۰۰،۰۰۰ ریال",
+    "hint": "تفکیک سرفصل‌ها برای دیدن ریز تفصیلی، سرفصل را انتخاب کنید",
+    "message": "به‌دلیل تعدیلات اصلاحی، نمودار دایره‌ای نمایش داده نمی‌شود؛ فهرست مبالغ خالص را ببینید.",
+    "legend": [],
+    "labels": []
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۷۰۰٬۰۰۰",
+     "۵۲۵٬۰۰۰",
+     "۳۵۰٬۰۰۰",
+     "۱۷۵٬۰۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "قبض برق",
+      "height": "100%",
+      "color": "rgb(6, 182, 212)",
+      "tip": "۷۰۰،۰۰۰ ریال(۲۶٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "کتاب و کلاس زبان",
+      "height": "100%",
+      "color": "rgb(236, 72, 153)",
+      "tip": "۷۰۰،۰۰۰ ریال(۲۶٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "لوازم التحریر",
+      "height": "86%",
+      "color": "rgb(139, 92, 246)",
+      "tip": "۶۰۰،۰۰۰ ریال(۲۲٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "خوراک",
+      "height": "71%",
+      "color": "rgb(16, 185, 129)",
+      "tip": "۵۰۰،۰۰۰ ریال(۱۹٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "علی",
+      "height": "71%",
+      "color": "rgb(245, 158, 11)",
+      "tip": "۵۰۰،۰۰۰ ریال(۱۹٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "پزشکی و دارو",
+      "height": "43%",
+      "color": "rgb(59, 130, 246)",
+      "tip": "۳۰۰،۰۰۰ ریال(۱۱٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "فروش",
+      "height": "4%",
+      "color": "rgb(239, 68, 68)",
+      "tip": "-۱۰۰،۰۰۰ ریال(-۴٪) کلیک جهت تفصیلی"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با دو هفته قبل",
+    "previous": [
+     "۲۲،۷۰۰،۰۰۰ ریال",
+     "دو هفته قبل"
+    ],
+    "current": [
+     "۲،۷۰۰،۰۰۰ ریال",
+     "هفته قبل"
+    ],
+    "change": "↓ ۲۰،۰۰۰،۰۰۰ ریال",
+    "percent": "(-۸۸٪)",
+    "tone": "emerald"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۳۸۵،۷۱۴ ریال",
+    "days": "میانگین در ۷ روز"
+   }
+  },
+  "expense_lastMonth": {
+   "selection": "کل هزینه‌ها",
+   "periodLabel": "ماه قبل",
+   "periodSub": "آبان ۱۴۰۵",
+   "days": "۳۰ روز",
+   "changeAccount": true,
+   "balance": "۱۶،۲۵۰،۰۰۰ ریال",
+   "statementCount": "۳ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "سند 7 - حمل و نقل",
+     "shown": "🧾 سند 7 - حمل و نقل",
+     "icon": "🧾",
+     "badges": [],
+     "date": "چهارشنبه، ۲۰ آبان ۱۴۰۵",
+     "amount": "۳۵۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 6 - اجاره خانه",
+     "shown": "🧾 سند 6 - اجاره خانه",
+     "icon": "🧾",
+     "badges": [],
+     "date": "یکشنبه، ۱۰ آبان ۱۴۰۵",
+     "amount": "۱۵،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 5 - نان و لبنیات",
+     "shown": "🧾 سند 5 - نان و لبنیات",
+     "icon": "🧾",
+     "badges": [],
+     "date": "یکشنبه، ۳ آبان ۱۴۰۵",
+     "amount": "۹۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    }
+   ],
+   "moreButton": null,
+   "overall": {
+    "name": "کل هزینه‌ها",
+    "amount": "۱۶،۲۵۰،۰۰۰ ریال",
+    "hint": "تفکیک سرفصل‌ها برای دیدن ریز تفصیلی، سرفصل را انتخاب کنید",
+    "message": null,
+    "legend": [
+     "اجاره خانه ← تفصیلی (۹۲٪)۱۵،۰۰۰،۰۰۰ ریال",
+     "خوراک ← تفصیلی (۶٪)۹۰۰،۰۰۰ ریال",
+     "حمل و نقل ← تفصیلی (۲٪)۳۵۰،۰۰۰ ریال"
+    ],
+    "labels": [
+     "۹۲/۳٪",
+     "۵/۵٪"
+    ]
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۱۵٬۰۰۰٬۰۰۰",
+     "۱۱٬۲۵۰٬۰۰۰",
+     "۷٬۵۰۰٬۰۰۰",
+     "۳٬۷۵۰٬۰۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "اجاره خانه",
+      "height": "100%",
+      "color": "rgb(6, 182, 212)",
+      "tip": "۱۵،۰۰۰،۰۰۰ ریال(۹۲٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "خوراک",
+      "height": "6%",
+      "color": "rgb(245, 158, 11)",
+      "tip": "۹۰۰،۰۰۰ ریال(۶٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "حمل و نقل",
+      "height": "4%",
+      "color": "rgb(16, 185, 129)",
+      "tip": "۳۵۰،۰۰۰ ریال(۲٪) کلیک جهت تفصیلی"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با دو ماه قبل",
+    "previous": [
+     "۱۶،۲۰۰،۰۰۰ ریال",
+     "دو ماه قبل"
+    ],
+    "current": [
+     "۱۶،۲۵۰،۰۰۰ ریال",
+     "ماه قبل"
+    ],
+    "change": "↑ +۵۰،۰۰۰ ریال",
+    "percent": "(۰٪)",
+    "tone": "rose"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۵۴۱،۶۶۷ ریال",
+    "days": "میانگین در ۳۰ روز"
+   }
+  },
+  "expense_thisYear": {
+   "selection": "کل هزینه‌ها",
+   "periodLabel": "امسال",
+   "periodSub": "سال ۱۴۰۵",
+   "days": "۳۶۵ روز",
+   "changeAccount": true,
+   "balance": "۵۸،۷۵۰،۰۰۰ ریال",
+   "statementCount": "۲۳ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "سند 30 - خوراک",
+     "shown": "🍔 سند 30 - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "چهارشنبه، ۲ دی ۱۴۰۵",
+     "amount": "۵۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 29 - خوراک",
+     "shown": "🍔 سند 29 - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "دوشنبه، ۳۰ آذر ۱۴۰۵",
+     "amount": "۹۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 27 - کتاب و کلاس زبان",
+     "shown": "📄 سند 27 - کتاب و کلاس زبان",
+     "icon": "📄",
+     "badges": [],
+     "date": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "amount": "۶۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 23",
+     "shown": "📄 سند 23",
+     "icon": "📄",
+     "badges": [],
+     "date": "یکشنبه، ۱۵ آذر ۱۴۰۵",
+     "amount": "۲۵۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "خوراک",
+     "shown": "🍔 خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "amount": "۵۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "قبض برق",
+     "shown": "🧾 قبض برق",
+     "icon": "🧾",
+     "badges": [],
+     "date": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "amount": "۷۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت وجه فروش - فروش",
+     "shown": "💰 برگشت وجه فروش - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "چهارشنبه، ۱۱ آذر ۱۴۰۵",
+     "amount": "- ۱۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت وجه - لوازم التحریر",
+     "shown": "🧾 برگشت وجه - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "دوشنبه، ۹ آذر ۱۴۰۵",
+     "amount": "- ۲۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 16 - لوازم التحریر",
+     "shown": "🧾 سند 16 - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "یکشنبه، ۸ آذر ۱۴۰۵",
+     "amount": "۸۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "دارو پدر - پزشکی و دارو",
+     "shown": "🧾 دارو پدر - پزشکی و دارو",
+     "icon": "🧾",
+     "badges": [],
+     "date": "شنبه، ۷ آذر ۱۴۰۵",
+     "amount": "۳۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت حمل - حمل و نقل",
+     "shown": "🧾 برگشت حمل - حمل و نقل",
+     "icon": "🧾",
+     "badges": [
+      "اصلاحیه #۱۴"
+     ],
+     "date": "شنبه، ۷ آذر ۱۴۰۵",
+     "amount": "- ۶۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": true,
+     "struck": false
+    },
+    {
+     "title": "کلاس سارا - کتاب و کلاس زبان",
+     "shown": "📄 کلاس سارا - کتاب و کلاس زبان",
+     "icon": "📄",
+     "badges": [],
+     "date": "جمعه، ۶ آذر ۱۴۰۵",
+     "amount": "۷۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 14 - حمل و نقل",
+     "shown": "🧾 سند 14 - حمل و نقل",
+     "icon": "🧾",
+     "badges": [
+      "برگشت‌خورده"
+     ],
+     "date": "جمعه، ۶ آذر ۱۴۰۵",
+     "amount": "۶۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": true
+    },
+    {
+     "title": "سند 13 - پزشکی و دارو",
+     "shown": "🧾 سند 13 - پزشکی و دارو",
+     "icon": "🧾",
+     "badges": [],
+     "date": "پنجشنبه، ۵ آذر ۱۴۰۵",
+     "amount": "۲،۵۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "مصالح - لوازم التحریر",
+     "shown": "🧾 مصالح - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "چهارشنبه، ۴ آذر ۱۴۰۵",
+     "amount": "۴،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 12 - نان و لبنیات",
+     "shown": "🧾 سند 12 - نان و لبنیات",
+     "icon": "🧾",
+     "badges": [],
+     "date": "سه‌شنبه، ۳ آذر ۱۴۰۵",
+     "amount": "۴۲۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 11 - خوراک",
+     "shown": "🍔 سند 11 - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "سه‌شنبه، ۳ آذر ۱۴۰۵",
+     "amount": "۷۸۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 10 - اجاره خانه",
+     "shown": "🧾 سند 10 - اجاره خانه",
+     "icon": "🧾",
+     "badges": [],
+     "date": "دوشنبه، ۲ آذر ۱۴۰۵",
+     "amount": "۱۵،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 7 - حمل و نقل",
+     "shown": "🧾 سند 7 - حمل و نقل",
+     "icon": "🧾",
+     "badges": [],
+     "date": "چهارشنبه، ۲۰ آبان ۱۴۰۵",
+     "amount": "۳۵۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 6 - اجاره خانه",
+     "shown": "🧾 سند 6 - اجاره خانه",
+     "icon": "🧾",
+     "badges": [],
+     "date": "یکشنبه، ۱۰ آبان ۱۴۰۵",
+     "amount": "۱۵،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 5 - نان و لبنیات",
+     "shown": "🧾 سند 5 - نان و لبنیات",
+     "icon": "🧾",
+     "badges": [],
+     "date": "یکشنبه، ۳ آبان ۱۴۰۵",
+     "amount": "۹۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 3 - اجاره خانه",
+     "shown": "🧾 سند 3 - اجاره خانه",
+     "icon": "🧾",
+     "badges": [],
+     "date": "جمعه، ۱۰ مهر ۱۴۰۵",
+     "amount": "۱۵،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 2 - خوراک",
+     "shown": "🍔 سند 2 - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "یکشنبه، ۵ مهر ۱۴۰۵",
+     "amount": "۱،۲۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    }
+   ],
+   "moreButton": "بستن ریز اسناد ↑",
+   "overall": {
+    "name": "کل هزینه‌ها",
+    "amount": "۵۸،۷۵۰،۰۰۰ ریال",
+    "hint": "تفکیک سرفصل‌ها برای دیدن ریز تفصیلی، سرفصل را انتخاب کنید",
+    "message": "به‌دلیل تعدیلات اصلاحی، نمودار دایره‌ای نمایش داده نمی‌شود؛ فهرست مبالغ خالص را ببینید.",
+    "legend": [],
+    "labels": []
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۴۵٬۰۰۰٬۰۰۰",
+     "۳۳٬۷۵۰٬۰۰۰",
+     "۲۲٬۵۰۰٬۰۰۰",
+     "۱۱٬۲۵۰٬۰۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "اجاره خانه",
+      "height": "100%",
+      "color": "rgb(99, 102, 241)",
+      "tip": "۴۵،۰۰۰،۰۰۰ ریال(۷۷٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "لوازم التحریر",
+      "height": "10%",
+      "color": "rgb(236, 72, 153)",
+      "tip": "۴،۶۰۰،۰۰۰ ریال(۸٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "خوراک",
+      "height": "10%",
+      "color": "rgb(16, 185, 129)",
+      "tip": "۴،۳۹۰،۰۰۰ ریال(۷٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "پزشکی و دارو",
+      "height": "6%",
+      "color": "rgb(20, 184, 166)",
+      "tip": "۲،۸۰۰،۰۰۰ ریال(۵٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "کتاب و کلاس زبان",
+      "height": "4%",
+      "color": "rgb(6, 182, 212)",
+      "tip": "۷۶۰،۰۰۰ ریال(۱٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "قبض برق",
+      "height": "4%",
+      "color": "rgb(239, 68, 68)",
+      "tip": "۷۰۰،۰۰۰ ریال(۱٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "علی",
+      "height": "4%",
+      "color": "rgb(139, 92, 246)",
+      "tip": "۵۰۰،۰۰۰ ریال(۱٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "حمل و نقل",
+      "height": "4%",
+      "color": "rgb(249, 115, 22)",
+      "tip": "۳۵۰،۰۰۰ ریال(۱٪) کلیک جهت تفصیلی"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با سال قبل",
+    "previous": [
+     "۱،۰۰۰،۰۰۰ ریال",
+     "سال قبل"
+    ],
+    "current": [
+     "۵۸،۷۵۰،۰۰۰ ریال",
+     "امسال"
+    ],
+    "change": "↑ +۵۷،۷۵۰،۰۰۰ ریال",
+    "percent": "(۵۷۷۵٪)",
+    "tone": "rose"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۱۶۰،۹۵۹ ریال",
+    "days": "میانگین در ۳۶۵ روز"
+   }
+  },
+  "expense_lastYear": {
+   "selection": "کل هزینه‌ها",
+   "periodLabel": "سال قبل",
+   "periodSub": "سال ۱۴۰۴",
+   "days": "۳۶۵ روز",
+   "changeAccount": true,
+   "balance": "۱،۰۰۰،۰۰۰ ریال",
+   "statementCount": "۱ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "سند 32 - خوراک",
+     "shown": "🍔 سند 32 - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "چهارشنبه، ۲۰ اسفند ۱۴۰۴",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    }
+   ],
+   "moreButton": null,
+   "overall": {
+    "name": "کل هزینه‌ها",
+    "amount": "۱،۰۰۰،۰۰۰ ریال",
+    "hint": "تفکیک سرفصل‌ها برای دیدن ریز تفصیلی، سرفصل را انتخاب کنید",
+    "message": null,
+    "legend": [
+     "خوراک ← تفصیلی (۱۰۰٪)۱،۰۰۰،۰۰۰ ریال"
+    ],
+    "labels": [
+     "۱۰۰/۰٪"
+    ]
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۱٬۰۰۰٬۰۰۰",
+     "۷۵۰٬۰۰۰",
+     "۵۰۰٬۰۰۰",
+     "۲۵۰٬۰۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "خوراک",
+      "height": "100%",
+      "color": "rgb(16, 185, 129)",
+      "tip": "۱،۰۰۰،۰۰۰ ریال(۱۰۰٪) کلیک جهت تفصیلی"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با دو سال قبل",
+    "previous": [
+     "۰ ریال",
+     "دو سال قبل"
+    ],
+    "current": [
+     "۱،۰۰۰،۰۰۰ ریال",
+     "سال قبل"
+    ],
+    "change": "↑ +۱،۰۰۰،۰۰۰ ریال",
+    "percent": "(۱۰۰٪)",
+    "tone": "rose"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۲،۷۴۰ ریال",
+    "days": "میانگین در ۳۶۵ روز"
+   }
+  },
+  "expense_custom": {
+   "selection": "کل هزینه‌ها",
+   "periodLabel": "بازه دلخواه",
+   "periodSub": "از چهارشنبه، ۵ فروردین ۱۴۰۵ تا شنبه، ۱۵ فروردین ۱۴۰۵",
+   "days": "۳۰ روز",
+   "changeAccount": true,
+   "balance": "۰ ریال",
+   "statementCount": "۰ قلم سند ثبت‌شده",
+   "statementEmpty": "تراکنشی برای این حساب در بازه انتخابی ثبت نشده است.",
+   "rows": [],
+   "moreButton": null,
+   "overall": {
+    "name": "کل هزینه‌ها",
+    "amount": "۰ ریال",
+    "hint": "تفکیک سرفصل‌ها برای دیدن ریز تفصیلی، سرفصل را انتخاب کنید",
+    "message": "داده‌ای برای ترسیم نمودار در این بازه ثبت نشده است.",
+    "legend": [],
+    "labels": []
+   },
+   "detail": {
+    "message": "داده‌ای برای مقایسه جزیی وجود ندارد."
+   },
+   "compare": {
+    "title": "مقایسه با دوره مشابه قبل",
+    "previous": [
+     "۱،۰۰۰،۰۰۰ ریال",
+     "دوره مشابه قبل"
+    ],
+    "current": [
+     "۰ ریال",
+     "بازه دلخواه"
+    ],
+    "change": "↓ ۱،۰۰۰،۰۰۰ ریال",
+    "percent": "(-۱۰۰٪)",
+    "tone": "emerald"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۰ ریال",
+    "days": "میانگین در ۳۰ روز"
+   }
+  },
+  "invalidAmount": {
+   "selection": "کل هزینه‌ها",
+   "periodLabel": "این ماه",
+   "periodSub": "آذر ۱۴۰۵",
+   "days": "۳۰ روز",
+   "changeAccount": true,
+   "balance": "۰ ریال",
+   "statementCount": "۱۸ قلم سند ثبت‌شده",
+   "statementEmpty": null,
+   "rows": [
+    {
+     "title": "سند 29 - خوراک",
+     "shown": "🍔 سند 29 - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "دوشنبه، ۳۰ آذر ۱۴۰۵",
+     "amount": "۹۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 27 - کتاب و کلاس زبان",
+     "shown": "📄 سند 27 - کتاب و کلاس زبان",
+     "icon": "📄",
+     "badges": [],
+     "date": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "amount": "۶۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 23",
+     "shown": "📄 سند 23",
+     "icon": "📄",
+     "badges": [],
+     "date": "یکشنبه، ۱۵ آذر ۱۴۰۵",
+     "amount": "۲۵۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "مبلغ خراب - خوراک",
+     "shown": "🍔 مبلغ خراب - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "amount": "۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "خوراک",
+     "shown": "🍔 خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "amount": "۵۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "قبض برق",
+     "shown": "🧾 قبض برق",
+     "icon": "🧾",
+     "badges": [],
+     "date": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "amount": "۷۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت وجه فروش - فروش",
+     "shown": "💰 برگشت وجه فروش - فروش",
+     "icon": "💰",
+     "badges": [],
+     "date": "چهارشنبه، ۱۱ آذر ۱۴۰۵",
+     "amount": "- ۱۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت وجه - لوازم التحریر",
+     "shown": "🧾 برگشت وجه - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "دوشنبه، ۹ آذر ۱۴۰۵",
+     "amount": "- ۲۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 16 - لوازم التحریر",
+     "shown": "🧾 سند 16 - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "یکشنبه، ۸ آذر ۱۴۰۵",
+     "amount": "۸۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "دارو پدر - پزشکی و دارو",
+     "shown": "🧾 دارو پدر - پزشکی و دارو",
+     "icon": "🧾",
+     "badges": [],
+     "date": "شنبه، ۷ آذر ۱۴۰۵",
+     "amount": "۳۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "برگشت حمل - حمل و نقل",
+     "shown": "🧾 برگشت حمل - حمل و نقل",
+     "icon": "🧾",
+     "badges": [
+      "اصلاحیه #۱۴"
+     ],
+     "date": "شنبه، ۷ آذر ۱۴۰۵",
+     "amount": "- ۶۰۰،۰۰۰ ریال",
+     "tone": "amber",
+     "reversal": true,
+     "struck": false
+    },
+    {
+     "title": "کلاس سارا - کتاب و کلاس زبان",
+     "shown": "📄 کلاس سارا - کتاب و کلاس زبان",
+     "icon": "📄",
+     "badges": [],
+     "date": "جمعه، ۶ آذر ۱۴۰۵",
+     "amount": "۷۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 14 - حمل و نقل",
+     "shown": "🧾 سند 14 - حمل و نقل",
+     "icon": "🧾",
+     "badges": [
+      "برگشت‌خورده"
+     ],
+     "date": "جمعه، ۶ آذر ۱۴۰۵",
+     "amount": "۶۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": true
+    },
+    {
+     "title": "سند 13 - پزشکی و دارو",
+     "shown": "🧾 سند 13 - پزشکی و دارو",
+     "icon": "🧾",
+     "badges": [],
+     "date": "پنجشنبه، ۵ آذر ۱۴۰۵",
+     "amount": "۲،۵۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "مصالح - لوازم التحریر",
+     "shown": "🧾 مصالح - لوازم التحریر",
+     "icon": "🧾",
+     "badges": [],
+     "date": "چهارشنبه، ۴ آذر ۱۴۰۵",
+     "amount": "۴،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 12 - نان و لبنیات",
+     "shown": "🧾 سند 12 - نان و لبنیات",
+     "icon": "🧾",
+     "badges": [],
+     "date": "سه‌شنبه، ۳ آذر ۱۴۰۵",
+     "amount": "۴۲۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 11 - خوراک",
+     "shown": "🍔 سند 11 - خوراک",
+     "icon": "🍔",
+     "badges": [],
+     "date": "سه‌شنبه، ۳ آذر ۱۴۰۵",
+     "amount": "۷۸۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    },
+    {
+     "title": "سند 10 - اجاره خانه",
+     "shown": "🧾 سند 10 - اجاره خانه",
+     "icon": "🧾",
+     "badges": [],
+     "date": "دوشنبه، ۲ آذر ۱۴۰۵",
+     "amount": "۱۵،۰۰۰،۰۰۰ ریال",
+     "tone": "plain",
+     "reversal": false,
+     "struck": false
+    }
+   ],
+   "moreButton": "بستن ریز اسناد ↑",
+   "overall": {
+    "name": "کل هزینه‌ها",
+    "amount": "۰ ریال",
+    "hint": "تفکیک سرفصل‌ها برای دیدن ریز تفصیلی، سرفصل را انتخاب کنید",
+    "message": "به‌دلیل تعدیلات اصلاحی، نمودار دایره‌ای نمایش داده نمی‌شود؛ فهرست مبالغ خالص را ببینید.",
+    "legend": [],
+    "labels": []
+   },
+   "detail": {
+    "message": null,
+    "axis": [
+     "۱۵٬۰۰۰٬۰۰۰",
+     "۱۱٬۲۵۰٬۰۰۰",
+     "۷٬۵۰۰٬۰۰۰",
+     "۳٬۷۵۰٬۰۰۰",
+     "۰"
+    ],
+    "bars": [
+     {
+      "name": "اجاره خانه",
+      "height": "100%",
+      "color": "rgb(249, 115, 22)",
+      "tip": "۱۵،۰۰۰،۰۰۰ ریال(NaN٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "لوازم التحریر",
+      "height": "31%",
+      "color": "rgb(236, 72, 153)",
+      "tip": "۴،۶۰۰،۰۰۰ ریال(NaN٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "پزشکی و دارو",
+      "height": "19%",
+      "color": "rgb(20, 184, 166)",
+      "tip": "۲،۸۰۰،۰۰۰ ریال(NaN٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "خوراک",
+      "height": "11%",
+      "color": "rgb(16, 185, 129)",
+      "tip": "۱،۷۰۰،۰۰۰ ریال(NaN٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "کتاب و کلاس زبان",
+      "height": "5%",
+      "color": "rgb(6, 182, 212)",
+      "tip": "۷۶۰،۰۰۰ ریال(NaN٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "قبض برق",
+      "height": "5%",
+      "color": "rgb(239, 68, 68)",
+      "tip": "۷۰۰،۰۰۰ ریال(NaN٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "علی",
+      "height": "4%",
+      "color": "rgb(139, 92, 246)",
+      "tip": "۵۰۰،۰۰۰ ریال(NaN٪) کلیک جهت تفصیلی"
+     },
+     {
+      "name": "سایر سرفصل‌ها",
+      "height": "4%",
+      "color": "rgb(245, 158, 11)",
+      "tip": "۲۵۰،۰۰۰ ریال(NaN٪) کلیک جهت تفصیلی"
+     }
+    ]
+   },
+   "compare": {
+    "title": "مقایسه با ماه قبل",
+    "previous": [
+     "۱۶،۲۵۰،۰۰۰ ریال",
+     "ماه قبل"
+    ],
+    "current": [
+     "۰ ریال",
+     "این ماه"
+    ],
+    "change": "۰ ریال",
+    "percent": "(NaN٪)",
+    "tone": "neutral"
+   },
+   "average": {
+    "title": "متوسط مصرف روزانه",
+    "amount": "۰ ریال",
+    "days": "میانگین در ۳۰ روز"
+   }
+  }
+ }
+}
