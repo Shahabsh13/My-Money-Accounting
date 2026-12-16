@@ -184,12 +184,15 @@ private fun DocumentRow(row: ReportDrillDownRowUi, extras: ReportsExtrasPalette,
     Column(Modifier.fillMaxWidth().background(extras.ListRow).tap(onClick)) {
         val heading = row.dateHeading
         if (heading != null) {
+            // `.hesabno-simple-report-date-group` جعبهٔ flex با `gap: 6px` است: هر واژه (و span ارقام 238) یک آیتم جداست.
             Row(
                 Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 7.dp, bottom = 1.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                WebText(heading, 11f, extras.DateText, FontWeight.Black, lineHeight = 16.5f)
-                Spacer(Modifier.size(6.dp))
+                heading.split(' ').filter { it.isNotEmpty() }.forEach { word ->
+                    WebText(word, 11f, extras.DateText, FontWeight.Black, lineHeight = 16.5f)
+                }
                 Box(Modifier.weight(1f).height(1.dp).background(extras.DateLine))
             }
             Spacer(Modifier.height(3.dp + 2.dp))

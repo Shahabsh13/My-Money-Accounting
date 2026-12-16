@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -66,10 +67,10 @@ fun ReportRangePickerSheet(
             Divider(extras.Divider)
             Column(Modifier.fillMaxWidth().background(extras.TabsArea).padding(11.25.dp)) {
                 Row(Modifier.fillMaxWidth().height(58.3.dp), horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
-                    StepTab("۱. از تاریخ (شروع)", picker.startLabel, picker.step == ReportRangeStep.START, extras, Modifier.weight(1f)) {
+                    StepTab("۱", ". از تاریخ (شروع)", picker.startLabel, picker.step == ReportRangeStep.START, extras, Modifier.weight(1f)) {
                         onStep(ReportRangeStep.START)
                     }
-                    StepTab("۲. تا تاریخ (پایان)", picker.endLabel, picker.step == ReportRangeStep.END, extras, Modifier.weight(1f)) {
+                    StepTab("۲", ". تا تاریخ (پایان)", picker.endLabel, picker.step == ReportRangeStep.END, extras, Modifier.weight(1f)) {
                         onStep(ReportRangeStep.END)
                     }
                 }
@@ -145,7 +146,7 @@ private fun StepHeader(picker: ReportRangePickerUi, extras: ReportsExtrasPalette
 }
 
 @Composable
-private fun StepTab(label: String, date: String, active: Boolean, extras: ReportsExtrasPalette, modifier: Modifier, onClick: () -> Unit) {
+private fun StepTab(digit: String, label: String, date: String, active: Boolean, extras: ReportsExtrasPalette, modifier: Modifier, onClick: () -> Unit) {
     Row(
         modifier
             .fillMaxHeight()
@@ -161,7 +162,11 @@ private fun StepTab(label: String, date: String, active: Boolean, extras: Report
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column {
-            WebText(label, 10f, if (active) extras.TabActiveLabel else extras.TabInactiveLabel, FontWeight.Bold, lineHeight = 15f)
+            // رقم مرحله span جدای `font-mono` است (در برگهٔ فعال تم روشن تیره‌تر از برچسب).
+            Row {
+                WebText(digit, 10f, if (active) extras.TabActiveDigit else extras.TabInactiveLabel, FontWeight.Bold, lineHeight = 15f)
+                WebText(label, 10f, if (active) extras.TabActiveLabel else extras.TabInactiveLabel, FontWeight.Bold, lineHeight = 15f)
+            }
             Box(Modifier.height(22.5.dp), contentAlignment = Alignment.CenterStart) {
                 WebText(date, 11.25f, extras.TabDate, FontWeight.Bold, lineHeight = 15f)
             }
@@ -206,9 +211,12 @@ private fun MonthButton(icon: Lucide, label: String, extras: ReportsExtrasPalett
 @Composable
 private fun DayGrid(picker: ReportRangePickerUi, extras: ReportsExtrasPalette, onDay: (Int) -> Unit) {
     val cells: List<ReportRangeDay?> = List<ReportRangeDay?>(picker.leadingBlanks) { null } + picker.days
-    Column(Modifier.fillMaxWidth().padding(start = 15.dp, end = 15.dp, bottom = 11.25.dp), verticalArrangement = Arrangement.spacedBy(5.625.dp)) {
-        cells.chunked(7).forEach { week ->
-            Row(Modifier.fillMaxWidth().height(37.5.dp), horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
+    val weeks = cells.chunked(7)
+    // جای هر ردیف از جمع دقیق «۳۷٫۵ + ۵٫۶۲۵» حساب می‌شود (گرد کردن جدای هر ردیف به px خطا را روی هم نمی‌ریزد).
+    val height = 37.5f * weeks.size + 5.625f * (weeks.size - 1).coerceAtLeast(0)
+    Box(Modifier.fillMaxWidth().padding(start = 15.dp, end = 15.dp, bottom = 11.25.dp).height(height.dp)) {
+        weeks.forEachIndexed { r, week ->
+            Row(Modifier.fillMaxWidth().offset(y = (r * 43.125f).dp).height(37.5.dp), horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
                 for (i in 0 until 7) {
                     val day = week.getOrNull(i)
                     Box(Modifier.weight(1f).fillMaxHeight()) {
@@ -246,7 +254,8 @@ private fun DayCell(day: ReportRangeDay, extras: ReportsExtrasPalette, onClick: 
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            WebText(ReportCalendar.fa(day.day), 11.25f, text, extras.DayWeight, lineHeight = 15f, mono = true)
+            // در WebView span رقم ۱۸px است و ۰٫۴۵ بالای مرکز خانه می‌نشیند.
+            WebText(ReportCalendar.fa(day.day), 11.25f, text, extras.DayWeight, lineHeight = 15f, mono = true, modifier = Modifier.offset(y = (-0.5).dp))
             if (day.todayDot) {
                 Spacer(Modifier.height(1.dp))
                 Box(Modifier.size(4.dp).clip(CircleShape).background(extras.TodayDot))

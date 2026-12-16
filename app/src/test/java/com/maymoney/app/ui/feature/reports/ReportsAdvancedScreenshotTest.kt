@@ -116,7 +116,8 @@ class ReportsAdvancedScreenshotTest {
         compose.onNodeWithText("تراکنش‌های «خوراک»").assertExists()
         compose.onNodeWithText("هزینه آذر ۱۴۰۵").assertExists()
         assertEquals(2, compose.onAllNodesWithText("۱،۳۷۰،۰۰۰ ریال").fetchSemanticsNodes().size)
-        compose.onNodeWithText("دوشنبه، ۳۰ آذر ۱۴۰۵").assertExists()
+        // سرگروه تاریخ واژه به واژه (فاصلهٔ flex ۶px مثل 235).
+        compose.onNodeWithText("دوشنبه،").assertExists()
         compose.onNodeWithText("سند 29").assertExists()
         val bitmap = capture("reports-drill-${if (dark) "dark" else "light"}")
         if (dark) {
@@ -189,7 +190,7 @@ class ReportsAdvancedScreenshotTest {
         // لایهٔ تمام‌صفحه: زمینهٔ برگه روی نوار پایین.
         assertPixel(bitmap, 200f, 840f, if (dark) 0xFF181B20 else 0xFFEEF3F6)
         if (dark) {
-            compose.onNodeWithText("۲. تا تاریخ (پایان)").performSemanticsAction(SemanticsActions.OnClick)
+            compose.onNodeWithText(". تا تاریخ (پایان)").performSemanticsAction(SemanticsActions.OnClick)
             compose.onNodeWithContentDescription("ماه قبل").performSemanticsAction(SemanticsActions.OnClick)
             compose.onNodeWithContentDescription("ماه بعد").performSemanticsAction(SemanticsActions.OnClick)
             compose.onNodeWithText("۲۵").performSemanticsAction(SemanticsActions.OnClick)
