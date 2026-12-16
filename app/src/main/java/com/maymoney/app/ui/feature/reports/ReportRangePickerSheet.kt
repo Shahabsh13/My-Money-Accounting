@@ -254,3 +254,11 @@ private fun DayCell(day: ReportRangeDay, extras: ReportsExtrasPalette, onClick: 
         }
     }
 }
+
+/** میانبر `px-2.5 py-1 rounded-lg` با حاشیهٔ ۱px، ۱۰/۷۰۰. */
+@Composable
+private fun Chip(label: String, extras: ReportsExtrasPalette, onClick: () -> Unit) {
+    Box(Modifier.box(extras.ChipBg, extras.ChipBorder, 7.5.dp).tap(onClick).padding(horizontal = 9.375.dp + 1.dp, vertical = 3.75.dp + 1.dp)) {
+        WebText(label, 10f, extras.ChipText, FontWeight.Bold, lineHeight = 15f)
+    }
+}
