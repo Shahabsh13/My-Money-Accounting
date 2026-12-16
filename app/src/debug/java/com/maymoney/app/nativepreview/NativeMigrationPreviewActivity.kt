@@ -72,6 +72,7 @@ import com.maymoney.app.ui.feature.recurring.RecurringTab
 import com.maymoney.app.ui.feature.recurring.RecurringViewModel
 import com.maymoney.app.ui.feature.loans.LoansScreen
 import com.maymoney.app.ui.feature.loans.LoansViewModel
+import com.maymoney.app.domain.model.ReportsMode
 import com.maymoney.app.ui.feature.reports.ReportsScreen
 import com.maymoney.app.ui.feature.reports.ReportsViewModel
 import com.maymoney.app.ui.feature.addtransaction.AddTransactionScreen
@@ -146,6 +147,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     storedValues = container.storedValueRepository,
                     today = PersianToday::current,
                     localToday = PersianToday::currentLocal,
+                    // بند ۹-۲: «ریز سرفصل»، حالت خوانده‌شده از `hesabno:reportsMode` (هرگز نوشته نمی‌شود) و لوگوی بانک.
+                    getDrillDown = container.getReportDrillDown,
+                    getMode = container.getReportsMode,
+                    bankLogos = container.bankLogoRepository,
                 )
             }
             // مرحلهٔ ۵i: «مدیریت چک‌ها» (فقط-خواندنی؛ زبانه/فیلتر/جست‌وجو فقط در حافظه).
@@ -579,6 +584,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 val reportsState by reportsViewModel.state.collectAsState()
                 BackHandler { openHome() }
                 BackHandler(enabled = reportsState.sheetOpen) { reportsViewModel.closeSheet() }
+                BackHandler(enabled = reportsState.drill != null) { reportsViewModel.closeDrill() }
+                BackHandler(enabled = reportsState.drillSheetOpen) { reportsViewModel.closeDrillSheet() }
+                BackHandler(enabled = reportsState.picker != null) { reportsViewModel.pickerCancel() }
                 ReportsScreen(
                     state = reportsState,
                     onPrevious = reportsViewModel::previous,
@@ -589,7 +597,29 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onSide = reportsViewModel::selectSide,
                     onChartMode = reportsViewModel::selectChartMode,
                     onBreakdown = reportsViewModel::selectBreakdown,
-                    // ۵h-2: «پیشرفته»، ریز سرفصل (`sq`) و «بازه زمانی دلخواه» هنوز بومی نیستند (فهرست در ممیزی).
+                    // بند ۹-۲: حالت فقط در حافظه؛ ردیف‌های منوی پیشرفته و لمس سند تا 9-3…9-6 / فاز C وصل نیستند (ممیزی).
+                    onAdvanced = { reportsViewModel.selectMode(ReportsMode.ADVANCED) },
+                    onSimple = { reportsViewModel.selectMode(ReportsMode.SIMPLE) },
+                    onAdvancedEntry = reportsViewModel::openAdvancedReport,
+                    onCategory = reportsViewModel::openDrill,
+                    onDay = reportsViewModel::selectDay,
+                    onDrillBack = reportsViewModel::closeDrill,
+                    onDrillPrevious = reportsViewModel::drillPrevious,
+                    onDrillNext = reportsViewModel::drillNext,
+                    onDrillOpenSheet = reportsViewModel::openDrillSheet,
+                    onDrillCloseSheet = reportsViewModel::closeDrillSheet,
+                    onDrillPeriodType = reportsViewModel::drillPeriodType,
+                    onDrillChartMode = reportsViewModel::drillChartMode,
+                    onDocument = reportsViewModel::tapDocument,
+                    onPickerStep = reportsViewModel::pickerStep,
+                    onPickerPreviousMonth = reportsViewModel::pickerPreviousMonth,
+                    onPickerNextMonth = reportsViewModel::pickerNextMonth,
+                    onPickerDay = reportsViewModel::pickerDay,
+                    onPickerToday = reportsViewModel::pickerToday,
+                    onPickerMonthStart = reportsViewModel::pickerMonthStart,
+                    onPickerYearStart = reportsViewModel::pickerYearStart,
+                    onPickerConfirm = reportsViewModel::pickerConfirm,
+                    onPickerCancel = reportsViewModel::pickerCancel,
                     onAction = { action ->
                         when (action) {
                             HomeAction.TabTransactions -> openTransactions()

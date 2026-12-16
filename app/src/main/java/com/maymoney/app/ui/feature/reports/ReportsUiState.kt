@@ -1,9 +1,11 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.domain.model.AdvancedReportEntry
 import com.maymoney.app.domain.model.ReportBreakdownView
 import com.maymoney.app.domain.model.ReportChartMode
 import com.maymoney.app.domain.model.ReportPeriodType
 import com.maymoney.app.domain.model.ReportSide
+import com.maymoney.app.domain.usecase.reports.advanced.AdvancedReportMenuRules
 import com.maymoney.app.ui.components.Lucide
 
 /**
@@ -46,4 +48,15 @@ data class ReportsUiState(
     val slices: List<ReportSliceUi> = emptyList(),
     val emptyText: String = "",
     val sheetOpen: Boolean = false,
+    /** بند ۹-۲: حالت «پیشرفته» (فقط در حافظه؛ از `hesabno:reportsMode` خوانده می‌شود و هرگز نوشته نمی‌شود). */
+    val advanced: Boolean = false,
+    val menu: List<AdvancedReportEntry> = AdvancedReportMenuRules.entries,
+    /** حباب ستون انتخاب‌شدهٔ نمودار روزانه/ماهانه (فقط در حالت «روزانه/ماهانه»). */
+    val tooltip: ReportTooltipUi? = null,
+    /** صفحهٔ «ریز سرفصل» باز (null یعنی گزارش ساده). */
+    val drill: ReportDrillDownUiState? = null,
+    /** برگهٔ دورهٔ «ریز سرفصل» باز است. */
+    val drillSheetOpen: Boolean = false,
+    /** انتخابگر «بازه زمانی دلخواه» باز (null یعنی بسته). */
+    val picker: ReportRangePickerUi? = null,
 )

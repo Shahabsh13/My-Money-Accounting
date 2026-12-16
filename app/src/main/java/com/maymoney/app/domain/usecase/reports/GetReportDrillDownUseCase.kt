@@ -1,5 +1,6 @@
 package com.maymoney.app.domain.usecase.reports
 
+import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.ReportDrillDown
 import com.maymoney.app.domain.model.SimpleReportSettings
 import com.maymoney.app.domain.repository.ReportsAdvancedRepository
@@ -14,6 +15,9 @@ class GetReportDrillDownUseCase(
     private val repository: ReportsAdvancedRepository,
     private val accounts: LedgerAccountsSource,
 ) {
+    /** سرفصل‌های `accounts_v5` (نشان حساب ردیف‌ها، اسکریپت 139). */
+    suspend fun accounts(): List<Account> = accounts.accounts()
+
     /** وضعیت اول صفحه از وضعیت جاری گزارش ساده. */
     fun initial(simple: SimpleReportSettings): SimpleReportSettings = ReportDrillDownRules.initial(simple)
 

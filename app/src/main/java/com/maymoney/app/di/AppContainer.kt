@@ -9,6 +9,7 @@ import com.maymoney.app.domain.repository.BackupPageRepository
 import com.maymoney.app.domain.repository.CloudDriveStatusRepository
 import com.maymoney.app.domain.repository.FiscalYearPageRepository
 import com.maymoney.app.domain.repository.ProfilePageRepository
+import com.maymoney.app.domain.repository.BankLogoRepository
 import com.maymoney.app.domain.repository.ReportsAdvancedRepository
 import com.maymoney.app.domain.usecase.backup.GetBackupPageUseCase
 import com.maymoney.app.domain.usecase.fiscal.GetFiscalYearPageUseCase
@@ -231,6 +232,9 @@ class AppContainer(context: Context) {
     }
     val getReportDrillDown: GetReportDrillDownUseCase by lazy { GetReportDrillDownUseCase(reportsAdvancedRepository, ledgerAccounts) }
     val getReportsMode: GetReportsModeUseCase by lazy { GetReportsModeUseCase(reportsAdvancedRepository) }
+
+    /** لوگوهای رسمی بانک (نشان حساب ردیف‌های «ریز سرفصل»، 139؛ بند ۹-۲). */
+    val bankLogoRepository: BankLogoRepository get() = bankLogos
 
     val getMorePage: GetMorePageUseCase by lazy { GetMorePageUseCase(userProfileRepository, storedValueRepository) }
 
