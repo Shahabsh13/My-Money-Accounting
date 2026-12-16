@@ -214,7 +214,8 @@ class ReportsAdvancedScreenshotTest {
         val vm = vm(mapOf("periodType" to "custom", "customRange" to "{\"start\":\"1405/09/05\",\"end\":\"1405/09/15\"}"), dark)
         show(vm.state.value)
         assertEquals("۰۹/۰۵ تا ۰۹/۱۵", vm.state.value.periodLabel)
-        compose.onNodeWithText("۵،۴۷۲،۰۰۰ ریال").assertExists()
+        // جمع و اختلاف با دورهٔ قبل (صفر) یک متن‌اند.
+        assertEquals(2, compose.onAllNodesWithText("۵،۴۷۲،۰۰۰ ریال").fetchSemanticsNodes().size)
         capture("reports-custom-${if (dark) "dark" else "light"}")
     }
 
@@ -226,7 +227,8 @@ class ReportsAdvancedScreenshotTest {
         val vm = vm(extra + ("chartMode" to "daily"), dark)
         vm.selectDay(day)
         show(vm.state.value)
-        compose.onNodeWithText(label).assertExists()
+        // برچسب حباب ممکن است با برچسب محور («۱ آذر»، «۳۰ آذر») یکی باشد.
+        assertTrue(compose.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty())
         assertTrue(compose.onAllNodesWithText(amount).fetchSemanticsNodes().isNotEmpty())
         return capture("$name-${if (dark) "dark" else "light"}")
     }
