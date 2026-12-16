@@ -83,8 +83,9 @@ The item is about 215 KB of minified WebView UI (six full reports + four simple-
   (rule 1) and refund source (rule 2) wired through `TransactionSplitter`; read-only `ReportsAdvancedRepository` (`Dispatchers.IO`,
   bounded `BETWEEN` reads, no write method). Tests against `test/resources/reports/advanced-reports-reference.json` (generated from
   these references + new Node probes with the real JS functions), `webView*` helpers for the original behaviour.
-- **9-2 UI — simple-mode extras:** drill-down screen, range picker sheet, custom period, daily bubble, «پیشرفته» toggle → advanced
-  menu (dark + light), screenshot tests named like the references.
+- ✅ **9-2 UI — simple-mode extras** (`2ded042` … `3b8b70f`; build job of run 49759517364 green, artifact compared)**:** drill-down screen, range picker sheet, custom period, daily bubble, «پیشرفته» toggle → advanced
+  menu (dark + light), screenshot tests named like the references. All 18 views match (picker ≤ 0.9dp); new WebView bugs B15/B16
+  fixed in Native only (§9).
 - **9-3 «خلاصه گزارش مالی»** (domain + UI, incl. the coding picker sheet).
 - **9-4 «گزارش هزینه و درآمد»** (three tabs incl. «منابع مالی» 164; domain + UI).
 - **9-5 «گزارش مانده و دارایی‌ها» + «گزارش صورتحساب و گردش»** (ledger-based; domain + UI).
@@ -170,3 +171,19 @@ buttons and every document-row tap that opens the edit form are visual-only (`on
 - Playwright in `/tmp/pw` (outside the repo); `npx --prefix /tmp/pw playwright install --with-deps chromium`.
 - Native architecture follows GUIDE §4: `domain/model/*Report*`, `domain/usecase/reports/advanced/*`, `data/repository/*RepositoryImpl`,
   `ui/feature/reports/advanced/*`; aggregate reads in SQL where possible (ledger use cases already exist), never the whole table.
+
+## 9. Slice 9-2 (Compose UI, simple-mode extras) — what was built and found
+**Status: ✅ done** — `2ded042`, `46d862f`, `bd09186`, `b64d427`, `8ab4362`, `3b8b70f` (code) + the docs commit; details, CI runs and the
+visual comparison in the audit («9-2»).
+- **B15** script 240 shrinks the drill-down total from 22.5px to ≈14px (it subtracts the column siblings' widths although there is
+  room). Native keeps 22.5px like the simple report; everything below the total sits +11.2dp lower (+12.6dp income) than the reference.
+- **B16** the drill-down row description shows only the digits of the title («29» for «سند 29»): WebView only considers DOM leaves
+  and layer 238 wraps the digits in their own span. Native shows the whole title (`ReportDrillDownListRules.webViewDescription`
+  documents WebView).
+- **Observed and kept:** the range picker handle is `visibility: hidden` (style 235, `[data-hesabno-range-picker="true"] > div >
+  div:first-child`) but keeps its space; the centre compare-axis label (custom period, yearly) is a block `<div>` 3.75dp below the
+  row top while the side labels are inline `<button>`s 7.8dp below; only the first axis row is visible.
+- **Comparison (run 49759517364, `3b8b70f`, 18 pairs):** all match; max |ΔCy| drill-down ≤ 0.6dp (after the B15 shift), range picker
+  ≤ 0.9dp, custom ≤ 1.0dp, bubbles ≤ 1.0dp, advanced menu ≤ 0.4dp; the 5h category list drifts 0.17dp per row (Robolectric pixel
+  rounding, accepted 2026-12-15). Intended differences: B15, B16, the hovered last row of the reference, shadows.
+
