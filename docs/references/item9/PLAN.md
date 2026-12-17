@@ -86,7 +86,10 @@ The item is about 215 KB of minified WebView UI (six full reports + four simple-
 - ✅ **9-2 UI — simple-mode extras** (`2ded042` … `3b8b70f`; build job of run 49759517364 green, artifact compared)**:** drill-down screen, range picker sheet, custom period, daily bubble, «پیشرفته» toggle → advanced
   menu (dark + light), screenshot tests named like the references. All 18 views match (picker ≤ 0.9dp); new WebView bugs B15/B16
   fixed in Native only (§9).
-- **9-3 «خلاصه گزارش مالی»** (domain + UI, incl. the coding picker sheet).
+- ✅ **9-3 «خلاصه گزارش مالی»** (`f445266` … `c1e27d2` + the docs commit; both jobs green)**:** domain (`U9` port, decision 6
+  proved with a differential fixture and applied: fees included, 25,825,000 like the simple report), owner decision 2026-12-17 (§6a,
+  B21), Compose UI dark + light (empty state, full page, coding picker sheet, period sheet, the 9-2 range picker for «بازه دلخواه»),
+  WebView bugs B17–B22 fixed in Native only; all 6 reference views match (§10).
 - **9-4 «گزارش هزینه و درآمد»** (three tabs incl. «منابع مالی» 164; domain + UI).
 - **9-5 «گزارش مانده و دارایی‌ها» + «گزارش صورتحساب و گردش»** (ledger-based; domain + UI).
 - **9-6 «اعضای خانواده و پروژه‌ها» + «ترازنامه آزمایشی استاندارد»** (domain + UI).
@@ -136,6 +139,14 @@ buttons and every document-row tap that opens the edit form are visual-only (`on
    badge drawn from 9-2.
 8. **Remembered mode:** Native reads `hesabno:reportsMode` (and 5h's `simpleReports_*`) and never writes them in phase A; switching
    is in memory; persistence comes with phase C. Implemented in 9-1: `ReportsModeRules`, `GetReportsModeUseCase`.
+
+## 6a. Owner decision (2026-12-17, slice 9-3) — accepted
+- **«مانده حساب» of a non income/expense selection** (bank, cash box, person and the other groups — asset, liability, equity) in
+  «خلاصه گزارش مالی» is the **signed ledger movement of that account in the period** (in minus out), not WebView's gross sum of every
+  amount of a touching document (B21). Implemented as `FinancialSummaryRules.movementParts` with the locked ledger step
+  (`LedgerStep`) on the account's own context (tafsili/moein = the account and its sub-accounts; a group header = the root heads of
+  the group, so a transfer between two banks is 0); canceled/unpaid checks, fees and compound legs follow the ledger; a non-numeric
+  amount counts 0 with the flag. WebView's rule stays documented and tested as `webViewGrossParts`.
 
 ## 7. Slice 9-1 (domain + JVM tests) — what was built and found
 **Status: ✅ done** — `b8c22df` (decision docs) + `56f6fe8` (code + tests); CI run 49524459978 on `56f6fe8`, both jobs green.
@@ -187,3 +198,29 @@ visual comparison in the audit («9-2»).
   ≤ 0.9dp, custom ≤ 1.0dp, bubbles ≤ 1.0dp, advanced menu ≤ 0.4dp; the 5h category list drifts 0.17dp per row (Robolectric pixel
   rounding, accepted 2026-12-15). Intended differences: B15, B16, the hovered last row of the reference, shadows.
 
+## 10. Slice 9-3 («خلاصه گزارش مالی», domain + Compose UI) — what was built and found
+**Status: ✅ done** — `f445266`, `43d1d3f`, `018885d`, `0cbf5c1`, `a02cb47`, `5de2c29`, `c1e27d2` (code) + the docs commit; details, CI
+runs and the visual comparison in the audit («9-3»).
+- **Decision 6 (D1) proved:** WebView's `xe` rule is `expense − fee`: «کل هزینه‌ها» آذر 1405 = 25,800,000 vs 25,825,000 in the simple
+  report and «گزارش هزینه و درآمد»; the 25,000 difference is exactly the month's bank fees. Native uses `TransactionSplitter` (fees
+  included): extra fee-only rows «سند 22» 7,000, «سند 19 - قبض برق» 10,000, «چک لغوشده - خوراک» 1,000 and the compound leg
+  «کارمزد بانکی» 4,000 ⇒ «۲۱ قلم» instead of «۱۷»; previous month 16,252,000, daily average 860,833.
+- **B17** coding-sheet search calls `code.includes(q)` on accounts without a code and the whole report crashes on the first letter;
+  Native matches those by name only. **B18** the expense breakdown lists every destination leg of a compound document, incl. the
+  person «علی» (500,000) that is not in the total; Native only uses this selection's shares («کارمزد بانکی» takes its place).
+  **B19** Esfand is always 29 days in «این ماه/ماه قبل»; Native uses the calendar. **B20** «بازه دلخواه» is always «۳۰ روز» with a
+  30-day comparison period; Native uses the real length and an equal-length previous period. **B21** gross «مانده حساب» of
+  bank/cash/person (owner decision §6a). **B22** the «مقایسه جزیی» axis labels are laid out in one clipped row in WebView; Native
+  stacks them from the maximum down to «۰» aligned with the grid lines.
+- **Decision 7:** WebView draws the −600,000 «برگشت حمل» bar at 4% (minimum height) like a positive share and shows «۰ ریال» for the
+  parent «حمل و نقل»; Native draws no donut with a sum ≤ 0 or a negative share, columns only for positive shares, and the amber ⚠ before
+  invalid amounts.
+- **Observed and kept:** the «• سند #N» line under statement dates is clipped by the DOM layers (Native shows only the date); the donut
+  legend's «← تفصیلی» hint is `opacity-0`; the bar bubble only on tap; a statement-row tap does nothing in WebView (Native logs
+  `ReportsUnwiredAction.DOCUMENT_ROW`, decision 2); the full-page reference has the fixed bottom bar at y≈810 (Playwright full-page
+  capture), Native at the page bottom.
+- **Comparison (final artifact):** empty ≤ 0.6dp, coding picker ≤ 0.7dp (dark and light), full page ≤ 1.0dp above y≈800 and ≤ 1dp below
+  after `a02cb47`/`5de2c29` (fractional card stacking; run 50017053276 still drifted +2.0dp near the bottom) and `c1e27d2` (the
+  «میانگین در N روز» baseline). Intended differences: decision 6 (row «سند 22», 25,825,000, «۲۱ قلم»), B22, B18, the bottom bar.
+- **JVM limit:** a Kotlin constructor with 175 `Color` (`Long`, two slots each) parameters exceeds the JVM's 255 parameter slots
+  (`ClassFormatError` under Robolectric, run 50014112797); `FinancialSummaryPalette` is built without such a constructor (`0cbf5c1`).
