@@ -364,8 +364,7 @@ private fun EmptyCard(p: FinancialSummaryPalette, onOpenPicker: () -> Unit) {
 
 @Composable
 private fun Card(p: FinancialSummaryPalette, padding: Dp, content: @Composable () -> Unit) {
-    // `p-*` + حاشیه: هر دو به px گرد می‌شوند (مثلاً ۱۴٫۱۲۵dp ⇒ ۴۲px)؛ ۰٫۲۵dp پایین همان را جبران می‌کند.
-    Column(Modifier.fillMaxWidth().box(p.Card, p.CardBorder, 15.dp).padding(start = padding + 1.dp, end = padding + 1.dp, top = padding + 1.dp, bottom = padding + 1.25.dp)) { content() }
+    Column(Modifier.fillMaxWidth().box(p.Card, p.CardBorder, 15.dp).padding(padding + 1.dp)) { content() }
 }
 
 @Composable
@@ -912,7 +911,7 @@ private fun PickerSheet(
                 Column(
                     Modifier.fillMaxWidth().then(
                         if (p.Section != null) Modifier.box(p.Section, p.SectionBorder, 0.dp) else Modifier,
-                    ).padding(top = 9.375.dp),
+                    ).padding(top = 9.375.dp + if (p.Section != null) 1.dp else 0.dp),
                 ) {
                     WebText(picker.heading, 11f, p.Heading, FontWeight.Bold, lineHeight = 16.5f, modifier = Modifier.padding(horizontal = 3.75.dp))
                     Spacer(Modifier.height(7.5.dp))
