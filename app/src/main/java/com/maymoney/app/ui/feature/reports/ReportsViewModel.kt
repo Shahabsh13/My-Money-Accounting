@@ -71,6 +71,7 @@ class ReportsViewModel(
     private var display = HomeSettings()
     private var sheetOpen = false
     private var mode: ReportsMode? = null
+    private var advancedReport: String? = null
     private var selectedDay: String? = null
     private var job: Job? = null
 
@@ -92,6 +93,7 @@ class ReportsViewModel(
 
     /** باز کردن صفحه: تنظیمات نمایش دوباره خوانده می‌شود؛ وضعیت انتخاب و حالت در همین نشست حفظ می‌شود. */
     fun open() {
+        advancedReport = null
         sheetOpen = false
         selectedDay = null
         closeDrillState()
@@ -137,9 +139,23 @@ class ReportsViewModel(
         launchRender(reloadDisplay = false)
     }
 
-    /** ردیف منوی پیشرفته: گزارش‌ها در 9-3 تا 9-6 ساخته می‌شوند؛ اکنون فقط ثبت. */
-    fun openAdvancedReport(@Suppress("UNUSED_PARAMETER") id: String) {
-        unwired += ReportsUnwiredAction.ADVANCED_REPORT
+    /**
+     * ردیف منوی پیشرفته: «خلاصه گزارش مالی» (`summary`، بند 9-3) صفحهٔ خودش را باز می‌کند ([ReportsUiState.advancedReport]؛
+     * پیش‌نمایش `FinancialSummaryViewModel` را نشان می‌دهد)؛ گزارش‌های دیگر در 9-4 تا 9-6 ساخته می‌شوند و اکنون فقط ثبت می‌شوند.
+     */
+    fun openAdvancedReport(id: String) {
+        if (id !in OPEN_REPORTS) {
+            unwired += ReportsUnwiredAction.ADVANCED_REPORT
+            return
+        }
+        advancedReport = id
+        _state.value = _state.value.copy(advancedReport = id)
+    }
+
+    /** «‹» گزارش پیشرفته یا Back سیستم: بازگشت به منوی پیشرفته. */
+    fun closeAdvancedReport() {
+        advancedReport = null
+        _state.value = _state.value.copy(advancedReport = null)
     }
 
     /** لمس ستون نمودار روزانه/ماهانه: باز، و لمس دوبارهٔ همان ستون بسته. */
@@ -309,7 +325,9 @@ class ReportsViewModel(
             val m = mode ?: (getMode?.invoke() ?: ReportsMode.SIMPLE).also { mode = it }
             val s = settings ?: getSimpleReport.settings(todayKey()).also { settings = it }
             val report = getSimpleReport(s, todayKey())
-            var ui = state(report, display, localToday(), sheetOpen, selectedDay).copy(advanced = m == ReportsMode.ADVANCED, menu = AdvancedReportMenuRules.entries)
+            var ui = state(report, display, localToday(), sheetOpen, selectedDay).copy(
+                advanced = m == ReportsMode.ADVANCED, menu = AdvancedReportMenuRules.entries, advancedReport = advancedReport,
+            )
             val name = drillName
             val ds = drillSettings
             val drillUseCase = getDrillDown
@@ -336,6 +354,9 @@ class ReportsViewModel(
     }
 
     companion object {
+        /** گزارش‌های پیشرفته‌ای که صفحهٔ Native دارند (9-3: «خلاصه گزارش مالی»). */
+        val OPEN_REPORTS = setOf("summary")
+
         private val lucideNames = Regex("^(Landmark|Banknote|Wallet|TrendingUp|TrendingDown|User|Users|Gem|HandCoins|Scale)$", RegexOption.IGNORE_CASE)
         private val cashName = Regex("صندوق|تنخواه|کیف پول")
 

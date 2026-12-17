@@ -73,6 +73,8 @@ import com.maymoney.app.ui.feature.recurring.RecurringViewModel
 import com.maymoney.app.ui.feature.loans.LoansScreen
 import com.maymoney.app.ui.feature.loans.LoansViewModel
 import com.maymoney.app.domain.model.ReportsMode
+import com.maymoney.app.ui.feature.reports.FinancialSummaryScreen
+import com.maymoney.app.ui.feature.reports.FinancialSummaryViewModel
 import com.maymoney.app.ui.feature.reports.ReportsScreen
 import com.maymoney.app.ui.feature.reports.ReportsViewModel
 import com.maymoney.app.ui.feature.addtransaction.AddTransactionScreen
@@ -151,6 +153,15 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     getDrillDown = container.getReportDrillDown,
                     getMode = container.getReportsMode,
                     bankLogos = container.bankLogoRepository,
+                )
+            }
+            // بند ۹-۳: «خلاصه گزارش مالی» (فقط-خواندنی؛ انتخاب حساب، بازه و نما فقط در حافظه).
+            initializer {
+                FinancialSummaryViewModel(
+                    getSummary = container.getFinancialSummary,
+                    storedValues = container.storedValueRepository,
+                    today = PersianToday::current,
+                    localToday = PersianToday::currentLocal,
                 )
             }
             // مرحلهٔ ۵i: «مدیریت چک‌ها» (فقط-خواندنی؛ زبانه/فیلتر/جست‌وجو فقط در حافظه).
@@ -262,6 +273,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val accountsViewModel = provider[AccountsViewModel::class.java]
         val moreViewModel = provider[MoreViewModel::class.java]
         val reportsViewModel = provider[ReportsViewModel::class.java]
+        val financialSummaryViewModel = provider[FinancialSummaryViewModel::class.java]
         val chequesViewModel = provider[ChequesViewModel::class.java]
         val loansViewModel = provider[LoansViewModel::class.java]
         val budgetsViewModel = provider[BudgetsViewModel::class.java]
@@ -277,6 +289,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             var screen by remember { mutableStateOf(SCREEN_MENU) }
+            // بند ۹-۳: گزارش پیشرفتهٔ باز در «گزارش‌ها» (`ReportsUiState.advancedReport`).
+            val openAdvanced by reportsViewModel.state.collectAsState()
             val openTransactions = {
                 transactionsViewModel.refresh()
                 screen = SCREEN_TRANSACTIONS
@@ -580,6 +594,52 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onSave = { profileViewModel.save() },
                     onDismissToast = profileViewModel::dismissToast,
                 )
+            } else if (screen == SCREEN_REPORTS && openAdvanced.advancedReport == "summary") {
+                // بند ۹-۳: «خلاصه گزارش مالی» از منوی پیشرفته؛ «‹» و Back به منو، Back اول برگه/انتخابگر باز را می‌بندد.
+                val summaryState by financialSummaryViewModel.state.collectAsState()
+                BackHandler { reportsViewModel.closeAdvancedReport() }
+                BackHandler(enabled = summaryState.periodSheetOpen) { financialSummaryViewModel.closePeriodSheet() }
+                BackHandler(enabled = summaryState.picker != null) { financialSummaryViewModel.closePicker() }
+                BackHandler(enabled = summaryState.rangePicker != null) { financialSummaryViewModel.rangeCancel() }
+                FinancialSummaryScreen(
+                    state = summaryState,
+                    onBack = reportsViewModel::closeAdvancedReport,
+                    onReset = financialSummaryViewModel::resetSelection,
+                    onOpenPicker = financialSummaryViewModel::openPicker,
+                    onOpenPeriod = financialSummaryViewModel::openPeriodSheet,
+                    onClosePeriod = financialSummaryViewModel::closePeriodSheet,
+                    onPeriod = financialSummaryViewModel::selectPeriod,
+                    onOpenRange = financialSummaryViewModel::openRange,
+                    onToggleStatement = financialSummaryViewModel::toggleStatement,
+                    onDocument = financialSummaryViewModel::tapDocument,
+                    onBackToTop = financialSummaryViewModel::backToTop,
+                    onDrill = financialSummaryViewModel::drill,
+                    onHorizontal = financialSummaryViewModel::selectHorizontal,
+                    onPickerClose = financialSummaryViewModel::closePicker,
+                    onPickerTab = financialSummaryViewModel::pickerTab,
+                    onPickerSearch = financialSummaryViewModel::pickerSearch,
+                    onPickerTop = financialSummaryViewModel::pickerTop,
+                    onPickerToggle = financialSummaryViewModel::pickerToggle,
+                    onPickerSelect = financialSummaryViewModel::pickerSelect,
+                    onPickerConfirm = financialSummaryViewModel::pickerConfirm,
+                    onRangeStep = financialSummaryViewModel::rangeStep,
+                    onRangePreviousMonth = financialSummaryViewModel::rangePreviousMonth,
+                    onRangeNextMonth = financialSummaryViewModel::rangeNextMonth,
+                    onRangeDay = financialSummaryViewModel::rangeDay,
+                    onRangeToday = financialSummaryViewModel::rangeToday,
+                    onRangeMonthStart = financialSummaryViewModel::rangeMonthStart,
+                    onRangeYearStart = financialSummaryViewModel::rangeYearStart,
+                    onRangeConfirm = financialSummaryViewModel::rangeConfirm,
+                    onRangeCancel = financialSummaryViewModel::rangeCancel,
+                    onAction = { action ->
+                        when (action) {
+                            HomeAction.TabTransactions -> openTransactions()
+                            HomeAction.TabMore -> openMore()
+                            else -> Unit
+                        }
+                    },
+                    onHome = openHome,
+                )
             } else if (screen == SCREEN_REPORTS) {
                 val reportsState by reportsViewModel.state.collectAsState()
                 BackHandler { openHome() }
@@ -597,10 +657,13 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onSide = reportsViewModel::selectSide,
                     onChartMode = reportsViewModel::selectChartMode,
                     onBreakdown = reportsViewModel::selectBreakdown,
-                    // بند ۹-۲: حالت فقط در حافظه؛ ردیف‌های منوی پیشرفته و لمس سند تا 9-3…9-6 / فاز C وصل نیستند (ممیزی).
+                    // بند ۹-۲/۹-۳: حالت فقط در حافظه؛ «خلاصه گزارش مالی» باز می‌شود، بقیهٔ ردیف‌های منو تا 9-4…9-6 و لمس سند تا فاز C وصل نیستند.
                     onAdvanced = { reportsViewModel.selectMode(ReportsMode.ADVANCED) },
                     onSimple = { reportsViewModel.selectMode(ReportsMode.SIMPLE) },
-                    onAdvancedEntry = reportsViewModel::openAdvancedReport,
+                    onAdvancedEntry = { id ->
+                        reportsViewModel.openAdvancedReport(id)
+                        if (reportsViewModel.state.value.advancedReport == "summary") financialSummaryViewModel.open()
+                    },
                     onCategory = reportsViewModel::openDrill,
                     onDay = reportsViewModel::selectDay,
                     onDrillBack = reportsViewModel::closeDrill,

@@ -59,4 +59,6 @@ data class ReportsUiState(
     val drillSheetOpen: Boolean = false,
     /** انتخابگر «بازه زمانی دلخواه» باز (null یعنی بسته). */
     val picker: ReportRangePickerUi? = null,
+    /** گزارش پیشرفتهٔ باز (`summary` = «خلاصه گزارش مالی»، بند 9-3)؛ null یعنی منو یا گزارش ساده. */
+    val advancedReport: String? = null,
 )
