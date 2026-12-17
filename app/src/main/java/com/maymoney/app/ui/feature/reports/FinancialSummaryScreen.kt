@@ -405,7 +405,7 @@ private fun Body(
         Spacer(Modifier.height(7.5.dp))
         Row(Modifier.fillMaxWidth().padding(top = 3.75.dp).height(26.25.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             WebText(state.averageText, 18.75f, p.AverageAmount, FontWeight.Black, lineHeight = 26.25f, modifier = Modifier.align(Alignment.Top))
-            WebText(state.averageDaysText, 10f, p.AverageDays, p.w(FontWeight.Normal), lineHeight = 15f, modifier = Modifier.align(Alignment.Bottom).padding(bottom = 3.7.dp))
+            WebText(state.averageDaysText, 10f, p.AverageDays, p.w(FontWeight.Normal), lineHeight = 15f, modifier = Modifier.align(Alignment.Bottom).padding(bottom = 5.2.dp))
         }
     }
     }
