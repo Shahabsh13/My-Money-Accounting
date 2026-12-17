@@ -103,6 +103,7 @@ import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
 import com.maymoney.app.domain.usecase.more.GetMorePageUseCase
 import com.maymoney.app.domain.usecase.reports.GetSimpleReportUseCase
 import com.maymoney.app.domain.usecase.reports.GetReportDrillDownUseCase
+import com.maymoney.app.domain.usecase.reports.advanced.GetExpenseIncomeReportUseCase
 import com.maymoney.app.domain.usecase.reports.advanced.GetFinancialSummaryUseCase
 import com.maymoney.app.domain.usecase.reports.advanced.GetReportsModeUseCase
 
@@ -236,6 +237,11 @@ class AppContainer(context: Context) {
 
     /** بند 9-3: «خلاصه گزارش مالی» فقط-خواندنی (هزینه با کارمزد، تصمیم ۶). */
     val getFinancialSummary: GetFinancialSummaryUseCase by lazy { GetFinancialSummaryUseCase(reportsAdvancedRepository, ledgerAccounts) }
+
+    /** بند 9-4: «گزارش هزینه و درآمد» فقط-خواندنی (هزینه با کارمزد، تصمیم ۶؛ فیلدهای بانک از `extraJson`). */
+    val getExpenseIncomeReport: GetExpenseIncomeReportUseCase by lazy {
+        GetExpenseIncomeReportUseCase(reportsAdvancedRepository, ledgerAccounts, bankLogos, AccountExtraFields::text)
+    }
 
     /** لوگوهای رسمی بانک (نشان حساب ردیف‌های «ریز سرفصل»، 139؛ بند ۹-۲). */
     val bankLogoRepository: BankLogoRepository get() = bankLogos

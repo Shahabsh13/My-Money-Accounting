@@ -25,6 +25,8 @@ class BankLogoRepositoryImpl(private val open: () -> InputStream) : BankLogoRepo
         return decode(dataUrl)
     }
 
+    override suspend fun keys(): List<String> = load().keys.toList()
+
     private suspend fun load(): Map<String, String> = mutex.withLock {
         cache ?: withContext(Dispatchers.IO) { parse(open().use { it.readBytes().decodeToString() }) }.also { cache = it }
     }

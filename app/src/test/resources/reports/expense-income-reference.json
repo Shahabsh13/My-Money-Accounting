@@ -1,0 +1,3789 @@
+{
+ "_source": "docs/references/item9/reference-pnl.cjs (real WebView 067 «گزارش هزینه و درآمد» V9 + DOM layers in mobile Chromium, clock 1405/09/19 Tehran; synthetic seeds tools/reference-capture/seeds/reports-advanced.cjs)",
+ "today": "1405/09/19",
+ "months": {
+  "1405/09": {
+   "head": {
+    "title": "گزارش هزینه و درآمد",
+    "subtitleVisible": false,
+    "month": "آذر ۱۴۰۵",
+    "days": "۳۰ روز",
+    "tabs": [
+     {
+      "label": "آمار و روند",
+      "active": true
+     },
+     {
+      "label": "دسته‌بندی‌ها",
+      "active": false
+     },
+     {
+      "label": "منابع مالی",
+      "active": false
+     }
+    ]
+   },
+   "stats": {
+    "kpis": [
+     {
+      "label": "تراز خالص",
+      "value": "۳۳،۶۴۵،۰۰۰ ریال",
+      "tone": "emerald",
+      "fontSize": "11.625px",
+      "caption": "مازاد دوره"
+     },
+     {
+      "label": "هزینه‌ها",
+      "value": "۲۵،۸۲۵،۰۰۰ ریال",
+      "tone": "rose",
+      "fontSize": "11.625px",
+      "caption": "روزانه: ۸۶۰،۸۳۳ ریال"
+     },
+     {
+      "label": "درآمدها",
+      "value": "۵۹،۴۷۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "fontSize": "11.625px",
+      "caption": "روزانه: ۱،۹۸۲،۳۳۳ ریال"
+     }
+    ],
+    "chart": [
+     {
+      "bars": [
+       "76%",
+       "27%"
+      ],
+      "label": "آبان ۱۴۰۵",
+      "caption": "ماه قبل"
+     },
+     {
+      "bars": [
+       "100%",
+       "43%"
+      ],
+      "label": "آذر ۱۴۰۵",
+      "caption": "ماه انتخابی"
+     },
+     {
+      "bars": [
+       "76%",
+       "6%"
+      ],
+      "label": "دی ۱۴۰۵",
+      "caption": "ماه بعد"
+     }
+    ],
+    "dayCount": "۳۰ سند",
+    "dayTitle": "تراکنش‌ها به تفکیک روز",
+    "days": [
+     {
+      "date": "دوشنبه، ۳۰ آذر ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "-۹۰،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "🍔",
+        "iconLabel": "خوراک",
+        "title": "سند 29",
+        "line": "از: صندوق",
+        "badges": [],
+        "struck": false,
+        "amount": "-۹۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "دیروز، ۱۸ آذر ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "+۱۵۰،۰۰۰ ریال",
+      "sumTone": "emerald",
+      "rows": [
+       {
+        "icon": "💰",
+        "iconLabel": "سود سپرده",
+        "title": "سند 28",
+        "line": "به: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "+۱۵۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+      "count": "(۲ سند)",
+      "sum": "+۸۹۰،۰۰۰ ریال",
+      "sumTone": "emerald",
+      "rows": [
+       {
+        "icon": "💸",
+        "iconLabel": "تراکنش مالی",
+        "title": "سند 27",
+        "line": "از: صندوق",
+        "badges": [],
+        "struck": false,
+        "amount": "-۶۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       },
+       {
+        "icon": "💰",
+        "iconLabel": "فروش",
+        "title": "سند 26",
+        "line": "به: بانک ملی",
+        "badges": [],
+        "struck": false,
+        "amount": "+۹۵۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "دوشنبه، ۱۶ آذر ۱۴۰۵",
+      "count": "(۲ سند)",
+      "sum": "-۱۳۰،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "💸",
+        "iconLabel": "حقوق",
+        "title": "اصلاح حقوق",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۱۳۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       },
+       {
+        "icon": "💰",
+        "iconLabel": "علی",
+        "title": "سند 24",
+        "line": "به: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "+۱،۰۰۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "یکشنبه، ۱۵ آذر ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "-۲۵۰،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "💸",
+        "iconLabel": "تراکنش مالی",
+        "title": "سند 23",
+        "line": "از: صندوق",
+        "badges": [],
+        "struck": false,
+        "amount": "-۲۵۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "شنبه، ۱۴ آذر ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "-۷،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "💸",
+        "iconLabel": "تراکنش مالی",
+        "title": "سند 22",
+        "line": "از: ملت • به: بانک ملی",
+        "badges": [],
+        "struck": false,
+        "amount": "-۷،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "جمعه، ۱۳ آذر ۱۴۰۵",
+      "count": "(۲ سند)",
+      "sum": "+۵،۰۰۰،۰۰۰ ریال",
+      "sumTone": "emerald",
+      "rows": [
+       {
+        "icon": "🔄",
+        "iconLabel": "تراکنش مالی",
+        "title": "قرض به رضا",
+        "line": "از: ملت • به: رضا",
+        "badges": [],
+        "struck": false,
+        "amount": "+۳،۰۰۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       },
+       {
+        "icon": "💸",
+        "iconLabel": "ملت",
+        "title": "ملت",
+        "line": "به: فروش، سود سپرده",
+        "badges": [],
+        "struck": false,
+        "amount": "-۵،۰۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       },
+       {
+        "icon": "💰",
+        "iconLabel": "فروش",
+        "title": "فروش",
+        "line": "به: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "+۴،۰۰۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       },
+       {
+        "icon": "💰",
+        "iconLabel": "سود سپرده",
+        "title": "سود سپرده",
+        "line": "به: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "+۱،۰۰۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "-۱،۲۰۴،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "🍔",
+        "iconLabel": "خوراک",
+        "title": "خوراک",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۵۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       },
+       {
+        "icon": "💸",
+        "iconLabel": "قبض برق",
+        "title": "قبض برق",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۷۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       },
+       {
+        "icon": "💸",
+        "iconLabel": "علی",
+        "title": "علی",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۵۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "چهارشنبه، ۱۱ آذر ۱۴۰۵",
+      "count": "(۲ سند)",
+      "sum": "+۹۰،۰۰۰ ریال",
+      "sumTone": "emerald",
+      "rows": [
+       {
+        "icon": "💰",
+        "iconLabel": "فروش",
+        "title": "برگشت وجه فروش",
+        "line": "به: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "+۱۰۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       },
+       {
+        "icon": "💸",
+        "iconLabel": "قبض برق",
+        "title": "سند 19",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۱۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+      "count": "(۲ سند)",
+      "sum": "۰ ریال",
+      "sumTone": "plain",
+      "rows": [
+       {
+        "icon": "💸",
+        "iconLabel": "حمل و نقل",
+        "title": "چک مسترد",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۸۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       },
+       {
+        "icon": "🍔",
+        "iconLabel": "خوراک",
+        "title": "سند 18",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۳،۰۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "دوشنبه، ۹ آذر ۱۴۰۵",
+      "count": "(۲ سند)",
+      "sum": "+۲،۷۰۰،۰۰۰ ریال",
+      "sumTone": "emerald",
+      "rows": [
+       {
+        "icon": "💰",
+        "iconLabel": "فروش",
+        "title": "چک وصول‌شده",
+        "line": "به: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "+۲،۵۰۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       },
+       {
+        "icon": "💰",
+        "iconLabel": "لوازم التحریر",
+        "title": "برگشت وجه",
+        "line": "به: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "+۲۰۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "یکشنبه، ۸ آذر ۱۴۰۵",
+      "count": "(۲ سند)",
+      "sum": "-۸۰۱،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "🍔",
+        "iconLabel": "خوراک",
+        "title": "چک لغوشده",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۱،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       },
+       {
+        "icon": "💸",
+        "iconLabel": "لوازم التحریر",
+        "title": "سند 16",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۸۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "شنبه، ۷ آذر ۱۴۰۵",
+      "count": "(۲ سند)",
+      "sum": "+۳۰۰،۰۰۰ ریال",
+      "sumTone": "emerald",
+      "rows": [
+       {
+        "icon": "💸",
+        "iconLabel": "پزشکی و دارو",
+        "title": "دارو پدر",
+        "line": "از: صندوق",
+        "badges": [],
+        "struck": false,
+        "amount": "-۳۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       },
+       {
+        "icon": "↩️",
+        "iconLabel": "حمل و نقل",
+        "title": "برگشت حمل",
+        "line": "به: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "(اصلاحی) -۶۰۰،۰۰۰ ریال",
+        "tone": "amber",
+        "kind": "reversal"
+       }
+      ]
+     },
+     {
+      "date": "جمعه، ۶ آذر ۱۴۰۵",
+      "count": "(۲ سند)",
+      "sum": "-۱،۳۰۰،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "💸",
+        "iconLabel": "تراکنش مالی",
+        "title": "کلاس سارا",
+        "line": "از: صندوق",
+        "badges": [],
+        "struck": false,
+        "amount": "-۷۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       },
+       {
+        "icon": "💸",
+        "iconLabel": "حمل و نقل",
+        "title": "سند 14",
+        "line": "از: ملت",
+        "badges": [
+         "برگشت‌خورده"
+        ],
+        "struck": true,
+        "amount": "-۶۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "reversed"
+       }
+      ]
+     },
+     {
+      "date": "پنجشنبه، ۵ آذر ۱۴۰۵",
+      "count": "(۲ سند)",
+      "sum": "+۳،۵۰۰،۰۰۰ ریال",
+      "sumTone": "emerald",
+      "rows": [
+       {
+        "icon": "💰",
+        "iconLabel": "فروش",
+        "title": "پیش‌پرداخت",
+        "line": "به: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "+۶،۰۰۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       },
+       {
+        "icon": "💸",
+        "iconLabel": "پزشکی و دارو",
+        "title": "سند 13",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۲،۵۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "چهارشنبه، ۴ آذر ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "-۴،۰۰۰،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "💸",
+        "iconLabel": "لوازم التحریر",
+        "title": "مصالح",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۴،۰۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "سه‌شنبه، ۳ آذر ۱۴۰۵",
+      "count": "(۲ سند)",
+      "sum": "-۱،۲۰۰،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "💸",
+        "iconLabel": "نان و لبنیات",
+        "title": "سند 12",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۴۲۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       },
+       {
+        "icon": "🍔",
+        "iconLabel": "خوراک",
+        "title": "سند 11",
+        "line": "از: صندوق",
+        "badges": [],
+        "struck": false,
+        "amount": "-۷۸۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "دوشنبه، ۲ آذر ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "-۱۵،۰۰۳،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "💸",
+        "iconLabel": "اجاره خانه",
+        "title": "سند 10",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۱۵،۰۰۳،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "یکشنبه، ۱ آذر ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "+۴۵،۰۰۰،۰۰۰ ریال",
+      "sumTone": "emerald",
+      "rows": [
+       {
+        "icon": "💰",
+        "iconLabel": "حقوق",
+        "title": "سند 9",
+        "line": "به: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "+۴۵،۰۰۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       }
+      ]
+     }
+    ],
+    "empty": null
+   },
+   "expense": {
+    "chips": [
+     {
+      "text": "هزینه‌ها (۲۵،۸۲۵،۰۰۰ ریال)",
+      "active": true
+     },
+     {
+      "text": "درآمدها (۵۹،۴۷۰،۰۰۰ ریال)",
+      "active": false
+     }
+    ],
+    "hint": "تفکیک بر اساس سرفصل‌های کل (با لمس هر سرفصل، ریز تفصیلی نمایش داده می‌شود)",
+    "donutTitle": "سهم سرفصل‌ها از کل",
+    "donutCount": "۸ سرفصل",
+    "empty": null,
+    "slices": [
+     {
+      "fill": "#10b981",
+      "d": "M 50 50 L 50 8 A 42 42 0 1 1 29.5473193763367 86.68361835079014 Z"
+     },
+     {
+      "fill": "#06b6d4",
+      "d": "M 50 50 L 29.5473193763367 86.68361835079014 A 42 42 0 0 1 8.234193051769097 45.57084997283826 Z"
+     },
+     {
+      "fill": "#f59e0b",
+      "d": "M 50 50 L 8.234193051769097 45.57084997283826 A 42 42 0 0 1 20.34580494091537 20.257291391035675 Z"
+     },
+     {
+      "fill": "#ec4899",
+      "d": "M 50 50 L 20.34580494091537 20.257291391035675 A 42 42 0 0 1 35.67090170895371 10.519917145913503 Z"
+     },
+     {
+      "fill": "#8b5cf6",
+      "d": "M 50 50 L 35.67090170895371 10.519917145913503 A 42 42 0 0 1 43.173776222933505 8.558442730208462 Z"
+     },
+     {
+      "fill": "#3b82f6",
+      "d": "M 50 50 L 43.173776222933505 8.558442730208462 A 42 42 0 0 1 50.3985170608732 8.00189070741169 Z"
+     },
+     {
+      "fill": "#14b8a6",
+      "d": "M 50 50 L 50.3985170608732 8.00189070741169 A 42 42 0 0 1 56.503374673949935 8.506553314406062 Z"
+     },
+     {
+      "fill": "#f97316",
+      "d": "M 50 50 L 56.503374673949935 8.506553314406062 A 42 42 0 0 1 59.08346637354931 8.994017038478404 Z"
+     }
+    ],
+    "labels": [
+     "۵۸٪",
+     "۱۹٪",
+     "۱۱٪"
+    ],
+    "center": "کل ماه ۱۰۰٪",
+    "legend": [
+     {
+      "icon": null,
+      "name": "اجاره خانه",
+      "percent": "(۵۸/۱٪)",
+      "amount": "۱۵،۰۰۳،۰۰۰ ریال",
+      "color": "rgb(16, 185, 129)"
+     },
+     {
+      "icon": null,
+      "name": "لوازم التحریر",
+      "percent": "(۱۸/۶٪)",
+      "amount": "۴،۸۰۰،۰۰۰ ریال",
+      "color": "rgb(6, 182, 212)"
+     },
+     {
+      "icon": null,
+      "name": "پزشکی و دارو",
+      "percent": "(۱۰/۸٪)",
+      "amount": "۲،۸۰۰،۰۰۰ ریال",
+      "color": "rgb(245, 158, 11)"
+     },
+     {
+      "icon": "🍔",
+      "name": "خوراک",
+      "percent": "(۶/۹٪)",
+      "amount": "۱،۷۹۱،۰۰۰ ریال",
+      "color": "rgb(236, 72, 153)"
+     },
+     {
+      "icon": null,
+      "name": "کتاب و کلاس زبان",
+      "percent": "(۲/۹٪)",
+      "amount": "۷۶۰،۰۰۰ ریال",
+      "color": "rgb(139, 92, 246)"
+     }
+    ],
+    "listTitle": "تفکیک کامل سرفصل‌ها به ترتیب بیشترین مبلغ",
+    "list": [
+     {
+      "rank": "۱",
+      "icon": null,
+      "name": "اجاره خانه",
+      "count": "(۱ سند)",
+      "amount": "۱۵،۰۰۳،۰۰۰ ریال",
+      "percent": "(۵۸/۱٪)",
+      "width": "58.0949%",
+      "color": "rgb(16, 185, 129)"
+     },
+     {
+      "rank": "۲",
+      "icon": null,
+      "name": "لوازم التحریر",
+      "count": "(۲ سند)",
+      "amount": "۴،۸۰۰،۰۰۰ ریال",
+      "percent": "(۱۸/۶٪)",
+      "width": "18.5866%",
+      "color": "rgb(6, 182, 212)"
+     },
+     {
+      "rank": "۳",
+      "icon": null,
+      "name": "پزشکی و دارو",
+      "count": "(۲ سند)",
+      "amount": "۲،۸۰۰،۰۰۰ ریال",
+      "percent": "(۱۰/۸٪)",
+      "width": "10.8422%",
+      "color": "rgb(245, 158, 11)"
+     },
+     {
+      "rank": "۴",
+      "icon": "🍔",
+      "name": "خوراک",
+      "count": "(۵ سند)",
+      "amount": "۱،۷۹۱،۰۰۰ ریال",
+      "percent": "(۶/۹٪)",
+      "width": "6.93514%",
+      "color": "rgb(236, 72, 153)"
+     },
+     {
+      "rank": "۵",
+      "icon": null,
+      "name": "کتاب و کلاس زبان",
+      "count": "(۲ سند)",
+      "amount": "۷۶۰،۰۰۰ ریال",
+      "percent": "(۲/۹٪)",
+      "width": "2.94288%",
+      "color": "rgb(139, 92, 246)"
+     },
+     {
+      "rank": "۶",
+      "icon": null,
+      "name": "قبض برق",
+      "count": "(۲ سند)",
+      "amount": "۷۱۰،۰۰۰ ریال",
+      "percent": "(۲/۷٪)",
+      "width": "2.74927%",
+      "color": "rgb(59, 130, 246)"
+     },
+     {
+      "rank": "۷",
+      "icon": null,
+      "name": "حمل و نقل",
+      "count": "(۱ سند)",
+      "amount": "۶۰۰،۰۰۰ ریال",
+      "percent": "(۲/۳٪)",
+      "width": "2.32333%",
+      "color": "rgb(20, 184, 166)"
+     },
+     {
+      "rank": "۸",
+      "icon": null,
+      "name": "سایر هزینه‌ها",
+      "count": "(۲ سند)",
+      "amount": "۲۵۷،۰۰۰ ریال",
+      "percent": "(۱/۰٪)",
+      "width": "0.99516%",
+      "color": "rgb(249, 115, 22)"
+     }
+    ]
+   },
+   "income": {
+    "chips": [
+     {
+      "text": "هزینه‌ها (۲۵،۸۲۵،۰۰۰ ریال)",
+      "active": false
+     },
+     {
+      "text": "درآمدها (۵۹،۴۷۰،۰۰۰ ریال)",
+      "active": true
+     }
+    ],
+    "hint": "تفکیک بر اساس سرفصل‌های کل (با لمس هر سرفصل، ریز تفصیلی نمایش داده می‌شود)",
+    "donutTitle": "سهم سرفصل‌ها از کل",
+    "donutCount": "۳ سرفصل",
+    "empty": null,
+    "slices": [
+     {
+      "fill": "#10b981",
+      "d": "M 50 50 L 50 8 A 42 42 0 1 1 8.037033400090984 48.236641234767944 Z"
+     },
+     {
+      "fill": "#06b6d4",
+      "d": "M 50 50 L 8.037033400090984 48.236641234767944 A 42 42 0 0 1 45.48258019941103 8.24364816767099 Z"
+     },
+     {
+      "fill": "#f59e0b",
+      "d": "M 50 50 L 45.48258019941103 8.24364816767099 A 42 42 0 0 1 50.57684737109533 8.003961530753159 Z"
+     }
+    ],
+    "labels": [
+     "۷۶٪",
+     "۲۳٪"
+    ],
+    "center": "کل ماه ۱۰۰٪",
+    "legend": [
+     {
+      "icon": null,
+      "name": "حقوق",
+      "percent": "(۷۵/۷٪)",
+      "amount": "۴۵،۰۰۰،۰۰۰ ریال",
+      "color": "rgb(16, 185, 129)"
+     },
+     {
+      "icon": null,
+      "name": "فروش",
+      "percent": "(۲۲/۶٪)",
+      "amount": "۱۳،۴۵۰،۰۰۰ ریال",
+      "color": "rgb(6, 182, 212)"
+     },
+     {
+      "icon": null,
+      "name": "سود سپرده",
+      "percent": "(۱/۹٪)",
+      "amount": "۱،۱۵۰،۰۰۰ ریال",
+      "color": "rgb(245, 158, 11)"
+     }
+    ],
+    "listTitle": "تفکیک کامل سرفصل‌ها به ترتیب بیشترین مبلغ",
+    "list": [
+     {
+      "rank": "۱",
+      "icon": null,
+      "name": "حقوق",
+      "count": "(۱ سند)",
+      "amount": "۴۵،۰۰۰،۰۰۰ ریال",
+      "percent": "(۷۵/۷٪)",
+      "width": "75.6684%",
+      "color": "rgb(16, 185, 129)"
+     },
+     {
+      "rank": "۲",
+      "icon": null,
+      "name": "فروش",
+      "count": "(۴ سند)",
+      "amount": "۱۳،۴۵۰،۰۰۰ ریال",
+      "percent": "(۲۲/۶٪)",
+      "width": "22.6164%",
+      "color": "rgb(6, 182, 212)"
+     },
+     {
+      "rank": "۳",
+      "icon": null,
+      "name": "سود سپرده",
+      "count": "(۲ سند)",
+      "amount": "۱،۱۵۰،۰۰۰ ریال",
+      "percent": "(۱/۹٪)",
+      "width": "1.93375%",
+      "color": "rgb(245, 158, 11)"
+     }
+    ]
+   },
+   "banks": {
+    "chips": [
+     {
+      "text": "حساب‌های بانکی (۲)",
+      "active": true
+     },
+     {
+      "text": "صندوق‌های نقدی (۱)",
+      "active": false
+     }
+    ],
+    "summary": [
+     {
+      "label": "مانده دوره",
+      "value": "+۳۳،۳۲۵،۰۰۰ ریال",
+      "tone": "emerald",
+      "caption": "خالص ورودی و خروجی دوره"
+     },
+     {
+      "label": "برداشتی",
+      "value": "-۳۸،۱۷۵،۰۰۰ ریال",
+      "tone": "rose",
+      "caption": "خروجی دوره"
+     },
+     {
+      "label": "واریزی",
+      "value": "+۷۱،۵۰۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "caption": "ورودی دوره"
+     }
+    ],
+    "cards": [
+     {
+      "heading": "ملت",
+      "line": "شماره حساب ثبت نشده",
+      "icon": "",
+      "logo": true,
+      "balanceLabel": "مانده دوره:",
+      "balance": "+۲۲،۳۷۵،۰۰۰ ریال",
+      "balanceTone": "emerald",
+      "inflow": "ورودی: +۶۰،۵۵۰،۰۰۰ ریال",
+      "outflow": "خروجی: -۳۸،۱۷۵،۰۰۰ ریال"
+     },
+     {
+      "heading": "بانک ملی",
+      "line": "شماره حساب ثبت نشده",
+      "icon": "",
+      "logo": true,
+      "balanceLabel": "مانده دوره:",
+      "balance": "+۱۰،۹۵۰،۰۰۰ ریال",
+      "balanceTone": "emerald",
+      "inflow": "ورودی: +۱۰،۹۵۰،۰۰۰ ریال",
+      "outflow": "خروجی: -۰ ریال"
+     }
+    ],
+    "empty": null
+   },
+   "cash": {
+    "chips": [
+     {
+      "text": "حساب‌های بانکی (۲)",
+      "active": false
+     },
+     {
+      "text": "صندوق‌های نقدی (۱)",
+      "active": true
+     }
+    ],
+    "summary": [
+     {
+      "label": "مانده دوره",
+      "value": "۳۳،۳۲۵،۰۰۰ ریال",
+      "tone": "rose",
+      "caption": "خالص ورودی و خروجی دوره"
+     },
+     {
+      "label": "برداشتی",
+      "value": "-۳۸،۱۷۵،۰۰۰ ریال",
+      "tone": "rose",
+      "caption": "خروجی دوره"
+     },
+     {
+      "label": "واریزی",
+      "value": "+۷۱،۵۰۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "caption": "ورودی دوره"
+     }
+    ],
+    "cards": [
+     {
+      "heading": "صندوق",
+      "line": "صندوق نقد",
+      "icon": "💵",
+      "logo": false,
+      "balanceLabel": "مانده دوره:",
+      "balance": "-۲،۱۸۰،۰۰۰ ریال",
+      "balanceTone": "rose",
+      "inflow": "ورودی: +۰ ریال",
+      "outflow": "خروجی: -۲،۱۸۰،۰۰۰ ریال"
+     }
+    ],
+    "empty": null
+   }
+  },
+  "1405/08": {
+   "head": {
+    "title": "گزارش هزینه و درآمد",
+    "subtitleVisible": false,
+    "month": "آبان ۱۴۰۵",
+    "days": "۳۰ روز",
+    "tabs": [
+     {
+      "label": "آمار و روند",
+      "active": true
+     },
+     {
+      "label": "دسته‌بندی‌ها",
+      "active": false
+     },
+     {
+      "label": "منابع مالی",
+      "active": false
+     }
+    ]
+   },
+   "stats": {
+    "kpis": [
+     {
+      "label": "تراز خالص",
+      "value": "۲۸،۷۴۸،۰۰۰ ریال",
+      "tone": "emerald",
+      "fontSize": "11.625px",
+      "caption": "مازاد دوره"
+     },
+     {
+      "label": "هزینه‌ها",
+      "value": "۱۶،۲۵۲،۰۰۰ ریال",
+      "tone": "rose",
+      "fontSize": "11.625px",
+      "caption": "روزانه: ۸۶۰،۸۳۳ ریال"
+     },
+     {
+      "label": "درآمدها",
+      "value": "۴۵،۰۰۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "fontSize": "11.625px",
+      "caption": "روزانه: ۱،۹۸۲،۳۳۳ ریال"
+     }
+    ],
+    "chart": [
+     {
+      "bars": [
+       "67%",
+       "27%"
+      ],
+      "label": "مهر ۱۴۰۵",
+      "caption": "ماه قبل"
+     },
+     {
+      "bars": [
+       "76%",
+       "27%"
+      ],
+      "label": "آبان ۱۴۰۵",
+      "caption": "ماه انتخابی"
+     },
+     {
+      "bars": [
+       "100%",
+       "43%"
+      ],
+      "label": "آذر ۱۴۰۵",
+      "caption": "ماه بعد"
+     }
+    ],
+    "dayCount": "۵ سند",
+    "dayTitle": "تراکنش‌ها به تفکیک روز",
+    "days": [
+     {
+      "date": "دوشنبه، ۲۵ آبان ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "+۳،۰۰۰،۰۰۰ ریال",
+      "sumTone": "emerald",
+      "rows": [
+       {
+        "icon": "💰",
+        "iconLabel": "فروش",
+        "title": "سند 8",
+        "line": "به: بانک ملی",
+        "badges": [],
+        "struck": false,
+        "amount": "+۳،۰۰۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "چهارشنبه، ۲۰ آبان ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "-۳۵۲،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "💸",
+        "iconLabel": "حمل و نقل",
+        "title": "سند 7",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۳۵۲،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "یکشنبه، ۱۰ آبان ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "-۱۵،۰۰۰،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "💸",
+        "iconLabel": "اجاره خانه",
+        "title": "سند 6",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۱۵،۰۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "یکشنبه، ۳ آبان ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "-۹۰۰،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "💸",
+        "iconLabel": "نان و لبنیات",
+        "title": "سند 5",
+        "line": "از: صندوق",
+        "badges": [],
+        "struck": false,
+        "amount": "-۹۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "جمعه، ۱ آبان ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "+۴۲،۰۰۰،۰۰۰ ریال",
+      "sumTone": "emerald",
+      "rows": [
+       {
+        "icon": "💰",
+        "iconLabel": "حقوق",
+        "title": "سند 4",
+        "line": "به: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "+۴۲،۰۰۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       }
+      ]
+     }
+    ],
+    "empty": null
+   },
+   "expense": {
+    "chips": [
+     {
+      "text": "هزینه‌ها (۱۶،۲۵۲،۰۰۰ ریال)",
+      "active": true
+     },
+     {
+      "text": "درآمدها (۴۵،۰۰۰،۰۰۰ ریال)",
+      "active": false
+     }
+    ],
+    "hint": "تفکیک بر اساس سرفصل‌های کل (با لمس هر سرفصل، ریز تفصیلی نمایش داده می‌شود)",
+    "donutTitle": "سهم سرفصل‌ها از کل",
+    "donutCount": "۳ سرفصل",
+    "empty": null,
+    "slices": [
+     {
+      "fill": "#10b981",
+      "d": "M 50 50 L 50 8 A 42 42 0 1 1 30.45508830641992 12.824787466778936 Z"
+     },
+     {
+      "fill": "#06b6d4",
+      "d": "M 50 50 L 30.45508830641992 12.824787466778936 A 42 42 0 0 1 44.30198370013947 8.3883116150459 Z"
+     },
+     {
+      "fill": "#f59e0b",
+      "d": "M 50 50 L 44.30198370013947 8.3883116150459 A 42 42 0 0 1 49.99999999999999 8 Z"
+     }
+    ],
+    "labels": [
+     "۹۲٪"
+    ],
+    "center": "کل ماه ۱۰۰٪",
+    "legend": [
+     {
+      "icon": null,
+      "name": "اجاره خانه",
+      "percent": "(۹۲/۳٪)",
+      "amount": "۱۵،۰۰۰،۰۰۰ ریال",
+      "color": "rgb(16, 185, 129)"
+     },
+     {
+      "icon": "🍔",
+      "name": "خوراک",
+      "percent": "(۵/۵٪)",
+      "amount": "۹۰۰،۰۰۰ ریال",
+      "color": "rgb(6, 182, 212)"
+     },
+     {
+      "icon": null,
+      "name": "حمل و نقل",
+      "percent": "(۲/۲٪)",
+      "amount": "۳۵۲،۰۰۰ ریال",
+      "color": "rgb(245, 158, 11)"
+     }
+    ],
+    "listTitle": "تفکیک کامل سرفصل‌ها به ترتیب بیشترین مبلغ",
+    "list": [
+     {
+      "rank": "۱",
+      "icon": null,
+      "name": "اجاره خانه",
+      "count": "(۱ سند)",
+      "amount": "۱۵،۰۰۰،۰۰۰ ریال",
+      "percent": "(۹۲/۳٪)",
+      "width": "92.2963%",
+      "color": "rgb(16, 185, 129)"
+     },
+     {
+      "rank": "۲",
+      "icon": "🍔",
+      "name": "خوراک",
+      "count": "(۱ سند)",
+      "amount": "۹۰۰،۰۰۰ ریال",
+      "percent": "(۵/۵٪)",
+      "width": "5.53778%",
+      "color": "rgb(6, 182, 212)"
+     },
+     {
+      "rank": "۳",
+      "icon": null,
+      "name": "حمل و نقل",
+      "count": "(۱ سند)",
+      "amount": "۳۵۲،۰۰۰ ریال",
+      "percent": "(۲/۲٪)",
+      "width": "2.16589%",
+      "color": "rgb(245, 158, 11)"
+     }
+    ]
+   },
+   "income": {
+    "chips": [
+     {
+      "text": "هزینه‌ها (۱۶،۲۵۲،۰۰۰ ریال)",
+      "active": false
+     },
+     {
+      "text": "درآمدها (۴۵،۰۰۰،۰۰۰ ریال)",
+      "active": true
+     }
+    ],
+    "hint": "تفکیک بر اساس سرفصل‌های کل (با لمس هر سرفصل، ریز تفصیلی نمایش داده می‌شود)",
+    "donutTitle": "سهم سرفصل‌ها از کل",
+    "donutCount": "۲ سرفصل",
+    "empty": null,
+    "slices": [
+     {
+      "fill": "#10b981",
+      "d": "M 50 50 L 50 8 A 42 42 0 1 1 32.917060990816395 11.631090779010762 Z"
+     },
+     {
+      "fill": "#06b6d4",
+      "d": "M 50 50 L 32.917060990816395 11.631090779010762 A 42 42 0 0 1 49.99999999999999 8 Z"
+     }
+    ],
+    "labels": [
+     "۹۳٪"
+    ],
+    "center": "کل ماه ۱۰۰٪",
+    "legend": [
+     {
+      "icon": null,
+      "name": "حقوق",
+      "percent": "(۹۳/۳٪)",
+      "amount": "۴۲،۰۰۰،۰۰۰ ریال",
+      "color": "rgb(16, 185, 129)"
+     },
+     {
+      "icon": null,
+      "name": "فروش",
+      "percent": "(۶/۷٪)",
+      "amount": "۳،۰۰۰،۰۰۰ ریال",
+      "color": "rgb(6, 182, 212)"
+     }
+    ],
+    "listTitle": "تفکیک کامل سرفصل‌ها به ترتیب بیشترین مبلغ",
+    "list": [
+     {
+      "rank": "۱",
+      "icon": null,
+      "name": "حقوق",
+      "count": "(۱ سند)",
+      "amount": "۴۲،۰۰۰،۰۰۰ ریال",
+      "percent": "(۹۳/۳٪)",
+      "width": "93.3333%",
+      "color": "rgb(16, 185, 129)"
+     },
+     {
+      "rank": "۲",
+      "icon": null,
+      "name": "فروش",
+      "count": "(۱ سند)",
+      "amount": "۳،۰۰۰،۰۰۰ ریال",
+      "percent": "(۶/۷٪)",
+      "width": "6.66667%",
+      "color": "rgb(6, 182, 212)"
+     }
+    ]
+   },
+   "banks": {
+    "chips": [
+     {
+      "text": "حساب‌های بانکی (۲)",
+      "active": true
+     },
+     {
+      "text": "صندوق‌های نقدی (۱)",
+      "active": false
+     }
+    ],
+    "summary": [
+     {
+      "label": "مانده دوره",
+      "value": "+۲۹،۶۴۸،۰۰۰ ریال",
+      "tone": "emerald",
+      "caption": "خالص ورودی و خروجی دوره"
+     },
+     {
+      "label": "برداشتی",
+      "value": "-۱۵،۳۵۲،۰۰۰ ریال",
+      "tone": "rose",
+      "caption": "خروجی دوره"
+     },
+     {
+      "label": "واریزی",
+      "value": "+۴۵،۰۰۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "caption": "ورودی دوره"
+     }
+    ],
+    "cards": [
+     {
+      "heading": "ملت",
+      "line": "شماره حساب ثبت نشده",
+      "icon": "",
+      "logo": true,
+      "balanceLabel": "مانده دوره:",
+      "balance": "+۲۶،۶۴۸،۰۰۰ ریال",
+      "balanceTone": "emerald",
+      "inflow": "ورودی: +۴۲،۰۰۰،۰۰۰ ریال",
+      "outflow": "خروجی: -۱۵،۳۵۲،۰۰۰ ریال"
+     },
+     {
+      "heading": "بانک ملی",
+      "line": "شماره حساب ثبت نشده",
+      "icon": "",
+      "logo": true,
+      "balanceLabel": "مانده دوره:",
+      "balance": "+۳،۰۰۰،۰۰۰ ریال",
+      "balanceTone": "emerald",
+      "inflow": "ورودی: +۳،۰۰۰،۰۰۰ ریال",
+      "outflow": "خروجی: -۰ ریال"
+     }
+    ],
+    "empty": null
+   },
+   "cash": {
+    "chips": [
+     {
+      "text": "حساب‌های بانکی (۲)",
+      "active": false
+     },
+     {
+      "text": "صندوق‌های نقدی (۱)",
+      "active": true
+     }
+    ],
+    "summary": [
+     {
+      "label": "مانده دوره",
+      "value": "۲۹،۶۴۸،۰۰۰ ریال",
+      "tone": "rose",
+      "caption": "خالص ورودی و خروجی دوره"
+     },
+     {
+      "label": "برداشتی",
+      "value": "-۱۵،۳۵۲،۰۰۰ ریال",
+      "tone": "rose",
+      "caption": "خروجی دوره"
+     },
+     {
+      "label": "واریزی",
+      "value": "+۴۵،۰۰۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "caption": "ورودی دوره"
+     }
+    ],
+    "cards": [
+     {
+      "heading": "صندوق",
+      "line": "صندوق نقد",
+      "icon": "💵",
+      "logo": false,
+      "balanceLabel": "مانده دوره:",
+      "balance": "-۹۰۰،۰۰۰ ریال",
+      "balanceTone": "rose",
+      "inflow": "ورودی: +۰ ریال",
+      "outflow": "خروجی: -۹۰۰،۰۰۰ ریال"
+     }
+    ],
+    "empty": null
+   }
+  },
+  "1405/10": {
+   "head": {
+    "title": "گزارش هزینه و درآمد",
+    "subtitleVisible": false,
+    "month": "دی ۱۴۰۵",
+    "days": "۳۰ روز",
+    "tabs": [
+     {
+      "label": "آمار و روند",
+      "active": true
+     },
+     {
+      "label": "دسته‌بندی‌ها",
+      "active": false
+     },
+     {
+      "label": "منابع مالی",
+      "active": false
+     }
+    ]
+   },
+   "stats": {
+    "kpis": [
+     {
+      "label": "تراز خالص",
+      "value": "۴۴،۵۰۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "fontSize": "11.625px",
+      "caption": "مازاد دوره"
+     },
+     {
+      "label": "هزینه‌ها",
+      "value": "۵۰۰،۰۰۰ ریال",
+      "tone": "rose",
+      "fontSize": "13.125px",
+      "caption": "روزانه: ۸۶۰،۸۳۳ ریال"
+     },
+     {
+      "label": "درآمدها",
+      "value": "۴۵،۰۰۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "fontSize": "11.625px",
+      "caption": "روزانه: ۱،۹۸۲،۳۳۳ ریال"
+     }
+    ],
+    "chart": [
+     {
+      "bars": [
+       "100%",
+       "43%"
+      ],
+      "label": "آذر ۱۴۰۵",
+      "caption": "ماه قبل"
+     },
+     {
+      "bars": [
+       "76%",
+       "6%"
+      ],
+      "label": "دی ۱۴۰۵",
+      "caption": "ماه انتخابی"
+     },
+     {
+      "bars": [
+       "0%",
+       "0%"
+      ],
+      "label": "بهمن ۱۴۰۵",
+      "caption": "ماه بعد"
+     }
+    ],
+    "dayCount": "۲ سند",
+    "dayTitle": "تراکنش‌ها به تفکیک روز",
+    "days": [
+     {
+      "date": "چهارشنبه، ۲ دی ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "-۵۰۰،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "🍔",
+        "iconLabel": "خوراک",
+        "title": "سند 30",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۵۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "سه‌شنبه، ۱ دی ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "+۴۵،۰۰۰،۰۰۰ ریال",
+      "sumTone": "emerald",
+      "rows": [
+       {
+        "icon": "💰",
+        "iconLabel": "حقوق",
+        "title": "سند 31",
+        "line": "به: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "+۴۵،۰۰۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       }
+      ]
+     }
+    ],
+    "empty": null
+   },
+   "expense": {
+    "chips": [
+     {
+      "text": "هزینه‌ها (۵۰۰،۰۰۰ ریال)",
+      "active": true
+     },
+     {
+      "text": "درآمدها (۴۵،۰۰۰،۰۰۰ ریال)",
+      "active": false
+     }
+    ],
+    "hint": "تفکیک بر اساس سرفصل‌های کل (با لمس هر سرفصل، ریز تفصیلی نمایش داده می‌شود)",
+    "donutTitle": "سهم سرفصل‌ها از کل",
+    "donutCount": "۱ سرفصل",
+    "empty": null,
+    "slices": [
+     {
+      "fill": "#10b981",
+      "d": "M 50 8 A 42 42 0 1 1 49.99 8 Z"
+     }
+    ],
+    "labels": [
+     "۱۰۰٪"
+    ],
+    "center": "کل ماه ۱۰۰٪",
+    "legend": [
+     {
+      "icon": "🍔",
+      "name": "خوراک",
+      "percent": "(۱۰۰/۰٪)",
+      "amount": "۵۰۰،۰۰۰ ریال",
+      "color": "rgb(16, 185, 129)"
+     }
+    ],
+    "listTitle": "تفکیک کامل سرفصل‌ها به ترتیب بیشترین مبلغ",
+    "list": [
+     {
+      "rank": "۱",
+      "icon": "🍔",
+      "name": "خوراک",
+      "count": "(۱ سند)",
+      "amount": "۵۰۰،۰۰۰ ریال",
+      "percent": "(۱۰۰/۰٪)",
+      "width": "100%",
+      "color": "rgb(16, 185, 129)"
+     }
+    ]
+   },
+   "income": {
+    "chips": [
+     {
+      "text": "هزینه‌ها (۵۰۰،۰۰۰ ریال)",
+      "active": false
+     },
+     {
+      "text": "درآمدها (۴۵،۰۰۰،۰۰۰ ریال)",
+      "active": true
+     }
+    ],
+    "hint": "تفکیک بر اساس سرفصل‌های کل (با لمس هر سرفصل، ریز تفصیلی نمایش داده می‌شود)",
+    "donutTitle": "سهم سرفصل‌ها از کل",
+    "donutCount": "۱ سرفصل",
+    "empty": null,
+    "slices": [
+     {
+      "fill": "#10b981",
+      "d": "M 50 8 A 42 42 0 1 1 49.99 8 Z"
+     }
+    ],
+    "labels": [
+     "۱۰۰٪"
+    ],
+    "center": "کل ماه ۱۰۰٪",
+    "legend": [
+     {
+      "icon": null,
+      "name": "حقوق",
+      "percent": "(۱۰۰/۰٪)",
+      "amount": "۴۵،۰۰۰،۰۰۰ ریال",
+      "color": "rgb(16, 185, 129)"
+     }
+    ],
+    "listTitle": "تفکیک کامل سرفصل‌ها به ترتیب بیشترین مبلغ",
+    "list": [
+     {
+      "rank": "۱",
+      "icon": null,
+      "name": "حقوق",
+      "count": "(۱ سند)",
+      "amount": "۴۵،۰۰۰،۰۰۰ ریال",
+      "percent": "(۱۰۰/۰٪)",
+      "width": "100%",
+      "color": "rgb(16, 185, 129)"
+     }
+    ]
+   },
+   "banks": {
+    "chips": [
+     {
+      "text": "حساب‌های بانکی (۲)",
+      "active": true
+     },
+     {
+      "text": "صندوق‌های نقدی (۱)",
+      "active": false
+     }
+    ],
+    "summary": [
+     {
+      "label": "مانده دوره",
+      "value": "+۴۴،۵۰۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "caption": "خالص ورودی و خروجی دوره"
+     },
+     {
+      "label": "برداشتی",
+      "value": "-۵۰۰،۰۰۰ ریال",
+      "tone": "rose",
+      "caption": "خروجی دوره"
+     },
+     {
+      "label": "واریزی",
+      "value": "+۴۵،۰۰۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "caption": "ورودی دوره"
+     }
+    ],
+    "cards": [
+     {
+      "heading": "ملت",
+      "line": "شماره حساب ثبت نشده",
+      "icon": "",
+      "logo": true,
+      "balanceLabel": "مانده دوره:",
+      "balance": "+۴۴،۵۰۰،۰۰۰ ریال",
+      "balanceTone": "emerald",
+      "inflow": "ورودی: +۴۵،۰۰۰،۰۰۰ ریال",
+      "outflow": "خروجی: -۵۰۰،۰۰۰ ریال"
+     },
+     {
+      "heading": "بانک ملی",
+      "line": "شماره حساب ثبت نشده",
+      "icon": "",
+      "logo": true,
+      "balanceLabel": "مانده دوره:",
+      "balance": "+۰ ریال",
+      "balanceTone": "emerald",
+      "inflow": "ورودی: +۰ ریال",
+      "outflow": "خروجی: -۰ ریال"
+     }
+    ],
+    "empty": null
+   },
+   "cash": {
+    "chips": [
+     {
+      "text": "حساب‌های بانکی (۲)",
+      "active": false
+     },
+     {
+      "text": "صندوق‌های نقدی (۱)",
+      "active": true
+     }
+    ],
+    "summary": [
+     {
+      "label": "مانده دوره",
+      "value": "+۴۴،۵۰۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "caption": "خالص ورودی و خروجی دوره"
+     },
+     {
+      "label": "برداشتی",
+      "value": "-۵۰۰،۰۰۰ ریال",
+      "tone": "rose",
+      "caption": "خروجی دوره"
+     },
+     {
+      "label": "واریزی",
+      "value": "+۴۵،۰۰۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "caption": "ورودی دوره"
+     }
+    ],
+    "cards": [
+     {
+      "heading": "صندوق",
+      "line": "صندوق نقد",
+      "icon": "💵",
+      "logo": false,
+      "balanceLabel": "مانده دوره:",
+      "balance": "+۰ ریال",
+      "balanceTone": "emerald",
+      "inflow": "ورودی: +۰ ریال",
+      "outflow": "خروجی: -۰ ریال"
+     }
+    ],
+    "empty": null
+   }
+  },
+  "1405/07": {
+   "head": {
+    "title": "گزارش هزینه و درآمد",
+    "subtitleVisible": false,
+    "month": "مهر ۱۴۰۵",
+    "days": "۳۰ روز",
+    "tabs": [
+     {
+      "label": "آمار و روند",
+      "active": true
+     },
+     {
+      "label": "دسته‌بندی‌ها",
+      "active": false
+     },
+     {
+      "label": "منابع مالی",
+      "active": false
+     }
+    ]
+   },
+   "stats": {
+    "kpis": [
+     {
+      "label": "تراز خالص",
+      "value": "۲۳،۷۹۵،۰۰۰ ریال",
+      "tone": "emerald",
+      "fontSize": "11.625px",
+      "caption": "مازاد دوره"
+     },
+     {
+      "label": "هزینه‌ها",
+      "value": "۱۶،۲۰۵،۰۰۰ ریال",
+      "tone": "rose",
+      "fontSize": "11.625px",
+      "caption": "روزانه: ۸۶۰،۸۳۳ ریال"
+     },
+     {
+      "label": "درآمدها",
+      "value": "۴۰،۰۰۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "fontSize": "11.625px",
+      "caption": "روزانه: ۱،۹۸۲،۳۳۳ ریال"
+     }
+    ],
+    "chart": [
+     {
+      "bars": [
+       "0%",
+       "0%"
+      ],
+      "label": "شهریور ۱۴۰۵",
+      "caption": "ماه قبل"
+     },
+     {
+      "bars": [
+       "89%",
+       "36%"
+      ],
+      "label": "مهر ۱۴۰۵",
+      "caption": "ماه انتخابی"
+     },
+     {
+      "bars": [
+       "100%",
+       "36%"
+      ],
+      "label": "آبان ۱۴۰۵",
+      "caption": "ماه بعد"
+     }
+    ],
+    "dayCount": "۳ سند",
+    "dayTitle": "تراکنش‌ها به تفکیک روز",
+    "days": [
+     {
+      "date": "جمعه، ۱۰ مهر ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "-۱۵،۰۰۵،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "💸",
+        "iconLabel": "اجاره خانه",
+        "title": "سند 3",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۱۵،۰۰۵،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "یکشنبه، ۵ مهر ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "-۱،۲۰۰،۰۰۰ ریال",
+      "sumTone": "rose",
+      "rows": [
+       {
+        "icon": "🍔",
+        "iconLabel": "خوراک",
+        "title": "سند 2",
+        "line": "از: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "-۱،۲۰۰،۰۰۰ ریال",
+        "tone": "rose",
+        "kind": "plain"
+       }
+      ]
+     },
+     {
+      "date": "چهارشنبه، ۱ مهر ۱۴۰۵",
+      "count": "(۱ سند)",
+      "sum": "+۴۰،۰۰۰،۰۰۰ ریال",
+      "sumTone": "emerald",
+      "rows": [
+       {
+        "icon": "💰",
+        "iconLabel": "حقوق",
+        "title": "سند 1",
+        "line": "به: ملت",
+        "badges": [],
+        "struck": false,
+        "amount": "+۴۰،۰۰۰،۰۰۰ ریال",
+        "tone": "emerald",
+        "kind": "plain"
+       }
+      ]
+     }
+    ],
+    "empty": null
+   },
+   "expense": {
+    "chips": [
+     {
+      "text": "هزینه‌ها (۱۶،۲۰۵،۰۰۰ ریال)",
+      "active": true
+     },
+     {
+      "text": "درآمدها (۴۰،۰۰۰،۰۰۰ ریال)",
+      "active": false
+     }
+    ],
+    "hint": "تفکیک بر اساس سرفصل‌های کل (با لمس هر سرفصل، ریز تفصیلی نمایش داده می‌شود)",
+    "donutTitle": "سهم سرفصل‌ها از کل",
+    "donutCount": "۲ سرفصل",
+    "empty": null,
+    "slices": [
+     {
+      "fill": "#10b981",
+      "d": "M 50 50 L 50 8 A 42 42 0 1 1 31.155824459831408 12.464722617099099 Z"
+     },
+     {
+      "fill": "#06b6d4",
+      "d": "M 50 50 L 31.155824459831408 12.464722617099099 A 42 42 0 0 1 49.99999999999999 8 Z"
+     }
+    ],
+    "labels": [
+     "۹۳٪",
+     "۷٪"
+    ],
+    "center": "کل ماه ۱۰۰٪",
+    "legend": [
+     {
+      "icon": null,
+      "name": "اجاره خانه",
+      "percent": "(۹۲/۶٪)",
+      "amount": "۱۵،۰۰۵،۰۰۰ ریال",
+      "color": "rgb(16, 185, 129)"
+     },
+     {
+      "icon": "🍔",
+      "name": "خوراک",
+      "percent": "(۷/۴٪)",
+      "amount": "۱،۲۰۰،۰۰۰ ریال",
+      "color": "rgb(6, 182, 212)"
+     }
+    ],
+    "listTitle": "تفکیک کامل سرفصل‌ها به ترتیب بیشترین مبلغ",
+    "list": [
+     {
+      "rank": "۱",
+      "icon": null,
+      "name": "اجاره خانه",
+      "count": "(۱ سند)",
+      "amount": "۱۵،۰۰۵،۰۰۰ ریال",
+      "percent": "(۹۲/۶٪)",
+      "width": "92.5949%",
+      "color": "rgb(16, 185, 129)"
+     },
+     {
+      "rank": "۲",
+      "icon": "🍔",
+      "name": "خوراک",
+      "count": "(۱ سند)",
+      "amount": "۱،۲۰۰،۰۰۰ ریال",
+      "percent": "(۷/۴٪)",
+      "width": "7.40512%",
+      "color": "rgb(6, 182, 212)"
+     }
+    ]
+   },
+   "income": {
+    "chips": [
+     {
+      "text": "هزینه‌ها (۱۶،۲۰۵،۰۰۰ ریال)",
+      "active": false
+     },
+     {
+      "text": "درآمدها (۴۰،۰۰۰،۰۰۰ ریال)",
+      "active": true
+     }
+    ],
+    "hint": "تفکیک بر اساس سرفصل‌های کل (با لمس هر سرفصل، ریز تفصیلی نمایش داده می‌شود)",
+    "donutTitle": "سهم سرفصل‌ها از کل",
+    "donutCount": "۱ سرفصل",
+    "empty": null,
+    "slices": [
+     {
+      "fill": "#10b981",
+      "d": "M 50 8 A 42 42 0 1 1 49.99 8 Z"
+     }
+    ],
+    "labels": [
+     "۱۰۰٪"
+    ],
+    "center": "کل ماه ۱۰۰٪",
+    "legend": [
+     {
+      "icon": null,
+      "name": "حقوق",
+      "percent": "(۱۰۰/۰٪)",
+      "amount": "۴۰،۰۰۰،۰۰۰ ریال",
+      "color": "rgb(16, 185, 129)"
+     }
+    ],
+    "listTitle": "تفکیک کامل سرفصل‌ها به ترتیب بیشترین مبلغ",
+    "list": [
+     {
+      "rank": "۱",
+      "icon": null,
+      "name": "حقوق",
+      "count": "(۱ سند)",
+      "amount": "۴۰،۰۰۰،۰۰۰ ریال",
+      "percent": "(۱۰۰/۰٪)",
+      "width": "100%",
+      "color": "rgb(16, 185, 129)"
+     }
+    ]
+   },
+   "banks": {
+    "chips": [
+     {
+      "text": "حساب‌های بانکی (۲)",
+      "active": true
+     },
+     {
+      "text": "صندوق‌های نقدی (۱)",
+      "active": false
+     }
+    ],
+    "summary": [
+     {
+      "label": "مانده دوره",
+      "value": "+۲۳،۷۹۵،۰۰۰ ریال",
+      "tone": "emerald",
+      "caption": "خالص ورودی و خروجی دوره"
+     },
+     {
+      "label": "برداشتی",
+      "value": "-۱۶،۲۰۵،۰۰۰ ریال",
+      "tone": "rose",
+      "caption": "خروجی دوره"
+     },
+     {
+      "label": "واریزی",
+      "value": "+۴۰،۰۰۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "caption": "ورودی دوره"
+     }
+    ],
+    "cards": [
+     {
+      "heading": "ملت",
+      "line": "شماره حساب ثبت نشده",
+      "icon": "",
+      "logo": true,
+      "balanceLabel": "مانده دوره:",
+      "balance": "+۲۳،۷۹۵،۰۰۰ ریال",
+      "balanceTone": "emerald",
+      "inflow": "ورودی: +۴۰،۰۰۰،۰۰۰ ریال",
+      "outflow": "خروجی: -۱۶،۲۰۵،۰۰۰ ریال"
+     },
+     {
+      "heading": "بانک ملی",
+      "line": "شماره حساب ثبت نشده",
+      "icon": "",
+      "logo": true,
+      "balanceLabel": "مانده دوره:",
+      "balance": "+۰ ریال",
+      "balanceTone": "emerald",
+      "inflow": "ورودی: +۰ ریال",
+      "outflow": "خروجی: -۰ ریال"
+     }
+    ],
+    "empty": null
+   },
+   "cash": {
+    "chips": [
+     {
+      "text": "حساب‌های بانکی (۲)",
+      "active": false
+     },
+     {
+      "text": "صندوق‌های نقدی (۱)",
+      "active": true
+     }
+    ],
+    "summary": [
+     {
+      "label": "مانده دوره",
+      "value": "+۲۳،۷۹۵،۰۰۰ ریال",
+      "tone": "emerald",
+      "caption": "خالص ورودی و خروجی دوره"
+     },
+     {
+      "label": "برداشتی",
+      "value": "-۱۶،۲۰۵،۰۰۰ ریال",
+      "tone": "rose",
+      "caption": "خروجی دوره"
+     },
+     {
+      "label": "واریزی",
+      "value": "+۴۰،۰۰۰،۰۰۰ ریال",
+      "tone": "emerald",
+      "caption": "ورودی دوره"
+     }
+    ],
+    "cards": [
+     {
+      "heading": "صندوق",
+      "line": "صندوق نقد",
+      "icon": "💵",
+      "logo": false,
+      "balanceLabel": "مانده دوره:",
+      "balance": "+۰ ریال",
+      "balanceTone": "emerald",
+      "inflow": "ورودی: +۰ ریال",
+      "outflow": "خروجی: -۰ ریال"
+     }
+    ],
+    "empty": null
+   }
+  }
+ },
+ "drills": {
+  "expense:خوراک": {
+   "chips": [
+    {
+     "text": "هزینه‌ها (۲۵،۸۲۵،۰۰۰ ریال)",
+     "active": true
+    },
+    {
+     "text": "درآمدها (۵۹،۴۷۰،۰۰۰ ریال)",
+     "active": false
+    }
+   ],
+   "hint": "تفکیک تفصیلی سرفصل: خوراک بازگشت به همه سرفصل‌ها",
+   "donutTitle": "سهم تفصیلی‌های خوراک",
+   "donutCount": "تفصیلی ۵",
+   "empty": null,
+   "slices": [
+    {
+     "fill": "#10b981",
+     "d": "M 50 50 L 50 8 A 42 42 0 0 1 66.55639390511628 88.59903911833335 Z"
+    },
+    {
+     "fill": "#06b6d4",
+     "d": "M 50 50 L 66.55639390511628 88.59903911833335 A 42 42 0 0 1 9.029736837453434 59.2432427422242 Z"
+    },
+    {
+     "fill": "#f59e0b",
+     "d": "M 50 50 L 9.029736837453434 59.2432427422242 A 42 42 0 0 1 36.81826242749786 10.122164118777896 Z"
+    },
+    {
+     "fill": "#ec4899",
+     "d": "M 50 50 L 36.81826242749786 10.122164118777896 A 42 42 0 0 1 49.85265592317623 8.00025845647351 Z"
+    },
+    {
+     "fill": "#8b5cf6",
+     "d": "M 50 50 L 49.85265592317623 8.00025845647351 A 42 42 0 0 1 49.99999999999999 8 Z"
+    }
+   ],
+   "labels": [
+    "۴۴٪",
+    "۲۸٪",
+    "۲۳٪"
+   ],
+   "center": "سرفصل ۱۰۰٪",
+   "legend": [
+    {
+     "icon": null,
+     "name": "سند 11",
+     "percent": "(۴۳/۶٪)",
+     "amount": "۷۸۰،۰۰۰ ریال",
+     "color": "rgb(16, 185, 129)"
+    },
+    {
+     "icon": "🍔",
+     "name": "خوراک",
+     "percent": "(۲۷/۹٪)",
+     "amount": "۵۰۰،۰۰۰ ریال",
+     "color": "rgb(6, 182, 212)"
+    },
+    {
+     "icon": null,
+     "name": "نان و لبنیات",
+     "percent": "(۲۳/۵٪)",
+     "amount": "۴۲۰،۰۰۰ ریال",
+     "color": "rgb(245, 158, 11)"
+    },
+    {
+     "icon": null,
+     "name": "سند 29",
+     "percent": "(۵/۰٪)",
+     "amount": "۹۰،۰۰۰ ریال",
+     "color": "rgb(236, 72, 153)"
+    },
+    {
+     "icon": null,
+     "name": "چک لغوشده",
+     "percent": "(۰/۱٪)",
+     "amount": "۱،۰۰۰ ریال",
+     "color": "rgb(139, 92, 246)"
+    }
+   ],
+   "listTitle": "ریز اقلام تفصیلی سرفصل خوراک",
+   "list": [
+    {
+     "rank": "۱",
+     "icon": null,
+     "name": "سند 11",
+     "count": "(۱ سند)",
+     "amount": "۷۸۰،۰۰۰ ریال",
+     "percent": "(۴۳/۶٪)",
+     "width": "43.5511%",
+     "color": "rgb(16, 185, 129)"
+    },
+    {
+     "rank": "۲",
+     "icon": "🍔",
+     "name": "خوراک",
+     "count": "(۵ سند)",
+     "amount": "۵۰۰،۰۰۰ ریال",
+     "percent": "(۲۷/۹٪)",
+     "width": "27.9174%",
+     "color": "rgb(6, 182, 212)"
+    },
+    {
+     "rank": "۳",
+     "icon": null,
+     "name": "نان و لبنیات",
+     "count": "(۱ سند)",
+     "amount": "۴۲۰،۰۰۰ ریال",
+     "percent": "(۲۳/۵٪)",
+     "width": "23.4506%",
+     "color": "rgb(245, 158, 11)"
+    },
+    {
+     "rank": "۴",
+     "icon": null,
+     "name": "سند 29",
+     "count": "(۱ سند)",
+     "amount": "۹۰،۰۰۰ ریال",
+     "percent": "(۵/۰٪)",
+     "width": "5.02513%",
+     "color": "rgb(236, 72, 153)"
+    },
+    {
+     "rank": "۵",
+     "icon": null,
+     "name": "چک لغوشده",
+     "count": "(۱ سند)",
+     "amount": "۱،۰۰۰ ریال",
+     "percent": "(۰/۱٪)",
+     "width": "0.0558347%",
+     "color": "rgb(139, 92, 246)"
+    }
+   ]
+  },
+  "expense:لوازم التحریر": {
+   "chips": [
+    {
+     "text": "هزینه‌ها (۲۵،۸۲۵،۰۰۰ ریال)",
+     "active": true
+    },
+    {
+     "text": "درآمدها (۵۹،۴۷۰،۰۰۰ ریال)",
+     "active": false
+    }
+   ],
+   "hint": "تفکیک تفصیلی سرفصل: لوازم التحریر بازگشت به همه سرفصل‌ها",
+   "donutTitle": "سهم تفصیلی‌های لوازم التحریر",
+   "donutCount": "تفصیلی ۵",
+   "empty": null,
+   "slices": [
+    {
+     "fill": "#10b981",
+     "d": "M 50 50 L 50 8 A 42 42 0 1 1 13.626933041053576 28.999999999999996 Z"
+    },
+    {
+     "fill": "#06b6d4",
+     "d": "M 50 50 L 13.626933041053576 28.999999999999996 A 42 42 0 0 1 49.99999999999999 8 Z"
+    }
+   ],
+   "labels": [
+    "۸۳٪",
+    "۱۷٪"
+   ],
+   "center": "سرفصل ۱۰۰٪",
+   "legend": [
+    {
+     "icon": null,
+     "name": "مصالح",
+     "percent": "(۸۳/۳٪)",
+     "amount": "۴،۰۰۰،۰۰۰ ریال",
+     "color": "rgb(16, 185, 129)"
+    },
+    {
+     "icon": null,
+     "name": "سند 16",
+     "percent": "(۱۶/۷٪)",
+     "amount": "۸۰۰،۰۰۰ ریال",
+     "color": "rgb(6, 182, 212)"
+    }
+   ],
+   "listTitle": "ریز اقلام تفصیلی سرفصل لوازم التحریر",
+   "list": [
+    {
+     "rank": "۱",
+     "icon": null,
+     "name": "مصالح",
+     "count": "(۱ سند)",
+     "amount": "۴،۰۰۰،۰۰۰ ریال",
+     "percent": "(۸۳/۳٪)",
+     "width": "83.3333%",
+     "color": "rgb(16, 185, 129)"
+    },
+    {
+     "rank": "۲",
+     "icon": null,
+     "name": "سند 16",
+     "count": "(۱ سند)",
+     "amount": "۸۰۰،۰۰۰ ریال",
+     "percent": "(۱۶/۷٪)",
+     "width": "16.6667%",
+     "color": "rgb(6, 182, 212)"
+    }
+   ]
+  },
+  "expense:اجاره خانه": {
+   "chips": [
+    {
+     "text": "هزینه‌ها (۲۵،۸۲۵،۰۰۰ ریال)",
+     "active": true
+    },
+    {
+     "text": "درآمدها (۵۹،۴۷۰،۰۰۰ ریال)",
+     "active": false
+    }
+   ],
+   "hint": "تفکیک تفصیلی سرفصل: اجاره خانه بازگشت به همه سرفصل‌ها",
+   "donutTitle": "سهم تفصیلی‌های اجاره خانه",
+   "donutCount": "تفصیلی ۵",
+   "empty": null,
+   "slices": [
+    {
+     "fill": "#10b981",
+     "d": "M 50 8 A 42 42 0 1 1 49.99 8 Z"
+    }
+   ],
+   "labels": [
+    "۱۰۰٪"
+   ],
+   "center": "سرفصل ۱۰۰٪",
+   "legend": [
+    {
+     "icon": null,
+     "name": "سند 10",
+     "percent": "(۱۰۰/۰٪)",
+     "amount": "۱۵،۰۰۳،۰۰۰ ریال",
+     "color": "rgb(16, 185, 129)"
+    }
+   ],
+   "listTitle": "ریز اقلام تفصیلی سرفصل اجاره خانه",
+   "list": [
+    {
+     "rank": "۱",
+     "icon": null,
+     "name": "سند 10",
+     "count": "(۱ سند)",
+     "amount": "۱۵،۰۰۳،۰۰۰ ریال",
+     "percent": "(۱۰۰/۰٪)",
+     "width": "100%",
+     "color": "rgb(16, 185, 129)"
+    }
+   ]
+  },
+  "expense:قبض برق": {
+   "chips": [
+    {
+     "text": "هزینه‌ها (۲۵،۸۲۵،۰۰۰ ریال)",
+     "active": true
+    },
+    {
+     "text": "درآمدها (۵۹،۴۷۰،۰۰۰ ریال)",
+     "active": false
+    }
+   ],
+   "hint": "تفکیک تفصیلی سرفصل: قبض برق بازگشت به همه سرفصل‌ها",
+   "donutTitle": "سهم تفصیلی‌های قبض برق",
+   "donutCount": "تفصیلی ۵",
+   "empty": null,
+   "slices": [
+    {
+     "fill": "#10b981",
+     "d": "M 50 50 L 50 8 A 42 42 0 1 1 46.28803560691162 8.16435347285232 Z"
+    },
+    {
+     "fill": "#06b6d4",
+     "d": "M 50 50 L 46.28803560691162 8.16435347285232 A 42 42 0 0 1 49.99999999999999 8 Z"
+    }
+   ],
+   "labels": [
+    "۹۹٪"
+   ],
+   "center": "سرفصل ۱۰۰٪",
+   "legend": [
+    {
+     "icon": null,
+     "name": "قبض برق",
+     "percent": "(۹۸/۶٪)",
+     "amount": "۷۰۰،۰۰۰ ریال",
+     "color": "rgb(16, 185, 129)"
+    },
+    {
+     "icon": null,
+     "name": "سند 19",
+     "percent": "(۱/۴٪)",
+     "amount": "۱۰،۰۰۰ ریال",
+     "color": "rgb(6, 182, 212)"
+    }
+   ],
+   "listTitle": "ریز اقلام تفصیلی سرفصل قبض برق",
+   "list": [
+    {
+     "rank": "۱",
+     "icon": null,
+     "name": "قبض برق",
+     "count": "(۲ سند)",
+     "amount": "۷۰۰،۰۰۰ ریال",
+     "percent": "(۹۸/۶٪)",
+     "width": "98.5915%",
+     "color": "rgb(16, 185, 129)"
+    },
+    {
+     "rank": "۲",
+     "icon": null,
+     "name": "سند 19",
+     "count": "(۱ سند)",
+     "amount": "۱۰،۰۰۰ ریال",
+     "percent": "(۱/۴٪)",
+     "width": "1.40845%",
+     "color": "rgb(6, 182, 212)"
+    }
+   ]
+  },
+  "income:فروش": {
+   "chips": [
+    {
+     "text": "هزینه‌ها (۲۵،۸۲۵،۰۰۰ ریال)",
+     "active": false
+    },
+    {
+     "text": "درآمدها (۵۹،۴۷۰،۰۰۰ ریال)",
+     "active": true
+    }
+   ],
+   "hint": "تفکیک تفصیلی سرفصل: فروش بازگشت به همه سرفصل‌ها",
+   "donutTitle": "سهم تفصیلی‌های فروش",
+   "donutCount": "تفصیلی ۵",
+   "empty": null,
+   "slices": [
+    {
+     "fill": "#10b981",
+     "d": "M 50 50 L 50 8 A 42 42 0 0 1 63.95436594121654 89.61408425268235 Z"
+    },
+    {
+     "fill": "#06b6d4",
+     "d": "M 50 50 L 63.95436594121654 89.61408425268235 A 42 42 0 0 1 8.035082464850639 51.71630308165951 Z"
+    },
+    {
+     "fill": "#f59e0b",
+     "d": "M 50 50 L 8.035082464850639 51.71630308165951 A 42 42 0 0 1 31.966510387897056 12.068571706167255 Z"
+    },
+    {
+     "fill": "#ec4899",
+     "d": "M 50 50 L 31.966510387897056 12.068571706167255 A 42 42 0 0 1 49.99999999999996 8 Z"
+    }
+   ],
+   "labels": [
+    "۴۵٪",
+    "۳۰٪",
+    "۱۹٪",
+    "۷٪"
+   ],
+   "center": "سرفصل ۱۰۰٪",
+   "legend": [
+    {
+     "icon": null,
+     "name": "پیش‌پرداخت",
+     "percent": "(۴۴/۶٪)",
+     "amount": "۶،۰۰۰،۰۰۰ ریال",
+     "color": "rgb(16, 185, 129)"
+    },
+    {
+     "icon": null,
+     "name": "فروش",
+     "percent": "(۲۹/۷٪)",
+     "amount": "۴،۰۰۰،۰۰۰ ریال",
+     "color": "rgb(6, 182, 212)"
+    },
+    {
+     "icon": null,
+     "name": "چک وصول‌شده",
+     "percent": "(۱۸/۶٪)",
+     "amount": "۲،۵۰۰،۰۰۰ ریال",
+     "color": "rgb(245, 158, 11)"
+    },
+    {
+     "icon": null,
+     "name": "سند 26",
+     "percent": "(۷/۱٪)",
+     "amount": "۹۵۰،۰۰۰ ریال",
+     "color": "rgb(236, 72, 153)"
+    }
+   ],
+   "listTitle": "ریز اقلام تفصیلی سرفصل فروش",
+   "list": [
+    {
+     "rank": "۱",
+     "icon": null,
+     "name": "پیش‌پرداخت",
+     "count": "(۱ سند)",
+     "amount": "۶،۰۰۰،۰۰۰ ریال",
+     "percent": "(۴۴/۶٪)",
+     "width": "44.6097%",
+     "color": "rgb(16, 185, 129)"
+    },
+    {
+     "rank": "۲",
+     "icon": null,
+     "name": "فروش",
+     "count": "(۴ سند)",
+     "amount": "۴،۰۰۰،۰۰۰ ریال",
+     "percent": "(۲۹/۷٪)",
+     "width": "29.7398%",
+     "color": "rgb(6, 182, 212)"
+    },
+    {
+     "rank": "۳",
+     "icon": null,
+     "name": "چک وصول‌شده",
+     "count": "(۱ سند)",
+     "amount": "۲،۵۰۰،۰۰۰ ریال",
+     "percent": "(۱۸/۶٪)",
+     "width": "18.5874%",
+     "color": "rgb(245, 158, 11)"
+    },
+    {
+     "rank": "۴",
+     "icon": null,
+     "name": "سند 26",
+     "count": "(۱ سند)",
+     "amount": "۹۵۰،۰۰۰ ریال",
+     "percent": "(۷/۱٪)",
+     "width": "7.0632%",
+     "color": "rgb(236, 72, 153)"
+    }
+   ]
+  },
+  "income:سود سپرده": {
+   "chips": [
+    {
+     "text": "هزینه‌ها (۲۵،۸۲۵،۰۰۰ ریال)",
+     "active": false
+    },
+    {
+     "text": "درآمدها (۵۹،۴۷۰،۰۰۰ ریال)",
+     "active": true
+    }
+   ],
+   "hint": "تفکیک تفصیلی سرفصل: سود سپرده بازگشت به همه سرفصل‌ها",
+   "donutTitle": "سهم تفصیلی‌های سود سپرده",
+   "donutCount": "تفصیلی ۵",
+   "empty": null,
+   "slices": [
+    {
+     "fill": "#10b981",
+     "d": "M 50 50 L 50 8 A 42 42 0 1 1 19.30488950031877 21.33276798481655 Z"
+    },
+    {
+     "fill": "#06b6d4",
+     "d": "M 50 50 L 19.30488950031877 21.33276798481655 A 42 42 0 0 1 49.99999999999999 8 Z"
+    }
+   ],
+   "labels": [
+    "۸۷٪",
+    "۱۳٪"
+   ],
+   "center": "سرفصل ۱۰۰٪",
+   "legend": [
+    {
+     "icon": null,
+     "name": "سود سپرده",
+     "percent": "(۸۷/۰٪)",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "color": "rgb(16, 185, 129)"
+    },
+    {
+     "icon": null,
+     "name": "سند 28",
+     "percent": "(۱۳/۰٪)",
+     "amount": "۱۵۰،۰۰۰ ریال",
+     "color": "rgb(6, 182, 212)"
+    }
+   ],
+   "listTitle": "ریز اقلام تفصیلی سرفصل سود سپرده",
+   "list": [
+    {
+     "rank": "۱",
+     "icon": null,
+     "name": "سود سپرده",
+     "count": "(۲ سند)",
+     "amount": "۱،۰۰۰،۰۰۰ ریال",
+     "percent": "(۸۷/۰٪)",
+     "width": "86.9565%",
+     "color": "rgb(16, 185, 129)"
+    },
+    {
+     "rank": "۲",
+     "icon": null,
+     "name": "سند 28",
+     "count": "(۱ سند)",
+     "amount": "۱۵۰،۰۰۰ ریال",
+     "percent": "(۱۳/۰٪)",
+     "width": "13.0435%",
+     "color": "rgb(6, 182, 212)"
+    }
+   ]
+  },
+  "backToAll": {
+   "chips": [
+    {
+     "text": "هزینه‌ها (۲۵،۸۲۵،۰۰۰ ریال)",
+     "active": false
+    },
+    {
+     "text": "درآمدها (۵۹،۴۷۰،۰۰۰ ریال)",
+     "active": true
+    }
+   ],
+   "hint": "تفکیک بر اساس سرفصل‌های کل (با لمس هر سرفصل، ریز تفصیلی نمایش داده می‌شود)",
+   "donutTitle": "سهم سرفصل‌ها از کل",
+   "donutCount": "تفصیلی ۵",
+   "empty": null,
+   "slices": [
+    {
+     "fill": "#10b981",
+     "d": "M 50 50 L 50 8 A 42 42 0 1 1 8.037033400090984 48.236641234767944 Z"
+    },
+    {
+     "fill": "#06b6d4",
+     "d": "M 50 50 L 8.037033400090984 48.236641234767944 A 42 42 0 0 1 45.48258019941103 8.24364816767099 Z"
+    },
+    {
+     "fill": "#f59e0b",
+     "d": "M 50 50 L 45.48258019941103 8.24364816767099 A 42 42 0 0 1 50.57684737109533 8.003961530753159 Z"
+    }
+   ],
+   "labels": [
+    "۷۶٪",
+    "۲۳٪"
+   ],
+   "center": "کل ماه ۱۰۰٪",
+   "legend": [
+    {
+     "icon": null,
+     "name": "حقوق",
+     "percent": "(۷۵/۷٪)",
+     "amount": "۴۵،۰۰۰،۰۰۰ ریال",
+     "color": "rgb(16, 185, 129)"
+    },
+    {
+     "icon": null,
+     "name": "فروش",
+     "percent": "(۲۲/۶٪)",
+     "amount": "۱۳،۴۵۰،۰۰۰ ریال",
+     "color": "rgb(6, 182, 212)"
+    },
+    {
+     "icon": null,
+     "name": "سود سپرده",
+     "percent": "(۱/۹٪)",
+     "amount": "۱،۱۵۰،۰۰۰ ریال",
+     "color": "rgb(245, 158, 11)"
+    }
+   ],
+   "listTitle": "تفکیک کامل سرفصل‌ها به ترتیب بیشترین مبلغ",
+   "list": [
+    {
+     "rank": "۱",
+     "icon": null,
+     "name": "حقوق",
+     "count": "(۱ سند)",
+     "amount": "۴۵،۰۰۰،۰۰۰ ریال",
+     "percent": "(۷۵/۷٪)",
+     "width": "75.6684%",
+     "color": "rgb(16, 185, 129)"
+    },
+    {
+     "rank": "۲",
+     "icon": null,
+     "name": "فروش",
+     "count": "(۴ سند)",
+     "amount": "۱۳،۴۵۰،۰۰۰ ریال",
+     "percent": "(۲۲/۶٪)",
+     "width": "22.6164%",
+     "color": "rgb(6, 182, 212)"
+    },
+    {
+     "rank": "۳",
+     "icon": null,
+     "name": "سود سپرده",
+     "count": "(۲ سند)",
+     "amount": "۱،۱۵۰،۰۰۰ ریال",
+     "percent": "(۱/۹٪)",
+     "width": "1.93375%",
+     "color": "rgb(245, 158, 11)"
+    }
+   ]
+  }
+ },
+ "bubble": {
+  "0:0": {
+   "side": "right",
+   "lines": [
+    "آبان ۱۴۰۵ (ماه قبل) درآمد",
+    "درآمد: +۴۵،۰۰۰،۰۰۰ ریال",
+    "هزینه: -۱۶،۲۵۲،۰۰۰ ریال",
+    "تراز: +۲۸،۷۴۸،۰۰۰ ریال"
+   ]
+  },
+  "0:1": {
+   "side": "left",
+   "lines": [
+    "آبان ۱۴۰۵ (ماه قبل) هزینه",
+    "درآمد: +۴۵،۰۰۰،۰۰۰ ریال",
+    "هزینه: -۱۶،۲۵۲،۰۰۰ ریال",
+    "تراز: +۲۸،۷۴۸،۰۰۰ ریال"
+   ]
+  },
+  "1:0": {
+   "side": "right",
+   "lines": [
+    "آذر ۱۴۰۵ (ماه انتخابی) درآمد",
+    "درآمد: +۵۹،۴۷۰،۰۰۰ ریال",
+    "هزینه: -۲۵،۸۲۵،۰۰۰ ریال",
+    "تراز: +۳۳،۶۴۵،۰۰۰ ریال"
+   ]
+  },
+  "1:1": {
+   "side": "left",
+   "lines": [
+    "آذر ۱۴۰۵ (ماه انتخابی) هزینه",
+    "درآمد: +۵۹،۴۷۰،۰۰۰ ریال",
+    "هزینه: -۲۵،۸۲۵،۰۰۰ ریال",
+    "تراز: +۳۳،۶۴۵،۰۰۰ ریال"
+   ]
+  },
+  "2:0": {
+   "side": "right",
+   "lines": [
+    "دی ۱۴۰۵ (ماه بعد) درآمد",
+    "درآمد: +۴۵،۰۰۰،۰۰۰ ریال",
+    "هزینه: -۵۰۰،۰۰۰ ریال",
+    "تراز: +۴۴،۵۰۰،۰۰۰ ریال"
+   ]
+  },
+  "2:1": {
+   "side": "left",
+   "lines": [
+    "دی ۱۴۰۵ (ماه بعد) هزینه",
+    "درآمد: +۴۵،۰۰۰،۰۰۰ ریال",
+    "هزینه: -۵۰۰،۰۰۰ ریال",
+    "تراز: +۴۴،۵۰۰،۰۰۰ ریال"
+   ]
+  },
+  "sheet": {
+   "title": "انتخاب ماه و سال گزارش",
+   "close": "بستن ✕",
+   "year": "سال ۱۴۰۵",
+   "months": [
+    {
+     "text": "فروردین",
+     "active": false
+    },
+    {
+     "text": "اردیبهشت",
+     "active": false
+    },
+    {
+     "text": "خرداد",
+     "active": false
+    },
+    {
+     "text": "تیر",
+     "active": false
+    },
+    {
+     "text": "مرداد",
+     "active": false
+    },
+    {
+     "text": "شهریور",
+     "active": false
+    },
+    {
+     "text": "مهر",
+     "active": false
+    },
+    {
+     "text": "آبان",
+     "active": false
+    },
+    {
+     "text": "آذر",
+     "active": true
+    },
+    {
+     "text": "دی",
+     "active": false
+    },
+    {
+     "text": "بهمن",
+     "active": false
+    },
+    {
+     "text": "اسفند",
+     "active": false
+    }
+   ]
+  }
+ },
+ "invalid": {
+  "stats": {
+   "kpis": [
+    {
+     "label": "تراز خالص",
+     "value": "۰ ریال",
+     "tone": "rose",
+     "fontSize": "13.125px",
+     "caption": "کسری دوره"
+    },
+    {
+     "label": "هزینه‌ها",
+     "value": "۰ ریال",
+     "tone": "rose",
+     "fontSize": "13.125px",
+     "caption": "روزانه: ۰ ریال"
+    },
+    {
+     "label": "درآمدها",
+     "value": "۵۹،۴۷۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "fontSize": "11.625px",
+     "caption": "روزانه: ۱،۹۸۲،۳۳۳ ریال"
+    }
+   ],
+   "chart": [
+    {
+     "bars": [
+      "",
+      ""
+     ],
+     "label": "آبان ۱۴۰۵",
+     "caption": "ماه قبل"
+    },
+    {
+     "bars": [
+      "",
+      ""
+     ],
+     "label": "آذر ۱۴۰۵",
+     "caption": "ماه انتخابی"
+    },
+    {
+     "bars": [
+      "",
+      ""
+     ],
+     "label": "دی ۱۴۰۵",
+     "caption": "ماه بعد"
+    }
+   ],
+   "dayCount": "۳۱ سند",
+   "dayTitle": "تراکنش‌ها به تفکیک روز",
+   "days": [
+    {
+     "date": "دوشنبه، ۳۰ آذر ۱۴۰۵",
+     "count": "(۱ سند)",
+     "sum": "-۹۰،۰۰۰ ریال",
+     "sumTone": "rose",
+     "rows": [
+      {
+       "icon": "🍔",
+       "iconLabel": "خوراک",
+       "title": "سند 29",
+       "line": "از: صندوق",
+       "badges": [],
+       "struck": false,
+       "amount": "-۹۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "دیروز، ۱۸ آذر ۱۴۰۵",
+     "count": "(۱ سند)",
+     "sum": "+۱۵۰،۰۰۰ ریال",
+     "sumTone": "emerald",
+     "rows": [
+      {
+       "icon": "💰",
+       "iconLabel": "سود سپرده",
+       "title": "سند 28",
+       "line": "به: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "+۱۵۰،۰۰۰ ریال",
+       "tone": "emerald",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "سه‌شنبه، ۱۷ آذر ۱۴۰۵",
+     "count": "(۲ سند)",
+     "sum": "+۸۹۰،۰۰۰ ریال",
+     "sumTone": "emerald",
+     "rows": [
+      {
+       "icon": "💸",
+       "iconLabel": "تراکنش مالی",
+       "title": "سند 27",
+       "line": "از: صندوق",
+       "badges": [],
+       "struck": false,
+       "amount": "-۶۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      },
+      {
+       "icon": "💰",
+       "iconLabel": "فروش",
+       "title": "سند 26",
+       "line": "به: بانک ملی",
+       "badges": [],
+       "struck": false,
+       "amount": "+۹۵۰،۰۰۰ ریال",
+       "tone": "emerald",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "دوشنبه، ۱۶ آذر ۱۴۰۵",
+     "count": "(۲ سند)",
+     "sum": "-۱۳۰،۰۰۰ ریال",
+     "sumTone": "rose",
+     "rows": [
+      {
+       "icon": "💸",
+       "iconLabel": "حقوق",
+       "title": "اصلاح حقوق",
+       "line": "از: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "-۱۳۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      },
+      {
+       "icon": "💰",
+       "iconLabel": "علی",
+       "title": "سند 24",
+       "line": "به: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "+۱،۰۰۰،۰۰۰ ریال",
+       "tone": "emerald",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "یکشنبه، ۱۵ آذر ۱۴۰۵",
+     "count": "(۱ سند)",
+     "sum": "-۲۵۰،۰۰۰ ریال",
+     "sumTone": "rose",
+     "rows": [
+      {
+       "icon": "💸",
+       "iconLabel": "تراکنش مالی",
+       "title": "سند 23",
+       "line": "از: صندوق",
+       "badges": [],
+       "struck": false,
+       "amount": "-۲۵۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "شنبه، ۱۴ آذر ۱۴۰۵",
+     "count": "(۱ سند)",
+     "sum": "-۷،۰۰۰ ریال",
+     "sumTone": "rose",
+     "rows": [
+      {
+       "icon": "💸",
+       "iconLabel": "تراکنش مالی",
+       "title": "سند 22",
+       "line": "از: ملت • به: بانک ملی",
+       "badges": [],
+       "struck": false,
+       "amount": "-۷،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "جمعه، ۱۳ آذر ۱۴۰۵",
+     "count": "(۲ سند)",
+     "sum": "+۵،۰۰۰،۰۰۰ ریال",
+     "sumTone": "emerald",
+     "rows": [
+      {
+       "icon": "🔄",
+       "iconLabel": "تراکنش مالی",
+       "title": "قرض به رضا",
+       "line": "از: ملت • به: رضا",
+       "badges": [],
+       "struck": false,
+       "amount": "+۳،۰۰۰،۰۰۰ ریال",
+       "tone": "emerald",
+       "kind": "plain"
+      },
+      {
+       "icon": "💸",
+       "iconLabel": "ملت",
+       "title": "ملت",
+       "line": "به: فروش، سود سپرده",
+       "badges": [],
+       "struck": false,
+       "amount": "-۵،۰۰۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      },
+      {
+       "icon": "💰",
+       "iconLabel": "فروش",
+       "title": "فروش",
+       "line": "به: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "+۴،۰۰۰،۰۰۰ ریال",
+       "tone": "emerald",
+       "kind": "plain"
+      },
+      {
+       "icon": "💰",
+       "iconLabel": "سود سپرده",
+       "title": "سود سپرده",
+       "line": "به: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "+۱،۰۰۰،۰۰۰ ریال",
+       "tone": "emerald",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "پنجشنبه، ۱۲ آذر ۱۴۰۵",
+     "count": "(۲ سند)",
+     "sum": "۰ ریال",
+     "sumTone": "plain",
+     "rows": [
+      {
+       "icon": "🍔",
+       "iconLabel": "خوراک",
+       "title": "مبلغ خراب",
+       "line": "از: صندوق",
+       "badges": [],
+       "struck": false,
+       "amount": "-۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      },
+      {
+       "icon": "🍔",
+       "iconLabel": "خوراک",
+       "title": "خوراک",
+       "line": "از: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "-۵۰۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      },
+      {
+       "icon": "💸",
+       "iconLabel": "قبض برق",
+       "title": "قبض برق",
+       "line": "از: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "-۷۰۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      },
+      {
+       "icon": "💸",
+       "iconLabel": "علی",
+       "title": "علی",
+       "line": "از: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "-۵۰۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "چهارشنبه، ۱۱ آذر ۱۴۰۵",
+     "count": "(۲ سند)",
+     "sum": "+۹۰،۰۰۰ ریال",
+     "sumTone": "emerald",
+     "rows": [
+      {
+       "icon": "💰",
+       "iconLabel": "فروش",
+       "title": "برگشت وجه فروش",
+       "line": "به: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "+۱۰۰،۰۰۰ ریال",
+       "tone": "emerald",
+       "kind": "plain"
+      },
+      {
+       "icon": "💸",
+       "iconLabel": "قبض برق",
+       "title": "سند 19",
+       "line": "از: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "-۱۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "سه‌شنبه، ۱۰ آذر ۱۴۰۵",
+     "count": "(۲ سند)",
+     "sum": "۰ ریال",
+     "sumTone": "plain",
+     "rows": [
+      {
+       "icon": "💸",
+       "iconLabel": "حمل و نقل",
+       "title": "چک مسترد",
+       "line": "از: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "-۸۰۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      },
+      {
+       "icon": "🍔",
+       "iconLabel": "خوراک",
+       "title": "سند 18",
+       "line": "از: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "-۳،۰۰۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "دوشنبه، ۹ آذر ۱۴۰۵",
+     "count": "(۲ سند)",
+     "sum": "+۲،۷۰۰،۰۰۰ ریال",
+     "sumTone": "emerald",
+     "rows": [
+      {
+       "icon": "💰",
+       "iconLabel": "فروش",
+       "title": "چک وصول‌شده",
+       "line": "به: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "+۲،۵۰۰،۰۰۰ ریال",
+       "tone": "emerald",
+       "kind": "plain"
+      },
+      {
+       "icon": "💰",
+       "iconLabel": "لوازم التحریر",
+       "title": "برگشت وجه",
+       "line": "به: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "+۲۰۰،۰۰۰ ریال",
+       "tone": "emerald",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "یکشنبه، ۸ آذر ۱۴۰۵",
+     "count": "(۲ سند)",
+     "sum": "-۸۰۱،۰۰۰ ریال",
+     "sumTone": "rose",
+     "rows": [
+      {
+       "icon": "🍔",
+       "iconLabel": "خوراک",
+       "title": "چک لغوشده",
+       "line": "از: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "-۱،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      },
+      {
+       "icon": "💸",
+       "iconLabel": "لوازم التحریر",
+       "title": "سند 16",
+       "line": "از: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "-۸۰۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "شنبه، ۷ آذر ۱۴۰۵",
+     "count": "(۲ سند)",
+     "sum": "+۳۰۰،۰۰۰ ریال",
+     "sumTone": "emerald",
+     "rows": [
+      {
+       "icon": "💸",
+       "iconLabel": "پزشکی و دارو",
+       "title": "دارو پدر",
+       "line": "از: صندوق",
+       "badges": [],
+       "struck": false,
+       "amount": "-۳۰۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      },
+      {
+       "icon": "↩️",
+       "iconLabel": "حمل و نقل",
+       "title": "برگشت حمل",
+       "line": "به: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "(اصلاحی) -۶۰۰،۰۰۰ ریال",
+       "tone": "amber",
+       "kind": "reversal"
+      }
+     ]
+    },
+    {
+     "date": "جمعه، ۶ آذر ۱۴۰۵",
+     "count": "(۲ سند)",
+     "sum": "-۱،۳۰۰،۰۰۰ ریال",
+     "sumTone": "rose",
+     "rows": [
+      {
+       "icon": "💸",
+       "iconLabel": "تراکنش مالی",
+       "title": "کلاس سارا",
+       "line": "از: صندوق",
+       "badges": [],
+       "struck": false,
+       "amount": "-۷۰۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      },
+      {
+       "icon": "💸",
+       "iconLabel": "حمل و نقل",
+       "title": "سند 14",
+       "line": "از: ملت",
+       "badges": [
+        "برگشت‌خورده"
+       ],
+       "struck": true,
+       "amount": "-۶۰۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "reversed"
+      }
+     ]
+    },
+    {
+     "date": "پنجشنبه، ۵ آذر ۱۴۰۵",
+     "count": "(۲ سند)",
+     "sum": "+۳،۵۰۰،۰۰۰ ریال",
+     "sumTone": "emerald",
+     "rows": [
+      {
+       "icon": "💰",
+       "iconLabel": "فروش",
+       "title": "پیش‌پرداخت",
+       "line": "به: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "+۶،۰۰۰،۰۰۰ ریال",
+       "tone": "emerald",
+       "kind": "plain"
+      },
+      {
+       "icon": "💸",
+       "iconLabel": "پزشکی و دارو",
+       "title": "سند 13",
+       "line": "از: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "-۲،۵۰۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "چهارشنبه، ۴ آذر ۱۴۰۵",
+     "count": "(۱ سند)",
+     "sum": "-۴،۰۰۰،۰۰۰ ریال",
+     "sumTone": "rose",
+     "rows": [
+      {
+       "icon": "💸",
+       "iconLabel": "لوازم التحریر",
+       "title": "مصالح",
+       "line": "از: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "-۴،۰۰۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "سه‌شنبه، ۳ آذر ۱۴۰۵",
+     "count": "(۲ سند)",
+     "sum": "-۱،۲۰۰،۰۰۰ ریال",
+     "sumTone": "rose",
+     "rows": [
+      {
+       "icon": "💸",
+       "iconLabel": "نان و لبنیات",
+       "title": "سند 12",
+       "line": "از: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "-۴۲۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      },
+      {
+       "icon": "🍔",
+       "iconLabel": "خوراک",
+       "title": "سند 11",
+       "line": "از: صندوق",
+       "badges": [],
+       "struck": false,
+       "amount": "-۷۸۰،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "دوشنبه، ۲ آذر ۱۴۰۵",
+     "count": "(۱ سند)",
+     "sum": "-۱۵،۰۰۳،۰۰۰ ریال",
+     "sumTone": "rose",
+     "rows": [
+      {
+       "icon": "💸",
+       "iconLabel": "اجاره خانه",
+       "title": "سند 10",
+       "line": "از: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "-۱۵،۰۰۳،۰۰۰ ریال",
+       "tone": "rose",
+       "kind": "plain"
+      }
+     ]
+    },
+    {
+     "date": "یکشنبه، ۱ آذر ۱۴۰۵",
+     "count": "(۱ سند)",
+     "sum": "+۴۵،۰۰۰،۰۰۰ ریال",
+     "sumTone": "emerald",
+     "rows": [
+      {
+       "icon": "💰",
+       "iconLabel": "حقوق",
+       "title": "سند 9",
+       "line": "به: ملت",
+       "badges": [],
+       "struck": false,
+       "amount": "+۴۵،۰۰۰،۰۰۰ ریال",
+       "tone": "emerald",
+       "kind": "plain"
+      }
+     ]
+    }
+   ],
+   "empty": null
+  },
+  "expense": {
+   "chips": [
+    {
+     "text": "هزینه‌ها (۰ ریال)",
+     "active": true
+    },
+    {
+     "text": "درآمدها (۵۹،۴۷۰،۰۰۰ ریال)",
+     "active": false
+    }
+   ],
+   "hint": "تفکیک بر اساس سرفصل‌های کل (با لمس هر سرفصل، ریز تفصیلی نمایش داده می‌شود)",
+   "donutTitle": "سهم سرفصل‌ها از کل",
+   "donutCount": "۸ سرفصل",
+   "empty": null,
+   "slices": [
+    {
+     "fill": "#10b981",
+     "d": "M 50 50 L 50 8 A 42 42 0 0 1 NaN NaN Z"
+    },
+    {
+     "fill": "#06b6d4",
+     "d": "M 50 50 L NaN NaN A 42 42 0 0 1 NaN NaN Z"
+    },
+    {
+     "fill": "#f59e0b",
+     "d": "M 50 50 L NaN NaN A 42 42 0 0 1 NaN NaN Z"
+    },
+    {
+     "fill": "#ec4899",
+     "d": "M 50 50 L NaN NaN A 42 42 0 0 1 NaN NaN Z"
+    },
+    {
+     "fill": "#8b5cf6",
+     "d": "M 50 50 L NaN NaN A 42 42 0 0 1 NaN NaN Z"
+    },
+    {
+     "fill": "#3b82f6",
+     "d": "M 50 50 L NaN NaN A 42 42 0 0 1 NaN NaN Z"
+    },
+    {
+     "fill": "#14b8a6",
+     "d": "M 50 50 L NaN NaN A 42 42 0 0 1 NaN NaN Z"
+    },
+    {
+     "fill": "#f97316",
+     "d": "M 50 50 L NaN NaN A 42 42 0 0 1 NaN NaN Z"
+    }
+   ],
+   "labels": [
+    "NaN٪",
+    "NaN٪",
+    "NaN٪",
+    "NaN٪",
+    "NaN٪",
+    "NaN٪",
+    "NaN٪",
+    "NaN٪"
+   ],
+   "center": "کل ماه ۱۰۰٪",
+   "legend": [
+    {
+     "icon": null,
+     "name": "اجاره خانه",
+     "percent": "(۰/۰٪)",
+     "amount": "۱۵،۰۰۳،۰۰۰ ریال",
+     "color": "rgb(16, 185, 129)"
+    },
+    {
+     "icon": null,
+     "name": "لوازم التحریر",
+     "percent": "(۰/۰٪)",
+     "amount": "۴،۸۰۰،۰۰۰ ریال",
+     "color": "rgb(6, 182, 212)"
+    },
+    {
+     "icon": null,
+     "name": "پزشکی و دارو",
+     "percent": "(۰/۰٪)",
+     "amount": "۲،۸۰۰،۰۰۰ ریال",
+     "color": "rgb(245, 158, 11)"
+    },
+    {
+     "icon": "🍔",
+     "name": "خوراک",
+     "percent": "(۰/۰٪)",
+     "amount": "۱،۷۹۱،۰۰۰ ریال",
+     "color": "rgb(236, 72, 153)"
+    },
+    {
+     "icon": null,
+     "name": "کتاب و کلاس زبان",
+     "percent": "(۰/۰٪)",
+     "amount": "۷۶۰،۰۰۰ ریال",
+     "color": "rgb(139, 92, 246)"
+    }
+   ],
+   "listTitle": "تفکیک کامل سرفصل‌ها به ترتیب بیشترین مبلغ",
+   "list": [
+    {
+     "rank": "۱",
+     "icon": null,
+     "name": "اجاره خانه",
+     "count": "(۱ سند)",
+     "amount": "۱۵،۰۰۳،۰۰۰ ریال",
+     "percent": "(۰/۰٪)",
+     "width": "0%",
+     "color": "rgb(16, 185, 129)"
+    },
+    {
+     "rank": "۲",
+     "icon": null,
+     "name": "لوازم التحریر",
+     "count": "(۲ سند)",
+     "amount": "۴،۸۰۰،۰۰۰ ریال",
+     "percent": "(۰/۰٪)",
+     "width": "0%",
+     "color": "rgb(6, 182, 212)"
+    },
+    {
+     "rank": "۳",
+     "icon": null,
+     "name": "پزشکی و دارو",
+     "count": "(۲ سند)",
+     "amount": "۲،۸۰۰،۰۰۰ ریال",
+     "percent": "(۰/۰٪)",
+     "width": "0%",
+     "color": "rgb(245, 158, 11)"
+    },
+    {
+     "rank": "۴",
+     "icon": "🍔",
+     "name": "خوراک",
+     "count": "(۵ سند)",
+     "amount": "۱،۷۹۱،۰۰۰ ریال",
+     "percent": "(۰/۰٪)",
+     "width": "0%",
+     "color": "rgb(236, 72, 153)"
+    },
+    {
+     "rank": "۵",
+     "icon": null,
+     "name": "کتاب و کلاس زبان",
+     "count": "(۲ سند)",
+     "amount": "۷۶۰،۰۰۰ ریال",
+     "percent": "(۰/۰٪)",
+     "width": "0%",
+     "color": "rgb(139, 92, 246)"
+    },
+    {
+     "rank": "۶",
+     "icon": null,
+     "name": "قبض برق",
+     "count": "(۲ سند)",
+     "amount": "۷۱۰،۰۰۰ ریال",
+     "percent": "(۰/۰٪)",
+     "width": "0%",
+     "color": "rgb(59, 130, 246)"
+    },
+    {
+     "rank": "۷",
+     "icon": null,
+     "name": "حمل و نقل",
+     "count": "(۱ سند)",
+     "amount": "۶۰۰،۰۰۰ ریال",
+     "percent": "(۰/۰٪)",
+     "width": "0%",
+     "color": "rgb(20, 184, 166)"
+    },
+    {
+     "rank": "۸",
+     "icon": null,
+     "name": "سایر هزینه‌ها",
+     "count": "(۲ سند)",
+     "amount": "۲۵۷،۰۰۰ ریال",
+     "percent": "(۰/۰٪)",
+     "width": "0%",
+     "color": "rgb(249, 115, 22)"
+    }
+   ]
+  }
+ },
+ "stale": {
+  "before": [
+   {
+    "label": "تراز خالص",
+    "value": "۳۳،۶۴۵،۰۰۰ ریال",
+    "tone": "emerald",
+    "fontSize": "11.625px",
+    "caption": "مازاد دوره"
+   },
+   {
+    "label": "هزینه‌ها",
+    "value": "۲۵،۸۲۵،۰۰۰ ریال",
+    "tone": "rose",
+    "fontSize": "11.625px",
+    "caption": "روزانه: ۸۶۰،۸۳۳ ریال"
+   },
+   {
+    "label": "درآمدها",
+    "value": "۵۹،۴۷۰،۰۰۰ ریال",
+    "tone": "emerald",
+    "fontSize": "11.625px",
+    "caption": "روزانه: ۱،۹۸۲،۳۳۳ ریال"
+   }
+  ],
+  "afterPrevious": [
+   {
+    "label": "تراز خالص",
+    "value": "۲۸،۷۴۸،۰۰۰ ریال",
+    "tone": "emerald",
+    "fontSize": "11.625px",
+    "caption": "مازاد دوره"
+   },
+   {
+    "label": "هزینه‌ها",
+    "value": "۱۶،۲۵۲،۰۰۰ ریال",
+    "tone": "rose",
+    "fontSize": "11.625px",
+    "caption": "روزانه: ۸۶۰،۸۳۳ ریال"
+   },
+   {
+    "label": "درآمدها",
+    "value": "۴۵،۰۰۰،۰۰۰ ریال",
+    "tone": "emerald",
+    "fontSize": "11.625px",
+    "caption": "روزانه: ۱،۹۸۲،۳۳۳ ریال"
+   }
+  ],
+  "banksAfterPrevious": {
+   "chips": [
+    {
+     "text": "حساب‌های بانکی (۲)",
+     "active": true
+    },
+    {
+     "text": "صندوق‌های نقدی (۱)",
+     "active": false
+    }
+   ],
+   "summary": [
+    {
+     "label": "مانده دوره",
+     "value": "+۲۹،۶۴۸،۰۰۰ ریال",
+     "tone": "emerald",
+     "caption": "خالص ورودی و خروجی دوره"
+    },
+    {
+     "label": "برداشتی",
+     "value": "-۱۵،۳۵۲،۰۰۰ ریال",
+     "tone": "rose",
+     "caption": "خروجی دوره"
+    },
+    {
+     "label": "واریزی",
+     "value": "+۴۵،۰۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "caption": "ورودی دوره"
+    }
+   ],
+   "cards": [
+    {
+     "heading": "ملت",
+     "line": "شماره حساب ثبت نشده",
+     "icon": "",
+     "logo": true,
+     "balanceLabel": "مانده دوره:",
+     "balance": "+۲۶،۶۴۸،۰۰۰ ریال",
+     "balanceTone": "emerald",
+     "inflow": "ورودی: +۴۲،۰۰۰،۰۰۰ ریال",
+     "outflow": "خروجی: -۱۵،۳۵۲،۰۰۰ ریال"
+    },
+    {
+     "heading": "بانک ملی",
+     "line": "شماره حساب ثبت نشده",
+     "icon": "",
+     "logo": true,
+     "balanceLabel": "مانده دوره:",
+     "balance": "+۳،۰۰۰،۰۰۰ ریال",
+     "balanceTone": "emerald",
+     "inflow": "ورودی: +۳،۰۰۰،۰۰۰ ریال",
+     "outflow": "خروجی: -۰ ریال"
+    }
+   ],
+   "empty": null
+  },
+  "banks": {
+   "chips": [
+    {
+     "text": "حساب‌های بانکی (۲)",
+     "active": true
+    },
+    {
+     "text": "صندوق‌های نقدی (۱)",
+     "active": false
+    }
+   ],
+   "summary": [
+    {
+     "label": "مانده دوره",
+     "value": "+۳۳،۳۲۵،۰۰۰ ریال",
+     "tone": "emerald",
+     "caption": "خالص ورودی و خروجی دوره"
+    },
+    {
+     "label": "برداشتی",
+     "value": "-۳۸،۱۷۵،۰۰۰ ریال",
+     "tone": "rose",
+     "caption": "خروجی دوره"
+    },
+    {
+     "label": "واریزی",
+     "value": "+۷۱،۵۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "caption": "ورودی دوره"
+    }
+   ],
+   "cards": [
+    {
+     "heading": "ملت",
+     "line": "شماره حساب ثبت نشده",
+     "icon": "",
+     "logo": true,
+     "balanceLabel": "مانده دوره:",
+     "balance": "+۲۲،۳۷۵،۰۰۰ ریال",
+     "balanceTone": "emerald",
+     "inflow": "ورودی: +۶۰،۵۵۰،۰۰۰ ریال",
+     "outflow": "خروجی: -۳۸،۱۷۵،۰۰۰ ریال"
+    },
+    {
+     "heading": "بانک ملی",
+     "line": "شماره حساب ثبت نشده",
+     "icon": "",
+     "logo": true,
+     "balanceLabel": "مانده دوره:",
+     "balance": "+۱۰،۹۵۰،۰۰۰ ریال",
+     "balanceTone": "emerald",
+     "inflow": "ورودی: +۱۰،۹۵۰،۰۰۰ ریال",
+     "outflow": "خروجی: -۰ ریال"
+    }
+   ],
+   "empty": null
+  },
+  "cashAfterBanks": {
+   "chips": [
+    {
+     "text": "حساب‌های بانکی (۲)",
+     "active": false
+    },
+    {
+     "text": "صندوق‌های نقدی (۱)",
+     "active": true
+    }
+   ],
+   "summary": [
+    {
+     "label": "مانده دوره",
+     "value": "۳۳،۳۲۵،۰۰۰ ریال",
+     "tone": "rose",
+     "caption": "خالص ورودی و خروجی دوره"
+    },
+    {
+     "label": "برداشتی",
+     "value": "-۳۸،۱۷۵،۰۰۰ ریال",
+     "tone": "rose",
+     "caption": "خروجی دوره"
+    },
+    {
+     "label": "واریزی",
+     "value": "+۷۱،۵۰۰،۰۰۰ ریال",
+     "tone": "emerald",
+     "caption": "ورودی دوره"
+    }
+   ],
+   "cards": [
+    {
+     "heading": "صندوق",
+     "line": "صندوق نقد",
+     "icon": "💵",
+     "logo": false,
+     "balanceLabel": "مانده دوره:",
+     "balance": "-۲،۱۸۰،۰۰۰ ریال",
+     "balanceTone": "rose",
+     "inflow": "ورودی: +۰ ریال",
+     "outflow": "خروجی: -۲،۱۸۰،۰۰۰ ریال"
+    }
+   ],
+   "empty": null
+  },
+  "banksAfterCash": {
+   "crashed": true,
+   "errors": [
+    "Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node."
+   ]
+  }
+ }
+}
