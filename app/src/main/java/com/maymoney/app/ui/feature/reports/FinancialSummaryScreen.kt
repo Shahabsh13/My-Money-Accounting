@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -69,6 +70,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 import com.maymoney.app.domain.model.FinancialSummaryChart
 import com.maymoney.app.domain.model.FinancialSummaryPeriodKind
 import com.maymoney.app.domain.model.ReportRangeStep
@@ -154,16 +156,15 @@ fun FinancialSummaryScreen(
                     Modifier.fillMaxWidth().heightIn(min = 873.dp).background(p.Frame)
                         .padding(start = 11.25.dp, end = 11.25.dp, top = 11.25.dp, bottom = 90.dp),
                 ) {
-                    Header(state, p, onBack, onReset)
-                    Spacer(Modifier.height(13.125.dp))
-                    SelectButton(state, p, onOpenPicker)
-                    Spacer(Modifier.height(13.125.dp))
-                    PeriodCard(state, p, onOpenPeriod, onOpenRange)
-                    Spacer(Modifier.height(13.125.dp))
-                    if (state.loaded && state.selected) {
-                        Body(state, p, onToggleStatement, onDocument, onBackToTop, onDrill, onHorizontal)
-                    } else if (state.loaded) {
-                        EmptyCard(p, onOpenPicker)
+                    Stack(13.125.dp) {
+                        Header(state, p, onBack, onReset)
+                        SelectButton(state, p, onOpenPicker)
+                        PeriodCard(state, p, onOpenPeriod, onOpenRange)
+                        if (state.loaded && state.selected) {
+                            Body(state, p, onToggleStatement, onDocument, onBackToTop, onDrill, onHorizontal)
+                        } else if (state.loaded) {
+                            EmptyCard(p, onOpenPicker)
+                        }
                     }
                 }
             }
@@ -213,6 +214,24 @@ private fun Para(
             textMotion = WebMetrics.Motion, fontFeatureSettings = "tnum",
         ),
     )
+}
+
+/**
+ * ستون با فاصلهٔ [gap] که جای هر فرزند را از جمع اعشاری بالایی‌ها می‌گیرد و فقط هنگام گذاشتن گرد می‌کند (مثل چیدمان کسری
+ * WebView)؛ `Spacer`های ۱۳٫۱۲۵dp هر کدام جدا به px گرد می‌شدند و تا پایین صفحه ≈۱dp جابه‌جایی جمع می‌کردند.
+ */
+@Composable
+private fun Stack(gap: Dp, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Layout(content, modifier) { measurables, constraints ->
+        val placeables = measurables.map { it.measure(constraints.copy(minHeight = 0)) }
+        val g = gap.toPx()
+        var y = 0f
+        val tops = placeables.map { p -> val top = y.roundToInt(); y += p.height + g; top }
+        val height = if (placeables.isEmpty()) 0 else (y - g).roundToInt()
+        layout(constraints.maxWidth, height.coerceAtLeast(constraints.minHeight)) {
+            placeables.forEachIndexed { i, p -> p.placeRelative(0, tops[i]) }
+        }
+    }
 }
 
 private fun Modifier.line(color: Color, top: Boolean, width: Dp = 1.dp): Modifier = this.drawBehind {
@@ -345,7 +364,8 @@ private fun EmptyCard(p: FinancialSummaryPalette, onOpenPicker: () -> Unit) {
 
 @Composable
 private fun Card(p: FinancialSummaryPalette, padding: Dp, content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxWidth().box(p.Card, p.CardBorder, 15.dp).padding(padding + 1.dp)) { content() }
+    // `p-*` + حاشیه: هر دو به px گرد می‌شوند (مثلاً ۱۴٫۱۲۵dp ⇒ ۴۲px)؛ ۰٫۲۵dp پایین همان را جبران می‌کند.
+    Column(Modifier.fillMaxWidth().box(p.Card, p.CardBorder, 15.dp).padding(start = padding + 1.dp, end = padding + 1.dp, top = padding + 1.dp, bottom = padding + 1.25.dp)) { content() }
 }
 
 @Composable
@@ -367,6 +387,7 @@ private fun Body(
     onDrill: (String) -> Unit,
     onHorizontal: (Boolean) -> Unit,
 ) {
+    Stack(13.125.dp) {
     // «مانده حساب»
     Row(
         Modifier.fillMaxWidth().height(54.5.dp).box(p.Card, p.CardBorder, 15.dp).padding(horizontal = 15.dp + 1.dp),
@@ -376,15 +397,10 @@ private fun Body(
         WebText("مانده حساب", 11.25f, p.Label, FontWeight.Bold, lineHeight = 15f)
         WebText(state.balanceText, 15f, p.Emerald, FontWeight.Black, lineHeight = 22.5f)
     }
-    Spacer(Modifier.height(13.125.dp))
     StatementCard(state, p, onToggleStatement, onDocument)
-    Spacer(Modifier.height(13.125.dp))
     OverallCard(state, p, onBackToTop, onDrill)
-    Spacer(Modifier.height(13.125.dp))
     DetailCard(state, p, onDrill, onHorizontal)
-    Spacer(Modifier.height(13.125.dp))
     CompareCard(state, p)
-    Spacer(Modifier.height(13.125.dp))
     Card(p, 15.dp) {
         WebText(state.averageTitle, 11.25f, p.AverageLabel, FontWeight.Bold, lineHeight = 15f)
         Spacer(Modifier.height(7.5.dp))
@@ -392,6 +408,7 @@ private fun Body(
             WebText(state.averageText, 18.75f, p.AverageAmount, FontWeight.Black, lineHeight = 26.25f, modifier = Modifier.align(Alignment.Top))
             WebText(state.averageDaysText, 10f, p.AverageDays, p.w(FontWeight.Normal), lineHeight = 15f, modifier = Modifier.align(Alignment.Bottom).padding(bottom = 3.7.dp))
         }
+    }
     }
 }
 
@@ -408,7 +425,9 @@ private fun StatementCard(state: FinancialSummaryUiState, p: FinancialSummaryPal
             return@Card
         }
         val light = p.ListBox != null
-        Column(Modifier.fillMaxWidth().then(if (light) Modifier.clip(RoundedCornerShape(14.dp)).background(p.ListBox!!) else Modifier)) {
+        // ارتفاع کل فهرست مثل WebView (ردیف ۴۳٫۷۵ و ردیف «مشاهده بیشتر» ۲۸٫۱/۲۹٫۱)، نه جمع ردیف‌های گردشده.
+        val listHeight = 43.75.dp * state.rows.size - (if (light) 1.dp else 0.dp) + (if (state.moreText != null) (if (light) 29.1.dp else 28.1.dp) else 0.dp)
+        Column(Modifier.fillMaxWidth().height(listHeight).then(if (light) Modifier.clip(RoundedCornerShape(14.dp)).background(p.ListBox!!) else Modifier)) {
             state.rows.forEachIndexed { i, row -> StatementRow(row, p, i == 0, light) { onDocument(row.position) } }
             val more = state.moreText
             if (more != null) {
@@ -854,7 +873,8 @@ private fun PickerSheet(
                     val bg = if (tab.active) (p.TabActiveBg?.takeIf { tab.id == "expense" } ?: tab.activeColor) else p.TabBg
                     Row(
                         Modifier.height(32.dp).box(bg, if (tab.active) null else p.TabBorder, 11.25.dp).tap { onTab(tab.id) }
-                            .padding(horizontal = 11.25.dp + if (tab.active) 0.dp else 1.dp),
+                            // `px-3` = ۳۳٫۷۵px در هر سو؛ ۱۱٫۳۳ + ۱۱ همان ۶۷٫۵px را بی دو بار گرد کردن به بالا می‌دهد.
+                            .padding(start = 11.333.dp + if (tab.active) 0.dp else 1.dp, end = 11.dp + if (tab.active) 0.dp else 1.dp),
                         horizontalArrangement = Arrangement.spacedBy(5.625.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -900,10 +920,12 @@ private fun PickerSheet(
                     if (empty != null) {
                         Para(empty, 11.25f, p.Message, p.w(FontWeight.Normal), 15f, Modifier.fillMaxWidth().padding(vertical = 22.5.dp))
                     }
-                    picker.rows.forEach { row ->
-                        if (picker.side) GroupRow(row, p, onToggle, onSelect) else LeafRow(row, p, onSelect)
-                        Spacer(Modifier.height(if (picker.side) 7.5.dp else 5.625.dp))
+                    Stack(if (picker.side) 7.5.dp else 5.625.dp) {
+                        picker.rows.forEach { row ->
+                            if (picker.side) GroupRow(row, p, onToggle, onSelect) else LeafRow(row, p, onSelect)
+                        }
                     }
+                    Spacer(Modifier.height(if (picker.side) 7.5.dp else 5.625.dp))
                 }
             }
             // پایین ۹۴
@@ -954,7 +976,8 @@ private fun GroupRow(row: FinancialSummaryPickerRowUi, p: FinancialSummaryPalett
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(9.375.dp), verticalAlignment = Alignment.CenterVertically) {
                 Radio(row.selected, 18.75.dp, p) { onSelect(row.key, true) }
                 WebText(row.picture, 15f, p.GroupName, p.w(FontWeight.Normal), lineHeight = 22.5f)
-                Column {
+                // نام (۱۵ یا ۱۵٫۵ با نشان) + سطر inline زیرعنوان (`line-height` ۲۲٫۵)؛ ارتفاع کل یک‌جا تا گرد کردن جمع نشود.
+                Column(Modifier.height(if (row.moeinBadge) 38.dp else 37.5.dp)) {
                     Row(Modifier.height(if (row.moeinBadge) 15.5.dp else 15.dp), horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalAlignment = Alignment.CenterVertically) {
                         WebText(row.name, 11.25f, p.GroupName, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
                         if (row.moeinBadge) {
@@ -963,7 +986,7 @@ private fun GroupRow(row: FinancialSummaryPickerRowUi, p: FinancialSummaryPalett
                             }
                         }
                     }
-                    Box(Modifier.height(22.5.dp), contentAlignment = Alignment.CenterStart) {
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                         WebText(row.subtitle, 10f, p.GroupSub, FontWeight.Normal, lineHeight = 15f)
                     }
                 }
