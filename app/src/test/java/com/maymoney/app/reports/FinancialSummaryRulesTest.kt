@@ -7,6 +7,7 @@ import com.maymoney.app.domain.model.FinancialSummarySelection
 import com.maymoney.app.domain.model.FinancialSummarySelectionKind
 import com.maymoney.app.domain.model.ReportDocument
 import com.maymoney.app.domain.model.Transaction
+import com.maymoney.app.domain.usecase.ledger.LedgerBalanceCalculator
 import com.maymoney.app.domain.usecase.ledger.TransactionSplitter
 import com.maymoney.app.domain.usecase.reports.ReportCalendar
 import com.maymoney.app.domain.usecase.reports.advanced.FinancialSummaryPickerRules
@@ -197,24 +198,108 @@ class FinancialSummaryRulesTest {
         assertTrue(transport.entries[1].isReversed)
     }
 
+    /** جمع سهم‌های WebView (`webViewGrossParts`) اسناد بازه. */
+    private fun webViewGross(selection: FinancialSummarySelection, start: String, end: String, items: List<Transaction> = transactions): Pair<List<Pair<String, Long>>, Long> {
+        val docs = documents(items).filter { ReportCalendar.dateKey(it.document.date) in start..end }
+        val sorted = com.maymoney.app.domain.usecase.home.JsArraySort.sorted(docs) { a, b -> com.maymoney.app.domain.usecase.home.TodayTransactionRules.compareKeysDesc(a.sortKey, b.sortKey) }
+        val rows = sorted.flatMap { d ->
+            val t = d.document
+            val parts = FinancialSummaryRules.webViewGrossParts(t, selection, accounts)
+            if (parts.isEmpty()) emptyList()
+            else if (t.isCompound) parts.map { it.name to it.amount }
+            else listOf(entryTitle(t) to parts.sumOf { it.amount })
+        }
+        return rows to rows.sumOf { it.second }
+    }
+
+    private fun entryTitle(t: com.maymoney.app.domain.model.LedgerDocument): String {
+        val title = t.title?.takeIf { it.isNotEmpty() } ?: t.category?.takeIf { it.isNotEmpty() } ?: "سند مالی"
+        return if (!t.category.isNullOrEmpty() && t.category != title) "$title - ${t.category}" else title
+    }
+
+    /** تغییر ماندهٔ دفترکل قفل‌شده ([LedgerBalanceCalculator]) حساب‌های [ids] از پیش از [start] تا پایان [end]. */
+    private fun ledgerMovement(ids: List<String>, start: String, end: String, items: List<Transaction> = transactions): Long {
+        val docs = documents(items).map { it.document }
+        fun balance(until: (String) -> Boolean) = LedgerBalanceCalculator.balancesForAll(accounts, docs.filter { until(ReportCalendar.dateKey(it.date)) })
+            .filter { it.accountId?.text in ids }.sumOf { it.balance }
+        return balance { it <= end } - balance { it < start }
+    }
+
     @Test
     fun bankAndPersonUseRawAmountsWithoutCanceledChecks() {
-        // owner rule 1: WebView counts the bounced (18), returned (19), refunded (107) and debtCanceled (105) checks in full.
+        // WebView's rule is kept as `webViewGrossParts` (B21) and still reproduces every WebView row and «مانده حساب» exactly.
         val w = web("bankGroup")
-        val n = summary(FinancialSummaryRules.topGroup("bank"))
+        val bank = FinancialSummaryRules.topGroup("bank")
+        val (webViewRows, webViewTotal) = webViewGross(bank, "1405/09/01", "1405/09/30")
+        assertEquals(webRows(w).map { (t, a) -> t to kotlin.math.abs(a) }, webViewRows.map { (t, a) -> t to kotlin.math.abs(a) })
+        assertEquals(money(s(w, "balance")), webViewTotal)
+        // owner rule 1: WebView counts the bounced (18), returned (19), refunded (107) and debtCanceled (105) checks in full (7 300 000).
         val canceled = setOf("سند 18 - خوراک", "سند 19 - قبض برق", "چک مسترد - حمل و نقل", "چک لغوشده - خوراک")
-        val webRows = webRows(w).map { (t, a) -> t to kotlin.math.abs(a) }
-        assertEquals(webRows.filter { it.first !in canceled }, n.entries.map { it.title to kotlin.math.abs(it.amount) })
-        assertEquals(money(s(w, "balance")) - 7_300_000L, n.total)
-        val mellat = summary(FinancialSummaryPickerRules.tafsili(account("ملت")))
-        assertEquals(money(s(web("bankMellat"), "balance")) - 7_300_000L, mellat.total)
-        val reza = summary(FinancialSummaryPickerRules.tafsili(account("رضا")))
-        assertEquals(webRows(web("personReza")), reza.entries.map { it.title to it.amount })
-        assertEquals(listOf("قرض به رضا"), reza.shares.map { it.name })
+        assertEquals(7_300_000L, webViewRows.filter { it.first in canceled }.sumOf { it.second })
+        val n = summary(bank)
+        canceled.forEach { title -> assertTrue(title, n.entries.none { it.title == title && kotlin.math.abs(it.amount) >= 1_000_000L }) }
+        assertEquals(money(s(web("bankMellat"), "balance")), webViewGross(FinancialSummaryPickerRules.tafsili(account("ملت")), "1405/09/01", "1405/09/30").second)
+        val reza = FinancialSummaryPickerRules.tafsili(account("رضا"))
+        assertEquals(webRows(web("personReza")), webViewGross(reza, "1405/09/01", "1405/09/30").first)
+        assertEquals(money(s(web("personReza"), "balance")), webViewGross(reza, "1405/09/01", "1405/09/30").second)
+        val nativeReza = summary(reza)
+        assertEquals(listOf("قرض به رضا"), nativeReza.entries.map { it.title })
+        assertEquals(listOf("قرض به رضا"), nativeReza.shares.map { it.name })
         // marks of the bank rows (188)
         web("bankGroup")["rows"]!!.jsonArray.map { it.jsonObject }.forEach { o ->
             assertEquals(s(o, "title"), s(o, "icon"), FinancialSummaryRules.entryMark(s(o, "title"), accounts))
         }
+    }
+
+    @Test
+    fun ownerDecisionBalanceIsTheSignedMovementOfTheAccount() {
+        // owner decision 2026-12-17 (B21): «مانده حساب» of bank/cash/person/other selections = inflow − outflow of that account in the
+        // period, i.e. exactly the change of the locked ledger balance; WebView shows the gross sum of every amount touching the account.
+        val month = "1405/09/01" to "1405/09/30"
+        val previous = "1405/08/01" to "1405/08/30"
+        val cases = listOf(
+            FinancialSummaryPickerRules.tafsili(account("ملت")) to listOf("40"),
+            FinancialSummaryPickerRules.tafsili(account("بانک ملی")) to listOf("41"),
+            FinancialSummaryPickerRules.tafsili(account("رضا")) to listOf("42"),
+            FinancialSummaryPickerRules.tafsili(account("صندوق")) to listOf("3"),
+            FinancialSummaryRules.topGroup("bank") to listOf("40", "41"),
+            FinancialSummaryRules.topGroup("person") to listOf("30", "42"),
+            FinancialSummaryRules.topGroup("cash") to listOf("3"),
+        )
+        for ((selection, ids) in cases) {
+            val n = summary(selection)
+            assertEquals(selection.name, ledgerMovement(ids, month.first, month.second), n.total)
+            assertEquals(selection.name, ledgerMovement(ids, previous.first, previous.second), n.previousTotal)
+            assertEquals(selection.name, n.total, n.entries.sumOf { it.amount })
+            n.entries.forEach { assertEquals(it.title, it.amount > 0, it.isIncome) }
+        }
+        val mellat = summary(FinancialSummaryPickerRules.tafsili(account("ملت")))
+        val webMellat = money(s(web("bankMellat"), "balance"))
+        assertEquals(104_804_000L, webMellat)
+        assertTrue(mellat.total != webMellat)
+        // outflows are negative, inflows positive (WebView: both positive)
+        assertTrue(mellat.entries.any { it.amount < 0 } && mellat.entries.any { it.amount > 0 })
+        // the loan to رضا leaves the bank (−) and enters the person account (+)
+        val loan = mellat.entries.single { it.title == "قرض به رضا" }
+        assertEquals(-3_000_000L, loan.amount)
+        assertEquals(3_000_000L, summary(FinancialSummaryPickerRules.tafsili(account("رضا"))).entries.single().amount)
+        // rule 1: a canceled check never moves the bank (only its fee does, as in the ledger)
+        val canceled = setOf("سند 18 - خوراک", "سند 19 - قبض برق", "چک مسترد - حمل و نقل", "چک لغوشده - خوراک")
+        mellat.entries.filter { it.title in canceled }.forEach { assertTrue(it.title, kotlin.math.abs(it.amount) < 100_000L) }
+        // a transfer between two banks of the group nets to zero in «کل بانک‌ها»
+        val bank = summary(FinancialSummaryRules.topGroup("bank"))
+        assertEquals(mellat.total + summary(FinancialSummaryPickerRules.tafsili(account("بانک ملی"))).total, bank.total)
+        // decision 7: mixed signs ⇒ no donut
+        assertTrue(bank.chart != FinancialSummaryChart.DRAWN || bank.shares.all { it.amount > 0 })
+        assertTrue(bank.bars.all { it.amount > 0 })
+    }
+
+    @Test
+    fun ownerDecisionMovementFlagsAnInvalidAmountAndCountsZero() {
+        val n = summary(FinancialSummaryPickerRules.tafsili(account("ملت")), items = transactionsWithInvalid)
+        val clean = summary(FinancialSummaryPickerRules.tafsili(account("ملت")))
+        assertEquals(clean.total, n.total)
+        assertEquals(n.entries.count { it.invalidAmount }, n.invalidAmountCount)
     }
 
     @Test

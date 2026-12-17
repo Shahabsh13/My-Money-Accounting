@@ -14,7 +14,9 @@ import com.maymoney.app.domain.model.LegacyId
 import com.maymoney.app.domain.model.ReportDocument
 import com.maymoney.app.domain.usecase.home.JsArraySort
 import com.maymoney.app.domain.usecase.home.TodayTransactionRules
+import com.maymoney.app.domain.usecase.ledger.AccountContext
 import com.maymoney.app.domain.usecase.ledger.JsText
+import com.maymoney.app.domain.usecase.ledger.LedgerState
 import com.maymoney.app.domain.usecase.ledger.LedgerStep
 import com.maymoney.app.domain.usecase.ledger.TransactionSplitter
 import com.maymoney.app.domain.usecase.reports.ReportCalendar
@@ -35,9 +37,11 @@ import com.maymoney.app.domain.usecase.reports.SimpleReportRules
  *   لغوشده با `LedgerStep.isCanceledCheck` (تصمیم ۱)، رسید برگشت وجه بی‌گروه با دستهٔ سند اصلی (تصمیم ۲)، مبلغ غیرعددی ۰ با
  *   پرچم (تصمیم ۴، B3: WebView کل «مانده حساب» را «۰ ریال» می‌کند). سرگروه همهٔ سهم‌ها، معین سهم‌های به نام خودش و
  *   زیرحساب‌های مستقیم، تفصیلی سهم‌های به نام خودش.
- * - گروه‌های دیگر (بانک، صندوق، شخص، دارایی، بدهی، سرمایه): مثل WebView مبلغ سند × علامت برگشتی وقتی حساب/مقصد/دسته در
- *   مجموعهٔ نام‌هاست (سند مرکب: قلم‌های آن مجموعه)، جز اینکه اصل چک لغوشده ۰ است (تصمیم ۱؛ WebView کامل می‌شمارد) و مبلغ
- *   غیرعددی ۰ با پرچم.
+ * - گروه‌های دیگر (بانک، صندوق، شخص، دارایی، بدهی، سرمایه) — **تصمیم مالک ۲۰۲۶-۱۲-۱۷ (B21):** «مانده حساب» گردش علامت‌دار
+ *   همان حساب در بازه است (ورودی منهای خروجی، یعنی تغییر ماندهٔ دفترکل قفل‌شده [LedgerStep] با زمینهٔ همان حساب؛ سرگروه =
+ *   جمع سرفصل‌های ریشهٔ گروه، پس انتقال میان دو بانک ۰ است). چک لغوشده، چک وصول‌نشده، کارمزد و قلم‌های سند مرکب همان
+ *   قاعدهٔ دفترکل‌اند؛ مبلغ غیرعددی ۰ با پرچم. WebView جمع ناخالص همهٔ مبلغ‌های سند لمس‌کننده را بی‌علامت می‌گیرد (برداشت و
+ *   واریز هر دو مثبت، چک لغوشده کامل؛ [webViewGrossParts]).
  *
  * **تفکیک ([shares])** به سرفصل ریشه (سرگروه)، زیرحساب/«مستقیم (X)» (معین) یا عنوان سند (تفصیلی)؛ فقط از سهم‌های همین انتخاب
  * (B18: WebView برای سند مرکب همهٔ قلم‌های مقصد را در تفکیک می‌آورد، مثلاً قلم شخص «علی» ۵۰۰٬۰۰۰ در «کل هزینه‌ها» که در جمع
@@ -170,6 +174,55 @@ object FinancialSummaryRules {
         FinancialSummarySelectionKind.TAFSILI_ACCOUNT -> setOf(key(selection.name))
     }
 
+    /** زمینه‌های دفترکل انتخاب (گروه‌های غیر هزینه/درآمد): سرگروه = سرفصل‌های ریشهٔ گروه، معین/تفصیلی = خود حساب با زیرحساب‌ها. */
+    fun movementContexts(selection: FinancialSummarySelection, accounts: List<Account>): List<AccountContext> {
+        val all = AccountContext.buildAll(accounts)
+        return when (selection.kind) {
+            FinancialSummarySelectionKind.TOP_GROUP -> all.filter { c ->
+                c.account.group == selection.groupId &&
+                    (c.account.parentId == null || accounts.none { it.id == c.account.parentId && it.group == selection.groupId })
+            }
+            else -> {
+                val account = accountOf(selection, accounts) ?: return emptyList()
+                all.filter { it.account == account }.take(1)
+            }
+        }
+    }
+
+    /**
+     * گردش علامت‌دار [t] روی [contexts] (تصمیم مالک ۲۰۲۶-۱۲-۱۷): سند ساده یک سهم (دستهٔ سند)، سند مرکب یک سهم برای هر قلم
+     * منطبق و یکی برای کارمزد؛ مبلغ هر سهم تغییر مانده‌ای است که [LedgerStep] به آن حساب می‌دهد.
+     */
+    fun movementParts(t: LedgerDocument, contexts: List<AccountContext>): List<Part> {
+        val out = ArrayList<Part>()
+        if (t.isCompound) {
+            for (context in contexts) {
+                for (leg in t.sources) {
+                    if (leg.account.isNullOrEmpty() || !context.names.contains(key(leg.account))) continue
+                    val state = LedgerState(0L)
+                    LedgerStep.applySourceLeg(state, context.group, t.isReversal, leg.amount)
+                    out += Part(leg.account, state.balance, state.invalid, true)
+                }
+                for (leg in t.destinations) {
+                    if (leg.account.isNullOrEmpty() || !context.names.contains(key(leg.account))) continue
+                    val state = LedgerState(0L)
+                    LedgerStep.applyDestinationLeg(state, context.group, t.isReversal, leg.amount)
+                    out += Part(leg.account, state.balance, state.invalid, true)
+                }
+                val state = LedgerState(0L)
+                if (LedgerStep.applyCompoundFee(state, context, t.isReversal, LedgerStep.compoundFeeRef(t), t.feeAmount ?: 0L)) {
+                    out += Part(LedgerStep.compoundFeeRef(t), state.balance, false, true)
+                }
+            }
+            return out.filter { it.amount != 0L || it.invalid }
+        }
+        var touched = false
+        val state = LedgerState(0L)
+        for (context in contexts) if (LedgerStep.apply(state, context, t)) touched = true
+        if (!touched || (state.balance == 0L && !state.invalid)) return emptyList()
+        return listOf(Part(t.category ?: "", state.balance, state.invalid, false))
+    }
+
     /** سهم‌های [t] از [selection]. */
     fun parts(
         t: LedgerDocument,
@@ -177,6 +230,7 @@ object FinancialSummaryRules {
         accounts: List<Account>,
         splitter: TransactionSplitter,
         refundSourceCategory: (String) -> String? = { null },
+        contexts: List<AccountContext>? = null,
     ): List<Part> {
         val side = side(selection, accounts)
         if (side != null) {
@@ -186,8 +240,15 @@ object FinancialSummaryRules {
             return all.filter { names == null || key(it.name) in names }
                 .map { Part(it.name, it.amount, it.invalidAmount, t.isCompound && it.name in legNames) }
         }
+        return movementParts(t, contexts ?: movementContexts(selection, accounts))
+    }
+
+    /**
+     * سهم WebView برای گروه‌های غیر هزینه/درآمد (`xe` در `U9`؛ فقط مستند، B21): مبلغ خام سند (× −۱ برای سند اصلاحی) وقتی
+     * حساب/مقصد/دسته در مجموعهٔ نام‌هاست — برداشت و واریز هر دو مثبت، و چک لغوشده هم کامل؛ سند مرکب: مبلغ قلم‌های منطبق.
+     */
+    fun webViewGrossParts(t: LedgerDocument, selection: FinancialSummarySelection, accounts: List<Account>): List<Part> {
         val names = names(selection, accounts)
-        if (LedgerStep.isCanceledCheck(t.hasCheck, t.checkStatus, t.checkDebtCanceled)) return emptyList()
         val sign = if (t.isReversal) -1L else 1L
         if (t.isCompound) {
             return (t.sources + t.destinations).filter { !it.account.isNullOrEmpty() && key(it.account) in names }
@@ -263,6 +324,8 @@ object FinancialSummaryRules {
         refundSourceCategory: (String) -> String? = { null },
     ): FinancialSummary {
         val splitter = TransactionSplitter(accounts)
+        val sideGroup = side(selection, accounts)
+        val contexts = if (sideGroup == null) movementContexts(selection, accounts) else null
         val reversed = reversedNumbers(docs)
         val current = ArrayList<Pair<ReportDocument, List<Part>>>()
         var previousTotal = 0L
@@ -271,7 +334,7 @@ object FinancialSummaryRules {
             val inCurrent = inRange(t, period.start, period.end)
             val inPrevious = inRange(t, period.previousStart, period.previousEnd)
             if (!inCurrent && !inPrevious) continue
-            val parts = parts(t, selection, accounts, splitter, refundSourceCategory)
+            val parts = parts(t, selection, accounts, splitter, refundSourceCategory, contexts)
             if (parts.isEmpty()) continue
             if (inCurrent) current += d to parts
             if (inPrevious) previousTotal += parts.sumOf { it.amount }
@@ -286,7 +349,7 @@ object FinancialSummaryRules {
             val isReversed = !t.isReversal && number != null && number in reversed
             fun entry(title: String, amount: Long, invalid: Boolean) = FinancialSummaryEntry(
                 d, title, amount, invalid, t.isReversal, isReversed, t.reversalOfDocNumber?.text,
-                isIncome = amount >= 0 && (t.type == "income" || split.income > 0),
+                isIncome = if (sideGroup == null) amount > 0 else amount >= 0 && (t.type == "income" || split.income > 0),
             )
             if (t.isCompound) {
                 for (p in parts) entries += entry(p.name, p.amount, p.invalid)
