@@ -254,17 +254,19 @@ private fun GroupCard(card: BalanceCardUi, p: LedgerReportsPalette, onClick: () 
 @Composable
 private fun PeriodBar(state: BalancesUiState, p: LedgerReportsPalette, modifier: Modifier, onOpen: () -> Unit) {
     if (!state.loaded) return
-    Box(Modifier.then(modifier).fillMaxWidth().height(76.5.dp).background(p.BottomBar).border(1.dp, p.Line).padding(horizontal = 15.dp, vertical = 11.75.dp)) {
+    Box(Modifier.then(modifier).fillMaxWidth().height(76.5.dp).background(p.BottomBar).border(1.dp, p.Line).padding(start = 15.dp, end = 15.dp, top = 12.25.dp, bottom = 11.25.dp)) {
         Row(
             Modifier.align(Alignment.CenterStart).height(53.dp).box(p.Card, p.Line, 15.dp).tap(onOpen).padding(horizontal = 14.125.dp)
                 .semantics { contentDescription = "بازه زمانی فعال" },
             horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically,
         ) {
             LucideIcon(Lucide.Calendar, 15.dp, p.SkyIcon)
+            // `border-t` + py-3 (۱۲٫۲۵ بالا)؛ برچسب block ۱۳٫۵ و مبلغ inline در سطر ۲۲٫۵ والد (جمع ۳۶، مثل مرجع).
             Column {
-                WebText("بازه زمانی فعال:", 9f, p.Muted, lineHeight = 13.5f)
-                Spacer(Modifier.height(4.dp))
-                WebText(state.periodLabel, 11.25f, p.Title, FontWeight.Bold, lineHeight = 15f, mono = true)
+                WebText("بازه زمانی فعال:", 9f, p.Muted, p.w(FontWeight.Normal), lineHeight = 13.5f)
+                Box(Modifier.height(22.5.dp), contentAlignment = Alignment.Center) {
+                    WebText(state.periodLabel, 11.25f, p.Title, FontWeight.Bold, lineHeight = 15f, mono = true)
+                }
             }
         }
     }
