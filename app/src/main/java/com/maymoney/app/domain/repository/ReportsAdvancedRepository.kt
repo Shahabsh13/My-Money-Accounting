@@ -1,6 +1,7 @@
 package com.maymoney.app.domain.repository
 
 import com.maymoney.app.domain.model.ReportDocument
+import com.maymoney.app.domain.model.StatementDocument
 
 /**
  * خواندن فقط-خواندنی دادهٔ «ریز سرفصل»، انتخابگر بازه و گزارش‌های پیشرفته (بند ۹). هیچ متد نوشتنی ندارد (فاز A؛ WebView
@@ -10,6 +11,13 @@ import com.maymoney.app.domain.model.ReportDocument
 interface ReportsAdvancedRepository {
     /** اسناد با `date BETWEEN fromDate AND toDate` به ترتیب اصلی، همراه کلید مرتب‌سازی `Qr`. */
     suspend fun documentsBetween(fromDate: String, toDate: String): List<ReportDocument>
+
+    /**
+     * اسناد «صورتحساب و گردش» (بند 9-5) با فیلدهای نمایشی ردیف (پروژه، عضو، توضیحات، شمارهٔ چک) و همان بازهٔ محدود. پیش‌فرض بی
+     * فیلدهای نمایشی (برای پیاده‌سازی‌های قدیمی/آزمایشی).
+     */
+    suspend fun statementDocumentsBetween(fromDate: String, toDate: String): List<StatementDocument> =
+        documentsBetween(fromDate, toDate).map { StatementDocument(it) }
 
     /** دستهٔ سند اصلی رسید برگشت وجه (شمارهٔ متنی سند) یا null. */
     suspend fun refundSourceCategory(documentNumber: String): String?

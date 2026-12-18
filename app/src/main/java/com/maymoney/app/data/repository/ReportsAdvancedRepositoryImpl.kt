@@ -1,7 +1,9 @@
 package com.maymoney.app.data.repository
 
 import com.maymoney.app.data.mapper.LedgerDocumentMapper
+import com.maymoney.app.data.mapper.StatementDocumentMapper
 import com.maymoney.app.domain.model.ReportDocument
+import com.maymoney.app.domain.model.StatementDocument
 import com.maymoney.app.domain.model.TransactionSortKey
 import com.maymoney.app.domain.repository.LedgerRepository
 import com.maymoney.app.domain.repository.ReportsAdvancedRepository
@@ -26,6 +28,10 @@ class ReportsAdvancedRepositoryImpl(
         transactions.getBetweenDates(fromDate, toDate).map {
             ReportDocument(LedgerDocumentMapper.fromTransaction(it), TransactionSortKey(it.position, it.id, it.documentNumber, it.date, it.time))
         }
+    }
+
+    override suspend fun statementDocumentsBetween(fromDate: String, toDate: String): List<StatementDocument> = withContext(Dispatchers.IO) {
+        transactions.getBetweenDates(fromDate, toDate).map(StatementDocumentMapper::fromTransaction)
     }
 
     override suspend fun refundSourceCategory(documentNumber: String): String? =

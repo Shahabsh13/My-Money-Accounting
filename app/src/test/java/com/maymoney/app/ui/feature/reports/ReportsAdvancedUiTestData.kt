@@ -34,6 +34,10 @@ object ReportsAdvancedUiTestData {
         override suspend fun documentsBetween(fromDate: String, toDate: String): List<ReportDocument> =
             AdvancedReportsTestData.documents(items).filter { (it.document.date ?: "") >= fromDate && (it.document.date ?: "") <= toDate }
 
+        /** بند 9-5: همان اسناد بازه با فیلدهای نمایشی ردیف (پروژه، عضو، توضیحات، چک). */
+        override suspend fun statementDocumentsBetween(fromDate: String, toDate: String): List<com.maymoney.app.domain.model.StatementDocument> =
+            items.filter { (it.date ?: "") >= fromDate && (it.date ?: "") <= toDate }.map(com.maymoney.app.data.mapper.StatementDocumentMapper::fromTransaction)
+
         override suspend fun refundSourceCategory(documentNumber: String): String? = AdvancedReportsTestData.refundSource(items)(documentNumber)
 
         override suspend fun storedValue(key: String): String? {
