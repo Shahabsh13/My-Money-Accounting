@@ -90,7 +90,9 @@ The item is about 215 KB of minified WebView UI (six full reports + four simple-
   proved with a differential fixture and applied: fees included, 25,825,000 like the simple report), owner decision 2026-12-17 (§6a,
   B21), Compose UI dark + light (empty state, full page, coding picker sheet, period sheet, the 9-2 range picker for «بازه دلخواه»),
   WebView bugs B17–B22 fixed in Native only; all 6 reference views match (§10).
-- **9-4 «گزارش هزینه و درآمد»** (three tabs incl. «منابع مالی» 164; domain + UI).
+- ✅ **9-4 «گزارش هزینه و درآمد»** (`3a24866` domain, `030c56c` … `8f3c652` UI + the docs commit)**:** domain (`V9` port, layers
+  164/166/190, decision 6 fees included), Compose UI dark + light (three tabs incl. «منابع مالی» 164, month sheet, bar bubble, day
+  lists, categories drill), WebView bugs B3/B23–B28 fixed in Native only; all 8 reference views match (§11).
 - **9-5 «گزارش مانده و دارایی‌ها» + «گزارش صورتحساب و گردش»** (ledger-based; domain + UI).
 - **9-6 «اعضای خانواده و پروژه‌ها» + «ترازنامه آزمایشی استاندارد»** (domain + UI).
 Each of 9-3…9-6 may land as two commits (domain, then UI); new references, if a report needs more states, go to this folder first.
@@ -224,3 +226,25 @@ runs and the visual comparison in the audit («9-3»).
   «میانگین در N روز» baseline). Intended differences: decision 6 (row «سند 22», 25,825,000, «۲۱ قلم»), B22, B18, the bottom bar.
 - **JVM limit:** a Kotlin constructor with 175 `Color` (`Long`, two slots each) parameters exceeds the JVM's 255 parameter slots
   (`ClassFormatError` under Robolectric, run 50014112797); `FinancialSummaryPalette` is built without such a constructor (`0cbf5c1`).
+
+## 11. Slice 9-4 («گزارش هزینه و درآمد», domain + Compose UI) — what was built and found
+**Status: ✅ done** — `3a24866` (domain), `030c56c`, `9466220`, `8f3c652` (UI) + the docs commit; details, CI runs and the visual
+comparison in the audit («9-4»).
+- **Domain:** `ExpenseIncomeRules` + `GetExpenseIncomeReportUseCase` (month with the real calendar length, totals via
+  `TransactionSplitter` with fees — decision 6, 3-month columns, day rows of layers 166/190, categories and sub-account drills,
+  «منابع مالی» 164 via `LedgerBalanceCalculator`), tested against `expense-income-reference.json` (real WebView, 1405/09/19).
+- **WebView bugs fixed in Native only:** B3 (one non-numeric amount zeroes every total), B23 (cash summary repeats the banks'
+  numbers), B24 (daily averages stay on the first month after navigation), B25 (category shares miss refunds/corrections/compound
+  fees; percentages add up to 103.5%), B26 (canceled check without fee shows its full principal in a day row), B27 (sub-account
+  counts keep the parent's count), B28 (returning from «صندوق‌های نقدی» to «حساب‌های بانکی» crashes the app).
+- **UI:** `ExpenseIncomeScreen`, `ExpenseIncomeViewModel`, `ExpenseIncomeUiState`, `ExpenseIncomePalette` (single-parameter
+  constructor); opened from the advanced menu row «pnl» and the debug preview; everything in memory, document-row taps only logged
+  (decision 2), amber ⚠ «مبلغ نامعتبر» (decision 7). Cards and rows are stacked fractionally with their CSS heights (`EiStack`):
+  rounding each 25.5px padding / 49.5px line to whole pixels had shifted cards by up to 2.7dp.
+- **Observed and kept:** layer 186 shrinks the KPI values to 11.625px (Native picks the same size); layer 240 shrinks the day-header
+  date asynchronously (10 of 19 headers in the reference, 33.4 vs 33.8dp; not data-dependent) — Native keeps the full size (mid-pass
+  decision for 240) with the 33.42dp header of the first screen, so the full-page reference drifts to −2.9dp at the last day.
+- **Open owner questions (asked 2026-12-17, HANDOFF):** refund inside a category, the compound income's bank leg / transfers in the
+  day list, direct postings named by document title in a drill — WebView behaviour kept until answered.
+- **Comparison (run 50296930415, `8f3c652`):** first screen ≤ 1.0dp, «منابع مالی» ≤ 1.1dp, «دسته‌بندی‌ها» ≤ 0.9dp (legend amounts
+  1.2dp, an 18px reference span), full page ≤ 1.0dp above y≈2300; intended: B25 list, B26, the 240 day headers, the fixed bottom bar.
