@@ -170,7 +170,8 @@ private fun EiStack(
     content: @Composable () -> Unit,
 ) {
     Layout(content, modifier) { measurables, constraints ->
-        val placeables = measurables.map { it.measure(constraints.copy(minHeight = 0)) }
+        // مثل Column: کمینهٔ پهنا به فرزند داده نمی‌شود (ستون `w-max` ردیف‌های ورودی/خروجی پهنای خودش را دارد).
+        val placeables = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
         val g = gap.toPx()
         var y = top.toPx()
         val tops = placeables.mapIndexed { i, pl ->
