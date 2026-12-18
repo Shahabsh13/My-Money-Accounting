@@ -1,6 +1,7 @@
 package com.maymoney.app.ui.feature.reports
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 
 /**
  * رنگ‌های «گزارش مانده ها» (`tU`) و «گزارش صورتحساب» (`mS`، بند 9-5) در دو تم، از computed style مرجع‌های
@@ -9,6 +10,11 @@ import androidx.compose.ui.graphics.Color
  */
 class LedgerReportsPalette private constructor(private val light: Boolean) {
     private fun c(dark: Color, light: Color) = if (this.light) light else dark
+
+    val isLight: Boolean get() = light
+
+    /** وزن متن در تم روشن: CSS روشن وزن این متن‌ها را ۵۰۰ می‌کند (مرجع روشن)، تیره وزن کلاس را نگه می‌دارد. */
+    fun w(dark: FontWeight): FontWeight = if (light) FontWeight.Medium else dark
 
     val Page: Color = c(Color(0xFF0B111A), Color(0xFFDFE8EE))
     val HeaderStart: Color = Color(0xFF1C398E)
@@ -63,19 +69,35 @@ class LedgerReportsPalette private constructor(private val light: Boolean) {
     // صورتحساب
     val ChipActive: Color = c(Color(0xFF009966), Color(0xFF0F7A55))
     val ChipActiveBorder: Color = c(Color(0xFF00BC7D), Color(0xFF0F7A55))
-    val ColumnsBg: Color = c(Color(0xFF1D2A34), Color(0xFFE3ECF1))
-    val ColumnsBorder: Color = c(Color(0xFF3D5662), Color(0xFFB8CCD6))
-    val ColumnsText: Color = c(Color(0xFFD5E3E7), Color(0xFF3B5563))
-    val RowStart: Color = c(Color(0xFF1D2C36), Color(0xFFF2F6F8))
-    val RowEnd: Color = c(Color(0xFF253943), Color(0xFFE7EEF2))
-    val RowBorder: Color = c(Color(0xFF607B88), Color(0xFFB8CCD6))
+    val ColumnsBg: Color = c(Color(0xFF1D2A34), Color(0xFFE7F0F5))
+    val ColumnsBorder: Color = c(Color(0xFF3D5662), Color(0xFFA8BDC8))
+    val ColumnsText: Color = c(Color(0xFFD5E3E7), Color(0xFF345160))
+    val RowStart: Color = c(Color(0xFF1D2C36), Color(0xFFF7FAFC))
+    val RowEnd: Color = c(Color(0xFF253943), Color(0xFFE8F1F5))
+    val RowBorder: Color = c(Color(0xFF607B88), Color(0xFFA2B8C3))
+    val RowDivider: Color = c(Color(0xFF607B88), Color(0xFFA8BDC8))
+    val RunText: Color = c(Color(0xFFE5E7EB), Color(0xFF475569))
+    val NatureBedText: Color = c(Color(0xFF5EE9B5), Color(0xFF14574A))
+    val NatureBedBg: Color = c(Color(0x2600BC7D), Color(0xFFE3F1EB))
+    val NatureBedBorder: Color = c(Color(0x4000BC7D), Color(0xFF9BCFBA))
+    val MetaChipText: Color = c(Color(0xFFCBD5E1), Color(0xFF334155))
+    val MetaChipIcon: Color = c(Color(0xFFCBD5E1), Color(0xFF64748B))
+    val MetaChipBg: Color = c(Color(0x1A64748B), Color(0xFFF1F5F9))
+    val MetaChipBorder: Color = c(Color(0x3394A3B8), Color(0xFFCBD5E1))
+    val NotesBg: Color = c(Color(0xFF1B2932), Color(0xFFF4F8FA))
+    val NotesBorder: Color = c(Color(0xFF344955), Color(0xFFD0DFE5))
+    val NotesLabel: Color = c(Color(0xFF9DB4BD), Color(0xFF405362))
+    val NotesValue: Color = c(Color(0xFFF1F6F7), Color(0xFF253F4B))
+    val OpeningNote: Color = c(Color(0xFF8DC5D5), Color(0xFF16758A))
+    val OpeningLine: Color = Color(0x2600A6F4)
+    val Purple300: Color = c(Color(0xFFDAB2FF), Color(0xFF695085))
     val RowDate: Color = c(Color(0xFFB9CBD4), Color(0xFF526875))
-    val PartyBg: Color = c(Color(0xFF253943), Color(0xFFE1E8ED))
-    val PartyBorder: Color = c(Color(0xFF4A626D), Color(0xFFC8D5DE))
-    val PartyName: Color = c(Color(0xFFEDF5F7), Color(0xFF26343E))
-    val Opening: Color = c(Color(0x330C4A6E), Color(0xFFE8F1F6))
-    val OpeningBorder: Color = c(Color(0x4000A6F4), Color(0xFFB6CCD9))
-    val Violet: Color = c(Color(0xFF9810FA), Color(0xFF7E22CE))
+    val PartyBg: Color = c(Color(0xFF253943), Color(0xFFF1F6F8))
+    val PartyBorder: Color = c(Color(0xFF4A626D), Color(0xFFC7D6DD))
+    val PartyName: Color = c(Color(0xFFEDF5F7), Color(0xFF243F4C))
+    val Opening: Color = c(Color(0xFF182D39), Color(0xFFE8F4FA))
+    val OpeningBorder: Color = c(Color(0xFF4D7182), Color(0xFFA9C9D9))
+    val Violet: Color = c(Color(0xFF9810FA), Color(0xFF79618F))
     val VioletSoft: Color = c(Color(0x33AD46FF), Color(0xFFEEEAF4))
 
     companion object {

@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -163,17 +164,43 @@ private fun groupIcon(p: LedgerReportsPalette, key: String): IconSpec = when (ke
     "income" -> IconSpec(Lucide.TrendingUp, p.EmeraldIcon, p.EmeraldBg, p.EmeraldBorder)
     "bank" -> IconSpec(Lucide.Landmark, p.SkyIcon, p.SkyBg, p.SkyBorder)
     "cash" -> IconSpec(Lucide.Wallet, p.Amber, p.AmberBg, p.AmberBorder)
-    "debtors" -> IconSpec(Lucide.Users, p.EmeraldIcon, p.EmeraldBg, p.EmeraldBorder)
-    "creditors" -> IconSpec(Lucide.Users, p.RoseIcon, p.RoseBg, p.RoseBorder)
+    "debtors" -> IconSpec(Lucide.UserPlus, p.EmeraldIcon, p.EmeraldBg, p.EmeraldBorder)
+    "creditors" -> IconSpec(Lucide.UserMinus, p.RoseIcon, p.RoseBg, p.RoseBorder)
     "asset" -> IconSpec(Lucide.Gem, p.Purple, p.PurpleBg, p.PurpleBorder)
     "liability" -> IconSpec(Lucide.HandCoins, p.OrangeIcon, p.OrangeBg, p.OrangeBorder)
-    else -> IconSpec(Lucide.CircleDollarSign, p.TealIcon, p.TealBg, p.TealBorder)
+    else -> IconSpec(Lucide.BadgeDollarSign, p.TealIcon, p.TealBg, p.TealBorder)
 }
 
 @Composable
 private fun CodeBadge(text: String, p: LedgerReportsPalette) {
-    Box(Modifier.height(15.5.dp).box(p.CodeBg, p.CodeBorder, 3.75.dp).padding(horizontal = 5.625.dp + 1.dp), contentAlignment = Alignment.Center) {
-        WebText(text, 9f, p.Muted, lineHeight = 13.5f, mono = true)
+    // وقتی flex-shrink نشان را باریک می‌کند متن از لبهٔ راست (آغاز RTL) بیرون می‌زند، مثل span وب.
+    Box(Modifier.height(15.5.dp).box(p.CodeBg, p.CodeBorder, 3.75.dp).padding(horizontal = 5.625.dp + 1.dp), contentAlignment = Alignment.CenterEnd) {
+        WebText(text, 9f, p.Muted, lineHeight = 13.5f, mono = true, modifier = Modifier.wrapContentWidth(Alignment.End, unbounded = true))
+    }
+}
+
+/**
+ * ردیف flex با `flex-shrink: 1` برای هر دو فرزند (عنوان h3 و نشان کد): اگر جمع عرض ذاتی بیشتر از جا باشد،
+ * کمبود به نسبت عرض پایهٔ هر فرزند از آن کم می‌شود (الگوریتم flexbox)؛ ارتفاع ردیف = بلندترین فرزند، وسط‌چین عمودی.
+ */
+@Composable
+private fun FlexShrinkRow(gap: Dp, content: @Composable () -> Unit) {
+    androidx.compose.ui.layout.Layout(content) { measurables, constraints ->
+        val gapPx = gap.roundToPx()
+        val bases = measurables.map { it.maxIntrinsicWidth(Int.MAX_VALUE) }
+        val avail = (constraints.maxWidth - gapPx * (measurables.size - 1)).coerceAtLeast(0)
+        val total = bases.sum()
+        val widths = if (constraints.hasBoundedWidth && total > avail && total > 0) {
+            val deficit = total - avail
+            bases.map { b -> (b - deficit.toFloat() * b / total).toInt().coerceAtLeast(0) }
+        } else bases
+        val placeables = measurables.mapIndexed { i, m -> m.measure(androidx.compose.ui.unit.Constraints(minWidth = widths[i], maxWidth = widths[i])) }
+        val h = placeables.maxOf { it.height }
+        val w = placeables.sumOf { it.width } + gapPx * (placeables.size - 1)
+        layout(w, h) {
+            var x = 0
+            placeables.forEach { pl -> pl.placeRelative(x, (h - pl.height) / 2); x += pl.width + gapPx }
+        }
     }
 }
 
@@ -184,9 +211,11 @@ private fun GroupCard(card: BalanceCardUi, p: LedgerReportsPalette, onClick: () 
         Modifier.fillMaxWidth().height(73.3.dp).box(p.Card, p.CardBorder, 15.dp).tap(onClick).padding(16.dp).testTag("balance-card-${card.key}"),
         horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(13.125.dp), verticalAlignment = Alignment.CenterVertically) {
+        // `min-w-0` + `shrink-0` در وب: ستون مبلغ کوچک نمی‌شود و عنوان/نشان کد با flex-shrink جا باز می‌کنند
+        // («بدهی‌ها و تعهدات» دو خطی می‌شود و مبلغ کامل می‌ماند).
+        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(13.125.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(41.3.dp).box(spec.bg, spec.border, 15.dp), contentAlignment = Alignment.Center) { LucideIcon(spec.icon, 22.dp, spec.color) }
-            Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
+            FlexShrinkRow(gap = 7.5.dp) {
                 WebText(card.title, 13.125f, p.Title, FontWeight.Black, lineHeight = 18.75f)
                 CodeBadge(card.codeText, p)
             }

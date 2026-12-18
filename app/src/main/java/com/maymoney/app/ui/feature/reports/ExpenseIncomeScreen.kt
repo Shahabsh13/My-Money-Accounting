@@ -161,7 +161,7 @@ fun ExpenseIncomeScreen(
  * (مثلاً padding ۲۵٫۵px یا سطر ۴۹٫۵px) روی هم جمع نشود.
  */
 @Composable
-private fun EiStack(
+internal fun EiStack(
     gap: Dp,
     modifier: Modifier = Modifier,
     top: Dp = 0.dp,
