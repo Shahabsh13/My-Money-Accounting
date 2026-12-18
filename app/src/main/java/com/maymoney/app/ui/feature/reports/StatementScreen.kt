@@ -397,7 +397,8 @@ private fun RowCard(r: StatementRowUi, p: LedgerReportsPalette, onClick: () -> U
                     }
                 }
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(3.75.dp), verticalAlignment = Alignment.CenterVertically) {
+                    // مرجع: نشان درست کنار مبلغ (۳۴٫۸…۵۱٫۵ و ۵۱٫۵…۱۴۰٫۴)، بی فاصله؛ با gap ۳٫۷۵ جمع از ستون ۱۰۷٫۸ بیشتر می‌شد.
+                    Row(verticalAlignment = Alignment.CenterVertically) {
                         WebText(r.runningText, 11.25f, p.RunText, FontWeight.Bold, lineHeight = 15f, mono = true)
                         r.natureText?.let { RowNatureBadge(it, r.natureTone, p) }
                     }
@@ -445,9 +446,10 @@ private fun RowChips(r: StatementRowUi, p: LedgerReportsPalette) {
                     LucideIcon(if (c.kind == "project") Lucide.FolderKanban else Lucide.Users, 10.dp, p.MetaChipIcon)
                     WebText(c.text, 9f, p.MetaChipText, p.w(FontWeight.Bold), lineHeight = 11.7f)
                 }
-                Spacer(Modifier.width(3.75.dp))
+                // جداکننده با فاصلهٔ ۲٫۸ در هر سو (اندازه‌گیری مرجع: ۲۸۴٫۳ → ۲۸۱٫۵ و ۲۸۰٫۵ → ۲۷۷٫۸).
+                Spacer(Modifier.width(2.8.dp))
                 Box(Modifier.width(1.dp).height(8.3.dp).clip(CircleShape).background(p.RowDivider))
-                Spacer(Modifier.width(if (r.chips.getOrNull(i + 1)?.let { it.kind == "project" || it.kind == "family" } == true) 3.75.dp else 2.8.dp))
+                Spacer(Modifier.width(2.8.dp))
             } else {
                 val (icon, color, bg) = if (c.kind == "reversal") Triple(Lucide.RotateCcw, p.Amber, p.AmberBg) else Triple(Lucide.FileCheck2, p.Amber, p.AmberBg)
                 Row(
@@ -483,7 +485,7 @@ private fun OpeningCard(o: StatementOpeningUi, p: LedgerReportsPalette) {
                 WebText(o.amountText, 11.25f, when (o.amountTone) { "emerald" -> p.Emerald; "rose" -> p.Rose; else -> p.Muted }, p.w(FontWeight.Bold), lineHeight = 15f, mono = true)
             }
             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                Row(horizontalArrangement = Arrangement.spacedBy(3.75.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     WebText(o.runningText, 11.25f, p.RunText, FontWeight.Bold, lineHeight = 15f, mono = true)
                     o.natureText?.let { RowNatureBadge(it, o.natureTone, p) }
                 }

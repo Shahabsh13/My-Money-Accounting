@@ -54,6 +54,7 @@ import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LocalWebTabularDigits
 import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.home.HomePalette
 import com.maymoney.app.ui.feature.home.LocalHomePalette
 import com.maymoney.app.ui.theme.Vazirmatn
@@ -179,6 +180,24 @@ private fun CodeBadge(text: String, p: LedgerReportsPalette) {
     }
 }
 
+/** عنوان h3 کارت (`text-sm font-black`، سطر ۱۸٫۷۵) که مثل وب در جای تنگ دو سطری می‌شود (WebText یک‌سطری است). */
+@Composable
+private fun WrapTitle(text: String, color: Color) {
+    androidx.compose.material3.Text(
+        text,
+        Modifier.webLineBox(13.125f, 18.75f, LocalWebTextMetrics.current),
+        style = TextStyle(
+            fontFamily = Vazirmatn, fontWeight = FontWeight.Black, fontSize = 13.125.sp, lineHeight = 18.75.sp, color = color,
+            textDirection = androidx.compose.ui.text.style.TextDirection.Rtl,
+            lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(
+                androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None,
+            ),
+            textMotion = if (LocalWebTextMetrics.current) com.maymoney.app.ui.components.WebText.Motion else null,
+            fontFeatureSettings = if (LocalWebTabularDigits.current) "tnum" else null,
+        ),
+    )
+}
+
 /**
  * ردیف flex با `flex-shrink: 1` برای هر دو فرزند (عنوان h3 و نشان کد): اگر جمع عرض ذاتی بیشتر از جا باشد،
  * کمبود به نسبت عرض پایهٔ هر فرزند از آن کم می‌شود (الگوریتم flexbox)؛ ارتفاع ردیف = بلندترین فرزند، وسط‌چین عمودی.
@@ -216,13 +235,14 @@ private fun GroupCard(card: BalanceCardUi, p: LedgerReportsPalette, onClick: () 
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(13.125.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(41.3.dp).box(spec.bg, spec.border, 15.dp), contentAlignment = Alignment.Center) { LucideIcon(spec.icon, 22.dp, spec.color) }
             FlexShrinkRow(gap = 7.5.dp) {
-                WebText(card.title, 13.125f, p.Title, FontWeight.Black, lineHeight = 18.75f)
+                WrapTitle(card.title, p.Title)
                 CodeBadge(card.codeText, p)
             }
         }
-        Column(Modifier.padding(start = 3.75.dp), horizontalAlignment = Alignment.End) {
+        // ستون `space-y-0.5` مرجع ۳۹٫۴ بلند است: «مبلغ» در ۰، سطر مبلغ در ۱۸٫۹ (نه ۱۶٫۸۷۵)؛ وسط کارت ۴۱٫۳.
+        Column(Modifier.height(39.4.dp).padding(start = 3.75.dp), horizontalAlignment = Alignment.End) {
             WebText("مبلغ", 10f, p.Muted, lineHeight = 15f)
-            Spacer(Modifier.height(1.875.dp))
+            Spacer(Modifier.height(3.9.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (card.invalidAmount) WebText("⚠", 11.25f, p.Amber, FontWeight.Black, lineHeight = 15f, modifier = Modifier.semantics { contentDescription = INVALID_AMOUNT_LABEL })
                 WebText(card.amountText, 13.125f, toneColor(p, card.tone), FontWeight.Black, lineHeight = 18.75f, mono = true)
