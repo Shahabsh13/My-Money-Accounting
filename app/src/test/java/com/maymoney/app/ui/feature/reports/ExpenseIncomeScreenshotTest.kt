@@ -259,7 +259,8 @@ class ExpenseIncomeScreenshotTest {
         show(setup.viewModel)
         // B23: خلاصهٔ صندوق‌ها از خود صندوق‌ها (WebView همان اعداد بانک‌ها)
         assertTrue(compose.onAllNodesWithText("-۲،۱۸۰،۰۰۰ ریال").fetchSemanticsNodes().size >= 2)
-        compose.onNodeWithText("+۰ ریال").assertExists()
+        // «واریزی» خلاصه و «ورودی» کارت صندوق
+        assertEquals(2, compose.onAllNodesWithText("+۰ ریال").fetchSemanticsNodes().size)
         capture("reports-pnl-cash-dark")
     }
 

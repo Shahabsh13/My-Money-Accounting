@@ -155,16 +155,31 @@ fun ExpenseIncomeScreen(
 
 // ── کمکی‌ها ──
 
-/** ستون با فاصلهٔ [gap] و جای کسری هر فرزند (مثل چیدمان WebView؛ گرد کردن فقط هنگام گذاشتن، 9-3). */
+/**
+ * ستون با فاصلهٔ [gap] و جای کسری هر فرزند (مثل چیدمان WebView؛ گرد کردن فقط هنگام گذاشتن، 9-3). [top]/[bottom] فاصلهٔ کسری
+ * بالا و پایین (padding کارت با حاشیه) و [heights] ارتفاع CSS هر فرزند (null = ارتفاع اندازه‌گیری‌شده) تا گرد کردن px هر جزء
+ * (مثلاً padding ۲۵٫۵px یا سطر ۴۹٫۵px) روی هم جمع نشود.
+ */
 @Composable
-private fun EiStack(gap: Dp, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+private fun EiStack(
+    gap: Dp,
+    modifier: Modifier = Modifier,
+    top: Dp = 0.dp,
+    bottom: Dp = 0.dp,
+    heights: List<Dp?> = emptyList(),
+    content: @Composable () -> Unit,
+) {
     Layout(content, modifier) { measurables, constraints ->
         val placeables = measurables.map { it.measure(constraints.copy(minHeight = 0)) }
         val g = gap.toPx()
-        var y = 0f
-        val tops = placeables.map { pl -> val top = y.roundToInt(); y += pl.height + g; top }
-        val height = if (placeables.isEmpty()) 0 else (y - g).roundToInt()
-        layout(constraints.maxWidth, height.coerceAtLeast(constraints.minHeight)) {
+        var y = top.toPx()
+        val tops = placeables.mapIndexed { i, pl ->
+            val t = y.roundToInt()
+            y += (heights.getOrNull(i)?.toPx() ?: pl.height.toFloat()) + g
+            t
+        }
+        val height = (if (placeables.isEmpty()) y else y - g) + bottom.toPx()
+        layout(constraints.maxWidth, height.roundToInt().coerceAtLeast(constraints.minHeight)) {
             placeables.forEachIndexed { i, pl -> pl.placeRelative(0, tops[i]) }
         }
     }
@@ -338,6 +353,9 @@ private fun StatsTab(
     }
 }
 
+/** ارتفاع ردیف سند روز: p-2 با مرز (۸٫۵ × ۲) + سطر ۱۵ + سطر ۱۳٫۳۳ (۴۵٫۳۳). */
+private const val ROW_HEIGHT = 45.3333f
+
 private val KPI_ICONS = mapOf("تراز خالص" to Lucide.Wallet, "هزینه‌ها" to Lucide.ArrowUpRight, "درآمدها" to Lucide.ArrowDownLeft,
     "مانده دوره" to Lucide.Wallet, "برداشتی" to Lucide.ArrowUpRight, "واریزی" to Lucide.ArrowDownLeft)
 
@@ -346,11 +364,11 @@ private val KPI_ICONS = mapOf("تراز خالص" to Lucide.Wallet, "هزینه�
  * به همان نسبت (`text-sm`: ۱۸٫۷۵/۱۳٫۱۲۵).
  */
 @Composable
-private fun FitValue(text: String, color: Color, available: Dp, invalid: Boolean, p: ExpenseIncomePalette) {
+private fun fitSize(text: String, available: Dp): Float {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     val max = with(density) { available.toPx() }
-    val size = remember(text, max) {
+    return remember(text, max) {
         var s = 13.125f
         fun width(v: Float) = measurer.measure(
             text,
@@ -360,6 +378,10 @@ private fun FitValue(text: String, color: Color, available: Dp, invalid: Boolean
         while (s > 7f && width(s) > max + 0.5f) s = maxOf(7f, s - 0.5f)
         s
     }
+}
+
+@Composable
+private fun FitValue(text: String, size: Float, color: Color, invalid: Boolean, p: ExpenseIncomePalette) {
     Row(horizontalArrangement = Arrangement.spacedBy(3.75.dp), verticalAlignment = Alignment.CenterVertically) {
         if (invalid) InvalidBadge(p, size, size * 18.75f / 13.125f)
         WebText(text, size, color, FontWeight.Black, lineHeight = size * 18.75f / 13.125f)
@@ -370,17 +392,22 @@ private fun FitValue(text: String, color: Color, available: Dp, invalid: Boolean
 private fun KpiRow(state: ExpenseIncomeUiState, p: ExpenseIncomePalette) {
     val screen = LocalConfiguration.current.screenWidthDp.dp
     val card = (screen - 30.dp - 15.dp) / 3
-    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
-        state.kpis.forEach { k ->
-            Column(
-                Modifier.weight(1f).fillMaxHeight().box(p.Box800, p.Box800Border, 15.dp).padding(11.25.dp + 1.dp),
-                verticalArrangement = Arrangement.SpaceBetween,
+    val sizes = state.kpis.map { fitSize(it.value, card - 24.5.dp) }
+    // ارتفاع ردیف CSS: padding ۱۲٫۲۵×۲ + برچسب ۱۶٫۵ + my-1.5 + سطر عدد (۱۸٫۷۵ × اندازه/۱۳٫۱۲۵) + زیرنویس ۱۳٫۵ (کارت بلندتر).
+    val line = { s: Float -> s * 18.75f / 13.125f }
+    val rowHeight = 24.5f + 16.5f + 11.25f + 13.5f + (sizes.maxOrNull()?.let(line) ?: 18.75f)
+    Row(Modifier.fillMaxWidth().height(rowHeight.dp), horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
+        state.kpis.forEachIndexed { i, k ->
+            EiStack(
+                0.dp,
+                Modifier.weight(1f).fillMaxHeight().box(p.Box800, p.Box800Border, 15.dp).padding(horizontal = 11.25.dp + 1.dp),
+                top = 12.25.dp, bottom = 12.25.dp, heights = listOf(16.5.dp, (11.25f + line(sizes[i])).dp, 13.5.dp),
             ) {
                 Row(Modifier.height(16.5.dp), horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalAlignment = Alignment.CenterVertically) {
                     LucideIcon(KPI_ICONS[k.label] ?: Lucide.Wallet, 15.dp, toneIcon(p, k.tone))
                     WebText(k.label, 11f, tone(p, k.tone), FontWeight.Bold, lineHeight = 16.5f)
                 }
-                Box(Modifier.padding(vertical = 5.625.dp)) { FitValue(k.value, tone(p, k.valueTone), card - 24.5.dp, k.invalidAmount && k.label == "هزینه‌ها", p) }
+                Box(Modifier.padding(vertical = 5.625.dp)) { FitValue(k.value, sizes[i], tone(p, k.valueTone), k.invalidAmount && k.label == "هزینه‌ها", p) }
                 WebText(k.caption, 9f, p.Muted, p.w(FontWeight.Normal), lineHeight = 13.5f)
             }
         }
@@ -389,7 +416,12 @@ private fun KpiRow(state: ExpenseIncomeUiState, p: ExpenseIncomePalette) {
 
 @Composable
 private fun ChartCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onBar: (Int, Boolean) -> Unit, onDismiss: () -> Unit) {
-    Column(Modifier.fillMaxWidth().box(p.Box800, p.Box800Border, 15.dp).padding(13.125.dp + 1.dp)) {
+    // سربرگ ۱۶٫۵ + pb-2 با مرز (۲۵)، space-y-3 + pt-1 (۱۵)، نمودار ۱۹۵؛ padding ۱۴٫۱۲۵ (چیدمان کسری).
+    EiStack(
+        0.dp,
+        Modifier.fillMaxWidth().box(p.Box800, p.Box800Border, 15.dp).padding(horizontal = 13.125.dp + 1.dp),
+        top = 14.125.dp, bottom = 14.125.dp, heights = listOf(25.dp, 15.dp, 195.dp),
+    ) {
         Row(
             Modifier.fillMaxWidth().edge(p.CardLine, top = false).padding(bottom = 7.5.dp + 1.dp).height(16.5.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -408,7 +440,7 @@ private fun ChartCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onBa
                 }
             }
         }
-        Spacer(Modifier.height(11.25.dp + 3.75.dp))
+        Spacer(Modifier.height(15.dp))
         BoxWithConstraints(
             Modifier.fillMaxWidth().height(195.dp).clip(RoundedCornerShape(11.25.dp)).background(p.ChartBox).edge(p.ChartBottom, top = false)
                 .tap(onDismiss).testTag("expense-income-chart"),
@@ -524,7 +556,11 @@ private fun EmptyMessage(text: String, icon: Lucide, iconSize: Dp, vertical: Dp,
 
 @Composable
 private fun DaysCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onDay: (String) -> Unit, onDocument: (Int) -> Unit) {
-    Column(Modifier.fillMaxWidth().box(p.Box850, p.Line, 11.25.dp).padding(11.25.dp + 1.dp)) {
+    EiStack(
+        9.375.dp,
+        Modifier.fillMaxWidth().box(p.Box850, p.Line, 11.25.dp).padding(horizontal = 11.25.dp + 1.dp),
+        top = 12.25.dp, bottom = 12.25.dp, heights = listOf(23.5.dp),
+    ) {
         Row(
             Modifier.fillMaxWidth().edge(p.Line, top = false).padding(bottom = 7.5.dp + 1.dp).height(15.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -536,7 +572,6 @@ private fun DaysCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onDay
             }
             WebText(state.dayCountText, 10f, p.Muted, FontWeight.Normal, lineHeight = 15f)
         }
-        Spacer(Modifier.height(9.375.dp))
         val empty = state.daysEmptyText
         if (empty != null) {
             EmptyMessage(empty, Lucide.Calendar, 24.dp, 22.5.dp, 5.625.dp, p)
@@ -548,7 +583,14 @@ private fun DaysCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onDay
 
 @Composable
 private fun DayBlock(d: ExpenseIncomeDayUi, p: ExpenseIncomePalette, onDay: (String) -> Unit, onDocument: (Int) -> Unit) {
-    Column(Modifier.fillMaxWidth().box(p.Box900, p.Line, 7.5.dp).padding(1.dp)) {
+    val open = d.expanded && d.rows.isNotEmpty()
+    // مرز ۱ + سربرگ ۳۳٫۴۲ + (مرز ۱ + p-1.5 × ۲ + ردیف‌ها ۴۵٫۳۳ با space-y-1) + مرز ۱ (چیدمان کسری).
+    val body = 1f + 11.25f + d.rows.size * ROW_HEIGHT + (d.rows.size - 1).coerceAtLeast(0) * 3.75f
+    EiStack(
+        0.dp,
+        Modifier.fillMaxWidth().box(p.Box900, p.Line, 7.5.dp).padding(horizontal = 1.dp),
+        top = 1.dp, bottom = 1.dp, heights = if (open) listOf(33.42.dp, body.dp) else listOf(33.42.dp),
+    ) {
         Row(
             // ارتفاع سربرگ مرجع (۹٫۳۷۵ × ۲ + سطر ۱۴٫۶۷ «جمع روز»)؛ تاریخ ۱۵px کامل در آن وسط‌چین است.
             Modifier.fillMaxWidth().height(33.42.dp).background(p.ButtonBg).tap { onDay(d.date) }.padding(horizontal = 9.375.dp),
@@ -560,12 +602,13 @@ private fun DayBlock(d: ExpenseIncomeDayUi, p: ExpenseIncomePalette, onDay: (Str
                 WebText(d.dateText, 11.25f, p.DayDate, FontWeight.Bold, lineHeight = 15f)
                 WebText(d.countText, 10f, p.Muted, FontWeight.Normal, lineHeight = 13.3333f)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalAlignment = Alignment.CenterVertically) {
-                WebText("جمع روز:", 10f, p.Muted, FontWeight.Normal, lineHeight = 13.3333f)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // «جمع روز:» در مرجع ۰٫۸۵px بالاتر از مبلغ می‌نشیند (سطر ۱۵ در برابر ۱۴٫۶۷، هم‌ترازی خط پایه).
+                WebText("جمع روز:", 10f, p.Muted, FontWeight.Normal, lineHeight = 15f, modifier = Modifier.offset(y = (-0.6).dp))
                 WebText(d.sumText, 11f, tone(p, d.sumTone), FontWeight.Bold, lineHeight = 14.6667f)
             }
         }
-        if (d.expanded && d.rows.isNotEmpty()) {
+        if (open) {
             Box(Modifier.fillMaxWidth().edge(p.Line, top = true).padding(start = 5.625.dp, end = 5.625.dp, top = 5.625.dp + 1.dp, bottom = 5.625.dp)) {
                 EiStack(3.75.dp) { d.rows.forEach { r -> DayRow(r, p) { onDocument(r.position) } } }
             }
@@ -591,7 +634,7 @@ private fun DayRow(r: ExpenseIncomeRowUi, p: ExpenseIncomePalette, onClick: () -
         else -> p.RowEmerald
     }
     Row(
-        Modifier.fillMaxWidth().height(45.3.dp).then(if (r.kind == "reversed") Modifier.alpha(0.8f) else Modifier)
+        Modifier.fillMaxWidth().height(ROW_HEIGHT.dp).then(if (r.kind == "reversed") Modifier.alpha(0.8f) else Modifier)
             .box(bg, border, 5.625.dp).tap(onClick).padding(horizontal = 7.5.dp + 1.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
@@ -742,15 +785,19 @@ private fun Picture(picture: String?, p: ExpenseIncomePalette) {
 @Composable
 private fun DonutCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onDrill: (String) -> Unit) {
     val drillable = state.drillName == null
-    Column(Modifier.fillMaxWidth().box(p.Box850, p.Line, 11.25.dp).padding(11.25.dp + 1.dp)) {
+    EiStack(
+        9.375.dp,
+        Modifier.fillMaxWidth().box(p.Box850, p.Line, 11.25.dp).padding(horizontal = 11.25.dp + 1.dp),
+        top = 12.25.dp, bottom = 12.25.dp, heights = listOf(23.5.dp),
+    ) {
         CardTitle(state.donutTitle, state.donutCount, p)
-        Spacer(Modifier.height(9.375.dp))
         val empty = state.categoriesEmptyText
         if (empty != null) {
             EmptyMessage(empty, Lucide.ChartPie, 28.dp, 30.dp, 7.5.dp, p)
-            return@Column
+            return@EiStack
         }
-        Column(Modifier.fillMaxWidth().padding(top = 7.5.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(15.dp)) {
+        EiStack(15.dp, top = 7.5.dp, heights = listOf(150.dp)) {
+          Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             Box(Modifier.size(150.dp).testTag("expense-income-donut"), contentAlignment = Alignment.Center) {
                 val labelPaint = remember { android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG) }
                 Canvas(Modifier.fillMaxSize()) {
@@ -780,11 +827,15 @@ private fun DonutCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onDr
                     WebText("۱۰۰٪", 11.25f, p.CenterValue, FontWeight.Black, lineHeight = 15f)
                 }
             }
-            Column(Modifier.widthIn(max = 300.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(5.625.dp)) {
+          }
+          Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            // ردیف راهنما: p-2 با مرز (۸٫۵ × ۲) + سطر ۱۵ (با شکلک ۱۸) = ۳۲ / ۳۵، space-y-1.5 (چیدمان کسری).
+            EiStack(5.625.dp, Modifier.widthIn(max = 300.dp).fillMaxWidth(), heights = state.legend.map { if (it.picture != null) 35.dp else 32.dp }) {
                 state.legend.forEach { s ->
                     Row(
-                        Modifier.fillMaxWidth().box(p.LegendBg, p.Line, 11.25.dp).then(if (drillable) Modifier.tap { onDrill(s.name) } else Modifier)
-                            .padding(7.5.dp + 1.dp),
+                        Modifier.fillMaxWidth().height(if (s.picture != null) 35.dp else 32.dp).box(p.LegendBg, p.Line, 11.25.dp)
+                            .then(if (drillable) Modifier.tap { onDrill(s.name) } else Modifier)
+                            .padding(horizontal = 7.5.dp + 1.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -793,13 +844,15 @@ private fun DonutCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onDr
                             Picture(s.picture, p)
                             Txt(s.name, 11.25f, p.LegendName, FontWeight.Bold, 15f)
                         }
-                        Row(Modifier.padding(end = 3.75.dp), horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
+                        // درصد بی‌فاصله کنار مبلغ (مرجع: لبهٔ راست مبلغ = لبهٔ چپ درصد).
+                        Row(Modifier.padding(end = 3.75.dp), verticalAlignment = Alignment.CenterVertically) {
                             WebText(s.percentText ?: "", 10f, p.Muted, FontWeight.Normal, lineHeight = 13.3333f)
                             WebText(s.amountText, 11.25f, p.LegendAmount, FontWeight.Bold, lineHeight = 15f)
                         }
                     }
                 }
             }
+          }
         }
     }
 }
@@ -807,14 +860,20 @@ private fun DonutCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onDr
 @Composable
 private fun ListCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onDrill: (String) -> Unit) {
     val drillable = state.drillName == null
-    Column(Modifier.fillMaxWidth().box(p.Box850, p.Line, 11.25.dp).padding(11.25.dp + 1.dp)) {
+    EiStack(
+        9.375.dp,
+        Modifier.fillMaxWidth().box(p.Box850, p.Line, 11.25.dp).padding(horizontal = 11.25.dp + 1.dp),
+        top = 12.25.dp, bottom = 12.25.dp, heights = listOf(23.5.dp),
+    ) {
         CardTitle(state.listTitle, null, p)
-        Spacer(Modifier.height(9.375.dp))
-        EiStack(5.625.dp) {
-            state.categories.forEach { row ->
+        // ردیف: p-2.5 با مرز (۱۰٫۳۷۵ × ۲) + سطر ۱۵ (با شکلک ۱۸) + ۵٫۶۲۵ + نوار ۳٫۷۵ = ۴۵٫۱۲۵ / ۴۸٫۱۲۵ (چیدمان کسری).
+        val heights = state.categories.map { if (it.picture != null) 48.125.dp else 45.125.dp }
+        EiStack(5.625.dp, heights = heights) {
+            state.categories.forEachIndexed { i, row ->
                 Column(
-                    Modifier.fillMaxWidth().box(p.ListBg, p.Line, 7.5.dp).then(if (drillable) Modifier.tap { onDrill(row.name) } else Modifier)
-                        .padding(9.375.dp + 1.dp),
+                    Modifier.fillMaxWidth().height(heights[i]).box(p.ListBg, p.Line, 7.5.dp).then(if (drillable) Modifier.tap { onDrill(row.name) } else Modifier)
+                        .padding(horizontal = 9.375.dp + 1.dp),
+                    verticalArrangement = Arrangement.Center,
                 ) {
                     Row(Modifier.fillMaxWidth().height(if (row.picture != null) 18.dp else 15.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                         Row(Modifier.weight(1f, fill = false), horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -825,7 +884,7 @@ private fun ListCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onDri
                             Txt(row.name, 11.25f, p.ListName, p.w(FontWeight.Bold), 15f, Modifier.weight(1f, fill = false))
                             WebText(row.countText, 9f, p.Muted, FontWeight.Normal, lineHeight = 12f)
                         }
-                        Row(horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
                             WebText(row.amountText, 11.25f, p.ListAmount, FontWeight.Bold, lineHeight = 15f)
                             if (row.percentText != null) WebText(row.percentText, 10f, p.Muted, FontWeight.Bold, lineHeight = 13.3333f)
                         }
@@ -861,7 +920,7 @@ private fun SourcesTab(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onS
                 }
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(7.5.dp)) {
+        EiStack(7.5.dp) {
             SummaryCard(state.summary[0], p, Modifier.fillMaxWidth())
             Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
                 SummaryCard(state.summary[1], p, Modifier.weight(1f))
@@ -881,24 +940,32 @@ private fun SourcesTab(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onS
 
 @Composable
 private fun SummaryCard(k: ExpenseIncomeKpiUi, p: ExpenseIncomePalette, modifier: Modifier) {
-    Column(modifier.box(p.Box800, p.Box800Border, 15.dp).padding(11.25.dp + 1.dp)) {
+    // padding ۱۲٫۲۵، برچسب ۱۶٫۵، ۵٫۶۲۵، عدد ۲۷٫۳ (سطر ۱۸٫۷۵ + فاصلهٔ justify-between)، ۵٫۵، زیرنویس ۱۳٫۵ = ۹۳ (چیدمان کسری).
+    EiStack(
+        0.dp,
+        modifier.box(p.Box800, p.Box800Border, 15.dp).padding(horizontal = 11.25.dp + 1.dp),
+        top = 12.25.dp, bottom = 12.25.dp, heights = listOf(16.5.dp + 5.625.dp, 27.3.dp + 5.5.dp, 13.5.dp),
+    ) {
         Row(Modifier.height(16.5.dp), horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalAlignment = Alignment.CenterVertically) {
             LucideIcon(KPI_ICONS[k.label] ?: Lucide.Wallet, 15.dp, toneIcon(p, k.tone))
             WebText(k.label, 11f, tone(p, k.tone), FontWeight.Bold, lineHeight = 16.5f)
         }
-        Spacer(Modifier.height(5.625.dp))
         Row(Modifier.height(27.3.dp), horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
             if (k.invalidAmount) InvalidBadge(p, 13.125f, 18.75f)
             WebText(k.value, 13.125f, tone(p, k.valueTone), FontWeight.Black, lineHeight = 18.75f)
         }
-        Spacer(Modifier.height(5.5.dp))
         WebText(k.caption, 9f, p.Muted, p.w(FontWeight.Normal), lineHeight = 13.5f)
     }
 }
 
 @Composable
 private fun SourceCard(s: ExpenseIncomeSourceUi, p: ExpenseIncomePalette) {
-    Column(Modifier.fillMaxWidth().box(p.Box800, p.Box800Border, 15.dp).padding(13.125.dp + 1.dp)) {
+    // padding ۱۴٫۱۲۵، سربرگ ۳۷٫۵ + pb-2 با مرز (۴۶)، ۹٫۳۷۵، دو ردیف ۳۵٫۷۵ = ۱۵۵٫۱۲۵ (چیدمان کسری).
+    EiStack(
+        9.375.dp,
+        Modifier.fillMaxWidth().box(p.Box800, p.Box800Border, 15.dp).padding(horizontal = 13.125.dp + 1.dp),
+        top = 14.125.dp, bottom = 14.125.dp, heights = listOf(46.dp, 71.5.dp),
+    ) {
         Box(Modifier.fillMaxWidth().edge(p.CardLine, top = false).padding(bottom = 7.5.dp + 1.dp).height(37.5.dp)) {
             Row(Modifier.align(Alignment.CenterStart), horizontalArrangement = Arrangement.spacedBy(9.375.dp), verticalAlignment = Alignment.CenterVertically) {
                 val bitmap = remember(s.logo) { s.logo?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() } }
@@ -924,11 +991,10 @@ private fun SourceCard(s: ExpenseIncomeSourceUi, p: ExpenseIncomePalette) {
                 }
             }
         }
-        Spacer(Modifier.height(9.375.dp))
         Column(Modifier.width(IntrinsicSize.Max)) {
             listOf(Triple(true, "ورودی:", s.inflowText), Triple(false, "خروجی:", s.outflowText)).forEach { (inflow, label, value) ->
                 Row(
-                    Modifier.fillMaxWidth().box(p.FlowBg, p.FlowBorder, 11.25.dp).padding(9.375.dp + 1.dp),
+                    Modifier.fillMaxWidth().height(35.75.dp).box(p.FlowBg, p.FlowBorder, 11.25.dp).padding(horizontal = 9.375.dp + 1.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
