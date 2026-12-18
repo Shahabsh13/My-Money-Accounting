@@ -45,6 +45,9 @@ import com.maymoney.app.domain.usecase.reports.SimpleReportRules
  *   همان قاعدهٔ جمع می‌گیرد ([SimpleReportRules.contributions]، مثل B18 در 9-3: کارمزدها زیر «کارمزد بانکی») و به سرفصل ریشه
  *   می‌برد؛ فقط سهم‌های مثبت ردیف می‌شوند (تصمیم ۷). نام تفصیلی‌ها همان `V9`: زیرحساب مستقیم، نام حساب قلم، دستهٔ سند، عنوان سند
  *   یا «سایر تفصیلی».
+ * - **تصمیم‌های مالک ۲۰۲۶-۱۲-۱۸ (فقط Native):** B29 برگشت وجه/اصلاحی درون دسته ردیف منفی و جمع/مخرج درصد خالص (دونات و
+ *   نوار سهم ≤ ۰ را رسم نمی‌کنند، تصمیم ۷)؛ B30 قلم بانک/صندوق سند درآمد مرکب «+» و انتقال میان حساب‌های خود [ExpenseIncomeRowSign.NEUTRAL]
+ *   (بیرون از «جمع روز» مثل قبل)؛ B31 سهم مستقیم روی خود سرفصل «مستقیم (X)». رفتار قبلی: [webViewDrill] و [webViewDays].
  * - **منابع مالی ([sources]):** گردش دفترکل قفل‌شدهٔ همان ماه برای هر بانک/صندوق (`Nr` = [LedgerBalanceCalculator]).
  */
 object ExpenseIncomeRules {
@@ -52,6 +55,7 @@ object ExpenseIncomeRules {
     const val OTHER_INCOME = "سایر درآمدها"
     const val OTHER_TAFSILI = "سایر تفصیلی"
     const val NO_ACCOUNT = "حساب ثبت نشده"
+    private val MONEY_GROUPS = setOf("bank", "cash")
 
     /** رنگ‌های `Sx` به ترتیب. */
     val COLORS: List<String> = listOf(
@@ -243,6 +247,7 @@ object ExpenseIncomeRules {
         accounts: List<Account>,
         extra: AccountText,
         bankNames: List<String>,
+        webView: Boolean = false,
     ): List<ExpenseIncomeDayRow> {
         fun icon(title: String, fallback: String): Pair<String, String> {
             val account = rowAccount(title, t, accounts)
@@ -253,10 +258,12 @@ object ExpenseIncomeRules {
             val out = ArrayList<ExpenseIncomeDayRow>()
             for (leg in t.destinations) {
                 val name = accountName(leg.account, accounts, extra)
-                val (ic, label) = icon(name, "💸")
+                // B30 / تصمیم مالک ۲۰۲۶-۱۲-۱۸: قلم بانک/صندوق سند درآمد مرکب پول ورودی است (سبز «+»)؛ WebView آن را هزینه «-» نشان می‌دهد.
+                val moneyIn = !webView && t.type == "income" && splitter.groupOf(leg.account ?: "") in MONEY_GROUPS
+                val (ic, label) = icon(name, if (moneyIn) "💰" else "💸")
                 out += ExpenseIncomeDayRow(
                     t.position, ic, label, name, opposite(t.sources, name, t.type, accounts, extra), kotlin.math.abs(leg.amount ?: 0L),
-                    ExpenseIncomeRowSign.MINUS, reversed = false, invalidAmount = leg.amount == null, leg = true,
+                    if (moneyIn) ExpenseIncomeRowSign.PLUS else ExpenseIncomeRowSign.MINUS, reversed = false, invalidAmount = leg.amount == null, leg = true,
                 )
             }
             for (leg in t.sources) {
@@ -282,10 +289,13 @@ object ExpenseIncomeRules {
         val title = clean(t.title).ifEmpty { "سند مالی" }
         val (ic, label) = icon(title, if (reversal) "↩️" else if (isExpense) "💸" else if (isIncome) "💰" else "🔄")
         val line = counterpart(t, accounts, extra).ifEmpty { fallbackCounterpart(t, title) }
+        // B30 / تصمیم مالک ۲۰۲۶-۱۲-۱۸: انتقال میان حساب‌های خود کاربر (بی هزینه/درآمد شمرده‌شده) خنثی است؛ WebView سبز «+».
+        val neutral = !webView && !reversal && t.type == "transfer" && s.income == 0L && s.expense == 0L
         return listOf(
             ExpenseIncomeDayRow(
                 t.position, ic, label, title, dedupeBankLine(line, bankNames), amount,
-                if (reversal) ExpenseIncomeRowSign.CORRECTION else if (isExpense) ExpenseIncomeRowSign.MINUS else ExpenseIncomeRowSign.PLUS,
+                if (reversal) ExpenseIncomeRowSign.CORRECTION else if (isExpense) ExpenseIncomeRowSign.MINUS
+                else if (neutral) ExpenseIncomeRowSign.NEUTRAL else ExpenseIncomeRowSign.PLUS,
                 reversed = isReversed, invalidAmount = s.invalid, leg = false,
             ),
         )
@@ -300,6 +310,7 @@ object ExpenseIncomeRules {
         accounts: List<Account>,
         extra: AccountText,
         logoKeys: List<String>,
+        webView: Boolean = false,
     ): List<ExpenseIncomeDay> {
         val reversed = reversedNumbers(windowDocs)
         val names = bankNames(logoKeys, accounts, extra)
@@ -313,7 +324,7 @@ object ExpenseIncomeRules {
                 val s = split(d.document, splitter, refund)
                 income += s.income
                 expense += s.expense
-                rows(d.document, s, splitter, reversed, accounts, extra, names)
+                rows(d.document, s, splitter, reversed, accounts, extra, names, webView)
             }
             ExpenseIncomeDay(date, income, expense, list.size, rows)
         }
@@ -346,6 +357,7 @@ object ExpenseIncomeRules {
         expenseSide: Boolean,
         refund: (String) -> String?,
         accounts: List<Account>,
+        webView: Boolean = false,
     ): List<Share> {
         val group = if (expenseSide) "expense" else "income"
         val other = if (expenseSide) OTHER_EXPENSE else OTHER_INCOME
@@ -364,7 +376,11 @@ object ExpenseIncomeRules {
                 else -> other
             }
             val rootAccount = account?.let { rootOf(it, accounts) }
+            // B31 / تصمیم مالک ۲۰۲۶-۱۲-۱۸: سهم ثبت‌شده مستقیم روی خود سرفصل «مستقیم (X)» مثل 9-3، نه عنوان سند؛ برگشت/اصلاحی منفی
+            // (B29) با عنوان خودش ردیف جدا می‌ماند تا دیده شود.
+            val direct = !webView && c.name == root && (leg || account == null || account.id == rootAccount?.id) && (leg || c.amount >= 0L)
             val tafsili = when {
+                direct -> "مستقیم ($root)"
                 leg -> clean(accountFor(c.name, accounts)?.name).ifEmpty { c.name }
                 account != null && rootAccount != null && account.parentId != null && account.parentId == rootAccount.id -> account.name ?: c.name
                 c.name != root && account != null -> account.name ?: c.name
@@ -376,8 +392,13 @@ object ExpenseIncomeRules {
         }
     }
 
-    private fun categories(totals: LinkedHashMap<String, Pair<Long, Int>>, total: Long, pictures: (String) -> String?): List<ExpenseIncomeCategory> {
-        val positive = totals.entries.filter { it.value.first > 0L }
+    private fun categories(
+        totals: LinkedHashMap<String, Pair<Long, Int>>,
+        total: Long,
+        pictures: (String) -> String?,
+        positiveOnly: Boolean,
+    ): List<ExpenseIncomeCategory> {
+        val positive = totals.entries.filter { if (positiveOnly) it.value.first > 0L else it.value.first != 0L }
         return JsArraySort.sorted(positive) { a, b -> (b.value.first - a.value.first).toDouble() }.mapIndexed { i, (name, v) ->
             ExpenseIncomeCategory(name, v.first, v.second, if (total > 0) v.first.toDouble() / total * 100 else 0.0, i, pictures(name))
         }
@@ -392,13 +413,14 @@ object ExpenseIncomeRules {
         accounts: List<Account>,
         parent: String?,
         extra: AccountText,
+        webView: Boolean = false,
     ): ExpenseIncomeBreakdown {
         val group = if (expenseSide) "expense" else "income"
         val sums = LinkedHashMap<String, Pair<Long, Int>>()
         var invalid = false
         var total = 0L
         for (t in monthDocs) {
-            for (share in shares(t, splitter, expenseSide, refund, accounts)) {
+            for (share in shares(t, splitter, expenseSide, refund, accounts, webView)) {
                 if (share.invalid) invalid = true
                 if (parent != null && share.root != parent) continue
                 val name = if (parent == null) share.root else share.tafsili
@@ -409,12 +431,15 @@ object ExpenseIncomeRules {
             }
         }
         fun pic(name: String): String? {
+            // B31: «مستقیم (X)» تصویر خود سرفصل X را دارد.
+            if (!webView && parent != null && name == "مستقیم ($parent)") return pic(parent)
             val matches = accounts.filter { it.group == group && clean(it.name).lowercase() == clean(name).lowercase() }
             return picture(matches.firstOrNull { it.parentId == null } ?: matches.firstOrNull(), extra).ifEmpty { null }
         }
-        // مخرج درصد مثل `V9`: سرفصل‌های کل = جمع ماه (`R`)، تفصیلی‌ها = جمع ردیف‌های فهرست (`pe`).
-        val denominator = if (parent == null) total else sums.values.filter { it.first > 0L }.sumOf { it.first }
-        return ExpenseIncomeBreakdown(expenseSide, parent, total, categories(sums, denominator, ::pic), invalid)
+        // B29 / تصمیم مالک ۲۰۲۶-۱۲-۱۸: ردیف‌های منفی (برگشت وجه/اصلاحی) هم فهرست می‌شوند و مخرج درصد همیشه جمع خالص است (جمع
+        // درصدها ۱۰۰٪). WebView: فقط ردیف‌های مثبت؛ مخرج سرفصل‌های کل = جمع ماه (`R`)، تفصیلی‌ها = جمع ردیف‌های مثبت (`pe`).
+        val denominator = if (parent == null || !webView) total else sums.values.filter { it.first > 0L }.sumOf { it.first }
+        return ExpenseIncomeBreakdown(expenseSide, parent, total, categories(sums, denominator, ::pic, positiveOnly = webView), invalid)
     }
 
     // ── منابع مالی ──
@@ -523,6 +548,29 @@ object ExpenseIncomeRules {
         }
         return sums.entries.filter { it.value > 0 }.sortedByDescending { it.value }.map { it.key to it.value }
     }
+
+    /**
+     * تفکیک و فهرست روزهای پیش از تصمیم‌های مالک ۲۰۲۶-۱۲-۱۸ (همان رفتار WebView؛ فقط مستند و آزمون): B29 ردیف‌های منفی پنهان و
+     * مخرج تفصیلی‌ها جمع ردیف‌های مثبت، B31 سند مستقیم با عنوانش؛ قاعدهٔ جمع (B25) همان Native می‌ماند.
+     */
+    fun webViewDrill(
+        monthDocs: List<LedgerDocument>,
+        accounts: List<Account>,
+        expenseSide: Boolean,
+        parent: String?,
+        refund: (String) -> String? = { null },
+        extra: AccountText = AccountText { _, _ -> null },
+    ): ExpenseIncomeBreakdown = breakdown(monthDocs, TransactionSplitter(accounts), expenseSide, refund, accounts, parent, extra, webView = true)
+
+    /** روزهای WebView (فقط مستند، B30: قلم بانک سند درآمد مرکب «-» و انتقال سبز «+»). */
+    fun webViewDays(
+        monthDocs: List<ReportDocument>,
+        windowDocs: List<LedgerDocument>,
+        accounts: List<Account>,
+        refund: (String) -> String? = { null },
+        extra: AccountText = AccountText { _, _ -> null },
+        logoKeys: List<String> = emptyList(),
+    ): List<ExpenseIncomeDay> = days(monthDocs, windowDocs, TransactionSplitter(accounts), refund, accounts, extra, logoKeys, webView = true)
 
     /** مبلغ ردیف روز در WebView (`$e`؛ فقط مستند، B26): مبلغ خام وقتی `Cs` صفر است، حتی برای چک لغوشده. */
     fun webViewRowAmount(t: LedgerDocument, s: TransactionSplit): Long =

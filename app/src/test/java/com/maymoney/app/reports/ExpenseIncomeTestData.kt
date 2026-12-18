@@ -33,4 +33,20 @@ object ExpenseIncomeTestData {
         ExpenseIncomeRules.month(year, month), AdvancedReportsTestData.documents(items), AdvancedReportsTestData.accounts, extra, logoKeys,
         AdvancedReportsTestData.refundSource(items),
     )
+
+    /** اسناد ماه [month] از اسناد پیش‌فرض. */
+    fun monthDocs(month: Int, year: Int = 1405) = AdvancedReportsTestData.documents(AdvancedReportsTestData.transactions)
+        .filter { ExpenseIncomeRules.inMonth(it.document, ExpenseIncomeRules.month(year, month)) }
+
+    /** تفکیک پیش از تصمیم‌های مالک ۲۰۲۶-۱۲-۱۸ (رفتار WebView در B29/B31). */
+    fun webViewDrill(month: Int, expenseSide: Boolean, parent: String?) = ExpenseIncomeRules.webViewDrill(
+        monthDocs(month).map { it.document }, AdvancedReportsTestData.accounts, expenseSide, parent,
+        AdvancedReportsTestData.refundSource(AdvancedReportsTestData.transactions), extra,
+    )
+
+    /** روزهای WebView (B30). */
+    fun webViewDays(month: Int, year: Int = 1405) = ExpenseIncomeRules.webViewDays(
+        monthDocs(month, year), AdvancedReportsTestData.documents(AdvancedReportsTestData.transactions).map { it.document },
+        AdvancedReportsTestData.accounts, AdvancedReportsTestData.refundSource(AdvancedReportsTestData.transactions), extra, logoKeys,
+    )
 }

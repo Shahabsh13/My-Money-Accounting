@@ -86,7 +86,10 @@ data class ExpenseIncomeDayUi(
     val rows: List<ExpenseIncomeRowUi>,
 )
 
-/** ردیف روز: [tone] `rose` | `emerald` | `amber`؛ [kind] `plain` | `reversal` | `reversed`. */
+/**
+ * ردیف روز: [tone] `rose` | `emerald` | `amber` | `neutral`؛ [kind] `plain` | `reversal` | `reversed`؛ [transfer] انتقال میان حساب‌های
+ * خود (B30: خاکستری، بی علامت، آیکن Lucide انتقال به‌جای شکلک).
+ */
 data class ExpenseIncomeRowUi(
     val position: Int,
     val icon: String,
@@ -97,6 +100,7 @@ data class ExpenseIncomeRowUi(
     val tone: String,
     val kind: String,
     val invalidAmount: Boolean,
+    val transfer: Boolean = false,
 )
 
 data class ExpenseIncomeSliceUi(val color: Color, val start: Float, val sweep: Float, val label: String?, val name: String)

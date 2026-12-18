@@ -249,12 +249,16 @@ class ExpenseIncomeViewModel(
                                 ExpenseIncomeRowSign.CORRECTION -> "(اصلاحی) -"
                                 ExpenseIncomeRowSign.MINUS -> "-"
                                 ExpenseIncomeRowSign.PLUS -> "+"
+                                // B30: انتقال میان حساب‌های خود بی علامت.
+                                ExpenseIncomeRowSign.NEUTRAL -> ""
                             } + money(row.amount),
                             tone = when (row.sign) {
                                 ExpenseIncomeRowSign.CORRECTION -> "amber"
                                 ExpenseIncomeRowSign.MINUS -> "rose"
                                 ExpenseIncomeRowSign.PLUS -> "emerald"
+                                ExpenseIncomeRowSign.NEUTRAL -> "neutral"
                             },
+                            transfer = row.sign == ExpenseIncomeRowSign.NEUTRAL,
                             kind = if (row.sign == ExpenseIncomeRowSign.CORRECTION) "reversal" else if (row.reversed) "reversed" else "plain",
                             invalidAmount = row.invalidAmount,
                         )
@@ -266,9 +270,11 @@ class ExpenseIncomeViewModel(
             val drilled = drill != null
             // تصمیم ۷: جمع ≤ ۰ ⇒ دونات، درصد و نوار سهم رسم نمی‌شوند.
             val drawable = b.rows.isNotEmpty() && b.total > 0
-            val positive = b.rows.sumOf { it.amount }.coerceAtLeast(1L)
+            // B29: ردیف‌های منفی (برگشت وجه/اصلاحی) فقط در فهرست؛ دونات و راهنمای آن فقط سهم‌های مثبت (تصمیم ۷).
+            val shares = b.rows.filter { it.amount > 0L }
+            val positive = shares.sumOf { it.amount }.coerceAtLeast(1L)
             var start = 0f
-            val slices = if (!drawable) emptyList() else b.rows.map { row ->
+            val slices = if (!drawable) emptyList() else shares.map { row ->
                 val sweep = (row.amount.toDouble() / positive).toFloat()
                 val share = row.amount.toDouble() / b.total.coerceAtLeast(1L)
                 val ui = ExpenseIncomeSliceUi(COLORS[row.colorIndex % COLORS.size], start, sweep, if (share < 0.07) null else "${fixed0(share * 100)}٪", row.name)
@@ -283,11 +289,11 @@ class ExpenseIncomeViewModel(
                 countText = "(${ReportCalendar.fa(row.count)} سند)",
                 amountText = money(row.amount),
                 percentText = if (drawable) "(${fixed1(row.percent)}٪)" else null,
-                width = if (drawable) minOf(row.percent, 100.0).toFloat() else 0f,
+                width = if (drawable) minOf(row.percent, 100.0).coerceAtLeast(0.0).toFloat() else 0f,
                 color = COLORS[row.colorIndex % COLORS.size],
             )
             val rows = b.rows.mapIndexed { i, row -> category(i, row, !drilled) }
-            val legend = b.rows.take(5).mapIndexed { i, row -> category(i, row, true) }
+            val legend = shares.take(5).mapIndexed { i, row -> category(i, row, true) }
             val sources = if (banksTab) r.banks else r.cash
             val balance = sources.sumOf { it.balance }
             val outflow = sources.sumOf { it.outflow }

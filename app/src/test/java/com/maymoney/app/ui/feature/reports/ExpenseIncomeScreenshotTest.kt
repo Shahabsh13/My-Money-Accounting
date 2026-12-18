@@ -119,6 +119,11 @@ class ExpenseIncomeScreenshotTest {
         compose.onNodeWithText("تراکنش‌ها به تفکیک روز").assertExists()
         compose.onNodeWithText("۳۰ سند").assertExists()
         compose.onNodeWithText("سند 29").assertExists()
+        // B30 (تصمیم مالک ۲۰۲۶-۱۲-۱۸): قلم «ملت» سند درآمد مرکب سبز «+۵،۰۰۰،۰۰۰» (کنار «جمع روز» ۱۳ آذر)، انتقال «قرض به رضا» بی علامت.
+        assertTrue(compose.onAllNodesWithText("+۵،۰۰۰،۰۰۰ ریال").fetchSemanticsNodes().size >= 2)
+        compose.onNodeWithText("۳،۰۰۰،۰۰۰ ریال").assertExists()
+        assertEquals(0, compose.onAllNodesWithText("-۵،۰۰۰،۰۰۰ ریال").fetchSemanticsNodes().size)
+        assertEquals(0, compose.onAllNodesWithText("+۳،۰۰۰،۰۰۰ ریال").fetchSemanticsNodes().size)
         val bitmap = capture("$name-${suffix(dark)}")
         assertPixel(bitmap, 5f, 5f, if (dark) 0xFF0B111A else 0xFFDFE8EE)
         if (dark && name == "reports-pnl") {
@@ -155,7 +160,9 @@ class ExpenseIncomeScreenshotTest {
         compose.onNodeWithText("هزینه‌ها (۲۵،۸۲۵،۰۰۰ ریال)").assertExists()
         compose.onNodeWithText("درآمدها (۵۹،۴۷۰،۰۰۰ ریال)").assertExists()
         compose.onNodeWithText("سهم سرفصل‌ها از کل").assertExists()
-        compose.onNodeWithText("۸ سرفصل").assertExists()
+        // B29: ردیف منفی «فروش» (−۱۰۰،۰۰۰) آخر فهرست: ۹ سرفصل.
+        compose.onNodeWithText("۹ سرفصل").assertExists()
+        compose.onNodeWithText("-۱۰۰،۰۰۰ ریال").assertExists()
         compose.onNodeWithText("تفکیک کامل سرفصل‌ها به ترتیب بیشترین مبلغ").assertExists()
         compose.onNodeWithTag("expense-income-donut").assertExists()
         // B25: «کارمزد بانکی» در فهرست، «حمل و نقل» (برگشت‌خورده) نه
@@ -245,9 +252,29 @@ class ExpenseIncomeScreenshotTest {
         setup.viewModel.drill("خوراک")
         show(setup.viewModel)
         compose.onNodeWithText("سهم تفصیلی‌های خوراک").assertExists()
-        compose.onNodeWithText("۴ حساب تفصیلی").assertExists()
+        // B31: «مستقیم (خوراک)» در راهنما و فهرست؛ شمار تازه (B27).
+        compose.onNodeWithText("۲ حساب تفصیلی").assertExists()
+        assertEquals(2, compose.onAllNodesWithText("مستقیم (خوراک)").fetchSemanticsNodes().size)
         compose.onNodeWithText("ریز اقلام تفصیلی سرفصل خوراک").assertExists()
         capture("reports-pnl-drill-dark")
+    }
+
+    /** B29 (تصمیم مالک ۲۰۲۶-۱۲-۱۸): «برگشت وجه» −۲۰۰،۰۰۰ ردیف منفی «لوازم التحریر»، درصد از جمع خالص، بی نوار و بی برش دونات. */
+    @Test
+    @Config(qualifiers = "w393dp-h1408dp-xxhdpi")
+    fun refundDrill() {
+        val setup = ExpenseIncomeUiTestData.viewModel()
+        setup.viewModel.selectTab("categories")
+        setup.viewModel.drill("لوازم التحریر")
+        show(setup.viewModel)
+        compose.onNodeWithText("برگشت وجه").assertExists()
+        compose.onNodeWithText("-۲۰۰،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("(-۴/۳٪)").assertExists()
+        // «مستقیم (لوازم التحریر)» در راهنما و فهرست؛ «برگشت وجه» فقط در فهرست.
+        assertEquals(2, compose.onAllNodesWithText("مستقیم (لوازم التحریر)").fetchSemanticsNodes().size)
+        assertEquals(1, compose.onAllNodesWithText("برگشت وجه").fetchSemanticsNodes().size)
+        capture("reports-pnl-refund-dark")
+        assertEquals(0, setup.stored.writes)
     }
 
     @Test

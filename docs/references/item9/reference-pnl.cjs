@@ -13,6 +13,14 @@
  *   - invalid: آذر 1405 with the non-numeric amount document (B3).
  *   PLAYWRIGHT_MODULE=/tmp/pw/node_modules/playwright node docs/references/item9/reference-pnl.cjs [part] (PNL_KEYS=a,b limits months)
  * Synthetic data only (tools/reference-capture/seeds/reports-advanced.cjs). Nothing here runs in CI.
+ * The JSON records WebView only. Native intentionally differs where the owner decided (2026-12-18, audit B29–B31; JVM tests
+ * compare WebView numbers through ExpenseIncomeRules.webViewDrill/webViewDays and assert the Native ones separately):
+ *   B29 drill «لوازم التحریر»: WebView «مصالح» 4,000,000 (83.3%) + «سند 16» 800,000 (16.7%) = 4,800,000 (refund hidden);
+ *       Native «مستقیم (لوازم التحریر)» 4,800,000 (104.3%) + «برگشت وجه» −200,000 (−4.3%) = 4,600,000 (100%).
+ *   B30 13 آذر: WebView «ملت» −5,000,000 (rose) and «قرض به رضا» +3,000,000 (emerald); Native «ملت» +5,000,000 (emerald) and the
+ *       transfer neutral «3,000,000» (gray, no sign, transfer icon); «جمع روز» +5,000,000 in both.
+ *   B31 drill «خوراک»: WebView «سند 11» 780,000, «خوراک» 500,000, «نان و لبنیات» 420,000, «سند 29» 90,000;
+ *       Native «مستقیم (خوراک)» 1,370,000 (3 docs), «نان و لبنیات» 420,000.
  */
 const fs = require('node:fs');
 const path = require('node:path');

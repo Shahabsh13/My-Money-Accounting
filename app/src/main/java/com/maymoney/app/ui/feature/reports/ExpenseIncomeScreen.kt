@@ -632,6 +632,7 @@ private fun DayRow(r: ExpenseIncomeRowUi, p: ExpenseIncomePalette, onClick: () -
     val amountColor = when (r.tone) {
         "amber" -> p.ReversalAmount
         "rose" -> p.RowRose
+        "neutral" -> p.Muted
         else -> p.RowEmerald
     }
     Row(
@@ -642,7 +643,8 @@ private fun DayRow(r: ExpenseIncomeRowUi, p: ExpenseIncomePalette, onClick: () -
     ) {
         Row(Modifier.weight(1f, fill = false), horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(22.5.dp).box(p.RowIconBg, p.Line, 3.75.dp).semantics { contentDescription = r.iconLabel }, contentAlignment = Alignment.Center) {
-                WebText(r.icon, 11.25f, p.RowIconText, p.w(FontWeight.Normal), lineHeight = 15f)
+                if (r.transfer) LucideIcon(Lucide.ArrowLeftRight, 12.dp, p.Muted)
+                else WebText(r.icon, 11.25f, p.RowIconText, p.w(FontWeight.Normal), lineHeight = 15f)
             }
             Column {
                 Row(Modifier.height(15.dp), horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalAlignment = Alignment.CenterVertically) {

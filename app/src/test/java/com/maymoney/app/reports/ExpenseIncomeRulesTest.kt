@@ -71,11 +71,20 @@ class ExpenseIncomeRulesTest {
             assertEquals(key, "${ReportCalendar.fa(r.current.count)} سند", s(stats, "dayCount"))
             val webDays = list(stats, "days")
             assertEquals(key, webDays.size, r.days.size)
-            webDays.forEachIndexed { i, wd -> assertDay(key, wd, r.days[i]) }
+            val webViewDays = ExpenseIncomeTestData.webViewDays(key.takeLast(2).toInt(), key.take(4).toInt())
+            assertEquals(key, webDays.size, webViewDays.size)
+            webDays.forEachIndexed { i, wd ->
+                assertDay(key, wd, webViewDays[i], webViewSigns = true)
+                assertDay(key, wd, r.days[i], webViewSigns = false)
+            }
         }
     }
 
-    private fun assertDay(key: String, web: JsonObject, day: ExpenseIncomeDay) {
+    /**
+     * [webViewSigns] true: علامت همهٔ ردیف‌ها دقیقاً مثل WebView ([ExpenseIncomeRules.webViewDays])؛ false (Native): همان، جز ردیف‌های
+     * B30 که علامتشان در [B30_SIGNS] صریح آمده است.
+     */
+    private fun assertDay(key: String, web: JsonObject, day: ExpenseIncomeDay, webViewSigns: Boolean) {
         val where = "$key ${s(web, "date")}"
         assertEquals(where, dayKey(s(web, "date")), day.date)
         assertEquals(where, "(${ReportCalendar.fa(day.documentCount)} سند)", s(web, "count"))
@@ -85,11 +94,20 @@ class ExpenseIncomeRulesTest {
         rows.forEachIndexed { i, w ->
             val n = day.rows[i]
             val at = "$where #$i ${s(w, "title")}"
-            assertEquals(at, s(w, "icon"), n.icon)
+            val b30Icon = if (webViewSigns) null else B30_ICONS["${day.date} ${n.title}"]
+            if (b30Icon == null) assertEquals(at, s(w, "icon"), n.icon) else {
+                assertEquals(at, b30Icon.first, s(w, "icon"))
+                assertEquals(at, b30Icon.second, n.icon)
+            }
             assertEquals(at, s(w, "iconLabel"), n.iconLabel)
             assertEquals(at, s(w, "title"), n.title)
             assertEquals(at, s(w, "line"), n.line)
-            assertEquals(at, when (s(w, "tone")) { "amber" -> ExpenseIncomeRowSign.CORRECTION; "rose" -> ExpenseIncomeRowSign.MINUS; else -> ExpenseIncomeRowSign.PLUS }, n.sign)
+            val webSign = when (s(w, "tone")) { "amber" -> ExpenseIncomeRowSign.CORRECTION; "rose" -> ExpenseIncomeRowSign.MINUS; else -> ExpenseIncomeRowSign.PLUS }
+            val b30 = B30_SIGNS["${day.date} ${n.title}"]
+            if (webViewSigns || b30 == null) assertEquals(at, webSign, n.sign) else {
+                assertEquals(at, b30.first, webSign)
+                assertEquals(at, b30.second, n.sign)
+            }
             assertEquals(at, w["struck"]!!.jsonPrimitive.boolean, n.reversed)
             assertEquals(at, n.reversed, w["badges"]!!.jsonArray.map { it.jsonPrimitive.content } == listOf("برگشت‌خورده"))
             if (s(w, "title") in B26_TITLES) return@forEachIndexed
@@ -140,16 +158,20 @@ class ExpenseIncomeRulesTest {
                 "اجاره خانه" to 15_000_000L, "لوازم التحریر" to 4_600_000L, "پزشکی و دارو" to 2_800_000L, "خوراک" to 1_790_000L,
                 "کتاب و کلاس زبان" to 760_000L, "قبض برق" to 700_000L, "سایر هزینه‌ها" to 250_000L, "کارمزد بانکی" to 25_000L,
             ),
-            r.expense.rows.map { it.name to it.amount },
+            r.expense.rows.filter { it.amount > 0 }.map { it.name to it.amount },
         )
-        // WebView: ۲۶٬۷۲۱٬۰۰۰ (۱۰۳٫۵٪)؛ Native: ردیف‌ها ۲۵٬۹۲۵٬۰۰۰ = جمع ماه ۲۵٬۸۲۵٬۰۰۰ + ۱۰۰٬۰۰۰ سهم منفی «فروش» (رسید ۱۰۸، رسم نمی‌شود).
+        // WebView: ۲۶٬۷۲۱٬۰۰۰ (۱۰۳٫۵٪)؛ Native: ردیف‌های مثبت ۲۵٬۹۲۵٬۰۰۰ = جمع ماه ۲۵٬۸۲۵٬۰۰۰ + ۱۰۰٬۰۰۰ سهم منفی «فروش» (رسید ۱۰۸)،
+        // که از B29 (۲۰۲۶-۱۲-۱۸) ردیف منفی آخر فهرست است (دونات و نوار سهم رسمش نمی‌کنند)؛ جمع همهٔ ردیف‌ها = جمع ماه.
         assertEquals(26_721_000L, webList(month("1405/09")["expense"]!!.jsonObject).sumOf { it.second })
-        assertEquals(25_925_000L, r.expense.rows.sumOf { it.amount })
+        assertEquals(25_925_000L, r.expense.rows.filter { it.amount > 0 }.sumOf { it.amount })
+        assertEquals(25_925_000L, ExpenseIncomeTestData.webViewDrill(9, true, null).rows.sumOf { it.amount })
+        assertEquals(25_825_000L, r.expense.rows.sumOf { it.amount })
+        assertEquals("فروش" to -100_000L, r.expense.rows.last().let { it.name to it.amount })
         assertEquals(25_825_000L, r.expense.total)
         // تعداد سند/قلم هر سرفصل (رسید برگشت «برگشت وجه» در «لوازم التحریر» هم شمرده می‌شود: ۳؛ WebView ۲).
         assertEquals(mapOf("اجاره خانه" to 1, "لوازم التحریر" to 3, "خوراک" to 4, "کارمزد بانکی" to 5),
             r.expense.rows.filter { it.name in setOf("خوراک", "اجاره خانه", "لوازم التحریر", "کارمزد بانکی") }.associate { it.name to it.count })
-        assertEquals(listOf(0, 1, 2, 3, 4, 5, 6, 7), r.expense.rows.map { it.colorIndex })
+        assertEquals(listOf(0, 1, 2, 3, 4, 5, 6, 7, 8), r.expense.rows.map { it.colorIndex })
         assertEquals("🍔", r.expense.rows.first { it.name == "خوراک" }.picture)
         assertEquals(listOf("حقوق" to 44_870_000L, "فروش" to 13_450_000L, "سود سپرده" to 1_150_000L), r.income.rows.map { it.name to it.amount })
         // درصد با یک رقم اعشار مثل `toFixed(1)`.
@@ -167,24 +189,28 @@ class ExpenseIncomeRulesTest {
             listOf("سند 11" to 780_000L, "خوراک" to 500_000L, "نان و لبنیات" to 420_000L, "سند 29" to 90_000L, "چک لغوشده" to 1_000L),
             webList(food),
         )
-        assertEquals(listOf("سند 11" to 780_000L, "خوراک" to 500_000L, "نان و لبنیات" to 420_000L, "سند 29" to 90_000L), r.drills["expense:خوراک"]!!.rows.map { it.name to it.amount })
+        val webFood = ExpenseIncomeTestData.webViewDrill(9, true, "خوراک")
+        assertEquals(listOf("سند 11" to 780_000L, "خوراک" to 500_000L, "نان و لبنیات" to 420_000L, "سند 29" to 90_000L), webFood.rows.map { it.name to it.amount })
+        // B31: Native سهم‌های مستقیم «خوراک» (سند 11، قلم مرکب «خوراک»، سند 29) را «مستقیم (خوراک)» می‌نامد.
+        assertEquals(listOf("مستقیم (خوراک)" to 1_370_000L, "نان و لبنیات" to 420_000L), r.drills["expense:خوراک"]!!.rows.map { it.name to it.amount })
         // B27: WebView تعداد سرفصل والد را روی قلم «خوراک» نگه می‌دارد («(۵ سند)»)؛ Native یک قلم.
         assertEquals("(۵ سند)", s(list(food, "list")[1], "count"))
-        assertEquals(1, r.drills["expense:خوراک"]!!.rows[1].count)
+        assertEquals(1, webFood.rows[1].count)
+        assertEquals(listOf(3, 1), r.drills["expense:خوراک"]!!.rows.map { it.count })
         // B27: شمار تفصیلی‌ها در WebView «تفصیلی ۵» می‌ماند (حتی برای «اجاره خانه» با یک ردیف و پس از بازگشت).
         assertEquals("تفصیلی ۵", s(drills["expense:اجاره خانه"]!!.jsonObject, "donutCount"))
         assertEquals("تفصیلی ۵", s(drills["backToAll"]!!.jsonObject, "donutCount"))
         assertEquals(1, r.drills["expense:اجاره خانه"]!!.rows.size)
         for (name in listOf("لوازم التحریر", "اجاره خانه")) {
             val web = webList(drills["expense:$name"]!!.jsonObject)
-            assertEquals(name, web.map { it.first }, r.drills["expense:$name"]!!.rows.map { it.name })
+            assertEquals(name, web.map { it.first }, ExpenseIncomeTestData.webViewDrill(9, true, name).rows.map { it.name })
         }
-        assertEquals(webList(drills["income:فروش"]!!.jsonObject), r.drills["income:فروش"]!!.rows.map { it.name to it.amount })
-        assertEquals(webList(drills["income:سود سپرده"]!!.jsonObject), r.drills["income:سود سپرده"]!!.rows.map { it.name to it.amount })
+        assertEquals(webList(drills["income:فروش"]!!.jsonObject), ExpenseIncomeTestData.webViewDrill(9, false, "فروش").rows.map { it.name to it.amount })
+        assertEquals(webList(drills["income:سود سپرده"]!!.jsonObject), ExpenseIncomeTestData.webViewDrill(9, false, "سود سپرده").rows.map { it.name to it.amount })
         assertEquals(listOf("سند 19" to 10_000L, "سند 22" to 7_000L, "سند 20" to 4_000L, "سند 10" to 3_000L, "چک لغوشده" to 1_000L),
-            r.drills["expense:کارمزد بانکی"]!!.rows.map { it.name to it.amount })
-        // مخرج درصد تفصیلی‌ها = جمع ردیف‌ها (`pe`): ۸۳٫۳ + ۱۶٫۷ مثل WebView.
-        assertEquals(listOf("83.3", "16.7"), r.drills["expense:لوازم التحریر"]!!.rows.map { java.math.BigDecimal(it.percent).setScale(1, java.math.RoundingMode.HALF_UP).toPlainString() })
+            ExpenseIncomeTestData.webViewDrill(9, true, "کارمزد بانکی").rows.map { it.name to it.amount })
+        // مخرج درصد تفصیلی‌ها در WebView = جمع ردیف‌های مثبت (`pe`): ۸۳٫۳ + ۱۶٫۷ (برگشت وجه −۲۰۰٬۰۰۰ پنهان؛ Native B29).
+        assertEquals(listOf("83.3", "16.7"), ExpenseIncomeTestData.webViewDrill(9, true, "لوازم التحریر").rows.map { java.math.BigDecimal(it.percent).setScale(1, java.math.RoundingMode.HALF_UP).toPlainString() })
     }
 
     /** منابع مالی: کارت‌ها مثل WebView؛ B23: خلاصهٔ صندوق‌ها در WebView اعداد بانک‌ها را نگه می‌دارد. */
@@ -309,7 +335,95 @@ class ExpenseIncomeRulesTest {
         assertEquals("از: بانک ملت حساب جاری", ExpenseIncomeRules.dedupeBankLine("از: ملت • بانک ملت حساب جاری", names))
     }
 
+    private fun pct(v: Double) = java.math.BigDecimal(v).setScale(1, java.math.RoundingMode.HALF_UP).toPlainString()
+
+    /** B29 (تصمیم مالک ۲۰۲۶-۱۲-۱۸): برگشت وجه/اصلاحی درون دسته ردیف منفی، جمع خالص و جمع درصدها ۱۰۰٪. */
+    @Test
+    fun b29RefundsAreNegativeRowsAndPercentagesSumTo100() {
+        val r = report("1405/09")
+        val stationery = r.drills["expense:لوازم التحریر"]!!
+        // WebView: «مصالح» ۴٬۰۰۰٬۰۰۰ (۸۳٫۳٪) + «سند 16» ۸۰۰٬۰۰۰ (۱۶٫۷٪) = ۴٬۸۰۰٬۰۰۰ در سرفصلی با جمع ۴٬۶۰۰٬۰۰۰ (برگشت پنهان).
+        assertEquals(4_800_000L, webList(fixture["drills"]!!.jsonObject["expense:لوازم التحریر"]!!.jsonObject).sumOf { it.second })
+        assertEquals(4_600_000L, stationery.total)
+        assertEquals(listOf("مستقیم (لوازم التحریر)" to 4_800_000L, "برگشت وجه" to -200_000L), stationery.rows.map { it.name to it.amount })
+        assertEquals(listOf("104.3", "-4.3"), stationery.rows.map { pct(it.percent) })
+        assertEquals(stationery.total, stationery.rows.sumOf { it.amount })
+        // حقوق: «اصلاح حقوق» −۱۳۰٬۰۰۰ (WebView پنهان: سند 9 = ۱۰۰٪).
+        val salary = r.drills["income:حقوق"]!!
+        assertEquals(listOf("سند 9" to 45_000_000L), ExpenseIncomeTestData.webViewDrill(9, false, "حقوق").rows.map { it.name to it.amount })
+        assertEquals(listOf("مستقیم (حقوق)" to 45_000_000L, "اصلاح حقوق" to -130_000L), salary.rows.map { it.name to it.amount })
+        assertEquals(44_870_000L, salary.total)
+        // هر تفکیک و سرفصل‌های کل با جمع مثبت: جمع ردیف‌ها = جمع، جمع درصدها ۱۰۰.
+        for (key in listOf("1405/09", "1405/08", "1405/10", "1405/07")) {
+            val m = report(key)
+            for (b in listOf(m.expense, m.income) + m.drills.values) {
+                assertEquals("$key ${b.parentName}", b.total, b.rows.sumOf { it.amount })
+                if (b.total > 0) assertEquals("$key ${b.parentName}", 100.0, b.rows.sumOf { it.percent }, 1e-9)
+            }
+        }
+        // سرفصل منفی (فقط رسید برگشت «فروش» در طرف هزینه): ردیف دارد، درصدش ۰ (تصمیم ۷: بی سهم).
+        val sale = r.drills["expense:فروش"]!!
+        assertEquals(-100_000L, sale.total)
+        assertEquals(listOf("برگشت وجه فروش" to -100_000L), sale.rows.map { it.name to it.amount })
+        assertEquals(0.0, sale.rows.single().percent, 0.0)
+    }
+
+    /** B30 (تصمیم مالک ۲۰۲۶-۱۲-۱۸): قلم بانک سند درآمد مرکب «+»، انتقال میان حساب‌های خود خنثی؛ جمع روزها = کارت‌های بالا. */
+    @Test
+    fun b30BankLegIsMoneyInTransfersAreNeutralAndDaysAgreeWithKpis() {
+        val r = report("1405/09")
+        val day = r.days.first { it.date == "1405/09/13" }
+        assertEquals(
+            listOf(
+                Triple("قرض به رضا", ExpenseIncomeRowSign.NEUTRAL, 3_000_000L), Triple("ملت", ExpenseIncomeRowSign.PLUS, 5_000_000L),
+                Triple("فروش", ExpenseIncomeRowSign.PLUS, 4_000_000L), Triple("سود سپرده", ExpenseIncomeRowSign.PLUS, 1_000_000L),
+            ),
+            day.rows.map { Triple(it.title, it.sign, it.amount) },
+        )
+        assertEquals("💰", day.rows[1].icon)
+        val web = ExpenseIncomeTestData.webViewDays(9).first { it.date == "1405/09/13" }
+        assertEquals(listOf(ExpenseIncomeRowSign.PLUS, ExpenseIncomeRowSign.MINUS, ExpenseIncomeRowSign.PLUS, ExpenseIncomeRowSign.PLUS), web.rows.map { it.sign })
+        assertEquals("💸", web.rows[1].icon)
+        // «جمع روز» بی انتقال: +۵٬۰۰۰٬۰۰۰ (درآمد مرکب)، همان WebView.
+        assertEquals(5_000_000L, day.net)
+        assertEquals(web.net, day.net)
+        // انتقال با کارمزد («سند 22» ملت ← بانک ملی) فقط کارمزدش را هزینه نشان می‌دهد، خنثی نیست.
+        assertEquals(ExpenseIncomeRowSign.MINUS to 7_000L, r.days.first { it.date == "1405/09/14" }.rows.single().let { it.sign to it.amount })
+        for (key in listOf("1405/09", "1405/08", "1405/10", "1405/07")) {
+            val m = report(key)
+            assertEquals(key, m.current.income, m.days.sumOf { it.income })
+            assertEquals(key, m.current.expense, m.days.sumOf { it.expense })
+            assertEquals(key, m.current.net, m.days.sumOf { it.net })
+            assertEquals(key, m.current.count, m.days.sumOf { it.documentCount })
+        }
+    }
+
+    /** B31 (تصمیم مالک ۲۰۲۶-۱۲-۱۸): سند ثبت‌شده مستقیم روی سرفصل «مستقیم (X)» مثل 9-3، نه عنوان سند. */
+    @Test
+    fun b31DirectSharesAreNamedDirect() {
+        val r = report("1405/09")
+        assertEquals(listOf("مستقیم (اجاره خانه)" to 15_000_000L), r.drills["expense:اجاره خانه"]!!.rows.map { it.name to it.amount })
+        assertEquals(listOf("مستقیم (کارمزد بانکی)" to 25_000L), r.drills["expense:کارمزد بانکی"]!!.rows.map { it.name to it.amount })
+        assertEquals(5, r.drills["expense:کارمزد بانکی"]!!.rows.single().count)
+        assertEquals(listOf("مستقیم (فروش)" to 13_450_000L), r.drills["income:فروش"]!!.rows.map { it.name to it.amount })
+        assertEquals(listOf("مستقیم (سود سپرده)" to 1_150_000L), r.drills["income:سود سپرده"]!!.rows.map { it.name to it.amount })
+        // سهم بی‌سرفصل (سند 23 به «تاکسی اینترنتی») زیر «سایر هزینه‌ها» با عنوان سند می‌ماند؛ زیرحساب «نان و لبنیات» با نام خودش.
+        assertEquals(listOf("سند 23" to 250_000L), r.drills["expense:سایر هزینه‌ها"]!!.rows.map { it.name to it.amount })
+        assertTrue(r.drills["expense:خوراک"]!!.rows.any { it.name == "نان و لبنیات" })
+        // WebView همان سرفصل‌ها را با عنوان سند می‌نامد.
+        assertEquals(listOf("سند 10"), ExpenseIncomeTestData.webViewDrill(9, true, "اجاره خانه").rows.map { it.name })
+    }
+
     private companion object {
         val B26_TITLES = setOf("چک مسترد", "سند 18")
+
+        /** B30: «تاریخ عنوان» ⇒ (علامت WebView، علامت Native). */
+        val B30_SIGNS = mapOf(
+            "1405/09/13 ملت" to (ExpenseIncomeRowSign.MINUS to ExpenseIncomeRowSign.PLUS),
+            "1405/09/13 قرض به رضا" to (ExpenseIncomeRowSign.PLUS to ExpenseIncomeRowSign.NEUTRAL),
+        )
+
+        /** B30: شکلک جایگزین قلم بانک درآمد مرکب: «💸» WebView ⇒ «💰» پول ورودی. */
+        val B30_ICONS = mapOf("1405/09/13 ملت" to ("💸" to "💰"))
     }
 }

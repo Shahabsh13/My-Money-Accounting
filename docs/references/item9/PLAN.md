@@ -244,7 +244,12 @@ comparison in the audit («9-4»).
 - **Observed and kept:** layer 186 shrinks the KPI values to 11.625px (Native picks the same size); layer 240 shrinks the day-header
   date asynchronously (10 of 19 headers in the reference, 33.4 vs 33.8dp; not data-dependent) — Native keeps the full size (mid-pass
   decision for 240) with the 33.42dp header of the first screen, so the full-page reference drifts to −2.9dp at the last day.
-- **Open owner questions (asked 2026-12-17, HANDOFF):** refund inside a category, the compound income's bank leg / transfers in the
-  day list, direct postings named by document title in a drill — WebView behaviour kept until answered.
+- **Owner questions (asked 2026-12-17) — answered 2026-12-18 16:44, all three recommendations accepted (Native only, audit B29–B31):**
+  B29 refunds/corrections inside a category are negative rows, category totals net, percentages sum to 100% (donut/bars still skip
+  shares ≤ 0): drill «لوازم التحریر» WebView 4,000,000 (83.3%) + 800,000 (16.7%) → Native «مستقیم (لوازم التحریر)» 4,800,000 (104.3%)
+  + «برگشت وجه» −200,000 (−4.3%) = 4,600,000; B30 day list: the compound income's bank leg is money in («ملت +5,000,000» instead of
+  −5,000,000), own-account transfers neutral (gray, no sign, `ArrowLeftRight`, out of «جمع روز»), day sums = KPI cards; B31 direct
+  postings in a drill are «مستقیم (X)» (drill «خوراک»: «مستقیم (خوراک)» 1,370,000 instead of «سند 11»/«خوراک»/«سند 29»). The old
+  behaviour stays as `ExpenseIncomeRules.webViewDrill` / `webViewDays` with tests.
 - **Comparison (run 50296930415, `8f3c652`):** first screen ≤ 1.0dp, «منابع مالی» ≤ 1.1dp, «دسته‌بندی‌ها» ≤ 0.9dp (legend amounts
   1.2dp, an 18px reference span), full page ≤ 1.0dp above y≈2300; intended: B25 list, B26, the 240 day headers, the fixed bottom bar.

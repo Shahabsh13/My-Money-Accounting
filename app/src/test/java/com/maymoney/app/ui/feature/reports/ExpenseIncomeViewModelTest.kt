@@ -58,12 +58,22 @@ class ExpenseIncomeViewModelTest {
         val rows = st.days.flatMap { it.rows }
         assertEquals(webRows.map { s(it, "title") }, rows.map { it.title })
         assertEquals(webRows.map { s(it, "line") }, rows.map { it.line })
-        assertEquals(webRows.map { s(it, "icon") }, rows.map { it.icon })
-        assertEquals(webRows.map { s(it, "tone") }, rows.map { it.tone })
+        // B30 (تصمیم مالک ۲۰۲۶-۱۲-۱۸): فقط قلم بانک سند درآمد مرکب («ملت»: 💸 rose ⇒ 💰 emerald) و انتقال «قرض به رضا»
+        // (emerald ⇒ neutral، آیکن انتقال) با WebView فرق دارند.
+        val iconDiff = webRows.indices.filter { s(webRows[it], "icon") != rows[it].icon }
+        assertEquals(listOf(Triple("ملت", "💸", "💰")), iconDiff.map { Triple(rows[it].title, s(webRows[it], "icon"), rows[it].icon) })
+        val toneDiff = webRows.indices.filter { s(webRows[it], "tone") != rows[it].tone }
+        assertEquals(listOf(Triple("قرض به رضا", "emerald", "neutral"), Triple("ملت", "rose", "emerald")),
+            toneDiff.map { Triple(rows[it].title, s(webRows[it], "tone"), rows[it].tone) })
+        assertEquals(listOf("قرض به رضا"), rows.filter { it.transfer }.map { it.title })
         assertEquals(webRows.map { s(it, "kind") }, rows.map { it.kind })
-        // B26: فقط دو چک لغوشدهٔ بی‌کارمزد مبلغ دیگری دارند.
+        // B26: دو چک لغوشدهٔ بی‌کارمزد؛ B30: «ملت» +۵٬۰۰۰٬۰۰۰ و انتقال بی علامت.
         val diff = webRows.indices.filter { s(webRows[it], "amount") != rows[it].amountText }
-        assertEquals(listOf("چک مسترد" to "-۰ ریال", "سند 18" to "-۰ ریال"), diff.map { rows[it].title to rows[it].amountText })
+        assertEquals(
+            listOf("قرض به رضا" to "۳،۰۰۰،۰۰۰ ریال", "ملت" to "+۵،۰۰۰،۰۰۰ ریال", "چک مسترد" to "-۰ ریال", "سند 18" to "-۰ ریال"),
+            diff.map { rows[it].title to rows[it].amountText },
+        )
+        assertEquals(listOf("+۳،۰۰۰،۰۰۰ ریال", "-۵،۰۰۰،۰۰۰ ریال"), diff.take(2).map { s(webRows[it], "amount") })
         assertEquals(0, setup.stored.writes)
     }
 
@@ -126,11 +136,14 @@ class ExpenseIncomeViewModelTest {
         val ref = web("1405/09")["expense"]!!.jsonObject
         assertEquals(list(ref, "chips").map { s(it, "text") }, listOf(st.expenseChip, st.incomeChip))
         assertEquals(s(ref, "donutTitle"), st.donutTitle)
-        assertEquals("۸ سرفصل", st.donutCount)
+        // B29: ردیف منفی «فروش» (رسید برگشت ۱۰۸) هم فهرست می‌شود: ۹ سرفصل (WebView ۸).
+        assertEquals("۹ سرفصل", st.donutCount)
         assertEquals("کل ماه", st.donutCenter)
         assertEquals(s(ref, "listTitle"), st.listTitle)
         // B25: «حمل و نقل» (برگشت‌خورده) نیست، «کارمزد بانکی» هست؛ درصدهای برابر مثل WebView.
-        assertEquals(listOf("اجاره خانه", "لوازم التحریر", "پزشکی و دارو", "خوراک", "کتاب و کلاس زبان", "قبض برق", "سایر هزینه‌ها", "کارمزد بانکی"), st.categories.map { it.name })
+        assertEquals(listOf("اجاره خانه", "لوازم التحریر", "پزشکی و دارو", "خوراک", "کتاب و کلاس زبان", "قبض برق", "سایر هزینه‌ها", "کارمزد بانکی", "فروش"), st.categories.map { it.name })
+        assertEquals("-۱۰۰،۰۰۰ ریال" to 0f, st.categories.last().let { it.amountText to it.width })
+        assertEquals(8, st.slices.size)
         assertEquals("(۱۰/۸٪)", st.categories[2].percentText)
         assertEquals(s(list(ref, "list")[2], "percent"), st.categories[2].percentText)
         assertEquals("🍔", st.categories[3].picture)
@@ -141,17 +154,29 @@ class ExpenseIncomeViewModelTest {
         st = vm.state.value
         assertEquals("خوراک", st.drillName)
         assertEquals("سهم تفصیلی‌های خوراک", st.donutTitle)
-        // B27: شمار تازه (WebView «تفصیلی ۵»)
-        assertEquals("۴ حساب تفصیلی", st.donutCount)
+        // B27: شمار تازه (WebView «تفصیلی ۵»)؛ B31: سهم‌های مستقیم «مستقیم (خوراک)» (۳ سند).
+        assertEquals("۲ حساب تفصیلی", st.donutCount)
         assertEquals("سرفصل", st.donutCenter)
         assertEquals("ریز اقلام تفصیلی سرفصل خوراک", st.listTitle)
-        assertEquals(listOf("(۱ سند)", "(۱ سند)", "(۱ سند)", "(۱ سند)"), st.categories.map { it.countText })
-        assertNull(st.categories[1].picture)
-        assertEquals("🍔", st.legend[1].picture)
+        assertEquals(listOf("مستقیم (خوراک)", "نان و لبنیات"), st.categories.map { it.name })
+        assertEquals(listOf("(۳ سند)", "(۱ سند)"), st.categories.map { it.countText })
+        assertNull(st.categories[0].picture)
+        assertEquals("🍔", st.legend[0].picture)
+        vm.backToAll()
+        // B29: «برگشت وجه» −۲۰۰٬۰۰۰ ردیف منفی «لوازم التحریر»؛ درصدها از جمع خالص ۴٬۶۰۰٬۰۰۰ (جمع ۱۰۰٪)، دونات فقط سهم مثبت.
+        vm.drill("لوازم التحریر")
+        st = vm.state.value
+        assertEquals(listOf("مستقیم (لوازم التحریر)" to "۴،۸۰۰،۰۰۰ ریال", "برگشت وجه" to "-۲۰۰،۰۰۰ ریال"), st.categories.map { it.name to it.amountText })
+        assertEquals(listOf("(۱۰۴/۳٪)", "(-۴/۳٪)"), st.categories.map { it.percentText })
+        assertEquals(listOf(100f, 0f), st.categories.map { it.width })
+        assertEquals(1, st.legend.size)
+        assertEquals(1, st.slices.size)
+        vm.backToAll()
+        vm.drill("خوراک")
         vm.drill("سند 11")
         assertEquals("خوراک", vm.state.value.drillName)
         vm.backToAll()
-        assertEquals("۸ سرفصل", vm.state.value.donutCount)
+        assertEquals("۹ سرفصل", vm.state.value.donutCount)
         vm.selectSide(false)
         st = vm.state.value
         assertFalse(st.expenseSide)
