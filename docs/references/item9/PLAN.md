@@ -93,7 +93,11 @@ The item is about 215 KB of minified WebView UI (six full reports + four simple-
 - ✅ **9-4 «گزارش هزینه و درآمد»** (`3a24866` domain, `030c56c` … `8f3c652` UI + the docs commit)**:** domain (`V9` port, layers
   164/166/190, decision 6 fees included), Compose UI dark + light (three tabs incl. «منابع مالی» 164, month sheet, bar bubble, day
   lists, categories drill), WebView bugs B3/B23–B28 fixed in Native only; all 8 reference views match (§11).
-- **9-5 «گزارش مانده و دارایی‌ها» + «گزارش صورتحساب و گردش»** (ledger-based; domain + UI).
+- ✅ **9-5 «گزارش مانده و دارایی‌ها» + «گزارش صورتحساب و گردش»** (`148dd28` domain + UI, `f7eec5d`, `40bf13a`, `b0b7307` visual fixes + the
+  docs commit; both jobs green)**:** ledger-based domain (`tU`/`mS` ports on the locked ledger), Compose UI dark + light (balances
+  cards, account drill, document overlay, period chips; statement selection card, period block, empty state, rows with meta/check
+  chips, opening card, account picker and settings sheets), WebView bugs B7/B32–B35 fixed in Native only, B33 owner-approved; all 6
+  reference views match (§12).
 - **9-6 «اعضای خانواده و پروژه‌ها» + «ترازنامه آزمایشی استاندارد»** (domain + UI).
 Each of 9-3…9-6 may land as two commits (domain, then UI); new references, if a report needs more states, go to this folder first.
 Phase A everywhere: navigation, tabs, period/range pickers, search, «بدون صفر», 2/4 columns are in memory only; PDF/Excel/export
@@ -253,3 +257,25 @@ comparison in the audit («9-4»).
   behaviour stays as `ExpenseIncomeRules.webViewDrill` / `webViewDays` with tests.
 - **Comparison (run 50296930415, `8f3c652`):** first screen ≤ 1.0dp, «منابع مالی» ≤ 1.1dp, «دسته‌بندی‌ها» ≤ 0.9dp (legend amounts
   1.2dp, an 18px reference span), full page ≤ 1.0dp above y≈2300; intended: B25 list, B26, the 240 day headers, the fixed bottom bar.
+
+## 12. Slice 9-5 («گزارش مانده و دارایی‌ها» + «گزارش صورتحساب و گردش», domain + Compose UI) — what was built and found
+**Status: ✅ done** — `148dd28` (domain + UI + tests), `f7eec5d`, `40bf13a`, `b0b7307` (visual fixes) + the docs commit; details, CI runs and the
+visual comparison in the audit («9-5»).
+- **Domain:** `BalancesRules` (`tU` cards `C`, account drill with search/«بدون صفر», document overlay; balances via
+  `LedgerBalanceCalculator`) + `GetBalancesReportUseCase`; `StatementRules` (`mS`: group/account selection, header balance, flows via
+  `LedgerStep` on the locked ledger, opening balance, search/sort, counterparty `Oe`); read-only repository additions; tested against
+  `balances-statement-reference.json` (real WebView via `reference-balances.cjs`, 1405/09/19).
+- **WebView bugs fixed in Native only:** B7 («این هفته» from Saturday), B32 (drill lists show «۰ حساب کل» for accounts without a
+  `parentId` field — banks, cash, persons, equity), B33 (with a period, stock groups show opening + period flows only, e.g. banks this
+  month 88,325,000; Native shows the balance at the end of the period, 170,768,000 — **approved by the owner 2026-12-18 17:31**), B34
+  (statement header «کل هزینه‌ها» 60,188,000 counts the sub-account twice; Native 58,868,000), B35/B5 (expense/income statements built
+  by a separate rule: month expense 24 rows closing 66,718,000 vs Native 15 rows 58,278,000; income 176,370,000 vs 174,570,000). The
+  WebView behaviour stays as `webView*` helpers with tests.
+- **UI:** `BalancesScreen`/`BalancesViewModel`, `StatementScreen`/`StatementViewModel`, `LedgerReportsPalette`; opened from the
+  advanced menu rows «balances»/«statement» and the debug preview; everything in memory, export buttons and document rows only
+  logged. The manual date picker («تنظیم دستی تاریخ»/«انتخاب تاریخ») is not wired yet: a tap only records `ADVANCED_REPORT`.
+  Statement stacks use the fractional `EiStack` (now `internal`) at the CSS heights.
+- **Observed and kept:** an own-account transfer inside one statement group nets to «۰ ریال» (both legs in the group).
+- **Comparison:** see the audit; intended: B34/B35 data, the fixed bottom bars of the 873 viewport.
+- **Open owner question:** whether named positive direct postings (e.g. «مصالح», «دارو پدر») should stay merged into «مستقیم (X)»
+  (B31, current) while negative refunds keep their title (B29).
