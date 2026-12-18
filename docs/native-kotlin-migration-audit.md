@@ -1064,3 +1064,23 @@
 - `5de2c29` (padding کارت بی جبران، مرز بالای بخش برگهٔ روشن) — run 50018154884: هر دو job ✅ سبز؛ مقایسه: همه ≤ ۱٫۰dp جز «میانگین در ۳۰ روز» +۱٫۵dp.
 - `c1e27d2` («میانگین در N روز» هم‌خط پایه) — run 50019542424: «Build debug APK» ✅ سبز (artifact مقایسهٔ بالا)؛ «Accounting and UI regression tests» ✅ سبز.
 - `bed197e` commit مستندات 9-3 (این بخش، HANDOFF و PLAN §4/§10): head نهایی 9-3 — run 50020913986: هر دو job («Build debug APK» و «Accounting and UI regression tests») ✅ سبز. **9-3 کامل.**
+
+### 9-4: «گزارش هزینه و درآمد» (`V9`، لایه‌های 162/164/166/190) — در جریان
+- **خط مبنا:** head نهایی 9-3 = commit مستندات `1501140` (run 50020913986 روی `bed197e`، هر دو job ✅ سبز).
+- **9-4 دامنه ✅ (`3a24866`، run 50041951870: هر دو job ✅ سبز):** مدل‌های `ExpenseIncome*` (`Report`، `Month`، `Totals`، `Day`، `DayRow`، `RowSign`، `Breakdown`، `Category`، `Source`)، `ExpenseIncomeRules` (ماه با طول واقعی تقویم، جمع‌ها با `TransactionSplitter`، ستون‌های ۳ ماهه، روزها و ردیف‌های لایه‌های 166/190، دسته‌ها و تفصیلی‌ها، منابع مالی لایهٔ 164 با `LedgerBalanceCalculator`)، `GetExpenseIncomeReportUseCase` (بی‌نوشتن)، `BankLogoRepository`. مرجع واقعی WebView: `docs/references/item9/reference-pnl.cjs` ⇒ `app/src/test/resources/reports/expense-income-reference.json` (امروز ۱۴۰۵/۰۹/۱۹، دادهٔ ساختگی). آزمون: `ExpenseIncomeRulesTest` (۱۱ آزمون) + `ExpenseIncomeTestData`.
+- **تصمیم‌ها:** ۶ (کارمزد بانکی در هزینه: ۲۵٬۸۲۵٬۰۰۰ مثل گزارش ساده و 9-3)، ۱ (چک لغوشده)، ۲ (رسید برگشت وجه بی‌گروه با دستهٔ سند اصلی)، ۴ (مبلغ غیرعددی ۰ با پرچم)، ۷ (مقدار ≤ ۰ ستون/ردیف سهم ندارد).
+
+#### اصلاح‌های فقط Native 9-4 (WebView دست نخورد)
+
+| # | WebView (چرا اشکال) | Native | آزمون |
+|---|---|---|---|
+| B3 / تصمیم ۴ | یک مبلغ غیرعددی کل هزینهٔ ماه، تراز و متوسط را «۰ ریال / کسری دوره» و ستون‌ها را بی‌ارتفاع می‌کند. | سند ۰ با پرچم؛ جمع‌ها بی‌تغییر. | `b3InvalidAmountCountsZeroWithAFlag` |
+| B23 | خلاصهٔ زبانهٔ «صندوق‌های نقدی» همان اعداد بانک‌ها را نشان می‌دهد (فقط رنگ عوض می‌شود). | خلاصهٔ صندوق‌ها از گردش خود صندوق‌ها. | `sourcesMatchWebViewAndTheCashSummaryIsItsOwn` |
+| B24 | پس از «ماه قبل» متوسط روزانه همان ماه قبلی (آذر) می‌ماند. | متوسط از همان ماه نمایش‌داده‌شده. | `b24DailyAveragesFollowTheMonth` |
+| B25 | سهم دسته‌ها با `Cs` فقط برای مثبت و قلم خام سند مرکب؛ رسید برگشت وجه، سند اصلاحی و کارمزد سند مرکب بیرون می‌مانند (آذر ۲۶٬۷۲۱٬۰۰۰ در برابر جمع ۲۵٬۸۲۵٬۰۰۰، جمع درصدها ۱۰۳٫۵٪). | سهم‌ها از همان قاعدهٔ جمع (`SimpleReportRules.contributions`)، کارمزدها زیر «کارمزد بانکی»، فقط سهم‌های مثبت. | `b25CategoriesFollowTheMonthTotalRule` |
+| B26 / تصمیم ۱ | چک لغوشدهٔ بی‌کارمزد در ردیف روز مبلغ کامل اصل چک را نشان می‌دهد («سند 18» −۳٬۰۰۰٬۰۰۰ در روزی با «جمع روز ۰»). | همیشه مبلغ شمرده‌شده (کارمزد یا ۰). | `b26CanceledChecksShowTheCountedAmount` |
+| B27 | تعداد سند تفصیلی‌ها همان عدد سرفصل والد می‌ماند («تفصیلی ۵»، «(۵ سند)» حتی با یک ردیف). | تعداد تازه برای هر تفصیلی. | `drillsUseTheSameNamesAndFreshCounts` |
+| B28 | رفتن به «حساب‌های بانکی» پس از «صندوق‌های نقدی» کل برنامه را از کار می‌اندازد (React `insertBefore`). | زبانه‌ها بی‌خطا عوض می‌شوند. | `webViewCrashesWhenReturningToBanks` |
+
+- **بعد (9-4 رابط):** صفحهٔ Compose تیره/روشن با سه زبانه و «منابع مالی»، ورود از منوی «پیشرفته» (`openAdvancedReport`)، ViewModel + آزمون عکس، مقایسه با مرجع‌های موبایل `docs/references/item9`، سپس مستندات و CI سبز؛ بعد 9-5 و 9-6.
+
