@@ -218,6 +218,7 @@ enum class Lucide(vararg val paths: String) {
     CircleMinus("M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0", "M8 12h8"),
     CirclePlus("M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0", "M8 12h8", "M12 8v8"),
     ArrowUpRight("M7 7h10v10", "M7 17 17 7"),
+    ArrowDownLeft("M17 7 7 17", "M17 17H7V7"),
     ChartNoAxesColumn("M5 21v-6", "M12 21V3", "M19 21V9"),
     ListIcon("M3 5h.01", "M3 12h.01", "M3 19h.01", "M8 5h13", "M8 12h13", "M8 19h13"),
     HeartPulse("M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5", "M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"),

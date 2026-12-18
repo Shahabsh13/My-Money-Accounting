@@ -73,6 +73,8 @@ import com.maymoney.app.ui.feature.recurring.RecurringViewModel
 import com.maymoney.app.ui.feature.loans.LoansScreen
 import com.maymoney.app.ui.feature.loans.LoansViewModel
 import com.maymoney.app.domain.model.ReportsMode
+import com.maymoney.app.ui.feature.reports.ExpenseIncomeScreen
+import com.maymoney.app.ui.feature.reports.ExpenseIncomeViewModel
 import com.maymoney.app.ui.feature.reports.FinancialSummaryScreen
 import com.maymoney.app.ui.feature.reports.FinancialSummaryViewModel
 import com.maymoney.app.ui.feature.reports.ReportsScreen
@@ -162,6 +164,16 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     storedValues = container.storedValueRepository,
                     today = PersianToday::current,
                     localToday = PersianToday::currentLocal,
+                )
+            }
+            // بند ۹-۴: «گزارش هزینه و درآمد» (فقط-خواندنی؛ زبانه، ماه، طرف، تفکیک و بانک/صندوق فقط در حافظه).
+            initializer {
+                ExpenseIncomeViewModel(
+                    getReport = container.getExpenseIncomeReport,
+                    storedValues = container.storedValueRepository,
+                    today = PersianToday::current,
+                    localToday = PersianToday::currentLocal,
+                    bankLogos = container.bankLogoRepository,
                 )
             }
             // مرحلهٔ ۵i: «مدیریت چک‌ها» (فقط-خواندنی؛ زبانه/فیلتر/جست‌وجو فقط در حافظه).
@@ -274,6 +286,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val moreViewModel = provider[MoreViewModel::class.java]
         val reportsViewModel = provider[ReportsViewModel::class.java]
         val financialSummaryViewModel = provider[FinancialSummaryViewModel::class.java]
+        val expenseIncomeViewModel = provider[ExpenseIncomeViewModel::class.java]
         val chequesViewModel = provider[ChequesViewModel::class.java]
         val loansViewModel = provider[LoansViewModel::class.java]
         val budgetsViewModel = provider[BudgetsViewModel::class.java]
@@ -594,6 +607,40 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onSave = { profileViewModel.save() },
                     onDismissToast = profileViewModel::dismissToast,
                 )
+            } else if (screen == SCREEN_REPORTS && openAdvanced.advancedReport == "pnl") {
+                // بند ۹-۴: «گزارش هزینه و درآمد» از منوی پیشرفته؛ «‹» و Back به منو، Back اول برگهٔ ماه یا حباب ستون را می‌بندد.
+                val pnlState by expenseIncomeViewModel.state.collectAsState()
+                BackHandler { reportsViewModel.closeAdvancedReport() }
+                BackHandler(enabled = pnlState.bubble != null) { expenseIncomeViewModel.dismissBubble() }
+                BackHandler(enabled = pnlState.monthSheet != null) { expenseIncomeViewModel.closeMonthSheet() }
+                ExpenseIncomeScreen(
+                    state = pnlState,
+                    onBack = reportsViewModel::closeAdvancedReport,
+                    onTab = expenseIncomeViewModel::selectTab,
+                    onPreviousMonth = expenseIncomeViewModel::previousMonth,
+                    onNextMonth = expenseIncomeViewModel::nextMonth,
+                    onCurrentMonth = expenseIncomeViewModel::currentMonth,
+                    onOpenMonthSheet = expenseIncomeViewModel::openMonthSheet,
+                    onCloseMonthSheet = expenseIncomeViewModel::closeMonthSheet,
+                    onSheetYear = expenseIncomeViewModel::sheetYear,
+                    onSelectMonth = expenseIncomeViewModel::selectMonth,
+                    onBar = expenseIncomeViewModel::toggleBar,
+                    onDismissBubble = expenseIncomeViewModel::dismissBubble,
+                    onDay = expenseIncomeViewModel::toggleDay,
+                    onDocument = expenseIncomeViewModel::tapDocument,
+                    onSide = expenseIncomeViewModel::selectSide,
+                    onDrill = expenseIncomeViewModel::drill,
+                    onBackToAll = expenseIncomeViewModel::backToAll,
+                    onSources = expenseIncomeViewModel::selectSources,
+                    onAction = { action ->
+                        when (action) {
+                            HomeAction.TabTransactions -> openTransactions()
+                            HomeAction.TabMore -> openMore()
+                            else -> Unit
+                        }
+                    },
+                    onHome = openHome,
+                )
             } else if (screen == SCREEN_REPORTS && openAdvanced.advancedReport == "summary") {
                 // بند ۹-۳: «خلاصه گزارش مالی» از منوی پیشرفته؛ «‹» و Back به منو، Back اول برگه/انتخابگر باز را می‌بندد.
                 val summaryState by financialSummaryViewModel.state.collectAsState()
@@ -657,12 +704,15 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onSide = reportsViewModel::selectSide,
                     onChartMode = reportsViewModel::selectChartMode,
                     onBreakdown = reportsViewModel::selectBreakdown,
-                    // بند ۹-۲/۹-۳: حالت فقط در حافظه؛ «خلاصه گزارش مالی» باز می‌شود، بقیهٔ ردیف‌های منو تا 9-4…9-6 و لمس سند تا فاز C وصل نیستند.
+                    // بند ۹-۲…۹-۴: حالت فقط در حافظه؛ «خلاصه گزارش مالی» و «گزارش هزینه و درآمد» باز می‌شوند، بقیهٔ ردیف‌های منو تا 9-5/9-6 و لمس سند تا فاز C وصل نیستند.
                     onAdvanced = { reportsViewModel.selectMode(ReportsMode.ADVANCED) },
                     onSimple = { reportsViewModel.selectMode(ReportsMode.SIMPLE) },
                     onAdvancedEntry = { id ->
                         reportsViewModel.openAdvancedReport(id)
-                        if (reportsViewModel.state.value.advancedReport == "summary") financialSummaryViewModel.open()
+                        when (reportsViewModel.state.value.advancedReport) {
+                            "summary" -> financialSummaryViewModel.open()
+                            "pnl" -> expenseIncomeViewModel.open()
+                        }
                     },
                     onCategory = reportsViewModel::openDrill,
                     onDay = reportsViewModel::selectDay,

@@ -140,8 +140,9 @@ class ReportsViewModel(
     }
 
     /**
-     * ردیف منوی پیشرفته: «خلاصه گزارش مالی» (`summary`، بند 9-3) صفحهٔ خودش را باز می‌کند ([ReportsUiState.advancedReport]؛
-     * پیش‌نمایش `FinancialSummaryViewModel` را نشان می‌دهد)؛ گزارش‌های دیگر در 9-4 تا 9-6 ساخته می‌شوند و اکنون فقط ثبت می‌شوند.
+     * ردیف منوی پیشرفته: «خلاصه گزارش مالی» (`summary`، بند 9-3) و «گزارش هزینه و درآمد» (`pnl`، بند 9-4) صفحهٔ خودشان را باز
+     * می‌کنند ([ReportsUiState.advancedReport]؛ پیش‌نمایش `FinancialSummaryViewModel`/`ExpenseIncomeViewModel` را نشان می‌دهد)؛
+     * گزارش‌های دیگر در 9-5 و 9-6 ساخته می‌شوند و اکنون فقط ثبت می‌شوند.
      */
     fun openAdvancedReport(id: String) {
         if (id !in OPEN_REPORTS) {
@@ -354,8 +355,8 @@ class ReportsViewModel(
     }
 
     companion object {
-        /** گزارش‌های پیشرفته‌ای که صفحهٔ Native دارند (9-3: «خلاصه گزارش مالی»). */
-        val OPEN_REPORTS = setOf("summary")
+        /** گزارش‌های پیشرفته‌ای که صفحهٔ Native دارند (9-3: «خلاصه گزارش مالی»، 9-4: «گزارش هزینه و درآمد»). */
+        val OPEN_REPORTS = setOf("summary", "pnl")
 
         private val lucideNames = Regex("^(Landmark|Banknote|Wallet|TrendingUp|TrendingDown|User|Users|Gem|HandCoins|Scale)$", RegexOption.IGNORE_CASE)
         private val cashName = Regex("صندوق|تنخواه|کیف پول")
