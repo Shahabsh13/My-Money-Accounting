@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -292,7 +293,9 @@ private fun ChartRow(row: FamilyChartRowUi, p: FamilyPalette) {
             WebText(row.name, 10f, p.ChartName, p.w(FontWeight.Normal), lineHeight = 15f, modifier = Modifier.align(Alignment.CenterStart))
             Row(Modifier.align(Alignment.TopEnd)) {
                 WebText(row.digits, 9f, p.ChartName, FontWeight.Bold, lineHeight = 13.5f)
-                WebText(" ریال", 9f, p.ChartUnit, FontWeight.Bold, lineHeight = 13.5f)
+                // عکس مرجع: «ریال» ~۴٫۳ پایین‌تر از عدد می‌نشیند (جوهر ۳۹۲…۴۰۱ در برابر ۳۸۷…۳۹۴؛ `strong` ۱۹ بلند). به احتمال زیاد از
+                // `.hfr-chart-label span { overflow: hidden }` که به span عدد درون `strong` هم می‌رسد و خط پایه‌اش را لبهٔ پایین می‌کند.
+                WebText(" ریال", 9f, p.ChartUnit, FontWeight.Bold, lineHeight = 13.5f, modifier = Modifier.offset(y = 4.33.dp))
             }
         }
         Spacer(Modifier.height(5.dp))
