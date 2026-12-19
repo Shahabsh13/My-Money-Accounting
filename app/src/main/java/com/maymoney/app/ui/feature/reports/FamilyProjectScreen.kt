@@ -229,6 +229,16 @@ private fun Overview(state: FamilyProjectUiState, p: FamilyPalette) {
     }
 }
 
+/** عدد منفی fa-IR («‎−N»): مرورگر در متن راست‌به‌چپ علامت را سمت راست عدد می‌نشاند («N−»). */
+private fun visual(digits: String): Pair<String, Boolean> =
+    if (digits.startsWith("\u200e−")) "${digits.removePrefix("\u200e−")}−" to true else digits to false
+
+@Composable
+private fun Digits(digits: String, size: Float, color: Color, line: Float, modifier: Modifier = Modifier) {
+    val (text, ltr) = visual(digits)
+    WebText(text, size, color, FontWeight.Bold, lineHeight = line, ltr = ltr, modifier = modifier)
+}
+
 private fun FamilyPalette.tone(tone: String): Color = when (tone) { "income" -> Income; "expense" -> Expense; "net" -> Net; else -> Docs }
 
 @Composable
@@ -240,7 +250,7 @@ private fun KpiRow(kpis: List<FamilyKpiUi>, height: Dp, p: FamilyPalette) {
                 Spacer(Modifier.height(5.dp))
                 // `strong` ۱۲px با عدد font-mono ۹px کم‌رنگ (لایهٔ ارقام) و «ریال» به رنگ KPI.
                 Row(Modifier.height(16.2.dp), verticalAlignment = Alignment.Bottom) {
-                    WebText(k.digits, 9f, p.Small, FontWeight.Bold, lineHeight = 12.15f, modifier = Modifier.padding(bottom = 1.dp))
+                    Digits(k.digits, 9f, p.Small, 12.15f, Modifier.padding(bottom = 1.dp))
                     if (k.unit.isNotEmpty()) WebText(" ${k.unit}", 12f, p.tone(k.tone), FontWeight.Bold, lineHeight = 16.2f)
                 }
             }
@@ -365,7 +375,7 @@ private fun Detail(detail: FamilyDetailUi, p: FamilyPalette) {
                     WebText(k.label, 8f, p.Small, lineHeight = 12f)
                     Spacer(Modifier.height(if (k.negative) 6.dp else 4.dp))
                     Row {
-                        WebText(k.digits, 9f, digits, FontWeight.Bold, lineHeight = 13.5f)
+                        Digits(k.digits, 9f, digits, 13.5f)
                         WebText(" ${k.unit}", 9f, p.tone(k.tone), FontWeight.Bold, lineHeight = 13.5f)
                     }
                 }

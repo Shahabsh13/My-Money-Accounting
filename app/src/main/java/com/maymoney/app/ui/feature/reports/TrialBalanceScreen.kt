@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,6 +29,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -119,7 +121,8 @@ fun TrialBalanceScreen(state: TrialBalanceUiState, modifier: Modifier = Modifier
                     }
                 }
             }
-            Fab(p, Modifier.align(Alignment.BottomStart).padding(start = 18.75.dp, bottom = 90.dp), actions.onOpenPeriodSheet)
+            // `fixed bottom-24 left-5`: لبهٔ فیزیکی چپ، مستقل از RTL.
+            Fab(p, Modifier.align(AbsoluteAlignment.BottomLeft).absolutePadding(left = 18.75.dp, bottom = 90.dp), actions.onOpenPeriodSheet)
             HomeBottomNav(modifier = Modifier.align(Alignment.BottomCenter), onAction = actions.onAction, activeIndex = 2, onHome = actions.onHome)
             if (state.periodSheet) PeriodSheet(state, p, actions)
             state.group?.let { GroupModal(it, state.fourColumns, p, actions) }
@@ -189,7 +192,7 @@ internal class TrialPalette private constructor(private val light: Boolean) {
     val ChipActiveBorder = c(0xFF00BCFF, 0xFF4F829D)
     val SheetScrim = c(0x73020817, 0x990F172A)
     val ModalScrim = c(0xFF0C0A09, 0xFFEEF3F6)
-    val Shadow = Color(0x59000000)
+    val Shadow = c(0x40000000, 0x26000000)
 
     companion object {
         private val DARK = TrialPalette(false)
@@ -363,11 +366,16 @@ private fun textWidth(text: String, size: Float, weight: FontWeight, mono: Boole
 private fun headers(four: Boolean) = (if (four) listOf("گردش بدهکار", "گردش بستانکار") else emptyList()) + listOf("مانده بدهکار", "مانده بستانکار")
 
 @Composable
-private fun numberContent(four: Boolean, rows: List<List<TrialCellUi>>, footer: List<TrialCellUi>): List<Float> = headers(four).mapIndexed { i, h ->
-    // th: px-4 (۴ ستونه) یا px-5 (مانده در ۲ ستونه)؛ td: px-4.
-    val head = textWidth(h, 10f, FontWeight.Bold) + if (!four) 37.5f else 30f
-    val cells = (rows + listOf(footer)).mapNotNull { it.getOrNull(i) }.maxOfOrNull { textWidth(it.text, 11.25f, if (it.positive) FontWeight.SemiBold else FontWeight.Normal, mono = true) + 30f } ?: 0f
-    max(head, cells)
+private fun numberContent(four: Boolean, rows: List<List<TrialCellUi>>, footer: List<TrialCellUi>): List<Float> {
+    val n = headers(four).size
+    return headers(four).mapIndexed { i, h ->
+        // th: px-4 (۴ ستونه) یا px-5 (مانده در ۲ ستونه)؛ td: px-4؛ `border-l` ۱ (ستون آخر `border-l-0`، نیمی از خط جمع‌شده) —
+        // پهنای ستون‌های ۴ ستونهٔ مرجع ۱۰۴٫۸/۱۰۴٫۸/۱۰۵٫۹/۱۰۵٫۴ = عدد بلندتر + ۳۰ + ۱ (آخری ۰٫۵).
+        val border = if (i < n - 1) 1f else 0.5f
+        val head = textWidth(h, 10f, FontWeight.Bold) + (if (!four) 37.5f else 30f) + border
+        val cells = (rows + listOf(footer)).mapNotNull { it.getOrNull(i) }.maxOfOrNull { textWidth(it.text, 11.25f, if (it.positive) FontWeight.SemiBold else FontWeight.Normal) + 30f + border } ?: 0f
+        max(head, cells)
+    }
 }
 
 @Composable
@@ -440,7 +448,7 @@ private fun TableRow(
             Modifier.weight(1f).fillMaxHeight().clipToBounds()
                 .drawWithContent {
                     drawContent()
-                    val w = 14.dp.toPx()
+                    val w = 10.dp.toPx()
                     drawRect(Brush.horizontalGradient(listOf(Color.Transparent, p.Shadow), startX = size.width - w, endX = size.width), topLeft = Offset(size.width - w, 0f), size = Size(w, size.height))
                 }
                 .horizontalScroll(scroll).padding(top = topLine),
@@ -555,7 +563,7 @@ private fun lineFirstContent(line: TrialLineUi): Float = when (line.kind) {
 private fun GroupModal(group: TrialGroupUi, four: Boolean, p: TrialPalette, actions: TrialBalanceActions) {
     val scroll = rememberScrollState()
     Box(Modifier.fillMaxSize().background(p.ModalScrim).tap {}) {
-        Column(Modifier.fillMaxSize().box(p.ModalBg, p.Line, 22.5.dp)) {
+        Column(Modifier.fillMaxSize().background(p.ModalBg)) {
             Row(
                 Modifier.fillMaxWidth().height(53.5.dp).background(p.ModalBar).line(p.Line, top = false).padding(start = 11.25.dp, end = 11.25.dp, bottom = 1.dp),
                 horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
@@ -572,7 +580,8 @@ private fun GroupModal(group: TrialGroupUi, four: Boolean, p: TrialPalette, acti
                 }
             }
             SearchBar(group.search, group.noZero, p, 45.8.dp, actions.onGroupSearch, actions.onGroupNoZero, 7.5.dp, 7.5.dp, 29.8.dp, modal = true)
-            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(end = 2.dp)) {
+            // جدول ۳۹۱ از لبهٔ چپ (۲ کنار راست، جای نوار اسکرول عمودی وب).
+            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(start = 2.dp)) {
                 val firstContent = max(textWidth("سرفصل / حساب", 10f, FontWeight.Bold) + 30f, group.lines.maxOfOrNull { lineFirstContent(it) } ?: 0f)
                 val rowCells = group.lines.filter { it.cells.isNotEmpty() }.map { it.cells }
                 val cols = columns(maxWidth.value, firstContent, numberContent(four, rowCells, emptyList()), 0.58f)
@@ -589,7 +598,8 @@ private fun GroupModal(group: TrialGroupUi, four: Boolean, p: TrialPalette, acti
                 horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
             ) {
                 WebText(group.footTitle, 11f, p.Text300, p.w(FontWeight.Bold), lineHeight = 16.5f)
-                Row(horizontalArrangement = Arrangement.spacedBy(11.25.dp)) {
+                // مرجع: دو بخش بی فاصله کنار هم (`gap-3` در عمل ۰).
+                Row {
                     group.footParts.forEach { WebText(it, 11f, p.Text200, p.w(FontWeight.Bold), lineHeight = 16.5f) }
                 }
             }
