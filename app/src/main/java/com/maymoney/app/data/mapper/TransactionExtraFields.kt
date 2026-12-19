@@ -36,6 +36,18 @@ object TransactionExtraFields {
         )
     }
 
+    /** `t.loanId != null || t.installmentId != null` (ترازنامه آزمایشی `tq`، بند 9-6؛ `isLoanTransaction` به حساب نمی‌آید). */
+    fun hasLoanOrInstallmentId(t: Transaction): Boolean {
+        val raw = t.extraJson ?: return false
+        if (!raw.contains("\"loanId\"") && !raw.contains("\"installmentId\"")) return false
+        val obj = try {
+            json.parseToJsonElement(raw) as? JsonObject
+        } catch (error: Exception) {
+            null
+        } ?: return false
+        return present(obj["loanId"]) || present(obj["installmentId"])
+    }
+
     /** `value != null` در JS. */
     private fun present(value: JsonElement?): Boolean = value != null && value != JsonNull
 

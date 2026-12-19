@@ -1147,5 +1147,5 @@
 - `f7eec5d` (اصلاح‌های تصویری اول) — run 50312972468: هر دو job ✅ سبز.
 - `40bf13a` (ستون مبلغ ۳۹٫۴، عنوان دو سطری، جداکننده‌ها، نشان بی فاصله) — run 50314731044: هر دو job ✅ سبز.
 - `b0b7307` (نوار پایین مانده‌ها: border-t + py-3، برچسب ۱۳٫۵ + سطر ۲۲٫۵) — run 50316298319: «Build debug APK» ✅ سبز (artifact مقایسهٔ نهایی بالا)، «Accounting and UI regression tests» ✅ سبز (هر دو job سبز؛ هیچ شکست گذرا یا تکرار push در 9-5 نبود).
-- commit مستندات 9-5 (این بخش، HANDOFF، PLAN §4/§12؛ یادداشت تأیید B33 در KDoc `BalancesRules`): head نهایی 9-5 — run آن در آغاز 9-6 در ممیزی ثبت می‌شود (هر دو job سبز پیش از اعلام کامل بودن بررسی شد؛ گزارش تحویل).
+- `a441c34` commit مستندات 9-5 (این بخش، HANDOFF، PLAN §4/§12؛ یادداشت تأیید B33 در KDoc `BalancesRules`): head نهایی 9-5 — run 50318218451: هر دو job («Build debug APK» و «Accounting and UI regression tests») ✅ سبز. **9-5 کامل.**
 - **`tests/native-financial-reminders.test.cjs` (گزارش «محلی شکست می‌خورد»):** در CI اجرا می‌شود (job «Accounting and UI regression tests» همهٔ `tests/*.test.cjs` جز `layout-stability` را موازی می‌گیرد) و روی `177c026` (پیش از 9-5) و همهٔ runهای 9-5 سبز است. شکست محلی فقط از نبود وابستگی بود (`Cannot find module 'jsdom'` در clone بی `node_modules`)؛ پس از `npm ci` همان فایل محلی ۲/۲ سبز است. هیچ تغییری در WebView یا آزمون‌ها لازم نبود.

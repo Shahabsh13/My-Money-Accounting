@@ -41,6 +41,12 @@ const periodSheet = async (page) => {
   await wait(900);
 };
 
+/** Element by CSS selector, clicked like a user tap. */
+const press = (selector) => async (page) => {
+  await page.locator(selector).last().click();
+  await wait(900);
+};
+
 const BODY = 'document.body';
 const job = (seed, open, steps = [], extra = {}) => ({ seed, open, steps, target: BODY, stepMs: 1200, ...extra });
 
@@ -73,5 +79,10 @@ module.exports = {
     'reports-family': job(advanced(), report('اعضای خانواده و پروژه‌ها'), [tap('اعضای خانواده')]),
     'reports-trial': job(advanced(), report('ترازنامه آزمایشی استاندارد')),
     'reports-trial-4col': job(advanced(), report('ترازنامه آزمایشی استاندارد'), [tap('۴ ستونه')]),
+    // ── 9-6 extra states: 109 «جزئیات «X»», trial group modal (one parent expanded) and the period FAB sheet ──
+    'reports-projects-detail': job(advanced(), report('اعضای خانواده و پروژه‌ها'), [tap('بازسازی')], { full: true }),
+    'reports-family-detail': job(advanced(), report('اعضای خانواده و پروژه‌ها'), [tap('اعضای خانواده'), tap('سارا')], { full: true }),
+    'reports-trial-group': job(advanced(), report('ترازنامه آزمایشی استاندارد'), [tap('هزینه‌ها'), tap('خوراک')]),
+    'reports-trial-period': job(advanced(), report('ترازنامه آزمایشی استاندارد'), [press('button[title="انتخاب بازه زمانی گزارش"]')]),
   }),
 };

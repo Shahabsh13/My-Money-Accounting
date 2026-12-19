@@ -44,11 +44,19 @@ class ReportsAdvancedViewModelTest {
         assertFalse(vm.state.value.advanced)
         vm.selectMode(ReportsMode.ADVANCED)
         assertTrue(vm.state.value.advanced)
-        // ردیف منو: «خلاصه گزارش مالی» (9-3) و «گزارش هزینه و درآمد» (9-4) صفحه دارند (در حافظه، بی نوشتن)؛ گزارش‌های 9-5/9-6 فقط ثبت می‌شوند.
-        // بند 9-5: «balances» و «statement» صفحه دارند؛ ردیف‌های 9-6 («family»، «trialBalance») هنوز فقط ثبت می‌شوند.
-        vm.openAdvancedReport("family")
+        // ردیف منو: هر شش گزارش پیشرفته (9-3 … 9-6) صفحهٔ خودشان را دارند (در حافظه، بی نوشتن)؛ ردیف وصل‌نشده‌ای نمانده، پس شناسهٔ
+        // ناشناخته مسیر «فقط ثبت» را نگه می‌دارد.
+        vm.openAdvancedReport("unknown-report")
         assertEquals(listOf(ReportsUnwiredAction.ADVANCED_REPORT), vm.unwired)
         assertNull(vm.state.value.advancedReport)
+        assertEquals(vm.state.value.menu.map { it.id }.toSet(), ReportsViewModel.OPEN_REPORTS)
+        vm.openAdvancedReport("family")
+        assertEquals("family", vm.state.value.advancedReport)
+        vm.closeAdvancedReport()
+        vm.openAdvancedReport("trialBalance")
+        assertEquals("trialBalance", vm.state.value.advancedReport)
+        vm.closeAdvancedReport()
+        assertEquals(listOf(ReportsUnwiredAction.ADVANCED_REPORT), vm.unwired)
         vm.openAdvancedReport("balances")
         assertEquals("balances", vm.state.value.advancedReport)
         vm.closeAdvancedReport()

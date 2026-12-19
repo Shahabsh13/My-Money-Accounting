@@ -76,7 +76,12 @@ import com.maymoney.app.domain.model.ReportsMode
 import com.maymoney.app.ui.feature.reports.BalancesScreen
 import com.maymoney.app.ui.feature.reports.BalancesViewModel
 import com.maymoney.app.ui.feature.reports.ExpenseIncomeScreen
+import com.maymoney.app.ui.feature.reports.FamilyProjectScreen
+import com.maymoney.app.ui.feature.reports.FamilyProjectViewModel
 import com.maymoney.app.ui.feature.reports.StatementScreen
+import com.maymoney.app.ui.feature.reports.TrialBalanceActions
+import com.maymoney.app.ui.feature.reports.TrialBalanceScreen
+import com.maymoney.app.ui.feature.reports.TrialBalanceViewModel
 import com.maymoney.app.ui.feature.reports.StatementViewModel
 import com.maymoney.app.ui.feature.reports.ExpenseIncomeViewModel
 import com.maymoney.app.ui.feature.reports.FinancialSummaryScreen
@@ -196,6 +201,22 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     today = PersianToday::current,
                 )
             }
+            // بند ۹-۶: «اعضای خانواده و پروژه‌ها» و «ترازنامه آزمایشی» (فقط-خواندنی؛ زبانه، بازه، ستون‌ها و فیلترها فقط در حافظه).
+            initializer {
+                FamilyProjectViewModel(
+                    getReport = container.getFamilyProjectReport,
+                    storedValues = container.storedValueRepository,
+                    localToday = PersianToday::currentLocal,
+                )
+            }
+            initializer {
+                TrialBalanceViewModel(
+                    getReport = container.getBalancesReport,
+                    storedValues = container.storedValueRepository,
+                    today = PersianToday::current,
+                    localToday = PersianToday::currentLocal,
+                )
+            }
             // مرحلهٔ ۵i: «مدیریت چک‌ها» (فقط-خواندنی؛ زبانه/فیلتر/جست‌وجو فقط در حافظه).
             initializer {
                 ChequesViewModel(
@@ -309,6 +330,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val expenseIncomeViewModel = provider[ExpenseIncomeViewModel::class.java]
         val balancesViewModel = provider[BalancesViewModel::class.java]
         val statementViewModel = provider[StatementViewModel::class.java]
+        val familyProjectViewModel = provider[FamilyProjectViewModel::class.java]
+        val trialBalanceViewModel = provider[TrialBalanceViewModel::class.java]
         val chequesViewModel = provider[ChequesViewModel::class.java]
         val loansViewModel = provider[LoansViewModel::class.java]
         val budgetsViewModel = provider[BudgetsViewModel::class.java]
@@ -721,6 +744,52 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     },
                     onHome = openHome,
                 )
+            } else if (screen == SCREEN_REPORTS && openAdvanced.advancedReport == "family") {
+                // بند ۹-۶: پنجرهٔ تمام‌صفحهٔ 109 (بی نوار پایین)؛ Back یا «×» به منو.
+                val famState by familyProjectViewModel.state.collectAsState()
+                BackHandler { reportsViewModel.closeAdvancedReport() }
+                FamilyProjectScreen(
+                    state = famState,
+                    onClose = reportsViewModel::closeAdvancedReport,
+                    onTab = familyProjectViewModel::selectTab,
+                    onSelect = familyProjectViewModel::select,
+                )
+            } else if (screen == SCREEN_REPORTS && openAdvanced.advancedReport == "trialBalance") {
+                // بند ۹-۶: «ترازنامه آزمایشی»؛ Back اول ریز صورتحساب، پنجرهٔ سرفصل یا برگهٔ بازه را می‌بندد، بعد به منو.
+                val trialState by trialBalanceViewModel.state.collectAsState()
+                BackHandler { reportsViewModel.closeAdvancedReport() }
+                BackHandler(enabled = trialState.periodSheet) { trialBalanceViewModel.closePeriodSheet() }
+                BackHandler(enabled = trialState.group != null) { trialBalanceViewModel.closeGroup() }
+                BackHandler(enabled = trialState.statement != null) { trialBalanceViewModel.closeStatement() }
+                TrialBalanceScreen(
+                    state = trialState,
+                    actions = TrialBalanceActions(
+                        onBack = reportsViewModel::closeAdvancedReport,
+                        onColumns = trialBalanceViewModel::setFourColumns,
+                        onExport = trialBalanceViewModel::export,
+                        onSearch = trialBalanceViewModel::setSearch,
+                        onNoZero = trialBalanceViewModel::toggleNoZero,
+                        onOpenPeriodSheet = trialBalanceViewModel::openPeriodSheet,
+                        onClosePeriodSheet = trialBalanceViewModel::closePeriodSheet,
+                        onPeriod = trialBalanceViewModel::selectPeriod,
+                        onGroup = trialBalanceViewModel::openGroup,
+                        onCloseGroup = trialBalanceViewModel::closeGroup,
+                        onGroupSearch = trialBalanceViewModel::setGroupSearch,
+                        onGroupNoZero = trialBalanceViewModel::toggleGroupNoZero,
+                        onToggleRow = trialBalanceViewModel::toggleRow,
+                        onStatement = trialBalanceViewModel::openStatement,
+                        onCloseStatement = trialBalanceViewModel::closeStatement,
+                        onDocument = trialBalanceViewModel::tapDocument,
+                        onAction = { action ->
+                            when (action) {
+                                HomeAction.TabTransactions -> openTransactions()
+                                HomeAction.TabMore -> openMore()
+                                else -> Unit
+                            }
+                        },
+                        onHome = openHome,
+                    ),
+                )
             } else if (screen == SCREEN_REPORTS && openAdvanced.advancedReport == "summary") {
                 // بند ۹-۳: «خلاصه گزارش مالی» از منوی پیشرفته؛ «‹» و Back به منو، Back اول برگه/انتخابگر باز را می‌بندد.
                 val summaryState by financialSummaryViewModel.state.collectAsState()
@@ -784,7 +853,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onSide = reportsViewModel::selectSide,
                     onChartMode = reportsViewModel::selectChartMode,
                     onBreakdown = reportsViewModel::selectBreakdown,
-                    // بند ۹-۲…۹-۴: حالت فقط در حافظه؛ «خلاصه گزارش مالی» و «گزارش هزینه و درآمد» باز می‌شوند، بقیهٔ ردیف‌های منو تا 9-5/9-6 و لمس سند تا فاز C وصل نیستند.
+                    // بند ۹-۲…۹-۶: حالت فقط در حافظه؛ هر شش ردیف منوی پیشرفته صفحهٔ خودشان را باز می‌کنند؛ لمس سند تا فاز C وصل نیست.
                     onAdvanced = { reportsViewModel.selectMode(ReportsMode.ADVANCED) },
                     onSimple = { reportsViewModel.selectMode(ReportsMode.SIMPLE) },
                     onAdvancedEntry = { id ->
@@ -794,6 +863,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                             "pnl" -> expenseIncomeViewModel.open()
                             "balances" -> balancesViewModel.open()
                             "statement" -> statementViewModel.open()
+                            "family" -> familyProjectViewModel.open()
+                            "trialBalance" -> trialBalanceViewModel.open()
                         }
                     },
                     onCategory = reportsViewModel::openDrill,

@@ -104,6 +104,7 @@ import com.maymoney.app.domain.usecase.more.GetMorePageUseCase
 import com.maymoney.app.domain.usecase.reports.GetSimpleReportUseCase
 import com.maymoney.app.domain.usecase.reports.GetReportDrillDownUseCase
 import com.maymoney.app.domain.usecase.reports.advanced.GetBalancesReportUseCase
+import com.maymoney.app.domain.usecase.reports.advanced.GetFamilyProjectReportUseCase
 import com.maymoney.app.domain.usecase.reports.advanced.GetExpenseIncomeReportUseCase
 import com.maymoney.app.domain.usecase.reports.advanced.GetFinancialSummaryUseCase
 import com.maymoney.app.domain.usecase.reports.advanced.GetReportsModeUseCase
@@ -247,6 +248,11 @@ class AppContainer(context: Context) {
     /** بند 9-5: «گزارش مانده و دارایی‌ها» و «صورتحساب و گردش» فقط-خواندنی (دفترکل قفل‌شده؛ وام‌ها و اقساط برای بدهی‌ها/سرمایه). */
     val getBalancesReport: GetBalancesReportUseCase by lazy {
         GetBalancesReportUseCase(reportsAdvancedRepository, ledgerAccounts, loanRepository, installmentRepository, bankLogos, AccountExtraFields::text)
+    }
+
+    /** بند 9-6: «اعضای خانواده و پروژه‌ها» فقط-خواندنی (لایهٔ 109؛ مبالغ با قاعدهٔ همهٔ گزارش‌ها، تصمیم ۴). «ترازنامه آزمایشی» همان [getBalancesReport]. */
+    val getFamilyProjectReport: GetFamilyProjectReportUseCase by lazy {
+        GetFamilyProjectReportUseCase(reportsAdvancedRepository, ledgerAccounts, projectFamilyPageRepository)
     }
 
     /** لوگوهای رسمی بانک (نشان حساب ردیف‌های «ریز سرفصل»، 139؛ بند ۹-۲). */
