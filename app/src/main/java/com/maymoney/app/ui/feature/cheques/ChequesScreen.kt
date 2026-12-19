@@ -56,8 +56,11 @@ import com.maymoney.app.domain.model.ChequeCard
 import com.maymoney.app.domain.model.ChequeStatusFilter
 import com.maymoney.app.domain.model.ChequeStatusKey
 import com.maymoney.app.domain.model.ChequeTypeFilter
+import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.home.WebText
 import com.maymoney.app.ui.theme.Vazirmatn
 
@@ -82,6 +85,8 @@ fun ChequesScreen(
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
+        // هم‌ترازی A-1 (تصمیم مالک ۲۰۲۶-۱۲-۱۳، تقسیم تأییدشدهٔ ۲۰۲۶-۱۲-۱۹): advanceهای خطی Blink و جعبهٔ سطر CSS.
+        LocalWebTextMetrics provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(p.Page)) {
             Column(
@@ -124,9 +129,10 @@ private fun WrapText(
     modifier: Modifier = Modifier,
     align: TextAlign = TextAlign.Start,
 ) {
+    val metrics = LocalWebTextMetrics.current
     Text(
         text = text,
-        modifier = modifier,
+        modifier = modifier.webLineBox(sizePx, lineHeight, metrics),
         style = TextStyle(
             fontFamily = Vazirmatn,
             fontWeight = weight,
@@ -136,6 +142,7 @@ private fun WrapText(
             textAlign = align,
             textDirection = TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+            textMotion = if (metrics) WebMetrics.Motion else null,
         ),
     )
 }
@@ -238,7 +245,10 @@ private fun StatusChips(state: ChequesUiState, p: ChequesPalette, onStatus: (Che
 @Composable
 private fun SearchField(query: String, p: ChequesPalette, onQuery: (String) -> Unit) {
     val shape = RoundedCornerShape(11.25.dp)
-    val style = TextStyle(fontFamily = Vazirmatn, fontSize = 12.sp, lineHeight = 16.sp, color = p.InputText, textDirection = TextDirection.Rtl)
+    val style = TextStyle(
+        fontFamily = Vazirmatn, fontSize = 12.sp, lineHeight = 16.sp, color = p.InputText, textDirection = TextDirection.Rtl,
+        textMotion = if (LocalWebTextMetrics.current) WebMetrics.Motion else null,
+    )
     Box(
         modifier = Modifier.fillMaxWidth().height(33.dp).clip(shape).background(p.InputBg).border(1.dp, p.InputBorder, shape),
         contentAlignment = Alignment.CenterStart,
