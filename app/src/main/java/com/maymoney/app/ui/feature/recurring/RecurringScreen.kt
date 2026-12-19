@@ -64,8 +64,11 @@ import com.maymoney.app.domain.model.RecurringFilter
 import com.maymoney.app.domain.model.RecurringKind
 import com.maymoney.app.domain.model.ShortcutRow
 import com.maymoney.app.domain.model.ShortcutRowKind
+import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
@@ -89,6 +92,8 @@ fun RecurringScreen(
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
+        // هم‌ترازی A-1 (تصمیم مالک ۲۰۲۶-۱۲-۱۳، تقسیم تأییدشدهٔ ۲۰۲۶-۱۲-۱۹): advanceهای خطی Blink و جعبهٔ سطر CSS.
+        LocalWebTextMetrics provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(p.Page)) {
             Column(
@@ -167,7 +172,7 @@ private fun T(
 ) {
     Text(
         text = text,
-        modifier = modifier,
+        modifier = modifier.webLineBox(size, lineHeight, LocalWebTextMetrics.current),
         maxLines = maxLines,
         softWrap = maxLines > 1,
         overflow = overflow,
@@ -184,6 +189,8 @@ private fun style(size: Float, color: Color, weight: FontWeight, lineHeight: Flo
     fontFeatureSettings = if (mono) "tnum" else null,
     textDirection = TextDirection.Rtl,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    // این صفحه همیشه LocalWebTextMetrics را روشن می‌دهد (A-1)؛ advanceهای خطی مثل Blink.
+    textMotion = WebText.Motion,
 )
 
 @Composable
@@ -284,6 +291,7 @@ private fun RecurringBody(
                     append(" آماده ثبت یا سررسید شده‌اند.")
                 },
                 maxLines = 2,
+                modifier = Modifier.webLineBox(11.25f, 15f),
                 style = style(11.25f, p.BannerText, FontWeight.Normal, 15f, false),
             )
         }

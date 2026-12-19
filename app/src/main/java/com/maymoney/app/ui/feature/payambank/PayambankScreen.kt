@@ -59,6 +59,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maymoney.app.domain.model.BankSmsCard
 import com.maymoney.app.domain.model.BankSmsFilter
+import com.maymoney.app.ui.components.LocalWebTextMetrics
+import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.feature.home.WebText
@@ -84,6 +87,8 @@ fun PayambankScreen(
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
+        // هم‌ترازی A-1 (تصمیم مالک ۲۰۲۶-۱۲-۱۳، تقسیم تأییدشدهٔ ۲۰۲۶-۱۲-۱۹): advanceهای خطی Blink و جعبهٔ سطر CSS.
+        LocalWebTextMetrics provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(p.Page)) {
             Column(
@@ -202,12 +207,13 @@ private fun androidx.compose.foundation.layout.RowScope.Tab(
         Spacer(Modifier.width(5.625.dp))
         Text(
             text = lines,
-            modifier = Modifier.widthIn(max = textWidth).clearAndSetSemantics { text = AnnotatedString(label) },
+            modifier = Modifier.widthIn(max = textWidth).webLineBox(11.25f, 15f).clearAndSetSemantics { text = AnnotatedString(label) },
             maxLines = 2,
             style = TextStyle(
                 fontFamily = Vazirmatn, fontWeight = FontWeight.Bold, fontSize = 11.25.sp, lineHeight = 15.sp, color = fg,
                 textAlign = TextAlign.Center, textDirection = TextDirection.Rtl,
                 lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+                textMotion = WebMetrics.Motion,
             ),
         )
         if (badge != null) {
@@ -267,7 +273,10 @@ private fun Tools(
 @Composable
 private fun SearchField(query: String, p: PayambankPalette, onQuery: (String) -> Unit) {
     val shape = RoundedCornerShape(15.dp)
-    val style = TextStyle(fontFamily = Vazirmatn, fontSize = 12.sp, lineHeight = 16.sp, color = p.InputText, textDirection = TextDirection.Rtl)
+    val style = TextStyle(
+        fontFamily = Vazirmatn, fontSize = 12.sp, lineHeight = 16.sp, color = p.InputText, textDirection = TextDirection.Rtl,
+        textMotion = WebMetrics.Motion,
+    )
     Box(
         modifier = Modifier.fillMaxWidth().height(33.dp).clip(shape).background(p.InputBg).border(1.dp, p.InputBorder, shape),
         contentAlignment = Alignment.CenterStart,
@@ -413,6 +422,8 @@ private fun numberStyle(size: Float, lineHeight: Float, color: Color, weight: Fo
     fontFamily = Vazirmatn, fontWeight = weight, fontSize = size.sp, lineHeight = lineHeight.sp, color = color,
     textDirection = TextDirection.Rtl,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    // A-1: advanceهای خطی Blink (عرض متن خام پیامک هم با همین سنجیده می‌شود، مثل اسکریپت 240).
+    textMotion = WebMetrics.Motion,
 )
 
 /**
@@ -486,7 +497,7 @@ private fun EmptyBox(p: PayambankPalette, onUnwired: (PayambankUnwiredAction) ->
             text = "می‌توانید پیامک بانکی خود را در تب «پردازش و تست پیامک» وارد کنید یا از دکمه زیر برای درج پیامک‌های تستی استفاده نمایید.",
             style = TextStyle(
                 fontFamily = Vazirmatn, fontSize = 11.25.sp, lineHeight = 18.28.sp, color = p.EmptyBody, textAlign = TextAlign.Center,
-                textDirection = TextDirection.Rtl,
+                textDirection = TextDirection.Rtl, textMotion = WebMetrics.Motion,
                 lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             ),
         )
