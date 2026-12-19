@@ -24,8 +24,11 @@ data class TrialBalanceUiState(
     val statement: TrialStatementUi? = null,
 )
 
-/** خانهٔ عددی: [strong] مانده (`stone-100 semibold`) یا گردش (`stone-300 medium`) وقتی > ۰؛ صفر `stone-600 normal`. */
-data class TrialCellUi(val text: String, val positive: Boolean, val strong: Boolean)
+/**
+ * خانهٔ عددی: [strong] مانده (`stone-100 semibold`) یا گردش (`stone-300 medium`) وقتی > ۰؛ صفر `stone-600 normal`.
+ * [invalid]: خانهٔ ماندهٔ ردیفی که سند با مبلغ نامعتبر دارد (قاعدهٔ ثابت مالک: ⚠ کهربایی پیش از مبلغ با «مبلغ نامعتبر»).
+ */
+data class TrialCellUi(val text: String, val positive: Boolean, val strong: Boolean, val invalid: Boolean = false)
 
 /**
  * سطر جدول: [kind] `group` (سرفصل جدول اصلی)، `row` (ردیف پنجره)، `child` (زیرحساب باز)، `childEmpty` و `end` («پایان زیرحساب‌های X»).

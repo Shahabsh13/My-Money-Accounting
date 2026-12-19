@@ -139,7 +139,12 @@ class TrialBalanceViewModel(
         }
 
         private fun cells(r: TrialBalanceRow, four: Boolean): List<TrialCellUi> {
-            val balances = listOf(TrialCellUi(num(r.debitBalance), r.debitBalance > 0, true), TrialCellUi(num(r.creditBalance), r.creditBalance > 0, true))
+            // مبلغ نامعتبر: ⚠ پیش از ماندهٔ ردیف (بستانکار اگر فقط آن مثبت است، وگرنه بدهکار).
+            val onCredit = r.invalidAmount && r.creditBalance > 0 && r.debitBalance <= 0
+            val balances = listOf(
+                TrialCellUi(num(r.debitBalance), r.debitBalance > 0, true, r.invalidAmount && !onCredit),
+                TrialCellUi(num(r.creditBalance), r.creditBalance > 0, true, onCredit),
+            )
             return if (four) listOf(TrialCellUi(num(r.totalDebits), r.totalDebits > 0, false), TrialCellUi(num(r.totalCredits), r.totalCredits > 0, false)) + balances else balances
         }
 

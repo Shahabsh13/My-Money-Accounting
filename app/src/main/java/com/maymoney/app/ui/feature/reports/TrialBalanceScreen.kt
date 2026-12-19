@@ -373,7 +373,10 @@ private fun numberContent(four: Boolean, rows: List<List<TrialCellUi>>, footer: 
         // پهنای ستون‌های ۴ ستونهٔ مرجع ۱۰۴٫۸/۱۰۴٫۸/۱۰۵٫۹/۱۰۵٫۴ = عدد بلندتر + ۳۰ + ۱ (آخری ۰٫۵).
         val border = if (i < n - 1) 1f else 0.5f
         val head = textWidth(h, 10f, FontWeight.Bold) + (if (!four) 37.5f else 30f) + border
-        val cells = (rows + listOf(footer)).mapNotNull { it.getOrNull(i) }.maxOfOrNull { textWidth(it.text, 11.25f, if (it.positive) FontWeight.SemiBold else FontWeight.Normal) + 30f + border } ?: 0f
+        val warn = textWidth("⚠", 11.25f, FontWeight.Black)
+        val cells = (rows + listOf(footer)).mapNotNull { it.getOrNull(i) }.maxOfOrNull {
+            textWidth(it.text, 11.25f, if (it.positive) FontWeight.SemiBold else FontWeight.Normal) + (if (it.invalid) warn else 0f) + 30f + border
+        } ?: 0f
         max(head, cells)
     }
 }
@@ -483,7 +486,12 @@ private fun NumberCells(cells: List<TrialCellUi>, cols: Columns, p: TrialPalette
             else -> FontWeight.Medium
         }
         OverflowCell(cols.numbers[i].dp, Modifier.then(if (i < cols.numbers.lastIndex) Modifier.leftLine(p.Line.copy(alpha = 0.6f)) else Modifier)) {
-            WebText(cell.text, 11.25f, color, weight, lineHeight = 18f, letterSpacingPx = MONO_TRACKING)
+            if (cell.invalid) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    WebText("⚠", 11.25f, p.Amber, FontWeight.Black, lineHeight = 15f, modifier = Modifier.semantics { contentDescription = INVALID_AMOUNT_LABEL })
+                    WebText(cell.text, 11.25f, color, weight, lineHeight = 18f, letterSpacingPx = MONO_TRACKING)
+                }
+            } else WebText(cell.text, 11.25f, color, weight, lineHeight = 18f, letterSpacingPx = MONO_TRACKING)
         }
     }
 }
@@ -552,7 +560,9 @@ private fun PeriodSheet(state: TrialBalanceUiState, p: TrialPalette, actions: Tr
 
 @Composable
 private fun lineFirstContent(line: TrialLineUi): Float = when (line.kind) {
-    "child" -> 15f + 15f + 12f + 6f + textWidth(line.name, 11.25f, FontWeight.Medium) + 6f + 37.2f + (line.code?.let { 6f + textWidth("($it)", 8.5f, FontWeight.Normal) } ?: 0f) + 15f
+    // شبکهٔ `auto minmax(0,1fr) auto auto` با gap ۷٫۵ (همیشه سه فاصله) و padding-inline ۱۱٫۲۵/۷٫۵ (060-reports-and-motion.css) + px-4 خانه.
+    "child" -> 15f + 11.25f + 12f + 7.5f + textWidth(line.name, 11.25f, FontWeight.Medium) + 7.5f + 37.2f + 7.5f +
+        (line.code?.let { textWidth("($it)", 8.5f, FontWeight.Normal) } ?: 0f) + 7.5f + 15f
     "row" -> 15f + (if (line.expandable) 17.8f else 13.1f) + 7.5f + textWidth(line.name, 11.25f, FontWeight.Bold) +
         (line.code?.let { 7.5f + textWidth("($it)", 9f, FontWeight.Normal) } ?: 0f) + (line.count?.let { 7.5f + 19.2f } ?: 0f) +
         (if (line.expandable && line.accountId != null) 15f + 19.5f + 7.5f else 0f) + 15f
@@ -627,12 +637,18 @@ private fun GroupLine(line: TrialLineUi, cols: Columns, scroll: ScrollState, p: 
             cols, 37.5.dp, p.Child, p.ChildSticky, scroll, p, bottomLine = p.RowLine, rightBar = p.Sky.copy(alpha = 0.8f),
             modifier = Modifier.tap { line.accountId?.let(actions.onStatement) }.testTag("trial-child-${line.id}"),
             sticky = {
-                Row(Modifier.padding(start = 30.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                // وب (060-reports-and-motion.css): div خانهٔ زیرحساب شبکهٔ `auto minmax(0,1fr) auto auto` است با gap ستونی ۷٫۵ و
+                // padding-inline ۱۱٫۲۵ (راست) / ۷٫۵ (چپ)؛ نام ستون 1fr را پر می‌کند (راست‌چین) و «تفصیلی» پس از آن در ستون خودش؛
+                // ستون چهارم (کد) خالی هم فاصله‌اش می‌ماند. راست: ۲ (نیمهٔ border-r-4 جمع‌شده) + ۱۵ + ۱۱٫۲۵؛ چپ: ۰٫۵ + ۱۵ + ۷٫۵.
+                Row(Modifier.fillMaxWidth().padding(start = 28.25.dp, end = 23.dp), verticalAlignment = Alignment.CenterVertically) {
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { LucideIcon(Lucide.CornerDownLeft, 12.dp, p.Sky.copy(alpha = 0.8f)) }
-                    WebText(line.name, 11.25f, p.Text200, FontWeight.Medium, lineHeight = 15.1875f)
+                    Spacer(Modifier.width(7.5.dp))
+                    Box(Modifier.weight(1f)) { WebText(line.name, 11.25f, p.Text200, FontWeight.Medium, lineHeight = 15.1875f) }
+                    Spacer(Modifier.width(7.5.dp))
                     Box(Modifier.height(17.8.dp).box(p.SkyBadgeBg, p.SkyBadgeBorder, 3.75.dp).padding(horizontal = 6.625.dp), contentAlignment = Alignment.Center) {
                         WebText("تفصیلی", 8f, p.Sky300, lineHeight = 12f)
                     }
+                    Spacer(Modifier.width(7.5.dp))
                     line.code?.let { WebText("($it)", 8.5f, p.Muted500, lineHeight = 12.75f) }
                 }
             },

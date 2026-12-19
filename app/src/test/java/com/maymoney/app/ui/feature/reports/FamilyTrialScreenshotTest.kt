@@ -7,6 +7,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -191,5 +192,23 @@ class FamilyTrialScreenshotTest {
         compose.onNodeWithText("ریز صورتحساب ملت").assertExists()
         compose.onNodeWithText("(عطف به سند #۱۴)").assertExists()
         capture("reports-trial-statement-dark")
+    }
+
+    /** قاعدهٔ ثابت مالک (تصمیم ۷): سند ۱۰۹ (`amount: "abc"`، صندوق ← خوراک) — ⚠ کهربایی پیش از ماندهٔ «هزینه‌ها»، «صندوق‌ها» و «خوراک»، با «مبلغ نامعتبر». */
+    @Test
+    fun trialInvalidAmountBadge() {
+        val setup = FamilyTrialUiTestData.setup(transactions = com.maymoney.app.reports.AdvancedReportsTestData.transactionsWithInvalid)
+        val vm = setup.trial
+        val expense = vm.state.value.rows.first { it.name == "هزینه‌ها" }
+        assertTrue(expense.cells.single { it.invalid }.strong)
+        showTrial(vm)
+        // «هزینه‌ها» و «صندوق‌ها» (سند ۱۰۹ از صندوق به خوراک)
+        assertEquals(2, compose.onAllNodesWithContentDescription(INVALID_AMOUNT_LABEL).fetchSemanticsNodes().size)
+        vm.openGroup(expense.id)
+        vm.toggleRow(vm.state.value.group!!.lines.first { it.name == "خوراک" }.id)
+        compose.waitForIdle()
+        assertTrue(compose.onAllNodesWithContentDescription(INVALID_AMOUNT_LABEL).fetchSemanticsNodes().size >= 3)
+        capture("reports-trial-invalid-dark")
+        assertEquals(0, setup.stored.writes)
     }
 }

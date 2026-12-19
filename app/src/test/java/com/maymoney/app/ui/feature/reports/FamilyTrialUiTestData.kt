@@ -49,11 +49,15 @@ object FamilyTrialUiTestData {
         override suspend fun getDocumentFamilyMembers(): List<String> = emptyList()
     }
 
-    fun setup(theme: String? = null, names: Names = Names(FamilyTrialTestData.projects, FamilyTrialTestData.familyMembers)): Setup {
+    fun setup(
+        theme: String? = null,
+        names: Names = Names(FamilyTrialTestData.projects, FamilyTrialTestData.familyMembers),
+        transactions: List<com.maymoney.app.domain.model.Transaction> = AdvancedReportsTestData.transactions,
+    ): Setup {
         val values = mutableMapOf<String, String>()
         if (theme != null) values["hesabno:theme"] = theme
         val stored = ReportsTestData.Stored(values)
-        val advanced = ReportsAdvancedUiTestData.Advanced(AdvancedReportsTestData.transactions, values)
+        val advanced = ReportsAdvancedUiTestData.Advanced(transactions, values)
         val accounts = LedgerAccountsSource(ReportsTestData.Accounts(AdvancedReportsTestData.accounts))
         val balances = GetBalancesReportUseCase(
             advanced, accounts, Loans(BalancesStatementTestData.loans), Installments(BalancesStatementTestData.installments), ReportsAdvancedUiTestData.logos,

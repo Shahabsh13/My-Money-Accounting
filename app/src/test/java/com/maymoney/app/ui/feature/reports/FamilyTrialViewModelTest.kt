@@ -188,6 +188,26 @@ class FamilyTrialViewModelTest {
         assertEquals(0, setup.stored.writes)
     }
 
+    /** قاعدهٔ ثابت مالک: سند ۱۰۹ (`amount: "abc"`، صندوق ← خوراک) ⚠ را فقط پیش از ماندهٔ «هزینه‌ها»/«صندوق‌ها» و «خوراک» می‌گذارد؛ جمع‌ها بی‌تغییر. */
+    @Test
+    fun trialInvalidAmountMarksTheBalanceCell() {
+        val clean = FamilyTrialUiTestData.setup().trial.state.value
+        val setup = FamilyTrialUiTestData.setup(transactions = com.maymoney.app.reports.AdvancedReportsTestData.transactionsWithInvalid)
+        val vm = setup.trial
+        val rows = vm.state.value.rows
+        val expense = rows.first { it.name == "هزینه‌ها" }
+        assertTrue(expense.invalidAmount)
+        assertEquals(listOf(true, false), expense.cells.map { it.invalid })
+        assertEquals(listOf("هزینه‌ها", "صندوق‌ها"), rows.filter { l -> l.cells.any { it.invalid } }.map { it.name })
+        assertTrue(clean.rows.none { l -> l.cells.any { it.invalid } })
+        assertEquals(clean.footer.map { it.text }, vm.state.value.footer.map { it.text })
+        vm.openGroup(expense.id)
+        val food = vm.state.value.group!!.lines.first { it.name == "خوراک" }
+        assertTrue(food.cells.any { it.invalid && it.strong })
+        assertTrue(vm.state.value.group!!.lines.filter { it.kind == "row" && it.name != "خوراک" }.none { l -> l.cells.any { it.invalid } })
+        assertEquals(0, setup.stored.writes)
+    }
+
     private object AdvancedIds {
         fun account(name: String): String = com.maymoney.app.reports.AdvancedReportsTestData.accounts.first { it.name == name }.id!!.text
     }
