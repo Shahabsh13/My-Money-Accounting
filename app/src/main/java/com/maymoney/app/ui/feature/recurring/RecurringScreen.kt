@@ -409,9 +409,12 @@ private fun RuleCard(ui: RecurringCardUi, p: RecurringPalette, onUnwired: (Recur
             }
             Spacer(Modifier.width(7.5.dp))
             Column(horizontalAlignment = Alignment.End) {
-                Spacer(Modifier.height(4.dp))
+                // A-1 (مرجع موبایل): سطر مبلغ با علامت «−»/«+» در WebView جعبهٔ سطر ۲۲٫۵ دارد (مبلغ وسط آن، +۴؛ «ماهانه» +۲۴٫۴ از بالا)،
+                // ولی با «⇄» انتقال فقط ۱۵ (مبلغ +۰، دوره +۱۶٫۹). همان دو هندسه؛ پیش‌تر هر دو با +۴ و +۲۰٫۹ رسم می‌شد.
+                val signed = ui.amountText.firstOrNull()?.let { it == '−' || it == '+' || it == '-' } == true
+                if (signed) Spacer(Modifier.height(4.dp))
                 T(ui.amountText, 11.25f, k.amount, FontWeight.Black, lineHeight = 15f, mono = true)
-                Spacer(Modifier.height(1.875.dp))
+                Spacer(Modifier.height(if (signed) 5.375.dp else 1.875.dp))
                 T(c.frequencyText, 10f, p.Muted, lineHeight = 15f, mono = true)
             }
         }
@@ -551,7 +554,9 @@ private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, onUnwired: (R
     // چیدمان flex ردیف `P9`: ستون متن (`grow min-w-0`) و کلید (`w-10`، ۳۷٫۵px) هر دو کوچک‌شدنی‌اند؛ وقتی متن جا نمی‌شود کلید
     // به نسبت پهنا تا کف محتوایش (۲۴٫۵px) جمع می‌شود (در مرجع، ردیف‌های با زیرنویس بلند)، وگرنه ۳۷٫۵px می‌ماند.
     Layout(
-        modifier = Modifier.fillMaxWidth().alpha(if (row.enabled) 1f else 0.5f).box(p.Box, p.Border, 15.dp).padding(12.25.dp),
+        modifier = Modifier.fillMaxWidth().alpha(if (row.enabled) 1f else 0.5f).box(p.Box, p.Border, 15.dp)
+            // A-1: CSS ۱۱٫۲۵ + حاشیه = ۱۲٫۲۵؛ پایین ۱۲ تا ارتفاع ردیف به px (۳x) ۲۰۲ = ۶۷٫۳۳ شود (WebView ۶۷٫۳۷۵)، نه ۲۰۳.
+            .padding(start = 12.25.dp, end = 12.25.dp, top = 12.25.dp, bottom = 12.dp),
         content = {
             LucideIcon(Lucide.GripVertical, 18.dp, p.Grip)
             Box(Modifier.size(33.75.dp).box(k.boxBg, k.boxBorder, 11.25.dp), contentAlignment = Alignment.Center) {
@@ -589,7 +594,9 @@ private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, onUnwired: (R
                     ),
                 )
             }
-            Column(verticalArrangement = Arrangement.spacedBy(1.875.dp)) {
+            // A-1: ستون پیکان‌ها در WebView ۴۲٫۸۷۵ (۲۰٫۵ + ۱٫۸۷۵ + ۲۰٫۵) است؛ با گردکردن جداگانهٔ هر جزء به px (۳x) ۴۳٫۳۳ می‌شد و
+            // هر ردیف ~۰٫۶dp بلندتر (رانش تجمعی). ارتفاع کل ستون یک‌بار گرد می‌شود.
+            Column(Modifier.height(42.875.dp), verticalArrangement = Arrangement.SpaceBetween) {
                 ArrowButton(Lucide.ArrowUp, row.canMoveUp, p) { onUnwired(RecurringUnwiredAction.MOVE_UP) }
                 ArrowButton(Lucide.ArrowDown, row.canMoveDown, p) { onUnwired(RecurringUnwiredAction.MOVE_DOWN) }
             }

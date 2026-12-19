@@ -142,7 +142,8 @@ private val OvalShape = GenericShape { size, _ -> addOval(Rect(0f, 0f, size.widt
 @Composable
 private fun Header(state: PayambankUiState, p: PayambankPalette, onBack: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().box(p.HeaderBg, p.Border, 22.5.dp).padding(15.dp).height(35.dp),
+        // A-1: حاشیهٔ Compose داخل جعبه رسم می‌شود و حاشیهٔ CSS بیرون padding؛ padding = CSS + ۱dp (سربرگ ۶۷ مثل WebView).
+        modifier = Modifier.fillMaxWidth().box(p.HeaderBg, p.Border, 22.5.dp).padding(16.dp).height(35.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(35.dp).box(p.BackBg, null, 15.dp).tap(onBack), contentAlignment = Alignment.Center) {
@@ -170,7 +171,7 @@ private fun Header(state: PayambankUiState, p: PayambankPalette, onBack: () -> U
 @Composable
 private fun Tabs(state: PayambankUiState, p: PayambankPalette, onUnwired: (PayambankUnwiredAction) -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().box(p.HeaderBg, p.Border, 15.dp).padding(5.625.dp),
+        modifier = Modifier.fillMaxWidth().box(p.HeaderBg, p.Border, 15.dp).padding(6.625.dp), // A-1: CSS ۵٫۶۲۵ + حاشیه
         horizontalArrangement = Arrangement.spacedBy(7.5.dp),
     ) {
         val pending = state.pendingText.isNotEmpty()
@@ -304,10 +305,11 @@ private fun SmsCard(card: BankSmsCard, currency: String, p: PayambankPalette, on
     val tone = if (card.neutral) p.Neutral else if (card.isIncome) p.Income else p.Expense
     Column(
         modifier = Modifier.fillMaxWidth().alpha(if (card.registered) 0.8f else 1f)
-            .box(p.HeaderBg, p.Border, 22.5.dp).padding(15.dp),
+            .box(p.HeaderBg, p.Border, 22.5.dp).padding(16.dp), // A-1: CSS ۱۵ + حاشیه
     ) {
         // سربرگ کارت (flex-wrap): ردیف اول بانک و دکمه‌های نوع، ردیف دوم مبلغ و مانده.
-        Column(Modifier.fillMaxWidth().bottomLine(p.Border).padding(bottom = 11.25.dp)) {
+        // A-1: `border-b` (۱px) بیرون `pb-3` است؛ خط داخل جعبه رسم می‌شود، پس ۱۱٫۲۵ + ۱.
+        Column(Modifier.fillMaxWidth().bottomLine(p.Border).padding(bottom = 12.25.dp)) {
             Row(Modifier.fillMaxWidth().height(41.25.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     Modifier.size(33.75.dp).box(tone.iconBg, tone.iconBorder, 15.dp),
@@ -317,7 +319,8 @@ private fun SmsCard(card: BankSmsCard, currency: String, p: PayambankPalette, on
                 Column(Modifier.weight(1f)) {
                     WebText(card.bankName, 13.125f, p.Bank, FontWeight.Black, lineHeight = 18.75f)
                     Box(Modifier.height(22.5.dp).padding(top = 3.9.dp)) {
-                        WebText(card.receivedLabel, 10f, p.Received, lineHeight = 15f)
+                        // ساعت/روز/سال در WebView `font-mono` است؛ tnum فقط روی رقم‌ها اثر دارد.
+                        WebText(card.receivedLabel, 10f, p.Received, lineHeight = 15f, mono = true)
                     }
                 }
                 TypeToggle(card, p, onUnwired)
@@ -328,13 +331,14 @@ private fun SmsCard(card: BankSmsCard, currency: String, p: PayambankPalette, on
                     text = card.amountText,
                     modifier = Modifier.alignByBaseline(),
                     maxLines = 1,
-                    style = numberStyle(15f, 22.5f, tone.amount, FontWeight.Black).copy(letterSpacing = (-0.375).sp),
+                    // `font-mono tracking-tight` = وزیرمتن + tnum (A-1؛ بی tnum مبلغ حدود ۲۰dp باریک‌تر بود).
+                    style = numberStyle(15f, 22.5f, tone.amount, FontWeight.Black).copy(letterSpacing = (-0.375).sp, fontFeatureSettings = "tnum"),
                 )
                 Spacer(Modifier.width(3.75.dp))
                 Text(currency, Modifier.alignByBaseline(), maxLines = 1, style = numberStyle(10f, 15f, p.Muted, FontWeight.Normal))
                 val balance = card.balanceText
                 if (balance != null) {
-                    Text(balance, Modifier.alignByBaseline(), maxLines = 1, style = numberStyle(10f, 15f, p.Muted, FontWeight.Normal))
+                    Text(balance, Modifier.alignByBaseline(), maxLines = 1, style = numberStyle(10f, 15f, p.Muted, FontWeight.Normal).copy(fontFeatureSettings = "tnum"))
                 }
             }
         }
@@ -485,7 +489,7 @@ private fun RawText(text: String, p: PayambankPalette) {
 @Composable
 private fun EmptyBox(p: PayambankPalette, onUnwired: (PayambankUnwiredAction) -> Unit) {
     Column(
-        modifier = Modifier.fillMaxWidth().box(p.HeaderBg, p.Border, 22.5.dp).padding(30.dp),
+        modifier = Modifier.fillMaxWidth().box(p.HeaderBg, p.Border, 22.5.dp).padding(31.dp), // A-1: CSS ۳۰ + حاشیه
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(11.25.dp),
     ) {
