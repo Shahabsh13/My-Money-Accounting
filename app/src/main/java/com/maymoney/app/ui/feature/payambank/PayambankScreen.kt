@@ -40,6 +40,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -57,6 +58,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.Constraints
+import kotlin.math.roundToInt
 import com.maymoney.app.domain.model.BankSmsCard
 import com.maymoney.app.domain.model.BankSmsFilter
 import com.maymoney.app.ui.components.LocalWebTextMetrics
@@ -107,9 +110,14 @@ fun PayambankScreen(
                 if (view != null) {
                     Spacer(Modifier.height(15.dp))
                     if (view.cards.isEmpty()) EmptyBox(p, onUnwired)
-                    view.cards.forEachIndexed { index, card ->
-                        if (index > 0) Spacer(Modifier.height(11.25.dp))
-                        SmsCard(card, state.currencyLabel, p, onUnwired)
+                    // A-1: کارت‌ها با جای کسری (`space-y-3`)؛ گرد کردن px هر جزء کارت را ~۱dp بلندتر می‌کرد (رانش تجمعی).
+                    if (view.cards.isNotEmpty()) {
+                        BoxWithConstraints(Modifier.fillMaxWidth()) {
+                            val raw = rememberRawFits(view.cards, maxWidth - 32.dp, p)
+                            FracStack(11.25.dp, heights = view.cards.map { cardHeight(raw.getValue(it.rawText)) }) {
+                                view.cards.forEach { card -> SmsCard(card, raw.getValue(card.rawText), state.currencyLabel, p, onUnwired) }
+                            }
+                        }
                     }
                 }
             }
@@ -301,15 +309,20 @@ private fun SearchField(query: String, p: PayambankPalette, onQuery: (String) ->
 }
 
 @Composable
-private fun SmsCard(card: BankSmsCard, currency: String, p: PayambankPalette, onUnwired: (PayambankUnwiredAction) -> Unit) {
+private fun SmsCard(card: BankSmsCard, raw: RawFit, currency: String, p: PayambankPalette, onUnwired: (PayambankUnwiredAction) -> Unit) {
     val tone = if (card.neutral) p.Neutral else if (card.isIncome) p.Income else p.Expense
-    Column(
+    // A-1: padding = CSS ۱۵ + حاشیه؛ سه بخش (سربرگ، متن خام، پایین) با جای کسری و ارتفاع CSS هر بخش.
+    FracStack(
+        11.25.dp,
         modifier = Modifier.fillMaxWidth().alpha(if (card.registered) 0.8f else 1f)
-            .box(p.HeaderBg, p.Border, 22.5.dp).padding(16.dp), // A-1: CSS ۱۵ + حاشیه
+            .box(p.HeaderBg, p.Border, 22.5.dp).padding(horizontal = 16.dp),
+        top = 16.dp,
+        bottom = 16.dp,
+        heights = listOf(HEAD_HEIGHT, raw.cssHeight, FOOT_HEIGHT),
     ) {
         // سربرگ کارت (flex-wrap): ردیف اول بانک و دکمه‌های نوع، ردیف دوم مبلغ و مانده.
-        // A-1: `border-b` (۱px) بیرون `pb-3` است؛ خط داخل جعبه رسم می‌شود، پس ۱۱٫۲۵ + ۱.
-        Column(Modifier.fillMaxWidth().bottomLine(p.Border).padding(bottom = 12.25.dp)) {
+        // `border-b` (۱px) بیرون `pb-3` است؛ خط داخل جعبه رسم می‌شود، پس ۱۱٫۲۵ + ۱ (کل ۸۷٫۲۵).
+        Column(Modifier.fillMaxWidth().height(HEAD_HEIGHT).bottomLine(p.Border).padding(bottom = 12.25.dp)) {
             Row(Modifier.fillMaxWidth().height(41.25.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     Modifier.size(33.75.dp).box(tone.iconBg, tone.iconBorder, 15.dp),
@@ -342,9 +355,7 @@ private fun SmsCard(card: BankSmsCard, currency: String, p: PayambankPalette, on
                 }
             }
         }
-        Spacer(Modifier.height(11.25.dp))
-        RawText(card.rawText, p)
-        Spacer(Modifier.height(11.25.dp))
+        RawText(card.rawText, raw, p)
         Row(
             modifier = Modifier.fillMaxWidth().topLine(p.Border).padding(top = 4.75.dp).height(30.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -430,58 +441,112 @@ private fun numberStyle(size: Float, lineHeight: Float, color: Color, weight: Fo
     textMotion = WebMetrics.Motion,
 )
 
+/** ارتفاع CSS سربرگ کارت (۴۱٫۲۵ + ۱۱٫۲۵ + ۲۲٫۵ + ۱۱٫۲۵ + حاشیهٔ ۱) و پایین کارت (حاشیه ۱ + ۳٫۷۵ + ۳۰). */
+private val HEAD_HEIGHT = 87.25.dp
+private val FOOT_HEIGHT = 34.75.dp
+
+private fun cardHeight(raw: RawFit): Dp = 16.dp + HEAD_HEIGHT + 11.25.dp + raw.cssHeight + 11.25.dp + FOOT_HEIGHT + 16.dp
+
 /**
- * متن خام پیامک: کادر به اندازهٔ متن (حداکثر عرض کارت). مثل اسکریپت 240 (`font-mono` = وزیرمتن + tnum، با رقم)، اگر متن یک‌خطی جا نشود
- * در یک خط با قلم کوچک‌شده (`11.25 × جا / عرض × 0.97`، سپس گام ۰٫۵ تا کف ۷px) و بریده نمایش داده می‌شود؛ وگرنه همان
- * `whitespace-pre-wrap` با خط‌های اصلی.
+ * اندازهٔ متن خام یک پیامک مثل اسکریپت 240: [size] قلم، [fits] یعنی بی‌کوچک‌سازی با `whitespace-pre-wrap`، [lines] شمار سطرها و
+ * [cssHeight] ارتفاع CSS کل بلوک (کادر با padding و حاشیه + فاصلهٔ خط پایه‌ای که WebView زیر کادر کوچک‌شده می‌گذارد).
+ */
+private class RawFit(val size: Float, val fits: Boolean, val lines: Int) {
+    val cssHeight: Dp get() = (24.5f + lines * size * 1.625f + if (fits) 0f else 8.5f).dp
+}
+
+/**
+ * مثل اسکریپت 240 (`font-mono` = وزیرمتن + tnum، با رقم)، اگر متن یک‌خطی در [boxMax] جا نشود در یک خط با قلم کوچک‌شده
+ * (`11.25 × جا / عرض × 0.97`، سپس گام ۰٫۵ تا کف ۷px) نمایش داده می‌شود؛ وگرنه همان `whitespace-pre-wrap` با خط‌های اصلی.
  */
 @Composable
-private fun RawText(text: String, p: PayambankPalette) {
+private fun rememberRawFits(cards: List<BankSmsCard>, boxMax: Dp, p: PayambankPalette): Map<String, RawFit> {
     val measurer = rememberTextMeasurer()
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val density = LocalDensity.current
-        val boxMax = maxWidth
+    val density = LocalDensity.current
+    return remember(cards, boxMax, density) {
         val maxPx = with(density) { boxMax.toPx() }
         val padPx = with(density) { 22.5.dp.toPx() }
-        val oneLine = text.replace(Regex("\\s+"), " ").trim()
-        // اندازه‌گیری با همان قلم `font-mono` که اسکریپت 240 با آن عرض را می‌سنجد (وزیرمتن + tnum).
-        fun width(size: Float): Float = measurer.measure(
-            oneLine,
-            rawStyle(size, p.RawText),
-            softWrap = false,
-            maxLines = 1,
-        ).size.width.toFloat()
-        val base = 11.25f
-        val hasDigit = text.any { it in '0'..'9' || it in '۰'..'۹' || it in '٠'..'٩' }
-        val natural = width(base)
-        var size = base
-        val fits = !hasDigit || natural + padPx <= maxPx + 0.5f * density.density
-        if (!fits) {
-            size = maxOf(7f, base * maxPx / (natural + padPx) * 0.97f)
-            var attempts = 0
-            while (attempts < 10 && size > 7f && width(size) + padPx > maxPx + 0.5f * density.density) {
-                size = maxOf(7f, size - 0.5f)
-                attempts++
+        cards.map { it.rawText }.distinct().associateWith { text ->
+            val oneLine = text.replace(Regex("\\s+"), " ").trim()
+            fun width(size: Float): Float = measurer.measure(
+                oneLine, rawStyle(size, p.RawText), softWrap = false, maxLines = 1, density = density,
+            ).size.width.toFloat()
+            val base = 11.25f
+            val hasDigit = text.any { it in '0'..'9' || it in '۰'..'۹' || it in '٠'..'٩' }
+            val natural = width(base)
+            val fits = !hasDigit || natural + padPx <= maxPx + 0.5f * density.density
+            if (fits) {
+                // کادر `inline-block` تا عرض کارت: شمار سطرهای `pre-wrap` در عرض درونی (عرض − padding − حاشیه).
+                val inner = (maxPx - padPx - with(density) { 2.dp.toPx() }).toInt().coerceAtLeast(1)
+                val lines = measurer.measure(
+                    text, rawStyle(base, p.RawText), constraints = Constraints(maxWidth = inner), density = density,
+                ).lineCount
+                RawFit(base, true, lines)
+            } else {
+                var size = maxOf(7f, base * maxPx / (natural + padPx) * 0.97f)
+                var attempts = 0
+                while (attempts < 10 && size > 7f && width(size) + padPx > maxPx + 0.5f * density.density) {
+                    size = maxOf(7f, size - 0.5f)
+                    attempts++
+                }
+                RawFit(size, false, 1)
             }
         }
-        Column(Modifier.fillMaxWidth()) {
-            Box(
-                (if (fits) Modifier.widthIn(max = boxMax) else Modifier.fillMaxWidth()).box(p.RawBg, p.Border, 15.dp).padding(horizontal = 11.25.dp, vertical = 11.25.dp)
-                    .padding(1.dp).clipToBounds(),
-            ) {
-                // در WebView (`dir=rtl`، `nowrap` + `overflow: hidden`) آغاز متن در سمت راست می‌ماند و انتهای آن از چپ بریده
-                // می‌شود؛ متنِ پهن‌تر از کادر از سمت Start (راست) چیده می‌شود تا همان بخش دیده شود.
-                Text(
-                    text = if (fits) text else oneLine,
-                    modifier = if (fits) Modifier else Modifier.wrapContentWidth(Alignment.Start, unbounded = true),
-                    maxLines = if (fits) Int.MAX_VALUE else 1,
-                    softWrap = fits,
-                    overflow = TextOverflow.Clip,
-                    style = rawStyle(size, p.RawText),
-                )
-            }
-            // شکاف خط پایه‌ای که WebView زیر کادر inline-block کوچک‌شده می‌گذارد (۴۴٫۴ در برابر ۳۵٫۹).
-            if (!fits) Spacer(Modifier.height(8.5.dp))
+    }
+}
+
+/** متن خام پیامک: کادر به اندازهٔ متن (حداکثر عرض کارت)، با اندازهٔ [fit] (۵l-2). */
+@Composable
+private fun RawText(text: String, fit: RawFit, p: PayambankPalette) {
+    val oneLine = text.replace(Regex("\\s+"), " ").trim()
+    Column(Modifier.fillMaxWidth()) {
+        Box(
+            (if (fit.fits) Modifier.wrapContentWidth(Alignment.Start) else Modifier.fillMaxWidth())
+                .height((24.5f + fit.lines * fit.size * 1.625f).dp)
+                .box(p.RawBg, p.Border, 15.dp).padding(horizontal = 11.25.dp, vertical = 11.25.dp)
+                .padding(1.dp).clipToBounds(),
+        ) {
+            // در WebView (`dir=rtl`، `nowrap` + `overflow: hidden`) آغاز متن در سمت راست می‌ماند و انتهای آن از چپ بریده
+            // می‌شود؛ متنِ پهن‌تر از کادر از سمت Start (راست) چیده می‌شود تا همان بخش دیده شود.
+            Text(
+                text = if (fit.fits) text else oneLine,
+                modifier = if (fit.fits) Modifier else Modifier.wrapContentWidth(Alignment.Start, unbounded = true),
+                maxLines = if (fit.fits) Int.MAX_VALUE else 1,
+                softWrap = fit.fits,
+                overflow = TextOverflow.Clip,
+                style = rawStyle(fit.size, p.RawText),
+            )
+        }
+        // شکاف خط پایه‌ای که WebView زیر کادر inline-block کوچک‌شده می‌گذارد (۴۴٫۴ در برابر ۳۵٫۹).
+        if (!fit.fits) Spacer(Modifier.height(8.5.dp))
+    }
+}
+
+/**
+ * ستون با جای کسری هر فرزند (مثل چیدمان WebView؛ گرد کردن فقط هنگام گذاشتن، مثل `EiStack` گزارش‌ها): [heights] ارتفاع CSS هر
+ * فرزند (null = ارتفاع اندازه‌گیری‌شده)، [top]/[bottom] padding کسری بالا و پایین.
+ */
+@Composable
+private fun FracStack(
+    gap: Dp,
+    modifier: Modifier = Modifier,
+    top: Dp = 0.dp,
+    bottom: Dp = 0.dp,
+    heights: List<Dp?> = emptyList(),
+    content: @Composable () -> Unit,
+) {
+    Layout(content, modifier) { measurables, constraints ->
+        val placeables = measurables.map { it.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity)) }
+        val g = gap.toPx()
+        var y = top.toPx()
+        val tops = placeables.mapIndexed { i, pl ->
+            val t = y.roundToInt()
+            y += (heights.getOrNull(i)?.toPx() ?: pl.height.toFloat()) + g
+            t
+        }
+        val height = (if (placeables.isEmpty()) y else y - g) + bottom.toPx()
+        layout(constraints.maxWidth, height.roundToInt().coerceIn(constraints.minHeight, constraints.maxHeight)) {
+            placeables.forEachIndexed { i, pl -> pl.placeRelative(0, tops[i]) }
         }
     }
 }

@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -50,8 +51,11 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 import com.maymoney.app.domain.model.ChequeCard
 import com.maymoney.app.domain.model.ChequeStatusFilter
 import com.maymoney.app.domain.model.ChequeStatusKey
@@ -103,13 +107,24 @@ fun ChequesScreen(
                 if (state.loaded && state.cards.isEmpty()) {
                     EmptyBox(p)
                 } else {
-                    state.cards.forEachIndexed { index, card ->
-                        if (index > 0) Spacer(Modifier.height(11.25.dp))
-                        ChequeCardView(card, p, onUnwired)
-                    }
+                    // A-1: فاصلهٔ کارت‌ها (۱۱٫۲۵ = ۳۳٫۷۵px) کسری و فقط هنگام گذاشتن گرد می‌شود (پیش‌تر ۳۴px و رانش ~۰٫۰۸dp هر کارت).
+                    CardStack(11.25.dp) { state.cards.forEach { card -> ChequeCardView(card, p, onUnwired) } }
                 }
             }
         }
+    }
+}
+
+/** ستون با فاصلهٔ کسری [gap] میان فرزندان؛ جای هر فرزند فقط هنگام گذاشتن گرد می‌شود (مثل `EiStack` گزارش‌ها). */
+@Composable
+private fun CardStack(gap: Dp, content: @Composable () -> Unit) {
+    Layout(content, Modifier.fillMaxWidth()) { measurables, constraints ->
+        val placeables = measurables.map { it.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity)) }
+        val g = gap.toPx()
+        var y = 0f
+        val tops = placeables.map { pl -> val t = y.roundToInt(); y += pl.height + g; t }
+        val height = if (placeables.isEmpty()) 0 else (y - g).roundToInt()
+        layout(constraints.maxWidth, height) { placeables.forEachIndexed { i, pl -> pl.placeRelative(0, tops[i]) } }
     }
 }
 
@@ -356,15 +371,15 @@ private fun TopRow(card: ChequeCard, p: ChequesPalette) {
         // ردیف متادیتای 115 کنار ستون عنوان جا می‌گیرد و آن را کوچک می‌کند (نسبت عرض‌ها از WebView: ۴۶٫۳ به ۲۱۸٫۹).
         // A-1 (مرجع موبایل): ردیف `flex items-start` است ولی ستون عنوان در WebView وسط ردیف ۴۱٫۲۵ می‌نشیند، جز کارت با بنر قفل
         // («چک با حساب جایگزین») که بالای ردیف می‌ماند (اثر بازتولیدشدهٔ WebView). شناسهٔ صیاد را اسکریپت جا دادن (`data-hesabno-auto-fit`)
-        // `inline-block` می‌کند؛ پس روی یک سطر ۲۲٫۵ (۱۵px/۱.۵ والد) با خط پایه می‌نشیند: بالای آن +۴ (۱۰px/۱۵) یا +۳٫۵ (۷px/۱۰٫۵)
+        // `inline-block` می‌کند (`font-mono` = وزیرمتن + tnum)؛ پس روی یک سطر ۲۲٫۵ (۱۵px/۱.۵ والد) با خط پایه می‌نشیند: بالای آن +۴ (۱۰px/۱۵) یا +۳٫۵ (۷px/۱۰٫۵)
         // از پایان عنوان و ستون ۳۷٫۵ می‌شود (پیش‌تر ۳۱٫۹ و متن‌ها ~۲٫۸dp پایین‌تر بودند).
         val titleColumn = if (chip != null) Modifier.weight(46.3f) else Modifier.weight(1f)
         Column(modifier = if (card.bannerText != null) titleColumn.align(Alignment.Top) else titleColumn) {
             WebText(card.title, 11.25f, p.CardTitle, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
             card.sayadiText?.let {
                 Box(Modifier.height(22.5.dp)) {
-                    if (chip != null) WebText(it, 7f, p.Sayadi, lineHeight = 10.5f, overflow = TextOverflow.Clip, modifier = Modifier.padding(top = 3.5.dp))
-                    else WebText(it, 10f, p.Sayadi, lineHeight = 15f, overflow = TextOverflow.Clip, modifier = Modifier.padding(top = 4.dp))
+                    if (chip != null) WebText(it, 7f, p.Sayadi, lineHeight = 10.5f, overflow = TextOverflow.Clip, mono = true, modifier = Modifier.padding(top = 3.5.dp))
+                    else WebText(it, 10f, p.Sayadi, lineHeight = 15f, overflow = TextOverflow.Clip, mono = true, modifier = Modifier.padding(top = 4.dp))
                 }
             }
         }
