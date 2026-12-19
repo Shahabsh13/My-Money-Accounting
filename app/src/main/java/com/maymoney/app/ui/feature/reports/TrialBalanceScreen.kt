@@ -61,6 +61,7 @@ import com.maymoney.app.ui.components.LocalWebTabularDigits
 import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText as WebMetrics
 import com.maymoney.app.ui.feature.home.HomeAction
 import com.maymoney.app.ui.feature.home.HomeBottomNav
 import com.maymoney.app.ui.feature.home.HomePalette
@@ -132,7 +133,7 @@ fun TrialBalanceScreen(state: TrialBalanceUiState, modifier: Modifier = Modifier
 }
 
 /** رنگ‌های `tq` در دو تم از مرجع‌های `reports-trial*-{dark,light}` (oklab/oklch به sRGB)؛ سازندهٔ تک‌پارامتری. */
-internal class TrialPalette private constructor(private val light: Boolean) {
+internal class TrialPalette private constructor(val light: Boolean) {
     private fun c(dark: Long, light: Long) = Color(if (this.light) light else dark)
 
     /** وزن متن در تم روشن (CSS روشن وزن این متن‌ها را ۵۰۰ می‌کند). */
@@ -335,7 +336,7 @@ private class Columns(val first: Float, val numbers: List<Float>) {
 
 /**
  * پهنای ستون‌های جدول از پهنای محتوا (`w-max min-w-full`): ستون عددی پهنای عنوان/عدد بلندترش؛ وقتی جمع از پهنای جعبه کمتر است،
- * ستون اول دست‌کم [firstShare] پهنا (توزیع مرورگر در مرجع: جدول اصلی ۰٫۴، پنجرهٔ سرفصل ۰٫۵۸) و ستون‌های عددی بقیه را برابر
+ * ستون اول دست‌کم [firstShare] پهنا (توزیع مرورگر در مرجع جدول اصلی: ۰٫۴؛ پنجرهٔ سرفصل جدول ثابت دارد) و ستون‌های عددی بقیه را برابر
  * می‌گیرند (عدد بلندتر از خانه از راست بیرون می‌زند، مثل وب)؛ بیشتر از جعبه ⇒ همه پهنای محتوا و اسکرول افقی.
  */
 private fun columns(available: Float, firstContent: Float, numberContent: List<Float>, firstShare: Float): Columns {
@@ -354,7 +355,8 @@ private fun textWidth(text: String, size: Float, weight: FontWeight, mono: Boole
         measurer.measure(
             text,
             TextStyle(
-                fontFamily = Vazirmatn, fontWeight = weight, fontSize = size.sp, fontFeatureSettings = "tnum",
+                // همان advanceهای خطی متن رسم‌شده (WebMetrics.Motion)؛ بی آن Compose متن را ~۲٪ باریک‌تر می‌سنجد و ستون‌ها تنگ می‌شوند.
+                fontFamily = Vazirmatn, fontWeight = weight, fontSize = size.sp, fontFeatureSettings = "tnum", textMotion = WebMetrics.Motion,
                 letterSpacing = if (mono) MONO_TRACKING.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
             ),
             softWrap = false, maxLines = 1,
@@ -374,9 +376,9 @@ private fun numberContent(four: Boolean, rows: List<List<TrialCellUi>>, footer: 
         val border = if (i < n - 1) 1f else 0.5f
         val head = textWidth(h, 10f, FontWeight.Bold) + (if (!four) 37.5f else 30f) + border
         val warn = textWidth("⚠", 11.25f, FontWeight.Black)
-        val cells = (rows + listOf(footer)).mapNotNull { it.getOrNull(i) }.maxOfOrNull {
-            textWidth(it.text, 11.25f, if (it.positive) FontWeight.SemiBold else FontWeight.Normal) + (if (it.invalid) warn else 0f) + 30f + border
-        } ?: 0f
+        // وزن و `tracking` همان که [NumberCells] رسم می‌کند (پهنای td در مرورگر = پهنای متن رسم‌شده).
+        val body = rows.mapNotNull { it.getOrNull(i) }.map { it to cellWeight(it, foot = false) } + listOfNotNull(footer.getOrNull(i)?.let { it to cellWeight(it, foot = true) })
+        val cells = body.maxOfOrNull { (c, w) -> textWidth(c.text, 11.25f, w, mono = true) + (if (c.invalid) warn else 0f) + 30f + border } ?: 0f
         max(head, cells)
     }
 }
@@ -469,9 +471,16 @@ private fun HeaderCells(four: Boolean, cols: Columns, p: TrialPalette) {
     }
 }
 
+private fun cellWeight(cell: TrialCellUi, foot: Boolean): FontWeight = when {
+    foot -> if (cell.strong) FontWeight.SemiBold else FontWeight.Medium
+    !cell.positive -> FontWeight.Normal
+    cell.strong -> FontWeight.SemiBold
+    else -> FontWeight.Medium
+}
+
 /** خانهٔ عددی: متن وسط‌چین؛ بلندتر از جای خود (پهنا − ۳۰) از راست چیده می‌شود و به چپ بیرون می‌زند (مثل وب). */
 @Composable
-private fun NumberCells(cells: List<TrialCellUi>, cols: Columns, p: TrialPalette, foot: Boolean = false) {
+private fun NumberCells(cells: List<TrialCellUi>, cols: Columns, p: TrialPalette, foot: Boolean = false, pad: Float = 15f) {
     cells.forEachIndexed { i, cell ->
         val color = when {
             foot -> if (cell.strong) p.Title else p.Text300
@@ -479,13 +488,8 @@ private fun NumberCells(cells: List<TrialCellUi>, cols: Columns, p: TrialPalette
             cell.strong -> p.Title
             else -> p.Text300
         }
-        val weight = when {
-            foot -> if (cell.strong) FontWeight.SemiBold else FontWeight.Medium
-            !cell.positive -> FontWeight.Normal
-            cell.strong -> FontWeight.SemiBold
-            else -> FontWeight.Medium
-        }
-        OverflowCell(cols.numbers[i].dp, Modifier.then(if (i < cols.numbers.lastIndex) Modifier.leftLine(p.Line.copy(alpha = 0.6f)) else Modifier)) {
+        val weight = cellWeight(cell, foot)
+        OverflowCell(cols.numbers[i].dp, pad, Modifier.then(if (i < cols.numbers.lastIndex) Modifier.leftLine(p.Line.copy(alpha = 0.6f)) else Modifier)) {
             if (cell.invalid) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     WebText("⚠", 11.25f, p.Amber, FontWeight.Black, lineHeight = 15f, modifier = Modifier.semantics { contentDescription = INVALID_AMOUNT_LABEL })
@@ -497,11 +501,11 @@ private fun NumberCells(cells: List<TrialCellUi>, cols: Columns, p: TrialPalette
 }
 
 @Composable
-private fun OverflowCell(width: Dp, modifier: Modifier, content: @Composable () -> Unit) {
+private fun OverflowCell(width: Dp, padPx: Float, modifier: Modifier, content: @Composable () -> Unit) {
     Layout(content, modifier.width(width).fillMaxHeight()) { measurables, constraints ->
         val pl = measurables.first().measure(androidx.compose.ui.unit.Constraints())
         val w = constraints.maxWidth
-        val pad = 15.dp.roundToPx()
+        val pad = padPx.dp.roundToPx()
         val avail = w - 2 * pad
         // RTL: آغاز = راست؛ x مطلق از چپ.
         val x = if (pl.width <= avail) pad + (avail - pl.width) / 2 else w - pad - pl.width
@@ -559,17 +563,6 @@ private fun PeriodSheet(state: TrialBalanceUiState, p: TrialPalette, actions: Tr
 // ── پنجرهٔ سرفصل ──
 
 @Composable
-private fun lineFirstContent(line: TrialLineUi): Float = when (line.kind) {
-    // شبکهٔ `auto minmax(0,1fr) auto auto` با gap ۷٫۵ (همیشه سه فاصله) و padding-inline ۱۱٫۲۵/۷٫۵ (060-reports-and-motion.css) + px-4 خانه.
-    "child" -> 15f + 11.25f + 12f + 7.5f + textWidth(line.name, 11.25f, FontWeight.Medium) + 7.5f + 37.2f + 7.5f +
-        (line.code?.let { textWidth("($it)", 8.5f, FontWeight.Normal) } ?: 0f) + 7.5f + 15f
-    "row" -> 15f + (if (line.expandable) 17.8f else 13.1f) + 7.5f + textWidth(line.name, 11.25f, FontWeight.Bold) +
-        (line.code?.let { 7.5f + textWidth("($it)", 9f, FontWeight.Normal) } ?: 0f) + (line.count?.let { 7.5f + 19.2f } ?: 0f) +
-        (if (line.expandable && line.accountId != null) 15f + 19.5f + 7.5f else 0f) + 15f
-    else -> 0f
-}
-
-@Composable
 private fun GroupModal(group: TrialGroupUi, four: Boolean, p: TrialPalette, actions: TrialBalanceActions) {
     val scroll = rememberScrollState()
     Box(Modifier.fillMaxSize().background(p.ModalScrim).tap {}) {
@@ -592,9 +585,10 @@ private fun GroupModal(group: TrialGroupUi, four: Boolean, p: TrialPalette, acti
             SearchBar(group.search, group.noZero, p, 45.8.dp, actions.onGroupSearch, actions.onGroupNoZero, 7.5.dp, 7.5.dp, 29.8.dp, modal = true)
             // جدول ۳۹۱ از لبهٔ چپ (۲ کنار راست، جای نوار اسکرول عمودی وب).
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(start = 2.dp)) {
-                val firstContent = max(textWidth("سرفصل / حساب", 10f, FontWeight.Bold) + 30f, group.lines.maxOfOrNull { lineFirstContent(it) } ?: 0f)
-                val rowCells = group.lines.filter { it.cells.isNotEmpty() }.map { it.cells }
-                val cols = columns(maxWidth.value, firstContent, numberContent(four, rowCells, emptyList()), 0.58f)
+                // 085-hesabno-trial-balance-layout.css: جدول پنجره `table-layout: fixed`، ستون اول ۵۸٪ (۲ ستونه) یا ۳۸٪ (۴ ستونه) و
+                // بقیه برابر؛ پهنا از محتوا نمی‌آید (عدد بلند از خانه بیرون می‌زند، مثل وب).
+                val first = maxWidth.value * (if (four) 0.38f else 0.58f)
+                val cols = Columns(first, List(headers(four).size) { (maxWidth.value - first) / headers(four).size })
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                     TableRow(cols, 34.3.dp, p.ModalHead, p.ModalHead, scroll, p, bottomLine = p.Line, sticky = {
                         WebText("سرفصل / حساب", 10f, p.Text200, p.w(FontWeight.Bold), lineHeight = 15f, modifier = Modifier.padding(start = 15.dp))
@@ -620,8 +614,10 @@ private fun GroupModal(group: TrialGroupUi, four: Boolean, p: TrialPalette, acti
 @Composable
 private fun GroupLine(line: TrialLineUi, cols: Columns, scroll: ScrollState, p: TrialPalette, actions: TrialBalanceActions) {
     when (line.kind) {
+        // تیره: `border-b-2` (۲۴)؛ روشن: CSS روشن مرز همهٔ ردیف‌ها را `1px solid` می‌کند (۲۳٫۵، مرجع روشن).
         "end" -> Box(
-            Modifier.fillMaxWidth().height(24.dp).background(p.Card).line(p.Line, top = false, width = 2.dp).padding(horizontal = 15.dp, vertical = 4.dp),
+            Modifier.fillMaxWidth().height(if (p.light) 23.5.dp else 24.dp).background(p.Card).line(p.Line, top = false, width = if (p.light) 1.dp else 2.dp)
+                .padding(horizontal = 15.dp, vertical = 4.dp),
             contentAlignment = Alignment.Center,
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -652,7 +648,7 @@ private fun GroupLine(line: TrialLineUi, cols: Columns, scroll: ScrollState, p: 
                     line.code?.let { WebText("($it)", 8.5f, p.Muted500, lineHeight = 12.75f) }
                 }
             },
-        ) { NumberCells(line.cells, cols, p) }
+        ) { NumberCells(line.cells, cols, p, pad = 7.5f) } // `[group/child] > td:not(:first-child) { padding-inline: .5rem }`
         else -> {
             val open = line.expanded
             TableRow(
