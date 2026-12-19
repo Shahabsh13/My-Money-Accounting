@@ -414,6 +414,32 @@ class ExpenseIncomeRulesTest {
         assertEquals(listOf("سند 10"), ExpenseIncomeTestData.webViewDrill(9, true, "اجاره خانه").rows.map { it.name })
     }
 
+    /**
+     * B31 (تصمیم نهایی مالک ۲۰۲۶-۱۲-۱۹ ساعت ۲۲:۴۶ +۰۳:۳۰): سند مثبتِ نام‌دار ثبت‌شده مستقیم روی سرفصل هم در «مستقیم (X)» ادغام
+     * می‌شود و با عنوان خود ردیف نمی‌گیرد؛ رسید برگشتی منفی (B29) با عنوان خود می‌ماند تا برگشت دیده شود.
+     */
+    @Test
+    fun b31NamedPositiveDirectDocumentsMergeIntoDirectAndNegativeRefundsKeepTheirTitle() {
+        val r = report("1405/09")
+        // WebView: «مصالح» (سند 101) و «سند 16» هر کدام ردیف جدا با عنوان سند.
+        assertEquals(
+            listOf("مصالح" to 4_000_000L, "سند 16" to 800_000L),
+            webList(fixture["drills"]!!.jsonObject["expense:لوازم التحریر"]!!.jsonObject),
+        )
+        // Native: هر دو سند مثبت در یک ردیف «مستقیم (لوازم التحریر)» با ۲ سند؛ «برگشت وجه» منفی با عنوان خودش.
+        val stationery = r.drills["expense:لوازم التحریر"]!!
+        val direct = stationery.rows.single { it.name == "مستقیم (لوازم التحریر)" }
+        assertEquals(4_800_000L, direct.amount)
+        assertEquals(2, direct.count)
+        assertFalse(stationery.rows.any { it.name == "مصالح" || it.name == "سند 16" })
+        assertEquals(-200_000L, stationery.rows.single { it.name == "برگشت وجه" }.amount)
+        // «دارو پدر» (سند 104) و «سند 13» مستقیم روی «پزشکی و دارو» ⇒ یک ردیف «مستقیم (پزشکی و دارو)».
+        val medical = r.drills["expense:پزشکی و دارو"]!!
+        assertEquals(listOf("مستقیم (پزشکی و دارو)" to 2_800_000L), medical.rows.map { it.name to it.amount })
+        assertEquals(2, medical.rows.single().count)
+        assertFalse(medical.rows.any { it.name == "دارو پدر" })
+    }
+
     private companion object {
         val B26_TITLES = setOf("چک مسترد", "سند 18")
 
