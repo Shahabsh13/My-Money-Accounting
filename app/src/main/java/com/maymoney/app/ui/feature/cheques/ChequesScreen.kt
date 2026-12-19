@@ -326,9 +326,13 @@ private fun ChequeCardView(ui: ChequeCardUi, p: ChequesPalette, onUnwired: (Stri
             Spacer(Modifier.height(11.25.dp))
             Note(text, p.CorrectionBg, p.CorrectionBorder, p.CorrectionText)
         }
-        Spacer(Modifier.height(11.25.dp))
-        Box(Modifier.fillMaxWidth().height(1.dp).background(p.Divider))
-        Spacer(Modifier.height(7.5.dp))
+        // `mb-3` + `border-t` + `pt-2` (۱۱٫۲۵ + ۱ + ۷٫۵ = ۱۹٫۷۵) یک جعبه با یک گردکردن px (A-1؛ پیش‌تر ۲۰dp).
+        Box(
+            Modifier.fillMaxWidth().height(19.75.dp).drawBehind {
+                val top = 11.25.dp.toPx()
+                drawRect(p.Divider, androidx.compose.ui.geometry.Offset(0f, top), androidx.compose.ui.geometry.Size(size.width, 1.dp.toPx()))
+            },
+        )
         Footer(card, p, onUnwired)
     }
 }
@@ -350,17 +354,24 @@ private fun TopRow(card: ChequeCard, p: ChequesPalette) {
         Spacer(Modifier.width(9.75.dp))
         val chip = card.metaChip
         // ردیف متادیتای 115 کنار ستون عنوان جا می‌گیرد و آن را کوچک می‌کند (نسبت عرض‌ها از WebView: ۴۶٫۳ به ۲۱۸٫۹).
-        Column(modifier = if (chip != null) Modifier.weight(46.3f) else Modifier.weight(1f)) {
+        // A-1 (مرجع موبایل): ردیف `flex items-start` است ولی ستون عنوان در WebView وسط ردیف ۴۱٫۲۵ می‌نشیند، جز کارت با بنر قفل
+        // («چک با حساب جایگزین») که بالای ردیف می‌ماند (اثر بازتولیدشدهٔ WebView). شناسهٔ صیاد را اسکریپت جا دادن (`data-hesabno-auto-fit`)
+        // `inline-block` می‌کند؛ پس روی یک سطر ۲۲٫۵ (۱۵px/۱.۵ والد) با خط پایه می‌نشیند: بالای آن +۴ (۱۰px/۱۵) یا +۳٫۵ (۷px/۱۰٫۵)
+        // از پایان عنوان و ستون ۳۷٫۵ می‌شود (پیش‌تر ۳۱٫۹ و متن‌ها ~۲٫۸dp پایین‌تر بودند).
+        val titleColumn = if (chip != null) Modifier.weight(46.3f) else Modifier.weight(1f)
+        Column(modifier = if (card.bannerText != null) titleColumn.align(Alignment.Top) else titleColumn) {
             WebText(card.title, 11.25f, p.CardTitle, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
             card.sayadiText?.let {
-                Spacer(Modifier.height(1.875.dp))
-                if (chip != null) WebText(it, 7f, p.Sayadi, lineHeight = 10.5f, overflow = TextOverflow.Clip)
-                else WebText(it, 10f, p.Sayadi, lineHeight = 15f, overflow = TextOverflow.Clip)
+                Box(Modifier.height(22.5.dp)) {
+                    if (chip != null) WebText(it, 7f, p.Sayadi, lineHeight = 10.5f, overflow = TextOverflow.Clip, modifier = Modifier.padding(top = 3.5.dp))
+                    else WebText(it, 10f, p.Sayadi, lineHeight = 15f, overflow = TextOverflow.Clip, modifier = Modifier.padding(top = 4.dp))
+                }
             }
         }
         if (chip != null) {
             Spacer(Modifier.width(9.75.dp))
-            Column(Modifier.weight(218.9f)) {
+            // ردیف متادیتا `mt-1.5 pt-1 border-t`: حاشیهٔ بالای ۵٫۶۲۵ هم در وسط‌چینی ردیف حساب می‌شود (A-1).
+            Column(Modifier.weight(218.9f).padding(top = 5.625.dp)) {
                 Box(Modifier.fillMaxWidth().height(1.dp).background(p.Divider))
                 Spacer(Modifier.height(3.75.dp))
                 val chipShape = RoundedCornerShape(3.75.dp)
@@ -382,12 +393,12 @@ private fun TopRow(card: ChequeCard, p: ChequesPalette) {
 @Composable
 private fun InfoGrid(ui: ChequeCardUi, p: ChequesPalette) {
     val card = ui.card
-    Column(Modifier.fillMaxWidth()) {
+    // A-1: ارتفاع کل جدول (۵۵٫۵ + ۶٫۷۵ + ۵۵٫۵ = ۱۱۷٫۷۵) یک‌بار به px گرد می‌شود؛ گردکردن جداگانهٔ اجزا (۳x) هر کارت را ~۰٫۳dp بلندتر می‌کرد.
+    Column(Modifier.fillMaxWidth().height(117.75.dp), verticalArrangement = Arrangement.SpaceBetween) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.75.dp)) {
             InfoBox(Lucide.CalendarDays, "تاریخ سررسید", card.dueText, null, p, Modifier.weight(1f))
             PseudoBox("مبلغ چک", ui.amountText, p, Modifier.weight(1f))
         }
-        Spacer(Modifier.height(6.75.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.75.dp)) {
             PseudoBox("شماره چک", card.numberText, p, Modifier.weight(1f))
             InfoBox(Lucide.Landmark, card.accountLabel, card.accountValue, ui.bankLogo, p, Modifier.weight(1f))
