@@ -98,7 +98,10 @@ The item is about 215 KB of minified WebView UI (six full reports + four simple-
   cards, account drill, document overlay, period chips; statement selection card, period block, empty state, rows with meta/check
   chips, opening card, account picker and settings sheets), WebView bugs B7/B32–B35 fixed in Native only, B33 owner-approved; all 6
   reference views match (§12).
-- **9-6 «اعضای خانواده و پروژه‌ها» + «ترازنامه آزمایشی استاندارد»** (domain + UI).
+- ✅ **9-6 «اعضای خانواده و پروژه‌ها» + «ترازنامه آزمایشی استاندارد»** (`908b092` domain + UI, `3129876`, `9729f7d`, `fd67eaf`,
+  `913420c`, `d85c81a` fixes + the docs commit; both jobs green)**:** script-109 overlay and `tq` ports, Compose UI dark + light
+  (tabs, KPIs, chart, detail; 2/4 columns, period sheet, group modal with expanded row, statement overlay), WebView bugs
+  B1/B3/B4/B9/B36/B37 fixed in Native only, B37 owner-approved; all 16 reference views match (§13). **Item 9 complete.**
 Each of 9-3…9-6 may land as two commits (domain, then UI); new references, if a report needs more states, go to this folder first.
 Phase A everywhere: navigation, tabs, period/range pickers, search, «بدون صفر», 2/4 columns are in memory only; PDF/Excel/export
 buttons and every document-row tap that opens the edit form are visual-only (`onUnwired`) until phase C.
@@ -279,3 +282,29 @@ visual comparison in the audit («9-5»).
 - **Comparison:** see the audit; intended: B34/B35 data, the fixed bottom bars of the 873 viewport.
 - **Open owner question:** whether named positive direct postings (e.g. «مصالح», «دارو پدر») should stay merged into «مستقیم (X)»
   (B31, current) while negative refunds keep their title (B29).
+
+## 13. Slice 9-6 («اعضای خانواده و پروژه‌ها» + «ترازنامه آزمایشی استاندارد», domain + Compose UI) — what was built and found
+**Status: ✅ done** — `908b092` (domain + UI + tests + 8 new references), `3129876`, `9729f7d`, `fd67eaf`, `913420c`, `d85c81a`
+(visual/pixel fixes, invalid-amount badge) + the docs commit; details, CI runs and the comparison in the audit («9-6»). **Item 9 is complete.**
+- **Domain:** `FamilyProjectRules` (script 109 overlay: names from `hesabno:projects`/`familyMembers` → legacy `family_members`,
+  explicit field only, `TransactionSplitter` totals) + `GetFamilyProjectReportUseCase`; `TrialBalanceRules` (`tq`: flows in the
+  period, balances to the period end, nature columns, eight groups, loans under «وام بانکی», opening equity, filters, statement);
+  tested against `family-trial-reference.json` (real WebView via `reference-family-trial.cjs`, 1405/09/19).
+- **WebView bugs fixed in Native only:** B1 (109 writes `familyMembers` on open; Native only reads), B3 (one non-numeric amount
+  turns the credit column into NaN and hides the real 137,014,000 imbalance; Native counts 0 and draws the amber ⚠ «مبلغ نامعتبر»
+  before the row balance — standing owner rule for every screen), B4/B9 (109 sums raw amounts and only skips `bounced`: project
+  «بازسازی» expense 5,501,000 → 4,001,000, family 6,601,000 → 4,301,000, canceled-check row −1,500,000 → −1,000), B36 (persons
+  counted with their sub-accounts twice: 1,800,000 → 1,400,000), B37 (**approved by the owner 2026-12-19 21:18 +03:30**: loans
+  bounded to the period — today liabilities 136,000,000 → 138,000,000, loan flows 136,000,000/272,000,000 → 0/0), B6/B7.
+- **UI:** `FamilyProjectScreen`/`FamilyProjectViewModel`, `TrialBalanceScreen`/`TrialBalanceViewModel`; opened from the advanced
+  menu and the debug preview; everything in memory, export buttons and document rows only logged. The statement overlay has no
+  reference picture and was built from the `tq` source.
+- **Layout facts learned (for the alignment work):** the trial modal table is `table-layout: fixed` (58%/38% first column) and its
+  child row is a CSS grid (`auto minmax(0,1fr) auto auto`) from `060-reports-and-motion.css`; cell `box-shadow` is not painted in a
+  `border-collapse` table; collapsed `tr` borders cross the sticky column; column widths must be measured with the drawn text style
+  (linear advances + mono tracking), otherwise Compose measures ~2% narrow.
+- **Comparison:** all 16 views ≤ ~1dp vertically (≤ 1.1 in the light group modal), horizontally ≤ 0.65 except the 4-column table
+  (≤ 0.6 in the two fully visible columns, ~1.1 in the half-visible third, up to 1.5 in the scrolled-out last one: Native text is
+  ~0.5dp wider per column) and the family count chip digit (1.2).
+- **Open owner question:** B31 merge (unchanged, see 9-5).
+
