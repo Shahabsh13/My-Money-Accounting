@@ -136,7 +136,10 @@ fun TrialBalanceScreen(state: TrialBalanceUiState, modifier: Modifier = Modifier
 internal class TrialPalette private constructor(val light: Boolean) {
     private fun c(dark: Long, light: Long) = Color(if (this.light) light else dark)
 
-    /** وزن متن در تم روشن (CSS روشن وزن این متن‌ها را ۵۰۰ می‌کند). */
+    /**
+     * وزن متن در تم روشن: CSS روشن فقط وزن متن‌های کارت بالا (عنوان، تراشهٔ بازه، اختلاف/موازنه، «بدون صفر») و زیرعنوان پنجره را ۵۰۰
+     * می‌کند (dumpهای روشن)؛ بقیه (جدول، پنجره، برگه) همان وزن تیره را دارند.
+     */
     fun w(dark: FontWeight): FontWeight = if (light) FontWeight.Medium else dark
 
     val Page = c(0xFF0B111A, 0xFFDFE8EE)
@@ -174,6 +177,9 @@ internal class TrialPalette private constructor(val light: Boolean) {
     val HeadFirst = c(0xFF181B20, 0xFFE6EDF1)
     val Row = c(0xFF252A32, 0xFFE1E8ED)
     val Sticky = c(0xFF181B20, 0xFFEEF3F6)
+
+    /** خانهٔ چسبان ردیف‌های پنجرهٔ سرفصل (روشن `rgb(230,237,241)`، تیره همان [Sticky]). */
+    val ModalSticky = c(0xFF181B20, 0xFFE6EDF1)
     val Foot = c(0xFF101214, 0xFFD9E3E9)
     val FootFirst = c(0xFF181B20, 0xFFD9E3E9)
     val ModalBg = c(0xFF181B20, 0xFFEEF3F6)
@@ -193,7 +199,6 @@ internal class TrialPalette private constructor(val light: Boolean) {
     val ChipActiveBorder = c(0xFF00BCFF, 0xFF4F829D)
     val SheetScrim = c(0x73020817, 0x990F172A)
     val ModalScrim = c(0xFF0C0A09, 0xFFEEF3F6)
-    val Shadow = c(0x40000000, 0x26000000)
 
     companion object {
         private val DARK = TrialPalette(false)
@@ -396,7 +401,7 @@ private fun MainTable(state: TrialBalanceUiState, p: TrialPalette, actions: Tria
             val cols = columns(maxWidth.value, firstContent, numberContent(four, state.rows.map { it.cells }, state.footer), 0.4f)
             Column {
                 TableRow(cols, 34.3.dp, p.Head, p.HeadFirst, scroll, p, bottomLine = p.Line, sticky = {
-                    WebText("سرفصل‌ها", 10f, p.Text200, p.w(FontWeight.Bold), lineHeight = 15f, modifier = Modifier.padding(start = 15.dp))
+                    WebText("سرفصل‌ها", 10f, p.Text200, FontWeight.Bold, lineHeight = 15f, modifier = Modifier.padding(start = 15.dp))
                 }) { HeaderCells(four, cols, p) }
                 if (state.emptyText != null) {
                     Box(Modifier.fillMaxWidth().height(61.5.dp), contentAlignment = Alignment.Center) { WebText(state.emptyText, 11.25f, p.Muted, lineHeight = 15f) }
@@ -408,14 +413,14 @@ private fun MainTable(state: TrialBalanceUiState, p: TrialPalette, actions: Tria
                         modifier = Modifier.tap { if (line.expandable) actions.onGroup(line.id) else line.accountId?.let(actions.onStatement) }.testTag("trial-group-${line.id}"),
                         sticky = {
                             Row(Modifier.fillMaxWidth().padding(horizontal = 15.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                WebText(line.name, 11.25f, p.Title, p.w(FontWeight.Bold), lineHeight = 15f)
+                                WebText(line.name, 11.25f, p.Title, FontWeight.Bold, lineHeight = 15f)
                                 LucideIcon(Lucide.ChevronLeft, 13.dp, p.Muted500, modifier = Modifier.padding(start = 7.5.dp))
                             }
                         },
                     ) { NumberCells(line.cells, cols, p) }
                 }
                 TableRow(cols, 38.5.dp, p.Foot, p.FootFirst, scroll, p, topLine = 2.dp, sticky = {
-                    WebText("مجموع", 11.25f, p.Text200, p.w(FontWeight.Bold), lineHeight = 15f, modifier = Modifier.padding(start = 15.dp))
+                    WebText("مجموع", 11.25f, p.Text200, FontWeight.Bold, lineHeight = 15f, modifier = Modifier.padding(start = 15.dp))
                 }) { NumberCells(state.footer, cols, p, foot = true) }
             }
         }
@@ -434,29 +439,26 @@ private fun TableRow(
     modifier: Modifier = Modifier,
     bottomLine: Color? = null,
     topLine: Dp = 0.dp,
-    rightBar: Color? = null,
     sticky: @Composable () -> Unit,
     cells: @Composable () -> Unit,
 ) {
     Row(
+        // خط‌های ردیف روی همه چیز (از ستون چسبان هم می‌گذرند، مثل مرز `tr` جمع‌شده در مرجع).
         modifier.fillMaxWidth().height(height).background(bg)
-            .then(if (bottomLine != null) Modifier.line(bottomLine, top = false) else Modifier)
-            .then(if (topLine > 0.dp) Modifier.line(p.Line, top = true, width = topLine) else Modifier),
+            .drawWithContent {
+                drawContent()
+                if (bottomLine != null) drawRect(bottomLine, topLeft = Offset(0f, size.height - 1.dp.toPx()), size = Size(size.width, 1.dp.toPx()))
+                if (topLine > 0.dp) drawRect(p.Line, topLeft = Offset.Zero, size = Size(size.width, topLine.toPx()))
+            },
     ) {
         Box(
-            Modifier.width(cols.first.dp).fillMaxHeight().background(stickyBg).leftLine(p.Line.copy(alpha = 0.7f))
-                .then(if (rightBar != null) Modifier.drawWithContent { drawContent(); drawRect(rightBar, topLeft = Offset(size.width - 4.dp.toPx(), 0f), size = Size(4.dp.toPx(), size.height)) } else Modifier)
+            Modifier.width(cols.first.dp).fillMaxHeight().background(stickyBg).leftLine(p.Line)
                 .padding(top = topLine),
             contentAlignment = Alignment.CenterStart,
         ) { sticky() }
         Box(
-            Modifier.weight(1f).fillMaxHeight().clipToBounds()
-                .drawWithContent {
-                    drawContent()
-                    val w = 10.dp.toPx()
-                    drawRect(Brush.horizontalGradient(listOf(Color.Transparent, p.Shadow), startX = size.width - w, endX = size.width), topLeft = Offset(size.width - w, 0f), size = Size(w, size.height))
-                }
-                .horizontalScroll(scroll).padding(top = topLine),
+            // سایهٔ `shadow-[-4px_0_10px…]` خانهٔ چسبان در جدول `border-collapse` رسم نمی‌شود (عکس‌های مرجع: هیچ سایه‌ای کنار ستون).
+            Modifier.weight(1f).fillMaxHeight().clipToBounds().horizontalScroll(scroll).padding(top = topLine),
         ) { Row(Modifier.fillMaxHeight()) { cells() } }
     }
 }
@@ -465,9 +467,9 @@ private fun TableRow(
 private fun HeaderCells(four: Boolean, cols: Columns, p: TrialPalette) {
     headers(four).forEachIndexed { i, h ->
         Box(
-            Modifier.width(cols.numbers[i].dp).fillMaxHeight().then(if (i < cols.numbers.lastIndex) Modifier.leftLine(p.Line.copy(alpha = 0.7f)) else Modifier),
+            Modifier.width(cols.numbers[i].dp).fillMaxHeight().then(if (i < cols.numbers.lastIndex) Modifier.leftLine(p.Line) else Modifier),
             contentAlignment = Alignment.Center,
-        ) { WebText(h, 10f, p.Text300, p.w(FontWeight.Bold), lineHeight = 15f) }
+        ) { WebText(h, 10f, p.Text300, FontWeight.Bold, lineHeight = 15f) }
     }
 }
 
@@ -489,7 +491,7 @@ private fun NumberCells(cells: List<TrialCellUi>, cols: Columns, p: TrialPalette
             else -> p.Text300
         }
         val weight = cellWeight(cell, foot)
-        OverflowCell(cols.numbers[i].dp, pad, Modifier.then(if (i < cols.numbers.lastIndex) Modifier.leftLine(p.Line.copy(alpha = 0.6f)) else Modifier)) {
+        OverflowCell(cols.numbers[i].dp, pad, Modifier.then(if (i < cols.numbers.lastIndex) Modifier.leftLine(p.Line) else Modifier)) {
             if (cell.invalid) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     WebText("⚠", 11.25f, p.Amber, FontWeight.Black, lineHeight = 15f, modifier = Modifier.semantics { contentDescription = INVALID_AMOUNT_LABEL })
@@ -535,7 +537,7 @@ private fun PeriodSheet(state: TrialBalanceUiState, p: TrialPalette, actions: Tr
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalAlignment = Alignment.CenterVertically) {
                     LucideIcon(Lucide.Calendar, 16.dp, p.Sky)
-                    WebText("فیلتر بازه زمانی", 11.25f, p.Title, p.w(FontWeight.Black), lineHeight = 15f)
+                    WebText("فیلتر بازه زمانی", 11.25f, p.Title, FontWeight.Black, lineHeight = 15f)
                 }
                 Box(Modifier.size(22.5.dp).box(p.Button, null, 7.5.dp).tap(actions.onClosePeriodSheet).semantics { contentDescription = "بستن" }, contentAlignment = Alignment.Center) {
                     LucideIcon(Lucide.X, 15.dp, p.Muted)
@@ -551,7 +553,7 @@ private fun PeriodSheet(state: TrialBalanceUiState, p: TrialPalette, actions: Tr
                                 Modifier.weight(1f).fillMaxHeight().box(if (active) p.SegActive else p.Chip, if (active) p.ChipActiveBorder else p.Line, 11.25.dp)
                                     .tap { actions.onPeriod(key) }.testTag("trial-period-$key"),
                                 contentAlignment = Alignment.Center,
-                            ) { WebText(label, 11f, if (active) Color.White else p.Text300, if (active) FontWeight.Black else p.w(FontWeight.Bold), lineHeight = 16.5f) }
+                            ) { WebText(label, 11f, if (active) Color.White else p.Text300, if (active) FontWeight.Black else FontWeight.Bold, lineHeight = 16.5f) }
                         }
                     }
                 }
@@ -574,7 +576,7 @@ private fun GroupModal(group: TrialGroupUi, four: Boolean, p: TrialPalette, acti
                 Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(30.dp).box(p.SkyBg20, null, 11.25.dp), contentAlignment = Alignment.Center) { LucideIcon(Lucide.Layers, 16.dp, p.Sky) }
                     Column {
-                        WebText(group.title, 11.25f, p.Title, p.w(FontWeight.Black), lineHeight = 15f)
+                        WebText(group.title, 11.25f, p.Title, FontWeight.Black, lineHeight = 15f)
                         WebText(group.subText, 9f, p.Muted, p.w(FontWeight.Normal), lineHeight = 13.5f)
                     }
                 }
@@ -583,15 +585,17 @@ private fun GroupModal(group: TrialGroupUi, four: Boolean, p: TrialPalette, acti
                 }
             }
             SearchBar(group.search, group.noZero, p, 45.8.dp, actions.onGroupSearch, actions.onGroupNoZero, 7.5.dp, 7.5.dp, 29.8.dp, modal = true)
-            // جدول ۳۹۱ از لبهٔ چپ (۲ کنار راست، جای نوار اسکرول عمودی وب).
-            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(start = 2.dp)) {
+            // جدول ۳۹۱ از لبهٔ چپ (۲ کنار راست، جای نوار اسکرول عمودی وب)؛ padding درون اسکرول تا نوار `border-r-4` ردیف زیرحساب
+            // (جمع‌شده: نیمی بیرون جدول) در آن ۲ بیفتد.
+            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                 // 085-hesabno-trial-balance-layout.css: جدول پنجره `table-layout: fixed`، ستون اول ۵۸٪ (۲ ستونه) یا ۳۸٪ (۴ ستونه) و
                 // بقیه برابر؛ پهنا از محتوا نمی‌آید (عدد بلند از خانه بیرون می‌زند، مثل وب).
-                val first = maxWidth.value * (if (four) 0.38f else 0.58f)
-                val cols = Columns(first, List(headers(four).size) { (maxWidth.value - first) / headers(four).size })
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                val table = maxWidth.value - 2f
+                val first = table * (if (four) 0.38f else 0.58f)
+                val cols = Columns(first, List(headers(four).size) { (table - first) / headers(four).size })
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 2.dp)) {
                     TableRow(cols, 34.3.dp, p.ModalHead, p.ModalHead, scroll, p, bottomLine = p.Line, sticky = {
-                        WebText("سرفصل / حساب", 10f, p.Text200, p.w(FontWeight.Bold), lineHeight = 15f, modifier = Modifier.padding(start = 15.dp))
+                        WebText("سرفصل / حساب", 10f, p.Text200, FontWeight.Bold, lineHeight = 15f, modifier = Modifier.padding(start = 15.dp))
                     }) { HeaderCells(four, cols, p) }
                     group.emptyText?.let { Box(Modifier.fillMaxWidth().height(61.5.dp), contentAlignment = Alignment.Center) { WebText(it, 11.25f, p.Muted, lineHeight = 15f) } }
                     group.lines.forEach { line -> GroupLine(line, cols, scroll, p, actions) }
@@ -601,10 +605,10 @@ private fun GroupModal(group: TrialGroupUi, four: Boolean, p: TrialPalette, acti
                 Modifier.fillMaxWidth().height(40.dp).background(p.ModalBar).line(p.Line, top = true).padding(start = 11.25.dp, end = 11.25.dp, top = 1.dp),
                 horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
             ) {
-                WebText(group.footTitle, 11f, p.Text300, p.w(FontWeight.Bold), lineHeight = 16.5f)
+                WebText(group.footTitle, 11f, p.Text300, FontWeight.Bold, lineHeight = 16.5f)
                 // مرجع: دو بخش بی فاصله کنار هم (`gap-3` در عمل ۰).
                 Row {
-                    group.footParts.forEach { WebText(it, 11f, p.Text200, p.w(FontWeight.Bold), lineHeight = 16.5f) }
+                    group.footParts.forEach { WebText(it, 11f, p.Text200, FontWeight.Bold, lineHeight = 16.5f) }
                 }
             }
         }
@@ -622,7 +626,7 @@ private fun GroupLine(line: TrialLineUi, cols: Columns, scroll: ScrollState, p: 
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f).height(1.dp).background(p.EndLine))
-                WebText(line.name, 10f, p.EndText, p.w(FontWeight.SemiBold), lineHeight = 15f)
+                WebText(line.name, 10f, p.EndText, FontWeight.SemiBold, lineHeight = 15f)
                 Box(Modifier.weight(1f).height(1.dp).background(p.EndLine))
             }
         }
@@ -630,8 +634,10 @@ private fun GroupLine(line: TrialLineUi, cols: Columns, scroll: ScrollState, p: 
             WebText(line.name, 11.25f, p.Muted500, lineHeight = 15f)
         }
         "child" -> TableRow(
-            cols, 37.5.dp, p.Child, p.ChildSticky, scroll, p, bottomLine = p.RowLine, rightBar = p.Sky.copy(alpha = 0.8f),
-            modifier = Modifier.tap { line.accountId?.let(actions.onStatement) }.testTag("trial-child-${line.id}"),
+            // `border-r-4 border-sky-500/80`: در عکس‌های مرجع رنگ خط جدول (CSS لایه‌ها)، ۴ پهنا روی لبهٔ راست، نیمی بیرون ردیف.
+            cols, 37.5.dp, p.Child, p.ChildSticky, scroll, p, bottomLine = p.Line,
+            modifier = Modifier.drawWithContent { drawContent(); drawRect(p.Line, topLeft = Offset(size.width - 2.dp.toPx(), 0f), size = Size(4.dp.toPx(), size.height)) }
+                .tap { line.accountId?.let(actions.onStatement) }.testTag("trial-child-${line.id}"),
             sticky = {
                 // وب (060-reports-and-motion.css): div خانهٔ زیرحساب شبکهٔ `auto minmax(0,1fr) auto auto` است با gap ستونی ۷٫۵ و
                 // padding-inline ۱۱٫۲۵ (راست) / ۷٫۵ (چپ)؛ نام ستون 1fr را پر می‌کند (راست‌چین) و «تفصیلی» پس از آن در ستون خودش؛
@@ -652,7 +658,7 @@ private fun GroupLine(line: TrialLineUi, cols: Columns, scroll: ScrollState, p: 
         else -> {
             val open = line.expanded
             TableRow(
-                cols, if (line.count != null) 39.3.dp else 34.8.dp, if (open) p.OpenRow else p.Row, if (open) p.OpenSticky else p.Sticky, scroll, p, bottomLine = p.RowLine,
+                cols, if (line.count != null) 39.3.dp else 34.8.dp, if (open) p.OpenRow else p.Row, if (open) p.OpenSticky else p.ModalSticky, scroll, p, bottomLine = p.Line, // پنجره: مرز روشن `1px solid` رنگ خط
                 modifier = Modifier.tap { if (line.expandable) actions.onToggleRow(line.id) else line.accountId?.let(actions.onStatement) }.testTag("trial-row-${line.id}"),
                 sticky = {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 15.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -660,7 +666,7 @@ private fun GroupLine(line: TrialLineUi, cols: Columns, scroll: ScrollState, p: 
                             if (line.expandable) {
                                 Box(Modifier.size(17.8.dp), contentAlignment = Alignment.Center) { LucideIcon(if (open) Lucide.ChevronDown else Lucide.ChevronLeft, 14.dp, p.Sky) }
                             } else Spacer(Modifier.width(13.1.dp))
-                            WebText(line.name, 11.25f, if (open) p.OpenText else p.Title, p.w(FontWeight.Bold), lineHeight = 15f)
+                            WebText(line.name, 11.25f, if (open) p.OpenText else p.Title, FontWeight.Bold, lineHeight = 15f)
                             line.code?.let { WebText("($it)", 9f, p.Muted, lineHeight = 13.5f) }
                             line.count?.let {
                                 Box(Modifier.height(19.3.dp).widthIn(min = 19.2.dp).box(p.Badge, p.BadgeBorder, 999.dp).padding(horizontal = 6.625.dp), contentAlignment = Alignment.Center) {
@@ -696,7 +702,7 @@ private fun StatementOverlay(s: TrialStatementUi, p: TrialPalette, actions: Tria
                     Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
                         WebText(s.picture, 16.875f, Color.Unspecified, lineHeight = 25.3f)
                         Column {
-                            WebText(s.title, 11.25f, p.Title, p.w(FontWeight.Black), lineHeight = 15f)
+                            WebText(s.title, 11.25f, p.Title, FontWeight.Black, lineHeight = 15f)
                             WebText(s.subText, 9f, p.Muted, lineHeight = 13.5f)
                         }
                     }
