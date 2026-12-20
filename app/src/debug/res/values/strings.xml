@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- فاز B: نام جدا برای نسخهٔ debug (شناسهٔ com.maymoney.app.native) کنار نسخهٔ اصلی روی گوشی. -->
+    <string name="app_name">My Money (Debug)</string>
+</resources>

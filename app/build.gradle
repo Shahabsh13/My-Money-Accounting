@@ -51,6 +51,12 @@ android {
     }
 
     buildTypes {
+        // فاز B: نسخهٔ debug با شناسهٔ جدا کنار نسخهٔ اصلی (امضای release مالک) نصب می‌شود
+        // تا نصب آزمایشی هرگز به داده‌های برنامهٔ اصلی روی گوشی دست نزند.
+        debug {
+            applicationIdSuffix '.native'
+            versionNameSuffix '-native-debug'
+        }
         release {
             minifyEnabled false
             shrinkResources false
