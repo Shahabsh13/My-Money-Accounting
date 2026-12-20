@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -62,8 +61,11 @@ import com.maymoney.app.domain.model.LoanListFilter
 import com.maymoney.app.domain.model.LoanPageTab
 import com.maymoney.app.domain.model.LoanScheduleView
 import com.maymoney.app.domain.model.LoanTypeBadge
+import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.home.LoanLogo
 import com.maymoney.app.ui.feature.home.WebText
 import com.maymoney.app.ui.theme.Vazirmatn
@@ -91,6 +93,8 @@ fun LoansScreen(
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
+        // A-3: هم‌ترازی متن با مرجع موبایل (Motion + `webLineBox`)؛ مثل A-1/A-2.
+        LocalWebTextMetrics provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(p.Page)) {
             Column(
@@ -153,10 +157,12 @@ private fun WrapText(
     modifier: Modifier = Modifier,
     align: TextAlign = TextAlign.Start,
     strike: Boolean = false,
+    mono: Boolean = false,
 ) {
+    val metrics = LocalWebTextMetrics.current
     Text(
         text = text,
-        modifier = modifier,
+        modifier = modifier.webLineBox(sizePx, lineHeight, metrics),
         style = TextStyle(
             fontFamily = Vazirmatn,
             fontWeight = weight,
@@ -167,6 +173,9 @@ private fun WrapText(
             textDirection = TextDirection.Rtl,
             textDecoration = if (strike) TextDecoration.LineThrough else null,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+            textMotion = if (metrics) WebMetrics.Motion else null,
+            // `font-mono` WebView = وزیرمتن + tnum (درس ۲ A-1).
+            fontFeatureSettings = if (mono) "tnum" else null,
         ),
     )
 }
@@ -248,7 +257,7 @@ private fun Summary(state: LoansUiState, purchase: Boolean, p: LoansPalette) {
                     Column(Modifier.weight(1f).height(65.8.dp).box(p.StatBg, p.StatBorder, 15.dp).padding(12.25.dp)) {
                         WebText(labels[i], 10f, labelColors[i], lineHeight = 15f)
                         Spacer(Modifier.height(3.75.dp))
-                        WebText(state.summaryTexts.getOrElse(i) { "" }, 11.25f, valueColors[i], FontWeight.Black, lineHeight = 22.5f)
+                        WebText(state.summaryTexts.getOrElse(i) { "" }, 11.25f, valueColors[i], FontWeight.Black, lineHeight = 22.5f, mono = true)
                     }
                 }
             }
@@ -257,7 +266,7 @@ private fun Summary(state: LoansUiState, purchase: Boolean, p: LoansPalette) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             WebText(if (purchase) "پیشرفت بازپرداخت اقساط خریدها:" else "پیشرفت بازپرداخت کل وام‌ها:", 11f, p.Muted, FontWeight.Medium, lineHeight = 16.5f)
             Spacer(Modifier.weight(1f))
-            WebText("%" + te(view.summary.progressPercent), 11f, if (purchase) p.PurchasePercent else p.LoanPercent, FontWeight.Bold, lineHeight = 16.5f)
+            WebText("%" + te(view.summary.progressPercent), 11f, if (purchase) p.PurchasePercent else p.LoanPercent, FontWeight.Bold, lineHeight = 16.5f, mono = true)
         }
         Spacer(Modifier.height(5.625.dp))
         ProgressBar(view.summary.progressPercent, purchase, p)
@@ -314,7 +323,7 @@ private fun StatusTabs(
                 else -> p.LoanStatusText
             }
             Box(Modifier.weight(1f).fillMaxHeight().box(bg, border, 11.25.dp).tap { onFilter(f) }, contentAlignment = Alignment.Center) {
-                WebText(label, 11.25f, text, FontWeight.Bold, lineHeight = 15f)
+                WebText(label, 11.25f, text, FontWeight.Bold, lineHeight = 15f, mono = true)
             }
         }
     }
@@ -423,12 +432,17 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
                         append(" " + card.countUnit)
                         ui.fallbackAmountText?.let { append(" $it") }
                     }
+                    val metrics = LocalWebTextMetrics.current
                     Text(
                         text = detail,
+                        modifier = Modifier.webLineBox(11f, 16.5f, metrics),
                         style = TextStyle(
                             fontFamily = Vazirmatn, fontSize = 11.sp, lineHeight = 16.5.sp, color = p.Detail,
                             textDirection = TextDirection.Rtl,
                             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+                            textMotion = if (metrics) WebMetrics.Motion else null,
+                            // تاریخ و شمار اقساط `font-mono` هستند؛ tnum فقط روی ارقام اثر دارد.
+                            fontFeatureSettings = "tnum",
                         ),
                     )
                 }
@@ -456,16 +470,12 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
                 Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
                     for (c in 0..1) {
                         val (label, value, colors) = cells[r * 2 + c]
-                        // ارتفاع ثابت خانه مثل WebView (۱۳٫۳ + ۱٫۸۷۵ + ۱۵)؛ ارتفاع طبیعی متن وزیرمتن بیشتر است.
+                        // ارتفاع ثابت خانه مثل WebView (۱۳٫۳۳ + ۱٫۸۷۵ + ۱۵)؛ A-3: هر سطر جعبهٔ CSS خودش (`webLineBox`) با متن
+                        // وسط آن (پیش‌تر متن از بالای جعبه با ارتفاع طبیعی رسم می‌شد و ~۳٫۵dp پایین‌تر بود). مبلغ `font-mono`.
                         Column(Modifier.weight(1f).height(30.2.dp)) {
-                            // متن با ارتفاع طبیعی (بدون بریدن دنبالهٔ «ی») ولی جای همان سطر WebView را می‌گیرد.
-                            Box(Modifier.height(13.3.dp).wrapContentHeight(Alignment.Top, unbounded = true)) {
-                                WebText(label, 10f, colors.first, lineHeight = 13.3f)
-                            }
+                            WebText(label, 10f, colors.first, lineHeight = 40f / 3f)
                             Spacer(Modifier.height(1.875.dp))
-                            Box(Modifier.height(15.dp).wrapContentHeight(Alignment.Top, unbounded = true)) {
-                                WebText(value, 11.25f, colors.second, FontWeight.Bold, lineHeight = 15f)
-                            }
+                            WebText(value, 11.25f, colors.second, FontWeight.Bold, lineHeight = 15f, mono = true)
                         }
                     }
                 }
@@ -481,7 +491,7 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
                 Spacer(Modifier.width(5.625.dp))
                 WebText("کارمزد اولیه کسر شده توسط بانک:", 11.25f, p.AmberText, lineHeight = 15f)
                 Spacer(Modifier.weight(1f))
-                WebText(fee, 11.25f, p.AmberText, FontWeight.Bold, lineHeight = 15f)
+                WebText(fee, 11.25f, p.AmberText, FontWeight.Bold, lineHeight = 15f, mono = true)
             }
         }
         card.lotteryReceived?.let { received ->
@@ -497,7 +507,7 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
                         if (received) "وجه قرعه‌کشی دریافت شده است" else "وجه قرعه‌کشی هنوز دریافت نشده است",
                         11.25f, p.AmberText, FontWeight.Bold, lineHeight = 15f,
                     )
-                    card.lotteryNote?.takeIf { !received }?.let { WebText("نوبت: $it", 11f, p.AmberNote, lineHeight = 14.7f) }
+                    card.lotteryNote?.takeIf { !received }?.let { WebText("نوبت: $it", 11f, p.AmberNote, lineHeight = 44f / 3f) }
                 }
                 if (!received) {
                     Spacer(Modifier.width(7.5.dp))
@@ -514,15 +524,17 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
         }
         Spacer(Modifier.height(15.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            WebText(card.progressText, 11f, p.ProgressText, lineHeight = 16.5f)
+            // ارقام «N از M» و درصد `font-mono` هستند (tnum).
+            WebText(card.progressText, 11f, p.ProgressText, lineHeight = 16.5f, mono = true)
             Spacer(Modifier.weight(1f))
-            WebText("%" + te(card.progressPercent), 11f, if (purchase) p.PurchaseBarPercent else p.LoanBarPercent, FontWeight.Bold, lineHeight = 16.5f)
+            WebText("%" + te(card.progressPercent), 11f, if (purchase) p.PurchaseBarPercent else p.LoanBarPercent, FontWeight.Bold, lineHeight = 16.5f, mono = true)
         }
         Spacer(Modifier.height(5.625.dp))
         ProgressBar(card.progressPercent, purchase, p)
         Spacer(Modifier.height(15.dp))
         Box(Modifier.fillMaxWidth().height(1.dp).background(p.CardBorder))
-        Spacer(Modifier.height(4.75.dp))
+        // `border-t` + `pt-1`: خط جدا رسم می‌شود، پس فقط ۳٫۷۵ (پیش‌تر ۴٫۷۵).
+        Spacer(Modifier.height(3.75.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.tap { onOpenSchedule(card.id) }, verticalAlignment = Alignment.CenterVertically) {
                 WebText(card.linkText, 11.25f, if (purchase) p.PurchaseLink else p.LoanLink, FontWeight.Bold, lineHeight = 15f)
@@ -530,7 +542,7 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
                 LucideIcon(Lucide.ChevronLeft, 14.dp, if (purchase) p.PurchaseLink else p.LoanLink)
             }
             Spacer(Modifier.weight(1f))
-            WebText(card.note, 11f, p.Note, lineHeight = 14.7f)
+            WebText(card.note, 11f, p.Note, lineHeight = 44f / 3f)
         }
     }
 }
@@ -561,12 +573,12 @@ private fun Schedule(
         ) {
             LucideIcon(Lucide.CircleAlert, 17.dp, p.BannerIcon)
             Spacer(Modifier.width(7.5.dp))
-            WebText(banner, 11.25f, p.BannerText, FontWeight.Bold, lineHeight = 15f)
+            WebText(banner, 11.25f, p.BannerText, FontWeight.Bold, lineHeight = 15f, mono = true)
             Spacer(Modifier.weight(1f))
             Box(
                 Modifier.height(22.2.dp).box(Color(0xFFEC003F), null, 11.25.dp).tap { onStatus(InstallmentStatusFilter.OVERDUE) }.padding(horizontal = 9.375.dp),
                 contentAlignment = Alignment.Center,
-            ) { WebText("نمایش معوقه‌ها", 11f, Color.White, FontWeight.Bold, lineHeight = 14.7f) }
+            ) { WebText("نمایش معوقه‌ها", 11f, Color.White, FontWeight.Bold, lineHeight = 44f / 3f) }
         }
         Spacer(Modifier.height(15.dp))
     }
@@ -581,7 +593,7 @@ private fun Schedule(
             Box(
                 Modifier.height(28.3.dp).box(if (on) onBg else p.ChipOffBg, if (on) null else p.ChipOffBorder, 11.25.dp).tap { onStatus(status) }.padding(horizontal = 12.25.dp),
                 contentAlignment = Alignment.Center,
-            ) { WebText(label, 11.25f, if (on) Color.White else p.ChipOffText, FontWeight.Bold, lineHeight = 15f) }
+            ) { WebText(label, 11.25f, if (on) Color.White else p.ChipOffText, FontWeight.Bold, lineHeight = 15f, mono = true) }
         }
     }
     Spacer(Modifier.height(9.375.dp))
@@ -643,30 +655,32 @@ private fun RowView(ui: InstallmentRowUi, currency: String, p: LoansPalette, onU
             Row(verticalAlignment = Alignment.CenterVertically) {
                 WebText(row.loanName, 11.25f, p.Name, FontWeight.Bold, lineHeight = 15f)
                 Spacer(Modifier.width(7.5.dp))
-                WrapText(row.label, 10f, p.RowLabel, lineHeight = 15f)
+                WrapText(row.label, 10f, p.RowLabel, lineHeight = 15f, mono = true)
             }
             Spacer(Modifier.height(1.875.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LucideIcon(Lucide.CalendarDays, 12.dp, p.RowDue)
                 Spacer(Modifier.width(7.5.dp))
-                Column {
+                // A-3: هر برچسب در WebView دو سطر ۱۶٫۵ است و تاریخ `inline-block` اسکریپت auto-fit (۷px/۱۰٫۵) بالای سطر دوم
+                // می‌نشیند و سطر را ۱۷ می‌کند ⇒ جعبهٔ ۳۳٫۵ (کاوش `getBoundingClientRect` مرجع)؛ پیش‌تر ستون ۲۸٫۳ و وسط‌چین بود.
+                Column(Modifier.height(33.5.dp)) {
                     WebText("سررسید:", 11f, p.RowDue, lineHeight = 16.5f)
                     // اسکریپت numeric-text-auto-fit برچسب تاریخ را تا ۷px کوچک می‌کند تا در ستون جا شود.
-                    WebText(row.dueText.removePrefix("سررسید: "), 7f, p.DetailDate, lineHeight = 10.5f)
+                    WebText(row.dueText.removePrefix("سررسید: "), 7f, p.DetailDate, lineHeight = 10.5f, mono = true)
                 }
                 Spacer(Modifier.width(7.5.dp))
                 if (row.overdue) WrapText("● سررسید گذشته", 11f, p.RowOverdueMarker, FontWeight.Bold, lineHeight = 16.5f)
                 row.paidText?.let { paid ->
-                    Column {
+                    Column(Modifier.height(33.5.dp)) {
                         WebText("● پرداخت در", 11f, p.RowPaidMarker, lineHeight = 16.5f)
-                        WebText(paid.removePrefix("● پرداخت در "), 7f, p.DetailDate, lineHeight = 10.5f)
+                        WebText(paid.removePrefix("● پرداخت در "), 7f, p.DetailDate, lineHeight = 10.5f, mono = true)
                     }
                 }
             }
         }
         Spacer(Modifier.width(11.25.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            WrapText(ui.amountText, 11.25f, if (row.paid) p.RowPaidAmount else p.RowAmount, FontWeight.Black, lineHeight = 15f, strike = row.paid)
+            WrapText(ui.amountText, 11.25f, if (row.paid) p.RowPaidAmount else p.RowAmount, FontWeight.Black, lineHeight = 15f, strike = row.paid, mono = true)
             WebText(currency, 10f, p.RowCurrency, lineHeight = 15f)
         }
         Spacer(Modifier.width(11.25.dp))

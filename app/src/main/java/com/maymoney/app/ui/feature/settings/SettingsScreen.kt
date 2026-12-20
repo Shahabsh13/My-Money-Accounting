@@ -50,6 +50,7 @@ import com.maymoney.app.domain.model.SettingsRowKind
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.components.WebText
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
@@ -134,7 +135,8 @@ private fun T(
 ) {
     Text(
         text = text,
-        modifier = modifier,
+        // A-3: جعبهٔ سطر CSS (`webLineBox`): عنوان ۱۳٫۱۲۵/۱۸٫۷۵ و زیرنویس ۱۱/۱۶٫۵ با ارتفاع طبیعی وزیرمتن ~۰٫۶–۰٫۹dp از مرجع دور بودند.
+        modifier = modifier.webLineBox(size, lineHeight),
         maxLines = 1,
         softWrap = false,
         overflow = overflow,

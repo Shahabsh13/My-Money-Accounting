@@ -52,6 +52,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.LocalWebTabularDigits
+import com.maymoney.app.ui.components.LocalWebTextMetrics
+import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.home.WebText
 import com.maymoney.app.ui.theme.Vazirmatn
 
@@ -72,6 +76,10 @@ fun BudgetsScreen(
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
+        // A-3: Motion + `webLineBox` (مرجع موبایل). همهٔ ارقام این صفحه در WebView داخل `font-mono` هستند (دوره، «۵۰-۳۰-۲۰»،
+        // سقف/مانده/مصرف، درصدها، «۱۱ روز»، سقف روزانه، «N مورد»؛ کاوش dump مرجع) ⇒ tnum صفحه‌ای.
+        LocalWebTextMetrics provides true,
+        LocalWebTabularDigits provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(p.Page)) {
             Column(
@@ -168,7 +176,7 @@ private fun PeriodBar(state: BudgetsUiState, p: BudgetsPalette, onUnwired: (Budg
         ) {
             LucideIcon(Lucide.Sparkles, 12.dp, p.ModelIcon)
             Spacer(Modifier.width(3.75.dp))
-            WebText("مدل \u2066۵۰-۳۰-۲۰\u2069", 10f, p.ModelText, FontWeight.Bold, lineHeight = 13.33f)
+            WebText("مدل \u2066۵۰-۳۰-۲۰\u2069", 10f, p.ModelText, FontWeight.Bold, lineHeight = 40f / 3f)
         }
     }
 }
@@ -256,10 +264,13 @@ private fun Hero(state: BudgetsUiState, p: BudgetsPalette) {
             }
             Text(
                 text = text,
+                modifier = Modifier.webLineBox(11f, 16.5f),
                 style = TextStyle(
                     fontFamily = Vazirmatn, fontSize = 11.sp, lineHeight = 16.5.sp, color = p.DailyText,
                     textDirection = TextDirection.Rtl,
                     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+                    textMotion = WebMetrics.Motion,
+                    fontFeatureSettings = "tnum",
                 ),
                 maxLines = 1,
             )
@@ -309,10 +320,13 @@ private fun CardView(ui: BudgetCardUi, p: BudgetsPalette, onUnwired: (BudgetUnwi
                         append("مانده: ")
                         withStyle(SpanStyle(color = level.text, fontWeight = FontWeight.Bold)) { append(ui.remainingText) }
                     },
+                    modifier = Modifier.webLineBox(10f, 15f),
                     style = TextStyle(
                         fontFamily = Vazirmatn, fontSize = 10.sp, lineHeight = 15.sp, color = p.Muted,
                         textDirection = TextDirection.Rtl, textAlign = TextAlign.Start,
                         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+                        textMotion = WebMetrics.Motion,
+                        fontFeatureSettings = "tnum",
                     ),
                     maxLines = 1,
                 )
@@ -369,11 +383,12 @@ private fun EmptyBox(p: BudgetsPalette, onUnwired: (BudgetUnwiredAction) -> Unit
         Spacer(Modifier.height(11.25.dp))
         Box(Modifier.fillMaxWidth().height(33.dp), contentAlignment = Alignment.Center) { Text(
             text = "با ایجاد بودجه برای سوپرمارکت، رستوران، بنزین و پوشاک هزینه‌های خود را کنترل کنید.",
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().webLineBox(11f, 16.5f),
             style = TextStyle(
                 fontFamily = Vazirmatn, fontSize = 11.sp, lineHeight = 16.5.sp, color = p.EmptyBody,
                 textAlign = TextAlign.Center, textDirection = TextDirection.Rtl,
                 lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+                textMotion = WebMetrics.Motion,
             ),
         ) }
         Spacer(Modifier.height(11.25.dp + 3.75.dp))

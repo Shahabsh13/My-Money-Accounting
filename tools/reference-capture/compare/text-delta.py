@@ -4,7 +4,9 @@
 
 usage: text-delta.py REF_DIR NATIVE_DIR name [name ...] [--limit=2] [--miny=Y] [--maxy=Y] [--quiet]
 For every Native text node whose exact text also occurs in the reference, the nearest reference element with that text is
-paired; dCy = vertical centre delta, dR/dL = right/left edge deltas. Lines with |dCy| > limit, or both edges > limit, are
+paired; dCy = vertical centre delta, dR/dL = right/left edge deltas. With --loose, a Native text with no exact match is
+also paired by its text without digits, separators, spaces and bidi marks (the reference dump keeps only an element's own
+text, so «سقف ماهانه: ۳۰،۰۰۰،۰۰۰ ریال» pairs with the line box «سقف ماهانه:  ریال» whose digits sit in a font-mono child). Lines with |dCy| > limit, or both edges > limit, are
 listed. The summary line per name: matched, max |dCy|, mean |dCy|, count over the limit, Native-only texts.
 """
 import os
@@ -23,6 +25,13 @@ N = re.compile(r'\[([\d.\-]+),([\d.\-]+) ([\d.]+)x([\d.]+)\] text="(.*?)"')
 
 def norm(t):
     return t.replace('\u2060', '').replace('\u200b', '').replace('\u00a0', ' ').strip()
+
+
+LOOSE = re.compile(r'[\s\-0-9\u06F0-\u06F9\u0660-\u0669\u060C,/٪%\u2066-\u2069\u200e\u200f\u200c()]')
+
+
+def loose(t):
+    return LOOSE.sub('', t)
 
 
 for n in names:
@@ -46,6 +55,14 @@ for n in names:
             if (box[2] == 0 and box[3] == 0) or not (miny <= box[1] <= maxy):
                 continue  # not placed (e.g. a LazyColumn item outside the viewport)
             nat.setdefault(norm(m.group(5)), []).append(box)
+    if 'loose' in opts:
+        lref = {}
+        for t, boxes in ref.items():
+            if loose(t):
+                lref.setdefault(loose(t), []).extend(boxes)
+        for t in list(nat):
+            if t not in ref and loose(t) in lref:
+                ref[t] = lref[loose(t)]
     bad, cys = [], []
     for t, boxes in nat.items():
         if t not in ref:
