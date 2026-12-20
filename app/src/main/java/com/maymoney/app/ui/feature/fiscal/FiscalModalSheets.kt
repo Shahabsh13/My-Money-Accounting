@@ -40,6 +40,9 @@ import androidx.compose.ui.unit.dp
 import com.maymoney.app.domain.model.FiscalTrialTab
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.CssGap
+import com.maymoney.app.ui.components.WebFracColumn
+import com.maymoney.app.ui.components.cssHeight
 
 /*
  * سه لایهٔ `fixed inset-0 z-60` روی پنجرهٔ جزئیات (روی ۳۹۳px تمام‌صفحه): «چک و بازبینی سرفصل حساب‌ها» (تراز آزمایشی)،
@@ -54,10 +57,14 @@ private fun ModalFrame(
     title: String,
     p: FiscalYearsPalette,
     onClose: () -> Unit,
+    top: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(Modifier.fillMaxSize().background(p.Panel).fiscalTap {}) {
-        Row(Modifier.fillMaxWidth().height(57.5.dp).padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
+      // A-4: سربرگ ۵۷٫۵ + خط و نوار ابزار [top] روی یک پشتهٔ کسری (`WebFracColumn`)؛ پیش‌تر گرد کردن px هر بخش (۵۷٫۵، ۱۱٫۲۵،
+      // ۴۱٫۵، ۷٫۵) فهرست را ~۰٫۷dp پایین می‌برد.
+      WebFracColumn(Modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth().height(57.5.dp).cssHeight(57.5f).padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
             LucideIcon(icon, 20.dp, iconColor)
             Spacer(Modifier.width(7.5.dp))
             FT(title, 13.125f, p.Title, FontWeight.Black, 18.75f, mono = true)
@@ -69,7 +76,9 @@ private fun ModalFrame(
                 LucideIcon(Lucide.X, 20.dp, p.Muted)
             }
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line).cssHeight(1f))
+        top()
+      }
         Column(Modifier.weight(1f).fillMaxWidth(), content = content)
         Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line))
         Box(Modifier.fillMaxWidth().height(22.5.dp).background(p.Panel))
@@ -100,16 +109,31 @@ private fun SearchField(query: String, p: FiscalYearsPalette, onQuery: (String) 
 
 /** فهرست ردیف‌ها با خط جداکنندهٔ میانشان (`divide-y`) یا متن خالی `text-center py-8`. */
 @Composable
-private fun <T> RowList(items: List<T>, emptyText: String, divider: Color, p: FiscalYearsPalette, row: @Composable (T) -> Unit) {
-    if (items.isEmpty()) {
-        FT(emptyText, 11.25f, p.RowMeta, FontWeight.Normal, 15f, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 30.dp))
-        return
-    }
-    items.forEachIndexed { index, item ->
-        if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(divider))
-        row(item)
+private fun <T> RowList(
+    items: List<T>,
+    emptyText: String,
+    divider: Color,
+    p: FiscalYearsPalette,
+    rowCss: (T) -> Float,
+    row: @Composable (T, Modifier) -> Unit,
+) {
+    // A-4: ردیف‌ها با ارتفاع CSS خود روی پشتهٔ کسری (`py-2.5` ۹٫۳۷۵ هر ردیف ۲۸٫۱۲۵px در ۳x بود ⇒ رانش ~۰٫۰۴dp در هر ردیف).
+    WebFracColumn(Modifier.fillMaxWidth().padding(horizontal = 15.dp)) {
+        CssGap(15f)
+        if (items.isEmpty()) {
+            FT(emptyText, 11.25f, p.RowMeta, FontWeight.Normal, 15f, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 30.dp))
+        }
+        items.forEachIndexed { index, item ->
+            if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(divider).cssHeight(1f))
+            row(item, Modifier.cssHeight(rowCss(item)))
+        }
+        CssGap(15f)
     }
 }
+
+/** ردیف `py-2.5` با نام (۱۵؛ با لوگوی بانک ۱۸)، زیرسطر `mt-0.5` ۱۳٫۳۳ و ستون مبلغ ۲۸٫۳۳ در چپ (`items-center`). */
+private fun listRowCss(nameLine: Float, hasSubLine: Boolean): Float =
+    18.75f + maxOf(nameLine + if (hasSubLine) 1.875f + 13.3333f else 0f, 15f + 13.3333f)
 
 /** نشان لوگوی بانک 069 (۱۸dp، گوشهٔ ۶، حاشیهٔ ۱dp، تصویر ۱۶ با padding ۲). */
 @Composable
@@ -133,8 +157,9 @@ internal fun FiscalTrialSheet(
     onQuery: (String) -> Unit,
     onClose: () -> Unit,
 ) {
-    ModalFrame(Lucide.BookOpenCheck, p.Sky, "چک و بازبینی سرفصل حساب‌ها", p, onClose) {
-        Column(Modifier.fillMaxWidth().background(p.ToolBg).padding(11.25.dp)) {
+    val tools: @Composable () -> Unit = {
+        Column(Modifier.fillMaxWidth().height(104.5.dp).cssHeight(104.5f).background(p.ToolBg).padding(horizontal = 11.25.dp)) {
+            Spacer(Modifier.height(11.25.dp))
             Row(
                 Modifier.fillMaxWidth().height(41.5.dp).fiscalBox(p.TabsBg, p.Line, RoundedCornerShape(15.dp)).padding(4.75.dp),
                 horizontalArrangement = Arrangement.spacedBy(5.625.dp),
@@ -149,16 +174,21 @@ internal fun FiscalTrialSheet(
             Spacer(Modifier.height(7.5.dp))
             SearchField(state.trialQuery, p, onQuery)
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line))
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(15.dp)) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line).cssHeight(1f))
+    }
+    ModalFrame(Lucide.BookOpenCheck, p.Sky, "چک و بازبینی سرفصل حساب‌ها", p, onClose, top = tools) {
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
             val temporary = state.trialTab == FiscalTrialTab.TEMPORARY
-            RowList(state.trialRows, state.trialEmptyText, p.RowDivider, p) { row ->
+            RowList(
+                state.trialRows, state.trialEmptyText, p.RowDivider, p,
+                rowCss = { listRowCss(if (it.logo != null) 18f else 15f, it.groupText.isNotEmpty()) },
+            ) { row, rowModifier ->
                 val groupColor = when {
                     !temporary -> p.PermGroup
                     row.income -> p.TrialIncome
                     else -> p.TrialExpense
                 }
-                Row(Modifier.fillMaxWidth().background(p.RowBg).padding(vertical = 9.375.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(rowModifier.fillMaxWidth().background(p.RowBg).padding(vertical = 9.375.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             val logo = row.logo
@@ -168,8 +198,10 @@ internal fun FiscalTrialSheet(
                             }
                             FT(row.name, 11.25f, p.RowName, FontWeight.Bold, 15f)
                         }
-                        Spacer(Modifier.height(1.875.dp))
-                        FT(row.groupText, 10f, groupColor, FontWeight.Normal, 13.3333f)
+                        if (row.groupText.isNotEmpty()) {
+                            Spacer(Modifier.height(1.875.dp))
+                            FT(row.groupText, 10f, groupColor, FontWeight.Normal, 13.3333f)
+                        }
                     }
                     Spacer(Modifier.weight(1f))
                     Column(horizontalAlignment = Alignment.End) {
@@ -214,35 +246,40 @@ private fun RowScope.Tab(
 @Composable
 internal fun FiscalClosingSheet(closing: FiscalClosingUi, p: FiscalYearsPalette, onClose: () -> Unit) {
     ModalFrame(Lucide.Receipt, p.Purple, closing.title, p, onClose) {
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(15.dp)) {
-            Column(
-                Modifier.fillMaxWidth().fiscalBox(p.ClosingBoxBg, p.Line, RoundedCornerShape(15.dp)).padding(12.25.dp),
-                verticalArrangement = Arrangement.spacedBy(7.5.dp),
-            ) {
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+          // A-4: پشتهٔ کسری با ارتفاع CSS هر بخش (جعبهٔ ۸۴٫۵ = حاشیه + `p-3` + سه سطر ۱۵ با `mb-2`، `space-y-4`).
+          WebFracColumn(Modifier.fillMaxWidth().padding(horizontal = 15.dp)) {
+            CssGap(15f)
+            WebFracColumn(Modifier.fillMaxWidth().cssHeight(84.5f).fiscalBox(p.ClosingBoxBg, p.Line, RoundedCornerShape(15.dp)).padding(12.25.dp)) {
                 InfoLine("سند اختتامیه:", closing.closingDocText, p.ClosingValue, mono = true, p = p)
+                CssGap(7.5f)
                 InfoLine("سود منتقل شده به:", closing.destination, p.ClosingDestination, mono = false, p = p)
+                CssGap(7.5f)
                 InfoLine("سند افتتاحیه دوره بعد:", closing.openingDocText, p.ClosingValue, mono = true, p = p)
             }
-            Spacer(Modifier.height(15.dp))
-            FT("حساب‌های دائم منتقل‌شده:", 11.25f, p.SectionTitle, FontWeight.Bold, 15f)
-            Spacer(Modifier.height(7.5.dp))
-            Column(Modifier.fillMaxWidth().fiscalBox(p.ClosingBoxBg, p.Line, RoundedCornerShape(15.dp)).padding(8.5.dp)) {
+            CssGap(15f)
+            FT("حساب‌های دائم منتقل‌شده:", 11.25f, p.SectionTitle, FontWeight.Bold, 15f, modifier = Modifier.cssHeight(15f))
+            CssGap(7.5f)
+            // A-4: ردیف‌های ۳۰ + خط ۱ روی پشتهٔ کسری (`py-2` ۷٫۵ = ۲۲٫۵px در ۳x ⇒ هر ردیف ۰٫۳۳dp بلندتر بود).
+            WebFracColumn(Modifier.fillMaxWidth().fiscalBox(p.ClosingBoxBg, p.Line, RoundedCornerShape(15.dp)).padding(8.5.dp)) {
                 closing.accounts.forEachIndexed { index, (name, amount) ->
-                    if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(p.ListDivider))
-                    Row(Modifier.fillMaxWidth().background(p.RowBg).padding(vertical = 7.5.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(p.ListDivider).cssHeight(1f))
+                    Row(Modifier.fillMaxWidth().cssHeight(30f).background(p.RowBg).padding(vertical = 7.5.dp), verticalAlignment = Alignment.CenterVertically) {
                         FT(name, 11.25f, p.RowName, FontWeight.Normal, 15f)
                         Spacer(Modifier.weight(1f))
                         FT(amount, 11.25f, p.ClosingDestination, FontWeight.Bold, 15f, mono = true)
                     }
                 }
             }
+            CssGap(15f)
+          }
         }
     }
 }
 
 @Composable
 private fun InfoLine(label: String, value: String, color: Color, mono: Boolean, p: FiscalYearsPalette) {
-    Row(Modifier.fillMaxWidth().height(15.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().height(15.dp).cssHeight(15f), verticalAlignment = Alignment.CenterVertically) {
         FT(label, 11.25f, p.ClosingLabel, FontWeight.Normal, 15f)
         Spacer(Modifier.weight(1f))
         FT(value, 11.25f, color, FontWeight.Bold, 15f, mono = mono)
@@ -252,14 +289,16 @@ private fun InfoLine(label: String, value: String, color: Color, mono: Boolean, 
 /** «تراکنش‌های دوره مالی …»: جست‌وجو و اسناد بایگانی‌شده (عنوان، «سند #N · حساب · تاریخ»، مبلغ با علامت نوع). */
 @Composable
 internal fun FiscalArchiveSheet(state: FiscalYearsUiState, p: FiscalYearsPalette, onQuery: (String) -> Unit, onClose: () -> Unit) {
-    ModalFrame(Lucide.FileText, p.Sky, state.archiveTitle, p, onClose) {
-        Box(Modifier.fillMaxWidth().background(p.ToolBg).padding(11.25.dp)) {
+    val tools: @Composable () -> Unit = {
+        Box(Modifier.fillMaxWidth().background(p.ToolBg).padding(11.25.dp).cssHeight(55.5f)) {
             SearchField(state.archiveQuery, p, onQuery)
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line))
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(15.dp)) {
-            RowList(state.archiveRows, state.archiveEmptyText, p.ListDivider, p) { row ->
-                Row(Modifier.fillMaxWidth().background(p.RowBg).padding(vertical = 9.375.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line).cssHeight(1f))
+    }
+    ModalFrame(Lucide.FileText, p.Sky, state.archiveTitle, p, onClose, top = tools) {
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+            RowList(state.archiveRows, state.archiveEmptyText, p.ListDivider, p, rowCss = { listRowCss(15f, true) }) { row, rowModifier ->
+                Row(rowModifier.fillMaxWidth().background(p.RowBg).padding(vertical = 9.375.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column {
                         FT(row.title, 11.25f, p.RowName, FontWeight.Bold, 15f)
                         Spacer(Modifier.height(1.875.dp))

@@ -62,6 +62,10 @@ import com.maymoney.app.domain.model.PermissionKey
 import com.maymoney.app.domain.model.PermissionsPageView
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.CssGap
+import com.maymoney.app.ui.components.WebFracColumn
+import com.maymoney.app.ui.components.cssHeight
+import com.maymoney.app.ui.components.cssLines
 import com.maymoney.app.ui.components.WebText
 import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
@@ -95,18 +99,24 @@ fun PermissionsScreen(
                     .windowInsetsPadding(WindowInsets.statusBars)
                     .padding(15.dp),
             ) {
-                Header(state.title, p, onBack)
-                Spacer(Modifier.height(15.dp))
+                // A-4: بالای ثابت و فهرست کارت‌ها روی پشتهٔ کسری (`WebFracColumn`) با ارتفاع CSS هر بخش؛ پیش‌تر گرد کردن px
+                // padding ۱۲٫۲۵، `mt-2`/`pt-2` ۷٫۵ و نشان‌های ۱۵٫۵ هر کارت را ~۰٫۷۵dp بلندتر می‌کرد (کارت هفتم ۵dp پایین).
                 val view = state.view
+                WebFracColumn(Modifier.fillMaxWidth()) {
+                    Header(state.title, p, onBack, Modifier.cssHeight(49.75f))
+                    CssGap(15f)
+                    if (view != null) {
+                        Summary(view, p)
+                        CssGap(15f)
+                    }
+                }
                 if (view != null) {
-                    Summary(view, p)
-                    Spacer(Modifier.height(15.dp))
-                    Column(
-                        modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 1.875.dp),
-                        verticalArrangement = Arrangement.spacedBy(9.375.dp),
-                    ) {
-                        view.cards.forEach { card ->
-                            Card(card, state, p, onToggleDetails, onUnwired)
+                    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+                        WebFracColumn(Modifier.fillMaxWidth().padding(start = 1.875.dp)) {
+                            view.cards.forEachIndexed { index, card ->
+                                if (index > 0) CssGap(9.375f)
+                                Card(card, state, p, onToggleDetails, onUnwired)
+                            }
                         }
                     }
                     Spacer(Modifier.height(15.dp))
@@ -178,8 +188,8 @@ private fun labeled(label: String, labelColor: Color, text: String, textColor: C
 
 /** سربرگ: دکمهٔ ۳۵ (`p-2 rounded-xl`، `ArrowRight` ۲۰)، فاصلهٔ ۱۱٫۲۵، سپر ۳۷٫۵ با گرادیان، فاصلهٔ ۹٫۳۷۵ و عنوان ۱۳٫۱۲۵؛ `pb-3` و خط پایین. */
 @Composable
-private fun Header(title: String, p: PermissionsPalette, onBack: () -> Unit) {
-    Column(Modifier.fillMaxWidth()) {
+private fun Header(title: String, p: PermissionsPalette, onBack: () -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().height(37.5.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
                 Modifier.size(35.dp).box(p.BackBg, null, RoundedCornerShape(11.25.dp)).tap(onBack)
@@ -212,16 +222,16 @@ private fun Header(title: String, p: PermissionsPalette, onBack: () -> Unit) {
 /** کارت `bg-stone-850/90 p-3.5`: سطر برچسب/شمار/درصد، نوار ۷٫۵ و جعبهٔ «امنیت و حریم خصوصی». */
 @Composable
 private fun Summary(view: PermissionsPageView, p: PermissionsPalette) {
-    Column(Modifier.fillMaxWidth().box(p.SummaryBg, p.SummaryBorder, RoundedCornerShape(15.dp)).padding(14.125.dp)) {
-        Row(Modifier.fillMaxWidth().height(16.5.dp), verticalAlignment = Alignment.CenterVertically) {
+    WebFracColumn(Modifier.fillMaxWidth().box(p.SummaryBg, p.SummaryBorder, RoundedCornerShape(15.dp)).padding(14.125.dp)) {
+        Row(Modifier.fillMaxWidth().height(16.5.dp).cssHeight(16.5f), verticalAlignment = Alignment.CenterVertically) {
             T(view.summaryLabel, 11.25f, p.SummaryLabel, FontWeight.Bold, lineHeight = 15f)
             Spacer(Modifier.width(7.5.dp))
             T(view.countText, 11f, p.Count, FontWeight.Black, lineHeight = 16.5f, mono = true)
             Spacer(Modifier.weight(1f))
             T(view.percentText, 11.25f, p.Percent, FontWeight.Black, lineHeight = 15f, mono = true)
         }
-        Spacer(Modifier.height(9.375.dp))
-        Box(Modifier.fillMaxWidth().height(7.5.dp).clip(CircleShape).background(p.Track)) {
+        CssGap(9.375f)
+        Box(Modifier.fillMaxWidth().height(7.5.dp).cssHeight(7.5f).clip(CircleShape).background(p.Track)) {
             val (from, to) = p.bar(view.barTone)
             if (view.percent > 0) {
                 Box(
@@ -230,7 +240,7 @@ private fun Summary(view: PermissionsPageView, p: PermissionsPalette) {
                 )
             }
         }
-        Spacer(Modifier.height(9.375.dp))
+        CssGap(9.375f)
         Row(
             modifier = Modifier.fillMaxWidth().box(p.PrivacyBg, p.PrivacyBorder, RoundedCornerShape(11.25.dp))
                 .padding(start = 8.5.dp, end = 8.5.dp, top = 4.75.dp, bottom = 8.5.dp),
@@ -260,10 +270,13 @@ private fun Card(
     onUnwired: (PermissionsUnwiredAction) -> Unit,
 ) {
     val on = card.granted
-    Column(
+    // حاشیه ۱ + `p-3` ۱۱٫۲۵ = ۱۲٫۲۵ بالا و پایین؛ هر بخش با ارتفاع CSS خود (نشان‌ها ردیف‌های ۱۵٫۵ با `gap-1.5`، زیرنویس سطرهای
+    // ۱۳٫۱۲۵، `mt-2 pt-2` ۷٫۵ + خط + ۷٫۵، دکمهٔ توضیحات ۱۵٫۷۵).
+    WebFracColumn(
         Modifier.fillMaxWidth().alpha(if (on) 1f else 0.8f)
-            .box(if (on) p.CardOnBg else p.CardOffBg, p.CardBorder, RoundedCornerShape(15.dp)).padding(12.25.dp),
+            .box(if (on) p.CardOnBg else p.CardOffBg, p.CardBorder, RoundedCornerShape(15.dp)).padding(horizontal = 12.25.dp),
     ) {
+        CssGap(12.25f)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
             Box(
                 Modifier.padding(top = 1.875.dp).size(33.75.dp)
@@ -273,8 +286,9 @@ private fun Card(
                 LucideIcon(icon(card.key), 18.dp, if (on) p.OnIcon.getValue(card.key) else p.OffIcon)
             }
             Spacer(Modifier.width(9.375.dp))
-            Column(Modifier.weight(1f)) {
+            WebFracColumn(Modifier.weight(1f)) {
                 FlowRow(
+                    modifier = Modifier.cssLines(15.5f, 5.625f),
                     horizontalArrangement = Arrangement.spacedBy(5.625.dp),
                     verticalArrangement = Arrangement.spacedBy(5.625.dp),
                 ) {
@@ -289,23 +303,23 @@ private fun Card(
                     val critical = card.criticalBadge
                     if (critical != null) Badge(critical, p.CriticalText, p.CriticalBg, p.CriticalBorder)
                 }
-                Spacer(Modifier.height(1.875.dp))
-                Paragraph(AnnotatedString(WebText.blinkLineBreaks(card.subtitle)), 10.5f, p.Subtitle, p.BodyWeight, 13.125f, maxLines = 2)
+                CssGap(1.875f)
+                Paragraph(AnnotatedString(WebText.blinkLineBreaks(card.subtitle)), 10.5f, p.Subtitle, p.BodyWeight, 13.125f, maxLines = 2, modifier = Modifier.cssLines(13.125f))
             }
             Spacer(Modifier.width(9.375.dp))
             Switch(on, p, Modifier.padding(top = 1.875.dp)) { onUnwired(PermissionsUnwiredAction.TOGGLE) }
         }
-        Spacer(Modifier.height(7.5.dp))
-        Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line))
-        Spacer(Modifier.height(7.5.dp))
+        CssGap(7.5f)
+        Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line).cssHeight(1f))
+        CssGap(7.5f)
         val open = state.expanded == card.key
-        Row(Modifier.tap { onToggleDetails(card.key) }, verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.cssHeight(15.75f).tap { onToggleDetails(card.key) }, verticalAlignment = Alignment.CenterVertically) {
             T(state.detailsLabel, 10.5f, if (on) p.DetailsOnText else p.DetailsOffText, FontWeight.Medium, lineHeight = 15.75f)
             Spacer(Modifier.width(3.75.dp))
             LucideIcon(if (open) Lucide.ChevronUp else Lucide.ChevronDown, 13.dp, p.DetailsChevron)
         }
         if (open) {
-            Spacer(Modifier.height(7.5.dp))
+            CssGap(7.5f)
             Column(Modifier.fillMaxWidth().box(p.BoxBg, p.BoxBorder, RoundedCornerShape(11.25.dp)).padding(10.375.dp)) {
                 Paragraph(labeled(state.whyLabel, p.WhyLabel, card.whyNeeded, p.WhyText, p.BodyWeight), 10.5f, p.WhyText, p.BodyWeight, 17.0625f)
                 Spacer(Modifier.height(5.625.dp))
@@ -314,6 +328,7 @@ private fun Card(
                 Paragraph(labeled(state.privacyNoteLabel, p.NoteLabel, card.privacyNote, p.NoteText, p.BodyWeight), 10.5f, p.NoteText, p.BodyWeight, 17.0625f)
             }
         }
+        CssGap(12.25f)
     }
 }
 

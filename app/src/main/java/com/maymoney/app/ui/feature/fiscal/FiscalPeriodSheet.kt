@@ -27,6 +27,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.CssGap
+import com.maymoney.app.ui.components.WebFracColumn
+import com.maymoney.app.ui.components.cssHeight
 
 /**
  * پنجرهٔ جزئیات دوره (`fixed inset-0 z-50` که روی ۳۹۳px تمام‌صفحه است): سربرگ ثابت (جعبهٔ `CalendarRange` زمردی/بنفش، عنوان،
@@ -81,21 +84,25 @@ internal fun FiscalPeriodSheet(
             }
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line))
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.75.dp)) {
-            Row(Modifier.height(15.dp), verticalAlignment = Alignment.CenterVertically) {
+        // A-4: پشتهٔ کسری (`WebFracColumn`) با ارتفاع CSS جعبه‌ها (آمار ۶۷٫۲۵، خالص ۶۳٫۵ باز / ۶۷٫۲۵ بسته)؛ پیش‌تر گرد کردن px
+        // padding ۱۲٫۲۵ و سطرهای ۱۶٫۵/۲۲٫۵ «عملیات حسابداری» را ~۰٫۹dp پایین می‌برد.
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+          WebFracColumn(Modifier.fillMaxWidth().padding(horizontal = 18.75.dp)) {
+            CssGap(18.75f)
+            Row(Modifier.height(15.dp).cssHeight(15f), verticalAlignment = Alignment.CenterVertically) {
                 LucideIcon(Lucide.FileText, 14.dp, p.Emerald)
                 Spacer(Modifier.width(5.625.dp))
                 FT("اطلاعات و شاخص‌های مالی دوره", 11.25f, p.Muted, FontWeight.Bold, 15f)
             }
-            Spacer(Modifier.height(9.375.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
+            CssGap(9.375f)
+            Row(Modifier.fillMaxWidth().cssHeight(67.25f), horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
                 StatBox(detail.incomeLabel, detail.incomeText, p.Income, p)
                 StatBox(detail.expenseLabel, detail.expenseText, p.Expense, p)
             }
-            Spacer(Modifier.height(9.375.dp))
+            CssGap(9.375f)
             val netColor = if (detail.netPositive) p.Net else p.NetLoss
             Row(
-                Modifier.fillMaxWidth().fiscalBox(p.StatBg, p.Line, RoundedCornerShape(15.dp))
+                Modifier.fillMaxWidth().cssHeight(if (d.open) 63.5f else 67.25f).fiscalBox(p.StatBg, p.Line, RoundedCornerShape(15.dp))
                     .padding(if (d.open) 12.25.dp else 14.125.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -114,11 +121,11 @@ internal fun FiscalPeriodSheet(
                     }
                 }
             }
-            Spacer(Modifier.height(18.75.dp))
-            Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line))
-            Spacer(Modifier.height(7.5.dp))
-            FT("عملیات حسابداری", 11.25f, p.SectionTitle, FontWeight.Bold, 15f)
-            Spacer(Modifier.height(7.5.dp))
+            CssGap(18.75f)
+            Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line).cssHeight(1f))
+            CssGap(7.5f)
+            FT("عملیات حسابداری", 11.25f, p.SectionTitle, FontWeight.Bold, 15f, modifier = Modifier.cssHeight(15f))
+            CssGap(7.5f)
             Column(verticalArrangement = Arrangement.spacedBy(7.5.dp)) {
                 if (d.open) {
                     Action(
@@ -147,6 +154,8 @@ internal fun FiscalPeriodSheet(
                     ) { onUnwired(FiscalYearsUnwiredAction.REOPEN) }
                 }
             }
+            CssGap(18.75f)
+          }
         }
     }
 }

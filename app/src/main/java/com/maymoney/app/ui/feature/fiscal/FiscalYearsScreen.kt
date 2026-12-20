@@ -43,6 +43,9 @@ import com.maymoney.app.domain.model.FiscalCardTone
 import com.maymoney.app.domain.model.FiscalTrialTab
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.CssGap
+import com.maymoney.app.ui.components.WebFracColumn
+import com.maymoney.app.ui.components.cssHeight
 import com.maymoney.app.ui.components.webLineBox
 
 /**
@@ -78,16 +81,19 @@ fun FiscalYearsScreen(
         Box(modifier = modifier.fillMaxSize().background(p.Page).windowInsetsPadding(WindowInsets.statusBars)) {
             // سربرگ `sticky` در WebView عملاً با صفحه اسکرول می‌شود (مرجع `fiscal-list-bottom-*`: پس از ۲۸۱٫۳ اسکرول سربرگ دیده
             // نمی‌شود)؛ پس سربرگ هم داخل همان ستون اسکرول است. زمینهٔ ستون همان `main` (`flex-1`) است تا زیر محتوای کوتاه هم پر شود.
+            // A-4: پشتهٔ کسری (`WebFracColumn`) با ارتفاع CSS هر بخش؛ پیش‌تر گرد کردن px فاصله‌ها هر کارت را ~۰٫۵dp بلندتر می‌کرد
+            // (گام کارت ۱۸۶ به‌جای ۱۸۵٫۵ و نمای پایین ۲٫۷dp جابه‌جا).
             Column(Modifier.fillMaxSize().background(p.Main).verticalScroll(listScroll)) {
-                Header(state.view?.countText.orEmpty(), p, onBack)
-                Column(
-                    Modifier.fillMaxWidth().padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
-                ) {
-                    InfoPill(p)
-                    Spacer(Modifier.height(13.125.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(11.25.dp)) {
-                        state.cards.forEachIndexed { index, card -> PeriodCard(card, p) { onSelect(index) } }
+                WebFracColumn(Modifier.fillMaxWidth()) {
+                    Header(state.view?.countText.orEmpty(), p, onBack, Modifier.cssHeight(62.5f))
+                    CssGap(15f)
+                    InfoPill(p, Modifier.padding(horizontal = 15.dp).cssHeight(42.375f))
+                    CssGap(13.125f)
+                    state.cards.forEachIndexed { index, card ->
+                        if (index > 0) CssGap(11.25f)
+                        PeriodCard(card, p, Modifier.padding(horizontal = 15.dp).cssHeight(CARD_HEIGHT)) { onSelect(index) }
                     }
+                    CssGap(105f)
                 }
             }
             // `fixed bottom-16 left-4 w-13 h-13`: ۱۵ از چپ و ۵۹٫۹ از پایین (بالای نوار ۴۶).
@@ -124,8 +130,8 @@ fun FiscalYearsScreen(
 
 /** سربرگ `px-4 py-3.5 border-b`: دکمهٔ ۳۵٫۳ (`p-1.5 -mr-1 rounded-xl`، `ChevronRight` ۲۴)، فاصلهٔ ۱۱٫۲۵، عنوان ۱۵/۹۰۰؛ شمار ۱۱/۷۰۰ در چپ. */
 @Composable
-private fun Header(countText: String, p: FiscalYearsPalette, onBack: () -> Unit) {
-    Column(Modifier.fillMaxWidth().background(p.Page)) {
+private fun Header(countText: String, p: FiscalYearsPalette, onBack: () -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth().background(p.Page)) {
         Row(
             Modifier.fillMaxWidth().height(61.5.dp).absolutePadding(left = 15.dp, right = 11.25.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -148,8 +154,8 @@ private fun Header(countText: String, p: FiscalYearsPalette, onBack: () -> Unit)
 
 /** جعبهٔ `p-3 rounded-2xl` راهنما که 212 متنش را پنهان می‌کند: فقط آیکون `Info` ۱۶ با `mt-0.5` (ارتفاع ۴۲٫۴). */
 @Composable
-private fun InfoPill(p: FiscalYearsPalette) {
-    Box(Modifier.fillMaxWidth().height(42.4.dp).fiscalBox(p.InfoBg, p.InfoBorder, RoundedCornerShape(15.dp)).padding(start = 12.25.dp, top = 14.125.dp)) {
+private fun InfoPill(p: FiscalYearsPalette, modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxWidth().height(42.375.dp).fiscalBox(p.InfoBg, p.InfoBorder, RoundedCornerShape(15.dp)).padding(start = 12.25.dp, top = 14.125.dp)) {
         LucideIcon(Lucide.Info, 16.dp, p.Emerald)
     }
 }
@@ -159,22 +165,24 @@ private fun InfoPill(p: FiscalYearsPalette) {
  * سطر تاریخ‌ها (۳۷٫۵؛ مقدار ۱۹ زیر برچسب) و پایین کارت (`mt-3 pt-2.5 border-t`، ۱۶٫۵).
  */
 @Composable
-private fun PeriodCard(ui: FiscalCardUi, p: FiscalYearsPalette, onClick: () -> Unit) {
+private fun PeriodCard(ui: FiscalCardUi, p: FiscalYearsPalette, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val card = ui.card
     val shape = RoundedCornerShape(15.dp)
-    Box(Modifier.fillMaxWidth().fiscalBox(p.CardBg, p.CardBorder, shape).fiscalTap(onClick)) {
+    Box(modifier.fillMaxWidth().fiscalBox(p.CardBg, p.CardBorder, shape).fiscalTap(onClick)) {
         Box(Modifier.matchParentSize().padding(1.dp)) {
             Box(
                 Modifier.align(AbsoluteAlignment.TopLeft).width(5.625.dp).fillMaxHeight()
                     .background(if (card.open) p.StripeOpen else FiscalYearsPalette.StripeClosed),
             )
         }
-        Column(Modifier.fillMaxWidth().absolutePadding(left = 23.5.dp, right = 16.dp, top = 16.dp, bottom = 16.dp)) {
-            Row(Modifier.fillMaxWidth().height(43.1.dp), verticalAlignment = Alignment.Top) {
-                Column {
-                    FT("عنوان", 11.25f, p.Label, FontWeight.Medium, 15f)
-                    Spacer(Modifier.height(1.875.dp))
-                    Row {
+        // ارتفاع CSS هر بخش (حاشیه ۱ + `p-4` ۱۵ = ۱۶ بالا و پایین؛ جمع ۱۷۴٫۲۵ = [CARD_HEIGHT]).
+        WebFracColumn(Modifier.fillMaxWidth().absolutePadding(left = 23.5.dp, right = 16.dp)) {
+            CssGap(16f)
+            Row(Modifier.fillMaxWidth().cssHeight(43.125f), verticalAlignment = Alignment.Top) {
+                WebFracColumn {
+                    FT("عنوان", 11.25f, p.Label, FontWeight.Medium, 15f, modifier = Modifier.cssHeight(15f))
+                    CssGap(1.875f)
+                    Row(Modifier.cssHeight(26.25f)) {
                         FT(card.titleText, 16.875f, p.CardTitle, FontWeight.Black, 26.25f, mono = true, tracking = 0.025f, modifier = Modifier.alignByBaseline())
                         if (card.showsYearBadge) {
                             Spacer(Modifier.width(5.625.dp))
@@ -183,10 +191,10 @@ private fun PeriodCard(ui: FiscalCardUi, p: FiscalYearsPalette, onClick: () -> U
                     }
                 }
                 Spacer(Modifier.weight(1f))
-                Column(horizontalAlignment = Alignment.End) {
-                    FT("وضعیت", 11.25f, p.Label, FontWeight.Medium, 15f)
-                    Spacer(Modifier.height(1.875.dp))
-                    Row(Modifier.height(15.dp), verticalAlignment = Alignment.CenterVertically) {
+                WebFracColumn(horizontalAlignment = Alignment.End) {
+                    FT("وضعیت", 11.25f, p.Label, FontWeight.Medium, 15f, modifier = Modifier.cssHeight(15f))
+                    CssGap(1.875f)
+                    Row(Modifier.height(15.dp).cssHeight(15f), verticalAlignment = Alignment.CenterVertically) {
                         if (card.open) {
                             Box(Modifier.size(7.5.dp).fiscalBox(p.OpenDot, null, CircleShape))
                         } else {
@@ -197,27 +205,31 @@ private fun PeriodCard(ui: FiscalCardUi, p: FiscalYearsPalette, onClick: () -> U
                     }
                 }
             }
-            Spacer(Modifier.height(11.25.dp))
-            Box(Modifier.fillMaxWidth().height(1.dp).background(p.CardDivider))
-            Spacer(Modifier.height(11.25.dp))
-            Row(Modifier.fillMaxWidth().height(37.5.dp), verticalAlignment = Alignment.Top) {
+            CssGap(11.25f)
+            Box(Modifier.fillMaxWidth().height(1.dp).background(p.CardDivider).cssHeight(1f))
+            CssGap(11.25f)
+            Row(Modifier.fillMaxWidth().height(37.5.dp).cssHeight(37.5f), verticalAlignment = Alignment.Top) {
                 DateColumn("تاریخ شروع", card.startText, Alignment.Start, p)
                 Spacer(Modifier.weight(1f))
                 DateColumn("تاریخ پایان", card.endText, Alignment.End, p)
             }
-            Spacer(Modifier.height(11.25.dp))
-            Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line))
-            Spacer(Modifier.height(9.375.dp))
-            Row(Modifier.fillMaxWidth().height(16.5.dp), verticalAlignment = Alignment.CenterVertically) {
+            CssGap(11.25f)
+            Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line).cssHeight(1f))
+            CssGap(9.375f)
+            Row(Modifier.fillMaxWidth().height(16.5.dp).cssHeight(16.5f), verticalAlignment = Alignment.CenterVertically) {
                 Footer(ui, p)
                 Spacer(Modifier.weight(1f))
                 FT("انتخاب و عملیات", 10f, p.Label, FontWeight.Normal, 15f)
                 Spacer(Modifier.width(1.875.dp))
                 LucideIcon(Lucide.ChevronLeft, 13.dp, p.Label)
             }
+            CssGap(16f)
         }
     }
 }
+
+/** ارتفاع CSS کارت دوره: ۱۶ + ۴۳٫۱۲۵ + ۱۱٫۲۵ + ۱ + ۱۱٫۲۵ + ۳۷٫۵ + ۱۱٫۲۵ + ۱ + ۹٫۳۷۵ + ۱۶٫۵ + ۱۶ (مرجع: گام ۱۸۵٫۵ با `space-y-3`). */
+private const val CARD_HEIGHT = 174.25f
 
 @Composable
 private fun DateColumn(label: String, value: String, align: Alignment.Horizontal, p: FiscalYearsPalette) {

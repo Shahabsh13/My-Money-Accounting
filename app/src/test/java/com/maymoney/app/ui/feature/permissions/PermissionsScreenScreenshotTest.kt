@@ -8,6 +8,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import com.maymoney.app.domain.model.PermissionKey
@@ -121,6 +122,7 @@ class PermissionsScreenScreenshotTest {
     fun lightRenders() {
         show(PermissionsUiTestData.viewModel("light"))
         val bitmap = capture("permissions-light.png")
+        SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, "permissions-light")
         assertPixel(bitmap, 100, 40, 0xFFEEF3F6)
         assertPixel(bitmap, 100, 90, 0xFFE6EDF1)
     }
@@ -130,12 +132,14 @@ class PermissionsScreenScreenshotTest {
         show(PermissionsUiTestData.viewModel(values = PermissionsUiTestData.grantedSeed))
         compose.onNodeWithText("(۴ از ۷ فعال)").assertExists()
         capture("permissions-granted-dark.png")
+        SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, "permissions-granted-dark")
     }
 
     @Test
     fun grantedLight() {
         show(PermissionsUiTestData.viewModel("light", PermissionsUiTestData.grantedSeed))
         capture("permissions-granted-light.png")
+        SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, "permissions-granted-light")
     }
 
     @Test
@@ -145,6 +149,7 @@ class PermissionsScreenScreenshotTest {
         show(f)
         compose.onNodeWithText("علت استفاده: ", substring = true).assertExists()
         capture("permissions-expanded-dark.png")
+        SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, "permissions-expanded-dark")
     }
 
     @Test
@@ -153,6 +158,7 @@ class PermissionsScreenScreenshotTest {
         f.vm.toggleDetails(PermissionKey.STORAGE)
         show(f)
         capture("permissions-expanded-light.png")
+        SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, "permissions-expanded-light")
     }
 
     @Test
@@ -160,11 +166,27 @@ class PermissionsScreenScreenshotTest {
         show(PermissionsUiTestData.viewModel(values = PermissionsUiTestData.allSeed, device = PermissionsUiTestData.all))
         compose.onNodeWithText("(۷ از ۷ فعال)").assertExists()
         capture("permissions-all-dark.png")
+        SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, "permissions-all-dark")
     }
 
     @Test
     fun allGrantedLight() {
         show(PermissionsUiTestData.viewModel("light", PermissionsUiTestData.allSeed, PermissionsUiTestData.all))
         capture("permissions-all-light.png")
+        SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, "permissions-all-light")
     }
+
+    /** A-4: فهرست تا پایین اسکرول‌شده (مرجع `permissions-bottom-*`: همان دادهٔ «granted»، `scrollTop = scrollHeight`). */
+    private fun bottom(theme: String) {
+        show(PermissionsUiTestData.viewModel(if (theme == "dark") null else "light", PermissionsUiTestData.grantedSeed))
+        compose.onNode(hasScrollAction()).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 5000f) }
+        compose.waitForIdle()
+        compose.onNodeWithText("شبکه و ارتباط اینترنتی").assertExists()
+        capture("permissions-bottom-$theme.png")
+        SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, "permissions-bottom-$theme")
+    }
+
+    @Test fun bottomDark() = bottom("dark")
+
+    @Test fun bottomLight() = bottom("light")
 }

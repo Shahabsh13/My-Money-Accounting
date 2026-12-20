@@ -46,6 +46,9 @@ import com.maymoney.app.domain.model.ExportedFileBadge
 import com.maymoney.app.domain.model.ExportedFileTab
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.CssGap
+import com.maymoney.app.ui.components.WebFracColumn
+import com.maymoney.app.ui.components.cssHeight
 import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.fiscal.FT
 import com.maymoney.app.ui.feature.fiscal.fiscalBox
@@ -80,20 +83,24 @@ fun ExportedFilesScreen(
     ) {
         Box(modifier.fillMaxSize().background(p.Main).windowInsetsPadding(WindowInsets.statusBars)) {
             Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(top = 7.5.dp, bottom = 90.dp)) {
-                Header(state, p, onBack, onOpenBackup, onOpenClear)
-                Spacer(Modifier.height(15.dp))
+              // A-4: پشتهٔ کسری (`WebFracColumn`): سربرگ ۵۷٫۲۵ و کارت‌های فایل ۱۴۵٫۸۷۵ (۱۴٫۱۲۵ + ۶۷٫۸۷۵ + ۱۱٫۲۵ + ۳۸٫۵ + ۱۴٫۱۲۵) با
+              // ارتفاع CSS؛ پیش‌تر هر کارت ~۰٫۲۵dp کوتاه‌تر بود (گام ۱۵۵ به‌جای ۱۵۵٫۲۵).
+              WebFracColumn(Modifier.fillMaxWidth()) {
+                Header(state, p, onBack, onOpenBackup, onOpenClear, Modifier.cssHeight(57.25f))
+                CssGap(15f)
                 Controls(state, p, onTab, onQuery)
-                Spacer(Modifier.height(15.dp))
-                Column(Modifier.padding(horizontal = 11.25.dp)) {
+                CssGap(15f)
+                WebFracColumn(Modifier.fillMaxWidth().padding(horizontal = 11.25.dp)) {
                     if (state.items.isEmpty()) {
                         Empty(p)
                     } else {
                         state.items.forEachIndexed { i, item ->
-                            if (i > 0) Spacer(Modifier.height(9.375.dp))
-                            FileCard(item, p, onOpenViewer, onUnwired)
+                            if (i > 0) CssGap(9.375f)
+                            FileCard(item, p, onOpenViewer, onUnwired, Modifier.cssHeight(145.875f))
                         }
                     }
                 }
+              }
             }
             state.viewer?.let { ExportedFileViewer(it, p, onCloseViewer) { onUnwired(ExportedFilesUnwiredAction.SAVE) } }
             if (state.clearOpen) ClearDialog(p, onCloseClear) { onUnwired(ExportedFilesUnwiredAction.CLEAR_ALL) }
@@ -111,9 +118,18 @@ internal fun Modifier.exportedTopLine(color: Color): Modifier = drawBehind {
 }
 
 @Composable
-private fun Header(state: ExportedFilesUiState, p: ExportedFilesPalette, onBack: () -> Unit, onOpenBackup: () -> Unit, onOpenClear: () -> Unit) {
+private fun Header(
+    state: ExportedFilesUiState,
+    p: ExportedFilesPalette,
+    onBack: () -> Unit,
+    onOpenBackup: () -> Unit,
+    onOpenClear: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    // `py-3 border-b`: محتوا وسط ۵۶٫۲۵ بالای خط پایین (پیش‌تر وسط کل ۵۷٫۳ ⇒ همه‌چیز ۰٫۵dp پایین).
     Row(
-        Modifier.fillMaxWidth().height(57.3.dp).background(p.Header).exportedBottomLine(p.Line).padding(horizontal = 15.dp),
+        modifier.fillMaxWidth().height(57.25.dp).background(p.Header).exportedBottomLine(p.Line)
+            .padding(start = 15.dp, end = 15.dp, bottom = 1.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
@@ -228,9 +244,15 @@ internal fun FileTile(excel: Boolean, size: Float, iconSize: Float, p: ExportedF
 }
 
 @Composable
-private fun FileCard(item: ExportedFileUi, p: ExportedFilesPalette, onOpen: (Int) -> Unit, onUnwired: (ExportedFilesUnwiredAction) -> Unit) {
+private fun FileCard(
+    item: ExportedFileUi,
+    p: ExportedFilesPalette,
+    onOpen: (Int) -> Unit,
+    onUnwired: (ExportedFilesUnwiredAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Column(
-        Modifier.fillMaxWidth().fiscalBox(p.CardBg, p.CardBorder, RoundedCornerShape(15.dp))
+        modifier.fillMaxWidth().fiscalBox(p.CardBg, p.CardBorder, RoundedCornerShape(15.dp))
             .semantics { contentDescription = "فایل خروجی ${item.title}" }.fiscalTap { onOpen(item.index) }.padding(14.125.dp),
     ) {
         Row(verticalAlignment = Alignment.Top) {
