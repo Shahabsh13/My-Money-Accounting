@@ -49,4 +49,5 @@ python3 tools/reference-capture/compare/text-delta.py /tmp/ref /tmp/native home-
 ```
 
 `text-delta.py` pairs every Native text with the nearest reference element with the same text and reports the vertical
-text-centre delta (target ≤ 2dp) and edge deltas. Look at every pair by eye as well: the script only sees texts that match exactly.
+text-centre delta (target ≤ 2dp) and edge deltas. `--loose` also pairs a Native text that has no exact match by its text without digits,
+separators, spaces and bidi marks (the dump keeps an element's own text; `font-mono` digits sit in a child) — check such pairs by eye. Look at every pair by eye as well: the script only sees texts that match exactly.
