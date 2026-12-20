@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.maymoney.app.domain.model.InstallmentRow
 import com.maymoney.app.domain.model.InstallmentStatusFilter
 import com.maymoney.app.domain.model.LegacyId
 import com.maymoney.app.domain.model.LoanIconKind
@@ -693,9 +694,11 @@ private fun RowView(ui: InstallmentRowUi, currency: String, p: LoansPalette, onU
             IconBox(row.iconKind, row.glyph, 33.8.dp, 11.25.dp, 22.dp, p, row.numberText)
         }
         Spacer(Modifier.width(11.25.dp))
-        // ستون ۱۵ + ۱٫۸۷۵ + ۳۳٫۵ = ۵۰٫۳۷۵ (CSS)؛ ردیف سررسیدگذشته که برچسبش چندخطی است ارتفاع خودش را دارد.
-        Column(if (row.overdue) Modifier.weight(1f) else Modifier.weight(1f).height(50.375.dp)) {
-            Row(if (row.overdue) Modifier else Modifier.height(15.dp), verticalAlignment = Alignment.CenterVertically) {
+        // ستون ۱۵ + ۱٫۸۷۵ + ۳۳٫۵ = ۵۰٫۳۷۵ (CSS).
+        if (row.overdue) {
+            OverdueText(row, p, Modifier.weight(1f))
+        } else Column(Modifier.weight(1f).height(50.375.dp)) {
+            Row(Modifier.height(15.dp), verticalAlignment = Alignment.CenterVertically) {
                 WebText(row.loanName, 11.25f, p.Name, FontWeight.Bold, lineHeight = 15f)
                 Spacer(Modifier.width(7.5.dp))
                 WrapText(row.label, 10f, p.RowLabel, lineHeight = 15f, mono = true)
@@ -706,18 +709,11 @@ private fun RowView(ui: InstallmentRowUi, currency: String, p: LoansPalette, onU
                 Spacer(Modifier.width(7.5.dp))
                 // A-3: هر برچسب در WebView دو سطر ۱۶٫۵ است و تاریخ `inline-block` اسکریپت auto-fit (۷px/۱۰٫۵) بالای سطر دوم
                 // می‌نشیند و سطر را ۱۷ می‌کند ⇒ جعبهٔ ۳۳٫۵ (کاوش `getBoundingClientRect` مرجع)؛ پیش‌تر ستون ۲۸٫۳ و وسط‌چین بود.
-                // B38: ستون سررسید و ستون پرداخت/معوقه هر کدام حداکثر نیمی از جای باقی را می‌گیرند و تاریخ ۷px بلند با «…» کوتاه
+                // B38: ستون سررسید و ستون «پرداخت در» هر کدام حداکثر نیمی از جای باقی را می‌گیرند و تاریخ ۷px بلند با «…» کوتاه
                 // می‌شود؛ WebView این دو را روی هم می‌اندازد (تاریخ‌ها از جعبهٔ ۵۴/۵۷dp بیرون می‌زنند، آیکون تقویم ۶٫۴dp می‌شود).
-                Column(Modifier.weight(1f, fill = false).height(33.5.dp)) {
-                    WebText("سررسید:", 11f, p.RowDue, lineHeight = 16.5f)
-                    // اسکریپت numeric-text-auto-fit برچسب تاریخ را تا ۷px کوچک می‌کند تا در ستون جا شود.
-                    WebText(row.dueText.removePrefix("سررسید: "), 7f, p.DetailDate, lineHeight = 10.5f, mono = true, overflow = TextOverflow.Ellipsis)
-                }
-                Spacer(Modifier.width(7.5.dp))
-                if (row.overdue) {
-                    WrapText("● سررسید گذشته", 11f, p.RowOverdueMarker, FontWeight.Bold, lineHeight = 16.5f, modifier = Modifier.weight(1f, fill = false))
-                }
+                Column(Modifier.weight(1f, fill = false).height(33.5.dp)) { DueLabel(row.dueText, p) }
                 row.paidText?.let { paid ->
+                    Spacer(Modifier.width(7.5.dp))
                     Column(Modifier.weight(1f, fill = false).height(33.5.dp)) {
                         WebText("● پرداخت در", 11f, p.RowPaidMarker, lineHeight = 16.5f)
                         WebText(paid.removePrefix("● پرداخت در "), 7f, p.DetailDate, lineHeight = 10.5f, mono = true, overflow = TextOverflow.Ellipsis)
@@ -744,6 +740,39 @@ private fun RowView(ui: InstallmentRowUi, currency: String, p: LoansPalette, onU
                 Spacer(Modifier.width(3.75.dp))
                 WebText("پرداخت", 11.25f, Color.White, FontWeight.Bold, lineHeight = 15f)
             }
+        }
+    }
+}
+
+/** «سررسید:» و تاریخ ۷px/۱۰٫۵ اسکریپت auto-fit (`font-mono`) زیر آن؛ تاریخ بلند با «…» کوتاه می‌شود (B38). */
+@Composable
+private fun DueLabel(dueText: String, p: LoansPalette) {
+    WebText("سررسید:", 11f, p.RowDue, lineHeight = 16.5f)
+    // اسکریپت numeric-text-auto-fit برچسب تاریخ را تا ۷px کوچک می‌کند تا در ستون جا شود.
+    WebText(dueText.removePrefix("سررسید: "), 7f, p.DetailDate, lineHeight = 10.5f, mono = true, overflow = TextOverflow.Ellipsis)
+}
+
+/**
+ * متن ردیف قسط سررسیدگذشته (B38). WebView گروه مبلغ + «پرداخت» را `shrink-0` می‌گذارد و چون جا نمی‌شود دکمه تا x=۸٫۷ از کارت
+ * بیرون می‌زند؛ ستون متن ۱۰۶٫۸ می‌ماند و نام، «قسط N از M» و «● سررسید گذشته» چندسطری می‌شوند. Native دکمه را داخل کارت نگه
+ * می‌دارد، پس ستون متن باریک‌تر است؛ به‌جای شکستن واژه‌ها، «قسط N از M» و «● سررسید گذشته» اگر جا نشوند به سطر بعد می‌روند.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun OverdueText(row: InstallmentRow, p: LoansPalette, modifier: Modifier) {
+    Column(modifier) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
+            WebText(row.loanName, 11.25f, p.Name, FontWeight.Bold, lineHeight = 15f)
+            WebText(row.label, 10f, p.RowLabel, lineHeight = 15f, mono = true)
+        }
+        Spacer(Modifier.height(1.875.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalArrangement = Arrangement.Center) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                LucideIcon(Lucide.CalendarDays, 12.dp, p.RowDue)
+                Spacer(Modifier.width(7.5.dp))
+                Column(Modifier.height(33.5.dp)) { DueLabel(row.dueText, p) }
+            }
+            WebText("● سررسید گذشته", 11f, p.RowOverdueMarker, FontWeight.Bold, lineHeight = 16.5f)
         }
     }
 }
