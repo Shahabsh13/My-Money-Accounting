@@ -192,7 +192,10 @@ private fun ItemRow(item: MoreItemUi, palette: MorePalette, onClick: () -> Unit)
             .background(palette.ItemBg)
             .border(1.dp, palette.ItemBorder, shape)
             .tap(onClick)
-            .padding(14.125.dp),
+            // A-2: ارتفاع CSS صریح (حاشیه ۱ + `p` ۱۳٫۱۲۵ + جعبهٔ ۳۸٫۷۵ یا شکلک ۴۷)؛ با padding عمودی ۱۴٫۱۲۵ هر ردیف در ۳x به ۶۶٫۷۵
+            // گرد می‌شد و فهرست ~۰٫۳dp در هر ردیف بالا می‌رفت (درس ۳ A-1: رانش گرد کردن px).
+            .height(if (item.icon != null) 67.dp else 75.25.dp)
+            .padding(horizontal = 14.125.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val boxShape = RoundedCornerShape(11.25.dp)

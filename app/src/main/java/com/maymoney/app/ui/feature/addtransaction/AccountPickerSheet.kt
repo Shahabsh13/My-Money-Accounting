@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -111,11 +112,16 @@ private fun PickerContent(
             .clickable(onClick = {})
             .windowInsetsPadding(WindowInsets.statusBars),
     ) {
-        PickerHeader(state.title, onDismiss)
-        PickerFilters(state, onTab, onSearch)
-        Box(Modifier.fillMaxWidth().height(28.8.dp).background(AccountPickerColors.CountBg)) {
-            WebText(state.countText, 11f, AccountPickerColors.CountText, AccountPickerColors.PlainWeight, lineHeight = 16.5f, mono = true, modifier = Modifier.align(Alignment.CenterStart).padding(horizontal = 15.dp))
-            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(1.dp).background(AccountPickerColors.Divider))
+        // A-2: بالای فهرست با ارتفاع جمع CSS (سربرگ ۵۹٫۵ + فیلترها + نوار شمارنده ۲۸٫۸)؛ نوار شمارنده باقی را می‌گیرد تا گرد
+        // کردن px هر padding (۷٫۵ ⇒ ۲۲٫۵px …) فهرست را ~۱dp پایین نبرد (درس ۳ A-1).
+        val topHeight = 59.5f + 7.5f + (if (state.tabs.size > 1) 28.3f + 1.875f + 7.5f else 0f) + 33f + 7.5f + 1f + 28.8f
+        Column(Modifier.fillMaxWidth().height(topHeight.dp)) {
+            PickerHeader(state.title, onDismiss)
+            PickerFilters(state, onTab, onSearch)
+            Box(Modifier.fillMaxWidth().weight(1f).background(AccountPickerColors.CountBg)) {
+                WebText(state.countText, 11f, AccountPickerColors.CountText, AccountPickerColors.PlainWeight, lineHeight = 16.5f, mono = true, modifier = Modifier.align(Alignment.CenterStart).padding(horizontal = 15.dp))
+                Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(1.dp).background(AccountPickerColors.Divider))
+            }
         }
         Column(
             Modifier
@@ -267,7 +273,8 @@ private fun Emoji(text: String, size: Float, color: Color = AccountPickerColors.
 private fun PinnedSection(state: AccountPickerUiState, onChoose: (Int) -> Unit) {
     val shape = RoundedCornerShape(15.dp)
     Column(
-        Modifier.fillMaxWidth().clip(shape).background(AccountPickerColors.PinnedBox).border(1.dp, AccountPickerColors.PinnedBorder, shape).padding(8.5.dp),
+        // ارتفاع CSS: حاشیه ۱ + `p-2` ۷٫۵ + سطر ۱۵٫۷۵ + ۵٫۶۲۵ + تراشه‌ها ۳۵٫۷۵ + ۷٫۵ + ۱ = ۷۴٫۱۲۵ (بی آن گرد کردن px ~۰٫۵dp می‌افزود).
+        Modifier.fillMaxWidth().height(74.125.dp).clip(shape).background(AccountPickerColors.PinnedBox).border(1.dp, AccountPickerColors.PinnedBorder, shape).padding(8.5.dp),
         verticalArrangement = Arrangement.spacedBy(5.625.dp),
     ) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 3.75.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -409,31 +416,37 @@ private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose
     val shape = RoundedCornerShape(15.dp)
     val item = parent.item
     Column(Modifier.fillMaxWidth().clip(shape).background(AccountPickerColors.Card).border(1.dp, AccountPickerColors.CardBorder, shape)) {
+        // `p-3` (۱۱٫۲۵) زیر حاشیهٔ ۱ کارت: ردیف ۶۰ + حاشیهٔ بالا (و پایین برای سرگروه بسته)؛ سرگروه باز به ناحیهٔ زیرمجموعه
+        // می‌رسد ⇒ ۶۱. A-2: ستون نام/«تفصیلی N» مثل دکمهٔ `grow` WebView بالای جعبهٔ تصویر ۳۷٫۵ است، نه وسط آن (پیش‌تر ۲٫۸dp پایین).
         Row(
-            // `p-3` (۱۱٫۲۵) زیر حاشیهٔ ۱ کارت: بالا ۱۲٫۲۵؛ پایین سرگروه باز به ناحیهٔ زیرمجموعه می‌رسد (بی حاشیه) ⇒ ۱۱٫۲۵.
-            Modifier.fillMaxWidth().clickable { onToggle(item.key) }
-                .padding(start = 12.25.dp, end = 12.25.dp, top = 12.25.dp, bottom = if (parent.expanded) 11.25.dp else 12.25.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(11.25.dp),
+            Modifier.fillMaxWidth().height(if (parent.expanded) 61.dp else 62.dp).clickable { onToggle(item.key) }
+                .padding(start = 12.25.dp, end = 12.25.dp, top = 12.25.dp),
+            verticalAlignment = Alignment.Top,
         ) {
-            if (parent.childCount > 0) {
-                Box(Modifier.padding(3.75.dp)) {
-                    LucideIcon(
-                        Lucide.ChevronDown, 18.dp, if (parent.expanded) AccountPickerColors.Accent else AccountPickerColors.Muted,
-                        modifier = Modifier.rotate(if (parent.expanded) 180f else 0f),
-                    )
+            Row(
+                Modifier.fillMaxWidth().height(37.5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(11.25.dp),
+            ) {
+                if (parent.childCount > 0) {
+                    Box(Modifier.padding(3.75.dp)) {
+                        LucideIcon(
+                            Lucide.ChevronDown, 18.dp, if (parent.expanded) AccountPickerColors.Accent else AccountPickerColors.Muted,
+                            modifier = Modifier.rotate(if (parent.expanded) 180f else 0f),
+                        )
+                    }
+                } else {
+                    Spacer(Modifier.width(22.5.dp))
                 }
-            } else {
-                Spacer(Modifier.width(22.5.dp))
-            }
-            PictureBox(item)
-            Column(Modifier.weight(1f)) {
-                WebText(item.name, 11.25f, if (item.selected) AccountPickerColors.SelectedParentName else AccountPickerColors.Title, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
-                Row(Modifier.padding(top = 1.875.dp)) {
-                    if (parent.childCount > 0) {
-                        WebText("تفصیلی " + com.maymoney.app.core.format.Numbers.toPersianDigits(parent.childCount.toString()), 10f, AccountPickerColors.Muted, lineHeight = 15f, mono = true)
-                    } else {
-                        WebText("(فاقد حساب تفصیلی)", 10f, AccountPickerColors.Amber, lineHeight = 15f)
+                PictureBox(item)
+                Column(Modifier.weight(1f).fillMaxHeight()) {
+                    WebText(item.name, 11.25f, if (item.selected) AccountPickerColors.SelectedParentName else AccountPickerColors.Title, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
+                    Row(Modifier.padding(top = 1.875.dp)) {
+                        if (parent.childCount > 0) {
+                            WebText("تفصیلی " + com.maymoney.app.core.format.Numbers.toPersianDigits(parent.childCount.toString()), 10f, AccountPickerColors.Muted, lineHeight = 15f, mono = true)
+                        } else {
+                            WebText("(فاقد حساب تفصیلی)", 10f, AccountPickerColors.Amber, lineHeight = 15f)
+                        }
                     }
                 }
             }
@@ -513,7 +526,9 @@ private fun ChildRow(item: PickerItemUi, onChoose: (Int) -> Unit) {
             .background(AccountPickerColors.Card)
             .then(if (item.selected) Modifier.border(1.dp, AccountPickerColors.ChildSelectedBorder, shape) else Modifier)
             .clickable { onChoose(item.key) }
-            .padding(horizontal = if (item.selected) 12.25.dp else 11.25.dp, vertical = if (item.selected) 8.5.dp else 7.5.dp),
+            // A-2: ارتفاع CSS صریح (۷٫۵ + ۳۰ + ۷٫۵، انتخاب‌شده با حاشیه ۴۷)؛ padding عمودی ۷٫۵ (۲۲٫۵px) هر ردیف را ~۰٫۳dp بلند می‌کرد.
+            .height(if (item.selected) 47.dp else 45.dp)
+            .padding(horizontal = if (item.selected) 12.25.dp else 11.25.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.375.dp),
     ) {
