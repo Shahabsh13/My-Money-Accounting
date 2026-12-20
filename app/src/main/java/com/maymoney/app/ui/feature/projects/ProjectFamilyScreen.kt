@@ -53,6 +53,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maymoney.app.domain.model.ProjectFamilyRow
 import com.maymoney.app.domain.model.ProjectFamilyTab
+import com.maymoney.app.ui.components.WebText
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
@@ -142,7 +144,10 @@ private fun Modifier.dashed(color: Color, radius: Dp): Modifier = this.drawBehin
     )
 }
 
-/** متن با اندازه/ارتفاع خط px وب؛ [mono] = `font-mono` WebView (وزیرمتن + `tnum`). */
+/**
+ * متن با اندازه/ارتفاع خط px وب؛ [mono] = `font-mono` WebView (وزیرمتن + `tnum`). A-2: Motion (advanceهای خطی Blink) و
+ * `webLineBox` (جعبهٔ سطر CSS به‌جای ارتفاع طبیعی ۱٫۵۶۲۵em وزیرمتن) مثل صفحه‌های سنجیده با مرجع موبایل.
+ */
 @Composable
 private fun T(
     text: String,
@@ -157,7 +162,7 @@ private fun T(
 ) {
     Text(
         text = text,
-        modifier = modifier,
+        modifier = modifier.webLineBox(size, lineHeight),
         maxLines = 1,
         softWrap = false,
         overflow = overflow,
@@ -171,6 +176,7 @@ private fun T(
             textDirection = TextDirection.Rtl,
             textAlign = align,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+            textMotion = WebText.Motion,
         ),
     )
 }

@@ -45,8 +45,11 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.home.HomeAction
 import com.maymoney.app.ui.feature.home.HomeBottomNav
 import com.maymoney.app.ui.feature.home.HomePalette
@@ -75,6 +78,8 @@ fun MoreScreen(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalHomePalette provides HomePalette.forTheme(state.themeRaw),
+        // A-2: «بیشتر» با مرجع موبایل سنجیده شد (Motion + `webLineBox` در WebText مشترک و نوار پایین).
+        LocalWebTextMetrics provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(palette.Page)) {
             Column(
@@ -220,12 +225,13 @@ private fun VersionLine(state: MoreUiState, palette: MorePalette) {
         append(state.versionPrefix)
         // span `font-mono` با `unicode-bidi: isolate` (CSS 235).
         append('\u2068')
-        withStyle(SpanStyle(color = palette.VersionDigits)) { append(state.versionNumber) }
+        // `font-mono` = وزیرمتن + tnum.
+        withStyle(SpanStyle(color = palette.VersionDigits, fontFeatureSettings = "tnum")) { append(state.versionNumber) }
         append('\u2069')
     }
     Text(
         text = text,
-        modifier = Modifier.fillMaxWidth().padding(top = 30.dp, bottom = 15.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = 30.dp, bottom = 15.dp).webLineBox(11f, 16.5f),
         maxLines = 1,
         style = TextStyle(
             fontFamily = Vazirmatn,
@@ -236,6 +242,7 @@ private fun VersionLine(state: MoreUiState, palette: MorePalette) {
             textAlign = TextAlign.Center,
             textDirection = TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+            textMotion = WebMetrics.Motion,
         ),
     )
 }

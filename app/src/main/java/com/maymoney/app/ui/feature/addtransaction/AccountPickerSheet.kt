@@ -47,17 +47,24 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.home.WebText
 import com.maymoney.app.ui.theme.Vazirmatn
 
@@ -77,7 +84,15 @@ fun AccountPickerSheet(
     onDismiss: () -> Unit,
     palette: AccountPickerPalette = AccountPickerPalette.Dark,
 ) {
-    CompositionLocalProvider(LocalAccountPickerPalette provides palette) { PickerContent(state, onTab, onSearch, onToggle, onChoose, onDismiss) }
+    val density = LocalDensity.current
+    // A-2: برگه خودش RTL و fontScale ۱ را می‌دهد (مثل `JalaliDatePickerSheet`)؛ پیش‌تر فقط فرم میزبان RTL بود و آزمون تصویری
+    // برگه را چپ‌به‌راست می‌کشید. Motion + `webLineBox` (`LocalWebTextMetrics`) پس از مقایسه با مرجع موبایل روشن است.
+    CompositionLocalProvider(
+        LocalAccountPickerPalette provides palette,
+        LocalLayoutDirection provides LayoutDirection.Rtl,
+        LocalDensity provides Density(density.density, fontScale = 1f),
+        LocalWebTextMetrics provides true,
+    ) { PickerContent(state, onTab, onSearch, onToggle, onChoose, onDismiss) }
 }
 
 @Composable
@@ -99,7 +114,7 @@ private fun PickerContent(
         PickerHeader(state.title, onDismiss)
         PickerFilters(state, onTab, onSearch)
         Box(Modifier.fillMaxWidth().height(28.8.dp).background(AccountPickerColors.CountBg)) {
-            WebText(state.countText, 11f, AccountPickerColors.CountText, AccountPickerColors.PlainWeight, lineHeight = 16.5f, modifier = Modifier.align(Alignment.CenterStart).padding(horizontal = 15.dp))
+            WebText(state.countText, 11f, AccountPickerColors.CountText, AccountPickerColors.PlainWeight, lineHeight = 16.5f, mono = true, modifier = Modifier.align(Alignment.CenterStart).padding(horizontal = 15.dp))
             Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(1.dp).background(AccountPickerColors.Divider))
         }
         Column(
@@ -127,6 +142,7 @@ private fun style(size: Float, color: Color, weight: FontWeight = FontWeight.Nor
     textAlign = align,
     textDirection = TextDirection.Rtl,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    textMotion = WebMetrics.Motion,
 )
 
 private fun iconOf(name: String): Lucide = when (name) {
@@ -251,7 +267,7 @@ private fun Emoji(text: String, size: Float, color: Color = AccountPickerColors.
 private fun PinnedSection(state: AccountPickerUiState, onChoose: (Int) -> Unit) {
     val shape = RoundedCornerShape(15.dp)
     Column(
-        Modifier.fillMaxWidth().clip(shape).background(AccountPickerColors.PinnedBox).border(1.dp, AccountPickerColors.PinnedBorder, shape).padding(7.5.dp),
+        Modifier.fillMaxWidth().clip(shape).background(AccountPickerColors.PinnedBox).border(1.dp, AccountPickerColors.PinnedBorder, shape).padding(8.5.dp),
         verticalArrangement = Arrangement.spacedBy(5.625.dp),
     ) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 3.75.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -259,7 +275,7 @@ private fun PinnedSection(state: AccountPickerUiState, onChoose: (Int) -> Unit) 
                 LucideIcon(Lucide.Pin, 11.dp, AccountPickerColors.PinnedIcon)
                 WebText("سنجاق‌شده‌ها (دسترسی سریع)", 10.5f, AccountPickerColors.PinnedLabel, FontWeight.Bold, lineHeight = 15.75f)
             }
-            WebText(state.pinnedCountText, 9.5f, AccountPickerColors.Muted, lineHeight = 14.25f)
+            WebText(state.pinnedCountText, 9.5f, AccountPickerColors.Muted, lineHeight = 14.25f, mono = true)
         }
         Row(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 1.875.dp),
@@ -394,7 +410,9 @@ private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose
     val item = parent.item
     Column(Modifier.fillMaxWidth().clip(shape).background(AccountPickerColors.Card).border(1.dp, AccountPickerColors.CardBorder, shape)) {
         Row(
-            Modifier.fillMaxWidth().clickable { onToggle(item.key) }.padding(12.25.dp),
+            // `p-3` (۱۱٫۲۵) زیر حاشیهٔ ۱ کارت: بالا ۱۲٫۲۵؛ پایین سرگروه باز به ناحیهٔ زیرمجموعه می‌رسد (بی حاشیه) ⇒ ۱۱٫۲۵.
+            Modifier.fillMaxWidth().clickable { onToggle(item.key) }
+                .padding(start = 12.25.dp, end = 12.25.dp, top = 12.25.dp, bottom = if (parent.expanded) 11.25.dp else 12.25.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(11.25.dp),
         ) {
@@ -413,7 +431,7 @@ private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose
                 WebText(item.name, 11.25f, if (item.selected) AccountPickerColors.SelectedParentName else AccountPickerColors.Title, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
                 Row(Modifier.padding(top = 1.875.dp)) {
                     if (parent.childCount > 0) {
-                        WebText("تفصیلی " + com.maymoney.app.core.format.Numbers.toPersianDigits(parent.childCount.toString()), 10f, AccountPickerColors.Muted, lineHeight = 15f)
+                        WebText("تفصیلی " + com.maymoney.app.core.format.Numbers.toPersianDigits(parent.childCount.toString()), 10f, AccountPickerColors.Muted, lineHeight = 15f, mono = true)
                     } else {
                         WebText("(فاقد حساب تفصیلی)", 10f, AccountPickerColors.Amber, lineHeight = 15f)
                     }
@@ -452,6 +470,7 @@ private fun NoChildrenNote() {
         Text(
             "این سرگروه هنوز حساب تفصیلی ندارد. برای ثبت سند، لطفاً ابتدا یک حساب تفصیلی برای آن ایجاد کنید.",
             style = style(11f, AccountPickerColors.EmptyParentText, AccountPickerColors.PlainWeight, lineHeight = 16.5f, align = TextAlign.Center),
+            modifier = Modifier.webLineBox(11f, 16.5f),
         )
         // ساخت حساب تفصیلی هنوز بومی نیست (فقط ظاهر).
         Row(

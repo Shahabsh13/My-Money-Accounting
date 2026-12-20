@@ -23,7 +23,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * انتخابگر تاریخ بومی (۵ه-۳ب) در برابر `Nk` WebView (`date-dark`/`date-light`، ۱۸ آذر ۱۴۰۵): تاریخ در انتظار،
+ * انتخابگر تاریخ بومی (۵ه-۳ب) در برابر `Nk` WebView (مرجع `tools/reference-capture/screens/datepicker.cjs`، ۱۸ آذر ۱۴۰۵): تاریخ در انتظار،
  * «تأیید تاریخ»، «امروز»، ماه قبل، سال‌ها و ×؛ تصویرها در `app/build/home-screenshots`.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -90,8 +90,10 @@ class JalaliDatePickerSheetScreenshotTest {
     fun lightThemeMatchesTheWebViewReference() {
         compose.setContent {
             Box(Modifier.fillMaxSize()) {
+                // A-2: مرجع روشن (`tools/reference-capture/screens/datepicker.cjs`) فرم را زیر سال مالی فعالی که ۱۴۰۵/۰۹/۱۰ تمام
+                // می‌شود باز می‌کند؛ پس تاریخ فرم (و روز در انتظار تقویم) همان حد ۱۰ آذر است، نه امروز (۱۸ آذر، غیرفعال).
                 JalaliDatePickerSheet(
-                    value = today, today = today, onDateSelected = {}, onDismiss = {},
+                    value = JalaliDate(1405, 9, 10), today = today, onDateSelected = {}, onDismiss = {},
                     maxDate = JalaliDate(1405, 9, 10), themeRaw = "light",
                 )
             }

@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import com.maymoney.app.domain.JalaliCalendar
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.JalaliDatePickerRules
+import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.feature.home.WebText
@@ -94,6 +95,8 @@ fun JalaliDatePickerSheet(
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
+        // A-2: Motion + `webLineBox` پس از مقایسه با مرجع موبایل `Nk` (همهٔ متن‌ها در جعبهٔ ثابت وسط‌چین‌اند).
+        LocalWebTextMetrics provides true,
     ) {
         BoxWithConstraints(
             modifier = Modifier
@@ -193,7 +196,7 @@ private fun Header(
         Box(
             Modifier.height(44.dp).chip(palette.chipBg, palette.chipBorder, 14.dp).clickable(onClick = onYear).padding(horizontal = 16.dp),
             contentAlignment = Alignment.Center,
-        ) { WebText(JalaliCalendar.toPersianDigits(year.toString()), 13.125f, palette.chipText, FontWeight.Bold, lineHeight = 18.75f) }
+        ) { WebText(JalaliCalendar.toPersianDigits(year.toString()), 13.125f, palette.chipText, FontWeight.Bold, lineHeight = 18.75f, mono = true) }
         Box(Modifier.width(175.dp).height(44.dp)) {
             val shape = RoundedCornerShape(16.dp)
             Row(
@@ -311,7 +314,7 @@ private fun DayCell(
             .border(1.dp, border, shape)
             .clickable(enabled = !disabled) { onPick(date) },
         contentAlignment = Alignment.Center,
-    ) { WebText(JalaliCalendar.toPersianDigits(date.day.toString()), 11.25f, text, FontWeight.Bold, lineHeight = 15f) }
+    ) { WebText(JalaliCalendar.toPersianDigits(date.day.toString()), 11.25f, text, FontWeight.Bold, lineHeight = 15f, mono = true) }
 }
 
 @Composable
