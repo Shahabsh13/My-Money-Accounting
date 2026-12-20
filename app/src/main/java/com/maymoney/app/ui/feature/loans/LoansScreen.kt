@@ -714,7 +714,7 @@ private fun RowView(ui: InstallmentRowUi, currency: String, p: LoansPalette, onU
                 Column(Modifier.weight(1f, fill = false).height(33.5.dp)) { DueLabel(row.dueText, p) }
                 row.paidText?.let { paid ->
                     Spacer(Modifier.width(7.5.dp))
-                    Column(Modifier.height(33.5.dp)) {
+                    LabelColumn(Modifier.height(33.5.dp)) {
                         WebText("● پرداخت در", 11f, p.RowPaidMarker, lineHeight = 16.5f)
                         WebText(paid.removePrefix("● پرداخت در "), 7f, p.DetailDate, lineHeight = 10.5f, mono = true, overflow = TextOverflow.Ellipsis)
                     }
@@ -740,6 +740,21 @@ private fun RowView(ui: InstallmentRowUi, currency: String, p: LoansPalette, onU
                 Spacer(Modifier.width(3.75.dp))
                 WebText("پرداخت", 11.25f, Color.White, FontWeight.Bold, lineHeight = 15f)
             }
+        }
+    }
+}
+
+/** ستونی به پهنای فرزند اول (برچسب)؛ فرزندان بعدی (تاریخ ۷px) حداکثر همان پهنا را می‌گیرند و با «…» کوتاه می‌شوند (B38). */
+@Composable
+private fun LabelColumn(modifier: Modifier, content: @Composable () -> Unit) {
+    Layout(content, modifier) { measurables, constraints ->
+        val first = measurables.first().measure(constraints.copy(minWidth = 0, minHeight = 0))
+        val rest = measurables.drop(1).map { it.measure(Constraints(maxWidth = first.width)) }
+        val all = listOf(first) + rest
+        val height = all.sumOf { it.height }.coerceIn(constraints.minHeight, constraints.maxHeight)
+        layout(first.width, height) {
+            var y = 0
+            all.forEach { pl -> pl.placeRelative(0, y); y += pl.height }
         }
     }
 }
