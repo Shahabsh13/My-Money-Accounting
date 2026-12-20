@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -38,6 +39,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.SpanStyle
@@ -48,7 +51,9 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -69,6 +74,7 @@ import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.home.LoanLogo
 import com.maymoney.app.ui.feature.home.WebText
 import com.maymoney.app.ui.theme.Vazirmatn
+import kotlin.math.roundToInt
 
 /**
  * صفحهٔ فقط-خواندنی «وام‌ها و تسهیلات» / «خرید و اقساط» (۵j، `Sq` + 195/197/105/069) در تم تیره و روشن. هیچ نوشتنی
@@ -104,33 +110,66 @@ fun LoansScreen(
                     .verticalScroll(rememberScrollState())
                     .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
             ) {
+              // A-3: پشتهٔ کسری (درس ۳ A-1): فاصله‌ها و جعبه‌های با ارتفاع CSS کسری فقط هنگام گذاشتن گرد می‌شوند.
+              FracColumn {
                 Header(purchase, p, onBack, onUnwired)
-                Spacer(Modifier.height(15.dp))
-                TopTabs(state.tab, p, onTab)
+                Gap(15f)
+                Box(Modifier.css(39.5f)) { TopTabs(state.tab, p, onTab) }
                 val view = state.view
                 if (view != null) {
-                    Spacer(Modifier.height(15.dp))
+                    Gap(15f)
                     val schedule = view.schedule
                     if (schedule == null) {
                         Summary(state, purchase, p)
-                        Spacer(Modifier.height(15.dp))
-                        StatusTabs(view.activeCountText, view.completedCountText, state.filter, purchase, p, onFilter)
-                        Spacer(Modifier.height(15.dp))
+                        Gap(15f)
+                        Box(Modifier.css(39.5f)) {
+                            StatusTabs(view.activeCountText, view.completedCountText, state.filter, purchase, p, onFilter)
+                        }
+                        Gap(15f)
                         if (view.emptyTitle != null) {
                             if (view.emptyIsCompact) CompactEmpty(view.emptyTitle, p) else EmptyBox(view.emptyTitle, view.emptyBody.orEmpty(), view.emptyButton.orEmpty(), purchase, p, onUnwired)
                         }
                         state.cards.forEachIndexed { index, card ->
-                            if (index > 0 || view.emptyTitle != null) Spacer(Modifier.height(11.25.dp))
+                            if (index > 0 || view.emptyTitle != null) Gap(11.25f)
                             CardView(card, p, onOpenSchedule, onUnwired)
                         }
                     } else {
-                        ScheduleBack(purchase, p, onCloseSchedule)
-                        Spacer(Modifier.height(15.dp))
+                        Box(Modifier.css(35.8f)) { ScheduleBack(purchase, p, onCloseSchedule) }
+                        Gap(15f)
                         Schedule(state, schedule, p, onScheduleStatus, onScheduleLoan, onUnwired)
                     }
                 }
+              }
             }
         }
+    }
+}
+
+/** ارتفاع CSS (dp، کسری) یک فرزند [FracColumn]؛ بی آن ارتفاع اندازه‌گیری‌شده (px صحیح) به کار می‌رود. */
+private data class Css(val height: Float)
+
+private fun Modifier.css(height: Float): Modifier = this.layoutId(Css(height))
+
+/** فاصلهٔ کسری CSS میان فرزندان [FracColumn] (مثل `mb-3`/`space-y-*`). */
+@Composable
+private fun Gap(height: Float) = Box(Modifier.css(height))
+
+/**
+ * ستون با جای کسری فرزندان (درس ۳ A-1، مثل `CardStack`/`EiStack`): جای هر فرزند جمع ارتفاع‌های CSS قبلی است و فقط هنگام گذاشتن
+ * گرد می‌شود؛ پس گرد کردن px هر فاصله/جعبه (۱۱٫۲۵ ⇒ ۳۴px، ۷٫۵ ⇒ ۲۳px در ۳x) روی هم جمع نمی‌شود.
+ */
+@Composable
+private fun FracColumn(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Layout(content, modifier) { measurables, constraints ->
+        val placeables = measurables.map { it.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity)) }
+        var y = 0f
+        val tops = measurables.mapIndexed { i, m ->
+            val top = y.roundToInt()
+            y += (m.layoutId as? Css)?.height?.dp?.toPx() ?: placeables[i].height.toFloat()
+            top
+        }
+        val height = y.roundToInt().coerceIn(constraints.minHeight, constraints.maxHeight)
+        layout(constraints.maxWidth, height) { placeables.forEachIndexed { i, pl -> pl.placeRelative(0, tops[i]) } }
     }
 }
 
@@ -407,7 +446,7 @@ private fun IconBox(kind: LoanIconKind, glyph: String?, size: Dp, radius: Dp, lo
 private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?) -> Unit, onUnwired: (LoanUnwiredAction) -> Unit) {
     val card = ui.card
     val purchase = card.badge.isPurchase
-    Column(Modifier.fillMaxWidth().box(p.CardBg, p.CardBorder, 22.5.dp).padding(16.dp)) {
+    FracColumn(Modifier.fillMaxWidth().box(p.CardBg, p.CardBorder, 22.5.dp).padding(16.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
                 IconBox(card.iconKind, card.glyph, 45.dp, 15.dp, 32.dp, p)
@@ -457,8 +496,9 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
                 }
             }
         }
-        Spacer(Modifier.height(15.dp))
-        Column(Modifier.fillMaxWidth().box(p.GridBg, p.GridBorder, 15.dp).padding(12.25.dp)) {
+        Gap(15f)
+        // جدول ۲×۲ با ارتفاع CSS ۹۲٫۴ و سطرهای کسری (۱۲٫۲۵ و ۴۹٫۹۵)؛ پیش‌تر ۹۳٫۰ (گرد کردن ۷٫۵، ۳۰٫۲ و ۱۲٫۲۵).
+        Box(Modifier.css(92.4f).fillMaxWidth().height(92.4.dp).box(p.GridBg, p.GridBorder, 15.dp)) {
             val cells = listOf(
                 Triple(card.amountLabel, ui.amountText, p.Muted to p.GridValue),
                 Triple(card.secondLabel, ui.secondText, if (card.secondIsDownPayment) p.Purple to p.Purple else p.Muted to p.GridValue),
@@ -466,8 +506,10 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
                 Triple(card.remainingLabel, ui.remainingText, p.Rose to p.Rose),
             )
             for (r in 0..1) {
-                if (r == 1) Spacer(Modifier.height(7.5.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
+                Row(
+                    Modifier.fillMaxWidth().offset(y = (12.25f + r * (30.2f + 7.5f)).dp).padding(horizontal = 12.25.dp),
+                    horizontalArrangement = Arrangement.spacedBy(7.5.dp),
+                ) {
                     for (c in 0..1) {
                         val (label, value, colors) = cells[r * 2 + c]
                         // ارتفاع ثابت خانه مثل WebView (۱۳٫۳۳ + ۱٫۸۷۵ + ۱۵)؛ A-3: هر سطر جعبهٔ CSS خودش (`webLineBox`) با متن
@@ -482,9 +524,9 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
             }
         }
         ui.feeText?.let { fee ->
-            Spacer(Modifier.height(15.dp))
+            Gap(15f)
             Row(
-                Modifier.fillMaxWidth().height(35.8.dp).box(p.AmberBg, p.AmberBorder, 11.25.dp).padding(horizontal = 10.375.dp),
+                Modifier.css(35.8f).fillMaxWidth().height(35.8.dp).box(p.AmberBg, p.AmberBorder, 11.25.dp).padding(horizontal = 10.375.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 LucideIcon(Lucide.Info, 14.dp, p.AmberIcon)
@@ -495,7 +537,7 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
             }
         }
         card.lotteryReceived?.let { received ->
-            Spacer(Modifier.height(15.dp))
+            Gap(15f)
             Row(
                 Modifier.fillMaxWidth().box(p.AmberBg, p.AmberBorder, 15.dp).padding(12.25.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -522,20 +564,20 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
                 }
             }
         }
-        Spacer(Modifier.height(15.dp))
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Gap(15f)
+        Row(Modifier.css(16.5f).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             // ارقام «N از M» و درصد `font-mono` هستند (tnum).
             WebText(card.progressText, 11f, p.ProgressText, lineHeight = 16.5f, mono = true)
             Spacer(Modifier.weight(1f))
             WebText("%" + te(card.progressPercent), 11f, if (purchase) p.PurchaseBarPercent else p.LoanBarPercent, FontWeight.Bold, lineHeight = 16.5f, mono = true)
         }
-        Spacer(Modifier.height(5.625.dp))
-        ProgressBar(card.progressPercent, purchase, p)
-        Spacer(Modifier.height(15.dp))
-        Box(Modifier.fillMaxWidth().height(1.dp).background(p.CardBorder))
+        Gap(5.625f)
+        Box(Modifier.css(7.5f)) { ProgressBar(card.progressPercent, purchase, p) }
+        Gap(15f)
+        Box(Modifier.css(1f).fillMaxWidth().height(1.dp).background(p.CardBorder))
         // `border-t` + `pt-1`: خط جدا رسم می‌شود، پس فقط ۳٫۷۵ (پیش‌تر ۴٫۷۵).
-        Spacer(Modifier.height(3.75.dp))
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Gap(3.75f)
+        Row(Modifier.css(15f).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.tap { onOpenSchedule(card.id) }, verticalAlignment = Alignment.CenterVertically) {
                 WebText(card.linkText, 11.25f, if (purchase) p.PurchaseLink else p.LoanLink, FontWeight.Bold, lineHeight = 15f)
                 Spacer(Modifier.width(3.75.dp))
@@ -568,7 +610,7 @@ private fun Schedule(
 ) {
     schedule.bannerText?.let { banner ->
         Row(
-            Modifier.fillMaxWidth().height(50.4.dp).box(p.BannerBg, p.BannerBorder, 15.dp).padding(horizontal = 14.125.dp),
+            Modifier.css(50.4f).fillMaxWidth().height(50.4.dp).box(p.BannerBg, p.BannerBorder, 15.dp).padding(horizontal = 14.125.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             LucideIcon(Lucide.CircleAlert, 17.dp, p.BannerIcon)
@@ -580,9 +622,9 @@ private fun Schedule(
                 contentAlignment = Alignment.Center,
             ) { WebText("نمایش معوقه‌ها", 11f, Color.White, FontWeight.Bold, lineHeight = 44f / 3f) }
         }
-        Spacer(Modifier.height(15.dp))
+        Gap(15f)
     }
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
+    Row(Modifier.css(28.3f).fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
         listOf(
             Triple(InstallmentStatusFilter.ALL, "همه اقساط (" + te(schedule.totalCount) + ")", Color(0xFF0084D1)),
             Triple(InstallmentStatusFilter.PENDING, "در انتظار", Color(0xFF0084D1)),
@@ -596,9 +638,9 @@ private fun Schedule(
             ) { WebText(label, 11.25f, if (on) Color.White else p.ChipOffText, FontWeight.Bold, lineHeight = 15f, mono = true) }
         }
     }
-    Spacer(Modifier.height(9.375.dp))
+    Gap(9.375f)
     LoanSelect(schedule, p, onLoan)
-    Spacer(Modifier.height(15.dp))
+    Gap(15f)
     if (state.rows.isEmpty()) {
         Column(Modifier.fillMaxWidth().box(p.EmptyBg, p.EmptyBorder, 22.5.dp).padding(31.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             LucideIcon(Lucide.CalendarDays, 28.dp, p.EmptyIcon)
@@ -607,7 +649,7 @@ private fun Schedule(
         }
     }
     state.rows.forEachIndexed { index, ui ->
-        if (index > 0) Spacer(Modifier.height(9.375.dp))
+        if (index > 0) Gap(9.375f)
         RowView(ui, state.currencyLabel, p, onUnwired)
     }
 }
@@ -651,8 +693,9 @@ private fun RowView(ui: InstallmentRowUi, currency: String, p: LoansPalette, onU
             IconBox(row.iconKind, row.glyph, 33.8.dp, 11.25.dp, 22.dp, p, row.numberText)
         }
         Spacer(Modifier.width(11.25.dp))
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+        // ستون ۱۵ + ۱٫۸۷۵ + ۳۳٫۵ = ۵۰٫۳۷۵ (CSS)؛ ردیف سررسیدگذشته که برچسبش چندخطی است ارتفاع خودش را دارد.
+        Column(if (row.overdue) Modifier.weight(1f) else Modifier.weight(1f).height(50.375.dp)) {
+            Row(if (row.overdue) Modifier else Modifier.height(15.dp), verticalAlignment = Alignment.CenterVertically) {
                 WebText(row.loanName, 11.25f, p.Name, FontWeight.Bold, lineHeight = 15f)
                 Spacer(Modifier.width(7.5.dp))
                 WrapText(row.label, 10f, p.RowLabel, lineHeight = 15f, mono = true)
@@ -663,17 +706,21 @@ private fun RowView(ui: InstallmentRowUi, currency: String, p: LoansPalette, onU
                 Spacer(Modifier.width(7.5.dp))
                 // A-3: هر برچسب در WebView دو سطر ۱۶٫۵ است و تاریخ `inline-block` اسکریپت auto-fit (۷px/۱۰٫۵) بالای سطر دوم
                 // می‌نشیند و سطر را ۱۷ می‌کند ⇒ جعبهٔ ۳۳٫۵ (کاوش `getBoundingClientRect` مرجع)؛ پیش‌تر ستون ۲۸٫۳ و وسط‌چین بود.
-                Column(Modifier.height(33.5.dp)) {
+                // B38: ستون سررسید و ستون پرداخت/معوقه هر کدام حداکثر نیمی از جای باقی را می‌گیرند و تاریخ ۷px بلند با «…» کوتاه
+                // می‌شود؛ WebView این دو را روی هم می‌اندازد (تاریخ‌ها از جعبهٔ ۵۴/۵۷dp بیرون می‌زنند، آیکون تقویم ۶٫۴dp می‌شود).
+                Column(Modifier.weight(1f, fill = false).height(33.5.dp)) {
                     WebText("سررسید:", 11f, p.RowDue, lineHeight = 16.5f)
                     // اسکریپت numeric-text-auto-fit برچسب تاریخ را تا ۷px کوچک می‌کند تا در ستون جا شود.
-                    WebText(row.dueText.removePrefix("سررسید: "), 7f, p.DetailDate, lineHeight = 10.5f, mono = true)
+                    WebText(row.dueText.removePrefix("سررسید: "), 7f, p.DetailDate, lineHeight = 10.5f, mono = true, overflow = TextOverflow.Ellipsis)
                 }
                 Spacer(Modifier.width(7.5.dp))
-                if (row.overdue) WrapText("● سررسید گذشته", 11f, p.RowOverdueMarker, FontWeight.Bold, lineHeight = 16.5f)
+                if (row.overdue) {
+                    WrapText("● سررسید گذشته", 11f, p.RowOverdueMarker, FontWeight.Bold, lineHeight = 16.5f, modifier = Modifier.weight(1f, fill = false))
+                }
                 row.paidText?.let { paid ->
-                    Column(Modifier.height(33.5.dp)) {
+                    Column(Modifier.weight(1f, fill = false).height(33.5.dp)) {
                         WebText("● پرداخت در", 11f, p.RowPaidMarker, lineHeight = 16.5f)
-                        WebText(paid.removePrefix("● پرداخت در "), 7f, p.DetailDate, lineHeight = 10.5f, mono = true)
+                        WebText(paid.removePrefix("● پرداخت در "), 7f, p.DetailDate, lineHeight = 10.5f, mono = true, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
