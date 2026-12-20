@@ -709,12 +709,12 @@ private fun RowView(ui: InstallmentRowUi, currency: String, p: LoansPalette, onU
                 Spacer(Modifier.width(7.5.dp))
                 // A-3: هر برچسب در WebView دو سطر ۱۶٫۵ است و تاریخ `inline-block` اسکریپت auto-fit (۷px/۱۰٫۵) بالای سطر دوم
                 // می‌نشیند و سطر را ۱۷ می‌کند ⇒ جعبهٔ ۳۳٫۵ (کاوش `getBoundingClientRect` مرجع)؛ پیش‌تر ستون ۲۸٫۳ و وسط‌چین بود.
-                // B38: ستون سررسید و ستون «پرداخت در» هر کدام حداکثر نیمی از جای باقی را می‌گیرند و تاریخ ۷px بلند با «…» کوتاه
-                // می‌شود؛ WebView این دو را روی هم می‌اندازد (تاریخ‌ها از جعبهٔ ۵۴/۵۷dp بیرون می‌زنند، آیکون تقویم ۶٫۴dp می‌شود).
+                // B38: ستون «پرداخت در» پهنای خودش را می‌گیرد (برچسب کامل) و ستون سررسید باقی را؛ تاریخ ۷px بلند در هر ستون با «…»
+                // کوتاه می‌شود. WebView این دو را روی هم می‌اندازد (تاریخ‌ها از جعبهٔ ۵۴/۵۷dp بیرون می‌زنند، آیکون تقویم ۶٫۴dp می‌شود).
                 Column(Modifier.weight(1f, fill = false).height(33.5.dp)) { DueLabel(row.dueText, p) }
                 row.paidText?.let { paid ->
                     Spacer(Modifier.width(7.5.dp))
-                    Column(Modifier.weight(1f, fill = false).height(33.5.dp)) {
+                    Column(Modifier.height(33.5.dp)) {
                         WebText("● پرداخت در", 11f, p.RowPaidMarker, lineHeight = 16.5f)
                         WebText(paid.removePrefix("● پرداخت در "), 7f, p.DetailDate, lineHeight = 10.5f, mono = true, overflow = TextOverflow.Ellipsis)
                     }
