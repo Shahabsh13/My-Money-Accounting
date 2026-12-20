@@ -102,6 +102,8 @@ class AccountPickerScreenshotTest {
         val bitmap = capture("add-picker-dark.png")
         // زمینهٔ انتخابگر (#181B20) در حاشیهٔ راست سربرگ.
         assertPixel(bitmap, 390, 5, 0xFF181B20)
+        // A-3: جعبهٔ تصویر سرگروه «اغذیه» (`bg-stone-700/60` روی سربرگ) = پیکسل مرجع WebView موبایل (55,54,55).
+        assertPixel(bitmap, 295, 300, 0xFF373637)
 
         compose.onNodeWithText("اشخاص").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("مسکن").performSemanticsAction(SemanticsActions.OnClick)
@@ -134,6 +136,10 @@ class AccountPickerScreenshotTest {
         compose.onNodeWithText("+ ایجاد اولین حساب تفصیلی").assertExists()
         val bitmap = capture("add-picker-light.png")
         assertPixel(bitmap, 390, 5, 0xFFEEF3F6)
+        // A-3 (پیگیری A-2): جعبهٔ تصویر سرگروه «اغذیه» در روشن با پیکسل مرجع WebView موبایل سنجیده شد: #E2E8F0 روی
+        // سربرگ #E1E8ED، دقیقاً همان `PictureBox`/`Card` پالت؛ این دو قفل نمی‌گذارند رنگ جعبه از مرجع دور شود.
+        assertPixel(bitmap, 295, 300, 0xFFE2E8F0)
+        assertPixel(bitmap, 285, 300, 0xFFE1E8ED)
 
         compose.onNodeWithText("دارایی‌ها").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("اغذیه").performSemanticsAction(SemanticsActions.OnClick)
