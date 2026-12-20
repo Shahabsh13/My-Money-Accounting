@@ -160,9 +160,10 @@ private fun HeaderButton(icon: Lucide, bg: Color, border: Color, tint: Color, la
 
 @Composable
 private fun Controls(state: ExportedFilesUiState, p: ExportedFilesPalette, onTab: (ExportedFileTab) -> Unit, onQuery: (String) -> Unit) {
-    Column(Modifier.padding(horizontal = 11.25.dp)) {
+    // A-4: پشتهٔ کسری (زبانه‌ها ۳۵٫۷۵، `space-y-2` ۷٫۵، جست‌وجو ۲۹٫۲۵، `mb-3` ۱۱٫۲۵) تا جعبهٔ راهنما و فهرست مثل مرجع بنشینند.
+    WebFracColumn(Modifier.fillMaxWidth().padding(horizontal = 11.25.dp)) {
         Row(
-            Modifier.fiscalBox(p.GroupBg, p.GroupBorder, RoundedCornerShape(15.dp)).padding(4.75.dp),
+            Modifier.cssHeight(35.75f).fiscalBox(p.GroupBg, p.GroupBorder, RoundedCornerShape(15.dp)).padding(4.75.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(5.625.dp),
         ) {
@@ -170,8 +171,8 @@ private fun Controls(state: ExportedFilesUiState, p: ExportedFilesPalette, onTab
             TabButton(state.excelLabel, Lucide.FileSpreadsheet, state.tab == ExportedFileTab.EXCEL, p) { onTab(ExportedFileTab.EXCEL) }
             TabButton(state.pdfLabel, Lucide.FileText, state.tab == ExportedFileTab.PDF, p) { onTab(ExportedFileTab.PDF) }
         }
-        Spacer(Modifier.height(7.5.dp))
-        Box(Modifier.fillMaxWidth().height(29.25.dp).fiscalBox(p.InputBg, p.InputBorder, RoundedCornerShape(11.25.dp))) {
+        CssGap(7.5f)
+        Box(Modifier.fillMaxWidth().height(29.25.dp).cssHeight(29.25f).fiscalBox(p.InputBg, p.InputBorder, RoundedCornerShape(11.25.dp))) {
             LucideIcon(Lucide.Search, 15.dp, p.InputIcon, modifier = Modifier.align(Alignment.CenterStart).padding(start = 12.25.dp))
             Box(Modifier.fillMaxSize().padding(start = 34.75.dp, end = 12.25.dp), Alignment.CenterStart) {
                 if (state.query.isEmpty()) FT("جستجو", 12f, p.InputIcon, FontWeight.Normal, 16f)
@@ -185,7 +186,7 @@ private fun Controls(state: ExportedFilesUiState, p: ExportedFilesPalette, onTab
                 )
             }
         }
-        Spacer(Modifier.height(11.25.dp))
+        CssGap(11.25f)
         Row(
             Modifier.fillMaxWidth().fiscalBox(p.InfoBg, p.InfoBorder, RoundedCornerShape(15.dp)).padding(12.25.dp),
             verticalAlignment = Alignment.CenterVertically,
