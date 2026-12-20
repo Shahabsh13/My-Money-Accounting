@@ -441,7 +441,9 @@ private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose
                 PictureBox(item)
                 Column(Modifier.weight(1f).fillMaxHeight()) {
                     WebText(item.name, 11.25f, if (item.selected) AccountPickerColors.SelectedParentName else AccountPickerColors.Title, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
-                    Row(Modifier.padding(top = 1.875.dp)) {
+                    // اسکریپت 182 «تفصیلی N» را `inline-block` می‌کند؛ پس روی سطر ۲۲٫۵ دکمه (۱۵px/۱٫۵) با خط پایه می‌نشیند و بالایش
+                    // ۴٫۰ زیر نام است، نه `mt-0.5` (۱٫۸۷۵) — درس ۴ A-1 (اندازه‌گیری getBoundingClientRect مرجع).
+                    Row(Modifier.padding(top = 4.dp)) {
                         if (parent.childCount > 0) {
                             WebText("تفصیلی " + com.maymoney.app.core.format.Numbers.toPersianDigits(parent.childCount.toString()), 10f, AccountPickerColors.Muted, lineHeight = 15f, mono = true)
                         } else {
