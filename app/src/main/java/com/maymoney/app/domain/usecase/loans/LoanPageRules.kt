@@ -25,7 +25,9 @@ import com.maymoney.app.domain.model.LoansPageView
  * صریحاً خواسته است (ممیزی، «اصلاحات ناسازگاری‌های 5j به درخواست کاربر»):
  * (۱) «در حال پرداخت» برای وام‌ها هم مثل خریدها یعنی «هر وضعیتی بجز `completed`» (شمارنده و فهرست)، پس هر مورد دقیقاً
  * در یک زبانه است؛ (۲) قسط بی‌مبلغ صریحاً صفر است ([amountOf])، نه `NaN`؛ (۳) خانهٔ «مانده تقسیط‌شده» صندوق قرعه‌کشی
- * مانده‌ای است که هنوز بدهکار است (کل − سهم‌های پرداخت‌شده)؛ (۴) آیکون کارت/ردیف با **شناسهٔ** وام پیدا می‌شود، نه نام.
+ * که همان «مانده اقساط» را تکرار می‌کرد، از تصمیم مالک پرسش ۱۴ (A-3) «مبلغ کل سهم:» است: مبلغ ثابت تقسیط‌شدهٔ WebView
+ * (`ft` = `totalRepaymentAmount || amount − downPaymentAmount`) با عنوان درست، پس «مبلغ کل سهم − اقساط پرداخت‌شده = مانده
+ * اقساط»؛ (۴) آیکون کارت/ردیف با **شناسهٔ** وام پیدا می‌شود، نه نام.
  */
 object LoanPageRules {
     private const val LOANS_EMPTY_TITLE = "وامی ثبت نشده است"
@@ -33,6 +35,8 @@ object LoanPageRules {
     private const val PURCHASES_EMPTY_TITLE = "خرید اقساطی یا صندوقی ثبت نشده است"
     private const val PURCHASES_EMPTY_BODY =
         "برای ثبت قسط بیمه خودرو، دیجی‌کالا، اسنپ‌پی، قرعه‌کشی فامیلی یا سایر اقساط روی دکمه «ثبت خرید / قسط جدید» کلیک کنید."
+    /** عنوان خانهٔ دوم کارت قرعه‌کشی بی‌پیش‌پرداخت (پرسش ۱۴، تصمیم مالک). */
+    const val LOTTERY_TOTAL_SHARE_LABEL = "مبلغ کل سهم:"
     private const val ACTIVE_PURCHASES_EMPTY = "موردی با اقساط در حال پرداخت یافت نشد."
     private val months = listOf("فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند")
     private val weekdays = listOf("شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه")
@@ -156,13 +160,15 @@ object LoanPageRules {
             detailFallbackAmount = if (count == null) or0(loan.installmentAmount) else null,
             amountLabel = if (!purchase) "اصل وام:" else if (lottery) "مبلغ کل قرعه:" else "مبلغ کل فاکتور:",
             amount = or0(loan.amount),
-            secondLabel = if (!purchase) "کل بازپرداخت:" else if (hasDown) "پیش‌پرداخت نقدی:" else "مانده تقسیط‌شده:",
-            secondAmount = when {
-                purchase && hasDown -> or0(loan.downPaymentAmount)
-                // اصلاح (۳): مبلغی که هنوز بدهکار است، مثل «مانده اقساط» کارت‌های خرید (کل − سهم‌های پرداخت‌شده).
-                lottery -> maxOf(0, total - paidSum)
-                else -> total
+            secondLabel = when {
+                !purchase -> "کل بازپرداخت:"
+                hasDown -> "پیش‌پرداخت نقدی:"
+                // پرسش ۱۴ (تصمیم مالک، A-3): خانهٔ دوم کارت قرعه‌کشی «مبلغ کل سهم» است، نه تکرار «مانده اقساط».
+                lottery -> LOTTERY_TOTAL_SHARE_LABEL
+                else -> "مانده تقسیط‌شده:"
             },
+            // قرعه‌کشی: مبلغ کل سهم = `ft` ثابت WebView (کل تقسیط‌شده)؛ «مانده اقساط» همان کارت جداست.
+            secondAmount = if (purchase && hasDown) or0(loan.downPaymentAmount) else total,
             secondIsDownPayment = purchase && hasDown,
             paidLabel = if (purchase) "اقساط پرداخت‌شده:" else "پرداخت‌شده:",
             paidSum = paidSum,
