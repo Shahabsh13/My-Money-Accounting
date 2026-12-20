@@ -264,7 +264,12 @@ private fun HeroCard(hero: HomeHeroUi, onAction: (HomeAction) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.375.dp),
     ) {
-        Column(modifier = Modifier.padding(end = 1.875.dp), verticalArrangement = Arrangement.spacedBy(9.375.dp)) {
+        // flex-col با ردیف‌های justify-end: در RTL ردیف‌ها به چپ چیده می‌شوند تا دایره‌ها زیر هم بیفتند.
+        Column(
+            modifier = Modifier.padding(end = 1.875.dp),
+            horizontalAlignment = Alignment.End,
+            verticalArrangement = Arrangement.spacedBy(9.375.dp),
+        ) {
             HeroFlowRow(hero.incomeLabel, hero.incomeText, HomeColors.HeroIncomeValue, hero.currencyLabel, HomeColors.HeroIncomeCurrency,
                 HomeColors.HeroIncomeCircle, HomeColors.HeroIncomeCircleBorder, HomeColors.HeroIncomeIcon, Lucide.ArrowUp) { onAction(HomeAction.HeroIncome) }
             HeroFlowRow(hero.expenseLabel, hero.expenseText, HomeColors.HeroExpenseValue, hero.currencyLabel, HomeColors.HeroExpenseCurrency,
