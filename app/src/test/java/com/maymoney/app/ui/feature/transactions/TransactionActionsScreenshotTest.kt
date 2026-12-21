@@ -85,8 +85,8 @@ class TransactionActionsScreenshotTest {
         TransactionsFormatter.card(details, HomeSettings())
     }
 
-    private fun item(position: Int, title: String, kind: RecentKind, amount: String, emoji: String, fee: Boolean = false, struck: Boolean = false, reversal: String? = null, corrected: String? = null) =
-        TransactionListRowUi.Item(position, title, struck, kind, amount, fee, false, reversal, corrected, null, TransactionListIcon.Emoji(emoji))
+    private fun item(position: Int, title: String, kind: RecentKind, amount: String, emoji: String, fee: Boolean = false, struck: Boolean = false, reversal: String? = null, corrected: String? = null, check: String? = null) =
+        TransactionListRowUi.Item(position, title, struck, kind, amount, fee, false, reversal, corrected, check, TransactionListIcon.Emoji(emoji))
 
     private val billRows = listOf(
         TransactionListRowUi.Day("1405/09/17", "سه\u200cشنبه، ۱۷ آذر ۱۴۰۵", "۷۱٬۷۴۵٬۰۰۰ ریال"),
@@ -99,11 +99,11 @@ class TransactionActionsScreenshotTest {
     )
     private val transferRows = listOf(
         TransactionListRowUi.Day("1405/09/16", "امروز، ۱۶ آذر ۱۴۰۵", "۰ ریال"),
-        item(2, "انتقال به ملی", RecentKind.Transfer, "⇄ ۲،۰۰۰،۰۰۰ ریال", "📈"),
+        item(2, "ملی", RecentKind.Transfer, "⇄ ۲،۰۰۰،۰۰۰ ریال", "📈"),
     )
     private val checkRows = listOf(
         TransactionListRowUi.Day("1405/09/12", "پنجشنبه، ۱۲ آذر ۱۴۰۵", "−۳٬۰۰۰٬۰۰۰ ریال"),
-        item(9, "چک اجاره", RecentKind.Expense, "− ۳،۰۰۰،۰۰۰ ریال", "🍔"),
+        item(9, "چک اجاره", RecentKind.Expense, "− ۳،۰۰۰،۰۰۰ ریال", "🍔", check = "وضعیت چک: در جریان"),
     )
 
     private val base = TransactionsUiState(countText = "۱۳ سند مالی ثبت‌شده در سیستم", reversalCount = "۱")

@@ -417,9 +417,11 @@ private fun TransactionCard(
                 }
             }
         }
-        if (expanded) {
-            card?.let { TransactionExpandedDetails(it, actions) }
-        } else if (row.reversalText != null || row.correctedNumber != null || row.checkText != null) {
+        // کارت باز (مرجع `tx-expanded-check`/`-reversal`): پانویس فقط نشان وضعیت چک را نگه می‌دارد؛ «عطف به»/«اصلاح در» جایشان را به
+        // سطرهای جزئیات می‌دهند.
+        val reversalChip = row.reversalText.takeUnless { expanded }
+        val correctedChip = row.correctedNumber.takeUnless { expanded }
+        if (reversalChip != null || correctedChip != null || row.checkText != null) {
             // mt-1.5 و border-t یک‌پیکسلی.
             Box(Modifier.padding(top = 5.625.dp).fillMaxWidth().height(1.dp).background(palette.FooterLine))
             Row(
@@ -427,15 +429,16 @@ private fun TransactionCard(
                 horizontalArrangement = Arrangement.spacedBy(5.625.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                row.reversalText?.let {
+                reversalChip?.let {
                     FooterChip(Lucide.RotateCcw, it, palette.FooterChipBg, null, palette.FooterChipText, palette.ReversalFooterWeight)
                 }
-                row.correctedNumber?.let {
+                correctedChip?.let {
                     FooterChip(Lucide.CircleAlert, "اصلاح در # $it ↗", palette.CorrectedChipBg, palette.CorrectedChipBorder, palette.CorrectedChipText)
                 }
                 row.checkText?.let { FooterChip(Lucide.FileCheck2, it, palette.FooterChipBg, palette.StatusBadgeBorder, palette.FooterChipText) }
             }
         }
+        if (expanded) card?.let { TransactionExpandedDetails(it, actions) }
     }
 }
 
