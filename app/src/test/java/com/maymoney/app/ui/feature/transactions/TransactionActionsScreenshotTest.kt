@@ -149,16 +149,16 @@ class TransactionActionsScreenshotTest {
         val fee = card(6)
         assertEquals("اصلاحی / برگشت وجه", fee.correctionLabel)
         assertEquals("نقدی", fee.methodLabel)
-        both("tx-expanded-fee", billRows, base.copy(expanded = 6, card = fee))
+        both("tx-expanded-fee", billRows, base.copy(query = "قبض", expanded = 6, card = fee))
         compose.onNodeWithText("شماره سند:").assertExists()
         compose.onNodeWithText("#۷").assertExists()
-        both("tx-expanded-corrected", taxiRows, base.copy(expanded = 3, card = card(3)))
+        both("tx-expanded-corrected", taxiRows, base.copy(query = "تاکسی", expanded = 3, card = card(3)))
         compose.onNodeWithText("اصلاح‌شده در سند #۵").assertExists()
         compose.onNodeWithText("سند اصلاحی #۵").assertExists()
-        both("tx-expanded-reversal", taxiRows, base.copy(expanded = 4, card = card(4)))
+        both("tx-expanded-reversal", taxiRows, base.copy(query = "تاکسی", expanded = 4, card = card(4)))
         compose.onNodeWithText("لغو اصلاحی").assertExists()
-        both("tx-expanded-transfer", transferRows, base.copy(expanded = 2, card = card(2)))
-        both("tx-expanded-check", checkRows, base.copy(expanded = 9, card = card(9)))
+        both("tx-expanded-transfer", transferRows, base.copy(query = "انتقال به ملی", expanded = 2, card = card(2)))
+        both("tx-expanded-check", checkRows, base.copy(query = "چک اجاره", expanded = 9, card = card(9)))
         compose.onNodeWithText("مشخصات چک صیادی").assertExists()
     }
 
@@ -167,7 +167,7 @@ class TransactionActionsScreenshotTest {
         var edited: Int? = null
         var deleted: Int? = null
         var focused: Int? = null
-        render(taxiRows, base.copy(expanded = 3, card = card(3)), actions = TransactionCardActions(onEdit = { edited = it }, onDelete = { deleted = it }, onFocus = { focused = it }))
+        render(taxiRows, base.copy(query = "تاکسی", expanded = 3, card = card(3)), actions = TransactionCardActions(onEdit = { edited = it }, onDelete = { deleted = it }, onFocus = { focused = it }))
         compose.onNodeWithText("ویرایش").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("حذف").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("سند اصلاحی #۵").performSemanticsAction(SemanticsActions.OnClick)
@@ -180,7 +180,7 @@ class TransactionActionsScreenshotTest {
     fun dialogsAndToastsMatchTheReference() {
         val fee = card(6)
         val delete = TransactionListDeleteUi(6, "حذف سند شماره #۷", "قبض برق", "۱،۲۰۵،۰۰۰ ریال", "سه\u200cشنبه، ۱۷ آذر ۱۴۰۵")
-        both("tx-delete-dialog", billRows, base.copy(expanded = 6, card = fee, deleteDialog = delete))
+        both("tx-delete-dialog", billRows, base.copy(query = "قبض", expanded = 6, card = fee, deleteDialog = delete))
         compose.onNodeWithText("آیا از حذف این سند اطمینان دارید؟ این عملیات مانده حساب‌ها را به‌روزرسانی خواهد کرد.").assertExists()
         val cancel = LinkedCancelDialog(
             "لغو اصلاحی؟",
@@ -188,17 +188,17 @@ class TransactionActionsScreenshotTest {
             "سند #5 · مبلغ ۱۲۰٬۰۰۰ ریال · پیوست به #4",
             "تأیید لغو اصلاحی",
         )
-        both("tx-cancel-dialog", taxiRows, base.copy(expanded = 4, card = card(4), cancelDialog = cancel, cancelPosition = 4))
+        both("tx-cancel-dialog", taxiRows, base.copy(query = "تاکسی", expanded = 4, card = card(4), cancelDialog = cancel, cancelPosition = 4))
         val notice = LinkedDocumentNotice(
             "این سند، سند پیوست دارد",
             "تا وقتی سندهای مرتبط به سند اصلی پیوست هستند، ویرایش یا حذف سند اصلی ممکن نیست. ابتدا سندهای پیوست را لغو کنید.",
             listOf("سند اصلاحی #5"), null, 0,
         )
-        both("tx-locked-notice", taxiRows, base.copy(expanded = 3, card = card(3), notice = notice))
+        both("tx-locked-notice", taxiRows, base.copy(query = "تاکسی", expanded = 3, card = card(3), notice = notice))
         val undo = TransactionToastUi(1, "سند شماره #۷ حذف شد", com.maymoney.app.domain.model.TransactionDeleteUndo(seed[6], emptyList()))
         both("tx-undo-toast", emptyList(), base.copy(countText = "۱۲ سند مالی ثبت‌شده در سیستم"), undo)
         compose.onNodeWithText("برگرداندن").assertExists()
-        both("tx-edit-toast", billRows, base, TransactionToastUi(2, "سند شماره #۷ با موفقیت ویرایش شد"))
+        both("tx-edit-toast", billRows, base.copy(query = "قبض"), TransactionToastUi(2, "سند شماره #۷ با موفقیت ویرایش شد"))
     }
 
     private fun save(name: String) {

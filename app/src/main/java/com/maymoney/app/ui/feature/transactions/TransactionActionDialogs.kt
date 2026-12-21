@@ -41,6 +41,7 @@ import com.maymoney.app.domain.model.LinkedDocumentNotice
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /*
@@ -63,7 +64,9 @@ private fun dialogStyle(size: Float, color: Color, weight: FontWeight, lineHeigh
 
 @Composable
 private fun DialogText(text: String, size: Float, color: Color, weight: FontWeight, lineHeight: Float, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) {
-    Text(text, modifier = modifier, maxLines = maxLines, overflow = TextOverflow.Ellipsis, style = dialogStyle(size, color, weight, lineHeight))
+    // یک‌خطی: جعبهٔ سطر CSS (`webLineBox`) مثل بقیهٔ صفحه‌های سنجیده؛ چندخطی: line-height همان CSS.
+    val box = if (maxLines == 1) modifier.webLineBox(size, lineHeight) else modifier
+    Text(text, modifier = box, maxLines = maxLines, softWrap = maxLines != 1, overflow = TextOverflow.Ellipsis, style = dialogStyle(size, color, weight, lineHeight))
 }
 
 /** پس‌زمینهٔ تمام‌صفحه با پنل وسط؛ راست‌به‌چپ و بی بزرگ‌نمایی متن سیستم (مثل بقیهٔ صفحه‌های بومی). */
@@ -204,13 +207,13 @@ fun LinkedNoticeDialog(notice: LinkedDocumentNotice, palette: TransactionCardPal
             Modifier.widthIn(max = 360.dp).fillMaxWidth().panel(p.NoticeBg, p.NoticeBorder, 15.dp).swallow().padding(19.75.dp),
             verticalArrangement = Arrangement.spacedBy(15.dp),
         ) {
-            DialogText(notice.title, 13.125f, p.NoticeTitle, FontWeight.Black, 18.75f)
+            DialogText(notice.title, 13.125f, p.NoticeTitle, FontWeight.Black, 18.75f, maxLines = 1)
             DialogText(notice.message, 11.25f, p.NoticeText, FontWeight.Normal, 15f)
             Column(
                 Modifier.fillMaxWidth().panel(p.NoticeListBg, p.NoticeListBorder, 11.25.dp).padding(12.25.dp),
                 verticalArrangement = Arrangement.spacedBy(3.75.dp),
             ) {
-                notice.lines.forEach { DialogText(it, 11.25f, p.NoticeListText, FontWeight.Normal, 15f) }
+                notice.lines.forEach { DialogText(it, 11.25f, p.NoticeListText, FontWeight.Normal, 15f, maxLines = 1) }
                 notice.resolutionLine?.let { DialogText(it, 11.25f, p.NoticeListText, FontWeight.Normal, 15f) }
                 if (notice.moreCount > 0) DialogText("و ${notice.moreCount} سند مرتبط دیگر", 11.25f, p.DialogMuted, FontWeight.Normal, 15f)
             }
@@ -241,7 +244,7 @@ fun LinkedCancelDialogView(
             Modifier.widthIn(max = 420.dp).fillMaxWidth().panel(p.CancelPanelBg, p.CancelPanelBorder, 15.dp).swallow().padding(19.75.dp),
             verticalArrangement = Arrangement.spacedBy(15.dp),
         ) {
-            DialogText(dialog.title, 13.125f, p.CancelTitle, FontWeight.Black, 18.75f)
+            DialogText(dialog.title, 13.125f, p.CancelTitle, FontWeight.Black, 18.75f, maxLines = 1)
             DialogText(dialog.description, 11.25f, p.CancelDesc, FontWeight.Normal, 15f)
             DialogText(
                 dialog.reference, 11.25f, p.CancelRefText, FontWeight.Normal, 15f,

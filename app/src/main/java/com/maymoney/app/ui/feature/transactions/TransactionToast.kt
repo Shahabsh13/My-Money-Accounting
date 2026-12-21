@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /** رنگ‌های ثابت `.hn-toast` (235؛ در هر دو تم یکسان، مرجع `tx-undo-toast`/`tx-edit-toast`). */
@@ -99,7 +100,7 @@ fun TransactionToast(
                     Box(
                         Modifier.clip(RoundedCornerShape(10.dp)).background(ToastButtonBg).clickable { onUndo(toast); onDone() }
                             .padding(horizontal = 12.dp, vertical = 6.dp).semantics { contentDescription = "برگرداندن" },
-                    ) { Text("برگرداندن", style = toastStyle(12f, ToastAccent, FontWeight.Bold, 18f)) }
+                    ) { Text("برگرداندن", Modifier.webLineBox(12f, 18f), maxLines = 1, style = toastStyle(12f, ToastAccent, FontWeight.Bold, 18f)) }
                 }
             }
             // `transform-origin: right` و `scaleX(1 → 0)`.
