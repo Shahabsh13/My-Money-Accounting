@@ -1,0 +1,90 @@
+# Phase C — wiring the write buttons (page by page)
+
+Authorised by the owner on 2026-12-21. Every Native write goes **only** to the Native preview Room database
+(`maymoney_native.db`); `kv_store`/WebView storage is never written and `hesabno:currency` is never read or written (Native is
+rial only). WebView (`app/src/main/assets`, branch `main`) is the read-only behaviour reference; a WebView bug is fixed only in
+Native and logged in the audit with the next B number. A slice is done only when both CI jobs are green on its final head.
+The backup page («پشتیبان‌گیری و بازیابی») stays display-only until the owner review after all phases.
+
+Below, "Room table" is where Native writes; the WebView key is what the WebView code writes for the same action (Native mirrors
+its record shape, never the key itself).
+
+## 1. Inventory of display-only / unwired write actions (state at the start of phase C, head `0665ea7`)
+
+| Feature (Native package) | Unwired action in Native | WebView behaviour to replicate (source) | WebView key → Room table | Slice |
+|---|---|---|---|---|
+| **addtransaction** form | «ثبت» new simple document | `Vq` → `Xs` → `Fe`: validate `nt`, fiscal date check, prepend `[L, ...se]`, toast | `hesabno:transactions` → `transactions` | 5د (wired, experimental) → **C-1** (prepend fixed) |
+| addtransaction | edit existing document (header «ویرایش …», «ذخیره تغییرات سند #N ✓») | `Vq` with `editingTransaction`, `Y` = `onUpdate` (replace in place), `isExistingTransaction` fiscal exemption | same | **C-1** (simple docs) |
+| addtransaction | header trash + centre confirm «حذف سند شماره #N» | `data-hesabno-delete-confirm` (docs/TRANSACTION-DELETE-CONFIRM.md) → `oe` = `onDelete` (filter + clear `reversedByDocNumber`), toast + `__hesabnoUndoTransaction` | same | **C-1** (no toast/undo yet → C-1b) |
+| addtransaction | zabane «سند مرکب» (compound form, «تراز خودکار») | `fe` branch of `Vq`, `compoundSources/Destinations` | `transactions` + `transaction_legs` | C-2 |
+| addtransaction | method «چک صیادی» (check form fields, due date, bank) | `zt` branch of `Vq`, `check` object, system accounts «اسناد دریافتنی/پرداختنی» | `transactions` (check columns) | C-4 |
+| addtransaction | attachment («تصویر فیش / سند پیوست») | `__hesabnoSaveAttachment` → `attref:` | `transactions.attachment` (+ attachment store, design in C-2) | C-2 |
+| addtransaction | «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut; remembered open state) | `ne`/`Ee` fields, `onCreateShortcut`, `hesabno:always_show_more_tx_options` | `transactions.project/familyMember`, `shortcuts`, `stored_values` | C-2 |
+| account picker (`AccountPickerSheet`) | pin/unpin (max 15), «افزودن سرفصل», create detail account | `onTogglePin` (`_e`), `onSaveAccount` (`Oe`) | `hesabno:accounts_v5` → `accounts` | C-3 |
+| **home** | rows of «تراکنش‌های امروز»/«آخرین تراکنش‌ها» → edit form | `onEditTransaction` (+ 201 lock on `title="برای ویرایش سند کلیک کنید"`) | — | **C-1** |
+| home | eye toggle (hide amounts), theme toggle, widget «…» menus (remove widget), `onRemove` of today rows | `x`/`f(!x)` (memory), `hesabno:theme`, `hesabno:homeWidgets` | `stored_values` | C-8 |
+| home | navigation still to non-native targets (bank → statement, persons, hero details, calendar, notifications) | navigation only, no write | — | as pages exist (C-3/C-8) |
+| **transactions** list | card tap → expanded card (details, «ویرایش», «اصلاحی / برگشت وجه», «حذف» + centre dialog), dependent-document «لغو اصلاحی/لغو برگشت وجه/لغو سند پیوست» (201 `cancelLinkedDocument`: parent refund recalculation, check restore) | `R9` expanded card, `P(A)` dialog, 201 | `transactions` | C-1b |
+| transactions | advanced filter panel (`W`, `yb`) | memory filter (no write) | — | C-1b |
+| **reports** (simple, drill-down, summary, pnl, balances, statement, trial) | document-row tap → edit form | `onEditTransaction` (item 9 PLAN decision 2) | — | **C-1** |
+| reports | Excel/PDF export buttons | build file + `hesabno:exported_files` | exported-files store | C-9 |
+| reports | remembered mode / simple-report settings | `hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter` | `stored_values` | C-8 |
+| **accounts** («سرفصل حساب‌ها») | pin, «افزودن سرفصل/حساب», «افزودن تفضیلی», ⋮ edit / activate-deactivate / delete | `I9` + `Oe`/`_e`, delete guarded by `usedAccountNames` | `hesabno:accounts_v5` → `accounts` | C-3 |
+| **cheques** | «تایید وصول/پاس»، «برگشت چک» (134/144 flow), «تغییر وضعیت», «تسویه یا لغو مانده», «لغو ثبت پرداخت با حساب دیگر» | `De` (status), 111/134/135/142/143/144, `hesabno:checks`, `hesabno:check_settlement_dates` | `transactions` (check columns), `cheques`, `stored_values` | C-4 |
+| **payambank** | register document from SMS (prefilled form, `isRegistered`), income/expense toggle, status toggle, delete, clear inbox, load samples, fetch from phone, analyzer/patterns tabs | `Fe` marks `hesabno:payambank:inbox`; 119 routing; owner rule 10 (bankName first, tie → none) | `bank_sms`, `transactions`, `stored_values` (custom patterns) | C-4 (phone SMS reading = roadmap step 7) |
+| **loans** / purchases / installments | add/edit/delete loan, «پرداخت» installment (creates document), cancel payment, lottery received, «ثبت وام/قسط جدید» | loans page + 006/007 migrations, document links `loanId`/`installmentId`/`isLoanTransaction` | `loans`, `installments`, `transactions` | C-5 |
+| **budgets** | add / 50-30-20 model / «ثبت هزینه در این سرفصل» (opens form prefilled) / edit / delete / define first | `Dq`, `Tq`, `Q` | `hesabno:budgets` → `budgets` | C-6 |
+| **recurring / shortcuts** | add/edit/delete/toggle rule, «ثبت نوبت» (creates document), add/edit/delete/toggle/reorder shortcut | recurring page, `hesabno:recurring_rules`, `hesabno:shortcuts` | `recurring_rules`, `shortcuts`, `transactions` | C-7 |
+| **projects / members** | add / edit / delete (delete only when unused) | 077 `renderModal`, `hesabno:projects`, `hesabno:family_members`/`familyMembers` | `catalog_items`/`catalog_meta` | C-7 |
+| **settings** | home widgets (`jk`), security (PIN + biometric), notifications (reminder, check/loan alert days), number format (`Oq` without currency) | `hesabno:homeWidgets`, `hesabno:pin`/`hesabno:lock`/`hesabno:biometric`, `hesabno:reminder*`, `hesabno:checkAlertDays`, `hesabno:numFormat` | `stored_values` | C-8 (biometric stays blocked without a valid PIN) |
+| **permissions** | per-permission switch, reset defaults, grant all (Android permission requests) | `hesabno:permissions` + `HnBridge` | `stored_values` + Android runtime permissions | C-8 |
+| **profile** | «ذخیره و تأیید» (valid form), one-time membership-date write (item 8 decision 7) | `Gq` save → `hesabno:user_profile` | `user_profile` | C-8 |
+| **fiscal years** | «+» new period, auto open/close bar, auto close, manual step-by-step close (closing document), reopen | `Lq`, `G4`, `Bq`, `hesabno:fiscal_years` | `fiscal_years`, `transactions` (closing documents) | C-9 |
+| **exported files** | «ذخیره» (save file), delete one, clear all | `hesabno:exported_files` | exported-files store + Android file save | C-9 |
+| **backup** | Drive connect/sync/change/disconnect, JSON/Excel download, Parmis tool, restore from Drive/device, backup + reset, reset without backup, safe repair | 078/108/203 | — | **deferred** (owner review after all phases) |
+| **nativemigration** (debug-only) | already writes Room on request (one-time migration) | no WebView counterpart | — | out of scope |
+
+## 2. Slices
+
+| Slice | Content | Status |
+|---|---|---|
+| **C-1** | Simple income/expense/transfer documents: new documents prepended like WebView; edit from home rows and every report document row (item 9 decision 2) with WebView prefill and in-place save; header trash + centre delete confirm; script-201 linked-document lock (notice) on every entry point; home/transactions/reports reload after save/delete. Compound, check, correction/refund and dependent documents stay unwired (logged) until their slice. | in progress (this file) |
+| C-1b | Transactions list: expanded card (details, «ویرایش», «اصلاحی / برگشت وجه», «حذف» + dialog), 201 dependent-document cancel flow with parent cleanup, global toast + Undo (`__hesabnoUndoTransaction`), advanced filter panel; WebView reference captures for the edit header and the C-1 dialogs (dark/light). | planned |
+| C-2 | Rest of the document form: compound documents (add/edit, «تراز خودکار»), correction/refund documents (`Te`, 132/133) and editing them, attachments, «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut). | planned |
+| C-3 | Accounts page + account picker: add/edit/activate/deactivate/delete account, detail accounts, pin/unpin (15 max). | planned |
+| C-4 | Cheques (status flows incl. bounce/settle/resolution) + check method in the form + payambank (register from SMS, toggles, delete, inbox ops; owner rule 10). | planned |
+| C-5 | Loans, purchases and installments (add/edit/delete, pay installment → document, cancel payment, lottery). | planned |
+| C-6 | Budgets (add, 50-30-20 model, edit, delete, «ثبت هزینه در این سرفصل» → prefilled form; owner rules 8/9). | planned |
+| C-7 | Recurring rules and shortcuts (CRUD, toggle, reorder, register occurrence) + projects/family members (CRUD with in-use guard). | planned |
+| C-8 | Settings (home widgets, number format, notifications), security PIN + biometric (biometric blocked without a valid PIN), permissions, profile save + one-time membership date, persisted display preferences (theme, hidden amounts, reports mode, simple-report settings). | planned |
+| C-9 | Fiscal years (new period, auto/manual close with closing document, reopen, auto-close bar) + report exports and the exported-files archive. | planned |
+| — | Backup/restore page | deferred to the owner review |
+
+## 3. C-1 — what was built
+- **Domain:** `TransactionEditRules` (prefill = the form's `useEffect`: party/wallet by name per type, description rule with
+  `hasManualDescription`/generated-text patterns, fee, raw date; record = `Xs` fields + `documentNumber || id`, `time || lh()`,
+  `method || "normal"`; unsupported kinds), `LinkedDocumentRules` (script 201 `refKey`, `values`, `sameReference`,
+  `linkedDocuments`, `parentsFor`, `linkedLabel`, `showNotice` texts), `EditTransactionUseCase` (open/update/delete),
+  `TransactionEditRepository`; models `TransactionEditOpen`, `TransactionEditPrefill`, `TransactionDeleteResult`,
+  `LinkedDocumentNotice`, `TransactionReferenceFields`.
+- **Data:** `TransactionWriteRepositoryImpl` now also implements `TransactionEditRepository`; new DAO queries (`getAt`,
+  `getReferenceCandidates`, `getByDocumentKeys`, `update`, `shiftPositions`, `deleteAt`) — no schema change (version stays 1);
+  multi-row changes run in one Room transaction. `TransactionExtraFields.references` reads link keys from `extraJson`.
+- **New documents are prepended** (`Fe`: `re(se => [L, ...se])`): position 0, the rest shift by one (5د appended at the end).
+- **UI:** form edit mode (title «ویرایش {عنوان}», subtitle «ویرایش مشخصات و اقلام سند حسابداری شماره N», badge, submit
+  «ذخیره تغییرات سند #N ✓», trash `w-9 h-9`, compound tab at `opacity .38`), `TransactionDeleteConfirmDialog`,
+  `LinkedDocumentNoticeDialog`; the debug preview routes home rows and every report document row to the form, returns to the
+  origin page and reloads it (`reloadData()` on the report view models keeps their period/tab/drill state).
+- **WebView bugs fixed in Native only:** B39 (edit drops every key the form does not know), B40 (report document rows bypass
+  the 201 lock). See the audit «فاز C — C-1».
+- **Tests:** `LinkedDocumentRulesTest` (differential vs the real script 201 helpers, fixture
+  `app/src/test/resources/transactions/js-linked-documents-fixtures.json`, generator `tools/js/native-linked-documents-fixtures.cjs`,
+  freshness test `tests/native-linked-documents-fixtures.test.cjs`), `TransactionEditRulesTest`, `EditTransactionUseCaseTest`
+  (real SQLite, seed9), `AddTransactionEditViewModelTest`, `TransactionEditScreenshotTest` (`edit-delete-dark.png`,
+  `edit-notice-light.png`); `AddTransactionUseCaseTest` now expects the prepended position 0 (same checks plus contiguous positions).
+- **Known gaps (next slices):** no toast/Undo after save/delete (C-1b); the transactions list card is still not expandable
+  (C-1b); dialogs and the edit header have no WebView reference picture yet (C-1b captures them); compound/check/correction/
+  dependent documents do nothing on tap (C-2/C-4/C-1b).
+
+## 4. Owner questions
+None for C-1: every behaviour follows WebView except B39/B40, which are clear data-safety fixes under the standing rule.
