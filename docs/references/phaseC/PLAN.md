@@ -48,7 +48,7 @@ its record shape, never the key itself).
 
 | Slice | Content | Status |
 |---|---|---|
-| **C-1** | Simple income/expense/transfer documents: new documents prepended like WebView; edit from home rows and every report document row (item 9 decision 2) with WebView prefill and in-place save; header trash + centre delete confirm; script-201 linked-document lock (notice) on every entry point; home/transactions/reports reload after save/delete. Compound, check, correction/refund and dependent documents stay unwired (logged) until their slice. | in progress (this file) |
+| **C-1** | Simple income/expense/transfer documents: new documents prepended like WebView; edit from home rows and every report document row (item 9 decision 2) with WebView prefill and in-place save; header trash + centre delete confirm; script-201 linked-document lock (notice) on every entry point; home/transactions/reports reload after save/delete. Compound, check, correction/refund and dependent documents stay unwired (logged) until their slice. | ✅ code `49fd3bd`, run 50737651968 both jobs green |
 | C-1b | Transactions list: expanded card (details, «ویرایش», «اصلاحی / برگشت وجه», «حذف» + dialog), 201 dependent-document cancel flow with parent cleanup, global toast + Undo (`__hesabnoUndoTransaction`), advanced filter panel; WebView reference captures for the edit header and the C-1 dialogs (dark/light). | planned |
 | C-2 | Rest of the document form: compound documents (add/edit, «تراز خودکار»), correction/refund documents (`Te`, 132/133) and editing them, attachments, «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut). | planned |
 | C-3 | Accounts page + account picker: add/edit/activate/deactivate/delete account, detail accounts, pin/unpin (15 max). | planned |

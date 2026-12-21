@@ -1387,5 +1387,6 @@
 `LinkedDocumentRulesTest` (تفاضلی در برابر توابع خالص اسکریپت 201؛ fixture `app/src/test/resources/transactions/js-linked-documents-fixtures.json` از `tools/js/native-linked-documents-fixtures.cjs`؛ آزمون Node تازگی `tests/native-linked-documents-fixtures.test.cjs`)، `TransactionEditRulesTest`، `EditTransactionUseCaseTest` (SQLite واقعی، seed9: ویرایش در جا، حذف و جابه‌جایی ترتیب، قفل سند ۴ ← اصلاحیهٔ ۵، پاک شدن `reversedByDocNumber`)، `AddTransactionEditViewModelTest` (سربرگ/دکمه، ذخیره با تاریخ خام، پنجرهٔ حذف، قفل، هیچ نوشتن در `stored_values`)، `TransactionEditScreenshotTest`؛ `AddTransactionUseCaseTest` با ترتیب ۰.
 
 #### commitها و CI
-- کد `49fd3bd` — نتیجهٔ CI پایین ثبت می‌شود.
+- کد `49fd3bd`: run 50737651968 — هر دو job («Build debug APK» با همهٔ آزمون‌های JVM و «Accounting and UI regression tests») ✅ در اولین اجرا. تصویرهای `edit-delete-dark`/`edit-notice-light` در artifact `native-screenshots` همان run دیده و درست رندر شدند.
+- مستندات `17d0615` (PLAN، این بخش، GUIDE/HANDOFF) و این ثبت CI در commit بعدی؛ نتیجهٔ head نهایی در گزارش برش.
 - شمارهٔ بعدی اشکال WebView: **B41**.
