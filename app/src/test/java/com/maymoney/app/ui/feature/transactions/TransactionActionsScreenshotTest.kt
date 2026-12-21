@@ -23,14 +23,15 @@ import com.maymoney.app.data.mapper.LedgerDocumentMapper
 import com.maymoney.app.data.mapper.TransactionExtraFields
 import com.maymoney.app.data.mapper.TransactionJsonMapper
 import com.maymoney.app.data.mapper.json.LegacyJson
-import com.maymoney.app.data.repository.TransactionWriteRepositoryImpl
 import com.maymoney.app.domain.model.LinkedCancelDialog
+import com.maymoney.app.domain.model.LinkedCancelPlan
+import com.maymoney.app.domain.model.Transaction
+import com.maymoney.app.domain.repository.TransactionEditRepository
 import com.maymoney.app.domain.model.LinkedDocumentNotice
 import com.maymoney.app.domain.model.RecentKind
 import com.maymoney.app.domain.model.TransactionCardLeg
 import com.maymoney.app.domain.model.TransactionListIcon
 import com.maymoney.app.domain.usecase.transactions.GetTransactionCardUseCase
-import com.maymoney.app.transactions.JdbcTransactionDao
 import com.maymoney.app.ui.components.SemanticsBoundsDump
 import com.maymoney.app.ui.feature.home.HomeSettings
 import kotlinx.coroutines.flow.flowOf
@@ -50,7 +51,7 @@ import java.io.File
  * رندر واقعی کنش‌های فهرست تراکنش‌ها (فاز C، C-1b) روی JVM (Robolectric، ۳۹۳×۸۷۳dp) با دادهٔ seed9 و نام‌های مرجع موبایل WebView
  * (`tools/reference-capture/screens/transactions-actions.cjs`): کارت بازشده (`tx-expanded-fee/-corrected/-reversal/-transfer/-check`)،
  * پنجرهٔ حذف فهرست (`tx-delete-dialog`)، لغو اصلاحی 201 (`tx-cancel-dialog`)، قفل 201 (`tx-locked-notice`)، پیام با «برگرداندن»
- * (`tx-undo-toast`) و پیام ویرایش (`tx-edit-toast`)، هر کدام تیره و روشن. جزئیات کارت از [GetTransactionCardUseCase] روی SQLite.
+ * (`tx-undo-toast`) و پیام ویرایش (`tx-edit-toast`)، هر کدام تیره و روشن. جزئیات کارت از [GetTransactionCardUseCase] روی seed9.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -63,9 +64,21 @@ class TransactionActionsScreenshotTest {
         LegacyJson.parseToJsonElement(text).jsonObject["transactions"]!!.jsonArray.mapIndexed { i, o -> TransactionJsonMapper.fromJson(o.jsonObject, i) }
     }
 
+    /** seed9 در حافظه (sqlite-jdbc زیر Robolectric بار نمی‌شود)؛ همان پرس‌وجوهای [TransactionEditRepository]. */
+    private inner class SeedRepo : TransactionEditRepository {
+        override suspend fun getAt(position: Int) = seed.firstOrNull { it.position == position }
+        override suspend fun getReferenceCandidates() = seed.filter { it.reversalOfDocNumber != null || it.reversedByDocNumber != null || it.extraJson != null }
+        override suspend fun getByDocumentKeys(keys: List<String>) = seed.filter { it.documentNumber?.text in keys || it.id?.text in keys }
+        override suspend fun replaceAt(position: Int, transaction: Transaction) = error("read-only")
+        override suspend fun deleteAt(position: Int, updated: List<Transaction>) = error("read-only")
+        override suspend fun getWithLegsAt(position: Int) = getAt(position)
+        override suspend fun restoreDeleted(deleted: Transaction, previous: List<Transaction>) = error("read-only")
+        override suspend fun cancelLinked(plan: LinkedCancelPlan) = error("read-only")
+    }
+
     private fun card(position: Int): TransactionCardUi = runBlocking {
         val details = GetTransactionCardUseCase(
-            TransactionWriteRepositoryImpl(JdbcTransactionDao(seed)),
+            SeedRepo(),
             TransactionExtraFields::references,
             { json -> LedgerDocumentMapper.legsFromJson(json).map { TransactionCardLeg(it.account, it.amount) } },
         )(position)!!

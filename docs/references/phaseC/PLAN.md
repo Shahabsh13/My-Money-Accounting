@@ -25,7 +25,7 @@ its record shape, never the key itself).
 | home | eye toggle (hide amounts), theme toggle, widget «…» menus (remove widget), `onRemove` of today rows | `x`/`f(!x)` (memory), `hesabno:theme`, `hesabno:homeWidgets` | `stored_values` | C-8 |
 | home | navigation still to non-native targets (bank → statement, persons, hero details, calendar, notifications) | navigation only, no write | — | as pages exist (C-3/C-8) |
 | **transactions** list | card tap → expanded card (details, «ویرایش», «اصلاحی / برگشت وجه», «حذف» + centre dialog), dependent-document «لغو اصلاحی/لغو برگشت وجه/لغو سند پیوست» (201 `cancelLinkedDocument`: parent refund recalculation, check restore) | `R9` expanded card, `P(A)` dialog, 201 | `transactions` | C-1b |
-| transactions | advanced filter panel (`W`, `yb`) | memory filter (no write) | — | C-1b |
+| transactions | advanced filter panel (`W`, `yb`) | memory filter (no write) | — | C-1c (moved out of C-1b) |
 | **reports** (simple, drill-down, summary, pnl, balances, statement, trial) | document-row tap → edit form | `onEditTransaction` (item 9 PLAN decision 2) | — | **C-1** |
 | reports | Excel/PDF export buttons | build file + `hesabno:exported_files` | exported-files store | C-9 |
 | reports | remembered mode / simple-report settings | `hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter` | `stored_values` | C-8 |
@@ -49,7 +49,8 @@ its record shape, never the key itself).
 | Slice | Content | Status |
 |---|---|---|
 | **C-1** | Simple income/expense/transfer documents: new documents prepended like WebView; edit from home rows and every report document row (item 9 decision 2) with WebView prefill and in-place save; header trash + centre delete confirm; script-201 linked-document lock (notice) on every entry point; home/transactions/reports reload after save/delete. Compound, check, correction/refund and dependent documents stay unwired (logged) until their slice. | ✅ code `49fd3bd`, run 50737651968 both jobs green |
-| C-1b | Transactions list: expanded card (details, «ویرایش», «اصلاحی / برگشت وجه», «حذف» + dialog), 201 dependent-document cancel flow with parent cleanup, global toast + Undo (`__hesabnoUndoTransaction`), advanced filter panel; WebView reference captures for the edit header and the C-1 dialogs (dark/light). | planned |
+| C-1b | Transactions list: expanded card (details, «ویرایش», «اصلاحی / برگشت وجه» display, «حذف» + dialog), 201 dependent-document cancel flow with parent cleanup, global toast + Undo (`__hesabnoUndoTransaction`) after save/edit/delete; WebView reference captures for the expanded card, list dialogs, toast, edit header and the C-1 dialogs (dark/light); C-1 dialogs recoloured to match. | ✅ code (see §4); B41/B42 |
+| C-1c | Transactions list advanced filter panel (`W`, `yb`; memory filter, no write) with its WebView reference capture. | planned |
 | C-2 | Rest of the document form: compound documents (add/edit, «تراز خودکار»), correction/refund documents (`Te`, 132/133) and editing them, attachments, «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut). | planned |
 | C-3 | Accounts page + account picker: add/edit/activate/deactivate/delete account, detail accounts, pin/unpin (15 max). | planned |
 | C-4 | Cheques (status flows incl. bounce/settle/resolution) + check method in the form + payambank (register from SMS, toggles, delete, inbox ops; owner rule 10). | planned |
@@ -86,5 +87,24 @@ its record shape, never the key itself).
   (C-1b); dialogs and the edit header have no WebView reference picture yet (C-1b captures them); compound/check/correction/
   dependent documents do nothing on tap (C-2/C-4/C-1b).
 
-## 4. Owner questions
+## 4. C-1b — what was built
+- **Domain:** `GetTransactionCardUseCase` (expanded-card details of `R9`: maps `ae`/`Z`, method `F`, 201 lock/dependent/cancel label,
+  218/135 no «اصلاحی», 069 bank marks); `LinkedDocumentRules.cancelLabel`/`cancelDialog`/`cancelPlan` (port of 201
+  `cancelLinkedDocument`/`showCancelDialog`); `EditTransactionUseCase.snapshot`/`restore` (undo), `lockNotice`, `cancelOpen`/`cancel`;
+  models `TransactionCardDetails`, `TransactionCardLeg`, `TransactionDeleteUndo`, `LinkedCancel*`.
+- **Data:** `TransactionWriteRepositoryImpl.getWithLegsAt`/`restoreDeleted`/`cancelLinked` (one Room transaction each, compound legs
+  kept/removed), `LinkedCancelApplier` (parent mutations in `extraJson`/check), `TransactionLegDao.deleteForTransaction`;
+  `TransactionExtraFields.references` also reads `refundAmount`/`refundStatus` and `check.returnedWithCorrection`.
+- **UI:** expanded card (`TransactionExpandedCard`, `TransactionCardPalette`), list delete dialog, 201 cancel dialog and notice
+  (`TransactionActionDialogs`), `.hn-toast` (`TransactionToast`); `TransactionsViewModel` actions; `AddTransactionViewModel` save/edit/
+  delete toasts; C-1 form dialogs now use the captured colours; debug preview: global toast with «برگرداندن», list «ویرایش» →
+  `openEdit(position, SCREEN_TRANSACTIONS)`.
+- **WebView bugs fixed in Native only:** B41 (undo puts the document first and loses the cleared correction link), B42 (cancel removes
+  every document sharing the child's id). Next B number: **B43**.
+- **Tests:** `LinkedCancelRulesTest` (differential vs the real 201 cancel code), `TransactionActionsUseCaseTest` (real SQLite),
+  `TransactionsActionsViewModelTest`, `AddTransactionEditViewModelTest` (toasts), `TransactionActionsScreenshotTest` (capture names).
+- **Still unwired:** «اصلاحی / برگشت وجه» and attachment view (C-2), check status buttons and «مشاهده در بخش چک‌ها» (C-4), collapsed-card
+  footnote chips do not focus their target yet, toast swipe-to-dismiss, advanced filter (C-1c).
+
+## 5. Owner questions
 None for C-1: every behaviour follows WebView except B39/B40, which are clear data-safety fixes under the standing rule.
