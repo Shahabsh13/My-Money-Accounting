@@ -2,6 +2,8 @@ package com.maymoney.app.data.mapper
 
 import com.maymoney.app.domain.model.Transaction
 import com.maymoney.app.domain.model.TransactionExtras
+import com.maymoney.app.domain.model.TransactionReferenceFields
+import com.maymoney.app.domain.usecase.transactions.LinkedDocumentRules
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -46,6 +48,54 @@ object TransactionExtraFields {
             null
         } ?: return false
         return present(obj["loanId"]) || present(obj["installmentId"])
+    }
+
+    /**
+     * فیلدهای پیوند قفل اسناد مرتبط 201 ([TransactionReferenceFields]): مقدارهای کلیدهای مرجع `extraJson` (`refKey`)، `isCheckReplacementPayment`،
+     * `refundOfDocNumber != null` و `check.resolutionAccount`. extraJson خراب یعنی هیچ‌کدام.
+     */
+    fun references(t: Transaction): TransactionReferenceFields {
+        val obj = t.extraJson?.let(::parse)
+        val resolution = t.check?.extraJson?.takeIf { it.contains("\"resolutionAccount\"") }?.let(::parse)?.get("resolutionAccount")
+        if (obj == null && resolution == null) return TransactionReferenceFields.NONE
+        val refs = ArrayList<String?>()
+        obj?.forEach { (key, value) -> if (LinkedDocumentRules.isReferenceKey(key)) refs += referenceValues(value) }
+        return TransactionReferenceFields(
+            references = refs,
+            isCheckReplacementPayment = truthy(obj?.get("isCheckReplacementPayment")),
+            hasRefundOfDocNumber = present(obj?.get("refundOfDocNumber")),
+            resolutionAccount = resolution?.takeIf(::truthy)?.let { (it as? JsonPrimitive)?.content ?: it.toString() },
+        )
+    }
+
+    private fun parse(raw: String): JsonObject? = try {
+        json.parseToJsonElement(raw) as? JsonObject
+    } catch (error: Exception) {
+        null
+    }
+
+    /** `values(value)` اسکریپت 201 به متن `String(v || "")` (falsy ⇒ null). */
+    private fun referenceValues(value: JsonElement): List<String?> = when (value) {
+        JsonNull -> emptyList()
+        is JsonArray -> value.flatMap(::referenceValues)
+        is JsonObject -> listOf("id", "documentNumber", "docNumber").mapNotNull { k -> value[k]?.takeIf(::present) }.map(::scalarText)
+        is JsonPrimitive -> listOf(scalarText(value))
+    }
+
+    private fun scalarText(value: JsonElement): String? {
+        if (!truthy(value)) return null
+        return when (value) {
+            is JsonPrimitive -> if (value.isString) value.content else jsNumberText(value)
+            is JsonArray -> value.joinToString(",") { (if (truthy(it)) scalarText(it) else null) ?: "" }
+            else -> "[object Object]"
+        }
+    }
+
+    /** `String(number)`/`String(true)` در JS برای عدد صحیح و بولی. */
+    private fun jsNumberText(value: JsonPrimitive): String {
+        value.booleanOrNull?.let { return it.toString() }
+        val d = value.doubleOrNull ?: return value.content
+        return if (d == Math.floor(d) && !d.isInfinite() && kotlin.math.abs(d) < 1e21) d.toLong().toString() else value.content
     }
 
     /** `value != null` در JS. */

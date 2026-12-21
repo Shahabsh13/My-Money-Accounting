@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.addtransaction
 
+import com.maymoney.app.domain.model.LinkedDocumentNotice
+
 /**
  * وضعیت فرم ثبت سند ساده (۵د، آزمایشی، فقط پیش‌نمایش debug). [picker] انتخابگر باز: ۰ هیچ، ۱ ردیف اول، ۲ ردیف دوم؛ محتوای آن در [pickerState].
  * [errors] فقط پس از اولین «ثبت» نشان داده می‌شود ([showErrors])، مثل `gt` در WebView.
@@ -43,4 +45,12 @@ data class AddTransactionUiState(
     val themeRaw: String? = null,
     /** انتخابگر تاریخ باز (۵ه-۳ب)؛ null یعنی بسته. */
     val datePicker: DatePickerUiState? = null,
+    /** فاز C (C-1): فرم ویرایش سند موجود (سربرگ «ویرایش …» با دکمهٔ حذف، زبانهٔ مرکب قفل). */
+    val editing: Boolean = false,
+    /** پنجرهٔ تأیید حذف باز؛ null یعنی بسته. */
+    val deleteConfirm: TransactionDeleteConfirmUi? = null,
+    /** پنجرهٔ قفل اسناد مرتبط 201 («این سند، سند پیوست دارد»)؛ null یعنی بسته. */
+    val notice: LinkedDocumentNotice? = null,
+    /** سند ویرایش‌شده حذف شد (میزبان فرم را می‌بندد). */
+    val deleted: Boolean = false,
 )

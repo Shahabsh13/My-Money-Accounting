@@ -53,6 +53,12 @@ class BalancesViewModel(
 
     private class Data(val accounts: List<Account>, val docs: List<StatementDocument>, val loans: List<Loan>, val installments: List<Installment>, val logoKeys: List<String>)
 
+    /** فاز C (C-1): پس از ذخیره یا حذف سند از فرم Native، داده از نو خوانده می‌شود و وضعیت نمایش (بازه، زبانه، ریز) می‌ماند. */
+    fun reloadData() {
+        data = null
+        render()
+    }
+
     fun open() {
         kind = "all"
         sheet = false

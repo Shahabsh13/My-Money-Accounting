@@ -1,0 +1,23 @@
+package com.maymoney.app.domain.model
+
+/**
+ * فیلدهای پیوند سند که در مدل دامنه ستون ندارند و از `extraJson` سند (و `check.extraJson`) خوانده می‌شوند؛ برای قفل اسناد
+ * مرتبط اسکریپت 201 (`201-hesabno-linked-document-lock.js`).
+ *
+ * @property references مقدارهای کلیدهای مرجع `extraJson` (کلیدی که با `refKey` اسکریپت 201 می‌خورد، مثل `refundOfDocNumber` یا
+ *   `sourceTransactionId`) به متن JS (`String(value)`؛ آرایه تخت می‌شود، شیء ⇒ `id`/`documentNumber`/`docNumber`)؛ null یعنی
+ *   مقدار falsy که JS آن را `""` می‌خواند.
+ * @property isCheckReplacementPayment `isCheckReplacementPayment` truthy.
+ * @property hasRefundOfDocNumber `refundOfDocNumber != null`.
+ * @property resolutionAccount `check.resolutionAccount` truthy (متن آن).
+ */
+data class TransactionReferenceFields(
+    val references: List<String?> = emptyList(),
+    val isCheckReplacementPayment: Boolean = false,
+    val hasRefundOfDocNumber: Boolean = false,
+    val resolutionAccount: String? = null,
+) {
+    companion object {
+        val NONE = TransactionReferenceFields()
+    }
+}

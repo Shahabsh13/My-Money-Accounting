@@ -52,6 +52,12 @@ class StatementViewModel(
     private val logos = HashMap<String, ByteArray?>()
     private var job: Job? = null
 
+    /** فاز C (C-1): پس از ذخیره یا حذف سند از فرم Native، داده از نو خوانده می‌شود و وضعیت نمایش (بازه، زبانه، ریز) می‌ماند. */
+    fun reloadData() {
+        docs = null
+        render()
+    }
+
     fun open() {
         selection = null; kind = "month"; search = ""; desc = true; picker = null; settings = false
         family = "all"; project = "all"; showNotes = true; showMeta = true; showOpening = true

@@ -92,6 +92,11 @@ class ReportsViewModel(
     }
 
     /** باز کردن صفحه: تنظیمات نمایش دوباره خوانده می‌شود؛ وضعیت انتخاب و حالت در همین نشست حفظ می‌شود. */
+    /** فاز C (C-1): پس از ذخیره یا حذف سند از فرم Native، داده از نو خوانده می‌شود و وضعیت نمایش (بازه، زبانه، ریز) می‌ماند. */
+    fun reloadData() {
+        launchRender(reloadDisplay = false)
+    }
+
     fun open() {
         advancedReport = null
         sheetOpen = false

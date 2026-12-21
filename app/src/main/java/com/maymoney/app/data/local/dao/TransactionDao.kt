@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Update
 import com.maymoney.app.data.local.query.TransactionListKeyRow
 import com.maymoney.app.data.local.query.TransactionListSql
 import com.maymoney.app.data.local.query.TransactionSortKeyRow
@@ -62,4 +63,30 @@ interface TransactionDao {
      */
     @Query(TransactionListSql.SEARCH)
     suspend fun searchPositions(raw: String, ascii: String, num: String): List<Int>
+
+    /** فاز C (C-1): یک سند با ترتیب [position]. */
+    @Query("SELECT * FROM transactions WHERE position = :position LIMIT 1")
+    suspend fun getAt(position: Int): TransactionEntity?
+
+    /** نامزدهای قفل اسناد مرتبط 201: فقط اسنادی که کلید مرجع یا `reversedByDocNumber` یا کلید اضافه دارند. */
+    @Query(
+        "SELECT * FROM transactions WHERE reversalOfDocNumber IS NOT NULL OR reversedByDocNumber IS NOT NULL " +
+            "OR extraJson IS NOT NULL ORDER BY position",
+    )
+    suspend fun getReferenceCandidates(): List<TransactionEntity>
+
+    /** اسنادی که `documentNumber` یکی از [numbers] یا `jsId` یکی از [ids] است (نامزدهای سند اصلی؛ هر دو همان فهرست). */
+    @Query("SELECT * FROM transactions WHERE documentNumber IN (:numbers) OR jsId IN (:ids) ORDER BY position")
+    suspend fun getByDocumentKeys(numbers: List<String>, ids: List<String>): List<TransactionEntity>
+
+    /** جایگزینی یک سطر با همان rowId. */
+    @Update
+    suspend fun update(item: TransactionEntity)
+
+    /** ترتیب اسناد از [from] به بعد را [delta] جابه‌جا می‌کند (درج در ابتدا ‎+1، حذف ‎-1). */
+    @Query("UPDATE transactions SET position = position + :delta WHERE position >= :from")
+    suspend fun shiftPositions(from: Int, delta: Int)
+
+    @Query("DELETE FROM transactions WHERE position = :position")
+    suspend fun deleteAt(position: Int)
 }

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.JalaliDays
+import com.maymoney.app.domain.JalaliCalendar
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.AccountPickerView
@@ -12,12 +13,19 @@ import com.maymoney.app.domain.model.LegacyId
 import com.maymoney.app.domain.model.PickerAccount
 import com.maymoney.app.domain.model.TransactionDraft
 import com.maymoney.app.domain.model.TransactionTemplate
+import com.maymoney.app.domain.model.LinkedDocumentNotice
+import com.maymoney.app.domain.model.Transaction
+import com.maymoney.app.domain.model.TransactionDeleteResult
+import com.maymoney.app.domain.model.TransactionEditOpen
+import com.maymoney.app.domain.model.TransactionEditPrefill
 import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.usecase.transactions.AddTransactionRules
 import com.maymoney.app.domain.usecase.transactions.AccountPickerRules
 import com.maymoney.app.domain.usecase.transactions.GetTransactionDateLimitUseCase
 import com.maymoney.app.domain.usecase.transactions.AddTransactionUseCase
 import com.maymoney.app.domain.usecase.transactions.GetPickerAccountsUseCase
+import com.maymoney.app.domain.usecase.transactions.EditTransactionUseCase
+import com.maymoney.app.domain.usecase.transactions.LinkedDocumentRules
 import com.maymoney.app.ui.feature.home.HomeSettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -38,6 +46,8 @@ class AddTransactionViewModel(
     private val pickerAccounts: GetPickerAccountsUseCase,
     /** حد بالای تاریخ سند (۵ه-۳ب، `__hesabnoTransactionDateLimit`)؛ null یعنی فقط «امروز». */
     private val dateLimit: GetTransactionDateLimitUseCase? = null,
+    /** فاز C (C-1): ویرایش و حذف سند موجود؛ null یعنی فرم فقط ثبت سند تازه. */
+    private val editTransaction: EditTransactionUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(AddTransactionUiState())
     val state: StateFlow<AddTransactionUiState> = _state.asStateFlow()
@@ -56,6 +66,12 @@ class AddTransactionViewModel(
     private var feeDigits = ""
     private var numberFormat: String? = null
     private var keypadDraft = ""
+    /** سند در حال ویرایش (C-1) و ترتیب آن؛ null یعنی سند تازه. */
+    private var editing: Transaction? = null
+    private var editPosition = -1
+    /** تاریخ خام سند ویرایشی؛ تا کاربر تاریخ را عوض نکرده همان رشته ذخیره می‌شود (`ee` = `f.date`). */
+    private var originalDate: String? = null
+    private var dateTouched = false
 
     /**
      * باز کردن فرم برای [type] (income/expense/transfer)؛ با [template] (میانبر خانه، ۵ه-۲) مثل `initialShortcut` در
@@ -63,6 +79,10 @@ class AddTransactionViewModel(
      */
     fun open(type: String, template: TransactionTemplate? = null) {
         val formType = template?.type?.takeIf { it.isNotEmpty() } ?: type
+        editing = null
+        editPosition = -1
+        originalDate = null
+        dateTouched = false
         party = null
         wallet = null
         amountDigits = template?.amount?.let { AddTransactionFormatter.digits(it) } ?: ""
@@ -160,11 +180,15 @@ class AddTransactionViewModel(
 
     fun previousDay() {
         date = JalaliDays.shift(date, -1)
+        dateTouched = true
         refreshDate()
     }
 
     fun nextDay() {
-        if (date < limit) date = JalaliDays.shift(date, 1)
+        if (date < limit) {
+            date = JalaliDays.shift(date, 1)
+            dateTouched = true
+        }
         refreshDate()
     }
 
@@ -182,6 +206,7 @@ class AddTransactionViewModel(
     /** «تأیید تاریخ»: تاریخ در انتظار انتخابگر تاریخ سند می‌شود. */
     fun setDate(value: JalaliDate) {
         date = value
+        dateTouched = true
         _state.update { it.copy(datePicker = null) }
         refreshDate()
     }
@@ -300,12 +325,131 @@ class AddTransactionViewModel(
         )
     }
 
+    /**
+     * لمس ردیف سند (خانه، گزارش‌ها) یا «ویرایش» (فاز C، C-1): قفل اسناد مرتبط 201 ⇒ [onLocked] با پنجره؛ سند ساده ⇒ فرم ویرایش
+     * با مقدارهای همان سند آماده و سپس [onOpened]؛ سندی که فرم Native هنوز ندارد (اصلاحی، وابسته، مرکب، چک) ⇒ [onUnsupported].
+     */
+    fun requestEdit(
+        position: Int,
+        onOpened: () -> Unit,
+        /** پنجره و مقدار خام `hesabno:theme` برای رنگ آن. */
+        onLocked: (LinkedDocumentNotice, String?) -> Unit,
+        onUnsupported: (String) -> Unit = {},
+    ) {
+        val edit = editTransaction ?: return
+        viewModelScope.launch {
+            when (val r = edit.open(position)) {
+                is TransactionEditOpen.Editable -> {
+                    prepareEdit(position, r.transaction, r.prefill)
+                    onOpened()
+                    // فیلد مبلغ `autoFocus` دارد؛ صفحه‌کلید مبلغ 214 در ویرایش هم باز می‌شود.
+                    openKeypad(1)
+                }
+                is TransactionEditOpen.Locked -> onLocked(r.notice, storedValues.get(HomeSettings.KEY_THEME)?.rawValue)
+                is TransactionEditOpen.Unsupported -> onUnsupported(r.kind)
+                TransactionEditOpen.Missing -> Unit
+            }
+        }
+    }
+
+    private suspend fun prepareEdit(position: Int, t: Transaction, p: TransactionEditPrefill) {
+        val type = p.type
+        editing = t
+        editPosition = position
+        party = p.party
+        wallet = p.wallet
+        amountDigits = p.amount?.let { AddTransactionFormatter.digits(it.toString()) } ?: ""
+        feeDigits = p.feeAmount?.let { AddTransactionFormatter.digits(it.toString()) } ?: ""
+        keypadDraft = ""
+        originalDate = p.date
+        dateTouched = false
+        numberFormat = (storedValues.get(HomeSettings.KEY_NUM_FORMAT) ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT))?.rawValue
+        val themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
+        limit = dateLimit?.invoke(localToday()) ?: localToday()
+        // `C(f.date || __hesabnoTransactionDateLimit())`.
+        date = p.date?.let { JalaliCalendar.parse(it) } ?: limit
+        accounts = addTransaction.accounts().filter { it.active != false }
+        pickerItems = pickerAccounts()
+        pickerKeys = pickerItems.withIndex().associate { it.value to it.index }
+        val key = Numbers.toPersianDigits(LinkedDocumentRules.truthyText(p.documentKey).orEmpty())
+        _state.value = AddTransactionUiState(
+            type = type,
+            title = "ویرایش " + AddTransactionFormatter.title(type),
+            subtitle = "ویرایش مشخصات و اقلام سند حسابداری شماره $key",
+            documentBadge = "سند #$key",
+            partyLabel = AddTransactionRules.partyLabel(type),
+            walletLabel = AddTransactionRules.walletLabel(type),
+            partyPlaceholder = AddTransactionFormatter.partyPlaceholder(type),
+            feeApplies = AddTransactionRules.feeApplies(type),
+            feeEnabled = p.feeEnabled,
+            feeText = AddTransactionFormatter.amount(feeDigits, numberFormat),
+            submitLabel = "ذخیره تغییرات سند #$key ✓",
+            description = p.description,
+            currency = Numbers.CURRENCY_LABEL,
+            amountText = AddTransactionFormatter.amount(amountDigits, numberFormat),
+            partyName = party?.name,
+            walletName = wallet?.name,
+            themeRaw = themeRaw,
+            editing = true,
+        )
+        refreshDate()
+        revalidate()
+    }
+
+    /** سطل زبالهٔ سربرگ فرم ویرایش: پنجرهٔ وسط‌صفحهٔ تأیید حذف. */
+    fun openDeleteConfirm() {
+        val t = editing ?: return
+        keypadClose()
+        val key = Numbers.toPersianDigits(LinkedDocumentRules.truthyText(LinkedDocumentRules.documentNumber(t)).orEmpty())
+        val subtitle = t.title?.takeIf { it.isNotEmpty() } ?: t.category?.takeIf { it.isNotEmpty() } ?: "تراکنش"
+        _state.update { it.copy(deleteConfirm = TransactionDeleteConfirmUi("حذف سند شماره #$key", subtitle)) }
+    }
+
+    /** «بازگشت به فرم»، ×، یا لمس پس‌زمینه: فقط پنجره بسته می‌شود. */
+    fun closeDeleteConfirm() {
+        _state.update { it.copy(deleteConfirm = null) }
+    }
+
+    /** «بله، حذف شود»: حذف فقط از پایگاه دادهٔ Native؛ سند پیوست‌دار فقط پنجرهٔ قفل 201 را نشان می‌دهد. */
+    fun confirmDelete() {
+        val edit = editTransaction ?: return
+        if (editing == null || _state.value.busy) return
+        _state.update { it.copy(busy = true) }
+        viewModelScope.launch {
+            val result = runCatching { edit.delete(editPosition) }
+            _state.update { s ->
+                result.fold(
+                    onSuccess = { r ->
+                        when (r) {
+                            is TransactionDeleteResult.Deleted, TransactionDeleteResult.Missing -> s.copy(deleteConfirm = null, deleted = true, busy = false)
+                            is TransactionDeleteResult.Locked -> s.copy(deleteConfirm = null, notice = r.notice, busy = false)
+                        }
+                    },
+                    onFailure = { e -> s.copy(deleteConfirm = null, errors = listOf(e.message ?: e::class.java.simpleName), busy = false) },
+                )
+            }
+        }
+    }
+
+    /** «متوجه شدم» یا لمس پس‌زمینهٔ پنجرهٔ قفل. */
+    fun closeNotice() {
+        _state.update { it.copy(notice = null) }
+    }
+
     /** «ثبت»: با خطا فقط فهرست خطاها را نشان می‌دهد؛ بی‌خطا سند را فقط در پایگاه دادهٔ Native می‌نویسد. */
     fun submit() {
         if (_state.value.busy) return
         _state.update { it.copy(showErrors = true, busy = true) }
         viewModelScope.launch {
-            val result = runCatching { addTransaction.submit(draft(), localToday().toStorageString()) }
+            val original = editing
+            val edit = editTransaction
+            val result = runCatching {
+                if (original != null && edit != null) {
+                    edit.update(editPosition, original, draft(), localToday().toStorageString())
+                } else {
+                    addTransaction.submit(draft(), localToday().toStorageString())
+                }
+            }
             _state.update { s ->
                 result.fold(
                     onSuccess = { r ->
@@ -331,7 +475,8 @@ class AddTransactionViewModel(
 
     private fun draft() = TransactionDraft(
         type = _state.value.type,
-        date = date.toStorageString(),
+        // سند ویرایشی: تا تاریخ دست نخورده همان رشتهٔ ذخیره‌شده (مثل `ee` = `f.date`؛ حتی `1405/1/7`).
+        date = originalDate?.takeIf { editing != null && !dateTouched && it.contains('/') } ?: date.toStorageString(),
         amount = amountDigits.toLongOrNull() ?: 0,
         party = party,
         wallet = wallet,

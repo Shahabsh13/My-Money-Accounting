@@ -58,6 +58,11 @@ class ExpenseIncomeViewModel(
     private var job: Job? = null
 
     /** ورود از منوی پیشرفته: وضعیت تازه (`V9` هر بار از نو mount می‌شود). */
+    /** فاز C (C-1): پس از ذخیره یا حذف سند از فرم Native، داده از نو خوانده می‌شود و وضعیت نمایش (بازه، زبانه، ریز) می‌ماند. */
+    fun reloadData() {
+        render(reload = true)
+    }
+
     fun open() {
         month = ExpenseIncomeRules.monthOf(todayKey())
         tab = "stats"

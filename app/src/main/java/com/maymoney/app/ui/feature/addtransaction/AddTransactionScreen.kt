@@ -39,6 +39,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -94,6 +96,11 @@ fun AddTransactionScreen(
     onOpenDatePicker: () -> Unit = {},
     onDateSelected: (JalaliDate) -> Unit = {},
     onCloseDatePicker: () -> Unit = {},
+    /** فاز C (C-1): سطل زبالهٔ سربرگ فرم ویرایش و پنجرهٔ تأیید حذف، و بستن پنجرهٔ قفل اسناد مرتبط. */
+    onOpenDelete: () -> Unit = {},
+    onConfirmDelete: () -> Unit = {},
+    onDismissDelete: () -> Unit = {},
+    onDismissNotice: () -> Unit = {},
 ) {
     val density = LocalDensity.current
     CompositionLocalProvider(
@@ -105,7 +112,7 @@ fun AddTransactionScreen(
           // گذر میانی: فرم ثبت و صفحه‌کلید مبلغ با مرجع موبایل سنجیده شده‌اند (انتخابگر حساب و تقویم جدا، صفحه‌به‌صفحه).
           CompositionLocalProvider(LocalWebTextMetrics provides true, LocalWebTabularDigits provides true) {
             Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
-                Header(state, onClose)
+                Header(state, onClose, onOpenDelete)
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -114,7 +121,7 @@ fun AddTransactionScreen(
                         .padding(start = 15.dp, end = 15.dp, top = 11.25.dp, bottom = 96.dp),
                     verticalArrangement = Arrangement.spacedBy(15.dp),
                 ) {
-                    ModeTabs(state.type)
+                    ModeTabs(state.type, state.editing)
                     DateRow(state, onPreviousDay, onNextDay, onOpenDatePicker)
                     MethodTabs()
                     // خطاها مثل WebView درون هر فیلد (067 `gt &&` + 054–056)؛ فهرست جدای خطا در WebView نیست.
@@ -163,6 +170,8 @@ fun AddTransactionScreen(
                     themeRaw = state.themeRaw,
                 )
             }
+            state.deleteConfirm?.let { TransactionDeleteConfirmDialog(it, state.themeRaw, onConfirmDelete, onDismissDelete) }
+            state.notice?.let { LinkedDocumentNoticeDialog(it, state.themeRaw, onDismissNotice) }
         }
     }
 }
@@ -199,7 +208,7 @@ private fun Modifier.ring(color: Color, radius: Dp): Modifier = if (color.alpha 
 }
 
 @Composable
-private fun Header(state: AddTransactionUiState, onClose: () -> Unit) {
+private fun Header(state: AddTransactionUiState, onClose: () -> Unit, onOpenDelete: () -> Unit) {
     Column(Modifier.fillMaxWidth().background(AddTransactionColors.Header)) {
         Row(
             modifier = Modifier.fillMaxWidth().height(70.6.dp).padding(horizontal = 15.dp),
@@ -210,7 +219,7 @@ private fun Header(state: AddTransactionUiState, onClose: () -> Unit) {
                 modifier = Modifier.size(36.dp).clip(RoundedCornerShape(11.25.dp)).background(AddTransactionColors.ButtonBg).clickable(onClick = onClose),
                 contentAlignment = Alignment.Center,
             ) { LucideIcon(Lucide.ArrowRight, 21.dp, AddTransactionColors.Muted) }
-            Column {
+            Column(if (state.editing) Modifier.weight(1f) else Modifier) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
                     WebText(state.title, 13.125f, AddTransactionColors.Title, FontWeight.Black, lineHeight = 18.75f)
                     if (state.documentBadge.isNotEmpty()) {
@@ -221,7 +230,21 @@ private fun Header(state: AddTransactionUiState, onClose: () -> Unit) {
                         ) { WebText(state.documentBadge, 11f, AddTransactionColors.BadgeText, FontWeight.Black, lineHeight = 16.5f) }
                     }
                 }
-                WebText(state.subtitle, 11f, AddTransactionColors.Muted, AddTransactionColors.PlainWeight, lineHeight = 16.5f, modifier = Modifier.padding(top = 1.875.dp))
+                WebText(
+                    state.subtitle, 11f, AddTransactionColors.Muted, AddTransactionColors.PlainWeight, lineHeight = 16.5f,
+                    modifier = Modifier.padding(top = 1.875.dp), overflow = TextOverflow.Ellipsis,
+                )
+            }
+            // فاز C (C-1): فقط فرم ویرایش سند موجود سطل «حذف کامل سند» دارد (`w-9 h-9 rounded-2xl`، قاب و زمینهٔ rose).
+            if (state.editing) {
+                Box(
+                    modifier = Modifier
+                        .size(33.75.dp)
+                        .panel(AddTransactionColors.solid("expense").copy(alpha = 0.15f), AddTransactionColors.solid("expense").copy(alpha = 0.3f), 15.dp)
+                        .clickable(onClick = onOpenDelete)
+                        .semantics { contentDescription = "حذف کامل سند" },
+                    contentAlignment = Alignment.Center,
+                ) { LucideIcon(Lucide.Trash2, 18.dp, AddTransactionColors.accent("expense")) }
             }
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(AddTransactionColors.HeaderBorder))
@@ -229,7 +252,7 @@ private fun Header(state: AddTransactionUiState, onClose: () -> Unit) {
 }
 
 @Composable
-private fun ModeTabs(type: String) {
+private fun ModeTabs(type: String, editing: Boolean = false) {
     Row(
         modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(5.625.dp),
@@ -250,7 +273,8 @@ private fun ModeTabs(type: String) {
         // سند مرکب هنوز بومی نیست (فقط ظاهر زبانه).
         AddTransactionFormatter.compoundLabel(type)?.let { label ->
             Row(
-                modifier = Modifier.weight(1f).height(31.dp),
+                // فرم ویرایش سند ساده: زبانهٔ مرکب قفل (`data-hesabno-tx-edit-mode-locked`، `opacity: 0.38`).
+                modifier = Modifier.weight(1f).height(31.dp).alpha(if (editing) 0.38f else 1f),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
             ) {

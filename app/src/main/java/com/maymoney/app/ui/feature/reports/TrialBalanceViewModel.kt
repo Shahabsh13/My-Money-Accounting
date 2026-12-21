@@ -59,6 +59,12 @@ class TrialBalanceViewModel(
 
     class Data(val accounts: List<Account>, val docs: List<StatementDocument>, val loans: List<Loan>, val installments: List<Installment>)
 
+    /** فاز C (C-1): پس از ذخیره یا حذف سند از فرم Native، داده از نو خوانده می‌شود و وضعیت نمایش (بازه، زبانه، ریز) می‌ماند. */
+    fun reloadData() {
+        data = null
+        render()
+    }
+
     fun open() {
         view = View()
         data = null

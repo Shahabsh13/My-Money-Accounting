@@ -24,7 +24,8 @@ import org.junit.Test
 
 /**
  * ثبت سند ساده (۵د، آزمایشی) روی SQLite واقعی با دادهٔ seed9: فرم ناقص هیچ نمی‌نویسد؛ فرم کامل یک سند با شمارهٔ ۱۴
- * (همان «سند #۱۴» WebView) به انتهای جدول اضافه می‌کند که بلافاصله در فهرست تراکنش‌ها دیده می‌شود.
+ * (همان «سند #۱۴» WebView) مثل `[L, ...se]` در **ابتدای** جدول (ترتیب ۰، بقیه یکی جلوتر؛ اصلاح C-1 — ۵د آن را به انتها
+ * می‌افزود) اضافه می‌کند که بلافاصله در فهرست تراکنش‌ها دیده می‌شود.
  */
 class AddTransactionUseCaseTest {
     private val fixture by lazy {
@@ -40,7 +41,7 @@ class AddTransactionUseCaseTest {
     }
 
     @Test
-    fun invalidDraftWritesNothingAndValidDraftAppendsDocumentFourteen() = runBlocking {
+    fun invalidDraftWritesNothingAndValidDraftPrependsDocumentFourteen() = runBlocking {
         val transactions = fixture["transactions"]!!.jsonArray.mapIndexed { i, o -> TransactionJsonMapper.fromJson(o.jsonObject, i) }
         val accounts = fixture["accounts"]!!.jsonArray.mapIndexed { i, o -> AccountJsonMapper.fromJson(o.jsonObject, i) }
         val dao = JdbcTransactionDao(transactions)
@@ -58,14 +59,16 @@ class AddTransactionUseCaseTest {
         assertTrue(saved is AddTransactionResult.Saved)
         assertEquals(14, dao.count())
         val keys = list.getListKeys()
-        val added = keys.last()
-        assertEquals(13, added.position)
+        val added = keys.first()
+        assertEquals(0, added.position)
+        // سند پیشین ترتیب ۰ اکنون ترتیب ۱ است (هیچ سندی گم یا تکرار نشد).
+        assertEquals((0..13).toList(), keys.map { it.position })
         assertEquals("14", added.documentNumber?.text)
         assertEquals(250_000L, added.amount)
         assertEquals(15L, useCase.nextDocumentNumber())
         // در فهرست، اولین سند روز ۱۷ آذر (بزرگ‌ترین شمارهٔ سند) است.
         val entries = TransactionListRules.entries(keys)
-        assertEquals(TransactionListEntry.Item(13), entries[1])
+        assertEquals(TransactionListEntry.Item(0), entries[1])
         assertEquals(1, list.searchPositions("نان سنگک", "نان سنگک", TodayTransactionRules.digits("نان سنگک")).size)
         // تعداد کل اسناد فهرست ۱۴ می‌شود.
         assertEquals(14, keys.count { TransactionListRules.matches(it, TransactionListFilter.All) })

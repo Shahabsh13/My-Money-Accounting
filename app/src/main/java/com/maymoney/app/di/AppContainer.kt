@@ -88,6 +88,7 @@ import com.maymoney.app.domain.usecase.transactions.GetPickerAccountsUseCase
 import com.maymoney.app.domain.usecase.transactions.GetTransactionDateLimitUseCase
 import com.maymoney.app.domain.repository.TransactionWriteRepository
 import com.maymoney.app.data.repository.TransactionWriteRepositoryImpl
+import com.maymoney.app.domain.usecase.transactions.EditTransactionUseCase
 import com.maymoney.app.domain.repository.TransactionListRepository
 import com.maymoney.app.data.repository.TransactionListRepositoryImpl
 import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
@@ -196,21 +197,27 @@ class AppContainer(context: Context) {
     }
 
     // ثبت سند ساده (مرحلهٔ ۵د، آزمایشی و فقط پیش‌نمایش debug): فقط پایگاه دادهٔ Native؛ kv_store/WebView دست‌نخورده.
-    val transactionWriteRepository: TransactionWriteRepository by lazy { TransactionWriteRepositoryImpl(database.transactionDao()) }
+    // فاز C (C-1): سند تازه در ابتدای آرایه (مثل `[L, ...se]`)، ویرایش و حذف سند ساده؛ هر تغییر چندسطری در یک تراکنش Room.
+    private val transactionWriter: TransactionWriteRepositoryImpl by lazy { TransactionWriteRepositoryImpl(database.transactionDao(), transactionRunner) }
+    val transactionWriteRepository: TransactionWriteRepository get() = transactionWriter
+    private val timeOfDay: () -> String = {
+        val now = java.util.Calendar.getInstance()
+        String.format(
+            java.util.Locale.ROOT, "%02d:%02d:%02d",
+            now.get(java.util.Calendar.HOUR_OF_DAY), now.get(java.util.Calendar.MINUTE), now.get(java.util.Calendar.SECOND),
+        )
+    }
     val addTransaction: AddTransactionUseCase by lazy {
         AddTransactionUseCase(
             transactionListRepository,
             ledgerAccounts,
             transactionWriteRepository,
             clock = System::currentTimeMillis,
-            timeOfDay = {
-                val now = java.util.Calendar.getInstance()
-                String.format(
-                    java.util.Locale.ROOT, "%02d:%02d:%02d",
-                    now.get(java.util.Calendar.HOUR_OF_DAY), now.get(java.util.Calendar.MINUTE), now.get(java.util.Calendar.SECOND),
-                )
-            },
+            timeOfDay = timeOfDay,
         )
+    }
+    val editTransaction: EditTransactionUseCase by lazy {
+        EditTransactionUseCase(transactionWriter, ledgerAccounts, TransactionExtraFields::references, timeOfDay)
     }
 
     // حد بالای تاریخ سند فرم ثبت (۵ه-۳ب، فقط-خواندنی): امروز یا پایان سال مالی فعال.

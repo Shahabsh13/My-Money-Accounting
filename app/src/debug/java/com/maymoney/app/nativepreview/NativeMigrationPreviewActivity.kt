@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -90,6 +91,8 @@ import com.maymoney.app.ui.feature.reports.ReportsScreen
 import com.maymoney.app.ui.feature.reports.ReportsViewModel
 import com.maymoney.app.ui.feature.addtransaction.AddTransactionScreen
 import com.maymoney.app.ui.feature.addtransaction.AddTransactionViewModel
+import com.maymoney.app.ui.feature.addtransaction.LinkedDocumentNoticeDialog
+import com.maymoney.app.domain.model.LinkedDocumentNotice
 import com.maymoney.app.ui.feature.home.HomeAction
 import com.maymoney.app.ui.feature.home.HomeScreen
 import com.maymoney.app.ui.feature.home.HomeViewModel
@@ -136,6 +139,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     localToday = PersianToday::currentLocal,
                     pickerAccounts = container.getPickerAccounts,
                     dateLimit = container.getTransactionDateLimit,
+                    // فاز C (C-1): ویرایش و حذف سند ساده؛ فقط پایگاه دادهٔ Native.
+                    editTransaction = container.editTransaction,
                 )
             }
             // مرحلهٔ ۵f: «سرفصل حساب‌ها» (فقط-خواندنی؛ فقط پایگاه دادهٔ Native).
@@ -431,21 +436,63 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 accountsReturn = from
                 screen = SCREEN_ACCOUNTS
             }
+            // فاز C (C-1): صفحه‌ای که فرم ثبت/ویرایش پس از ذخیره، حذف، × یا Back به آن برمی‌گردد (فرم WebView لایه‌ای روی همان صفحه
+            // است و پس از بستن، همان صفحه با دادهٔ تازه دیده می‌شود)، و پنجرهٔ قفل اسناد مرتبط 201 روی صفحهٔ فعلی.
+            var addReturn by remember { mutableStateOf(SCREEN_HOME) }
+            var notice by remember { mutableStateOf<LinkedDocumentNotice?>(null) }
+            var noticeTheme by remember { mutableStateOf<String?>(null) }
+            val closeAdd = {
+                when (addReturn) {
+                    SCREEN_TRANSACTIONS -> openTransactions()
+                    SCREEN_REPORTS -> {
+                        reportsViewModel.reloadData()
+                        when (reportsViewModel.state.value.advancedReport) {
+                            "summary" -> financialSummaryViewModel.reloadData()
+                            "pnl" -> expenseIncomeViewModel.reloadData()
+                            "balances" -> balancesViewModel.reloadData()
+                            "statement" -> statementViewModel.reloadData()
+                            "trialBalance" -> trialBalanceViewModel.reloadData()
+                        }
+                        screen = SCREEN_REPORTS
+                    }
+                    else -> openHome()
+                }
+                Unit
+            }
             val openAdd = { type: String ->
                 addViewModel.open(type)
+                addReturn = SCREEN_HOME
                 screen = SCREEN_ADD
             }
+            // لمس ردیف سند (خانه، گزارش‌ها): قفل 201 ⇒ پنجره؛ سند ساده ⇒ فرم ویرایش Native؛ بقیه تا برش خودشان کاری نمی‌کنند.
+            val openEdit = { position: Int, from: Int ->
+                addViewModel.requestEdit(
+                    position,
+                    onOpened = {
+                        addReturn = from
+                        screen = SCREEN_ADD
+                    },
+                    onLocked = { n, theme ->
+                        noticeTheme = theme
+                        notice = n
+                    },
+                )
+            }
+            Box(Modifier.fillMaxSize()) {
             if (screen == SCREEN_ADD) {
                 val addState by addViewModel.state.collectAsState()
-                BackHandler { openHome() }
+                BackHandler { closeAdd() }
                 // ۵ه-۱: Back اول انتخابگر حساب را می‌بندد (مثل اولویت Back در WebView).
                 BackHandler(enabled = addState.picker != 0) { addViewModel.openPicker(0) }
                 // ۵ه-۳: Back اگر صفحه‌کلید مبلغ باز است فقط آن را می‌بندد (`__hesabnoCloseAmountKeyboard`).
                 BackHandler(enabled = addState.keypad != null) { addViewModel.keypadClose() }
-                LaunchedEffect(addState.saved) { if (addState.saved) openHome() }
+                LaunchedEffect(addState.saved, addState.deleted) { if (addState.saved || addState.deleted) closeAdd() }
+                // C-1: Back اول پنجرهٔ قفل یا تأیید حذف را می‌بندد.
+                BackHandler(enabled = addState.deleteConfirm != null) { addViewModel.closeDeleteConfirm() }
+                BackHandler(enabled = addState.notice != null) { addViewModel.closeNotice() }
                 AddTransactionScreen(
                     state = addState,
-                    onClose = openHome,
+                    onClose = closeAdd,
                     onPreviousDay = addViewModel::previousDay,
                     onNextDay = addViewModel::nextDay,
                     onAmount = addViewModel::setAmount,
@@ -467,6 +514,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onOpenDatePicker = addViewModel::openDatePicker,
                     onDateSelected = addViewModel::setDate,
                     onCloseDatePicker = addViewModel::closeDatePicker,
+                    onOpenDelete = addViewModel::openDeleteConfirm,
+                    onConfirmDelete = addViewModel::confirmDelete,
+                    onDismissDelete = addViewModel::closeDeleteConfirm,
+                    onDismissNotice = addViewModel::closeNotice,
                 )
             } else if (screen == SCREEN_ACCOUNTS) {
                 val accountsState by accountsViewModel.state.collectAsState()
@@ -672,7 +723,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onBar = expenseIncomeViewModel::toggleBar,
                     onDismissBubble = expenseIncomeViewModel::dismissBubble,
                     onDay = expenseIncomeViewModel::toggleDay,
-                    onDocument = expenseIncomeViewModel::tapDocument,
+                    onDocument = { openEdit(it, SCREEN_REPORTS) },
                     onSide = expenseIncomeViewModel::selectSide,
                     onDrill = expenseIncomeViewModel::drill,
                     onBackToAll = expenseIncomeViewModel::backToAll,
@@ -707,7 +758,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onRow = balancesViewModel::tapRow,
                     onAccount = balancesViewModel::openAccount,
                     onCloseOverlay = balancesViewModel::closeOverlay,
-                    onDocument = balancesViewModel::tapDocument,
+                    onDocument = { openEdit(it, SCREEN_REPORTS) },
                 )
             } else if (screen == SCREEN_REPORTS && openAdvanced.advancedReport == "statement") {
                 // بند ۹-۵: «گزارش صورتحساب»؛ Back اول برگهٔ انتخاب یا تنظیمات را می‌بندد، بعد به منو.
@@ -734,7 +785,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onPeriod = statementViewModel::selectPeriod,
                     onSearch = statementViewModel::setSearch,
                     onSort = statementViewModel::toggleSort,
-                    onDocument = statementViewModel::tapDocument,
+                    onDocument = { openEdit(it, SCREEN_REPORTS) },
                     onAction = { action ->
                         when (action) {
                             HomeAction.TabTransactions -> openTransactions()
@@ -779,7 +830,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                         onToggleRow = trialBalanceViewModel::toggleRow,
                         onStatement = trialBalanceViewModel::openStatement,
                         onCloseStatement = trialBalanceViewModel::closeStatement,
-                        onDocument = trialBalanceViewModel::tapDocument,
+                        onDocument = { openEdit(it, SCREEN_REPORTS) },
                         onAction = { action ->
                             when (action) {
                                 HomeAction.TabTransactions -> openTransactions()
@@ -807,7 +858,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onPeriod = financialSummaryViewModel::selectPeriod,
                     onOpenRange = financialSummaryViewModel::openRange,
                     onToggleStatement = financialSummaryViewModel::toggleStatement,
-                    onDocument = financialSummaryViewModel::tapDocument,
+                    onDocument = { openEdit(it, SCREEN_REPORTS) },
                     onBackToTop = financialSummaryViewModel::backToTop,
                     onDrill = financialSummaryViewModel::drill,
                     onHorizontal = financialSummaryViewModel::selectHorizontal,
@@ -876,7 +927,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onDrillCloseSheet = reportsViewModel::closeDrillSheet,
                     onDrillPeriodType = reportsViewModel::drillPeriodType,
                     onDrillChartMode = reportsViewModel::drillChartMode,
-                    onDocument = reportsViewModel::tapDocument,
+                    onDocument = { openEdit(it, SCREEN_REPORTS) },
                     onPickerStep = reportsViewModel::pickerStep,
                     onPickerPreviousMonth = reportsViewModel::pickerPreviousMonth,
                     onPickerNextMonth = reportsViewModel::pickerNextMonth,
@@ -971,8 +1022,11 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     // ۵ه-۲: کاشی میانبر نوع‌دار فرم بومی را با قالب میانبر باز می‌کند (مثل `J(type, shortcut)`).
                     onShortcut = { template ->
                         addViewModel.open(template.type, template)
+                        addReturn = SCREEN_HOME
                         screen = SCREEN_ADD
                     },
+                    // فاز C (C-1): ردیف‌های «تراکنش‌های امروز» و «آخرین تراکنش‌ها» (`onEditTransaction`) فرم ویرایش Native را باز می‌کنند.
+                    onOpenTransaction = { openEdit(it, SCREEN_HOME) },
                     onAction = { action ->
                         // «مشاهده همه» و زبانهٔ «تراکنش‌ها» به فهرست بومی می‌روند؛ بقیه هنوز بومی نشده‌اند (فهرست در ممیزی ۵ه-۲:
                         // بانک ← صورتحساب بانک، وام‌ها، دوره‌ای، چک‌ها، پیام‌بانک، اشخاص، جزئیات hero، تقویم، اعلان، تم،
@@ -1005,6 +1059,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onClose = ::finish,
                 )
             }
+            notice?.let { LinkedDocumentNoticeDialog(it, noticeTheme) { notice = null } }
+            }
+            BackHandler(enabled = notice != null) { notice = null }
         }
     }
 

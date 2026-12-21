@@ -67,6 +67,12 @@ class FinancialSummaryViewModel(
     private var job: Job? = null
 
     /** ورود از منوی پیشرفته: وضعیت تازه (`U9` هر بار از نو mount می‌شود). */
+    /** فاز C (C-1): پس از ذخیره یا حذف سند از فرم Native، داده از نو خوانده می‌شود و وضعیت نمایش (بازه، زبانه، ریز) می‌ماند. */
+    fun reloadData() {
+        accounts = null
+        render()
+    }
+
     fun open() {
         selection = null
         kind = FinancialSummaryPeriodKind.THIS_MONTH

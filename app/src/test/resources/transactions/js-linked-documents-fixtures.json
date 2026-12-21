@@ -1,0 +1,372 @@
+{
+  "transactions": [
+    {
+      "id": 1001,
+      "documentNumber": 1,
+      "title": "خرید نان",
+      "type": "expense",
+      "amount": 250000,
+      "date": "1405/09/10",
+      "category": "خوراک",
+      "account": "ملت",
+      "reversedByDocNumber": 2
+    },
+    {
+      "id": 1002,
+      "documentNumber": 2,
+      "title": "اصلاحیه",
+      "type": "income",
+      "amount": 250000,
+      "date": "1405/09/11",
+      "isReversal": true,
+      "reversalOfDocNumber": 1
+    },
+    {
+      "id": 1003,
+      "documentNumber": 3,
+      "title": "خرید کفش",
+      "type": "expense",
+      "amount": 900000,
+      "date": "1405/09/12",
+      "refundAmount": 300000,
+      "refundStatus": "partial"
+    },
+    {
+      "id": 1004,
+      "documentNumber": 4,
+      "title": "برگشت وجه",
+      "type": "income",
+      "amount": 300000,
+      "date": "1405/09/13",
+      "isReversal": true,
+      "isRefundReceipt": true,
+      "refundOfDocNumber": "۳"
+    },
+    {
+      "id": 1005,
+      "documentNumber": 5,
+      "title": "چک",
+      "type": "expense",
+      "amount": 5000000,
+      "date": "1405/09/14",
+      "method": "check",
+      "check": {
+        "number": "123",
+        "status": "bounced",
+        "resolutionAccount": "صندوق"
+      }
+    },
+    {
+      "id": 1006,
+      "documentNumber": 6,
+      "title": "پرداخت جایگزین",
+      "type": "expense",
+      "amount": 5000000,
+      "date": "1405/09/14",
+      "isCheckReplacementPayment": true,
+      "sourceTransactionId": 1005
+    },
+    {
+      "id": 1007,
+      "documentNumber": 7,
+      "title": "سند ساده",
+      "type": "expense",
+      "amount": 10000,
+      "date": "1405/09/15"
+    },
+    {
+      "id": 1008,
+      "documentNumber": 8,
+      "title": "پیوست آرایه",
+      "type": "expense",
+      "amount": 10000,
+      "date": "1405/09/15",
+      "relatedDocNumbers": [
+        7,
+        null,
+        {
+          "id": 99
+        }
+      ]
+    },
+    {
+      "id": 1009,
+      "documentNumber": 9,
+      "title": "پیوست شیء",
+      "type": "expense",
+      "amount": 10000,
+      "date": "1405/09/15",
+      "linkedDocument": {
+        "documentNumber": "7"
+      }
+    },
+    {
+      "id": 1010,
+      "documentNumber": 0,
+      "title": "شمارهٔ صفر",
+      "type": "expense",
+      "amount": 10000,
+      "date": "1405/09/16"
+    },
+    {
+      "id": 1011,
+      "documentNumber": 11,
+      "title": "ارجاع به شناسه",
+      "type": "expense",
+      "amount": 10000,
+      "date": "1405/09/16",
+      "parentTransactionId": "1010"
+    },
+    {
+      "id": "acc-x",
+      "title": "بی‌شماره",
+      "type": "income",
+      "amount": 10000,
+      "date": "1405/09/16"
+    },
+    {
+      "id": 1013,
+      "documentNumber": 13,
+      "title": "ارجاع رشته‌ای",
+      "type": "income",
+      "amount": 10000,
+      "date": "1405/09/16",
+      "originalDocId": " acc-x "
+    },
+    {
+      "id": 1014,
+      "documentNumber": 14,
+      "title": "کلید غیرمرجع",
+      "type": "income",
+      "amount": 10000,
+      "date": "1405/09/16",
+      "loanId": 7,
+      "installmentId": 7,
+      "note7": 7
+    },
+    {
+      "id": 1015,
+      "documentNumber": 15,
+      "title": "ارجاع falsy",
+      "type": "income",
+      "amount": 10000,
+      "date": "1405/09/16",
+      "referenceDocNumber": 0,
+      "sourceDocId": false
+    },
+    {
+      "id": 1016,
+      "documentNumber": "16",
+      "title": "شمارهٔ رشته‌ای",
+      "type": "income",
+      "amount": 10000,
+      "date": "1405/09/16"
+    },
+    {
+      "id": 1017,
+      "documentNumber": 17,
+      "title": "ارجاع به ۱۶",
+      "type": "income",
+      "amount": 10000,
+      "date": "1405/09/16",
+      "reversalOfDocNumber": "١٦",
+      "isReversal": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "1001",
+      "documentNumber": "1",
+      "linked": [
+        "1002"
+      ],
+      "parents": [],
+      "linkedLabel": "سند مرتبط",
+      "resolutionAccount": null
+    },
+    {
+      "id": "1002",
+      "documentNumber": "2",
+      "linked": [],
+      "parents": [
+        "1001"
+      ],
+      "linkedLabel": "سند اصلاحی",
+      "resolutionAccount": null
+    },
+    {
+      "id": "1003",
+      "documentNumber": "3",
+      "linked": [
+        "1004"
+      ],
+      "parents": [],
+      "linkedLabel": "سند مرتبط",
+      "resolutionAccount": null
+    },
+    {
+      "id": "1004",
+      "documentNumber": "4",
+      "linked": [],
+      "parents": [
+        "1003"
+      ],
+      "linkedLabel": "برگشت وجه",
+      "resolutionAccount": null
+    },
+    {
+      "id": "1005",
+      "documentNumber": "5",
+      "linked": [
+        "1006"
+      ],
+      "parents": [],
+      "linkedLabel": "سند مرتبط",
+      "resolutionAccount": "صندوق"
+    },
+    {
+      "id": "1006",
+      "documentNumber": "6",
+      "linked": [],
+      "parents": [
+        "1005"
+      ],
+      "linkedLabel": "پرداخت جایگزین",
+      "resolutionAccount": null
+    },
+    {
+      "id": "1007",
+      "documentNumber": "7",
+      "linked": [
+        "1008",
+        "1009"
+      ],
+      "parents": [],
+      "linkedLabel": "سند مرتبط",
+      "resolutionAccount": null
+    },
+    {
+      "id": "1008",
+      "documentNumber": "8",
+      "linked": [],
+      "parents": [
+        "1007"
+      ],
+      "linkedLabel": "سند مرتبط",
+      "resolutionAccount": null
+    },
+    {
+      "id": "1009",
+      "documentNumber": "9",
+      "linked": [],
+      "parents": [
+        "1007"
+      ],
+      "linkedLabel": "سند مرتبط",
+      "resolutionAccount": null
+    },
+    {
+      "id": "1010",
+      "documentNumber": "1010",
+      "linked": [
+        "1011"
+      ],
+      "parents": [],
+      "linkedLabel": "سند مرتبط",
+      "resolutionAccount": null
+    },
+    {
+      "id": "1011",
+      "documentNumber": "11",
+      "linked": [],
+      "parents": [
+        "1010"
+      ],
+      "linkedLabel": "سند مرتبط",
+      "resolutionAccount": null
+    },
+    {
+      "id": "acc-x",
+      "documentNumber": "acc-x",
+      "linked": [
+        "1013"
+      ],
+      "parents": [],
+      "linkedLabel": "سند مرتبط",
+      "resolutionAccount": null
+    },
+    {
+      "id": "1013",
+      "documentNumber": "13",
+      "linked": [],
+      "parents": [
+        "acc-x"
+      ],
+      "linkedLabel": "سند مرتبط",
+      "resolutionAccount": null
+    },
+    {
+      "id": "1014",
+      "documentNumber": "14",
+      "linked": [],
+      "parents": [],
+      "linkedLabel": "سند مرتبط",
+      "resolutionAccount": null
+    },
+    {
+      "id": "1015",
+      "documentNumber": "15",
+      "linked": [],
+      "parents": [],
+      "linkedLabel": "سند مرتبط",
+      "resolutionAccount": null
+    },
+    {
+      "id": "1016",
+      "documentNumber": "16",
+      "linked": [
+        "1017"
+      ],
+      "parents": [],
+      "linkedLabel": "سند مرتبط",
+      "resolutionAccount": null
+    },
+    {
+      "id": "1017",
+      "documentNumber": "17",
+      "linked": [],
+      "parents": [
+        "1016"
+      ],
+      "linkedLabel": "سند اصلاحی",
+      "resolutionAccount": null
+    }
+  ],
+  "same": [
+    {
+      "a": "۱۲",
+      "b": "12",
+      "equal": true
+    },
+    {
+      "a": " 12 ",
+      "b": "12",
+      "equal": true
+    },
+    {
+      "a": "١٢",
+      "b": "12",
+      "equal": true
+    },
+    {
+      "a": "12",
+      "b": "012",
+      "equal": false
+    },
+    {
+      "a": "",
+      "b": "",
+      "equal": true
+    }
+  ]
+}

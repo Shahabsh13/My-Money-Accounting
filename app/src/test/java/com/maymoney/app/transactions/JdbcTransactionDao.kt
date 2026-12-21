@@ -96,4 +96,70 @@ class JdbcTransactionDao(transactions: List<Transaction>) : TransactionDao {
     override suspend fun findFirstNonReversalByDocumentKey(key: String): TransactionEntity? = error("not used")
     override suspend fun getSortKeys(): List<TransactionSortKeyRow> = error("not used")
     override suspend fun getByPositions(positions: List<Int>): List<TransactionEntity> = error("not used")
+
+    // فاز C (C-1): ویرایش و حذف؛ همان متن کوئری‌های Room روی SQLite واقعی، سطرها با بازتاب ستون‌های [TransactionEntity].
+    private val entityFields = TransactionEntity::class.java.declaredFields.filter { !Modifier.isStatic(it.modifiers) }.onEach { it.isAccessible = true }
+
+    private fun entity(rs: ResultSet): TransactionEntity {
+        val ctor = TransactionEntity::class.java.declaredConstructors.first { it.parameterCount == entityFields.size }
+        val args = entityFields.map { f ->
+            val v = rs.getObject(f.name)
+            when (f.type) {
+                java.lang.Long::class.java, java.lang.Long.TYPE -> (v as Number?)?.toLong()
+                java.lang.Integer::class.java, java.lang.Integer.TYPE -> (v as Number?)?.toInt()
+                java.lang.Boolean::class.java, java.lang.Boolean.TYPE -> (v as Number?)?.let { it.toInt() != 0 }
+                else -> v
+            }
+        }
+        return ctor.newInstance(*args.toTypedArray()) as TransactionEntity
+    }
+
+    /** خواندن همهٔ سطرها برای بررسی آزمون (فقط آزمون؛ فهرست هرگز آن را صدا نمی‌زند). */
+    fun rows(): List<TransactionEntity> = query("SELECT * FROM transactions ORDER BY position", emptyMap(), ::entity)
+
+    override suspend fun getAt(position: Int): TransactionEntity? =
+        query("SELECT * FROM transactions WHERE position = :position LIMIT 1", mapOf("position" to position), ::entity).firstOrNull()
+
+    override suspend fun getReferenceCandidates(): List<TransactionEntity> = query(
+        "SELECT * FROM transactions WHERE reversalOfDocNumber IS NOT NULL OR reversedByDocNumber IS NOT NULL OR extraJson IS NOT NULL ORDER BY position",
+        emptyMap(), ::entity,
+    )
+
+    override suspend fun getByDocumentKeys(numbers: List<String>, ids: List<String>): List<TransactionEntity> {
+        if (numbers.isEmpty() && ids.isEmpty()) return emptyList()
+        val n = numbers.joinToString { "?" }
+        val i = ids.joinToString { "?" }
+        connection.prepareStatement("SELECT * FROM transactions WHERE documentNumber IN ($n) OR jsId IN ($i) ORDER BY position").use { ps ->
+            (numbers + ids).forEachIndexed { index, v -> ps.setString(index + 1, v) }
+            ps.executeQuery().use { rs ->
+                val out = ArrayList<TransactionEntity>()
+                while (rs.next()) out.add(entity(rs))
+                return out
+            }
+        }
+    }
+
+    override suspend fun update(item: TransactionEntity) {
+        val fs = entityFields.filter { it.name != "rowId" }
+        connection.prepareStatement("UPDATE transactions SET ${fs.joinToString { "`${it.name}` = ?" }} WHERE rowId = ?").use { ps ->
+            fs.forEachIndexed { i, f -> ps.setObject(i + 1, f.get(item)) }
+            ps.setLong(fs.size + 1, item.rowId)
+            check(ps.executeUpdate() == 1) { "no row ${item.rowId}" }
+        }
+    }
+
+    override suspend fun shiftPositions(from: Int, delta: Int) {
+        connection.prepareStatement("UPDATE transactions SET position = position + ? WHERE position >= ?").use { ps ->
+            ps.setInt(1, delta)
+            ps.setInt(2, from)
+            ps.executeUpdate()
+        }
+    }
+
+    override suspend fun deleteAt(position: Int) {
+        connection.prepareStatement("DELETE FROM transactions WHERE position = ?").use { ps ->
+            ps.setInt(1, position)
+            ps.executeUpdate()
+        }
+    }
 }
