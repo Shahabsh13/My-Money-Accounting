@@ -1,6 +1,10 @@
 package com.maymoney.app.domain.usecase.transactions
 
 import com.maymoney.app.domain.model.LegacyId
+import com.maymoney.app.domain.model.LinkedCancelDialog
+import com.maymoney.app.domain.model.LinkedCancelParentChange
+import com.maymoney.app.domain.model.LinkedCancelPlan
+import com.maymoney.app.domain.model.LinkedCancelRefund
 import com.maymoney.app.domain.model.LinkedDocumentNotice
 import com.maymoney.app.domain.model.Transaction
 import com.maymoney.app.domain.model.TransactionReferenceFields
@@ -109,5 +113,133 @@ object LinkedDocumentRules {
         val resolution = fields(source).resolutionAccount?.takeIf { it.isNotEmpty() }
         if (linked.isEmpty() && resolution == null) return null
         return notice(linked, resolution, fields)
+    }
+
+    // ---- C-1b: لغو سند وابسته (`cancelLabel`، `showCancelDialog`، `cancelLinkedDocument`) ----
+
+    /** رسید برگشت وجه: `isRefundReceipt || refundOfDocNumber != null`. */
+    fun isRefund(t: Transaction, f: TransactionReferenceFields): Boolean = t.isRefundReceipt == true || f.hasRefundOfDocNumber
+
+    /** سند اصلاحی: `isReversal || reversalOfDocNumber != null`. */
+    private fun isCorrection(t: Transaction): Boolean = t.isReversal == true || t.reversalOfDocNumber != null
+
+    /** `cancelLabel(item)`: برچسب دکمهٔ «حذف» سند وابسته. */
+    fun cancelLabel(t: Transaction, f: TransactionReferenceFields): String = when {
+        isRefund(t, f) -> "لغو برگشت وجه"
+        isCorrection(t) -> "لغو اصلاحی"
+        else -> "لغو سند پیوست"
+    }
+
+    /** `Number(x) || 0` برای مبلغ ستونی. */
+    private fun amountOf(t: Transaction): Long = t.amount ?: 0
+
+    /** متن مقایسهٔ `documentNumber(item)`؛ null برای falsy. */
+    private fun docText(t: Transaction): String? = truthyText(documentNumber(t))
+
+    /** شرط بازگرداندن چک سند اصلی (`canRestoreCheck`/`restoresCheck`) پیش از بررسی `linkedDocuments(parent, remaining)`. */
+    private fun checkRestorable(parent: Transaction, f: TransactionReferenceFields): Boolean {
+        val check = parent.check ?: return false
+        if (f.resolutionAccount != null) return false
+        val status = (check.status ?: "").lowercase()
+        return status == "bounced" || status == "refunded" || check.debtCanceled == true || f.checkReturnedWithCorrection
+    }
+
+    /** اسناد باقی‌مانده پس از برداشتن [child] (Native فقط همان ترتیب را برمی‌دارد؛ B42). */
+    private fun remainingAfter(child: Transaction, items: List<Transaction>): List<Transaction> = items.filter { it.position != child.position }
+
+    /**
+     * متن‌های `showCancelDialog(child, parents)`: عنوان «{برچسب}؟»، شرح (با جملهٔ بازگشت چک اصلی وقتی چکی بازمی‌گردد)، ردیف
+     * «سند #N · مبلغ {fa-IR} ریال · پیوست به #M، #K» و «تأیید {برچسب}».
+     */
+    fun cancelDialog(
+        child: Transaction,
+        parents: List<Transaction>,
+        items: List<Transaction>,
+        fields: (Transaction) -> TransactionReferenceFields,
+    ): LinkedCancelDialog {
+        val f = fields(child)
+        val label = cancelLabel(child, f)
+        val remaining = remainingAfter(child, items)
+        val restoresCheck = parents.any { p -> checkRestorable(p, fields(p)) && linkedDocuments(p, remaining, fields).isEmpty() }
+        val base = when {
+            isRefund(child, f) -> "این رسید برگشت وجه از سوابق مالی برداشته می‌شود و جمع مبالغ برگشتی دوباره محاسبه خواهد شد."
+            isCorrection(child) -> "اثر مالی سند اصلاحی برداشته می‌شود و سند اصلی دوباره به وضعیت قابل ویرایش و حذف برمی‌گردد."
+            else -> "این سند پیوست از سوابق مالی برداشته می‌شود و ارتباط آن با سند اصلی پایان می‌یابد."
+        }
+        val description = if (restoresCheck) {
+            "$base وضعیت چک اصلی هم به «در جریان» برمی‌گردد و مبلغ آن دوباره در جمع هزینه‌ها محاسبه می‌شود."
+        } else {
+            base
+        }
+        val reference = "سند #" + (docText(child) ?: "—") + " · مبلغ " + faLocale(amountOf(child)) + " ریال · پیوست به " +
+            parents.joinToString("، ") { "#" + (docText(it) ?: "—") }
+        return LinkedCancelDialog("$label؟", description, reference, "تأیید $label")
+    }
+
+    /**
+     * برنامهٔ `cancelLinkedDocument(id)`: null وقتی [child] وابسته نیست یا خودش سند پیوست دارد (لغو انجام نمی‌شود). برای هر سند
+     * اصلی: `reversedByDocNumber` برابر سند لغوشده پاک، برگشت وجه با رسیدهای باقی‌مانده بازمحاسبه (`refunded` ⇒ شمارهٔ آخرین رسید)
+     * و چک برگشتی/مسترد/لغوشده بی پیوند دیگر به «در جریان» و حساب سیستمی برمی‌گردد. [items] باید همهٔ اسناد دارای کلید مرجع و
+     * اسناد اصلی [child] را داشته باشد.
+     */
+    fun cancelPlan(child: Transaction, items: List<Transaction>, fields: (Transaction) -> TransactionReferenceFields): LinkedCancelPlan? {
+        val parents = parentsFor(child, items, fields)
+        if (parents.isEmpty() || linkedDocuments(child, items, fields).isNotEmpty()) return null
+        val childF = fields(child)
+        val childDoc = docText(child)
+        val remaining = remainingAfter(child, items)
+        val changes = parents.map { parent ->
+            val pf = fields(parent)
+            var reversedBy: LegacyId? = parent.reversedByDocNumber
+            if (sameReference(truthyText(reversedBy), childDoc)) reversedBy = null
+            var refund: LinkedCancelRefund? = null
+            if (isRefund(child, childF)) {
+                val hadRefundState = pf.hasRefundState
+                val receipts = remaining.filter { item ->
+                    isRefund(item, fields(item)) && parentsFor(item, remaining, fields).any { it.position == parent.position }
+                }
+                val refunded = receipts.sumOf { amountOf(it) }
+                if (refunded > 0) {
+                    val status = if (refunded >= amountOf(parent)) "refunded" else "partial"
+                    refund = LinkedCancelRefund.Set(refunded, status)
+                    if (status == "refunded") {
+                        val latest = receipts.drop(1).fold(receipts[0]) { current, receipt ->
+                            if (docDigits(receipt) > docDigits(current)) receipt else current
+                        }
+                        reversedBy = documentNumber(latest)
+                    } else if (hadRefundState || receipts.any { sameReference(truthyText(reversedBy), docText(it)) }) {
+                        reversedBy = null
+                    }
+                } else {
+                    refund = LinkedCancelRefund.Remove
+                    if (hadRefundState || sameReference(truthyText(reversedBy), childDoc)) reversedBy = null
+                }
+            }
+            val restore = checkRestorable(parent, pf) && linkedDocuments(parent, remaining, fields).isEmpty()
+            LinkedCancelParentChange(
+                position = parent.position,
+                reversedByDocNumber = reversedBy,
+                refund = refund,
+                restoredCheckAccount = if (restore) (if (parent.type == "income") "اسناد دریافتنی" else "اسناد پرداختنی") else null,
+            )
+        }
+        return LinkedCancelPlan(child.position, changes)
+    }
+
+    /**
+     * `Number(latin(documentNumber(x)).replace(/[^0-9]/g, ""))` برای انتخاب آخرین رسید؛ رشتهٔ بی‌رقم ⇒ ۰ (`Number("")`)،
+     * و مقایسهٔ `>` سخت (برابری ⇒ رسید فعلی می‌ماند).
+     */
+    private fun docDigits(t: Transaction): Double {
+        val digits = latin(docText(t)).filter { it in '0'..'9' }
+        return if (digits.isEmpty()) 0.0 else digits.toDouble()
+    }
+
+    /** `n.toLocaleString("fa-IR")` برای عدد صحیح: ارقام فارسی با جداکنندهٔ «٬». */
+    fun faLocale(value: Long): String {
+        val negative = value < 0
+        val grouped = kotlin.math.abs(value).toString().reversed().chunked(3).joinToString("٬").reversed()
+        val digits = grouped.map { c -> if (c in '0'..'9') '۰' + (c - '0') else c }.joinToString("")
+        return if (negative) "-$digits" else digits
     }
 }

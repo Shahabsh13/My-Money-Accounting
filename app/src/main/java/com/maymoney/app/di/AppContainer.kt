@@ -5,6 +5,7 @@ import com.maymoney.app.data.repository.CloudDriveStatusRepositoryImpl
 import com.maymoney.app.data.repository.FiscalYearPageRepositoryImpl
 import com.maymoney.app.data.repository.ProfilePageRepositoryImpl
 import com.maymoney.app.data.repository.ReportsAdvancedRepositoryImpl
+import com.maymoney.app.domain.model.TransactionCardLeg
 import com.maymoney.app.domain.repository.BackupPageRepository
 import com.maymoney.app.domain.repository.CloudDriveStatusRepository
 import com.maymoney.app.domain.repository.FiscalYearPageRepository
@@ -89,6 +90,7 @@ import com.maymoney.app.domain.usecase.transactions.GetTransactionDateLimitUseCa
 import com.maymoney.app.domain.repository.TransactionWriteRepository
 import com.maymoney.app.data.repository.TransactionWriteRepositoryImpl
 import com.maymoney.app.domain.usecase.transactions.EditTransactionUseCase
+import com.maymoney.app.domain.usecase.transactions.GetTransactionCardUseCase
 import com.maymoney.app.domain.repository.TransactionListRepository
 import com.maymoney.app.data.repository.TransactionListRepositoryImpl
 import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
@@ -198,7 +200,7 @@ class AppContainer(context: Context) {
 
     // ثبت سند ساده (مرحلهٔ ۵د، آزمایشی و فقط پیش‌نمایش debug): فقط پایگاه دادهٔ Native؛ kv_store/WebView دست‌نخورده.
     // فاز C (C-1): سند تازه در ابتدای آرایه (مثل `[L, ...se]`)، ویرایش و حذف سند ساده؛ هر تغییر چندسطری در یک تراکنش Room.
-    private val transactionWriter: TransactionWriteRepositoryImpl by lazy { TransactionWriteRepositoryImpl(database.transactionDao(), transactionRunner) }
+    private val transactionWriter: TransactionWriteRepositoryImpl by lazy { TransactionWriteRepositoryImpl(database.transactionDao(), transactionRunner, database.transactionLegDao()) }
     val transactionWriteRepository: TransactionWriteRepository get() = transactionWriter
     private val timeOfDay: () -> String = {
         val now = java.util.Calendar.getInstance()
@@ -218,6 +220,15 @@ class AppContainer(context: Context) {
     }
     val editTransaction: EditTransactionUseCase by lazy {
         EditTransactionUseCase(transactionWriter, ledgerAccounts, TransactionExtraFields::references, timeOfDay)
+    }
+    // فاز C (C-1b): جزئیات کارت بازشدهٔ فهرست تراکنش‌ها.
+    val getTransactionCard: GetTransactionCardUseCase by lazy {
+        GetTransactionCardUseCase(
+            transactionWriter,
+            TransactionExtraFields::references,
+            { json -> LedgerDocumentMapper.legsFromJson(json).map { TransactionCardLeg(it.account, it.amount) } },
+            { shortName -> bankLogos.logo(shortName) },
+        )
     }
 
     // حد بالای تاریخ سند فرم ثبت (۵ه-۳ب، فقط-خواندنی): امروز یا پایان سال مالی فعال.

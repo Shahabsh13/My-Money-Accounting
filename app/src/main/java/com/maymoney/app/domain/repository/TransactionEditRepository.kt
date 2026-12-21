@@ -1,5 +1,6 @@
 package com.maymoney.app.domain.repository
 
+import com.maymoney.app.domain.model.LinkedCancelPlan
 import com.maymoney.app.domain.model.Transaction
 
 /**
@@ -28,4 +29,19 @@ interface TransactionEditRepository {
      * (`filter` آرایهٔ JS).
      */
     suspend fun deleteAt(position: Int, updated: List<Transaction>)
+
+    /** سند [position] همراه ردیف‌های سند مرکب (برای «برگرداندن» پس از حذف؛ C-1b). */
+    suspend fun getWithLegsAt(position: Int): Transaction?
+
+    /**
+     * «برگرداندن» حذف (C-1b) در یک تراکنش: ترتیب اسناد از [Transaction.position] سند [deleted] به بعد یکی زیاد، سند با ردیف‌های
+     * مرکبش در همان ترتیب درج و اسناد [previous] (هر کدام با ترتیب خودش) به نسخهٔ پیش از حذف بازنویسی می‌شوند.
+     */
+    suspend fun restoreDeleted(deleted: Transaction, previous: List<Transaction>)
+
+    /**
+     * لغو سند وابسته (C-1b، `cancelLinkedDocument`) در یک تراکنش: تغییرهای [LinkedCancelPlan.parents] روی اسناد اصلی، حذف سند
+     * [LinkedCancelPlan.childPosition] (با ردیف‌های مرکب) و یکی کم شدن ترتیب اسناد بعدی.
+     */
+    suspend fun cancelLinked(plan: LinkedCancelPlan)
 }

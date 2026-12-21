@@ -22,3 +22,18 @@ test('linked-document fixtures cover corrections, refunds, check replacements, n
   assert.ok(cases.some((c) => c.resolutionAccount), 'a check settled with a replacement account');
   assert.ok(cases.some((c) => c.linked.length === 0 && c.parents.length === 0), 'a free document');
 });
+
+test('C-1b cancel fixtures cover corrections, partial/total refunds, check restore, replacement-settled checks and blocked cancels', () => {
+  const { cancels } = fixtures.buildFixtures();
+  const results = cancels.results;
+  assert.ok(results.some((r) => r.ok && r.dialog && r.dialog.title === 'لغو اصلاحی؟'), 'a correction cancel');
+  assert.ok(results.some((r) => r.ok && r.dialog && r.dialog.title === 'لغو برگشت وجه؟'), 'a refund receipt cancel');
+  assert.ok(results.some((r) => r.ok && r.dialog && r.dialog.title === 'لغو سند پیوست؟'), 'a generic dependent cancel');
+  assert.ok(results.some((r) => r.ok && r.dialog && r.dialog.description.includes('«در جریان»')), 'a cancel that restores the parent check');
+  assert.ok(results.some((r) => !r.ok && r.dialog), 'a dependent that has its own linked documents cannot be cancelled');
+  assert.ok(results.some((r) => !r.ok && !r.dialog), 'a free document is not a dependent');
+  const partial = results.find((r) => r.id === '2005').after.find((t) => t.id === 2003);
+  assert.equal(partial.refundStatus, 'partial');
+  assert.equal(partial.refundAmount, 300000);
+  assert.equal(partial.reversedByDocNumber, undefined);
+});

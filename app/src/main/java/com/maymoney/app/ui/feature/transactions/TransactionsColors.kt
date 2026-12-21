@@ -12,3 +12,6 @@ val TransactionsColors: TransactionsPalette
     @Composable
     @ReadOnlyComposable
     get() = LocalTransactionsPalette.current
+
+/** پالت کارت بازشده، پنجره‌ها و پیام کوتاه (فاز C، C-1b)؛ [TransactionsScreen] آن را از روی `hesabno:theme` فراهم می‌کند. */
+val LocalTransactionCardPalette = staticCompositionLocalOf { TransactionCardPalette.Dark }

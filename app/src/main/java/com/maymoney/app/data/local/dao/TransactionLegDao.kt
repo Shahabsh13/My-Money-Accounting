@@ -23,4 +23,8 @@ interface TransactionLegDao {
 
     @Query("DELETE FROM transaction_legs")
     suspend fun deleteAll()
+
+    /** ردیف‌های یک سند (فاز C، C-1b: حذف/لغو سند مرکب؛ مستقل از اجرای `ON DELETE CASCADE`). */
+    @Query("DELETE FROM transaction_legs WHERE transactionId = :transactionId")
+    suspend fun deleteForTransaction(transactionId: Long)
 }

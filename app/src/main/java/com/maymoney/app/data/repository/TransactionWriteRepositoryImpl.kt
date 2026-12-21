@@ -1,9 +1,13 @@
 package com.maymoney.app.data.repository
 
 import com.maymoney.app.data.local.dao.TransactionDao
+import com.maymoney.app.data.local.dao.TransactionLegDao
 import com.maymoney.app.data.local.db.TransactionRunner
+import com.maymoney.app.data.mapper.LinkedCancelApplier
 import com.maymoney.app.data.mapper.toDomain
 import com.maymoney.app.data.mapper.toEntity
+import com.maymoney.app.data.mapper.toLegEntities
+import com.maymoney.app.domain.model.LinkedCancelPlan
 import com.maymoney.app.domain.model.Transaction
 import com.maymoney.app.domain.repository.TransactionEditRepository
 import com.maymoney.app.domain.repository.TransactionWriteRepository
@@ -12,11 +16,13 @@ import kotlinx.coroutines.withContext
 
 /**
  * پیاده‌سازی Room [TransactionWriteRepository] و [TransactionEditRepository] (۵د و فاز C): فقط جدول `transactions` پایگاه دادهٔ
- * Native؛ سند ساده ردیف `transaction_legs` ندارد. هر تغییر چندسطری در یک تراکنش [runner] است.
+ * Native؛ سند ساده ردیف `transaction_legs` ندارد. هر تغییر چندسطری در یک تراکنش [runner] است. [legDao] ردیف‌های سند مرکب را
+ * هنگام حذف/لغو/«برگرداندن» (C-1b) می‌نویسد یا پاک می‌کند (null فقط در آزمون‌های JVM بی جدول ردیف‌ها).
  */
 class TransactionWriteRepositoryImpl(
     private val dao: TransactionDao,
     private val runner: TransactionRunner = DirectRunner,
+    private val legDao: TransactionLegDao? = null,
 ) : TransactionWriteRepository, TransactionEditRepository {
     /**
      * سند تازه مثل `Fe` در `App` (`re(se => [L, ...se])`) **در ابتدای** آرایه می‌نشیند: ترتیب بقیه یکی زیاد و سند تازه ترتیب ۰
@@ -56,15 +62,55 @@ class TransactionWriteRepositoryImpl(
 
     override suspend fun deleteAt(position: Int, updated: List<Transaction>) = withContext(Dispatchers.IO) {
         runner.inTransaction {
-            for (t in updated) {
-                val row = dao.getAt(t.position) ?: continue
-                dao.update(t.toEntity().copy(rowId = row.rowId, compoundSourcesLegCount = row.compoundSourcesLegCount,
-                    compoundDestinationsLegCount = row.compoundDestinationsLegCount, compoundSourcesJson = row.compoundSourcesJson,
-                    compoundDestinationsJson = row.compoundDestinationsJson))
-            }
-            dao.deleteAt(position)
-            dao.shiftPositions(position + 1, -1)
+            for (t in updated) rewriteKeepingLegs(t)
+            removeAt(position)
         }
+    }
+
+    override suspend fun getWithLegsAt(position: Int): Transaction? = withContext(Dispatchers.IO) {
+        val row = dao.getAt(position) ?: return@withContext null
+        val legs = if (row.compoundSourcesLegCount != null || row.compoundDestinationsLegCount != null) {
+            legDao?.getForTransactions(listOf(row.rowId)).orEmpty()
+        } else {
+            emptyList()
+        }
+        row.toDomain(legs)
+    }
+
+    override suspend fun restoreDeleted(deleted: Transaction, previous: List<Transaction>) = withContext(Dispatchers.IO) {
+        runner.inTransaction {
+            dao.shiftPositions(deleted.position, 1)
+            val rowId = dao.insertAll(listOf(deleted.toEntity())).single()
+            val legs = deleted.toLegEntities(rowId)
+            if (legs.isNotEmpty()) checkNotNull(legDao) { "compound legs need the legs table" }.insertAll(legs)
+            for (t in previous) rewriteKeepingLegs(t)
+        }
+    }
+
+    override suspend fun cancelLinked(plan: LinkedCancelPlan) = withContext(Dispatchers.IO) {
+        runner.inTransaction {
+            for (change in plan.parents) {
+                val row = dao.getAt(change.position) ?: continue
+                rewriteKeepingLegs(LinkedCancelApplier.apply(row.toDomain(), change))
+            }
+            removeAt(plan.childPosition)
+        }
+    }
+
+    /** سند [t] را در ترتیب خودش بازنویسی می‌کند؛ ستون‌ها و ردیف‌های سند مرکب همان سطر می‌مانند. */
+    private suspend fun rewriteKeepingLegs(t: Transaction) {
+        val row = dao.getAt(t.position) ?: return
+        dao.update(t.toEntity().copy(rowId = row.rowId, compoundSourcesLegCount = row.compoundSourcesLegCount,
+            compoundDestinationsLegCount = row.compoundDestinationsLegCount, compoundSourcesJson = row.compoundSourcesJson,
+            compoundDestinationsJson = row.compoundDestinationsJson))
+    }
+
+    /** حذف سند [position] با ردیف‌های مرکبش و یکی کم شدن ترتیب اسناد بعدی (`filter` آرایهٔ JS). */
+    private suspend fun removeAt(position: Int) {
+        val row = dao.getAt(position)
+        if (row != null && (row.compoundSourcesLegCount != null || row.compoundDestinationsLegCount != null)) legDao?.deleteForTransaction(row.rowId)
+        dao.deleteAt(position)
+        dao.shiftPositions(position + 1, -1)
     }
 
     /** اجرای مستقیم (آزمون‌های JVM بدون Room). */

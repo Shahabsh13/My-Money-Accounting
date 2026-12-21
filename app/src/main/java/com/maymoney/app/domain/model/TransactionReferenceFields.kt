@@ -10,12 +10,16 @@ package com.maymoney.app.domain.model
  * @property isCheckReplacementPayment `isCheckReplacementPayment` truthy.
  * @property hasRefundOfDocNumber `refundOfDocNumber != null`.
  * @property resolutionAccount `check.resolutionAccount` truthy (متن آن).
+ * @property hasRefundState `refundAmount != null || refundStatus != null` (C-1b، `cancelLinkedDocument`).
+ * @property checkReturnedWithCorrection `check.returnedWithCorrection === true` (C-1b، بازگرداندن چک اصلی).
  */
 data class TransactionReferenceFields(
     val references: List<String?> = emptyList(),
     val isCheckReplacementPayment: Boolean = false,
     val hasRefundOfDocNumber: Boolean = false,
     val resolutionAccount: String? = null,
+    val hasRefundState: Boolean = false,
+    val checkReturnedWithCorrection: Boolean = false,
 ) {
     companion object {
         val NONE = TransactionReferenceFields()

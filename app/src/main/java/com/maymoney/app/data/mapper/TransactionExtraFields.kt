@@ -56,8 +56,10 @@ object TransactionExtraFields {
      */
     fun references(t: Transaction): TransactionReferenceFields {
         val obj = t.extraJson?.let(::parse)
-        val resolution = t.check?.extraJson?.takeIf { it.contains("\"resolutionAccount\"") }?.let(::parse)?.get("resolutionAccount")
-        if (obj == null && resolution == null) return TransactionReferenceFields.NONE
+        val checkObj = t.check?.extraJson?.takeIf { it.contains("\"resolutionAccount\"") || it.contains("\"returnedWithCorrection\"") }?.let(::parse)
+        val resolution = checkObj?.get("resolutionAccount")
+        val returned = (checkObj?.get("returnedWithCorrection") as? JsonPrimitive)?.takeIf { !it.isString }?.booleanOrNull == true
+        if (obj == null && resolution == null && !returned) return TransactionReferenceFields.NONE
         val refs = ArrayList<String?>()
         obj?.forEach { (key, value) -> if (LinkedDocumentRules.isReferenceKey(key)) refs += referenceValues(value) }
         return TransactionReferenceFields(
@@ -65,6 +67,8 @@ object TransactionExtraFields {
             isCheckReplacementPayment = truthy(obj?.get("isCheckReplacementPayment")),
             hasRefundOfDocNumber = present(obj?.get("refundOfDocNumber")),
             resolutionAccount = resolution?.takeIf(::truthy)?.let { (it as? JsonPrimitive)?.content ?: it.toString() },
+            hasRefundState = present(obj?.get("refundAmount")) || present(obj?.get("refundStatus")),
+            checkReturnedWithCorrection = returned,
         )
     }
 

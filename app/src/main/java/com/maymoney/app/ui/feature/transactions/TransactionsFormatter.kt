@@ -3,6 +3,7 @@ package com.maymoney.app.ui.feature.transactions
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.RecentKind
+import com.maymoney.app.domain.model.TransactionCardDetails
 import com.maymoney.app.domain.model.TransactionListDay
 import com.maymoney.app.domain.model.TransactionListItem
 import com.maymoney.app.ui.feature.home.HomeFormatter
@@ -54,4 +55,100 @@ object TransactionsFormatter {
         checkText = item.checkStatus?.let { "وضعیت چک: " + it.removePrefix("چک ") },
         icon = item.icon,
     )
+
+    /** `te(x)`: ارقام لاتین ← فارسی. */
+    private fun te(text: String?): String = Numbers.toPersianDigits(text.orEmpty())
+
+    /**
+     * کارت بازشده (فاز C، C-1b) از [TransactionCardDetails]: متن‌های `R9` (ردیف «از/به»، «شماره سند»، روش `F`، «کارمزد»،
+     * پروژه/عضو، شرح، ردیف‌های مرکب، پیوست، سطرهای عطف/اصلاح، چک) و دکمه‌ها با قواعد 201 (قفل، لغو سند وابسته)، 218 (مرکب بی
+     * «اصلاحی») و 135 (چک بی «اصلاحی»).
+     */
+    fun card(d: TransactionCardDetails, settings: HomeSettings): TransactionCardUi {
+        val transfer = d.type == "transfer"
+        val expense = d.type == "expense"
+        val (from, to) = when {
+            d.isCompound -> null to null
+            transfer -> (d.account?.takeIf { it.isNotEmpty() } ?: "مبدأ") to (d.destinationAccount?.takeIf { it.isNotEmpty() } ?: "مقصد")
+            expense -> (d.account?.takeIf { it.isNotEmpty() } ?: "حساب") to (d.category?.takeIf { it.isNotEmpty() } ?: "هزینه")
+            else -> (d.category?.takeIf { it.isNotEmpty() } ?: "درآمد") to (d.account?.takeIf { it.isNotEmpty() } ?: "حساب")
+        }
+        val refundChild = d.refundReceipt
+        val reversal = if (d.isReversal) {
+            TransactionCardNoteUi(
+                text = (if (refundChild) "برگشت وجه عطف به #" else "سند اصلاحی عطف به #") + te(d.reversalOf),
+                button = d.reversalParentPosition?.let { "مشاهده اصلی ↗" },
+                targetPosition = d.reversalParentPosition,
+            )
+        } else {
+            null
+        }
+        val corrected = d.correctedBy?.let { number ->
+            TransactionCardNoteUi(
+                text = (if (d.correctedIsRefund) "برگشت وجه در سند #" else "اصلاح‌شده در سند #") + te(number),
+                button = d.correctedPosition?.let { if (d.correctedIsRefund) "مشاهده برگشت وجه ↗" else "مشاهده اصلاحی ↗" },
+                targetPosition = d.correctedPosition,
+            )
+        }
+        val check = d.check?.let { c ->
+            val status = c.status
+            TransactionCheckUi(
+                status = status,
+                statusLabel = when (status) {
+                    "cleared" -> if (d.type == "income") "وصول‌شده (واریز به حساب)" else "پاس‌شده (کسر از حساب)"
+                    "bounced" -> "برگشت‌خورده"
+                    "in_bank" -> "خوابیده در بانک"
+                    "refunded" -> "مسترد‌شده"
+                    else -> "در جریان"
+                },
+                number = te(c.number),
+                dueDate = te(c.dueDate),
+                bank = c.bank?.takeIf { it.isNotEmpty() } ?: "—",
+                linkedLabel = if (d.type == "income") "حساب وصولی:" else "حساب دسته‌چک:",
+                linked = c.linkedBank?.takeIf { it.isNotEmpty() } ?: d.account?.takeIf { it.isNotEmpty() } ?: "—",
+                sayadi = c.sayadiId?.takeIf { it.isNotEmpty() }?.let(::te),
+                passLabel = if (status != "cleared") (if (d.type == "income") "وصول چک به حساب" else "پاس‌شدن چک و کسر از حساب") else null,
+                canBounce = status != "bounced" && status != "cleared",
+                canReset = status == "cleared" || status == "bounced",
+            )
+        }
+        // دکمهٔ میانی: اصلاحیه هیچ؛ اصلاح‌شده «سند اصلاحی #N»؛ مرکب (218) و چک (135) و وابسته/تسویه‌شده (201) هیچ؛ بقیه «اصلاحی».
+        val correctionHidden = d.isReversal || d.isCompound || d.check != null || d.dependent
+        val linked = if (!d.isReversal && d.correctedBy != null) "سند اصلاحی #" + te(d.correctedBy) else null
+        return TransactionCardUi(
+            position = d.position,
+            flowFrom = from,
+            flowTo = to,
+            flowTransfer = transfer,
+            fromTone = if (!transfer && !expense) "income" else "name",
+            toTone = if (expense) "expense" else "name",
+            bankMarks = d.bankMarks,
+            documentNumber = "#" + te(d.documentKey?.text),
+            methodKey = d.method,
+            methodLabel = when (d.method) {
+                "check" -> "چک"
+                "cash" -> "نقدی"
+                else -> "بانک"
+            },
+            feeText = d.feeAmount?.takeIf { it > 0 }?.let { HomeFormatter.money(it, settings) },
+            project = d.project,
+            member = d.familyMember,
+            compound = d.isCompound,
+            description = d.description,
+            legsFromLabel = if (d.isCompound) (if (expense) "به:" else "از:") else null,
+            legsFrom = d.legsFrom.map { TransactionLegUi(it.account.orEmpty(), HomeFormatter.money(it.amount, settings)) },
+            legsToLabel = if (d.isCompound) (if (expense) "از:" else "به:") else null,
+            legsTo = d.legsTo.map { TransactionLegUi(it.account.orEmpty(), HomeFormatter.money(it.amount, settings)) },
+            attachmentLabel = d.attachment?.let { if (it.startsWith("data:") || it.startsWith("attref:")) "تصویر ضمیمه سند" else it },
+            reversalNote = reversal,
+            correctedNote = corrected,
+            check = check,
+            locked = d.locked,
+            correctionLabel = if (linked != null || correctionHidden) null else if (d.refundable) "اصلاحی / برگشت وجه" else "اصلاحی",
+            linkedLabel = linked,
+            linkedPosition = d.correctedPosition,
+            deleteLabel = if (d.dependent) d.cancelLabel else "حذف",
+            cancel = d.dependent,
+        )
+    }
 }
