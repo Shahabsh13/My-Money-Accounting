@@ -53,4 +53,9 @@ data class AddTransactionUiState(
     val notice: LinkedDocumentNotice? = null,
     /** سند ویرایش‌شده حذف شد (میزبان فرم را می‌بندد). */
     val deleted: Boolean = false,
+    /**
+     * فاز C (C-1b): پیام کوتاه پس از ثبت/ویرایش/حذف (`Pe`/`__hesabnoToast`)؛ میزبان آن را برمی‌دارد ([AddTransactionViewModel.consumeToast])
+     * و پس از بستن فرم روی صفحهٔ مبدأ نشان می‌دهد.
+     */
+    val toast: com.maymoney.app.ui.feature.transactions.TransactionToastUi? = null,
 )

@@ -13,6 +13,11 @@ data class TransactionToastUi(val id: Long, val text: String, val undo: Transact
         const val PLAIN_MS = 3000L
         const val UNDO_MS = 6000L
 
+        private val counter = java.util.concurrent.atomic.AtomicLong()
+
+        /** شناسهٔ یکتای پیام تازه در کل برنامه (پیام فرم ثبت و پیام فهرست هم‌شناسه نمی‌شوند). */
+        fun nextId(): Long = counter.incrementAndGet()
+
         /** `String(label).replace(/\s*[✓🗑️]+\s*$/u, "")`. */
         fun clean(label: String): String = label.replace(Regex("\\s*[✓\\x{1F5D1}\\x{FE0F}]+\\s*$"), "")
     }

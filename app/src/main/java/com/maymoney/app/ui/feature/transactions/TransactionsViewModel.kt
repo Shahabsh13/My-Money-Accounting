@@ -55,7 +55,6 @@ class TransactionsViewModel(
     /** ردیف‌های تخت آخرین نمایه (برای نمایان کردن کارت با `H`). */
     private var entries: List<TransactionListEntry> = emptyList()
     private var settings = HomeSettings(numberFormatRaw = null, themeRaw = null)
-    private var toastId = 0L
     private val _state = MutableStateFlow(TransactionsUiState())
     /** زبانه، جست‌وجو و نسل بارگذاری (برای [refresh] پس از تغییر داده). */
     private val request = MutableStateFlow(Triple(TransactionListFilter.All, "", 0))
@@ -198,7 +197,7 @@ class TransactionsViewModel(
                 when (result) {
                     is TransactionDeleteResult.Deleted -> s.copy(
                         deleteDialog = null, expanded = null, card = null, busy = false,
-                        toast = TransactionToastUi(++toastId, deletedText(result.documentKey?.let(LinkedDocumentRules::truthyText)), undo),
+                        toast = TransactionToastUi(TransactionToastUi.nextId(), deletedText(result.documentKey?.let(LinkedDocumentRules::truthyText)), undo),
                     )
                     is TransactionDeleteResult.Locked -> s.copy(deleteDialog = null, notice = result.notice, busy = false)
                     else -> s.copy(deleteDialog = null, busy = false)

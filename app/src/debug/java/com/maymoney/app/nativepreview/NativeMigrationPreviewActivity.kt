@@ -28,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
@@ -98,6 +99,9 @@ import com.maymoney.app.ui.feature.home.HomeScreen
 import com.maymoney.app.ui.feature.home.HomeViewModel
 import com.maymoney.app.ui.feature.nativemigration.NativeMigrationScreen
 import com.maymoney.app.ui.feature.nativemigration.NativeMigrationViewModel
+import com.maymoney.app.ui.feature.transactions.TransactionCardActions
+import com.maymoney.app.ui.feature.transactions.TransactionToast
+import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 import com.maymoney.app.ui.feature.transactions.TransactionsScreen
 import com.maymoney.app.ui.feature.transactions.TransactionsViewModel
 import com.maymoney.app.ui.datepicker.JalaliDatePickerSheet
@@ -314,12 +318,14 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     copyToClipboard = { text -> ProfileClipboard.copy(applicationContext, text) },
                 )
             }
-            // مرحلهٔ ۵ج: فهرست تراکنش‌ها (فقط-خواندنی).
+            // مرحلهٔ ۵ج: فهرست تراکنش‌ها؛ فاز C (C-1b): کارت بازشده، حذف با «برگرداندن» و لغو سند وابسته (فقط پایگاه دادهٔ Native).
             initializer {
                 TransactionsViewModel(
                     getTransactionList = container.getTransactionList,
                     storedValues = container.storedValueRepository,
                     localToday = PersianToday::currentLocal,
+                    getCard = container.getTransactionCard,
+                    editTransaction = container.editTransaction,
                 )
             }
         }
@@ -441,21 +447,46 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             var addReturn by remember { mutableStateOf(SCREEN_HOME) }
             var notice by remember { mutableStateOf<LinkedDocumentNotice?>(null) }
             var noticeTheme by remember { mutableStateOf<String?>(null) }
+            // فاز C (C-1b): پیام کوتاه سراسری (`.hn-toast`) پس از ثبت/ویرایش/حذف، روی هر صفحه‌ای که پس از آن دیده می‌شود.
+            var toast by remember { mutableStateOf<TransactionToastUi?>(null) }
+            LaunchedEffect(Unit) {
+                addViewModel.state.collect { s -> s.toast?.let { toast = it; addViewModel.consumeToast() } }
+            }
+            LaunchedEffect(Unit) {
+                transactionsViewModel.state.collect { s -> s.toast?.let { toast = it; transactionsViewModel.consumeToast() } }
+            }
+            val reloadReports = {
+                reportsViewModel.reloadData()
+                when (reportsViewModel.state.value.advancedReport) {
+                    "summary" -> financialSummaryViewModel.reloadData()
+                    "pnl" -> expenseIncomeViewModel.reloadData()
+                    "balances" -> balancesViewModel.reloadData()
+                    "statement" -> statementViewModel.reloadData()
+                    "trialBalance" -> trialBalanceViewModel.reloadData()
+                }
+                Unit
+            }
             val closeAdd = {
                 when (addReturn) {
                     SCREEN_TRANSACTIONS -> openTransactions()
                     SCREEN_REPORTS -> {
-                        reportsViewModel.reloadData()
-                        when (reportsViewModel.state.value.advancedReport) {
-                            "summary" -> financialSummaryViewModel.reloadData()
-                            "pnl" -> expenseIncomeViewModel.reloadData()
-                            "balances" -> balancesViewModel.reloadData()
-                            "statement" -> statementViewModel.reloadData()
-                            "trialBalance" -> trialBalanceViewModel.reloadData()
-                        }
+                        reloadReports()
                         screen = SCREEN_REPORTS
                     }
                     else -> openHome()
+                }
+                Unit
+            }
+            // «برگرداندن» (`__hesabnoUndoTransaction`): سند در همان ترتیب پیشین برمی‌گردد و صفحهٔ فعلی تازه می‌شود (فهرست را خود ViewModel تازه می‌کند).
+            val undoDelete = { t: TransactionToastUi ->
+                t.undo?.let { u ->
+                    transactionsViewModel.undo(u) {
+                        when (screen) {
+                            SCREEN_HOME -> homeViewModel.refresh()
+                            SCREEN_REPORTS -> reloadReports()
+                            else -> Unit
+                        }
+                    }
                 }
                 Unit
             }
@@ -994,12 +1025,30 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 val transactionsState by transactionsViewModel.state.collectAsState()
                 val rows = transactionsViewModel.rows.collectAsLazyPagingItems()
                 BackHandler { openHome() }
+                // C-1b: Back اول پنجره‌های حذف، لغو و قفل را می‌بندد.
+                BackHandler(enabled = transactionsState.deleteDialog != null) { transactionsViewModel.closeDelete() }
+                BackHandler(enabled = transactionsState.cancelDialog != null) { transactionsViewModel.closeCancel() }
+                BackHandler(enabled = transactionsState.notice != null) { transactionsViewModel.closeNotice() }
                 TransactionsScreen(
                     state = transactionsState,
                     rows = rows,
                     onFilter = transactionsViewModel::selectFilter,
                     onQuery = transactionsViewModel::search,
                     onHome = openHome,
+                    // فاز C (C-1b): لمس سرِ کارت آن را باز/بسته می‌کند؛ «ویرایش» فرم Native را با قفل 201 باز می‌کند و پس از بستن به فهرست برمی‌گردد.
+                    onOpenTransaction = transactionsViewModel::toggle,
+                    actions = TransactionCardActions(
+                        onToggle = transactionsViewModel::toggle,
+                        onFocus = transactionsViewModel::focus,
+                        onEdit = { openEdit(it, SCREEN_TRANSACTIONS) },
+                        onDelete = transactionsViewModel::requestDelete,
+                        onUnwired = transactionsViewModel::unwired,
+                    ),
+                    onConfirmDelete = transactionsViewModel::confirmDelete,
+                    onDismissDelete = transactionsViewModel::closeDelete,
+                    onConfirmCancel = transactionsViewModel::confirmCancel,
+                    onDismissCancel = transactionsViewModel::closeCancel,
+                    onDismissNotice = transactionsViewModel::closeNotice,
                     onAction = { action ->
                         when (action) {
                             HomeAction.TabMore -> openMore()
@@ -1060,6 +1109,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 )
             }
             notice?.let { LinkedDocumentNoticeDialog(it, noticeTheme) { notice = null } }
+            toast?.let { t ->
+                TransactionToast(t, onUndo = undoDelete, onDone = { if (toast?.id == t.id) toast = null }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp))
+            }
             }
             BackHandler(enabled = notice != null) { notice = null }
         }

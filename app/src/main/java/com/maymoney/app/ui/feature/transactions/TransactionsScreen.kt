@@ -21,12 +21,14 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -72,7 +74,7 @@ import com.maymoney.app.ui.feature.home.WebText
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
- * صفحهٔ «دفتر تراکنش‌ها و اسناد» (مرحلهٔ ۵ج، فقط-خواندنی، تم تیره/روشن با `hesabno:theme`) با ابعاد computed صفحهٔ WebView در ۳۹۳dp:
+ * صفحهٔ «دفتر تراکنش‌ها و اسناد» (مرحلهٔ ۵ج؛ فاز C برش C-1b: کارت بازشده، پنجرهٔ حذف، لغو سند وابسته و قفل 201؛ تم تیره/روشن با `hesabno:theme`) با ابعاد computed صفحهٔ WebView در ۳۹۳dp:
  * سرصفحه و دکمهٔ فیلتر، کادر جست‌وجو و زبانه‌ها، سرتیتر هر روز (اسکریپت 207) و کارت بستهٔ هر سند.
  * ردیف‌ها با Paging 3 ([LazyPagingItems]) می‌آیند. padding هرجا border یک‌پیکسلی هست یک dp بیشتر است.
  */
@@ -85,20 +87,34 @@ fun TransactionsScreen(
     modifier: Modifier = Modifier,
     onAction: (HomeAction) -> Unit = {},
     onHome: () -> Unit = {},
+    /** لمس سرِ کارت (`xe`، فاز C برش C-1b: باز/بسته شدن کارت). */
     onOpenTransaction: (Int) -> Unit = {},
+    /** دکمه‌های کارت بازشده (C-1b). */
+    actions: TransactionCardActions = TransactionCardActions(onToggle = onOpenTransaction),
+    onConfirmDelete: () -> Unit = {},
+    onDismissDelete: () -> Unit = {},
+    onConfirmCancel: () -> Unit = {},
+    onDismissCancel: () -> Unit = {},
+    onDismissNotice: () -> Unit = {},
 ) {
     val density = LocalDensity.current
+    val cardPalette = TransactionCardPalette.forTheme(state.themeRaw)
+    val listState = rememberLazyListState()
+    // `H(id)`: کارت هدف باز و نمایان می‌شود.
+    LaunchedEffect(state.scrollRequest) { state.scrollIndex?.let { listState.animateScrollToItem(it) } }
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalTransactionsPalette provides TransactionsPalette.forTheme(state.themeRaw),
         LocalHomePalette provides HomePalette.forTheme(state.themeRaw),
+        LocalTransactionCardPalette provides cardPalette,
         // گذر میانی: دفتر تراکنش‌ها با مرجع موبایل سنجیده شده است.
         LocalWebTextMetrics provides true,
         LocalWebTabularDigits provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(TransactionsColors.Main)) {
             LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars),
                 contentPadding = PaddingValues(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
             ) {
@@ -107,13 +123,21 @@ fun TransactionsScreen(
                 items(count = rows.itemCount, key = rows.itemKey { it.key }) { index ->
                     when (val row = rows[index]) {
                         is TransactionListRowUi.Day -> DayHeader(row)
-                        is TransactionListRowUi.Item -> TransactionCard(row) { onOpenTransaction(row.position) }
+                        is TransactionListRowUi.Item -> {
+                            val open = state.expanded == row.position
+                            TransactionCard(row, open, if (open) state.card?.takeIf { it.position == row.position } else null, actions) {
+                                onOpenTransaction(row.position)
+                            }
+                        }
                         null -> Unit
                     }
                 }
                 state.errorMessage?.let { message -> item(key = "error") { WebText(message, 11.25f, TransactionsColors.Expense) } }
             }
             HomeBottomNav(modifier = Modifier.align(Alignment.BottomCenter), onAction = onAction, activeIndex = 1, onHome = onHome)
+            state.deleteDialog?.let { TransactionListDeleteDialog(it, cardPalette, onConfirmDelete, onDismissDelete) }
+            state.cancelDialog?.let { LinkedCancelDialogView(it, state.cancelError, cardPalette, onConfirmCancel, onDismissCancel) }
+            state.notice?.let { LinkedNoticeDialog(it, cardPalette, onDismissNotice) }
         }
     }
 }
@@ -318,8 +342,15 @@ private fun kindColor(palette: TransactionsPalette, kind: RecentKind): Color = w
 }
 
 @Composable
-private fun TransactionCard(row: TransactionListRowUi.Item, onClick: () -> Unit) {
+private fun TransactionCard(
+    row: TransactionListRowUi.Item,
+    expanded: Boolean,
+    card: TransactionCardUi?,
+    actions: TransactionCardActions,
+    onClick: () -> Unit,
+) {
     val palette = TransactionsColors
+    val cardPalette = LocalTransactionCardPalette.current
     val shape = RoundedCornerShape(11.25.dp)
     Column(
         modifier = Modifier
@@ -327,15 +358,19 @@ private fun TransactionCard(row: TransactionListRowUi.Item, onClick: () -> Unit)
             .fillMaxWidth()
             .clip(shape)
             .background(palette.CardBg)
-            .border(1.dp, palette.CardBorder, shape)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 10.375.dp, vertical = 8.5.dp),
+            .border(1.dp, if (expanded) cardPalette.ExpandedBorder else palette.CardBorder, shape)
+            // کارت باز `p-3` (۱۱٫۲۵ + ۱ حاشیه)، کارت بسته `p-2.5 py-2`.
+            .then(if (expanded) Modifier.padding(12.25.dp) else Modifier.padding(horizontal = 10.375.dp, vertical = 8.5.dp)),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
+        Row(
+            modifier = Modifier.clickable(onClick = onClick),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.625.dp),
+        ) {
             Box(Modifier.size(20.5.dp).alpha(0.7f), contentAlignment = Alignment.Center) {
-                LucideIcon(Lucide.ChevronDown, 13.dp, palette.Chevron)
+                LucideIcon(if (expanded) Lucide.ChevronUp else Lucide.ChevronDown, 13.dp, palette.Chevron)
             }
-            IconBox(row)
+            IconBox(row, expanded)
             Row(
                 modifier = Modifier.weight(1f),
                 verticalAlignment = Alignment.CenterVertically,
@@ -382,7 +417,9 @@ private fun TransactionCard(row: TransactionListRowUi.Item, onClick: () -> Unit)
                 }
             }
         }
-        if (row.reversalText != null || row.correctedNumber != null || row.checkText != null) {
+        if (expanded) {
+            card?.let { TransactionExpandedDetails(it, actions) }
+        } else if (row.reversalText != null || row.correctedNumber != null || row.checkText != null) {
             // mt-1.5 و border-t یک‌پیکسلی.
             Box(Modifier.padding(top = 5.625.dp).fillMaxWidth().height(1.dp).background(palette.FooterLine))
             Row(
@@ -403,15 +440,16 @@ private fun TransactionCard(row: TransactionListRowUi.Item, onClick: () -> Unit)
 }
 
 @Composable
-private fun IconBox(row: TransactionListRowUi.Item) {
+private fun IconBox(row: TransactionListRowUi.Item, expanded: Boolean = false) {
     val palette = TransactionsColors
+    val cardPalette = LocalTransactionCardPalette.current
     val shape = RoundedCornerShape(7.5.dp)
     Box(
         modifier = Modifier
             .size(26.25.dp)
             .clip(shape)
-            .background(palette.IconBoxBg)
-            .border(1.dp, palette.IconBoxBorder, shape),
+            .background(if (expanded) cardPalette.ExpandedIconBg else palette.IconBoxBg)
+            .border(1.dp, if (expanded) cardPalette.ExpandedIconBorder else palette.IconBoxBorder, shape),
         contentAlignment = Alignment.Center,
     ) {
         when (val icon = row.icon) {
@@ -514,3 +552,4 @@ private fun StyledText(
         ),
     )
 }
+

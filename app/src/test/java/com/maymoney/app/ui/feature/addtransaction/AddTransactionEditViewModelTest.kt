@@ -65,6 +65,9 @@ class AddTransactionEditViewModelTest {
         override suspend fun deleteAt(position: Int, updated: List<Transaction>) {
             deleted += position
         }
+        override suspend fun getWithLegsAt(position: Int) = getAt(position)
+        override suspend fun restoreDeleted(deleted: Transaction, previous: List<Transaction>) = error("undo runs in the host")
+        override suspend fun cancelLinked(plan: com.maymoney.app.domain.model.LinkedCancelPlan) = error("cancel is a list action")
     }
 
     private object NoLogos : BankLogoRepository {
@@ -136,6 +139,11 @@ class AddTransactionEditViewModelTest {
         vm.setDescription("نان سنگک")
         vm.submit()
         assertTrue(vm.state.value.saved)
+        // C-1b: پیام `Pe` ویرایش بی «✓» پایانی و بی «برگرداندن».
+        assertEquals("سند شماره #۱۴ با موفقیت ویرایش شد", vm.state.value.toast?.text)
+        assertNull(vm.state.value.toast?.undo)
+        vm.consumeToast()
+        assertNull(vm.state.value.toast)
         val saved = repo.replaced.single()
         assertEquals(0, saved.position)
         // تاریخ دست‌نخورده همان رشتهٔ خام ذخیره‌شده است.
@@ -163,6 +171,10 @@ class AddTransactionEditViewModelTest {
         vm.confirmDelete()
         assertEquals(listOf(0), repo.deleted)
         assertTrue(vm.state.value.deleted)
+        // C-1b: «سند شماره #۱۴ حذف شد» با «برگرداندن» (سند پیش از حذف) و ۶ ثانیه.
+        assertEquals("سند شماره #۱۴ حذف شد", vm.state.value.toast?.text)
+        assertEquals(0, vm.state.value.toast?.undo?.deleted?.position)
+        assertEquals(6000L, vm.state.value.toast?.durationMs)
         assertNull(vm.state.value.deleteConfirm)
     }
 

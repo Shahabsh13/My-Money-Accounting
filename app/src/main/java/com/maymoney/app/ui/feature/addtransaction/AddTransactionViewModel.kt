@@ -9,6 +9,7 @@ import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.AccountPickerView
 import com.maymoney.app.domain.model.AddTransactionResult
+import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 import com.maymoney.app.domain.model.LegacyId
 import com.maymoney.app.domain.model.PickerAccount
 import com.maymoney.app.domain.model.TransactionDraft
@@ -416,18 +417,46 @@ class AddTransactionViewModel(
         if (editing == null || _state.value.busy) return
         _state.update { it.copy(busy = true) }
         viewModelScope.launch {
+            val undo = runCatching { edit.snapshot(editPosition) }.getOrNull()
             val result = runCatching { edit.delete(editPosition) }
             _state.update { s ->
                 result.fold(
                     onSuccess = { r ->
                         when (r) {
-                            is TransactionDeleteResult.Deleted, TransactionDeleteResult.Missing -> s.copy(deleteConfirm = null, deleted = true, busy = false)
+                            // `oe`: `Pe(\`سند شماره #${te(Le)} حذف شد 🗑️\`)` با «برگرداندن» (`__hesabnoUndoTransaction`).
+                            is TransactionDeleteResult.Deleted -> s.copy(
+                                deleteConfirm = null, deleted = true, busy = false,
+                                toast = TransactionToastUi(
+                                    TransactionToastUi.nextId(),
+                                    TransactionToastUi.clean("سند شماره #" + Numbers.toPersianDigits(LinkedDocumentRules.truthyText(r.documentKey).orEmpty()) + " حذف شد 🗑️"),
+                                    undo,
+                                ),
+                            )
+                            TransactionDeleteResult.Missing -> s.copy(deleteConfirm = null, deleted = true, busy = false)
                             is TransactionDeleteResult.Locked -> s.copy(deleteConfirm = null, notice = r.notice, busy = false)
                         }
                     },
                     onFailure = { e -> s.copy(deleteConfirm = null, errors = listOf(e.message ?: e::class.java.simpleName), busy = false) },
                 )
             }
+        }
+    }
+
+    /** میزبان پیام کوتاه را برداشت. */
+    fun consumeToast() {
+        _state.update { it.copy(toast = null) }
+    }
+
+    /**
+     * متن `Pe` پس از ذخیره: سند تازه (`Fe`) «سند شماره #N با موفقیت ثبت شد ✓»؛ ویرایش (`Y`) «سند شماره #N با موفقیت ویرایش شد ✓» یا برای
+     * اصلاحیه «سند اصلاحیه #N برای سند #M با موفقیت ثبت شد ✓» (`te` = ارقام فارسی).
+     */
+    private fun savedText(t: Transaction, edited: Boolean): String {
+        val key = Numbers.toPersianDigits(LinkedDocumentRules.truthyText(LinkedDocumentRules.documentNumber(t)).orEmpty())
+        return when {
+            !edited -> "سند شماره #$key با موفقیت ثبت شد ✓"
+            t.isReversal == true -> "سند اصلاحیه #$key برای سند #" + Numbers.toPersianDigits(LinkedDocumentRules.truthyText(t.reversalOfDocNumber).orEmpty()) + " با موفقیت ثبت شد ✓"
+            else -> "سند شماره #$key با موفقیت ویرایش شد ✓"
         }
     }
 
@@ -454,7 +483,10 @@ class AddTransactionViewModel(
                 result.fold(
                     onSuccess = { r ->
                         when (r) {
-                            is AddTransactionResult.Saved -> s.copy(saved = true, busy = false, errors = emptyList())
+                            is AddTransactionResult.Saved -> s.copy(
+                                saved = true, busy = false, errors = emptyList(),
+                                toast = TransactionToastUi(TransactionToastUi.nextId(), TransactionToastUi.clean(savedText(r.transaction, original != null))),
+                            )
                             is AddTransactionResult.Invalid -> s.copy(errors = r.errors.map { it.message }, fieldErrors = fieldErrorsFor(r.errors), busy = false)
                         }
                     },
