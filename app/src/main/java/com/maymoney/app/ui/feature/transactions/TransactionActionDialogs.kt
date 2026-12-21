@@ -249,6 +249,8 @@ fun LinkedCancelDialogView(
             DialogText(
                 dialog.reference, 11.25f, p.CancelRefText, FontWeight.Normal, 15f,
                 Modifier.fillMaxWidth().panel(p.CancelRefBg, p.CancelRefBorder, 11.25.dp).padding(12.25.dp),
+                // یک سند اصلی: یک سطر با جعبهٔ سطر CSS (مرجع `tx-cancel-dialog`)؛ چند سند اصلی («، #») می‌شکند.
+                maxLines = if ("، #" in dialog.reference) Int.MAX_VALUE else 1,
             )
             error?.let { DialogText(it, 11.25f, p.CancelError, FontWeight.Bold, 15f) }
             Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
