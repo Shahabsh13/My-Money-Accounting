@@ -320,6 +320,14 @@ class AppContainer(context: Context) {
         com.maymoney.app.domain.usecase.budgets.EditBudgetUseCase(budgetWriteRepository, System::currentTimeMillis)
     }
 
+    /** فاز C (C-3): نوشتن سرفصل‌ها (صفحهٔ «سرفصل حساب‌ها» و انتخابگر)؛ فقط پایگاه پیش‌نمایش Native. */
+    val accountWriteRepository: com.maymoney.app.domain.repository.AccountWriteRepository by lazy {
+        com.maymoney.app.data.repository.AccountWriteRepositoryImpl(database.accountWriteDao(), transactionRunner)
+    }
+    val editAccounts: com.maymoney.app.domain.usecase.accounts.EditAccountsUseCase by lazy {
+        com.maymoney.app.domain.usecase.accounts.EditAccountsUseCase(accountWriteRepository, System::currentTimeMillis)
+    }
+
     /** ۵l: صفحهٔ فقط-خواندنی «پیامبانک هوشمند» (فقط دادهٔ `bank_sms`؛ بدون خواندن پیامک گوشی). */
     val bankSmsPageRepository: BankSmsPageRepository by lazy { BankSmsPageRepositoryImpl(database.bankSmsDao(), accountRepository) }
     val getBankSmsPage: GetBankSmsPageUseCase by lazy { GetBankSmsPageUseCase(bankSmsPageRepository) }

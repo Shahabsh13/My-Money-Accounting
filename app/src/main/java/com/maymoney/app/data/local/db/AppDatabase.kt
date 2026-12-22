@@ -3,6 +3,7 @@ package com.maymoney.app.data.local.db
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import com.maymoney.app.data.local.dao.AccountDao
+import com.maymoney.app.data.local.dao.AccountWriteDao
 import com.maymoney.app.data.local.dao.BankSmsDao
 import com.maymoney.app.data.local.dao.BudgetDao
 import com.maymoney.app.data.local.dao.CatalogItemDao
@@ -70,6 +71,9 @@ import com.maymoney.app.data.local.entity.UserProfileEntity
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun accountDao(): AccountDao
+
+    /** فاز C (C-3): نوشتن سرفصل‌ها و نام‌های به‌کاررفته در اسناد (بدون تغییر شِما). */
+    abstract fun accountWriteDao(): AccountWriteDao
     abstract fun transactionDao(): TransactionDao
     abstract fun transactionLegDao(): TransactionLegDao
 
