@@ -86,7 +86,7 @@ object BudgetsTestData {
         val stored = Stored(values)
         val repo = Repo(view)
         val accounts = Accounts()
-        val vm = BudgetsViewModel(GetBudgetPageUseCase(repo, LedgerAccountsSource(accounts), NoRefundLedger), stored) { today }
+        val vm = BudgetsViewModel(GetBudgetPageUseCase(repo, LedgerAccountsSource(accounts), NoRefundLedger), stored, today = { today })
         return Fixture(vm, repo, accounts, stored)
     }
 }
