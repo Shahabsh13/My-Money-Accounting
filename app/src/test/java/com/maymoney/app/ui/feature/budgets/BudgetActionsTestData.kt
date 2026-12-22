@@ -76,7 +76,7 @@ object BudgetActionsTestData {
             GetBudgetPageUseCase(PageRepo(dao), LedgerAccountsSource(accounts), BudgetsTestData.NoRefundLedger),
             stored,
             { BudgetsTestData.today },
-            editBudget = EditBudgetUseCase(BudgetWriteRepositoryImpl(dao, DirectRunner)) { 1_765_000_000_000L },
+            editBudget = EditBudgetUseCase(BudgetWriteRepositoryImpl(dao, DirectRunner, kotlinx.coroutines.Dispatchers.Main)) { 1_765_000_000_000L },
             pickerAccounts = { pickerAccounts },
         )
         return Fixture(vm, dao, stored, accounts)
