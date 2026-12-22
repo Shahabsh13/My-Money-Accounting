@@ -256,31 +256,34 @@ private fun Hero(state: BudgetsUiState, p: BudgetsPalette) {
             WebText(state.limitText, 10f, p.Muted, lineHeight = 15f, modifier = Modifier.align(Alignment.CenterEnd))
         }
         Spacer(Modifier.height(13.125.dp))
-        Row(
-            Modifier.fillMaxWidth().height(37.3.dp).box(p.DailyBg, p.BoxBorder, 15.dp).padding(horizontal = 10.375.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        // `flex items-center justify-between`: در تم روشن (وزن ۵۰۰) با مبلغ روزانهٔ بلند، متن و مبلغ هر دو کوچک می‌شوند و دو سطری
+        // (۳۷٫۳ ⇒ ۵۳٫۸ مثل مرجع `budget-after-model-light`، C-6) ([CssShrinkRow] بی فاصله).
+        CssShrinkRow(
+            Modifier.fillMaxWidth().heightIn(min = 37.3.dp).box(p.DailyBg, p.BoxBorder, 15.dp).padding(horizontal = 10.375.dp, vertical = 10.4.dp),
+            alignment = Alignment.CenterVertically,
+            justifyBetween = true,
         ) {
-            LucideIcon(Lucide.ShieldCheck, 16.dp, p.DailyIcon)
-            Spacer(Modifier.width(7.5.dp))
-            val text = buildAnnotatedString {
-                append("سقف هزینه روزانه برای ")
-                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(state.daysText) }
-                append(" باقیمانده:")
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                LucideIcon(Lucide.ShieldCheck, 16.dp, p.DailyIcon)
+                Spacer(Modifier.width(7.5.dp))
+                val text = buildAnnotatedString {
+                    append("سقف هزینه روزانه برای ")
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(state.daysText) }
+                    append(" باقیمانده:")
+                }
+                Text(
+                    text = text,
+                    modifier = Modifier.webLineBox(11f, 16.5f),
+                    style = TextStyle(
+                        fontFamily = Vazirmatn, fontSize = 11.sp, lineHeight = 16.5.sp, color = p.DailyText, fontWeight = p.DailyWeight,
+                        textDirection = TextDirection.Rtl,
+                        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+                        textMotion = WebMetrics.Motion,
+                        fontFeatureSettings = "tnum",
+                    ),
+                )
             }
-            Text(
-                text = text,
-                modifier = Modifier.webLineBox(11f, 16.5f),
-                style = TextStyle(
-                    fontFamily = Vazirmatn, fontSize = 11.sp, lineHeight = 16.5.sp, color = p.DailyText,
-                    textDirection = TextDirection.Rtl,
-                    lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-                    textMotion = WebMetrics.Motion,
-                    fontFeatureSettings = "tnum",
-                ),
-                maxLines = 1,
-            )
-            Spacer(Modifier.weight(1f))
-            WebText(state.dailyText, 11f, p.DailyValue, FontWeight.Bold, lineHeight = 16.5f)
+            CardText(state.dailyText, 11f, 16.5f, p.DailyValue, FontWeight.Bold)
         }
     }
 }
@@ -299,28 +302,22 @@ private fun CardView(ui: BudgetCardUi, p: BudgetsPalette, onUnwired: (BudgetUnwi
     val c = ui.card
     val level = p.level(c.level)
     Column(Modifier.fillMaxWidth().box(p.BoxBg, p.BoxBorder, 15.dp).padding(16.dp)) {
-        // فاز C (C-6): عنوان بلند (مثلاً «خوراک و سوپرمارکت (نیازهای ضروری)» مدل ۵۰-۳۰-۲۰) مثل WebView به سطر دوم می‌رود؛ عنوان
-        // کوتاه همان یک سطر ۱۹٫۳ / ۳۶٫۱ فاز A است.
-        Row(Modifier.fillMaxWidth().heightIn(min = 36.1.dp)) {
-            Column(Modifier.weight(1f)) {
-                Row(Modifier.heightIn(min = 19.3.dp), verticalAlignment = Alignment.CenterVertically) {
-                    CardTitle(c.title, p.Title, Modifier.weight(1f, fill = false))
-                    Spacer(Modifier.width(7.5.dp))
-                    Chip(ltrNumber(ui.percentText), level, 19.3.dp, 9f, 13.5f, 7.5.dp)
-                    if (c.rollover) {
-                        Spacer(Modifier.width(7.5.dp))
-                        Box(
-                            Modifier.height(19.3.dp).box(p.RollBg, p.RollBorder, 999.dp).padding(horizontal = 6.625.dp),
-                            contentAlignment = Alignment.Center,
-                        ) { WebText("چرخشی 🔄", 9f, p.RollText, lineHeight = 13.5f) }
-                    }
+        // فاز C (C-6): سربرگ کارت مثل `flex items-start justify-between gap-2` WebView: با عنوان بلند (مثلاً «خوراک و سوپرمارکت
+        // (نیازهای ضروری)» مدل ۵۰-۳۰-۲۰) ستون عنوان و ستون سقف/مانده به نسبت پهنای max-content خود کوچک می‌شوند و عنوان، نشان‌ها
+        // و مبلغ‌ها می‌شکنند ([CssShrinkRow])؛ عنوان کوتاه همان یک سطر ۱۹٫۳ / ۳۶٫۱ فاز A است.
+        CssShrinkRow(Modifier.fillMaxWidth().heightIn(min = 36.1.dp), gap = 7.5.dp, alignment = Alignment.Top, justifyBetween = true) {
+            Column(Modifier.fillMaxWidth()) {
+                CssShrinkRow(Modifier.heightIn(min = 19.3.dp), gap = 7.5.dp, alignment = Alignment.CenterVertically) {
+                    CardText(c.title, 11.25f, 15f, p.Title, FontWeight.Black)
+                    WrapChip(ltrNumber(ui.percentText), level.chipBg, level.chipBorder, level.chipText, FontWeight.Bold, 7.5.dp)
+                    if (c.rollover) WrapChip("چرخشی 🔄", p.RollBg, p.RollBorder, p.RollText, FontWeight.Normal, 5.625.dp)
                 }
                 Spacer(Modifier.height(1.875.dp))
-                WebText("سرفصل: " + c.categoryLabel, 10f, p.Muted, lineHeight = 15f)
+                CardText("سرفصل: " + c.categoryLabel, 10f, 15f, p.Muted, FontWeight.Normal)
             }
-            Spacer(Modifier.width(7.5.dp))
-            Column(horizontalAlignment = Alignment.End) {
-                WebText("سقف: " + ui.limitText, 11.25f, p.LimitText, FontWeight.Bold, lineHeight = 15f)
+            // `text-left`: در RTL سطرها به چپ می‌چسبند.
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
+                CardText("سقف: " + ui.limitText, 11.25f, 15f, p.LimitText, FontWeight.Bold, align = TextAlign.Left)
                 Spacer(Modifier.height(1.875.dp))
                 Text(
                     text = buildAnnotatedString {
@@ -328,14 +325,7 @@ private fun CardView(ui: BudgetCardUi, p: BudgetsPalette, onUnwired: (BudgetUnwi
                         withStyle(SpanStyle(color = level.text, fontWeight = FontWeight.Bold)) { append(ui.remainingText) }
                     },
                     modifier = Modifier.webLineBox(10f, 15f),
-                    style = TextStyle(
-                        fontFamily = Vazirmatn, fontSize = 10.sp, lineHeight = 15.sp, color = p.Muted,
-                        textDirection = TextDirection.Rtl, textAlign = TextAlign.Start,
-                        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-                        textMotion = WebMetrics.Motion,
-                        fontFeatureSettings = "tnum",
-                    ),
-                    maxLines = 1,
+                    style = cardTextStyle(10f, 15f, p.Muted, FontWeight.Normal, TextAlign.Left),
                 )
             }
         }
@@ -373,21 +363,29 @@ private fun CardView(ui: BudgetCardUi, p: BudgetsPalette, onUnwired: (BudgetUnwi
     }
 }
 
-/** عنوان کارت (`h4 text-xs font-black`): یک سطر ۱۱٫۲۵/۱۵ مثل [WebText]؛ عنوان بلند تا دو سطر. */
+private fun cardTextStyle(size: Float, lineHeight: Float, color: Color, weight: FontWeight, align: TextAlign) = TextStyle(
+    fontFamily = Vazirmatn, fontWeight = weight, fontSize = size.sp, lineHeight = lineHeight.sp, color = color, textAlign = align,
+    textDirection = TextDirection.Rtl,
+    lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    textMotion = WebMetrics.Motion,
+    fontFeatureSettings = "tnum",
+)
+
+/** متن سربرگ کارت که مثل WebView در پهنای کم می‌شکند (هر سطر جعبهٔ [lineHeight] با `webLineBox`). */
 @Composable
-private fun CardTitle(text: String, color: Color, modifier: Modifier) {
-    Text(
-        text = text,
-        modifier = modifier.webLineBox(11.25f, 15f),
-        maxLines = 2,
-        style = TextStyle(
-            fontFamily = Vazirmatn, fontWeight = FontWeight.Black, fontSize = 11.25.sp, lineHeight = 15.sp, color = color,
-            textDirection = TextDirection.Rtl,
-            lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-            textMotion = WebMetrics.Motion,
-            fontFeatureSettings = "tnum",
-        ),
-    )
+private fun CardText(text: String, size: Float, lineHeight: Float, color: Color, weight: FontWeight, align: TextAlign = TextAlign.Start) {
+    Text(text = text, modifier = Modifier.webLineBox(size, lineHeight), style = cardTextStyle(size, lineHeight, color, weight, align))
+}
+
+/** نشان گرد `px-* py-0.5 rounded-full text-[9px] border` که در پهنای کم دو سطر می‌شود (۱۹٫۳ ⇒ ۳۲٫۸ مثل مرجع). */
+@Composable
+private fun WrapChip(text: String, bg: Color, border: Color, color: Color, weight: FontWeight, hPad: Dp) {
+    Box(
+        Modifier.heightIn(min = 19.3.dp).box(bg, border, 999.dp).padding(horizontal = hPad + 1.dp, vertical = 2.875.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text = text, modifier = Modifier.webLineBox(9f, 13.5f), style = cardTextStyle(9f, 13.5f, color, weight, TextAlign.Center))
+    }
 }
 
 @Composable

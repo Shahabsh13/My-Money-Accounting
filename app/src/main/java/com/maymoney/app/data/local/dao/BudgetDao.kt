@@ -37,8 +37,4 @@ interface BudgetDao {
 
     @Query("DELETE FROM budgets WHERE position = :position")
     suspend fun deleteAt(position: Int)
-
-    /** جمع مبلغ اسناد درآمد برای مدل ۵۰-۳۰-۲۰ (`a.filter(type === "income")`)؛ مبلغ غیرعددی (`NULL`) صفر. */
-    @Query("SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE type = 'income'")
-    suspend fun incomeTotal(): Long
 }

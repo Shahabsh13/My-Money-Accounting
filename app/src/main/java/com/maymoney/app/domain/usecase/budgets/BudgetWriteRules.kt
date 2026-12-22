@@ -120,7 +120,8 @@ object BudgetWriteRules {
     )
 
     /**
-     * چهار بودجهٔ مدل ۵۰-۳۰-۲۰ (`Ee`) برای ماه [month] سال [year]: `F` = [incomeTotal] (اگر مثبت، وگرنه ۳۵۰ میلیون)،
+     * چهار بودجهٔ مدل ۵۰-۳۰-۲۰ (`Ee`) برای ماه [month] سال [year]: `F` = [incomeTotal] (اگر مثبت، وگرنه ۳۵۰ میلیون)؛ Native درآمد
+     * ماه جاری را می‌دهد ([BudgetPageRules.monthIncome]، B58)، fixture تفاضلی جمع همهٔ زمان‌ها را مثل WebView،
      * `H = round(F × .5)`، `ke = round(F × .3)`؛ [ids] چهار شناسهٔ `__hesabnoNextId() + i`.
      */
     fun model(incomeTotal: Long, year: String, month: String, today: String, ids: List<Long>): List<BudgetEntry> {

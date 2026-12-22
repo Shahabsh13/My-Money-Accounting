@@ -41,7 +41,19 @@ object BudgetActionsTestData {
                 .filter { (it.date ?: "") >= monthPrefix && (it.date ?: "") <= monthPrefix + "\uFFFF" }
     }
 
-    /** جمع `amount` اسناد درآمد fixture (`a.filter(type === "income")`). */
+    /**
+     * B58: درآمد آذر ۱۴۰۵ (ماه امروز fixture) با تفکیک‌گر صفحه، جدا از قاعدهٔ تولید: `Cs(t).income` مثبت هر سند ماه.
+     */
+    val monthIncome: Long by lazy {
+        val accounts = BudgetsTestData.fixture["accounts"]!!.jsonArray.mapIndexed { i, o -> AccountJsonMapper.fromJson(o.jsonObject, i) }
+        val splitter = com.maymoney.app.domain.usecase.ledger.TransactionSplitter(accounts)
+        BudgetsTestData.fixture["transactions"]!!.jsonArray
+            .mapIndexed { i, o -> LedgerDocumentMapper.fromTransaction(TransactionJsonMapper.fromJson(o.jsonObject, i)) }
+            .filter { (it.date ?: "").startsWith("1405/09") }
+            .sumOf { maxOf(0L, splitter.split(it, false) { null }.income) }
+    }
+
+    /** جمع `amount` اسناد درآمد fixture همهٔ زمان‌ها (`a.filter(type === "income")`، پایهٔ WebView). */
     val incomeTotal: Long by lazy {
         BudgetsTestData.fixture["transactions"]!!.jsonArray.map { it.jsonObject }
             .filter { it["type"]?.jsonPrimitive?.content == "income" }
@@ -70,7 +82,7 @@ object BudgetActionsTestData {
         val stored = BudgetsTestData.Stored(values)
         val budgets = BudgetsTestData.fixture[view]!!.jsonObject["budgets"]!!.jsonArray
             .mapIndexed { i, o -> BudgetJsonMapper.fromJson(o.jsonObject, i).toEntity().copy(rowId = i + 1L) }
-        val dao = BudgetWriteRulesTest.FakeBudgetDao(budgets, income = incomeTotal)
+        val dao = BudgetWriteRulesTest.FakeBudgetDao(budgets)
         val accounts = BudgetsTestData.Accounts()
         val vm = BudgetsViewModel(
             GetBudgetPageUseCase(PageRepo(dao), LedgerAccountsSource(accounts), BudgetsTestData.NoRefundLedger),

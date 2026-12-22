@@ -89,6 +89,8 @@ fun AccountPickerSheet(
     /** فاز C (C-6): ردیف گزینهٔ ویژه (`specialOption` در `Mr`) زیر سربرگ با ارتفاع CSS [specialHeight] (dp). */
     special: (@Composable () -> Unit)? = null,
     specialHeight: Float = 0f,
+    /** فاز C (C-6): دکمه‌های «افزودن سرفصل/زیرمجموعه/حساب جدید …» (`g` در `Mr`: فقط با `onSaveAccount`)؛ انتخابگر بودجه بی آن‌هاست. */
+    showAddButtons: Boolean = true,
 ) {
     val density = LocalDensity.current
     // A-2: برگه خودش RTL و fontScale ۱ را می‌دهد (مثل `JalaliDatePickerSheet`)؛ پیش‌تر فقط فرم میزبان RTL بود و آزمون تصویری
@@ -98,7 +100,7 @@ fun AccountPickerSheet(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalWebTextMetrics provides true,
-    ) { PickerContent(state, onTab, onSearch, onToggle, onChoose, onDismiss, subtitle, special, specialHeight) }
+    ) { PickerContent(state, onTab, onSearch, onToggle, onChoose, onDismiss, subtitle, special, specialHeight, showAddButtons) }
 }
 
 @Composable
@@ -112,6 +114,7 @@ private fun PickerContent(
     subtitle: String? = null,
     special: (@Composable () -> Unit)? = null,
     specialHeight: Float = 0f,
+    showAddButtons: Boolean = true,
 ) {
     Column(
         Modifier
@@ -144,7 +147,7 @@ private fun PickerContent(
                 PinnedSection(state, onChoose)
                 Spacer(Modifier.height(9.375.dp))
             }
-            if (state.hierarchical) HierarchicalList(state, onToggle, onChoose) else FlatList(state, onChoose)
+            if (state.hierarchical) HierarchicalList(state, onToggle, onChoose, showAddButtons) else FlatList(state, onChoose, showAddButtons)
         }
     }
 }
@@ -352,21 +355,21 @@ private fun PinnedSection(state: AccountPickerUiState, onChoose: (Int) -> Unit) 
 }
 
 @Composable
-private fun HierarchicalList(state: AccountPickerUiState, onToggle: (Int) -> Unit, onChoose: (Int) -> Unit) {
+private fun HierarchicalList(state: AccountPickerUiState, onToggle: (Int) -> Unit, onChoose: (Int) -> Unit, showAddButtons: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(7.5.dp)) {
-        state.parents.forEach { parent -> ParentCard(parent, onToggle, onChoose) }
+        state.parents.forEach { parent -> ParentCard(parent, onToggle, onChoose, showAddButtons) }
         if (state.parents.isEmpty()) EmptyText("سرفصلی در این گروه یافت نشد.")
         // افزودن سرفصل هنوز بومی نیست (فقط ظاهر، مثل `onSaveAccount` WebView).
-        AddButton("افزودن سرفصل جدید به «${state.groupLabel}» +")
+        if (showAddButtons) AddButton("افزودن سرفصل جدید به «${state.groupLabel}» +")
     }
 }
 
 @Composable
-private fun FlatList(state: AccountPickerUiState, onChoose: (Int) -> Unit) {
+private fun FlatList(state: AccountPickerUiState, onChoose: (Int) -> Unit, showAddButtons: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(7.5.dp)) {
         state.flat.forEach { item -> FlatRow(item, onChoose) }
         if (state.flat.isEmpty()) EmptyText("حسابی در این سرفصل یافت نشد.")
-        AddButton("افزودن حساب جدید به «${state.groupLabel}» +")
+        if (showAddButtons) AddButton("افزودن حساب جدید به «${state.groupLabel}» +")
     }
 }
 
@@ -451,7 +454,7 @@ private fun FlatRow(item: PickerItemUi, onChoose: (Int) -> Unit) {
 }
 
 @Composable
-private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose: (Int) -> Unit) {
+private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose: (Int) -> Unit, showAddButtons: Boolean) {
     val shape = RoundedCornerShape(15.dp)
     val item = parent.item
     Column(Modifier.fillMaxWidth().clip(shape).background(AccountPickerColors.Card).border(1.dp, AccountPickerColors.CardBorder, shape)) {
@@ -506,7 +509,7 @@ private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose
                             WebText("زیرمجموعه‌ای مطابق جستجو در این دسته یافت نشد.", 11f, AccountPickerColors.FaintText, lineHeight = 16.5f)
                         }
                     }
-                    AddChildButton(item.name)
+                    if (showAddButtons) AddChildButton(item.name)
                 }
             }
         }

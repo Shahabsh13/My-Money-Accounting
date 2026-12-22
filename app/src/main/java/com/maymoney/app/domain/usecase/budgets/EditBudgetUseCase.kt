@@ -50,10 +50,10 @@ class EditBudgetUseCase(
 
     /**
      * «تولید و اعمال خودکار» (`he`): بودجه‌های ماه [month] سال [year] برداشته (B55) و چهار بودجهٔ مدل به انتها افزوده می‌شوند.
-     * شناسه‌ها مثل WebView `__hesabnoNextId() + 1 … + 4` (هر کدام با فراخوانی جدا).
+     * شناسه‌ها مثل WebView `__hesabnoNextId() + 1 … + 4` (هر کدام با فراخوانی جدا). [income] درآمد پایهٔ مدل: Native درآمد ماه
+     * جاری صفحه ([BudgetPageRules.monthIncome]، B58 تصمیم مالک 2026-12-22)؛ ≤ ۰ ⇒ ۳۵۰ میلیون.
      */
-    suspend fun applyModel(year: String, month: String, today: String): List<BudgetEntry> {
-        val income = repository.incomeTotal()
+    suspend fun applyModel(year: String, month: String, today: String, income: Long): List<BudgetEntry> {
         val ids = (1..4).map { nextId() + it }
         val entries = BudgetWriteRules.model(income, year, month, today, ids)
         repository.replaceMonth(BudgetWriteRules.modelRemovals(repository.entries(), year, month), entries)

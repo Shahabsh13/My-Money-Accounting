@@ -45,7 +45,7 @@ class BudgetWriteRulesTest {
     }
 
     /** DAO درون‌حافظه با همان معنای کوئری‌های [BudgetDao]. */
-    class FakeBudgetDao(initial: List<BudgetEntity>, private val income: Long = 0L) : BudgetDao {
+    class FakeBudgetDao(initial: List<BudgetEntity>) : BudgetDao {
         val rows: MutableList<BudgetEntity> = initial.toMutableList()
         private var nextRow = 10_000L
         override suspend fun insertAll(items: List<BudgetEntity>) { items.forEach { insert(it) } }
@@ -62,7 +62,6 @@ class BudgetWriteRulesTest {
             rows.replaceAll { if (it.position >= from) it.copy(position = it.position + delta) else it }
         }
         override suspend fun deleteAt(position: Int) { rows.removeAll { it.position == position } }
-        override suspend fun incomeTotal(): Long = income
     }
 
     private object DirectRunner : TransactionRunner {
@@ -170,11 +169,11 @@ class BudgetWriteRulesTest {
         assertEquals(listOf(0, 1, 2), dao.getAll().map { it.position })
         assertFalse(useCase.delete(9))
 
-        // مدل: درآمد از مخزن، چهار شناسهٔ `nextId() + i`.
+        // مدل: درآمد داده‌شده (همان جمع fixture `income-sum`)، چهار شناسهٔ `nextId() + i`.
         val model = fixture["models"]!!.jsonArray.first { it.jsonObject["name"]!!.jsonPrimitive.content == "income-sum" }.jsonObject
-        dao = FakeBudgetDao(entities(budgets), income = 150_000_001L)
+        dao = FakeBudgetDao(entities(budgets))
         useCase = EditBudgetUseCase(BudgetWriteRepositoryImpl(dao, DirectRunner)) { 5000L }
-        useCase.applyModel("1405", "09", today)
+        useCase.applyModel("1405", "09", today, 150_000_001L)
         assertEquals(model["result"]!!.jsonArray.map { it.jsonObject }, json(dao))
         assertEquals((0..5).toList(), dao.getAll().map { it.position })
     }

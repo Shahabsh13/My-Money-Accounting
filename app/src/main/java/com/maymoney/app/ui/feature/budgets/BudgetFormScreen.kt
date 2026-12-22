@@ -107,6 +107,7 @@ internal fun BudgetOverlays(state: BudgetsUiState, actions: BudgetActions) {
             subtitle = BudgetFormUiState.PICKER_SUBTITLE,
             special = { SpecialOption(state.specialSelected, p, actions.onPickerSpecial) },
             specialHeight = 63.9f,
+            showAddButtons = false,
         )
     }
     state.keypad?.let { keypad ->
@@ -299,6 +300,9 @@ private fun TextInput(
 
 private val FormSky = Color(0xFF00A6F4)
 
+/** حاشیهٔ CSS بیرون padding است ولی `border` Compose درون جعبه کشیده می‌شود ⇒ padding جعبه‌های دوره/آستانه/Rollover + ۱ (هر جعبه مثل مرجع ۲dp بلندتر). */
+private val CssBorder = 1.dp
+
 /** «سرفصل تحت پوشش بودجه» (`Oo` با `accentColor: "sky"`). */
 @Composable
 private fun CategoryField(form: BudgetFormUiState, p: BudgetFormPalette, onClick: () -> Unit) {
@@ -348,7 +352,7 @@ private fun LimitField(form: BudgetFormUiState, p: BudgetFormPalette, onClick: (
 
 @Composable
 private fun PeriodBox(form: BudgetFormUiState, p: BudgetFormPalette, actions: BudgetActions) {
-    Column(Modifier.fillMaxWidth().field(p.BoxBg, p.BoxBorder, 15.dp).padding(13.125.dp)) {
+    Column(Modifier.fillMaxWidth().field(p.BoxBg, p.BoxBorder, 15.dp).padding(CssBorder + 13.125.dp)) {
         Row(Modifier.height(15.dp), verticalAlignment = Alignment.CenterVertically) {
             LucideIcon(Lucide.Calendar, 14.dp, p.PeriodHeader)
             Spacer(Modifier.width(5.625.dp))
@@ -417,7 +421,7 @@ private fun Select(label: String, options: List<Pair<String, String>>, p: Budget
 
 @Composable
 private fun ThresholdBox(form: BudgetFormUiState, p: BudgetFormPalette, onThreshold: (Long) -> Unit) {
-    Column(Modifier.fillMaxWidth().field(p.BoxBg, p.BoxBorder, 15.dp).padding(13.125.dp)) {
+    Column(Modifier.fillMaxWidth().field(p.BoxBg, p.BoxBorder, 15.dp).padding(CssBorder + 13.125.dp)) {
         Row(Modifier.fillMaxWidth().height(15.dp), verticalAlignment = Alignment.CenterVertically) {
             LucideIcon(Lucide.TriangleAlert, 14.dp, p.AmberIcon)
             Spacer(Modifier.width(5.625.dp))
@@ -480,7 +484,7 @@ private fun RangeSlider(value: Long, onChange: (Long) -> Unit) {
 @Composable
 private fun RolloverBox(form: BudgetFormUiState, p: BudgetFormPalette, onRollover: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().field(p.BoxBg, p.BoxBorder, 15.dp).padding(11.25.dp),
+        Modifier.fillMaxWidth().field(p.BoxBg, p.BoxBorder, 15.dp).padding(CssBorder + 11.25.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {

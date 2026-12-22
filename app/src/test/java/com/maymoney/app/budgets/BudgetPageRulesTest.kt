@@ -241,6 +241,12 @@ class BudgetPageRulesTest {
                 assertEquals(0L, n.percent)
                 assertEquals(500_000L, n.remaining)
                 assertEquals(BudgetStatusLevel.SAFE, n.level)
+            } else if (w.title == "سقف کل هزینه‌های ماهانه") {
+                // B59 (تصمیم مالک 2026-12-22، تفاوت عمدی): ۷۲٪ زیر آستانهٔ ذخیره‌شدهٔ ۸۰ ⇒ سبز؛ WebView با مرز ثابت ۷۰ کهربایی.
+                assertEquals(72L, w.percent)
+                assertEquals(BudgetStatusLevel.MANAGE, w.level)
+                assertEquals(BudgetStatusLevel.SAFE, n.level)
+                assertEquals(w.copy(level = n.level), n)
             } else {
                 assertEquals(w, n)
             }

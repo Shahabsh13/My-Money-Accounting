@@ -364,12 +364,13 @@ class BudgetsViewModel(
 
     fun closeModel() = _state.update { it.copy(modelOpen = false) }
 
-    /** «تولید و اعمال خودکار» (`he`). */
+    /** «تولید و اعمال خودکار» (`he`)؛ درآمد پایه = درآمد ماه جاری صفحه (B58، تصمیم مالک 2026-12-22). */
     fun applyModel() {
         val edit = editBudget ?: return
         val p = period()
+        val income = source?.let { BudgetPageRules.monthIncome(it) } ?: 0L
         viewModelScope.launch {
-            edit.applyModel(p.year, p.month, today())
+            edit.applyModel(p.year, p.month, today(), income)
             _state.update { it.copy(modelOpen = false) }
             toast("بودجه‌بندی هوشمند بر اساس مدل ۵۰-۳۰-۲۰ با موفقیت اعمال شد ✨")
             refresh()

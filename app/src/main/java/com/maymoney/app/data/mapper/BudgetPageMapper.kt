@@ -30,6 +30,7 @@ object BudgetPageMapper {
             periodMonth = text("periodMonth") ?: budget.periodMonth?.toString(),
             limitAmount = budget.limitAmount,
             rollover = budget.rollover == true,
+            alertThresholdPercent = budget.alertThresholdPercent,
         )
     }
 }

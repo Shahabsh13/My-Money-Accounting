@@ -1,6 +1,7 @@
 package com.maymoney.app.ui.feature.budgets
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import com.maymoney.app.domain.model.BudgetStatusLevel
 
 /**
@@ -56,6 +57,8 @@ class BudgetsPalette(
     val EmptyButtonBg: Color,
     val EmptyButtonBorder: Color?,
     private val levels: Map<BudgetStatusLevel, LevelColors>,
+    /** وزن متن «سقف هزینه روزانه برای …» (روشن ۵۰۰ در dump مرجع؛ پهنای آن شکستن سطر را تعیین می‌کند، C-6). */
+    val DailyWeight: FontWeight = FontWeight.Normal,
 ) {
     /** رنگ‌های یک سطح: نشان (زمینه/حاشیه/متن)، نوار و متن «مانده». */
     class LevelColors(val chipBg: Color, val chipBorder: Color, val chipText: Color, val bar: Color, val text: Color)
@@ -115,6 +118,7 @@ class BudgetsPalette(
                 BudgetStatusLevel.NEAR_LIMIT to LevelColors(Color(0xFFF7E8E9), Color(0xFFE2B4BA), Color(0xFF813041), Color(0xFFC75C6C), Color(0xFF911B32)),
                 BudgetStatusLevel.OVER to LevelColors(Color(0x33FB2C36), Color(0x66FB2C36), Color(0xFF57414E), Color(0xFFFB2C36), Color(0xFF6F3642)),
             ),
+            DailyWeight = FontWeight.Medium,
         )
 
         /** قاعدهٔ تم همهٔ صفحه‌ها: فقط `"light"` روشن است. */

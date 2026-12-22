@@ -166,7 +166,10 @@ class BudgetActionsViewModelTest {
             listOf("درمان سالانه", "ماه قبل", "سقف کل هزینه‌های ماهانه", "خوراک و سوپرمارکت (نیازهای ضروری)", "رستوران و کافه (خواسته‌ها و تفریح)", "خودرو و بنزین"),
             f.titles(),
         )
-        val income = BudgetActionsTestData.incomeTotal
+        // B58 (تصمیم مالک 2026-12-22، تفاوت عمدی با WebView): پایهٔ مدل درآمد ماه جاری است، نه جمع درآمد همهٔ زمان‌ها.
+        val income = BudgetActionsTestData.monthIncome
+        assertTrue(income > 0L)
+        assertTrue(income < BudgetActionsTestData.incomeTotal)
         val h = Math.round(income * 0.5)
         val ke = Math.round(income * 0.3)
         assertEquals(h + ke, runBlocking { f.dao.getAll()[2].toDomain().limitAmount })

@@ -21,7 +21,4 @@ interface BudgetWriteRepository {
 
     /** مدل ۵۰-۳۰-۲۰: حذف قلم‌های [removePositions] و افزودن [append] به انتهای آرایه (`[...kept, ...Ee]`). */
     suspend fun replaceMonth(removePositions: List<Int>, append: List<BudgetEntry>)
-
-    /** جمع `amount` همهٔ اسناد درآمد (`a.filter(type === "income")`)؛ مبلغ غیرعددی صفر (قاعدهٔ مالک). */
-    suspend fun incomeTotal(): Long
 }

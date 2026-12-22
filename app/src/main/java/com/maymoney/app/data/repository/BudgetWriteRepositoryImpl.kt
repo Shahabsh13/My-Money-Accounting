@@ -66,6 +66,4 @@ class BudgetWriteRepositoryImpl(
             append.forEachIndexed { i, entry -> dao.insert(BudgetEntryMapper.budget(entry, start + i).toEntity()) }
         }
     }
-
-    override suspend fun incomeTotal(): Long = withContext(ioDispatcher) { dao.incomeTotal() }
 }

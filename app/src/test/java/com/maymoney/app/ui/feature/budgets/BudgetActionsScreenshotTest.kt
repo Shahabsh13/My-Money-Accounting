@@ -19,6 +19,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -98,9 +99,12 @@ class BudgetActionsScreenshotTest {
             show(f.vm.state.value)
             assertTrue(f.vm.state.value.form!!.titleInvalid && f.vm.state.value.form!!.limitInvalid)
             capture("budget-form-invalid-$suffix.png")
+            // مرجع `budget-form-suggestion`: فرم تازه (بی «ثبت» پیشین) و لمس «رستوران و فست‌فود».
+            f.vm.closeForm()
+            f.vm.openAdd()
             f.vm.suggestion(2)
-            f.vm.submit()
             show(f.vm.state.value)
+            assertFalse(f.vm.state.value.form!!.titleInvalid || f.vm.state.value.form!!.limitInvalid)
             capture("budget-form-suggestion-$suffix.png")
         }
     }
@@ -116,6 +120,8 @@ class BudgetActionsScreenshotTest {
             compose.onNodeWithText("انتخاب سرفصل هزینه برای بودجه‌بندی").assertExists()
             compose.onNodeWithText("سرفصل مورد نظر جهت تعیین سقف مصرف ماهانه را انتخاب کنید").assertExists()
             compose.onNodeWithText("بودجه‌بندی کلی بر روی مجموع تمامی مصارف و هزینه‌ها").assertExists()
+            // `Mr` بودجه بی `onSaveAccount` ⇒ بی دکمه‌های «افزودن … جدید» (`g`).
+            assertEquals(0, compose.onAllNodesWithText("افزودن سرفصل جدید به «هزینه‌ها» +").fetchSemanticsNodes().size)
             capture("budget-form-picker-$suffix.png")
             compose.onNodeWithText("بودجه‌بندی کلی بر روی مجموع تمامی مصارف و هزینه‌ها").performSemanticsAction(SemanticsActions.OnClick)
             assertEquals(listOf("special"), events)

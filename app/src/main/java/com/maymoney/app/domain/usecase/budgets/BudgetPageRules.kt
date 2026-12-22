@@ -162,6 +162,38 @@ object BudgetPageRules {
         return sum
     }
 
+    /**
+     * B59 (تصمیم مالک 2026-12-22، فقط Native): رنگ کارت با «آستانه هشدار مصرف» ذخیره‌شدهٔ همان بودجه ([threshold]). زیر آستانه
+     * سبز؛ از آستانه رنگ هشدار اول (کهربایی)؛ مرز ۹۰٪ («نزدیک به سقف») فقط وقتی آستانه زیر ۹۰ است؛ بالای ۱۰۰٪ قرمز مثل قبل. WebView
+     * آستانه را ذخیره می‌کند ولی `ae` همیشه ۷۰/۹۰/۱۰۰ است. آستانهٔ ناموجود یا بیرون ۱…۱۰۰ ⇒ همان [level] WebView.
+     */
+    fun level(percent: Long, threshold: Long?): BudgetStatusLevel {
+        val t = threshold?.takeIf { it in 1L..100L } ?: return level(percent)
+        return when {
+            percent < t -> BudgetStatusLevel.SAFE
+            percent > 100 -> BudgetStatusLevel.OVER
+            t < 90 && percent > 90 -> BudgetStatusLevel.NEAR_LIMIT
+            else -> BudgetStatusLevel.MANAGE
+        }
+    }
+
+    /**
+     * B58 (تصمیم مالک 2026-12-22، فقط Native): درآمد ماه جاری برای مدل ۵۰-۳۰-۲۰ = جمع `Cs(t).income` مثبت اسناد ماه صفحه با همان
+     * تفکیک‌گر صفحه (چک برگشتی/لغوشدهٔ خنثی‌شده هیچ، رسید برگشت وجه با دستهٔ سند اصلی، مبلغ ناموجود صفر). WebView جمع `amount` همهٔ
+     * اسناد `type === "income"` همهٔ زمان‌ها را می‌گیرد. ≤ ۰ ⇒ پیش‌فرض ۳۵۰ میلیون ([BudgetWriteRules.model]).
+     */
+    fun monthIncome(source: BudgetPageSource): Long {
+        val period = period(source.today)
+        val splitter = TransactionSplitter(source.accounts)
+        var sum = 0L
+        for (t in source.documents) {
+            if (!ReportCalendar.dateKey(t.date).startsWith(period.prefix)) continue
+            val income = splitter.split(t, false) { source.refundCategories[it] }.income
+            if (income > 0L) sum += income
+        }
+        return sum
+    }
+
     /** `ae(p)`. */
     fun level(percent: Long): BudgetStatusLevel = when {
         percent <= 70 -> BudgetStatusLevel.SAFE
@@ -229,7 +261,7 @@ object BudgetPageRules {
                 spent = cardSpent,
                 remaining = maxOf(0L, cardLimit - cardSpent),
                 percent = cardPercent,
-                level = level(cardPercent),
+                level = if (ownerDecisions) level(cardPercent, b.alertThresholdPercent) else level(cardPercent),
                 position = b.position,
             )
         }
