@@ -114,7 +114,7 @@ class TransactionFilterScreenshotTest {
         compose.onNodeWithText("همه پروژه‌ها").assertExists()
         compose.onNodeWithText("دسته‌بندی :").assertExists()
         both("tx-filter-advanced-end", base.copy(filterPanel = TransactionFilterPanelUi(advanced = true))) {
-            compose.onNode(hasScrollAction() and hasAnyDescendant(hasText("دسته‌بندی :")))
+            compose.onNode(hasScrollAction() and hasAnyDescendant(hasText("دسته‌بندی :")), useUnmergedTree = true)
                 .performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 10_000f) }
         }
         compose.onNodeWithText("فقط دارای پیوست").assertExists()
