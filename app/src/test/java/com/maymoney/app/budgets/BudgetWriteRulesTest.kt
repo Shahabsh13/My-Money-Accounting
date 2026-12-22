@@ -72,7 +72,7 @@ class BudgetWriteRulesTest {
     private fun entities(list: JsonArray): List<BudgetEntity> =
         list.mapIndexed { i, o -> BudgetJsonMapper.fromJson(o.jsonObject, i).toEntity().copy(rowId = i + 1L) }
 
-    private fun json(dao: FakeBudgetDao): List<JsonObject> = dao.getAll().map { BudgetJsonMapper.toJson(it.toDomain()) }
+    private fun json(dao: FakeBudgetDao): List<JsonObject> = runBlocking { dao.getAll() }.map { BudgetJsonMapper.toJson(it.toDomain()) }
 
     private fun json(entry: BudgetEntry): JsonObject = BudgetJsonMapper.toJson(BudgetEntryMapper.budget(entry, 0))
 
