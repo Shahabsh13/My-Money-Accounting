@@ -55,7 +55,7 @@ its record shape, never the key itself).
 | C-3 | Accounts page + account picker: add/edit/activate/deactivate/delete account, detail accounts, pin/unpin (15 max). | planned |
 | C-4 | Cheques (status flows incl. bounce/settle/resolution) + check method in the form + payambank (register from SMS, toggles, delete, inbox ops; owner rule 10). | planned |
 | C-5 | Loans, purchases and installments (add/edit/delete, pay installment → document, cancel payment, lottery). | planned |
-| C-6 | Budgets (add, 50-30-20 model, edit, delete, «ثبت هزینه در این سرفصل» → prefilled form; owner rules 8/9). | planned |
+| C-6 | Budgets (add, 50-30-20 model, edit, delete, «ثبت هزینه در این سرفصل» → prefilled form; owner rules 8/9). | ✅ code `1e0aa37`…`35e72d3` (see §7); B50–B57, owner decisions B58/B59 |
 | C-7 | Recurring rules and shortcuts (CRUD, toggle, reorder, register occurrence) + projects/family members (CRUD with in-use guard). | planned |
 | C-8 | Settings (home widgets, number format, notifications), security PIN + biometric (biometric blocked without a valid PIN), permissions, profile save + one-time membership date, persisted display preferences (theme, hidden amounts, reports mode, simple-report settings). | planned |
 | C-9 | Fiscal years (new period, auto/manual close with closing document, reopen, auto-close bar) + report exports and the exported-files archive. | planned |
@@ -130,3 +130,26 @@ its record shape, never the key itself).
 
 ## 6. Owner questions
 None for C-1: every behaviour follows WebView except B39/B40, which are clear data-safety fixes under the standing rule.
+
+## 7. C-6 — what was built
+- **Domain:** `BudgetWriteRules` (new/edit draft = `Dq` `useEffect`, `Tq` suggestions, `limitDigits`/`limitValue` like `Ot`, validation `C`,
+  period label, record `he`, 50-30-20 `model` with rounding and the 350,000,000 fallback, `modelRemovals`/`webViewModelRemovals`,
+  `expenseTemplate` for «ثبت هزینه در این سرفصل»), `EditBudgetUseCase` (`entryAt`, `save` = replace that entry or prepend, `delete`,
+  `applyModel`), `BudgetWriteRepository`; models `BudgetEntry`, `BudgetFormDraft`, `BudgetFormErrors`, `BudgetSaveResult`, `BudgetSuggestion`.
+  `BudgetPageRules.monthIncome` (B58) and `BudgetPageRules.level(percent, threshold)` (B59).
+- **Data:** `BudgetWriteRepositoryImpl` (one Room transaction per multi-row write, injectable io dispatcher), `BudgetEntryMapper` (keeps
+  unknown keys, B53), `BudgetDao` writes; no schema change.
+- **UI:** `BudgetFormScreen`/`BudgetFormPalette`/`BudgetFormUiState` (form, suggestions, picker with «🌐 کل هزینه‌ها» on top and without
+  add buttons, amount keypad, period/month/year, threshold slider, rollover, notes, error rings), 50-30-20 dialog, card actions
+  (edit, delete, «ثبت هزینه در این سرفصل» → prefilled expense form and back), toasts with the WebView texts, `CssShrinkRow` (card header
+  and daily-cap row shrink/wrap like CSS flex), page rebuilt from Room after every write (B56).
+- **WebView bugs fixed in Native only:** B50 (limit error ring), B51 (picker above the form), B52 (edit/delete only the tapped entry),
+  B53 (edit keeps unknown keys), B54 (legacy entry without limit/threshold/period opens with defaults, month two-digit), B55 (model
+  removes numerically stored current-month budgets), B56 (no stale «۰ مورد»/«(۰٪)»/«سقف ماهانه: ۰» after a write), B57 (no dangling
+  «کد» in the picker). **Owner decisions 2026-12-22:** B58 (model on the current Persian month's income), B59 (saved threshold drives the
+  card colour). Next B number: **B60** (owned by C-2).
+- **Tests:** `BudgetWriteRulesTest` (differential vs the real 067 `Dq`/`he`/`K`/`Q`: generator `tools/js/native-budget-write-fixtures.cjs`,
+  fixture `app/src/test/resources/budgets/js-budget-write-fixtures.json`, freshness test `tests/native-budget-write-fixtures.test.cjs`),
+  `BudgetOwnerRulesTest`, `BudgetPageRulesTest`, `BudgetActionsViewModelTest`, `BudgetActionsScreenshotTest`.
+- **Visual check:** references `docs/references/phaseC/budget-*` (dark/light); form views ≤ 1.0dp, picker ≤ 1.2dp, edit ≤ 0.7dp, model
+  dialog ≤ 0.5dp; `budget-after-model` differs on purpose (B56/B58 amounts). Numbers in the audit «فاز C — C-6».
