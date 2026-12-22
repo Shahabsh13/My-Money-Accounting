@@ -50,7 +50,7 @@ its record shape, never the key itself).
 |---|---|---|
 | **C-1** | Simple income/expense/transfer documents: new documents prepended like WebView; edit from home rows and every report document row (item 9 decision 2) with WebView prefill and in-place save; header trash + centre delete confirm; script-201 linked-document lock (notice) on every entry point; home/transactions/reports reload after save/delete. Compound, check, correction/refund and dependent documents stay unwired (logged) until their slice. | ✅ code `49fd3bd`, run 50737651968 both jobs green |
 | C-1b | Transactions list: expanded card (details, «ویرایش», «اصلاحی / برگشت وجه» display, «حذف» + dialog), 201 dependent-document cancel flow with parent cleanup, global toast + Undo (`__hesabnoUndoTransaction`) after save/edit/delete; WebView reference captures for the expanded card, list dialogs, toast, edit header and the C-1 dialogs (dark/light); C-1 dialogs recoloured to match. | ✅ code `1b4f8b3` (run 50747861592 both jobs green; see §4); B41/B42 |
-| C-1c | Transactions list advanced filter panel (`W`, `yb`; memory filter, no write) with its WebView reference capture. | planned |
+| C-1c | Transactions list filter (`F9` sheet + full-page advanced view, `ul` range picker, `he` amber button + purple banner, `ke` conditions; memory only, no write) with its WebView reference capture; closed-card footnote chips focus their target. | ✅ code `1bfec74` (run 50960366707 both jobs green; see §5); B43/B44/B45 |
 | C-2 | Rest of the document form: compound documents (add/edit, «تراز خودکار»), correction/refund documents (`Te`, 132/133) and editing them, attachments, «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut). | planned |
 | C-3 | Accounts page + account picker: add/edit/activate/deactivate/delete account, detail accounts, pin/unpin (15 max). | planned |
 | C-4 | Cheques (status flows incl. bounce/settle/resolution) + check method in the form + payambank (register from SMS, toggles, delete, inbox ops; owner rule 10). | planned |
@@ -106,5 +106,27 @@ its record shape, never the key itself).
 - **Still unwired:** «اصلاحی / برگشت وجه» and attachment view (C-2), check status buttons and «مشاهده در بخش چک‌ها» (C-4), collapsed-card
   footnote chips do not focus their target yet, toast swipe-to-dismiss, advanced filter (C-1c).
 
-## 5. Owner questions
+## 5. C-1c — what was built
+- **Domain:** `TransactionAdvancedFilter` (`yb`), `TransactionFilterFields` (filter columns), `TransactionFilterOptions` (`F9` project/member
+  options), `TransactionFilterRules` (`activeCount` = `he`, `amountBound`, `matches` = `W` part of `ke` with B45 normalised dates and the
+  owner rule missing amount = 0, `options`); `GetTransactionListUseCase.index(filter, query, advanced)` reads the filter columns only when a
+  filter is active, `filterOptions()`; `TransactionListRepository.getFilterFields()` (default empty so fakes compile).
+- **Data:** `TransactionListSql.FILTER_FIELDS` + `TransactionDao.getFilterFields` (`TransactionFilterRow`), `TransactionExtraFields.tags`;
+  no schema change.
+- **UI:** `TransactionFilterSheet` (basic sheet, full screen like `hesabno-fullpage-layer`), `TransactionAdvancedFilterPage` (B43: scroll
+  area fills down to the fixed «اعمال فیلتر» footer), `FilterCheck` (B44: no tick when off), `TransactionFilterPalette`, the reused
+  `ReportRangePickerSheet`, amber header button and purple banner with «پاک کردن فیلترها» in `TransactionsScreen`; `TransactionsViewModel`
+  filter/picker actions (`openFilter`, `filterBack`, `toggleFilter`, `filterText` with `Numbers.parseAmountInput`, `applyFilter`,
+  `clearFilters`, `range*`) and `focusLinked` for the closed-card chips «عطف به #N»/«اصلاح در # N ↗»; debug preview wiring + Back.
+- **Tests:** `TransactionFilterRulesTest` (differential vs the real 067 `yb`/`he`/`ke`/`Ot`/`F9` code: generator
+  `tools/js/native-transaction-filter-fixtures.cjs`, fixture `app/src/test/resources/transactions/js-transaction-filter-fixtures.json`,
+  freshness test `tests/native-transaction-filter-fixtures.test.cjs`), `TransactionsFilterViewModelTest`, `TransactionFilterScreenshotTest`
+  (capture names `tx-filter-sheet`, `-sheet-filled`, `-advanced`, `-advanced-end`, `-range`, `-active`). References in
+  `docs/references/phaseC/` (`tx-filter-*`).
+- **Not built (same as WebView):** the `event` filter has no input in WebView (only counted/applied); the project/member `select` opens a
+  Compose dropdown instead of the system picker. Next B number: **B46** (B46–B49 reserved/unused; the parallel C-6 budgets slice uses **B50+**).
+- **Visual check:** description section keeps WebView's 92px (textarea inline-block baseline gap, `1bfec74`); project/members rows went from
+  6.5dp to ≤ 2.8dp off the reference. Numbers in the audit «فاز C — C-1c».
+
+## 6. Owner questions
 None for C-1: every behaviour follows WebView except B39/B40, which are clear data-safety fixes under the standing rule.
