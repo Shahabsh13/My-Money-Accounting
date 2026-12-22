@@ -97,7 +97,11 @@ internal fun TransactionAdvancedFilterPage(panel: TransactionFilterPanelUi, pale
                 }
             }
             Spacer(Modifier.height(22.5.dp))
-            FilterSection("توضیحات :", palette, 5.625f) { DescriptionField(draft.description, palette) { actions.onText(TransactionFilterActions.DESCRIPTION, it) } }
+            // `div.space-y-1.5` ۹۲px است نه ۱۵ + ۵٫۶۲۵ + ۶۲٫۹: `textarea` درون‌خطی (inline-block) روی خط پایه می‌نشیند و نیم‌پایین خط
+            // `15px/22.5px` (~۸٫۵px) زیر آن می‌ماند؛ بی آن ردیف‌های «انتخاب پروژه»/«انتخاب اعضا» ۶٫۵dp بالاتر از مرجع بودند.
+            Box(Modifier.fillMaxWidth().heightIn(min = 92.dp)) {
+                FilterSection("توضیحات :", palette, 5.625f) { DescriptionField(draft.description, palette) { actions.onText(TransactionFilterActions.DESCRIPTION, it) } }
+            }
             Spacer(Modifier.height(22.5.dp))
             // `pt-2 border-t`، ردیف `py-2` با `select`.
             FilterDivider(palette.RowDivider)
