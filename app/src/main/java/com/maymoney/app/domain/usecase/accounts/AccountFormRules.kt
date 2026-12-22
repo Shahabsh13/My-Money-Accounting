@@ -17,8 +17,55 @@ object AccountFormRules {
     const val ERROR_ACCOUNT_NUMBER = "شماره حساب اجباری است. لطفاً شماره حساب را وارد کنید تا ۶ رقم آخر آن در عنوان قرار گیرد."
     const val ERROR_NAME = "لطفاً عنوان حساب را وارد کنید."
 
-    /** B75: مانده اولیه حداکثر ۱۵ رقم (WebView با `Number` بیش از ۱۶ رقم را بی‌صدا گرد می‌کرد). */
+    /** مانده اولیه حداکثر ۱۵ رقم، همان سقف صفحه‌کلید مبلغ 214 که این کادر را پر می‌کند (`MAX_DIGITS`). */
     const val BALANCE_MAX_DIGITS = 15
+
+    /** کد بانک‌ها (`fs[i].code`) برای جست‌وجوی «انتخاب بانک» (`lN`). */
+    private val BANK_CODES: Map<String, String> = linkedMapOf(
+        "بانک مسکن" to "014",
+        "بانک دی" to "066",
+        "بانک ملی ایران" to "017",
+        "بانک ملت" to "012",
+        "بانک پاسارگاد" to "057",
+        "بانک پارسیان" to "054",
+        "بانک شهر" to "061",
+        "بانک آینده" to "062",
+        "بانک سامان" to "056",
+        "بانک تجارت" to "018",
+        "بانک صادرات ایران" to "019",
+        "بانک سپه" to "015",
+        "بانک اقتصاد نوین" to "055",
+        "بانک انصار" to "063",
+        "بانک سینا" to "059",
+        "بانک کشاورزی" to "016",
+        "بانک قرض‌الحسنه مهر ایران" to "060",
+        "پست بانک ایران" to "021",
+        "بانک صنعت و معدن" to "011",
+        "بانک توسعه تعاون" to "022",
+        "بانک کارآفرین" to "053",
+        "بانک سرمایه" to "058",
+        "بانک رفاه کارگران" to "013",
+        "بانک حکمت ایرانیان" to "065",
+        "بانک ایران زمین" to "069",
+        "بانک گردشگری" to "064",
+        "بانک قوامین" to "052",
+        "بانک خاورمیانه" to "078",
+        "بانک قرض‌الحسنه رسالت" to "070",
+        "بانک مهر اقتصاد" to "079",
+        "مؤسسه اعتباری ثامن الحجج" to "081",
+        "مؤسسه اعتباری کوثر" to "073",
+        "مؤسسه اعتباری نور" to "080",
+        "مؤسسه اعتباری ثامن" to "082",
+        "مؤسسه اعتباری توسعه" to "051",
+        "مؤسسه اعتباری ملل" to "075",
+        "فردا بانک" to "085",
+        "تجارت الکترونیک پارسیان (تاپ)" to "086",
+        "سرزمین هوشمند پاد" to "087",
+        "بلوبانک (سامان)" to "056",
+        "بانک توسعه صادرات ایران" to "020",
+        "بانک مرکزی جمهوری اسلامی ایران" to "010",
+        "سایر بانک‌ها" to "999",
+    )
 
     private val NOT_DIGIT = Regex("[^0-9]")
     private val PARENS = Regex("\\(([^)]+)\\)")
@@ -55,6 +102,21 @@ object AccountFormRules {
         if (tail.isNotEmpty()) name = "$name - ${persian(tail)}"
         return name
     }
+
+    /**
+     * «انتخاب بانک» (`E` در `wk`): همهٔ بانک‌های `fs` به همان ترتیب، یا با متن `trim().toLowerCase()` نام/نام کوتاه/کد شامل آن.
+     */
+    fun bankSearch(query: String): List<com.maymoney.app.domain.model.BankInfo> {
+        val q = query.trim().lowercase()
+        if (q.isEmpty()) return BankCatalog.banks
+        return BankCatalog.banks.filter { b ->
+            b.name.lowercase().contains(q) || b.shortName.lowercase().contains(q) || BANK_CODES[b.name].orEmpty().contains(q)
+        }
+    }
+
+    /** بانک انتخاب‌شده در فهرست (`x.bankName === K.name || x.bankName === K.shortName`). */
+    fun isSelectedBank(bankName: String?, bank: com.maymoney.app.domain.model.BankInfo): Boolean =
+        bankName != null && (bankName == bank.name || bankName == bank.shortName)
 
     /** باز شدن فرم (`useEffect([s])`): مانده از `initialBalance` truthy، عنوان از `customTitle` یا متن داخل پرانتز نام. */
     fun open(draft: AccountRecord, bank: Boolean, isNew: Boolean, hierarchical: Boolean): AccountFormState {
@@ -100,7 +162,7 @@ object AccountFormRules {
         return state.copy(draft = state.draft.copy(sheba = value.take(26)))
     }
 
-    /** مانده اولیه (`W`): فقط ارقام (B75: حداکثر ۱۵)؛ خالی ⇒ بی `initialBalance`. */
+    /** مانده اولیه (`W`): فقط ارقام (حداکثر ۱۵ مثل 214)؛ خالی ⇒ بی `initialBalance`. */
     fun balance(state: AccountFormState, text: String): AccountFormState {
         val value = digits(text).take(BALANCE_MAX_DIGITS)
         return state.copy(balanceText = value, draft = state.draft.copy(initialBalance = value.toLongOrNull()))

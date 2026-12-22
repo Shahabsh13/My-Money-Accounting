@@ -1,0 +1,5 @@
+<div> "" [0,0 393x873] c=rgb(38, 52, 62) bg=rgb(255, 255, 255) fs=15px/400/22.5px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=20px sh=rgba(15, 23, 42, 0.08) 0px 8px 24px 0px .
+  <div> "" [20,358 353x157] c=rgb(31, 41, 55) bg=rgb(255, 255, 255) fs=15px/400/28.5px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=20px r=16px sh=rgba(0, 0, 0, 0.3) 0px 10px 40px 0px .
+    <div> "این سرفصل قفل است و حذف نمی‌شود. فقط می‌توانید نام آن را ویرایش کنید." [40,378 313x57] c=rgb(31, 41, 55) bg=rgba(0, 0, 0, 0) fs=15px/400/28.5px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=0px .
+    <div> "" [40,451 313x44] c=rgb(31, 41, 55) bg=rgba(0, 0, 0, 0) fs=15px/400/28.5px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=0px m=16px 0px 0px gap=10px .
+      <button> "باشه" [40,451 313x44] c=rgb(255, 255, 255) bg=rgb(37, 99, 235) fs=16px/400/30.4px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=0px r=12px .

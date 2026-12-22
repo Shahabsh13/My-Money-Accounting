@@ -96,7 +96,7 @@ fun TransactionToast(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(toast.text, Modifier.weight(1f), style = toastStyle(13f, ToastText, FontWeight.Normal, 20.8f))
-                if (toast.undo != null) {
+                if (toast.hasUndo) {
                     Box(
                         Modifier.clip(RoundedCornerShape(10.dp)).background(ToastButtonBg).clickable { onUndo(toast); onDone() }
                             .padding(horizontal = 12.dp, vertical = 6.dp).semantics { contentDescription = "برگرداندن" },

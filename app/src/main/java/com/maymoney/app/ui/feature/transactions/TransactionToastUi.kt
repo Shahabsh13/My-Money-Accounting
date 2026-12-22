@@ -6,8 +6,17 @@ import com.maymoney.app.domain.model.TransactionDeleteUndo
  * پیام کوتاه `.hn-toast` (078 + 235) پس از ثبت/ویرایش/حذف سند: [text] بی «✓»/«🗑️» پایانی؛ [undo] غیر null یعنی دکمهٔ
  * «برگرداندن» و ۶ ثانیه (حذف، `__hesabnoUndoTransaction`)، وگرنه ۳ ثانیه. [id] هر پیام تازه را از قبلی جدا می‌کند.
  */
-data class TransactionToastUi(val id: Long, val text: String, val undo: TransactionDeleteUndo? = null) {
-    val durationMs: Long get() = if (undo != null) UNDO_MS else PLAIN_MS
+data class TransactionToastUi(
+    val id: Long,
+    val text: String,
+    val undo: TransactionDeleteUndo? = null,
+    /** فاز C (C-3): «برگرداندن» که صاحب پیام خودش اجرا می‌کند (حذف سرفصل، `__hesabnoUndoAccount`). */
+    val undoKey: Long? = null,
+) {
+    /** دکمهٔ «برگرداندن» دیده می‌شود. */
+    val hasUndo: Boolean get() = undo != null || undoKey != null
+
+    val durationMs: Long get() = if (hasUndo) UNDO_MS else PLAIN_MS
 
     companion object {
         const val PLAIN_MS = 3000L

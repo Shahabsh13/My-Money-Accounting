@@ -1,0 +1,6 @@
+<div> "" [0,0 393x873] c=rgb(248, 250, 252) bg=rgb(24, 27, 32) fs=15px/400/22.5px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=20px .
+  <div> "" [20,372.3 353x128.5] c=rgb(243, 244, 246) bg=rgb(31, 41, 55) fs=15px/400/28.5px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=20px r=16px sh=rgba(0, 0, 0, 0.3) 0px 10px 40px 0px .
+    <div> "آیا از حذف این حساب یا سرفصل اطمینان دارید؟" [40,392.3 313x28.5] c=rgb(243, 244, 246) bg=rgba(0, 0, 0, 0) fs=15px/400/28.5px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=0px .
+    <div> "" [40,436.8 313x44] c=rgb(243, 244, 246) bg=rgba(0, 0, 0, 0) fs=15px/400/28.5px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=0px m=16px 0px 0px gap=10px .
+      <button> "بله" [202.5,436.8 150.5x44] c=rgb(255, 255, 255) bg=rgb(37, 99, 235) fs=16px/400/30.4px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=0px r=12px .
+      <button> "انصراف" [40,436.8 152.5x44] c=rgb(55, 65, 81) bg=rgb(255, 255, 255) b=rgb(209, 213, 219) 1px solid bb=rgb(209, 213, 219) 1px fs=16px/400/30.4px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=0px r=12px .

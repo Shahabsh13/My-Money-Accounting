@@ -45,6 +45,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.compose.runtime.LaunchedEffect
+import com.maymoney.app.ui.feature.accounts.AccountActions
 import com.maymoney.app.ui.feature.accounts.AccountsScreen
 import com.maymoney.app.ui.feature.accounts.AccountsViewModel
 import com.maymoney.app.ui.feature.more.MoreScreen
@@ -161,6 +162,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 AccountsViewModel(
                     pickerAccounts = container.getPickerAccounts,
                     storedValues = container.storedValueRepository,
+                    // فاز C (C-3): سنجاق، ویرایش، فعال/غیرفعال، حذف و «افزودن …»؛ فقط پایگاه پیش‌نمایش Native.
+                    editAccounts = container.editAccounts,
+                    bankLogos = container.bankLogoRepository,
                 )
             }
             // مرحلهٔ ۵g: «بیشتر و امکانات» (فقط-خواندنی؛ فقط پایگاه دادهٔ Native). نسخه مثل `getAppVersionName()`.
@@ -611,6 +615,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 val closeAccounts = { if (accountsReturn == SCREEN_MORE) openMore() else openHome() }
                 BackHandler { closeAccounts() }
                 BackHandler(enabled = accountsState.menuKey != null) { accountsViewModel.closeMenu() }
+                BackHandler(
+                    enabled = accountsState.form != null || accountsState.dialog != null || accountsState.keypad != null || accountsState.bankPicker != null,
+                ) { accountsViewModel.back() }
                 AccountsScreen(
                     state = accountsState,
                     onBack = closeAccounts,
@@ -619,6 +626,38 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onToggle = accountsViewModel::toggle,
                     onMenu = accountsViewModel::toggleMenu,
                     onCloseMenu = accountsViewModel::closeMenu,
+                    actions = AccountActions(
+                        onPin = accountsViewModel::pin,
+                        onEdit = accountsViewModel::edit,
+                        onToggleActive = accountsViewModel::toggleActive,
+                        onDelete = accountsViewModel::delete,
+                        onAdd = accountsViewModel::add,
+                        onDialogConfirm = accountsViewModel::dialogConfirm,
+                        onDialogDismiss = accountsViewModel::dialogDismiss,
+                        onUndo = accountsViewModel::undo,
+                        onToastDone = accountsViewModel::toastDone,
+                        onFormClose = accountsViewModel::closeForm,
+                        onFormSubmit = accountsViewModel::submit,
+                        onName = accountsViewModel::setName,
+                        onDescription = accountsViewModel::setDescription,
+                        onIconCategory = accountsViewModel::setIconCategory,
+                        onPicture = accountsViewModel::setPicture,
+                        onOpenBankPicker = accountsViewModel::openBankPicker,
+                        onBankSearch = accountsViewModel::bankSearch,
+                        onBankSelect = accountsViewModel::selectBank,
+                        onBankPickerClose = accountsViewModel::bankPickerClose,
+                        onAccountNumber = accountsViewModel::setAccountNumber,
+                        onTitle = accountsViewModel::setTitle,
+                        onBranch = accountsViewModel::setBranch,
+                        onCardNumber = accountsViewModel::setCardNumber,
+                        onSheba = accountsViewModel::setSheba,
+                        onOpenKeypad = accountsViewModel::openKeypad,
+                        onKeypadDigits = accountsViewModel::keypadDigits,
+                        onKeypadBackspace = accountsViewModel::keypadBackspace,
+                        onKeypadClear = accountsViewModel::keypadClear,
+                        onKeypadConfirm = accountsViewModel::keypadConfirm,
+                        onKeypadClose = accountsViewModel::keypadClose,
+                    ),
                 )
             } else if (screen == SCREEN_CHEQUES) {
                 val chequesState by chequesViewModel.state.collectAsState()

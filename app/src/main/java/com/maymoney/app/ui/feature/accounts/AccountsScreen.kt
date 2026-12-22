@@ -74,15 +74,19 @@ import com.maymoney.app.ui.components.LocalWebTabularDigits
 import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.feature.addtransaction.AmountKeypadPalette
+import com.maymoney.app.ui.feature.addtransaction.AmountKeypadPanel
 import com.maymoney.app.ui.feature.addtransaction.PickerTabUi
+import com.maymoney.app.ui.feature.transactions.TransactionToast
 import com.maymoney.app.ui.feature.home.WebText
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
  * صفحهٔ فقط-خواندنی «سرفصل حساب‌ها»، پورت `I9` در `067-inline.js` (با 099/182): سربرگ با دکمهٔ برگشت، کارت چسبان
  * زبانه‌ها و جست‌وجو، سنجاق‌شده‌ها، «N سرفصل/حساب»، کارت‌های سرگروه بازشونده (هزینه/درآمد) یا فهرست ساده و دکمه‌های
- * «افزودن …». ابعاد از computed style WebView در ۳۹۳dp؛ مانده ندارد (مثل WebView). سنجاق، گزینه‌های منوی ⋮ و
- * «افزودن …» فقط ظاهرند (هیچ نوشتنی؛ ثبت در ممیزی ۵f). نوار پایین مثل WebView در این صفحه نیست.
+ * «افزودن …». ابعاد از computed style WebView در ۳۹۳dp؛ مانده ندارد (مثل WebView). فاز C (C-3): سنجاق، گزینه‌های منوی ⋮
+ * و «افزودن …» در پایگاه پیش‌نمایش Native می‌نویسند (فرم `wk`، پنجرهٔ حذف و پنجره‌های 004 روی صفحه). نوار پایین مثل WebView
+ * در این صفحه نیست.
  */
 @Composable
 fun AccountsScreen(
@@ -93,6 +97,8 @@ fun AccountsScreen(
     onToggle: (Int) -> Unit,
     onMenu: (Int) -> Unit,
     onCloseMenu: () -> Unit,
+    /** فاز C (C-3): کنش‌های نوشتن (پیش‌فرض هیچ، برای آزمون‌های فقط-خواندنی قبلی). */
+    actions: AccountActions = AccountActions(),
 ) {
     val density = LocalDensity.current
     CompositionLocalProvider(
@@ -103,8 +109,12 @@ fun AccountsScreen(
         // گذر میانی: سرفصل حساب‌ها با مرجع موبایل سنجیده شده است.
         LocalWebTextMetrics provides true,
         LocalWebTabularDigits provides true,
+        LocalAccountActions provides actions,
     ) {
-        AccountsContent(state, onBack, onTab, onSearch, onToggle, onMenu, onCloseMenu)
+        Box(Modifier.fillMaxSize()) {
+            AccountsContent(state, onBack, onTab, onSearch, onToggle, onMenu, onCloseMenu)
+            AccountOverlays(state, actions)
+        }
     }
 }
 
@@ -314,8 +324,9 @@ private fun PinnedSection(state: AccountsUiState) {
                 ) {
                     if (item.bankBackground != null) BankLogo(item, 16.dp) else Emoji(item.picture, 13.125f, AccountsColors.Name)
                     WebText(item.name, 11.25f, AccountsColors.ChipText, FontWeight.Bold, lineHeight = 14.0625f, modifier = Modifier.widthIn(max = 110.dp), overflow = TextOverflow.Ellipsis)
-                    // برداشتن سنجاق هنوز بومی نیست (فقط ظاهر).
-                    Box(Modifier.padding(1.875.dp)) { LucideIcon(Lucide.PinOff, 10.dp, AccountsColors.ChipUnpin) }
+                    // فاز C (C-3): «برداشتن سنجاق» (`C(K)`).
+                    val actions = LocalAccountActions.current
+                    Box(Modifier.clickable { actions.onPin(item.key) }.padding(1.875.dp)) { LucideIcon(Lucide.PinOff, 10.dp, AccountsColors.ChipUnpin) }
                 }
             }
         }
@@ -352,13 +363,15 @@ private fun NameLines(item: AccountRowUi, nameColor: Color, modifier: Modifier) 
     }
 }
 
-/** دکمهٔ سنجاق (فقط ظاهر): سنجاق‌شده `PinOff` سبز روی زمینهٔ سبز کم‌رنگ، وگرنه `Pin` خاکستری. */
+/** دکمهٔ سنجاق (`C(K)`، فاز C): سنجاق‌شده `PinOff` سبز روی زمینهٔ سبز کم‌رنگ، وگرنه `Pin` خاکستری. */
 @Composable
 private fun PinButton(item: AccountRowUi, icon: Dp) {
+    val actions = LocalAccountActions.current
     Box(
         Modifier
             .clip(RoundedCornerShape(7.5.dp))
             .then(if (item.pinned) Modifier.background(AccountsColors.PinActiveBg) else Modifier)
+            .clickable { actions.onPin(item.key) }
             .padding(5.625.dp),
     ) { LucideIcon(if (item.pinned) Lucide.PinOff else Lucide.Pin, icon, if (item.pinned) AccountsColors.PinActiveIcon else AccountsColors.Muted) }
 }
@@ -412,10 +425,14 @@ private fun AccountMenu(item: AccountRowUi, onCloseMenu: () -> Unit) {
             .padding(4.75.dp),
         verticalArrangement = Arrangement.spacedBy(1.875.dp),
     ) {
-        // ویرایش، فعال/غیرفعال‌سازی و حذف در Native هنوز کاری نمی‌کنند (فقط ظاهر؛ WebView در `accounts_v5` می‌نویسد).
-        MenuItem(Lucide.Pencil, "ویرایش", AccountsColors.MenuIcon, AccountsColors.MenuText, Color.Transparent, onCloseMenu)
-        MenuItem(Lucide.Power, if (item.dimmed) "فعال‌سازی" else "غیرفعال‌سازی", AccountsColors.MenuIcon, AccountsColors.MenuText, Color.Transparent, onCloseMenu)
-        MenuItem(Lucide.Trash2, "حذف", AccountsColors.MenuDeleteIcon, AccountsColors.MenuDeleteText, AccountsColors.MenuDeleteBg, onCloseMenu)
+        // فاز C (C-3): ویرایش (`B`)، فعال/غیرفعال‌سازی (`W`) و حذف (`S(K)`)؛ فقط پایگاه پیش‌نمایش Native.
+        val actions = LocalAccountActions.current
+        MenuItem(Lucide.Pencil, "ویرایش", AccountsColors.MenuIcon, AccountsColors.MenuText, Color.Transparent) { onCloseMenu(); actions.onEdit(item.key) }
+        MenuItem(Lucide.Power, if (item.dimmed) "فعال‌سازی" else "غیرفعال‌سازی", AccountsColors.MenuIcon, AccountsColors.MenuText, Color.Transparent) {
+            onCloseMenu()
+            actions.onToggleActive(item.key)
+        }
+        MenuItem(Lucide.Trash2, "حذف", AccountsColors.MenuDeleteIcon, AccountsColors.MenuDeleteText, AccountsColors.MenuDeleteBg) { onCloseMenu(); actions.onDelete(item.key) }
     }
 }
 
@@ -510,7 +527,7 @@ private fun ParentCard(
                         ChildRow(child, menuKey == child.key, last, onMenu, onCloseMenu, Modifier.zIndex(if (menuKey == child.key) 1f else 0f))
                     }
                     // `mt-0.5` دکمه: فاصله از ردیف آخر ۳٫۷۵ + ۱٫۸۷۵ (Spacer جدا در spacedBy دو بار ۳٫۷۵ می‌گرفت و ۳٫۷۵dp پایین‌تر بود).
-                    AddChildButton(item.name, Modifier.padding(top = 1.875.dp))
+                    AddChildButton(item.name, item.key, Modifier.padding(top = 1.875.dp))
                 }
             }
         }
@@ -546,18 +563,20 @@ private fun ChildRow(item: AccountRowUi, menuOpen: Boolean, last: Boolean, onMen
 }
 
 @Composable
-private fun AddChildButton(parentName: String, modifier: Modifier = Modifier) {
+private fun AddChildButton(parentName: String, parentKey: Int, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(11.25.dp)
+    val actions = LocalAccountActions.current
     Row(
         modifier
             .fillMaxWidth()
             .height(38.8.dp)
             .background(AccountsColors.AddChildBg, shape)
-            .dashedBorder(AccountsColors.AddChildBorder, 11.25.dp),
+            .dashedBorder(AccountsColors.AddChildBorder, 11.25.dp)
+            .clickable { actions.onAdd(parentKey) },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
     ) {
-        // افزودن تفضیلی هنوز بومی نیست (فقط ظاهر).
+        // فاز C (C-3): «افزودن تفضیلی» (`X(K.id)`).
         LucideIcon(Lucide.Plus, 16.dp, AccountsColors.Accent)
         WebText("افزودن تفضیلی به «$parentName» +", 11.25f, AccountsColors.AddChildLabel, AccountsColors.LabelWeight, lineHeight = 15f)
     }
@@ -565,16 +584,18 @@ private fun AddChildButton(parentName: String, modifier: Modifier = Modifier) {
 
 @Composable
 private fun AddButton(label: String) {
+    val actions = LocalAccountActions.current
     Row(
         Modifier
             .fillMaxWidth()
             .height(48.3.dp)
             .background(AccountsColors.AddButtonBg, RoundedCornerShape(15.dp))
-            .dashedBorder(AccountsColors.AddButtonBorder, 15.dp),
+            .dashedBorder(AccountsColors.AddButtonBorder, 15.dp)
+            .clickable { actions.onAdd(null) },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
     ) {
-        // افزودن سرفصل/حساب هنوز بومی نیست (فقط ظاهر).
+        // فاز C (C-3): «افزودن …» سطح اول (`X(null)`).
         LucideIcon(Lucide.Plus, 18.dp, AccountsColors.Accent)
         WebText(label, 11.25f, AccountsColors.AddButtonLabel, AccountsColors.LabelWeight, lineHeight = 15f)
     }
@@ -605,3 +626,38 @@ private fun BankLogo(item: AccountRowUi, size: Dp) {
 
 private const val DEFAULT_BANK_ICON =
     "M14 20L24 13L34 20V22H14V20ZM16 24H18V31H16V24ZM21 24H23V31H21V24ZM26 24H28V31H26V24ZM31 24H33V31H31V24ZM13 32H35V34H13V32Z"
+
+/** لایه‌های فاز C (C-3) روی صفحه: فرم حساب، «انتخاب بانک»، صفحه‌کلید مانده، پنجره‌ها و پیام کوتاه حذف با «برگرداندن». */
+@Composable
+private fun AccountOverlays(state: AccountsUiState, actions: AccountActions) {
+    val p = AccountFormPalette.forTheme(state.themeRaw)
+    Box(Modifier.fillMaxSize()) {
+        state.form?.let { AccountFormLayer(it, p, actions) }
+        state.bankPicker?.let { AccountBankPickerLayer(it, p, actions) }
+        state.keypad?.let { keypad ->
+            AmountKeypadPanel(
+                state = keypad,
+                palette = AmountKeypadPalette.forTheme(state.themeRaw),
+                onDigits = actions.onKeypadDigits,
+                onBackspace = actions.onKeypadBackspace,
+                onClear = actions.onKeypadClear,
+                onConfirm = actions.onKeypadConfirm,
+                onClose = actions.onKeypadClose,
+            )
+        }
+        when (val dialog = state.dialog) {
+            is AccountDialogUi.Delete -> AccountDeleteDialog(dialog.name, p, actions)
+            is AccountDialogUi.Confirm -> AccountHnDialog(dialog.message, true, p, actions)
+            is AccountDialogUi.Alert -> AccountHnDialog(dialog.message, false, p, actions)
+            null -> Unit
+        }
+        state.toast?.let { t ->
+            TransactionToast(
+                t,
+                onUndo = { actions.onUndo() },
+                onDone = actions.onToastDone,
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp),
+            )
+        }
+    }
+}
