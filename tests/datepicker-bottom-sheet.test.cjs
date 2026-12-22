@@ -177,8 +177,15 @@ test('date picker is a bottom sheet with the keypad-matched dim scrim', { timeou
   /* ضربدر لغو می‌کند؛ لمس پس‌زمینه مجاز به بستن نیست و تاریخ قبلی را نگه می‌دارد. */
   const reopened = document.querySelector('#persian-datepicker-backdrop');
   const committedDateLabel = normalize(dateField.textContent);
-  const secondDay = [...lightSheet.querySelectorAll('button')].find((button) =>
+  const otherDay = () => [...document.querySelector('#persian-datepicker-sheet').querySelectorAll('button')].find((button) =>
     /^[۰-۹]{1,2}$/.test(normalize(button.textContent)) && !button.disabled && !button.classList.contains('bg-blue-600'));
+  let secondDay = otherDay();
+  if (!secondDay) {
+    /* روز اول ماه شمسی: روزهای آینده غیرفعال‌اند و تنها روز فعال همان روز انتخاب‌شده است؛ روز دیگر از ماه قبل برداشته می‌شود. */
+    lightSheet.querySelector('#datepicker-prev-month').click();
+    await wait(100);
+    secondDay = otherDay();
+  }
   assert.ok(secondDay, 'روز دیگری برای آزمایش لغو باید موجود باشد');
   secondDay.click();
   await wait(100);
