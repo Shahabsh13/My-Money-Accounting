@@ -4,6 +4,7 @@ import com.maymoney.app.data.local.entity.TransactionLegEntity
 import com.maymoney.app.data.mapper.json.JsObjectReader
 import com.maymoney.app.data.mapper.json.JsObjectWriter
 import com.maymoney.app.data.mapper.json.LegacyJson
+import com.maymoney.app.domain.model.CompoundLegRecord
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 
@@ -21,6 +22,14 @@ object TransactionLegMapper {
         val parsed = runCatching { LegacyJson.parseToJsonElement(json) }.getOrNull() as? JsonArray ?: return null
         if (parsed.any { it !is JsonObject }) return null
         return parsed.map { it as JsonObject }
+    }
+
+    /**
+     * قلم‌های [json] برای فرم سند مرکب (فاز C، C-2): `id` با نوع JS، نام حساب، مبلغ و شرح؛ JSON نامعتبر ⇒ خالی.
+     */
+    fun records(json: String?): List<CompoundLegRecord> = parse(json).orEmpty().map { o ->
+        val r = JsObjectReader(o)
+        CompoundLegRecord(id = r.key("id"), account = r.string("account"), amount = r.long("amount"), description = r.string("description"))
     }
 
     /** تعداد ردیف تفکیک‌پذیر [json] یا null. */

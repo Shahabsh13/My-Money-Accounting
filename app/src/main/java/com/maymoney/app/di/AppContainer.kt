@@ -1,41 +1,5 @@
 package com.maymoney.app.di
 
-import com.maymoney.app.data.repository.BackupPageRepositoryImpl
-import com.maymoney.app.data.repository.CloudDriveStatusRepositoryImpl
-import com.maymoney.app.data.repository.FiscalYearPageRepositoryImpl
-import com.maymoney.app.data.repository.ProfilePageRepositoryImpl
-import com.maymoney.app.data.repository.ReportsAdvancedRepositoryImpl
-import com.maymoney.app.domain.model.TransactionCardLeg
-import com.maymoney.app.domain.repository.BackupPageRepository
-import com.maymoney.app.domain.repository.CloudDriveStatusRepository
-import com.maymoney.app.domain.repository.FiscalYearPageRepository
-import com.maymoney.app.domain.repository.ProfilePageRepository
-import com.maymoney.app.domain.repository.BankLogoRepository
-import com.maymoney.app.domain.repository.ReportsAdvancedRepository
-import com.maymoney.app.domain.usecase.backup.GetBackupPageUseCase
-import com.maymoney.app.domain.usecase.fiscal.GetFiscalYearPageUseCase
-import com.maymoney.app.domain.usecase.profile.GetProfilePageUseCase
-import com.maymoney.app.data.repository.LoanPageRepositoryImpl
-import com.maymoney.app.data.repository.BudgetPageRepositoryImpl
-import com.maymoney.app.data.repository.BankSmsPageRepositoryImpl
-import com.maymoney.app.data.repository.RecurringPageRepositoryImpl
-import com.maymoney.app.data.repository.ProjectFamilyPageRepositoryImpl
-import com.maymoney.app.domain.repository.ProjectFamilyPageRepository
-import com.maymoney.app.domain.usecase.projects.GetProjectFamilyPageUseCase
-import com.maymoney.app.data.repository.DevicePermissionRepositoryImpl
-import com.maymoney.app.data.repository.SettingsPageRepositoryImpl
-import com.maymoney.app.domain.repository.DevicePermissionRepository
-import com.maymoney.app.domain.repository.SettingsPageRepository
-import com.maymoney.app.domain.usecase.settings.GetPermissionsPageUseCase
-import com.maymoney.app.domain.usecase.settings.GetSettingsPageUseCase
-import com.maymoney.app.domain.repository.BudgetPageRepository
-import com.maymoney.app.domain.repository.BankSmsPageRepository
-import com.maymoney.app.domain.repository.RecurringPageRepository
-import com.maymoney.app.domain.usecase.budgets.GetBudgetPageUseCase
-import com.maymoney.app.domain.usecase.payambank.GetBankSmsPageUseCase
-import com.maymoney.app.domain.usecase.recurring.GetRecurringPageUseCase
-import com.maymoney.app.domain.repository.LoanPageRepository
-import com.maymoney.app.domain.usecase.loans.GetLoanPageUseCase
 import android.content.Context
 import androidx.room.Room
 import com.maymoney.app.data.local.db.AppDatabase
@@ -43,74 +7,116 @@ import com.maymoney.app.data.local.db.RoomTransactionRunner
 import com.maymoney.app.data.local.db.TransactionRunner
 import com.maymoney.app.data.mapper.AccountExtraFields
 import com.maymoney.app.data.mapper.HomeExtraFields
-import com.maymoney.app.data.mapper.TransactionExtraFields
-import com.maymoney.app.data.repository.ChequePageRepositoryImpl
-import com.maymoney.app.domain.repository.ChequePageRepository
-import com.maymoney.app.domain.usecase.cheques.GetChequePageUseCase
 import com.maymoney.app.data.mapper.LedgerDocumentMapper
+import com.maymoney.app.data.mapper.TransactionExtraFields
+import com.maymoney.app.data.mapper.TransactionLegMapper
 import com.maymoney.app.data.migration.LegacyDataMigratorFactory
 import com.maymoney.app.data.repository.AccountRepositoryImpl
+import com.maymoney.app.data.repository.BackupPageRepositoryImpl
+import com.maymoney.app.data.repository.BankLogoRepositoryImpl
+import com.maymoney.app.data.repository.BankSmsPageRepositoryImpl
 import com.maymoney.app.data.repository.BankSmsRepositoryImpl
+import com.maymoney.app.data.repository.BudgetPageRepositoryImpl
 import com.maymoney.app.data.repository.BudgetRepositoryImpl
 import com.maymoney.app.data.repository.CatalogRepositoryImpl
+import com.maymoney.app.data.repository.ChequePageRepositoryImpl
 import com.maymoney.app.data.repository.ChequeRepositoryImpl
+import com.maymoney.app.data.repository.CloudDriveStatusRepositoryImpl
+import com.maymoney.app.data.repository.DevicePermissionRepositoryImpl
+import com.maymoney.app.data.repository.FiscalYearPageRepositoryImpl
 import com.maymoney.app.data.repository.FiscalYearRepositoryImpl
 import com.maymoney.app.data.repository.InstallmentRepositoryImpl
 import com.maymoney.app.data.repository.LedgerRepositoryImpl
+import com.maymoney.app.data.repository.LoanPageRepositoryImpl
 import com.maymoney.app.data.repository.LoanRepositoryImpl
-import com.maymoney.app.data.repository.BankLogoRepositoryImpl
+import com.maymoney.app.data.repository.ProfilePageRepositoryImpl
+import com.maymoney.app.data.repository.ProjectFamilyPageRepositoryImpl
+import com.maymoney.app.data.repository.RecurringPageRepositoryImpl
 import com.maymoney.app.data.repository.RecurringRuleRepositoryImpl
+import com.maymoney.app.data.repository.ReportsAdvancedRepositoryImpl
+import com.maymoney.app.data.repository.SettingsPageRepositoryImpl
 import com.maymoney.app.data.repository.ShortcutRepositoryImpl
+import com.maymoney.app.data.repository.ShortcutWriteRepositoryImpl
 import com.maymoney.app.data.repository.StoredValueRepositoryImpl
+import com.maymoney.app.data.repository.TransactionAttachmentRepositoryImpl
+import com.maymoney.app.data.repository.TransactionListRepositoryImpl
 import com.maymoney.app.data.repository.TransactionRepositoryImpl
+import com.maymoney.app.data.repository.TransactionWriteRepositoryImpl
 import com.maymoney.app.data.repository.UserProfileRepositoryImpl
 import com.maymoney.app.domain.migration.LegacyDataMigrator
+import com.maymoney.app.domain.model.TransactionCardLeg
 import com.maymoney.app.domain.repository.AccountRepository
+import com.maymoney.app.domain.repository.BackupPageRepository
+import com.maymoney.app.domain.repository.BankLogoRepository
+import com.maymoney.app.domain.repository.BankSmsPageRepository
 import com.maymoney.app.domain.repository.BankSmsRepository
+import com.maymoney.app.domain.repository.BudgetPageRepository
 import com.maymoney.app.domain.repository.BudgetRepository
 import com.maymoney.app.domain.repository.CatalogRepository
+import com.maymoney.app.domain.repository.ChequePageRepository
 import com.maymoney.app.domain.repository.ChequeRepository
+import com.maymoney.app.domain.repository.CloudDriveStatusRepository
+import com.maymoney.app.domain.repository.DevicePermissionRepository
+import com.maymoney.app.domain.repository.FiscalYearPageRepository
 import com.maymoney.app.domain.repository.FiscalYearRepository
 import com.maymoney.app.domain.repository.InstallmentRepository
 import com.maymoney.app.domain.repository.LedgerRepository
+import com.maymoney.app.domain.repository.LoanPageRepository
 import com.maymoney.app.domain.repository.LoanRepository
+import com.maymoney.app.domain.repository.ProfilePageRepository
+import com.maymoney.app.domain.repository.ProjectFamilyPageRepository
+import com.maymoney.app.domain.repository.RecurringPageRepository
 import com.maymoney.app.domain.repository.RecurringRuleRepository
+import com.maymoney.app.domain.repository.ReportsAdvancedRepository
+import com.maymoney.app.domain.repository.SettingsPageRepository
 import com.maymoney.app.domain.repository.ShortcutRepository
+import com.maymoney.app.domain.repository.ShortcutWriteRepository
 import com.maymoney.app.domain.repository.StoredValueRepository
+import com.maymoney.app.domain.repository.TransactionAttachmentRepository
+import com.maymoney.app.domain.repository.TransactionListRepository
 import com.maymoney.app.domain.repository.TransactionRepository
+import com.maymoney.app.domain.repository.TransactionWriteRepository
 import com.maymoney.app.domain.repository.UserProfileRepository
 import com.maymoney.app.domain.usecase.GetAccountBalanceUseCase
 import com.maymoney.app.domain.usecase.GetAccountBalancesUseCase
 import com.maymoney.app.domain.usecase.GetAccountStatementUseCase
 import com.maymoney.app.domain.usecase.GetHomeSummaryUseCase
-import com.maymoney.app.domain.usecase.transactions.GetTransactionListUseCase
-import com.maymoney.app.domain.usecase.transactions.AddTransactionUseCase
-import com.maymoney.app.domain.usecase.transactions.GetPickerAccountsUseCase
-import com.maymoney.app.domain.usecase.transactions.GetTransactionDateLimitUseCase
-import com.maymoney.app.domain.repository.TransactionWriteRepository
-import com.maymoney.app.data.repository.TransactionWriteRepositoryImpl
-import com.maymoney.app.domain.usecase.transactions.EditTransactionUseCase
-import com.maymoney.app.domain.usecase.transactions.GetTransactionCardUseCase
-import com.maymoney.app.domain.repository.TransactionListRepository
-import com.maymoney.app.data.repository.TransactionListRepositoryImpl
+import com.maymoney.app.domain.usecase.GetMonthlyTotalsUseCase
+import com.maymoney.app.domain.usecase.GetPeriodTotalsUseCase
+import com.maymoney.app.domain.usecase.backup.GetBackupPageUseCase
+import com.maymoney.app.domain.usecase.budgets.GetBudgetPageUseCase
+import com.maymoney.app.domain.usecase.cheques.GetChequePageUseCase
+import com.maymoney.app.domain.usecase.fiscal.GetFiscalYearPageUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryDonutUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeBanksUseCase
-import com.maymoney.app.domain.usecase.home.GetRecentTransactionsUseCase
-import com.maymoney.app.domain.usecase.home.GetHomeQuickListsUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeCardsUseCase
+import com.maymoney.app.domain.usecase.home.GetHomeQuickListsUseCase
+import com.maymoney.app.domain.usecase.home.GetRecentTransactionsUseCase
 import com.maymoney.app.domain.usecase.home.GetTodayTransactionsUseCase
-import com.maymoney.app.domain.usecase.GetMonthlyTotalsUseCase
-import com.maymoney.app.domain.usecase.GetPeriodTotalsUseCase
 import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
+import com.maymoney.app.domain.usecase.loans.GetLoanPageUseCase
 import com.maymoney.app.domain.usecase.more.GetMorePageUseCase
-import com.maymoney.app.domain.usecase.reports.GetSimpleReportUseCase
+import com.maymoney.app.domain.usecase.payambank.GetBankSmsPageUseCase
+import com.maymoney.app.domain.usecase.profile.GetProfilePageUseCase
+import com.maymoney.app.domain.usecase.projects.GetProjectFamilyPageUseCase
+import com.maymoney.app.domain.usecase.recurring.GetRecurringPageUseCase
 import com.maymoney.app.domain.usecase.reports.GetReportDrillDownUseCase
+import com.maymoney.app.domain.usecase.reports.GetSimpleReportUseCase
 import com.maymoney.app.domain.usecase.reports.advanced.GetBalancesReportUseCase
-import com.maymoney.app.domain.usecase.reports.advanced.GetFamilyProjectReportUseCase
 import com.maymoney.app.domain.usecase.reports.advanced.GetExpenseIncomeReportUseCase
+import com.maymoney.app.domain.usecase.reports.advanced.GetFamilyProjectReportUseCase
 import com.maymoney.app.domain.usecase.reports.advanced.GetFinancialSummaryUseCase
 import com.maymoney.app.domain.usecase.reports.advanced.GetReportsModeUseCase
+import com.maymoney.app.domain.usecase.settings.GetPermissionsPageUseCase
+import com.maymoney.app.domain.usecase.settings.GetSettingsPageUseCase
+import com.maymoney.app.domain.usecase.transactions.AddTransactionUseCase
+import com.maymoney.app.domain.usecase.transactions.CorrectionDocumentUseCase
+import com.maymoney.app.domain.usecase.transactions.EditTransactionUseCase
+import com.maymoney.app.domain.usecase.transactions.GetPickerAccountsUseCase
+import com.maymoney.app.domain.usecase.transactions.GetTransactionCardUseCase
+import com.maymoney.app.domain.usecase.transactions.GetTransactionDateLimitUseCase
+import com.maymoney.app.domain.usecase.transactions.GetTransactionListUseCase
 
 /**
  * ظرف ساده و دستی وابستگی‌ها (بدون Hilt). یک نمونه برای کل برنامه کافی است و همه‌چیز lazy ساخته می‌شود،
@@ -200,7 +206,15 @@ class AppContainer(context: Context) {
 
     // ثبت سند ساده (مرحلهٔ ۵د، آزمایشی و فقط پیش‌نمایش debug): فقط پایگاه دادهٔ Native؛ kv_store/WebView دست‌نخورده.
     // فاز C (C-1): سند تازه در ابتدای آرایه (مثل `[L, ...se]`)، ویرایش و حذف سند ساده؛ هر تغییر چندسطری در یک تراکنش Room.
-    private val transactionWriter: TransactionWriteRepositoryImpl by lazy { TransactionWriteRepositoryImpl(database.transactionDao(), transactionRunner, database.transactionLegDao()) }
+    private val transactionWriter: TransactionWriteRepositoryImpl by lazy {
+        TransactionWriteRepositoryImpl(database.transactionDao(), transactionRunner, database.transactionLegDao(), database.accountDao())
+    }
+
+    // فاز C (C-2): پیوست تصویر سند در پوشهٔ خود Native (پوشهٔ WebView فقط خوانده می‌شود) و میانبر «ذخیره به عنوان میانبر».
+    val transactionAttachments: TransactionAttachmentRepository by lazy {
+        TransactionAttachmentRepositoryImpl(java.io.File(appContext.filesDir, "native_attachments"), java.io.File(appContext.filesDir, "hesabno_attachments"))
+    }
+    private val shortcutWriter: ShortcutWriteRepository by lazy { ShortcutWriteRepositoryImpl(database.shortcutDao()) }
     val transactionWriteRepository: TransactionWriteRepository get() = transactionWriter
     private val timeOfDay: () -> String = {
         val now = java.util.Calendar.getInstance()
@@ -216,10 +230,22 @@ class AppContainer(context: Context) {
             transactionWriteRepository,
             clock = System::currentTimeMillis,
             timeOfDay = timeOfDay,
+            attachments = transactionAttachments,
+            shortcuts = shortcutWriter,
         )
     }
     val editTransaction: EditTransactionUseCase by lazy {
-        EditTransactionUseCase(transactionWriter, ledgerAccounts, TransactionExtraFields::references, timeOfDay)
+        EditTransactionUseCase(
+            transactionWriter, ledgerAccounts, TransactionExtraFields::references, TransactionLegMapper::records, transactionAttachments, timeOfDay,
+        )
+    }
+
+    // فاز C (C-2): «اصلاحی / برگشت وجه» (قالب سند اصلاحی، رسید برگشت وجه 132/133) فقط در پایگاه دادهٔ Native.
+    val correctionDocument: CorrectionDocumentUseCase by lazy {
+        CorrectionDocumentUseCase(
+            transactionWriter, transactionListRepository, ledgerAccounts, transactionWriter, TransactionExtraFields::references,
+            TransactionLegMapper::records, System::currentTimeMillis, timeOfDay, transactionAttachments,
+        )
     }
     // فاز C (C-1b): جزئیات کارت بازشدهٔ فهرست تراکنش‌ها.
     val getTransactionCard: GetTransactionCardUseCase by lazy {

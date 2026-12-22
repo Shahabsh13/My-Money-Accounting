@@ -1,6 +1,7 @@
 package com.maymoney.app.domain.usecase.transactions
 
 import com.maymoney.app.domain.model.AddTransactionResult
+import com.maymoney.app.domain.model.CompoundLegRecord
 import com.maymoney.app.domain.model.LinkedCancelOpen
 import com.maymoney.app.domain.model.LinkedCancelResult
 import com.maymoney.app.domain.model.LinkedDocumentNotice
@@ -10,12 +11,13 @@ import com.maymoney.app.domain.model.TransactionDeleteUndo
 import com.maymoney.app.domain.model.TransactionDraft
 import com.maymoney.app.domain.model.TransactionEditOpen
 import com.maymoney.app.domain.model.TransactionReferenceFields
+import com.maymoney.app.domain.repository.TransactionAttachmentRepository
 import com.maymoney.app.domain.repository.TransactionEditRepository
 import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
 
 /**
  * ویرایش و حذف سند موجود (فاز C، برش C-1) فقط در پایگاه دادهٔ Native:
- * - [open]: قفل اسناد مرتبط 201 (پنجره)، سپس فقط سند ساده ([TransactionEditRules.unsupportedKind]) با پیش‌پر فرم.
+ * - [open]: قفل اسناد مرتبط 201 (پنجره)، سپس سند ساده، مرکب یا اصلاحی ([TransactionEditRules.unsupportedKind]، C-2) با پیش‌پر فرم.
  * - [update]: اعتبارسنجی `nt` ([AddTransactionRules.validate]) و جایگزینی در همان ترتیب (`Y` = `onUpdate`).
  * - [delete]: «بله، حذف شود» (`oe` = `onDelete`)؛ قفل 201 دوباره بررسی می‌شود (مثل رهگیری کلیک 201)، سند حذف و
  *   `reversedByDocNumber === documentNumber || id` از اسناد دیگر پاک می‌شود.
@@ -31,14 +33,26 @@ class EditTransactionUseCase(
     private val repository: TransactionEditRepository,
     private val accounts: LedgerAccountsSource,
     private val references: (Transaction) -> TransactionReferenceFields,
+    private val legs: (String?) -> List<CompoundLegRecord> = { emptyList() },
+    private val attachments: TransactionAttachmentRepository? = null,
     private val timeOfDay: () -> String,
 ) {
     suspend fun open(position: Int): TransactionEditOpen {
-        val t = repository.getAt(position) ?: return TransactionEditOpen.Missing
+        val t = repository.getWithLegsAt(position) ?: return TransactionEditOpen.Missing
         LinkedDocumentRules.lock(t, repository.getReferenceCandidates(), references)?.let { return TransactionEditOpen.Locked(it) }
         val kind = TransactionEditRules.unsupportedKind(t, isDependent(t))
         if (kind != null) return TransactionEditOpen.Unsupported(kind)
-        return TransactionEditOpen.Editable(t, TransactionEditRules.prefill(t, accounts.accounts()))
+        return TransactionEditOpen.Editable(t, prefill(t))
+    }
+
+    /** پیش‌پر فرم (C-2: با ردیف‌های مرکب). */
+    suspend fun prefill(t: Transaction) =
+        TransactionEditRules.prefill(t, accounts.accounts(), legs(t.compoundSourcesJson), legs(t.compoundDestinationsJson))
+
+    /** محتوای پیوست `attref:` برای پیش‌نمایش فرم (null یعنی پیدا نشد؛ B66). */
+    suspend fun resolveAttachment(stored: String?): String? {
+        if (stored == null || !AttachmentRules.isRef(stored)) return null
+        return attachments?.read(AttachmentRules.sanitizeId(stored))
     }
 
     /** سند وابسته: `parentsFor(t)` ناخالی (نامزدها با `documentNumber`/`id` برابر مرجع‌های لاتین‌شدهٔ [t]). */
@@ -49,10 +63,17 @@ class EditTransactionUseCase(
     }
 
     /** ذخیرهٔ تغییرات سند [original] در ترتیب [position]؛ فرم ناقص هیچ نمی‌نویسد. */
-    suspend fun update(position: Int, original: Transaction, draft: TransactionDraft, today: String): AddTransactionResult {
-        val errors = AddTransactionRules.validate(draft, accounts.accounts())
+    suspend fun update(
+        position: Int,
+        original: Transaction,
+        draft: TransactionDraft,
+        today: String,
+        money: (Long) -> String = AddTransactionUseCase::defaultMoney,
+    ): AddTransactionResult {
+        val errors = AddTransactionRules.validateAny(draft, accounts.accounts(), money)
         if (errors.isNotEmpty()) return AddTransactionResult.Invalid(errors)
-        val updated = TransactionEditRules.apply(original, draft, timeOfDay(), today)
+        val stored = draft.copy(attachment = AddTransactionUseCase.storeAttachment(draft.attachment, attachments))
+        val updated = TransactionEditRules.apply(original, stored, timeOfDay(), today)
         return AddTransactionResult.Saved(repository.replaceAt(position, updated.copy(position = position)))
     }
 

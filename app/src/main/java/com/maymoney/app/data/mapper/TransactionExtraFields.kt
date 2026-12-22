@@ -69,6 +69,8 @@ object TransactionExtraFields {
             resolutionAccount = resolution?.takeIf(::truthy)?.let { (it as? JsonPrimitive)?.content ?: it.toString() },
             hasRefundState = present(obj?.get("refundAmount")) || present(obj?.get("refundStatus")),
             checkReturnedWithCorrection = returned,
+            refundOfDocNumber = obj?.get("refundOfDocNumber")?.let(::scalarText),
+            categoryAccountId = obj?.get("categoryAccountId")?.takeIf(::present)?.let { (it as? JsonPrimitive)?.let { p -> if (p.isString) p.content else jsNumberText(p) } ?: it.toString() },
         )
     }
 

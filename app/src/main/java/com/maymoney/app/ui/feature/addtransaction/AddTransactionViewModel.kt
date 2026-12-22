@@ -341,6 +341,9 @@ class AddTransactionViewModel(
         viewModelScope.launch {
             when (val r = edit.open(position)) {
                 is TransactionEditOpen.Editable -> {
+                    // C-2 (گام دامنه/داده): فرم Native هنوز حالت سند اصلاحی و مرکب را نمی‌کشد؛ تا رابط آن‌ها مثل پیش نشان داده نمی‌شوند.
+                    if (r.transaction.isReversal == true) return@launch onUnsupported("reversal")
+                    if (r.prefill.compound) return@launch onUnsupported("compound")
                     prepareEdit(position, r.transaction, r.prefill)
                     onOpened()
                     // فیلد مبلغ `autoFocus` دارد؛ صفحه‌کلید مبلغ 214 در ویرایش هم باز می‌شود.

@@ -45,6 +45,16 @@ object AddTransactionRules {
         (party.group != "expense" && party.group != "income") || party.parentId != null ||
             accounts.none { it.parentId != null && it.parentId == party.id }
 
+    /**
+     * خطاهای `nt` هر دو شاخه: سند مرکب ([CompoundDocumentRules.validate]، [money] قالب `Ze`) یا سند ساده ([validate]).
+     */
+    fun validateAny(draft: TransactionDraft, accounts: List<Account>, money: (Long) -> String): List<TransactionDraftError> =
+        if (draft.compound) CompoundDocumentRules.validate(draft, accounts, money) else validate(draft, accounts)
+
+    /** رکورد نهایی هر دو شاخه (`Bt` مرکب یا `Xs` ساده). */
+    fun buildAny(draft: TransactionDraft, id: Long, documentNumber: Long, time: String, today: String): Transaction =
+        if (draft.compound) CompoundDocumentRules.build(draft, id, documentNumber, time, today) else build(draft, id, documentNumber, time, today)
+
     /** خطاهای `nt` به همان ترتیب WebView. */
     fun validate(draft: TransactionDraft, accounts: List<Account>): List<TransactionDraftError> {
         val errors = ArrayList<TransactionDraftError>()
@@ -87,7 +97,10 @@ object AddTransactionRules {
         return next
     }
 
-    /** شیء سند `Xs` (شاخهٔ غیرمرکب و غیرچک) برای فرم معتبر. */
+    /**
+     * شیء سند `Xs` (شاخهٔ غیرمرکب و غیرچک) برای فرم معتبر. C-2: پروژه، عضو خانواده و پیوست از فیلدهای صریح فرم
+     * (`ne || undefined`، `Ee || undefined`، مرجع پیوست).
+     */
     fun build(draft: TransactionDraft, id: Long, documentNumber: Long, time: String, today: String): Transaction {
         val party = requireNotNull(draft.party)
         val wallet = requireNotNull(draft.wallet)
@@ -108,12 +121,12 @@ object AddTransactionRules {
             method = "normal",
             account = if (transfer) party.name else wallet.name,
             destinationAccount = if (transfer) wallet.name else null,
-            project = null,
-            familyMember = null,
+            project = draft.project?.takeIf { it.isNotEmpty() },
+            familyMember = draft.familyMember?.takeIf { it.isNotEmpty() },
             notes = description.ifEmpty { null },
             description = null,
             hasManualDescription = description.isNotEmpty(),
-            attachment = null,
+            attachment = draft.attachment?.takeIf { it.isNotEmpty() },
             isCompound = null,
             compoundSourcesJson = null,
             compoundDestinationsJson = null,

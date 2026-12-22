@@ -1,0 +1,1284 @@
+{
+  "accounts": [
+    {
+      "id": 1,
+      "group": "bank",
+      "code": "11001",
+      "name": "بانک ملت",
+      "picture": "🏦",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 2,
+      "group": "cash",
+      "code": "11101",
+      "name": "صندوق",
+      "picture": "💵",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 3,
+      "group": "expense",
+      "code": "501",
+      "name": "خوراک",
+      "picture": "🍞",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 4,
+      "group": "expense",
+      "code": "50101",
+      "name": "نان",
+      "picture": "🥖",
+      "parentId": 3,
+      "active": true
+    },
+    {
+      "id": 5,
+      "group": "expense",
+      "code": "502",
+      "name": "اجاره",
+      "picture": "🏠",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 6,
+      "group": "income",
+      "code": "401",
+      "name": "حقوق",
+      "picture": "💰",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 7,
+      "group": "income",
+      "code": "402",
+      "name": "فروش",
+      "picture": "🛒",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 8,
+      "group": "income",
+      "code": "40201",
+      "name": "فروش آنلاین",
+      "picture": "🌐",
+      "parentId": 7,
+      "active": true
+    },
+    {
+      "id": 9,
+      "group": "person",
+      "code": "13001",
+      "name": "علی",
+      "picture": "👤",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 10,
+      "group": "bank",
+      "code": "11002",
+      "name": "بانک ملی",
+      "picture": "🏦",
+      "parentId": null,
+      "active": true
+    }
+  ],
+  "money": [
+    {
+      "value": 0,
+      "text": "۰ ریال"
+    },
+    {
+      "value": 7,
+      "text": "۷ ریال"
+    },
+    {
+      "value": 1000,
+      "text": "۱،۰۰۰ ریال"
+    },
+    {
+      "value": 1234567,
+      "text": "۱،۲۳۴،۵۶۷ ریال"
+    },
+    {
+      "value": 99999999,
+      "text": "۹۹،۹۹۹،۹۹۹ ریال"
+    }
+  ],
+  "compound": [
+    {
+      "name": "expense-balanced",
+      "type": "expense",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "attachment": "",
+      "date": "1405/10/01",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 42,
+      "sources": [
+        {
+          "id": "src-1",
+          "account": "بانک ملت",
+          "amount": 600000,
+          "description": ""
+        },
+        {
+          "id": "src-2",
+          "account": "صندوق",
+          "amount": 400000,
+          "description": "  نقد "
+        }
+      ],
+      "destinations": [
+        {
+          "id": "dst-1",
+          "account": "اجاره",
+          "amount": 700000,
+          "description": ""
+        },
+        {
+          "id": "dst-2",
+          "account": "نان",
+          "amount": 300000,
+          "description": ""
+        }
+      ],
+      "errors": [],
+      "sums": {
+        "ve": 1000000,
+        "je": 1000000,
+        "Me": 0,
+        "Be": true
+      },
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 42,
+        "title": "اجاره + نان",
+        "category": "پرداخت مرکب",
+        "amount": 1000000,
+        "date": "1405/10/01",
+        "time": "12:34:56",
+        "type": "expense",
+        "method": "normal",
+        "account": "بانک ملت + صندوق",
+        "destinationAccount": "اجاره + نان",
+        "hasManualDescription": false,
+        "isCompound": true,
+        "compoundSources": [
+          {
+            "id": "src-1",
+            "account": "بانک ملت",
+            "amount": 600000
+          },
+          {
+            "id": "src-2",
+            "account": "صندوق",
+            "amount": 400000,
+            "description": "نقد"
+          }
+        ],
+        "compoundDestinations": [
+          {
+            "id": "dst-1",
+            "account": "اجاره",
+            "amount": 700000
+          },
+          {
+            "id": "dst-2",
+            "account": "نان",
+            "amount": 300000
+          }
+        ]
+      },
+      "shortcutRecord": null
+    },
+    {
+      "name": "expense-unbalanced",
+      "type": "expense",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "attachment": "",
+      "date": "1405/10/01",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 42,
+      "sources": [
+        {
+          "id": "src-1",
+          "account": "بانک ملت",
+          "amount": 600000,
+          "description": ""
+        }
+      ],
+      "destinations": [
+        {
+          "id": "dst-1",
+          "account": "اجاره",
+          "amount": 700000,
+          "description": ""
+        }
+      ],
+      "errors": [
+        {
+          "field": "compoundBalance",
+          "message": "سند مرکب تراز نیست (اختلاف: ۱۰۰،۰۰۰ ریال). برای تراز شدن خودکار، روی دکمه «تراز خودکار» بزنید."
+        }
+      ],
+      "sums": {
+        "ve": 600000,
+        "je": 700000,
+        "Me": -100000,
+        "Be": false
+      },
+      "record": null,
+      "shortcutRecord": null
+    },
+    {
+      "name": "expense-empty",
+      "type": "expense",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "attachment": "",
+      "date": "1405/10/01",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 42,
+      "sources": [
+        {
+          "id": "src-1",
+          "account": null,
+          "amount": 0,
+          "description": ""
+        }
+      ],
+      "destinations": [
+        {
+          "id": "dst-1",
+          "account": null,
+          "amount": 0,
+          "description": ""
+        }
+      ],
+      "errors": [
+        {
+          "field": "compoundSourceAccount",
+          "message": "حساب پرداخت (بانک یا صندوق) در یک یا چند ردیف مشخص نشده است."
+        },
+        {
+          "field": "compoundDestAccount",
+          "message": "سرفصل هزینه/طرف‌حساب در یک یا چند ردیف مقصد مشخص نشده است."
+        },
+        {
+          "field": "compoundSourceAmountZero",
+          "message": "مبلغ تمامی ردیف‌های بخش اول باید مشخص و بزرگتر از صفر باشد."
+        },
+        {
+          "field": "compoundDestAmountZero",
+          "message": "مبلغ تمامی ردیف‌های بخش دوم باید مشخص و بزرگتر از صفر باشد."
+        },
+        {
+          "field": "compoundAmountZero",
+          "message": "مجموع مبالغ سند مرکب نمی‌تواند صفر باشد."
+        }
+      ],
+      "sums": {
+        "ve": 0,
+        "je": 0,
+        "Me": 0,
+        "Be": false
+      },
+      "record": null,
+      "shortcutRecord": null
+    },
+    {
+      "name": "expense-missing-amount",
+      "type": "expense",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "attachment": "",
+      "date": "1405/10/01",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 42,
+      "sources": [
+        {
+          "id": "src-1",
+          "account": "بانک ملت",
+          "amount": 0,
+          "description": ""
+        }
+      ],
+      "destinations": [
+        {
+          "id": "dst-1",
+          "account": "اجاره",
+          "amount": 500,
+          "description": ""
+        }
+      ],
+      "errors": [
+        {
+          "field": "compoundSourceAmountZero",
+          "message": "مبلغ تمامی ردیف‌های بخش اول باید مشخص و بزرگتر از صفر باشد."
+        },
+        {
+          "field": "compoundAmountZero",
+          "message": "مجموع مبالغ سند مرکب نمی‌تواند صفر باشد."
+        }
+      ],
+      "sums": {
+        "ve": 0,
+        "je": 500,
+        "Me": -500,
+        "Be": false
+      },
+      "record": null,
+      "shortcutRecord": null
+    },
+    {
+      "name": "expense-general",
+      "type": "expense",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "attachment": "",
+      "date": "1405/10/01",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 42,
+      "sources": [
+        {
+          "id": "src-1",
+          "account": "بانک ملت",
+          "amount": 1000,
+          "description": ""
+        }
+      ],
+      "destinations": [
+        {
+          "id": "dst-1",
+          "account": "خوراک",
+          "amount": 1000,
+          "description": ""
+        }
+      ],
+      "errors": [],
+      "sums": {
+        "ve": 1000,
+        "je": 1000,
+        "Me": 0,
+        "Be": false
+      },
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 42,
+        "title": "خوراک",
+        "category": "پرداخت مرکب",
+        "amount": 1000,
+        "date": "1405/10/01",
+        "time": "12:34:56",
+        "type": "expense",
+        "method": "normal",
+        "account": "بانک ملت",
+        "destinationAccount": "خوراک",
+        "hasManualDescription": false,
+        "isCompound": true,
+        "compoundSources": [
+          {
+            "id": "src-1",
+            "account": "بانک ملت",
+            "amount": 1000
+          }
+        ],
+        "compoundDestinations": [
+          {
+            "id": "dst-1",
+            "account": "خوراک",
+            "amount": 1000
+          }
+        ]
+      },
+      "shortcutRecord": null
+    },
+    {
+      "name": "income-general",
+      "type": "income",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "attachment": "",
+      "date": "1405/10/01",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 42,
+      "sources": [
+        {
+          "id": "src-1",
+          "account": "فروش",
+          "amount": 2000,
+          "description": ""
+        }
+      ],
+      "destinations": [
+        {
+          "id": "dst-1",
+          "account": "بانک ملی",
+          "amount": 2000,
+          "description": ""
+        }
+      ],
+      "errors": [],
+      "sums": {
+        "ve": 2000,
+        "je": 2000,
+        "Me": 0,
+        "Be": false
+      },
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 42,
+        "title": "فروش",
+        "category": "دریافت مرکب",
+        "amount": 2000,
+        "date": "1405/10/01",
+        "time": "12:34:56",
+        "type": "income",
+        "method": "normal",
+        "account": "فروش",
+        "destinationAccount": "بانک ملی",
+        "hasManualDescription": false,
+        "isCompound": true,
+        "compoundSources": [
+          {
+            "id": "src-1",
+            "account": "فروش",
+            "amount": 2000
+          }
+        ],
+        "compoundDestinations": [
+          {
+            "id": "dst-1",
+            "account": "بانک ملی",
+            "amount": 2000
+          }
+        ]
+      },
+      "shortcutRecord": null
+    },
+    {
+      "name": "income-balanced",
+      "type": "income",
+      "description": " تسویه دو فاکتور ",
+      "project": "بازسازی",
+      "familyMember": "مادر",
+      "attachment": "",
+      "date": "1405/10/01",
+      "shortcut": "",
+      "editing": null,
+      "documentNumber": 42,
+      "sources": [
+        {
+          "id": "src-1",
+          "account": "حقوق",
+          "amount": 5000000,
+          "description": ""
+        },
+        {
+          "id": "src-9",
+          "account": "فروش آنلاین",
+          "amount": 250000,
+          "description": ""
+        }
+      ],
+      "destinations": [
+        {
+          "id": "dst-1",
+          "account": "بانک ملی",
+          "amount": 5250000,
+          "description": ""
+        }
+      ],
+      "errors": [],
+      "sums": {
+        "ve": 5250000,
+        "je": 5250000,
+        "Me": 0,
+        "Be": true
+      },
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 42,
+        "title": "تسویه دو فاکتور",
+        "category": "دریافت مرکب",
+        "amount": 5250000,
+        "date": "1405/10/01",
+        "time": "12:34:56",
+        "type": "income",
+        "method": "normal",
+        "account": "حقوق + فروش آنلاین",
+        "destinationAccount": "بانک ملی",
+        "project": "بازسازی",
+        "familyMember": "مادر",
+        "notes": "تسویه دو فاکتور",
+        "hasManualDescription": true,
+        "isCompound": true,
+        "compoundSources": [
+          {
+            "id": "src-1",
+            "account": "حقوق",
+            "amount": 5000000
+          },
+          {
+            "id": "src-9",
+            "account": "فروش آنلاین",
+            "amount": 250000
+          }
+        ],
+        "compoundDestinations": [
+          {
+            "id": "dst-1",
+            "account": "بانک ملی",
+            "amount": 5250000
+          }
+        ]
+      },
+      "shortcutRecord": {
+        "id": 1766400000001,
+        "name": "تسویه دو فاکتور",
+        "type": "transfer",
+        "from": "حقوق + فروش آنلاین",
+        "to": "بانک ملی",
+        "project": "بازسازی",
+        "familyMember": "مادر",
+        "description": " تسویه دو فاکتور ",
+        "enabled": true
+      }
+    },
+    {
+      "name": "income-shortcut-named",
+      "type": "income",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "attachment": "",
+      "date": "1405/10/01",
+      "shortcut": " حقوق ماهانه ",
+      "editing": null,
+      "documentNumber": 42,
+      "sources": [
+        {
+          "id": "src-1",
+          "account": "حقوق",
+          "amount": 10,
+          "description": ""
+        }
+      ],
+      "destinations": [
+        {
+          "id": "dst-1",
+          "account": "صندوق",
+          "amount": 10,
+          "description": ""
+        }
+      ],
+      "errors": [],
+      "sums": {
+        "ve": 10,
+        "je": 10,
+        "Me": 0,
+        "Be": true
+      },
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 42,
+        "title": "حقوق",
+        "category": "دریافت مرکب",
+        "amount": 10,
+        "date": "1405/10/01",
+        "time": "12:34:56",
+        "type": "income",
+        "method": "normal",
+        "account": "حقوق",
+        "destinationAccount": "صندوق",
+        "hasManualDescription": false,
+        "isCompound": true,
+        "compoundSources": [
+          {
+            "id": "src-1",
+            "account": "حقوق",
+            "amount": 10
+          }
+        ],
+        "compoundDestinations": [
+          {
+            "id": "dst-1",
+            "account": "صندوق",
+            "amount": 10
+          }
+        ]
+      },
+      "shortcutRecord": {
+        "id": 1766400000001,
+        "name": "حقوق ماهانه",
+        "type": "transfer",
+        "from": "حقوق",
+        "to": "صندوق",
+        "enabled": true
+      }
+    },
+    {
+      "name": "expense-attachment-no-date",
+      "type": "expense",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "attachment": "data:image/png;base64,iVBORw0KGgo=",
+      "date": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 42,
+      "sources": [
+        {
+          "id": "src-1",
+          "account": "صندوق",
+          "amount": 99,
+          "description": ""
+        }
+      ],
+      "destinations": [
+        {
+          "id": "dst-1",
+          "account": "علی",
+          "amount": 99,
+          "description": ""
+        }
+      ],
+      "errors": [],
+      "sums": {
+        "ve": 99,
+        "je": 99,
+        "Me": 0,
+        "Be": true
+      },
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 42,
+        "title": "علی",
+        "category": "پرداخت مرکب",
+        "amount": 99,
+        "date": "1405/10/02",
+        "time": "12:34:56",
+        "type": "expense",
+        "method": "normal",
+        "account": "صندوق",
+        "destinationAccount": "علی",
+        "hasManualDescription": false,
+        "attachment": "attref:att_y_1fgj1jgt8fsap",
+        "isCompound": true,
+        "compoundSources": [
+          {
+            "id": "src-1",
+            "account": "صندوق",
+            "amount": 99
+          }
+        ],
+        "compoundDestinations": [
+          {
+            "id": "dst-1",
+            "account": "علی",
+            "amount": 99
+          }
+        ]
+      },
+      "shortcutRecord": null
+    },
+    {
+      "name": "edit-compound",
+      "type": "expense",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "attachment": "",
+      "date": "1405/10/01",
+      "shortcut": null,
+      "editing": {
+        "id": 77,
+        "documentNumber": 12,
+        "time": "08:00:00"
+      },
+      "documentNumber": 42,
+      "sources": [
+        {
+          "id": "src-1",
+          "account": "بانک ملت",
+          "amount": 5,
+          "description": ""
+        }
+      ],
+      "destinations": [
+        {
+          "id": "dst-1",
+          "account": "اجاره",
+          "amount": 5,
+          "description": ""
+        }
+      ],
+      "errors": [],
+      "sums": {
+        "ve": 5,
+        "je": 5,
+        "Me": 0,
+        "Be": true
+      },
+      "record": {
+        "id": 77,
+        "documentNumber": 12,
+        "title": "اجاره",
+        "category": "پرداخت مرکب",
+        "amount": 5,
+        "date": "1405/10/01",
+        "time": "08:00:00",
+        "type": "expense",
+        "method": "normal",
+        "account": "بانک ملت",
+        "destinationAccount": "اجاره",
+        "hasManualDescription": false,
+        "isCompound": true,
+        "compoundSources": [
+          {
+            "id": "src-1",
+            "account": "بانک ملت",
+            "amount": 5
+          }
+        ],
+        "compoundDestinations": [
+          {
+            "id": "dst-1",
+            "account": "اجاره",
+            "amount": 5
+          }
+        ]
+      },
+      "shortcutRecord": null
+    }
+  ],
+  "simple": [
+    {
+      "name": "expense-project",
+      "type": "expense",
+      "party": "نان",
+      "wallet": "صندوق",
+      "amount": 120000,
+      "fee": 0,
+      "description": "",
+      "project": "بازسازی",
+      "familyMember": "پدر",
+      "attachment": "data:image/jpeg;base64,/9j/4AAQ",
+      "date": "1405/10/01",
+      "shortcut": "",
+      "documentNumber": 7,
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 7,
+        "title": "نان",
+        "category": "نان",
+        "amount": 120000,
+        "date": "1405/10/01",
+        "time": "12:34:56",
+        "type": "expense",
+        "method": "normal",
+        "account": "صندوق",
+        "project": "بازسازی",
+        "familyMember": "پدر",
+        "hasManualDescription": false,
+        "attachment": "attref:att_v_1506cehv3au3q"
+      },
+      "shortcutRecord": {
+        "id": 1766400000001,
+        "name": "نان",
+        "type": "expense",
+        "from": "صندوق",
+        "to": "نان",
+        "project": "بازسازی",
+        "familyMember": "پدر",
+        "enabled": true
+      }
+    },
+    {
+      "name": "income-label-only",
+      "type": "income",
+      "party": "حقوق",
+      "wallet": "بانک ملت",
+      "amount": 120000,
+      "fee": 0,
+      "description": " بابت آذر ",
+      "project": "",
+      "familyMember": "",
+      "attachment": "legacy-note.pdf",
+      "date": "1405/10/01",
+      "shortcut": " حقوق ",
+      "documentNumber": 7,
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 7,
+        "title": "بابت آذر",
+        "category": "حقوق",
+        "amount": 120000,
+        "date": "1405/10/01",
+        "time": "12:34:56",
+        "type": "income",
+        "method": "normal",
+        "account": "بانک ملت",
+        "notes": "بابت آذر",
+        "hasManualDescription": true,
+        "attachment": "legacy-note.pdf"
+      },
+      "shortcutRecord": {
+        "id": 1766400000001,
+        "name": "حقوق",
+        "type": "income",
+        "from": "بانک ملت",
+        "to": "حقوق",
+        "description": " بابت آذر ",
+        "enabled": true
+      }
+    },
+    {
+      "name": "transfer-fee",
+      "type": "transfer",
+      "party": "بانک ملت",
+      "wallet": "صندوق",
+      "amount": 120000,
+      "fee": 3000,
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "attachment": "",
+      "date": "1405/10/01",
+      "shortcut": "",
+      "documentNumber": 7,
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 7,
+        "title": "انتقال به صندوق",
+        "category": "انتقال",
+        "amount": 120000,
+        "date": "1405/10/01",
+        "time": "12:34:56",
+        "type": "transfer",
+        "method": "normal",
+        "account": "بانک ملت",
+        "destinationAccount": "صندوق",
+        "hasManualDescription": false,
+        "feeAmount": 3000,
+        "feeAccount": "هزینه کارمزد و بهره"
+      },
+      "shortcutRecord": {
+        "id": 1766400000001,
+        "name": "بانک ملت",
+        "type": "transfer",
+        "from": "صندوق",
+        "to": "بانک ملت",
+        "enabled": true
+      }
+    }
+  ],
+  "templates": [
+    {
+      "original": {
+        "id": 1,
+        "documentNumber": 5,
+        "title": "خرید نان",
+        "category": "نان",
+        "amount": 250000,
+        "date": "1405/09/01",
+        "time": "10:00:00",
+        "type": "expense",
+        "method": "normal",
+        "account": "صندوق",
+        "project": "بازسازی",
+        "familyMember": "پدر",
+        "feeAmount": 1000,
+        "feeAccount": "هزینه کارمزد و بهره"
+      },
+      "template": {
+        "id": 1766400000000,
+        "documentNumber": 31,
+        "title": "برگشت وجه از سند #۵: خرید نان",
+        "category": "نان",
+        "amount": 250000,
+        "date": "1405/10/02",
+        "time": "12:34:56",
+        "type": "income",
+        "method": "normal",
+        "account": "صندوق",
+        "project": "بازسازی",
+        "feeAmount": 1000,
+        "feeAccount": "هزینه کارمزد و بهره",
+        "isReversal": true,
+        "reversalOfDocNumber": 5,
+        "hasManualDescription": false
+      }
+    },
+    {
+      "original": {
+        "id": 2,
+        "documentNumber": 6,
+        "title": "حقوق آذر",
+        "category": "حقوق",
+        "amount": 9000000,
+        "date": "1405/09/02",
+        "type": "income",
+        "method": "normal",
+        "account": "بانک ملت"
+      },
+      "template": {
+        "id": 1766400000000,
+        "documentNumber": 31,
+        "title": "برگشت وجه از سند #۶: حقوق آذر",
+        "category": "حقوق",
+        "amount": 9000000,
+        "date": "1405/10/02",
+        "time": "12:34:56",
+        "type": "expense",
+        "method": "normal",
+        "account": "بانک ملت",
+        "feeAmount": 0,
+        "feeAccount": "بانک ملت",
+        "isReversal": true,
+        "reversalOfDocNumber": 6,
+        "hasManualDescription": false
+      }
+    },
+    {
+      "original": {
+        "id": 3,
+        "title": "انتقال به صندوق",
+        "category": "انتقال",
+        "amount": 500000,
+        "date": "1405/09/03",
+        "type": "transfer",
+        "method": "normal",
+        "account": "بانک ملت",
+        "destinationAccount": "صندوق",
+        "feeAmount": 2000
+      },
+      "template": {
+        "id": 1766400000000,
+        "documentNumber": 31,
+        "title": "برگشت انتقال از سند #۳: انتقال به صندوق",
+        "category": "انتقال",
+        "amount": 500000,
+        "date": "1405/10/02",
+        "time": "12:34:56",
+        "type": "transfer",
+        "method": "normal",
+        "account": "صندوق",
+        "destinationAccount": "بانک ملت",
+        "feeAmount": 2000,
+        "feeAccount": "بانک ملت",
+        "isReversal": true,
+        "reversalOfDocNumber": 3,
+        "hasManualDescription": false
+      }
+    },
+    {
+      "original": {
+        "id": 4,
+        "documentNumber": "۱۲",
+        "title": "پرداخت مرکب",
+        "category": "پرداخت مرکب",
+        "amount": 1000,
+        "type": "expense",
+        "account": "بانک ملت + صندوق",
+        "destinationAccount": "اجاره",
+        "isCompound": true,
+        "compoundSources": [
+          {
+            "id": "src-1",
+            "account": "بانک ملت",
+            "amount": 600
+          },
+          {
+            "id": "src-2",
+            "account": "صندوق",
+            "amount": 400
+          }
+        ],
+        "compoundDestinations": [
+          {
+            "id": "dst-1",
+            "account": "اجاره",
+            "amount": 1000
+          }
+        ]
+      },
+      "template": {
+        "id": 1766400000000,
+        "documentNumber": 31,
+        "title": "برگشت سند مرکب #۱۲: پرداخت مرکب",
+        "category": "سند اصلاحی",
+        "amount": 1000,
+        "date": "1405/10/02",
+        "time": "12:34:56",
+        "type": "expense",
+        "method": "normal",
+        "account": "اجاره",
+        "destinationAccount": "بانک ملت + صندوق",
+        "isCompound": true,
+        "compoundSources": [
+          {
+            "id": "src-*",
+            "account": "اجاره",
+            "amount": 1000,
+            "description": "برگشت وجه از اجاره"
+          }
+        ],
+        "compoundDestinations": [
+          {
+            "id": "dst-*",
+            "account": "بانک ملت",
+            "amount": 600,
+            "description": "برگشت به بانک ملت"
+          },
+          {
+            "id": "dst-*",
+            "account": "صندوق",
+            "amount": 400,
+            "description": "برگشت به صندوق"
+          }
+        ],
+        "feeAmount": 0,
+        "feeAccount": "بانک ملت + صندوق",
+        "isReversal": true,
+        "reversalOfDocNumber": "۱۲",
+        "hasManualDescription": false
+      }
+    }
+  ],
+  "refund": {
+    "documents": [
+      {
+        "id": 1766300000000,
+        "title": "بی‌شماره زمانی",
+        "type": "expense",
+        "amount": 10,
+        "account": "صندوق",
+        "category": "نان",
+        "refundEntries": [],
+        "relatedCorrection": false,
+        "refundedTotal": 0,
+        "refundedTotalExcept901": 0
+      },
+      {
+        "id": 900,
+        "documentNumber": 9,
+        "title": "اجاره آذر",
+        "category": "اجاره",
+        "amount": 1000000,
+        "type": "expense",
+        "method": "normal",
+        "account": " بانک  ملت ",
+        "project": "خانه",
+        "refundEntries": [
+          901
+        ],
+        "relatedCorrection": false,
+        "refundedTotal": 300000,
+        "refundedTotalExcept901": 0
+      },
+      {
+        "id": 901,
+        "documentNumber": 10,
+        "title": "برگشت وجه از سند #9: اجاره آذر",
+        "category": "برگشت وجه",
+        "categoryAccountId": 77,
+        "amount": 300000,
+        "type": "income",
+        "method": "normal",
+        "account": "بانک ملت",
+        "isReversal": true,
+        "isRefundReceipt": true,
+        "refundOfDocNumber": 9,
+        "reversalOfDocNumber": 9,
+        "refundEntries": [],
+        "relatedCorrection": false,
+        "refundedTotal": 0,
+        "refundedTotalExcept901": 0
+      },
+      {
+        "id": 902,
+        "documentNumber": "۱۱",
+        "title": "سند دوم",
+        "category": "نان",
+        "categoryAccountId": 4,
+        "amount": 50000,
+        "type": "expense",
+        "method": "normal",
+        "account": "صندوق",
+        "refundEntries": [],
+        "relatedCorrection": true,
+        "refundedTotal": 0,
+        "refundedTotalExcept901": 0
+      },
+      {
+        "id": 903,
+        "documentNumber": 12,
+        "title": "اصلاحیه",
+        "category": "نان",
+        "amount": 50000,
+        "type": "income",
+        "account": "صندوق",
+        "isReversal": true,
+        "reversalOfDocNumber": "۱۱",
+        "refundEntries": [],
+        "relatedCorrection": false,
+        "refundedTotal": 0,
+        "refundedTotalExcept901": 0
+      },
+      {
+        "id": 5000000,
+        "title": "شناسهٔ کوچک",
+        "type": "income",
+        "amount": 1,
+        "account": "صندوق",
+        "refundEntries": [],
+        "relatedCorrection": false,
+        "refundedTotal": 0,
+        "refundedTotalExcept901": 0
+      },
+      {
+        "id": 904,
+        "documentNumber": 13,
+        "title": "چک",
+        "category": "اجاره",
+        "amount": 70,
+        "type": "expense",
+        "method": "check",
+        "account": "اسناد پرداختنی",
+        "refundEntries": [],
+        "relatedCorrection": false,
+        "refundedTotal": 0,
+        "refundedTotalExcept901": 0
+      }
+    ],
+    "ensureNew": {
+      "id": "*",
+      "group": "income",
+      "code": "403",
+      "name": "برگشت وجه",
+      "picture": "↩️",
+      "parentId": null,
+      "active": true,
+      "pinned": false,
+      "system": false
+    },
+    "ensureExisting": {
+      "id": 77,
+      "group": "income",
+      "code": "403",
+      "name": " برگشت  وجه",
+      "parentId": null
+    },
+    "ensureTaken": {
+      "id": "*",
+      "group": "income",
+      "code": "405",
+      "name": "برگشت وجه",
+      "picture": "↩️",
+      "parentId": null,
+      "active": true,
+      "pinned": false,
+      "system": false
+    },
+    "docNumbers": {
+      "webView132": 5000001,
+      "webView133": 1766300000001,
+      "webViewIe": 1
+    },
+    "groupOriginal": "expense",
+    "groupSecond": "expense",
+    "receipt": {
+      "id": "*",
+      "documentNumber": 1766300000001,
+      "title": "برگشت وجه از سند #9: اجاره آذر",
+      "category": "برگشت وجه",
+      "categoryAccountId": "*",
+      "amount": 200000,
+      "date": "۱۴۰۵/۱۰/۰۱",
+      "time": "۱۲:۳۴:۵۶",
+      "type": "income",
+      "method": "normal",
+      "account": "بانک ملت",
+      "project": "خانه",
+      "description": "واریز جزئی",
+      "hasManualDescription": true,
+      "isReversal": true,
+      "isRefundReceipt": true,
+      "refundCategoryGroup": "expense",
+      "refundOfDocNumber": 9,
+      "reversalOfDocNumber": 9
+    },
+    "originalAfterPartial": {
+      "refundAmount": 500000,
+      "refundStatus": "partial",
+      "reversedByDocNumber": null
+    },
+    "originalAfterFull": {
+      "refundAmount": 1000000,
+      "refundStatus": "refunded",
+      "reversedByDocNumber": 1766300000001
+    },
+    "edited": {
+      "id": 901,
+      "documentNumber": 10,
+      "title": "برگشت وجه از سند #9: اجاره آذر",
+      "category": "برگشت وجه",
+      "categoryAccountId": "*",
+      "amount": 450000,
+      "type": "income",
+      "method": "normal",
+      "account": "بانک ملت",
+      "isReversal": true,
+      "isRefundReceipt": true,
+      "refundOfDocNumber": 9,
+      "reversalOfDocNumber": 9,
+      "refundCategoryGroup": "expense"
+    }
+  },
+  "attachmentIds": [
+    {
+      "value": "att",
+      "id": "att_3_c1bnasjb5aul"
+    },
+    {
+      "value": "data:image/png;base64,iVBORw0KGgo=",
+      "id": "att_y_1fgj1jgt8fsap"
+    },
+    {
+      "value": "x*70000",
+      "id": "att_1i0g_1phz5hh1tj9x1v"
+    },
+    {
+      "value": "تصویر ۱۲۳",
+      "id": "att_9_1tztnqr1ay84cv"
+    },
+    {
+      "value": "",
+      "id": "att_0_ztntfp9zloz"
+    }
+  ]
+}

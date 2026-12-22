@@ -74,8 +74,11 @@ class TransactionEditRulesTest {
     fun unsupportedKinds() {
         assertNull(TransactionEditRules.unsupportedKind(doc(), dependent = false))
         assertEquals("dependent", TransactionEditRules.unsupportedKind(doc(), dependent = true))
-        assertEquals("reversal", TransactionEditRules.unsupportedKind(doc().copy(isReversal = true), dependent = true))
-        assertEquals("compound", TransactionEditRules.unsupportedKind(doc().copy(isCompound = true), dependent = false))
+        // C-2: سند اصلاحی و سند مرکب (غیرانتقال) ویرایش‌پذیر شدند؛ رسید برگشت وجه پنجرهٔ 132 و مرکبِ انتقال هنوز نه.
+        assertNull(TransactionEditRules.unsupportedKind(doc().copy(isReversal = true), dependent = true))
+        assertNull(TransactionEditRules.unsupportedKind(doc().copy(isCompound = true), dependent = false))
+        assertEquals("refundReceipt", TransactionEditRules.unsupportedKind(doc().copy(isReversal = true, isRefundReceipt = true), dependent = true))
+        assertEquals("compound", TransactionEditRules.unsupportedKind(doc(type = "transfer").copy(isCompound = true), dependent = false))
         assertEquals("check", TransactionEditRules.unsupportedKind(doc().copy(method = "check"), dependent = false))
         val check = EmbeddedCheck("1", null, "1405/10/01", null, null, "in_progress", null, null)
         assertEquals("check", TransactionEditRules.unsupportedKind(doc().copy(check = check), dependent = false))

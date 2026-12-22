@@ -85,7 +85,7 @@ class EditTransactionUseCaseTest {
     }
 
     @Test
-    fun correctedDocumentIsLockedAndCorrectionsAndChecksAreNotYetNative() = runBlocking {
+    fun correctedDocumentIsLockedCorrectionsOpenAndChecksAreNotYetNative() = runBlocking {
         val dao = JdbcTransactionDao(transactions)
         val edit = useCase(dao)
         val locked = edit.open(3) as TransactionEditOpen.Locked
@@ -93,7 +93,9 @@ class EditTransactionUseCaseTest {
         assertEquals(listOf("سند اصلاحی #5"), locked.notice.lines)
         assertTrue(edit.delete(3) is TransactionDeleteResult.Locked)
         assertEquals(13, dao.rows().size)
-        assertEquals(TransactionEditOpen.Unsupported("reversal"), edit.open(4))
+        // C-2: سند اصلاحی با فرم «ثبت سند اصلاحی» ویرایش می‌شود (پیش‌تر Unsupported("reversal")).
+        val correction = edit.open(4) as TransactionEditOpen.Editable
+        assertEquals(true, correction.transaction.isReversal)
         assertEquals(TransactionEditOpen.Unsupported("check"), edit.open(9))
         assertEquals(TransactionEditOpen.Missing, edit.open(99))
     }
