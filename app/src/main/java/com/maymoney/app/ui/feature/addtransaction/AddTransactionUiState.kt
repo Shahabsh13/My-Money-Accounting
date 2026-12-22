@@ -58,4 +58,21 @@ data class AddTransactionUiState(
      * و پس از بستن فرم روی صفحهٔ مبدأ نشان می‌دهد.
      */
     val toast: com.maymoney.app.ui.feature.transactions.TransactionToastUi? = null,
+    /** فاز C (C-2): برچسب زبانهٔ مرکب (null برای انتقال). */
+    val compoundLabel: String? = "پرداخت مرکب",
+    /** زبانهٔ «پرداخت مرکب/دریافت مرکب» فعال است. */
+    val compoundOn: Boolean = false,
+    /**
+     * زبانهٔ مقابل قفل است (`data-hesabno-tx-edit-mode-locked`، `opacity .38`): ویرایش سند غیراصلاحی نوع سند (ساده/مرکب) را
+     * نگه می‌دارد.
+     */
+    val modeLocked: Boolean = false,
+    /** فرم سند مرکب (فقط وقتی [compoundOn]). */
+    val compound: CompoundFormUi? = null,
+    /** «گزینه‌ها و امکانات بیشتر». */
+    val more: MoreOptionsUi = MoreOptionsUi(),
+    /** «تصویر فیش / سند پیوست». */
+    val attachment: AttachmentUi = AttachmentUi(),
+    /** فرم «ثبت سند اصلاحی» (`f.isReversal`)؛ null برای فرم عادی. */
+    val correction: CorrectionFormUi? = null,
 )

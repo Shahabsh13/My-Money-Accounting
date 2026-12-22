@@ -292,7 +292,7 @@ object HomeFormatter {
             template = if (kind == ShortcutKind.Other) {
                 null
             } else {
-                TransactionTemplate(item.type!!, item.amount, item.toAccount, item.fromAccount, item.description, item.name)
+                TransactionTemplate(item.type!!, item.amount, item.toAccount, item.fromAccount, item.description, item.name, item.project, item.familyMember)
             },
         )
     }

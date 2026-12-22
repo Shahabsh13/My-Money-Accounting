@@ -187,10 +187,23 @@ class AddTransactionEditViewModelTest {
         vm.requestEdit(0, onOpened = { opened = true }, onLocked = { n, theme -> notice = n; assertEquals("light", theme) })
         assertFalse(opened)
         assertEquals(listOf("سند اصلاحی #5"), notice!!.lines)
+        // C-2: سند اصلاحی دیگر «unsupported» نیست؛ فرم «ثبت سند اصلاحی» (`f.isReversal`) با فیلدهای قفل باز می‌شود.
         var unsupported: String? = null
         vm.requestEdit(1, onOpened = { opened = true }, onLocked = { _, _ -> error("not locked") }, onUnsupported = { unsupported = it })
-        assertFalse(opened)
-        assertEquals("reversal", unsupported)
-        assertFalse(vm.state.value.editing)
+        assertTrue(opened)
+        assertNull(unsupported)
+        val s = vm.state.value
+        assertTrue(s.editing)
+        assertEquals("ثبت سند اصلاحی", s.title)
+        assertEquals("اصلاح و خنثی‌سازی اقلام سند حسابداری شماره ۴", s.subtitle)
+        assertEquals("سند #۵", s.documentBadge)
+        assertEquals("ثبت نهایی سند اصلاحیه #۴ ✓", s.submitLabel)
+        assertEquals("عطف به سند #۴", s.correction?.reversalBadge)
+        assertEquals(true, s.correction?.locked)
+        assertFalse(s.modeLocked)
+        // فیلدهای فرم اصلاحی قفل‌اند: صفحه‌کلید مبلغ باز نمی‌شود و شرح عوض نمی‌شود.
+        assertNull(s.keypad)
+        vm.setDescription("x")
+        assertEquals(s.description, vm.state.value.description)
     }
 }

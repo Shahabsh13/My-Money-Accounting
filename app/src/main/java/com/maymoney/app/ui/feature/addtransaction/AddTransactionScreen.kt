@@ -101,6 +101,8 @@ fun AddTransactionScreen(
     onConfirmDelete: () -> Unit = {},
     onDismissDelete: () -> Unit = {},
     onDismissNotice: () -> Unit = {},
+    /** فاز C (C-2): سند مرکب، پیوست، گزینه‌های بیشتر و سند اصلاحی/برگشت وجه. */
+    actions: DocumentFormActions = DocumentFormActions(),
 ) {
     val density = LocalDensity.current
     CompositionLocalProvider(
@@ -121,20 +123,40 @@ fun AddTransactionScreen(
                         .padding(start = 15.dp, end = 15.dp, top = 11.25.dp, bottom = 96.dp),
                     verticalArrangement = Arrangement.spacedBy(15.dp),
                 ) {
-                    ModeTabs(state.type, state.editing)
+                    val correction = state.correction
+                    // C-2: فرم «ثبت سند اصلاحی» با جعبهٔ «سند اصلاحی» و زبانه‌های «اصلاح سند / برگشت وجه» (133).
+                    if (correction != null) {
+                        CorrectionNotice(correction.noticeText, state.themeRaw)
+                        if (correction.showTabs) CorrectionTabs(state.type, correction, actions.onCorrectionMode)
+                    } else {
+                        ModeTabs(state.type, state.compoundOn, state.modeLocked, state.compoundLabel, actions.onCompound)
+                    }
                     DateRow(state, onPreviousDay, onNextDay, onOpenDatePicker)
-                    MethodTabs()
-                    // خطاها مثل WebView درون هر فیلد (067 `gt &&` + 054–056)؛ فهرست جدای خطا در WebView نیست.
-                    val fieldErrors = if (state.showErrors) state.fieldErrors else emptyMap()
-                    AmountPanel(state, fieldErrors["amount"]) { onOpenKeypad(1) }
-                    AccountsPanel(state, fieldErrors, onOpenPicker)
-                    DescriptionField(state.description, onDescription)
-                    if (state.feeApplies) FeePanel(state, fieldErrors["fee"], onToggleFee) { onOpenKeypad(2) }
-                    AttachmentPanel()
-                    MoreOptions()
+                    if (correction?.refundMode == true) {
+                        RefundPanel(correction, state.themeRaw, actions)
+                    } else {
+                        // حالت «اصلاح سند»: همهٔ کنترل‌ها جز زبانه‌ها، تاریخ و ثبت قفل‌اند (`opacity:.62`).
+                        val locked = correction?.locked == true
+                        Column(Modifier.alpha(if (locked) 0.62f else 1f), verticalArrangement = Arrangement.spacedBy(15.dp)) {
+                            val compound = state.compound
+                            if (state.compoundOn && compound != null) {
+                                CompoundForm(compound, state.description, onDescription, actions, locked, state.themeRaw)
+                            } else {
+                                MethodTabs()
+                                // خطاها مثل WebView درون هر فیلد (067 `gt &&` + 054–056)؛ فهرست جدای خطا در WebView نیست.
+                                val fieldErrors = if (state.showErrors) state.fieldErrors else emptyMap()
+                                AmountPanel(state, fieldErrors["amount"]) { onOpenKeypad(1) }
+                                AccountsPanel(state, fieldErrors, onOpenPicker)
+                                DescriptionField(state.description, onDescription)
+                                if (state.feeApplies) FeePanel(state, fieldErrors["fee"], onToggleFee) { onOpenKeypad(2) }
+                            }
+                            AttachmentSection(state.attachment, state.themeRaw, actions, locked)
+                            MoreOptionsSection(state.more, state.themeRaw, actions, locked)
+                        }
+                    }
                 }
             }
-            SubmitBar(state, onSubmit, Modifier.align(Alignment.BottomCenter))
+            if (state.correction?.refundMode != true) SubmitBar(state, onSubmit, Modifier.align(Alignment.BottomCenter))
           }
             state.pickerState?.let { picker ->
                 AccountPickerSheet(
@@ -170,13 +192,15 @@ fun AddTransactionScreen(
                     themeRaw = state.themeRaw,
                 )
             }
+            OptionSheet(state.more, state.themeRaw, actions)
+            if (state.attachment.viewerOpen) AttachmentViewer(state.attachment, state.themeRaw) { actions.onViewer(false) }
             state.deleteConfirm?.let { TransactionDeleteConfirmDialog(it, state.themeRaw, onConfirmDelete, onDismissDelete) }
             state.notice?.let { LinkedDocumentNoticeDialog(it, state.themeRaw, onDismissNotice) }
         }
     }
 }
 
-private fun webStyle(size: Float, color: Color, weight: FontWeight = FontWeight.Normal, lineHeight: Float = size * 1.5f, align: TextAlign = TextAlign.Start) = TextStyle(
+internal fun webStyle(size: Float, color: Color, weight: FontWeight = FontWeight.Normal, lineHeight: Float = size * 1.5f, align: TextAlign = TextAlign.Start) = TextStyle(
     fontFamily = Vazirmatn,
     fontSize = size.sp,
     lineHeight = lineHeight.sp,
@@ -190,7 +214,7 @@ private fun webStyle(size: Float, color: Color, weight: FontWeight = FontWeight.
     fontFeatureSettings = "tnum",
 )
 
-private fun Modifier.panel(background: Color, border: Color, radius: Dp): Modifier {
+internal fun Modifier.panel(background: Color, border: Color, radius: Dp): Modifier {
     val shape = RoundedCornerShape(radius)
     return this.clip(shape).background(background).border(1.dp, border, shape)
 }
@@ -229,6 +253,13 @@ private fun Header(state: AddTransactionUiState, onClose: () -> Unit, onOpenDele
                                 .padding(horizontal = 8.5.dp, vertical = 2.875.dp),
                         ) { WebText(state.documentBadge, 11f, AddTransactionColors.BadgeText, FontWeight.Black, lineHeight = 16.5f) }
                     }
+                    // C-2: «عطف به سند #N» سند اصلاحی (`bg-rose-500/15 border-rose-500/30 text-rose-300`).
+                    state.correction?.reversalBadge?.takeIf { it.isNotEmpty() }?.let { badge ->
+                        val p = DocumentFormPalette.forTheme(state.themeRaw)
+                        Box(Modifier.panel(p.RoseBadgeBg, p.RoseBadgeBorder, 7.5.dp).padding(horizontal = 8.5.dp, vertical = 3.25.dp)) {
+                            WebText(badge, 10f, p.Rose, FontWeight.Bold, lineHeight = 15f)
+                        }
+                    }
                 }
                 WebText(
                     state.subtitle, 11f, AddTransactionColors.Muted, AddTransactionColors.PlainWeight, lineHeight = 16.5f,
@@ -252,7 +283,7 @@ private fun Header(state: AddTransactionUiState, onClose: () -> Unit, onOpenDele
 }
 
 @Composable
-private fun ModeTabs(type: String, editing: Boolean = false) {
+private fun ModeTabs(type: String, compoundOn: Boolean, modeLocked: Boolean, compoundLabel: String?, onCompound: (Boolean) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(5.625.dp),
@@ -262,25 +293,32 @@ private fun ModeTabs(type: String, editing: Boolean = false) {
             "transfer" -> Lucide.ArrowLeftRight
             else -> Lucide.ArrowUpLeft
         }
-        Row(
-            modifier = Modifier.weight(1f).height(31.dp).clip(RoundedCornerShape(11.25.dp)).background(AddTransactionColors.solid(type)),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
-        ) {
-            LucideIcon(icon, 16.dp, AddTransactionColors.onSolid(type))
-            WebText(AddTransactionFormatter.modeLabel(type), 11.25f, AddTransactionColors.onSolid(type), AddTransactionColors.StrongWeight, lineHeight = 15f)
+        ModeTab(AddTransactionFormatter.modeLabel(type), icon, type, active = !compoundOn, locked = modeLocked && compoundOn) { onCompound(false) }
+        // C-2: زبانهٔ «پرداخت مرکب/دریافت مرکب»؛ فرم ویرایش زبانهٔ مقابل نوع سند را قفل می‌کند (`data-hesabno-tx-edit-mode-locked`، `opacity: 0.38`).
+        compoundLabel?.let { label ->
+            ModeTab(label, Lucide.Layers, type, active = compoundOn, locked = modeLocked && !compoundOn) { onCompound(true) }
         }
-        // سند مرکب هنوز بومی نیست (فقط ظاهر زبانه).
-        AddTransactionFormatter.compoundLabel(type)?.let { label ->
-            Row(
-                // فرم ویرایش سند ساده: زبانهٔ مرکب قفل (`data-hesabno-tx-edit-mode-locked`، `opacity: 0.38`).
-                modifier = Modifier.weight(1f).height(31.dp).alpha(if (editing) 0.38f else 1f),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
-            ) {
-                LucideIcon(Lucide.Layers, 16.dp, AddTransactionColors.Muted)
-                WebText(label, 11.25f, AddTransactionColors.MutedLabel, AddTransactionColors.LabelWeight, lineHeight = 15f)
-            }
+    }
+}
+
+@Composable
+private fun androidx.compose.foundation.layout.RowScope.ModeTab(label: String, icon: Lucide, type: String, active: Boolean, locked: Boolean, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .weight(1f)
+            .height(31.dp)
+            .alpha(if (locked) 0.38f else 1f)
+            .clip(RoundedCornerShape(11.25.dp))
+            .then(if (active) Modifier.background(AddTransactionColors.solid(type)) else Modifier.clickable(enabled = !locked, onClick = onClick)),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
+    ) {
+        if (active) {
+            LucideIcon(icon, 16.dp, AddTransactionColors.onSolid(type))
+            WebText(label, 11.25f, AddTransactionColors.onSolid(type), AddTransactionColors.StrongWeight, lineHeight = 15f)
+        } else {
+            LucideIcon(icon, 16.dp, AddTransactionColors.Muted)
+            WebText(label, 11.25f, AddTransactionColors.MutedLabel, AddTransactionColors.LabelWeight, lineHeight = 15f)
         }
     }
 }
@@ -482,7 +520,7 @@ private fun DescriptionField(text: String, onChange: (String) -> Unit) {
 }
 
 @Composable
-private fun Toggle(on: Boolean, onToggle: () -> Unit) {
+internal fun Toggle(on: Boolean, onToggle: () -> Unit) {
     Box(
         modifier = Modifier
             .width(37.5.dp)
@@ -550,57 +588,24 @@ private fun FeePanel(state: AddTransactionUiState, error: String?, onToggleFee: 
 }
 
 @Composable
-private fun AttachmentPanel() {
-    // پیوست تصویر هنوز بومی نیست (فقط ظاهر).
-    Row(
-        modifier = Modifier.fillMaxWidth().height(56.5.dp).panel(AddTransactionColors.AttachBg, AddTransactionColors.DateBorder, 15.dp).padding(horizontal = 14.125.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
-            LucideIcon(Lucide.Paperclip, 18.dp, AddTransactionColors.AttachIcon)
-            WebText("تصویر فیش / سند پیوست", 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f)
-        }
-        Row(
-            Modifier.height(28.3.dp).panel(AddTransactionColors.AttachButtonBg, AddTransactionColors.DateBorder, 11.25.dp).padding(horizontal = 12.25.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.625.dp),
-        ) {
-            LucideIcon(Lucide.Paperclip, 14.dp, AddTransactionColors.AttachIcon)
-            WebText("انتخاب تصویر", 11.25f, AddTransactionColors.AttachButtonText, AddTransactionColors.LabelWeight, lineHeight = 15f)
-        }
-    }
-}
-
-@Composable
-private fun MoreOptions() {
-    // گزینه‌های بیشتر (پروژه، عضو خانواده، میانبر) هنوز بومی نیستند (فقط ظاهر).
-    Row(
-        modifier = Modifier.fillMaxWidth().height(41.5.dp).panel(AddTransactionColors.MoreBg, AddTransactionColors.PanelBorder, 15.dp).padding(horizontal = 12.25.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
-            LucideIcon(Lucide.SlidersHorizontal, 16.dp, AddTransactionColors.AttachIcon)
-            WebText("گزینه‌ها و امکانات بیشتر (پیوست، پروژه، تنظیمات)", 11.25f, AddTransactionColors.MoreText, AddTransactionColors.LabelWeight, lineHeight = 15f)
-        }
-        LucideIcon(Lucide.ChevronDown, 17.dp, AddTransactionColors.Soft)
-    }
-}
-
-@Composable
 private fun SubmitBar(state: AddTransactionUiState, onSubmit: () -> Unit, modifier: Modifier) {
+    // C-2: ثبت سند اصلاحی کهربایی (`bg-amber-500 text-stone-950`).
+    val amber = if (state.correction != null) amberSubmitColors(state.themeRaw) else null
+    val submitBg = amber?.first ?: AddTransactionColors.solid(state.type)
+    val submitText = amber?.second ?: AddTransactionColors.onSolid(state.type)
     Box(modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(39.8.dp)
                 .clip(RoundedCornerShape(15.dp))
-                .background(AddTransactionColors.solid(state.type))
+                .background(submitBg)
                 .clickable(enabled = !state.busy, onClick = onSubmit),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
         ) {
-            LucideIcon(Lucide.Check, 18.dp, AddTransactionColors.onSolid(state.type), strokeWidth = 3f)
-            WebText(state.submitLabel, 13.125f, AddTransactionColors.onSolid(state.type), AddTransactionColors.StrongWeight, lineHeight = 18.75f)
+            LucideIcon(Lucide.Check, 18.dp, submitText, strokeWidth = 3f)
+            WebText(state.submitLabel, 13.125f, submitText, AddTransactionColors.StrongWeight, lineHeight = 18.75f)
         }
     }
 }

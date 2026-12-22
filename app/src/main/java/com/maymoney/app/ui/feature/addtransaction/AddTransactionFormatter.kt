@@ -41,6 +41,37 @@ object AddTransactionFormatter {
         else -> null
     }
 
+    /** سربرگ فرم سند مرکب تازه (`fe`). */
+    fun compoundTitle(type: String): String = if (type == "expense") "ثبت پرداخت مرکب (چندطرفه)" else "ثبت دریافت مرکب (چندطرفه)"
+
+    fun compoundSubtitle(type: String): String =
+        if (type == "expense") "پرداخت همزمان از چند حساب به چند هزینه/طرف‌حساب با تراز خودکار" else "دریافت همزمان از چند محل به چند حساب با تراز خودکار"
+
+    /** عنوان بخش مبدأ ([source]) یا مقصد فرم سند مرکب. */
+    fun compoundSectionTitle(type: String, source: Boolean): String = when (type) {
+        "expense" -> if (source) "بانک و صندوق (پرداخت از):" else "سرفصل‌های هزینه (بابت):"
+        "income" -> if (source) "سرفصل‌های درآمد (بابت):" else "بانک و صندوق (واریز به):"
+        else -> if (source) "حساب‌های مبدأ (از حساب):" else "حساب‌های مقصد (به حساب):"
+    }
+
+    fun legPlaceholder(type: String, source: Boolean): String = when (type) {
+        "expense" -> if (source) "+ انتخاب حساب پرداخت (بانک/صندوق)..." else "+ انتخاب سرفصل هزینه..."
+        "income" -> if (source) "+ انتخاب سرفصل درآمد..." else "+ انتخاب حساب واریز (بانک/صندوق)..."
+        else -> if (source) "+ انتخاب حساب مبدأ..." else "+ انتخاب حساب مقصد..."
+    }
+
+    fun compoundAddLabel(type: String, source: Boolean): String = when (type) {
+        "expense" -> if (source) "افزودن حساب پرداخت دیگر" else "افزودن سرفصل هزینه دیگر"
+        "income" -> if (source) "افزودن سرفصل درآمد دیگر" else "افزودن حساب واریز دیگر"
+        else -> if (source) "افزودن حساب مبدأ دیگر" else "افزودن حساب مقصد دیگر"
+    }
+
+    /** `Number(n).toLocaleString("fa-IR")`: ارقام فارسی با جداکنندهٔ هزارگان «٬» (مبالغ پنل/پنجرهٔ برگشت وجه). */
+    fun faLocale(value: Long): String {
+        val grouped = kotlin.math.abs(value).toString().reversed().chunked(3).joinToString("\u066C").reversed()
+        return (if (value < 0) "\u2212" else "") + Numbers.toPersianDigits(grouped)
+    }
+
     fun partyPlaceholder(type: String): String = if (type == "transfer") "انتخاب بانک یا صندوق..." else "انتخاب سرفصل / شخص..."
 
     fun documentBadge(number: Long): String = "سند #" + Numbers.toPersianDigits(number.toString())

@@ -33,6 +33,8 @@ data class TransactionsUiState(
     /** دکمه‌هایی که تا برش خودشان کاری نمی‌کنند (C-2: اصلاحی/برگشت وجه، پیوست؛ C-4: وضعیت چک). */
     val unwired: List<String> = emptyList(),
     val busy: Boolean = false,
+    /** فاز C (C-2): پنجرهٔ «ویرایش مبلغ برگشت وجه» (132)؛ null یعنی بسته. */
+    val receiptDialog: RefundReceiptDialogUi? = null,
     /** فاز C (C-1c): شمار گروه‌های فیلتر اعمال‌شده (`he`)؛ بیش از صفر دکمهٔ کهربایی و نوار بنفش. */
     val filterCount: Int = 0,
     /** متن نوار «N فیلتر روی لیست اسناد اعمال شده است» (null یعنی بی‌فیلتر). */

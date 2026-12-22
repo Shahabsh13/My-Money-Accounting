@@ -19,7 +19,16 @@ import com.maymoney.app.domain.model.Transaction
 import com.maymoney.app.domain.model.TransactionDeleteResult
 import com.maymoney.app.domain.model.TransactionEditOpen
 import com.maymoney.app.domain.model.TransactionEditPrefill
+import com.maymoney.app.domain.model.CompoundLegDraft
+import com.maymoney.app.domain.model.RefundContext
+import com.maymoney.app.domain.model.RefundSaveResult
+import com.maymoney.app.domain.model.StoredValue
+import com.maymoney.app.domain.repository.ProjectFamilyPageRepository
 import com.maymoney.app.domain.repository.StoredValueRepository
+import com.maymoney.app.domain.usecase.transactions.AttachmentRules
+import com.maymoney.app.domain.usecase.transactions.CompoundDocumentRules
+import com.maymoney.app.domain.usecase.transactions.CorrectionDocumentUseCase
+import com.maymoney.app.domain.usecase.transactions.TransactionMoreOptionsRules
 import com.maymoney.app.domain.usecase.transactions.AddTransactionRules
 import com.maymoney.app.domain.usecase.transactions.AccountPickerRules
 import com.maymoney.app.domain.usecase.transactions.GetTransactionDateLimitUseCase
@@ -49,6 +58,10 @@ class AddTransactionViewModel(
     private val dateLimit: GetTransactionDateLimitUseCase? = null,
     /** فاز C (C-1): ویرایش و حذف سند موجود؛ null یعنی فرم فقط ثبت سند تازه. */
     private val editTransaction: EditTransactionUseCase? = null,
+    /** فاز C (C-2): «اصلاحی / برگشت وجه»؛ null یعنی دکمه کاری نمی‌کند. */
+    private val correctionDocument: CorrectionDocumentUseCase? = null,
+    /** فاز C (C-2): فهرست پروژه‌ها/اعضای «گزینه‌ها و امکانات بیشتر». */
+    private val projectFamily: ProjectFamilyPageRepository? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(AddTransactionUiState())
     val state: StateFlow<AddTransactionUiState> = _state.asStateFlow()
@@ -74,6 +87,66 @@ class AddTransactionViewModel(
     private var originalDate: String? = null
     private var dateTouched = false
 
+    // فاز C (C-2): سند مرکب، گزینه‌های بیشتر، پیوست و سند اصلاحی/برگشت وجه.
+    private var compound = false
+    private var sources: List<CompoundLegDraft> = listOf(CompoundLegDraft("src-1", null, 0))
+    private var destinations: List<CompoundLegDraft> = listOf(CompoundLegDraft("dst-1", null, 0))
+    private var legSource = true
+    private var legIndex = 0
+    private var legCounter = 0L
+    /** پیوست پیش‌نویس: null بی‌تغییر، "" حذف، data URL تازه. */
+    private var attachmentValue: String? = null
+    private var correctionTemplate: Transaction? = null
+    /** ترتیب سند اصلاحی موجود (ویرایش)؛ null یعنی سند اصلاحی تازه از دکمهٔ کارت. */
+    private var correctionPosition: Int? = null
+    private var correctionContext: RefundContext? = null
+    private var refundMode = false
+    private var refundDigits = ""
+    private var refundDescription = ""
+    private var refundError: String? = null
+    private var attachmentLabel = ""
+    private var attachmentPreview: String? = null
+
+    /** قاعدهٔ فشرده‌سازی «انتخاب تصویر» برای میزبان ([AttachmentImageReader]). */
+    val attachmentPolicy = AttachmentImagePolicy(AttachmentRules::shouldCompress, AttachmentRules::scaledSize, AttachmentRules.QUALITY)
+
+    private fun money(value: Long): String = Numbers.formatMoney(value.toDouble(), numberFormat)
+
+    /** وضعیت تازهٔ بخش‌های C-2 برای فرم تازه یا ویرایش. */
+    private fun resetExtras() {
+        compound = false
+        sources = listOf(CompoundLegDraft("src-1", null, 0))
+        destinations = listOf(CompoundLegDraft("dst-1", null, 0))
+        attachmentValue = null
+        attachmentLabel = ""
+        attachmentPreview = null
+        correctionTemplate = null
+        correctionPosition = null
+        correctionContext = null
+        refundMode = false
+        refundDigits = ""
+        refundDescription = ""
+        refundError = null
+        legSource = true
+        legIndex = 0
+    }
+
+    /** فرم «ثبت سند اصلاحی» (`f.isReversal`): فیلدها جز تاریخ قفل‌اند (حالت «اصلاح سند») یا پنهان (حالت «برگشت وجه»). */
+    private fun formLocked(): Boolean = _state.value.correction != null
+
+    /** `hesabno:always_show_more_tx_options` در Native: کلید خود Native، وگرنه مقدار مهاجرت‌شدهٔ WebView (فقط خواندن). */
+    private suspend fun alwaysOpenStored(): Boolean = TransactionMoreOptionsRules.alwaysOpen(
+        (storedValues.get(NATIVE_ALWAYS_OPEN_KEY) ?: storedValues.get(TransactionMoreOptionsRules.ALWAYS_OPEN_KEY))?.rawValue,
+    )
+
+    private suspend fun loadOptions(project: String, member: String) {
+        val open = alwaysOpenStored()
+        val repo = projectFamily
+        val projects = repo?.let { TransactionMoreOptionsRules.projects(it.getProjects()) }.orEmpty()
+        val members = repo?.let { TransactionMoreOptionsRules.familyMembers(it.getFamilyMembers(), it.getLegacyFamilyMembers()) }.orEmpty()
+        _state.update { it.copy(more = MoreOptionsUi(open = open, alwaysOpen = open, project = project, member = member, projects = projects, members = members)) }
+    }
+
     /**
      * باز کردن فرم برای [type] (income/expense/transfer)؛ با [template] (میانبر خانه، ۵ه-۲) مثل `initialShortcut` در
      * `Vq`: نوع، مبلغ و شرح قالب و حساب‌های `to`/`from` پیش‌پر می‌شوند.
@@ -89,6 +162,7 @@ class AddTransactionViewModel(
         amountDigits = template?.amount?.let { AddTransactionFormatter.digits(it) } ?: ""
         feeDigits = ""
         keypadDraft = ""
+        resetExtras()
         date = localToday()
         limit = date
         _state.value = AddTransactionUiState(
@@ -101,9 +175,12 @@ class AddTransactionViewModel(
             feeApplies = AddTransactionRules.feeApplies(formType),
             submitLabel = AddTransactionFormatter.submitLabel(formType),
             description = template?.description.orEmpty(),
+            compoundLabel = AddTransactionFormatter.compoundLabel(formType),
         )
         refreshDate()
+        refreshAttachment()
         viewModelScope.launch {
+            loadOptions(template?.project.orEmpty(), template?.familyMember.orEmpty())
             val settings = HomeSettings(
                 numberFormatRaw = (storedValues.get(HomeSettings.KEY_NUM_FORMAT) ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT))?.rawValue,
             )
@@ -146,7 +223,15 @@ class AddTransactionViewModel(
             keypadClose()
             return
         }
-        keypadDraft = AmountKeypadRules.normalize(if (field == 2) feeDigits else amountDigits)
+        if (field != 4 && formLocked()) return
+        keypadDraft = AmountKeypadRules.normalize(
+            when (field) {
+                2 -> feeDigits
+                3 -> legs(legSource).getOrNull(legIndex)?.amount?.takeIf { it > 0 }?.toString().orEmpty()
+                4 -> refundDigits
+                else -> amountDigits
+            },
+        )
         _state.update { it.copy(keypad = AmountKeypadUiState(field, AmountKeypadRules.display(keypadDraft), it.currency)) }
     }
 
@@ -164,7 +249,12 @@ class AddTransactionViewModel(
         val keypad = _state.value.keypad ?: return
         val digits = keypadDraft
         keypadClose()
-        if (keypad.field == 2) setFee(digits) else setAmount(digits)
+        when (keypad.field) {
+            2 -> setFee(digits)
+            3 -> setLegAmount(legSource, legIndex, digits)
+            4 -> setRefundAmount(digits)
+            else -> setAmount(digits)
+        }
     }
 
     /** × یا لمس بیرون یا Back: پیش‌نویس دور ریخته می‌شود (`hideKeyboard`). */
@@ -225,6 +315,7 @@ class AddTransactionViewModel(
     }
 
     fun toggleFee() {
+        if (formLocked()) return
         _state.update { it.copy(feeEnabled = !it.feeEnabled) }
         revalidate()
         // روشن کردن کارمزد در WebView فیلد «مبلغ کارمزد» را فوکوس می‌کند و صفحه‌کلید مبلغ برای آن باز می‌شود.
@@ -232,6 +323,7 @@ class AddTransactionViewModel(
     }
 
     fun setDescription(text: String) {
+        if (formLocked()) return
         _state.update { it.copy(description = text) }
     }
 
@@ -244,6 +336,7 @@ class AddTransactionViewModel(
             _state.update { it.copy(picker = 0, pickerState = null) }
             return
         }
+        if (formLocked()) return
         keypadClose()
         val groups = AccountPickerRules.groups(allowedGroups(which))
         val selected = selectedId(which)
@@ -279,17 +372,26 @@ class AddTransactionViewModel(
         when (_state.value.picker) {
             1 -> party = account
             2 -> wallet = account
+            3 -> updateLeg(legSource, legIndex) { it.copy(account = account) }
         }
         _state.update { it.copy(picker = 0, pickerState = null, partyName = party?.name, walletName = wallet?.name) }
         revalidate()
     }
 
-    private fun allowedGroups(which: Int): List<String> =
-        if (which == 1) AddTransactionRules.partyGroups(_state.value.type) else AddTransactionRules.walletGroups
+    private fun allowedGroups(which: Int): List<String> = when (which) {
+        1 -> AddTransactionRules.partyGroups(_state.value.type)
+        3 -> if (legSource) CompoundDocumentRules.sourceGroups(_state.value.type) else CompoundDocumentRules.destinationGroups(_state.value.type)
+        else -> AddTransactionRules.walletGroups
+    }
 
-    private fun selectedId(which: Int): LegacyId? = if (which == 1) party?.id else wallet?.id
+    private fun selectedId(which: Int): LegacyId? = when (which) {
+        1 -> party?.id
+        3 -> legs(legSource).getOrNull(legIndex)?.account?.id
+        else -> wallet?.id
+    }
 
-    private fun excludeId(which: Int): LegacyId? = if (_state.value.type != "transfer") null else if (which == 1) wallet?.id else party?.id
+    private fun excludeId(which: Int): LegacyId? =
+        if (which == 3 || _state.value.type != "transfer") null else if (which == 1) wallet?.id else party?.id
 
     private fun refreshPicker() {
         val which = _state.value.picker
@@ -297,7 +399,11 @@ class AddTransactionViewModel(
         val view = AccountPickerRules.view(
             pickerItems, AccountPickerRules.groups(allowedGroups(which)), pickerGroup, pickerQuery, pickerExpanded, excludeId(which),
         )
-        val title = if (which == 1) _state.value.partyLabel else _state.value.walletLabel
+        val title = when (which) {
+            1 -> _state.value.partyLabel
+            3 -> CompoundDocumentRules.pickerTitle(_state.value.type, legSource, legIndex)
+            else -> _state.value.walletLabel
+        }
         _state.update { it.copy(pickerState = pickerUi(view, title, selectedId(which))) }
     }
 
@@ -327,8 +433,9 @@ class AddTransactionViewModel(
     }
 
     /**
-     * لمس ردیف سند (خانه، گزارش‌ها) یا «ویرایش» (فاز C، C-1): قفل اسناد مرتبط 201 ⇒ [onLocked] با پنجره؛ سند ساده ⇒ فرم ویرایش
-     * با مقدارهای همان سند آماده و سپس [onOpened]؛ سندی که فرم Native هنوز ندارد (اصلاحی، وابسته، مرکب، چک) ⇒ [onUnsupported].
+     * لمس ردیف سند (خانه، گزارش‌ها) یا «ویرایش» (فاز C، C-1): قفل اسناد مرتبط 201 ⇒ [onLocked] با پنجره؛ سند ساده، مرکب یا اصلاحی
+     * (C-2) ⇒ فرم ویرایش با مقدارهای همان سند آماده و سپس [onOpened]؛ سندی که فرم Native هنوز ندارد (رسید برگشت وجه که پنجرهٔ 132 دارد،
+     * چک، وابسته) ⇒ [onUnsupported].
      */
     fun requestEdit(
         position: Int,
@@ -341,13 +448,11 @@ class AddTransactionViewModel(
         viewModelScope.launch {
             when (val r = edit.open(position)) {
                 is TransactionEditOpen.Editable -> {
-                    // C-2 (گام دامنه/داده): فرم Native هنوز حالت سند اصلاحی و مرکب را نمی‌کشد؛ تا رابط آن‌ها مثل پیش نشان داده نمی‌شوند.
-                    if (r.transaction.isReversal == true) return@launch onUnsupported("reversal")
-                    if (r.prefill.compound) return@launch onUnsupported("compound")
-                    prepareEdit(position, r.transaction, r.prefill)
+                    val context = if (r.transaction.isReversal == true) correctionDocument?.contextFor(r.transaction) else null
+                    prepareEdit(position, r.transaction, r.prefill, context, existing = true)
                     onOpened()
-                    // فیلد مبلغ `autoFocus` دارد؛ صفحه‌کلید مبلغ 214 در ویرایش هم باز می‌شود.
-                    openKeypad(1)
+                    // فیلد مبلغ `autoFocus` دارد؛ صفحه‌کلید مبلغ 214 در ویرایش هم باز می‌شود (جز فرم اصلاحی که فیلدهایش قفل‌اند).
+                    if (!r.prefill.compound) openKeypad(1)
                 }
                 is TransactionEditOpen.Locked -> onLocked(r.notice, storedValues.get(HomeSettings.KEY_THEME)?.rawValue)
                 is TransactionEditOpen.Unsupported -> onUnsupported(r.kind)
@@ -356,8 +461,22 @@ class AddTransactionViewModel(
         }
     }
 
-    private suspend fun prepareEdit(position: Int, t: Transaction, p: TransactionEditPrefill) {
+    /**
+     * دکمهٔ «اصلاحی» / «اصلاحی / برگشت وجه» کارت سند [position] (`Te`): فرم «ثبت سند اصلاحی» با قالب خنثی‌کننده و زبانه‌های
+     * «اصلاح سند / برگشت وجه» (133، B61/B62).
+     */
+    fun requestCorrection(position: Int, onOpened: () -> Unit) {
+        val use = correctionDocument ?: return
+        viewModelScope.launch {
+            val open = use.open(position, localToday().toStorageString()) ?: return@launch
+            prepareEdit(-1, open.template, open.prefill, open.context, existing = false)
+            onOpened()
+        }
+    }
+
+    private suspend fun prepareEdit(position: Int, t: Transaction, p: TransactionEditPrefill, context: RefundContext?, existing: Boolean) {
         val type = p.type
+        resetExtras()
         editing = t
         editPosition = position
         party = p.party
@@ -367,6 +486,22 @@ class AddTransactionViewModel(
         keypadDraft = ""
         originalDate = p.date
         dateTouched = false
+        compound = p.compound
+        if (p.compound) {
+            sources = p.sources.ifEmpty { listOf(CompoundLegDraft("src-1", null, 0)) }
+            destinations = p.destinations.ifEmpty { listOf(CompoundLegDraft("dst-1", null, 0)) }
+        }
+        val reversal = t.isReversal == true
+        if (reversal) {
+            correctionTemplate = t
+            correctionPosition = if (existing) position else null
+            correctionContext = context
+            refundMode = context?.startInRefund == true
+        }
+        attachmentValue = null
+        val (preview, label) = AttachmentRules.formAttachment(p.attachment, editTransaction?.resolveAttachment(p.attachment))
+        attachmentPreview = preview
+        attachmentLabel = label
         numberFormat = (storedValues.get(HomeSettings.KEY_NUM_FORMAT) ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT))?.rawValue
         val themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
         limit = dateLimit?.invoke(localToday()) ?: localToday()
@@ -376,10 +511,11 @@ class AddTransactionViewModel(
         pickerItems = pickerAccounts()
         pickerKeys = pickerItems.withIndex().associate { it.value to it.index }
         val key = Numbers.toPersianDigits(LinkedDocumentRules.truthyText(p.documentKey).orEmpty())
+        val reversalOf = Numbers.toPersianDigits(LinkedDocumentRules.truthyText(t.reversalOfDocNumber).orEmpty())
         _state.value = AddTransactionUiState(
             type = type,
-            title = "ویرایش " + AddTransactionFormatter.title(type),
-            subtitle = "ویرایش مشخصات و اقلام سند حسابداری شماره $key",
+            title = if (reversal) "ثبت سند اصلاحی" else "ویرایش " + AddTransactionFormatter.title(type),
+            subtitle = if (reversal) "اصلاح و خنثی‌سازی اقلام سند حسابداری شماره $reversalOf" else "ویرایش مشخصات و اقلام سند حسابداری شماره $key",
             documentBadge = "سند #$key",
             partyLabel = AddTransactionRules.partyLabel(type),
             walletLabel = AddTransactionRules.walletLabel(type),
@@ -387,7 +523,7 @@ class AddTransactionViewModel(
             feeApplies = AddTransactionRules.feeApplies(type),
             feeEnabled = p.feeEnabled,
             feeText = AddTransactionFormatter.amount(feeDigits, numberFormat),
-            submitLabel = "ذخیره تغییرات سند #$key ✓",
+            submitLabel = if (reversal) "ثبت نهایی سند اصلاحیه #$reversalOf ✓" else "ذخیره تغییرات سند #$key ✓",
             description = p.description,
             currency = Numbers.CURRENCY_LABEL,
             amountText = AddTransactionFormatter.amount(amountDigits, numberFormat),
@@ -395,8 +531,14 @@ class AddTransactionViewModel(
             walletName = wallet?.name,
             themeRaw = themeRaw,
             editing = true,
+            compoundLabel = AddTransactionFormatter.compoundLabel(type),
+            compoundOn = p.compound,
+            modeLocked = !reversal,
         )
+        loadOptions(p.project, p.familyMember)
         refreshDate()
+        refreshAttachment()
+        refreshCorrection()
         revalidate()
     }
 
@@ -470,17 +612,30 @@ class AddTransactionViewModel(
 
     /** «ثبت»: با خطا فقط فهرست خطاها را نشان می‌دهد؛ بی‌خطا سند را فقط در پایگاه دادهٔ Native می‌نویسد. */
     fun submit() {
-        if (_state.value.busy) return
+        if (_state.value.busy || refundMode) return
         _state.update { it.copy(showErrors = true, busy = true) }
         viewModelScope.launch {
             val original = editing
             val edit = editTransaction
+            val template = correctionTemplate
+            val correction = correctionDocument
+            val today = localToday().toStorageString()
+            val more = _state.value.more
+            val shortcutName = if (more.shortcutOn) more.shortcutName else null
+            val draft = draft()
             val result = runCatching {
-                if (original != null && edit != null) {
-                    edit.update(editPosition, original, draft(), localToday().toStorageString())
-                } else {
-                    addTransaction.submit(draft(), localToday().toStorageString())
+                when {
+                    template != null && correction != null -> correction.saveCorrection(template, correctionPosition, draft, today, ::money)
+                    original != null && edit != null -> edit.update(editPosition, original, draft, today, ::money)
+                    else -> addTransaction.submit(draft, today, ::money, shortcutName)
                 }
+            }
+            // ویرایش و سند اصلاحی هم میانبر می‌سازند (`R && c(...)` پس از `m(Xs)`).
+            val saved = result.getOrNull() as? AddTransactionResult.Saved
+            val shortcut = when {
+                saved == null || shortcutName == null -> false
+                original != null -> runCatching { addTransaction.createShortcut(draft, shortcutName, saved.transaction.title.orEmpty()) }.getOrDefault(false)
+                else -> saved.shortcutSaved
             }
             _state.update { s ->
                 result.fold(
@@ -488,7 +643,11 @@ class AddTransactionViewModel(
                         when (r) {
                             is AddTransactionResult.Saved -> s.copy(
                                 saved = true, busy = false, errors = emptyList(),
-                                toast = TransactionToastUi(TransactionToastUi.nextId(), TransactionToastUi.clean(savedText(r.transaction, original != null))),
+                                // `onCreateShortcut` پس از ثبت سند `Pe` خودش را صدا می‌زند؛ پیام میانبر آخرین پیام است.
+                                toast = TransactionToastUi(
+                                    TransactionToastUi.nextId(),
+                                    TransactionToastUi.clean(if (shortcut) TransactionMoreOptionsRules.SHORTCUT_TOAST else savedText(r.transaction, original != null)),
+                                ),
                             )
                             is AddTransactionResult.Invalid -> s.copy(errors = r.errors.map { it.message }, fieldErrors = fieldErrorsFor(r.errors), busy = false)
                         }
@@ -498,9 +657,11 @@ class AddTransactionViewModel(
             }
             // مثل `Bt` در 067: نخستین خطای دارای `refId` فوکوس می‌گیرد؛ فیلد مبلغ (و کارمزد) با فوکوس صفحه‌کلید مبلغ (214) را باز می‌کند.
             val invalid = result.getOrNull() as? AddTransactionResult.Invalid
-            when (invalid?.errors?.firstOrNull()?.field) {
-                "amount" -> openKeypad(1)
-                "fee" -> openKeypad(2)
+            if (!compound) {
+                when (invalid?.errors?.firstOrNull()?.field) {
+                    "amount" -> openKeypad(1)
+                    "fee" -> openKeypad(2)
+                }
             }
         }
     }
@@ -518,13 +679,301 @@ class AddTransactionViewModel(
         description = _state.value.description,
         feeEnabled = _state.value.feeEnabled,
         feeAmount = feeDigits.toLongOrNull() ?: 0,
+        compound = compound,
+        sources = if (compound) sources else emptyList(),
+        destinations = if (compound) destinations else emptyList(),
+        project = _state.value.more.project,
+        familyMember = _state.value.more.member,
+        attachment = attachmentValue,
     )
 
     private fun revalidate() {
-        val errors = AddTransactionRules.validate(draft(), accounts)
+        val errors = AddTransactionRules.validateAny(draft(), accounts, ::money)
         _state.update { it.copy(errors = errors.map { e -> e.message }, fieldErrors = fieldErrorsFor(errors)) }
+        refreshCompound(errors.isEmpty())
     }
 
+    // ——— سند مرکب (`fe`) ———
+
+    /** زبانهٔ «پرداخت/دریافت» ([on] false) یا «پرداخت مرکب/دریافت مرکب» (`qe`، `Et(!1)`)؛ ویرایش سند غیراصلاحی قفل است. */
+    fun setCompound(on: Boolean) {
+        val s = _state.value
+        if (s.modeLocked || s.correction != null || s.compoundLabel == null || compound == on) return
+        keypadClose()
+        compound = on
+        _state.update { it.copy(compoundOn = on, showErrors = false) }
+        if (editing == null) {
+            _state.update {
+                it.copy(
+                    title = if (on) AddTransactionFormatter.compoundTitle(it.type) else AddTransactionFormatter.title(it.type),
+                    subtitle = if (on) AddTransactionFormatter.compoundSubtitle(it.type) else AddTransactionFormatter.subtitle(it.type),
+                )
+            }
+        }
+        revalidate()
+    }
+
+    private fun legs(source: Boolean): List<CompoundLegDraft> = if (source) sources else destinations
+
+    private fun updateLeg(source: Boolean, index: Int, change: (CompoundLegDraft) -> CompoundLegDraft) {
+        val list = legs(source).mapIndexed { i, leg -> if (i == index) change(leg) else leg }
+        if (source) sources = list else destinations = list
+    }
+
+    /** «افزودن … دیگر» (`st`/`lt`): ردیف خالی تازه با شناسهٔ `src-…`/`dst-…`. */
+    fun addLeg(source: Boolean) {
+        if (formLocked()) return
+        legCounter++
+        val leg = CompoundLegDraft((if (source) "src-" else "dst-") + "n$legCounter", null, 0)
+        if (source) sources = sources + leg else destinations = destinations + leg
+        revalidate()
+    }
+
+    /** سطل «حذف این ردیف» (`Ye`/`_t`): فقط وقتی بیش از یک ردیف هست. */
+    fun removeLeg(source: Boolean, index: Int) {
+        if (formLocked()) return
+        val list = legs(source)
+        if (list.size <= 1 || index !in list.indices) return
+        val next = list.filterIndexed { i, _ -> i != index }
+        if (source) sources = next else destinations = next
+        revalidate()
+    }
+
+    /** دکمهٔ حساب ردیف (`yt({type, index})`): انتخابگر با گروه‌های همان بخش. */
+    fun openLegPicker(source: Boolean, index: Int) {
+        if (formLocked()) return
+        legSource = source
+        legIndex = index
+        openPicker(3)
+    }
+
+    /** لمس مبلغ ردیف: صفحه‌کلید مبلغ (214 روی هر `input[inputmode=numeric]`). */
+    fun openLegKeypad(source: Boolean, index: Int) {
+        if (formLocked()) return
+        legSource = source
+        legIndex = index
+        openKeypad(3)
+    }
+
+    private fun setLegAmount(source: Boolean, index: Int, input: String) {
+        val digits = AddTransactionFormatter.digits(input)
+        updateLeg(source, index) { it.copy(amount = digits.toLongOrNull() ?: 0) }
+        revalidate()
+    }
+
+    private fun refreshCompound(valid: Boolean) {
+        val type = _state.value.type
+        if (!compound || type == "transfer") {
+            _state.update {
+                it.copy(
+                    compound = null,
+                    submitLabel = if (correctionTemplate != null || editing != null) it.submitLabel else AddTransactionFormatter.submitLabel(type),
+                )
+            }
+            return
+        }
+        val balance = CompoundDocumentRules.balance(draft(), accounts)
+        fun leg(l: CompoundLegDraft, source: Boolean, removable: Boolean) = CompoundLegUi(
+            id = l.id,
+            name = l.account?.name,
+            picture = l.account?.picture,
+            code = l.account?.code,
+            amountText = if (l.amount > 0) AddTransactionFormatter.amount(l.amount.toString(), numberFormat) else "",
+            placeholder = AddTransactionFormatter.legPlaceholder(type, source),
+            removable = removable,
+        )
+        fun section(source: Boolean, total: Long) = CompoundSectionUi(
+            source = source,
+            title = AddTransactionFormatter.compoundSectionTitle(type, source),
+            sumText = "جمع: " + money(total),
+            legs = legs(source).map { leg(it, source, legs(source).size > 1) },
+            addLabel = AddTransactionFormatter.compoundAddLabel(type, source),
+        )
+        val src = section(true, balance.sourceTotal)
+        val dst = section(false, balance.destinationTotal)
+        val expense = type == "expense"
+        val form = CompoundFormUi(
+            descriptionPlaceholder = if (expense) "مثلاً پرداخت کرایه و خرید همزمان از کارت و نقد" else "مثلاً دریافت از چند فروشگاه یا تسویه چند فاکتور",
+            // پرداخت: اول «سرفصل‌های هزینه (بابت):» سپس «بانک و صندوق (پرداخت از):».
+            sections = if (expense) listOf(dst, src) else listOf(src, dst),
+            balanced = balance.balanced,
+            badge = if (balance.balanced) "تراز شد (" + money(balance.sourceTotal) + ")" else "ناتراز",
+            firstLabel = "مجموع سرفصل‌ها:",
+            firstValue = money(if (expense) balance.destinationTotal else balance.sourceTotal),
+            secondLabel = "مجموع بانک/صندوق:",
+            secondValue = money(if (expense) balance.sourceTotal else balance.destinationTotal),
+            statusText = if (balance.difference == 0L) "کاملاً تراز" else "اختلاف: " + money(kotlin.math.abs(balance.difference)),
+            statusBalanced = balance.difference == 0L,
+        )
+        _state.update {
+            it.copy(
+                compound = form,
+                submitLabel = when {
+                    correctionTemplate != null || editing != null -> it.submitLabel
+                    valid -> if (expense) "ثبت نهایی پرداخت مرکب (تراز شده) ✓" else "ثبت نهایی دریافت مرکب (تراز شده) ✓"
+                    else -> "تکمیل و ثبت سند مرکب"
+                },
+            )
+        }
+    }
+
+    // ——— گزینه‌ها و امکانات بیشتر ———
+
+    /** «گزینه‌ها و امکانات بیشتر (پیوست، پروژه، تنظیمات)» (`Z(!ae)`). */
+    fun toggleMore() {
+        if (formLocked()) return
+        _state.update { it.copy(more = it.more.copy(open = !it.more.open)) }
+    }
+
+    /** «همیشه در حالت گزینه‌های بیشتر …» (`Xt`): فقط مقدار یادآوری عوض و ذخیره می‌شود (کلید Native؛ نه `hesabno:`). */
+    fun toggleAlwaysOpen() {
+        if (formLocked()) return
+        val next = !_state.value.more.alwaysOpen
+        _state.update { it.copy(more = it.more.copy(alwaysOpen = next)) }
+        viewModelScope.launch { runCatching { storedValues.save(StoredValue(NATIVE_ALWAYS_OPEN_KEY, TransactionMoreOptionsRules.storedValue(next))) } }
+    }
+
+    /** برگهٔ «انتخاب پروژه» (`project`) یا «انتخاب عضو خانواده» (`member`)؛ null بستن. */
+    fun openOptionSheet(sheet: String?) {
+        if (sheet != null && formLocked()) return
+        keypadClose()
+        _state.update { it.copy(more = it.more.copy(sheet = sheet)) }
+    }
+
+    /** انتخاب در برگهٔ باز؛ رشتهٔ خالی «بدون پروژه»/«بدون انتساب (مشترک)». */
+    fun chooseOption(value: String) {
+        _state.update {
+            val m = it.more
+            it.copy(
+                more = when (m.sheet) {
+                    "project" -> m.copy(project = value, sheet = null)
+                    "member" -> m.copy(member = value, sheet = null)
+                    else -> m.copy(sheet = null)
+                },
+            )
+        }
+    }
+
+    /** کلید «ذخیره به عنوان میانبر در داشبورد» (`Y(!R)`). */
+    fun toggleShortcut() {
+        if (formLocked()) return
+        _state.update { it.copy(more = it.more.copy(shortcutOn = !it.more.shortcutOn)) }
+    }
+
+    fun setShortcutName(text: String) {
+        _state.update { it.copy(more = it.more.copy(shortcutName = text)) }
+    }
+
+    // ——— پیوست ———
+
+    /** تصویر انتخاب‌شده ([name] نام فایل، [dataUrl] data URL پس از فشرده‌سازی `__hesabnoReadAndCompressImage`). */
+    fun setAttachment(name: String, dataUrl: String) {
+        if (formLocked()) return
+        attachmentLabel = name
+        attachmentValue = dataUrl
+        attachmentPreview = dataUrl
+        refreshAttachment()
+    }
+
+    /** «حذف» / سطل «حذف تصویر» (`le(""), A("")`). */
+    fun removeAttachment() {
+        if (formLocked()) return
+        attachmentLabel = ""
+        attachmentValue = ""
+        attachmentPreview = null
+        refreshAttachment()
+    }
+
+    /** نمای «مشاهده تصویر در اندازه واقعی» (`J`). */
+    fun setViewer(open: Boolean) {
+        _state.update { it.copy(attachment = it.attachment.copy(viewerOpen = open && attachmentPreview != null)) }
+    }
+
+    private fun refreshAttachment() {
+        _state.update { it.copy(attachment = AttachmentUi(attachmentLabel, attachmentPreview, it.attachment.viewerOpen && attachmentPreview != null)) }
+    }
+
+    // ——— سند اصلاحی / برگشت وجه (133) ———
+
+    /** زبانهٔ «اصلاح سند» ([refund] false) یا «برگشت وجه»؛ زبانهٔ غیرفعال (B61/B62) کاری نمی‌کند. */
+    fun setCorrectionMode(refund: Boolean) {
+        val c = _state.value.correction ?: return
+        if (!c.showTabs || refund == refundMode) return
+        if (refund && !c.refundEnabled || !refund && !c.correctionEnabled) return
+        keypadClose()
+        refundMode = refund
+        refreshCorrection()
+    }
+
+    private fun setRefundAmount(input: String) {
+        refundDigits = AddTransactionFormatter.digits(input)
+        refundError = null
+        refreshCorrection()
+    }
+
+    fun setRefundDescription(text: String) {
+        refundDescription = text
+        refreshCorrection()
+    }
+
+    /** «ثبت برگشت وجه» پنل 133: رسید تازه فقط در پایگاه دادهٔ Native؛ پیام خطای پنل یا بستن فرم. */
+    fun saveRefund() {
+        val use = correctionDocument ?: return
+        val original = correctionContext?.original ?: return
+        if (_state.value.busy || !refundMode) return
+        _state.update { it.copy(busy = true) }
+        viewModelScope.launch {
+            val result = runCatching {
+                use.saveRefund(original.position, refundDigits.toLongOrNull() ?: 0, date.toStorageString(), refundDescription, localToday().toStorageString())
+            }
+            result.fold(
+                onSuccess = { r ->
+                    when (r) {
+                        // 133 پس از ذخیره صفحه را تازه و فهرست تراکنش‌ها را باز می‌کند (بی پیام کوتاه).
+                        is RefundSaveResult.Saved -> _state.update { it.copy(saved = true, busy = false) }
+                        is RefundSaveResult.Invalid -> {
+                            refundError = r.message
+                            _state.update { it.copy(busy = false) }
+                            refreshCorrection()
+                        }
+                    }
+                },
+                onFailure = { e ->
+                    refundError = e.message ?: e::class.java.simpleName
+                    _state.update { it.copy(busy = false) }
+                    refreshCorrection()
+                },
+            )
+        }
+    }
+
+    private fun refreshCorrection() {
+        val t = correctionTemplate
+        if (t == null) {
+            _state.update { it.copy(correction = null) }
+            return
+        }
+        val c = correctionContext
+        val reversalOf = Numbers.toPersianDigits(LinkedDocumentRules.truthyText(t.reversalOfDocNumber).orEmpty())
+        val showTabs = t.type != "transfer"
+        val ui = CorrectionFormUi(
+            reversalBadge = if (t.reversalOfDocNumber != null) "عطف به سند #$reversalOf" else "",
+            noticeText = "این سند به عنوان سند اصلاحی برای سند شماره #$reversalOf صادر می‌شود. مبالغ و گردش‌های مالی به صورت خودکار خنثی و در دفاتر تعدیل خواهند شد.",
+            showTabs = showTabs,
+            correctionEnabled = c?.correctionEnabled ?: true,
+            refundEnabled = c?.refundEnabled ?: false,
+            refundMode = refundMode && showTabs,
+            locked = !(refundMode && showTabs),
+            referenceText = c?.let { "مرتبط با سند پرداختی #" + LinkedDocumentRules.truthyText(it.documentKey).orEmpty() }.orEmpty(),
+            amountText = if (refundDigits.isEmpty()) "" else AddTransactionFormatter.faLocale(refundDigits.toLong()),
+            remainingText = c?.let { AddTransactionFormatter.faLocale(it.remaining) + " ریال" }.orEmpty(),
+            accountName = c?.accountName?.ifEmpty { "حساب پرداختی مشخص نشده" } ?: "حساب پرداختی مشخص نشده",
+            accountPicture = c?.accountName?.let { name -> accounts.firstOrNull { it.name == name }?.picture },
+            description = refundDescription,
+            error = refundError,
+        )
+        _state.update { it.copy(correction = ui) }
+    }
     private fun refreshDate() {
         val today = localToday()
         _state.update {
@@ -534,5 +983,10 @@ class AddTransactionViewModel(
                 canGoNext = date < limit,
             )
         }
+    }
+
+    companion object {
+        /** یادآوری Native «همیشه در حالت گزینه‌های بیشتر» (کلید `hesabno:` WebView فقط به‌عنوان مقدار مهاجرت‌شده خوانده می‌شود). */
+        const val NATIVE_ALWAYS_OPEN_KEY = "native:always_show_more_tx_options"
     }
 }

@@ -72,6 +72,21 @@ class AddTransactionUseCase(
         return AddTransactionResult.Saved(saved, shortcutSaved)
     }
 
+    /**
+     * «ذخیره به عنوان میانبر در داشبورد» پس از ویرایش سند یا ثبت سند اصلاحی (`R && c({id: __hesabnoNextId() + 1, …})`)؛ false وقتی
+     * انبار میانبر نیست.
+     */
+    suspend fun createShortcut(draft: TransactionDraft, name: String, title: String): Boolean {
+        val store = shortcuts ?: return false
+        val position = store.count()
+        val id = nextId() + 1
+        store.append(
+            if (draft.compound) TransactionMoreOptionsRules.compoundShortcut(draft, name, title, id, position)
+            else TransactionMoreOptionsRules.simpleShortcut(draft, name, title, id, position),
+        )
+        return true
+    }
+
     /** data URL تازه ⇒ نوشتن در انبار Native و مرجع `attref:` (`__hesabnoSaveAttachment`)؛ بقیه همان. */
     suspend fun storeAttachment(value: String?): String? = storeAttachment(value, attachments)
 

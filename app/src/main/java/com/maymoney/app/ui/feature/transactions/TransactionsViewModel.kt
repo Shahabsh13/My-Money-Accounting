@@ -20,6 +20,9 @@ import com.maymoney.app.domain.model.TransactionListEntry
 import com.maymoney.app.domain.model.TransactionListFilter
 import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.usecase.transactions.EditTransactionUseCase
+import com.maymoney.app.domain.usecase.transactions.CorrectionDocumentUseCase
+import com.maymoney.app.domain.model.RefundSaveResult
+import com.maymoney.app.ui.feature.addtransaction.AddTransactionFormatter
 import com.maymoney.app.domain.usecase.transactions.GetTransactionCardUseCase
 import com.maymoney.app.domain.usecase.transactions.GetTransactionListUseCase
 import com.maymoney.app.domain.usecase.reports.ReportRangePickerRules
@@ -58,7 +61,11 @@ class TransactionsViewModel(
     private val getCard: GetTransactionCardUseCase? = null,
     /** فاز C (C-1b): حذف، «برگرداندن» و لغو سند وابسته. */
     private val editTransaction: EditTransactionUseCase? = null,
+    /** فاز C (C-2): پنجرهٔ «ویرایش مبلغ برگشت وجه» (132) برای رسید برگشت وجه. */
+    private val correctionDocument: CorrectionDocumentUseCase? = null,
 ) : ViewModel() {
+    /** ترتیب رسید برگشت وجهی که پنجرهٔ 132 برای آن باز است. */
+    private var receiptPosition = -1
     /** ردیف‌های تخت آخرین نمایه (برای نمایان کردن کارت با `H`). */
     private var entries: List<TransactionListEntry> = emptyList()
     private var settings = HomeSettings(numberFormatRaw = null, themeRaw = null)
@@ -256,6 +263,63 @@ class TransactionsViewModel(
 
     /** «متوجه شدم» یا لمس پس‌زمینهٔ پنجرهٔ قفل. */
     fun closeNotice() = _state.update { it.copy(notice = null) }
+
+    /**
+     * «ویرایش» کارت رسید برگشت وجه (`data-hesabno-refund-edit`، 132): پنجرهٔ «ویرایش مبلغ برگشت وجه» با مبلغ رسید و ماندهٔ قابل
+     * برگشت بی همین رسید؛ رسیدی که سند اصلی‌اش پیدا نشود کاری نمی‌کند.
+     */
+    fun openReceipt(position: Int) {
+        val use = correctionDocument ?: return
+        viewModelScope.launch {
+            val (receipt, context) = runCatching { use.openReceipt(position) }.getOrNull() ?: return@launch
+            receiptPosition = position
+            _state.update {
+                it.copy(
+                    receiptDialog = RefundReceiptDialogUi(
+                        title = "ویرایش مبلغ برگشت وجه",
+                        reference = "مرتبط با سند پرداختی #" + LinkedDocumentRules.truthyText(context.documentKey).orEmpty(),
+                        account = context.accountName.ifEmpty { "حساب پرداختی مشخص نشده" },
+                        remaining = AddTransactionFormatter.faLocale(context.remaining) + " ریال",
+                        amountText = (receipt.amount ?: 0).toString(),
+                    ),
+                )
+            }
+        }
+    }
+
+    /** ورودی «مبلغ برگشتی» پنجرهٔ 132 (متن خام؛ ارقام هنگام ثبت خوانده می‌شوند). */
+    fun setReceiptAmount(text: String) = _state.update { s -> s.copy(receiptDialog = s.receiptDialog?.copy(amountText = text, error = null)) }
+
+    /** × یا لمس پس‌زمینه. */
+    fun closeReceipt() {
+        receiptPosition = -1
+        _state.update { it.copy(receiptDialog = null) }
+    }
+
+    /** «ثبت واریزی برگشت وجه»: فقط پایگاه دادهٔ Native؛ خطا در پنجره، موفق ⇒ بستن و تازه کردن فهرست. */
+    fun saveReceipt() {
+        val use = correctionDocument ?: return
+        val dialog = _state.value.receiptDialog ?: return
+        if (_state.value.busy || receiptPosition < 0) return
+        val value = AddTransactionFormatter.digits(dialog.amountText).toLongOrNull() ?: 0
+        _state.update { it.copy(busy = true) }
+        viewModelScope.launch {
+            val result = runCatching { use.saveReceipt(receiptPosition, value) }
+            result.fold(
+                onSuccess = { r ->
+                    when (r) {
+                        is RefundSaveResult.Saved -> {
+                            receiptPosition = -1
+                            _state.update { it.copy(receiptDialog = null, busy = false) }
+                            refresh()
+                        }
+                        is RefundSaveResult.Invalid -> _state.update { s -> s.copy(receiptDialog = s.receiptDialog?.copy(error = r.message), busy = false) }
+                    }
+                },
+                onFailure = { e -> _state.update { s -> s.copy(receiptDialog = s.receiptDialog?.copy(error = e.message ?: e::class.java.simpleName), busy = false) } },
+            )
+        }
+    }
 
     /** دکمه‌ای که تا برش خودش وصل نیست ([action]: `correction`، `attachment`، `check-status`…). */
     fun unwired(action: String) = _state.update { it.copy(unwired = it.unwired + action) }

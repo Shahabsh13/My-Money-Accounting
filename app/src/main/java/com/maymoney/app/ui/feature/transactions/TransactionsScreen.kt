@@ -107,6 +107,10 @@ fun TransactionsScreen(
     onDismissNotice: () -> Unit = {},
     /** فاز C (C-1c): «فیلتر تراکنش» (دکمهٔ سرصفحه، برگه، نمای پیشرفته، انتخابگر بازه، نوار بنفش). */
     filterActions: TransactionFilterActions = TransactionFilterActions(),
+    /** فاز C (C-2): پنجرهٔ «ویرایش مبلغ برگشت وجه» (132). */
+    onReceiptAmount: (String) -> Unit = {},
+    onSaveReceipt: () -> Unit = {},
+    onDismissReceipt: () -> Unit = {},
 ) {
     val density = LocalDensity.current
     val cardPalette = TransactionCardPalette.forTheme(state.themeRaw)
@@ -150,6 +154,7 @@ fun TransactionsScreen(
             state.deleteDialog?.let { TransactionListDeleteDialog(it, cardPalette, onConfirmDelete, onDismissDelete) }
             state.cancelDialog?.let { LinkedCancelDialogView(it, state.cancelError, cardPalette, onConfirmCancel, onDismissCancel) }
             state.notice?.let { LinkedNoticeDialog(it, cardPalette, onDismissNotice) }
+            state.receiptDialog?.let { RefundReceiptDialog(it, state.themeRaw, onReceiptAmount, onSaveReceipt, onDismissReceipt) }
             state.filterPanel?.let { panel ->
                 if (panel.advanced) TransactionAdvancedFilterPage(panel, filterPalette, filterActions) else TransactionFilterSheet(panel, filterPalette, filterActions)
                 panel.picker?.let { picker ->

@@ -11,6 +11,8 @@ data class TransactionCardActions(
     val onEdit: (Int) -> Unit = {},
     val onDelete: (Int) -> Unit = {},
     val onUnwired: (String) -> Unit = {},
+    /** فاز C (C-2): «اصلاحی» / «اصلاحی / برگشت وجه» ⇒ فرم «ثبت سند اصلاحی» (`Te`) برای سند این ترتیب. */
+    val onCorrection: (Int) -> Unit = {},
     /** فاز C (C-1c): چیپ‌های پانویس کارت بسته؛ `true` «عطف به #N» (سند اصلی)، `false` «اصلاح در # N ↗» (سند اصلاحی). */
     val onChip: (Int, Boolean) -> Unit = { _, _ -> },
 )

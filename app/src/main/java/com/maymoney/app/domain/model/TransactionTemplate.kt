@@ -11,4 +11,7 @@ data class TransactionTemplate(
     val from: String?,
     val description: String?,
     val name: String?,
+    /** فاز C (C-2): پروژه و عضو خانوادهٔ میانبر (`n.project`/`n.familyMember`). */
+    val project: String? = null,
+    val familyMember: String? = null,
 )

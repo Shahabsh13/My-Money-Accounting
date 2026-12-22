@@ -378,7 +378,7 @@ private fun ActionsRow(card: TransactionCardUi, actions: TransactionCardActions)
                     card.linkedPosition?.let(actions.onFocus)
                 }
                 card.correctionLabel != null -> ActionButton(card.correctionLabel, Lucide.RotateCcw, p.Correction, p.ActionWeight, 9.375f, 9f, false) {
-                    actions.onUnwired("correction")
+                    actions.onCorrection(card.position)
                 }
             }
             if (card.cancel) {

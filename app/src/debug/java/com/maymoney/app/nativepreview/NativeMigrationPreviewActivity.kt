@@ -41,6 +41,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.maymoney.app.di.AppContainer
 import com.maymoney.app.domain.JalaliCalendar
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.compose.runtime.LaunchedEffect
 import com.maymoney.app.ui.feature.accounts.AccountsScreen
@@ -93,6 +95,8 @@ import com.maymoney.app.ui.feature.reports.ReportsScreen
 import com.maymoney.app.ui.feature.reports.ReportsViewModel
 import com.maymoney.app.ui.feature.addtransaction.AddTransactionScreen
 import com.maymoney.app.ui.feature.addtransaction.AddTransactionViewModel
+import com.maymoney.app.ui.feature.addtransaction.AttachmentImageReader
+import com.maymoney.app.ui.feature.addtransaction.DocumentFormActions
 import com.maymoney.app.ui.feature.addtransaction.LinkedDocumentNoticeDialog
 import com.maymoney.app.domain.model.LinkedDocumentNotice
 import com.maymoney.app.ui.feature.home.HomeAction
@@ -147,6 +151,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     dateLimit = container.getTransactionDateLimit,
                     // فاز C (C-1): ویرایش و حذف سند ساده؛ فقط پایگاه دادهٔ Native.
                     editTransaction = container.editTransaction,
+                    // فاز C (C-2): سند اصلاحی/برگشت وجه و فهرست پروژه/عضو «گزینه‌ها و امکانات بیشتر».
+                    correctionDocument = container.correctionDocument,
+                    projectFamily = container.projectFamilyPageRepository,
                 )
             }
             // مرحلهٔ ۵f: «سرفصل حساب‌ها» (فقط-خواندنی؛ فقط پایگاه دادهٔ Native).
@@ -330,6 +337,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     localToday = PersianToday::currentLocal,
                     getCard = container.getTransactionCard,
                     editTransaction = container.editTransaction,
+                    // فاز C (C-2): پنجرهٔ «ویرایش مبلغ برگشت وجه» (132).
+                    correctionDocument = container.correctionDocument,
                 )
             }
         }
@@ -517,7 +526,16 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                         noticeTheme = theme
                         notice = n
                     },
+                    // C-2: «ویرایش» رسید برگشت وجه در فهرست تراکنش‌ها پنجرهٔ 132 را باز می‌کند (جاهای دیگر مثل پیش کاری نمی‌کند).
+                    onUnsupported = { kind -> if (kind == "refundReceipt" && from == SCREEN_TRANSACTIONS) transactionsViewModel.openReceipt(position) },
                 )
+            }
+            // C-2: «اصلاحی» / «اصلاحی / برگشت وجه» کارت ⇒ فرم «ثبت سند اصلاحی» (`Te`)؛ پس از ثبت به فهرست برمی‌گردد.
+            val openCorrection = { position: Int ->
+                addViewModel.requestCorrection(position) {
+                    addReturn = SCREEN_TRANSACTIONS
+                    screen = SCREEN_ADD
+                }
             }
             Box(Modifier.fillMaxSize()) {
             if (screen == SCREEN_ADD) {
@@ -531,6 +549,12 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 // C-1: Back اول پنجرهٔ قفل یا تأیید حذف را می‌بندد.
                 BackHandler(enabled = addState.deleteConfirm != null) { addViewModel.closeDeleteConfirm() }
                 BackHandler(enabled = addState.notice != null) { addViewModel.closeNotice() }
+                // C-2: Back برگهٔ پروژه/عضو و نمای تصویر پیوست را می‌بندد.
+                BackHandler(enabled = addState.more.sheet != null) { addViewModel.openOptionSheet(null) }
+                BackHandler(enabled = addState.attachment.viewerOpen) { addViewModel.setViewer(false) }
+                val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+                    uri?.let { AttachmentImageReader.read(applicationContext, it, addViewModel.attachmentPolicy) }?.let { (name, data) -> addViewModel.setAttachment(name, data) }
+                }
                 AddTransactionScreen(
                     state = addState,
                     onClose = closeAdd,
@@ -559,6 +583,26 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onConfirmDelete = addViewModel::confirmDelete,
                     onDismissDelete = addViewModel::closeDeleteConfirm,
                     onDismissNotice = addViewModel::closeNotice,
+                    actions = DocumentFormActions(
+                        onCompound = addViewModel::setCompound,
+                        onAddLeg = addViewModel::addLeg,
+                        onRemoveLeg = addViewModel::removeLeg,
+                        onLegPicker = addViewModel::openLegPicker,
+                        onLegAmount = addViewModel::openLegKeypad,
+                        onToggleMore = addViewModel::toggleMore,
+                        onToggleAlwaysOpen = addViewModel::toggleAlwaysOpen,
+                        onOptionSheet = addViewModel::openOptionSheet,
+                        onChooseOption = addViewModel::chooseOption,
+                        onToggleShortcut = addViewModel::toggleShortcut,
+                        onShortcutName = addViewModel::setShortcutName,
+                        onPickAttachment = { pickImage.launch("image/*") },
+                        onRemoveAttachment = addViewModel::removeAttachment,
+                        onViewer = addViewModel::setViewer,
+                        onCorrectionMode = addViewModel::setCorrectionMode,
+                        onRefundAmount = { addViewModel.openKeypad(4) },
+                        onRefundDescription = addViewModel::setRefundDescription,
+                        onSaveRefund = addViewModel::saveRefund,
+                    ),
                 )
             } else if (screen == SCREEN_ACCOUNTS) {
                 val accountsState by accountsViewModel.state.collectAsState()
@@ -1083,6 +1127,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 BackHandler(enabled = transactionsState.deleteDialog != null) { transactionsViewModel.closeDelete() }
                 BackHandler(enabled = transactionsState.cancelDialog != null) { transactionsViewModel.closeCancel() }
                 BackHandler(enabled = transactionsState.notice != null) { transactionsViewModel.closeNotice() }
+                BackHandler(enabled = transactionsState.receiptDialog != null) { transactionsViewModel.closeReceipt() }
                 // C-1c: Back انتخابگر بازه، نمای پیشرفته (← برگه) و برگهٔ «فیلتر تراکنش» را می‌بندد.
                 BackHandler(enabled = transactionsState.filterPanel != null) { transactionsViewModel.filterBack() }
                 TransactionsScreen(
@@ -1099,6 +1144,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                         onEdit = { openEdit(it, SCREEN_TRANSACTIONS) },
                         onDelete = transactionsViewModel::requestDelete,
                         onUnwired = transactionsViewModel::unwired,
+                        onCorrection = openCorrection,
                         // C-1c: چیپ‌های «عطف به #N»/«اصلاح در # N ↗» کارت بسته کارت هدف را باز و نمایان می‌کنند.
                         onChip = transactionsViewModel::focusLinked,
                     ),
@@ -1130,6 +1176,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onConfirmCancel = transactionsViewModel::confirmCancel,
                     onDismissCancel = transactionsViewModel::closeCancel,
                     onDismissNotice = transactionsViewModel::closeNotice,
+                    onReceiptAmount = transactionsViewModel::setReceiptAmount,
+                    onSaveReceipt = transactionsViewModel::saveReceipt,
+                    onDismissReceipt = transactionsViewModel::closeReceipt,
                     onAction = { action ->
                         when (action) {
                             HomeAction.TabMore -> openMore()
