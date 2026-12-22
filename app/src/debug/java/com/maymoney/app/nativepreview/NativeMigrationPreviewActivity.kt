@@ -49,6 +49,7 @@ import com.maymoney.app.ui.feature.more.MoreScreen
 import com.maymoney.app.ui.feature.more.MoreViewModel
 import com.maymoney.app.ui.feature.cheques.ChequesScreen
 import com.maymoney.app.ui.feature.cheques.ChequesViewModel
+import com.maymoney.app.ui.feature.budgets.BudgetActions
 import com.maymoney.app.ui.feature.budgets.BudgetsScreen
 import com.maymoney.app.ui.feature.budgets.BudgetsViewModel
 import com.maymoney.app.ui.feature.payambank.PayambankScreen
@@ -242,12 +243,14 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     today = { PersianToday.current().toStorageString() },
                 )
             }
-            // مرحلهٔ ۵k: «بودجه‌بندی هوشمند» (فقط-خواندنی).
+            // مرحلهٔ ۵k: «بودجه‌بندی هوشمند»؛ فاز C (C-6): افزودن/ویرایش/حذف، مدل ۵۰-۳۰-۲۰ (فقط پایگاه دادهٔ Native).
             initializer {
                 BudgetsViewModel(
                     getBudgetPage = container.getBudgetPage,
                     storedValues = container.storedValueRepository,
                     today = { PersianToday.current().toStorageString() },
+                    editBudget = container.editBudget,
+                    pickerAccounts = { container.getPickerAccounts() },
                 )
             }
             // مرحلهٔ ۵l: «پیامبانک هوشمند» (فقط-خواندنی؛ فیلتر/جست‌وجو فقط در حافظه؛ بدون خواندن پیامک گوشی).
@@ -456,6 +459,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             LaunchedEffect(Unit) {
                 transactionsViewModel.state.collect { s -> s.toast?.let { toast = it; transactionsViewModel.consumeToast() } }
             }
+            // فاز C (C-6): پیام‌های کوتاه «بودجه‌بندی هوشمند».
+            LaunchedEffect(Unit) {
+                budgetsViewModel.state.collect { s -> s.toast?.let { toast = it; budgetsViewModel.consumeToast() } }
+            }
             val reloadReports = {
                 reportsViewModel.reloadData()
                 when (reportsViewModel.state.value.advancedReport) {
@@ -474,6 +481,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                         reloadReports()
                         screen = SCREEN_REPORTS
                     }
+                    // فاز C (C-6): «ثبت هزینه در این سرفصل» به صفحهٔ بودجه برمی‌گردد (فرم WebView لایه‌ای روی همان صفحه است).
+                    SCREEN_BUDGETS -> openBudgets()
                     else -> openHome()
                 }
                 Unit
@@ -596,10 +605,54 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 )
             } else if (screen == SCREEN_BUDGETS) {
                 val budgetsState by budgetsViewModel.state.collectAsState()
-                // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. «افزودن»، «مدل ۵۰-۳۰-۲۰»،
-                // «ثبت هزینه در این سرفصل»، ویرایش، حذف و «تعریف سرفصل بودجه» وصل‌نشده‌اند (فهرست در ممیزی ۵k-2).
+                // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-6): دکمه‌های نوشتن وصل‌اند؛ Back
+                // اول صفحه‌کلید مبلغ، بعد انتخابگر سرفصل، پنجرهٔ مدل و فرم را می‌بندد.
                 BackHandler { openMore() }
-                BudgetsScreen(state = budgetsState, onBack = openMore)
+                BackHandler(enabled = budgetsState.form != null) { budgetsViewModel.closeForm() }
+                BackHandler(enabled = budgetsState.modelOpen) { budgetsViewModel.closeModel() }
+                BackHandler(enabled = budgetsState.picker != null) { budgetsViewModel.closePicker() }
+                BackHandler(enabled = budgetsState.keypad != null) { budgetsViewModel.keypadClose() }
+                BudgetsScreen(
+                    state = budgetsState,
+                    onBack = openMore,
+                    actions = BudgetActions(
+                        onAdd = budgetsViewModel::openAdd,
+                        onEdit = budgetsViewModel::openEdit,
+                        onDelete = budgetsViewModel::delete,
+                        onAddExpense = { position ->
+                            budgetsViewModel.requestAddExpense(position) { template ->
+                                addViewModel.open("expense", template)
+                                addReturn = SCREEN_BUDGETS
+                                screen = SCREEN_ADD
+                            }
+                        },
+                        onOpenModel = budgetsViewModel::openModel,
+                        onCloseModel = budgetsViewModel::closeModel,
+                        onApplyModel = budgetsViewModel::applyModel,
+                        onCloseForm = budgetsViewModel::closeForm,
+                        onSuggestion = budgetsViewModel::suggestion,
+                        onTitle = budgetsViewModel::setTitle,
+                        onOpenPicker = budgetsViewModel::openPicker,
+                        onOpenKeypad = budgetsViewModel::openKeypad,
+                        onPeriod = budgetsViewModel::setPeriod,
+                        onMonth = budgetsViewModel::setMonth,
+                        onYear = budgetsViewModel::setYear,
+                        onThreshold = budgetsViewModel::setThreshold,
+                        onRollover = budgetsViewModel::setRollover,
+                        onNotes = budgetsViewModel::setNotes,
+                        onSubmit = budgetsViewModel::submit,
+                        onPickerSearch = budgetsViewModel::pickerSearch,
+                        onPickerToggle = budgetsViewModel::pickerToggle,
+                        onPickerChoose = budgetsViewModel::pickerChoose,
+                        onPickerSpecial = budgetsViewModel::pickerSpecial,
+                        onClosePicker = budgetsViewModel::closePicker,
+                        onKeypadDigits = budgetsViewModel::keypadDigits,
+                        onKeypadBackspace = budgetsViewModel::keypadBackspace,
+                        onKeypadClear = budgetsViewModel::keypadClear,
+                        onKeypadConfirm = budgetsViewModel::keypadConfirm,
+                        onKeypadClose = budgetsViewModel::keypadClose,
+                    ),
+                )
             } else if (screen == SCREEN_PAYAMBANK) {
                 val payambankState by payambankViewModel.state.collectAsState()
                 // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. زبانه‌های «پردازش و تست» و

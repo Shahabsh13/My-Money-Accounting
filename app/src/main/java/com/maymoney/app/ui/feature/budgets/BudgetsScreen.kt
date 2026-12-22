@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -60,8 +61,8 @@ import com.maymoney.app.ui.feature.home.WebText
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
- * صفحهٔ فقط-خواندنی «بودجه‌بندی هوشمند» (۵k، `Mq` + 212) در تم تیره و روشن. هیچ نوشتنی ندارد: «افزودن»،
- * «مدل ۵۰-۳۰-۲۰»، «ثبت هزینه در این سرفصل»، ویرایش، حذف و «تعریف سرفصل بودجه» فقط [onUnwired] را صدا می‌زنند.
+ * صفحهٔ «بودجه‌بندی هوشمند» (۵k، `Mq` + 212) در تم تیره و روشن. فاز C (C-6): «افزودن»، «مدل ۵۰-۳۰-۲۰»، «ثبت هزینه در این
+ * سرفصل»، ویرایش، حذف و «تعریف سرفصل بودجه» [actions] را صدا می‌زنند (و برای آزمون‌های ۵k نام دکمه را به [onUnwired]).
  * زیرعنوان «تعیین سقف هزینه، …» مثل 212 پنهان است و دکمهٔ «افزودن بودجه» «افزودن» نوشته می‌شود.
  */
 @Composable
@@ -70,6 +71,8 @@ fun BudgetsScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     onUnwired: (BudgetUnwiredAction) -> Unit = {},
+    /** فاز C (C-6): دکمه‌های نوشتن وصل‌اند ([BudgetActions])؛ [onUnwired] هنوز نام دکمهٔ لمس‌شده را می‌گیرد (آزمون‌های ۵k). */
+    actions: BudgetActions = BudgetActions(),
 ) {
     val density = LocalDensity.current
     val p = BudgetsPalette.forTheme(state.themeRaw)
@@ -89,22 +92,24 @@ fun BudgetsScreen(
                     .verticalScroll(rememberScrollState())
                     .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
             ) {
-                Header(p, onBack, onUnwired)
+                Header(p, onBack, onUnwired, actions)
                 Spacer(Modifier.height(15.dp))
-                PeriodBar(state, p, onUnwired)
+                PeriodBar(state, p, onUnwired, actions)
                 if (state.view != null) {
                     Spacer(Modifier.height(15.dp))
                     Hero(state, p)
                     Spacer(Modifier.height(15.dp))
                     ListHeader(state, p)
                     Spacer(Modifier.height(11.25.dp))
-                    if (state.cards.isEmpty()) EmptyBox(p, onUnwired)
+                    if (state.cards.isEmpty()) EmptyBox(p, onUnwired, actions)
                     state.cards.forEachIndexed { index, card ->
                         if (index > 0) Spacer(Modifier.height(11.25.dp))
-                        CardView(card, p, onUnwired)
+                        CardView(card, p, onUnwired, actions)
                     }
                 }
             }
+            // فاز C (C-6): لایه‌های فرم، انتخابگر سرفصل، صفحه‌کلید مبلغ و پنجرهٔ مدل روی صفحه (ترتیب z مثل WebView، جز B51).
+            BudgetOverlays(state, actions)
         }
     }
 }
@@ -128,7 +133,7 @@ private fun Modifier.box(bg: Color?, border: Color?, radius: Dp): Modifier {
 }
 
 @Composable
-private fun Header(p: BudgetsPalette, onBack: () -> Unit, onUnwired: (BudgetUnwiredAction) -> Unit) {
+private fun Header(p: BudgetsPalette, onBack: () -> Unit, onUnwired: (BudgetUnwiredAction) -> Unit, actions: BudgetActions) {
     Row(modifier = Modifier.fillMaxWidth().height(35.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier.size(35.dp).box(p.BackBg, p.BackBorder, 11.25.dp).tap(onBack),
@@ -143,7 +148,7 @@ private fun Header(p: BudgetsPalette, onBack: () -> Unit, onUnwired: (BudgetUnwi
                 .clip(RoundedCornerShape(11.25.dp))
                 // `bg-gradient-to-r from-sky-500 to-sky-600`: «to right» فیزیکی است (چپ ← راست).
                 .drawBehind { drawRect(Brush.horizontalGradient(listOf(Color(0xFF00A6F4), Color(0xFF0084D1)))) }
-                .tap { onUnwired(BudgetUnwiredAction.ADD) }
+                .tap { onUnwired(BudgetUnwiredAction.ADD); actions.onAdd() }
                 .padding(horizontal = 13.125.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -155,7 +160,7 @@ private fun Header(p: BudgetsPalette, onBack: () -> Unit, onUnwired: (BudgetUnwi
 }
 
 @Composable
-private fun PeriodBar(state: BudgetsUiState, p: BudgetsPalette, onUnwired: (BudgetUnwiredAction) -> Unit) {
+private fun PeriodBar(state: BudgetsUiState, p: BudgetsPalette, onUnwired: (BudgetUnwiredAction) -> Unit, actions: BudgetActions) {
     Row(
         modifier = Modifier.fillMaxWidth().height(39.8.dp).box(p.BoxBg, p.BoxBorder, 15.dp).padding(horizontal = 8.5.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -170,7 +175,7 @@ private fun PeriodBar(state: BudgetsUiState, p: BudgetsPalette, onUnwired: (Budg
             modifier = Modifier
                 .height(22.8.dp)
                 .box(p.ModelBg, p.ModelBorder, 11.25.dp)
-                .tap { onUnwired(BudgetUnwiredAction.MODEL_50_30_20) }
+                .tap { onUnwired(BudgetUnwiredAction.MODEL_50_30_20); actions.onOpenModel() }
                 .padding(horizontal = 10.375.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -290,14 +295,16 @@ private fun ListHeader(state: BudgetsUiState, p: BudgetsPalette) {
 }
 
 @Composable
-private fun CardView(ui: BudgetCardUi, p: BudgetsPalette, onUnwired: (BudgetUnwiredAction) -> Unit) {
+private fun CardView(ui: BudgetCardUi, p: BudgetsPalette, onUnwired: (BudgetUnwiredAction) -> Unit, actions: BudgetActions) {
     val c = ui.card
     val level = p.level(c.level)
     Column(Modifier.fillMaxWidth().box(p.BoxBg, p.BoxBorder, 15.dp).padding(16.dp)) {
-        Row(Modifier.fillMaxWidth().height(36.1.dp)) {
+        // فاز C (C-6): عنوان بلند (مثلاً «خوراک و سوپرمارکت (نیازهای ضروری)» مدل ۵۰-۳۰-۲۰) مثل WebView به سطر دوم می‌رود؛ عنوان
+        // کوتاه همان یک سطر ۱۹٫۳ / ۳۶٫۱ فاز A است.
+        Row(Modifier.fillMaxWidth().heightIn(min = 36.1.dp)) {
             Column(Modifier.weight(1f)) {
-                Row(Modifier.height(19.3.dp), verticalAlignment = Alignment.CenterVertically) {
-                    WebText(c.title, 11.25f, p.Title, FontWeight.Black, lineHeight = 15f)
+                Row(Modifier.heightIn(min = 19.3.dp), verticalAlignment = Alignment.CenterVertically) {
+                    CardTitle(c.title, p.Title, Modifier.weight(1f, fill = false))
                     Spacer(Modifier.width(7.5.dp))
                     Chip(ltrNumber(ui.percentText), level, 19.3.dp, 9f, 13.5f, 7.5.dp)
                     if (c.rollover) {
@@ -346,7 +353,7 @@ private fun CardView(ui: BudgetCardUi, p: BudgetsPalette, onUnwired: (BudgetUnwi
         Row(Modifier.fillMaxWidth().height(29.8.dp), verticalAlignment = Alignment.CenterVertically) {
             Row(
                 Modifier.fillMaxHeight().box(p.ExpenseBg, p.ExpenseBorder, 11.25.dp)
-                    .tap { onUnwired(BudgetUnwiredAction.ADD_EXPENSE) }
+                    .tap { onUnwired(BudgetUnwiredAction.ADD_EXPENSE); actions.onAddExpense(c.position) }
                     .padding(horizontal = 12.25.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -355,19 +362,36 @@ private fun CardView(ui: BudgetCardUi, p: BudgetsPalette, onUnwired: (BudgetUnwi
                 WebText("ثبت هزینه در این سرفصل", 11f, p.ExpenseText, FontWeight.Bold, lineHeight = 16.5f)
             }
             Spacer(Modifier.weight(1f))
-            Box(Modifier.size(25.3.dp).box(null, null, 7.5.dp).tap { onUnwired(BudgetUnwiredAction.EDIT) }, contentAlignment = Alignment.Center) {
+            Box(Modifier.size(25.3.dp).box(null, null, 7.5.dp).tap { onUnwired(BudgetUnwiredAction.EDIT); actions.onEdit(c.position) }, contentAlignment = Alignment.Center) {
                 LucideIcon(Lucide.Pencil, 14.dp, p.IconButton)
             }
             Spacer(Modifier.width(3.75.dp))
-            Box(Modifier.size(25.3.dp).box(p.TrashBg, null, 7.5.dp).tap { onUnwired(BudgetUnwiredAction.DELETE) }, contentAlignment = Alignment.Center) {
+            Box(Modifier.size(25.3.dp).box(p.TrashBg, null, 7.5.dp).tap { onUnwired(BudgetUnwiredAction.DELETE); actions.onDelete(c.position) }, contentAlignment = Alignment.Center) {
                 LucideIcon(Lucide.Trash2, 14.dp, p.TrashIcon)
             }
         }
     }
 }
 
+/** عنوان کارت (`h4 text-xs font-black`): یک سطر ۱۱٫۲۵/۱۵ مثل [WebText]؛ عنوان بلند تا دو سطر. */
 @Composable
-private fun EmptyBox(p: BudgetsPalette, onUnwired: (BudgetUnwiredAction) -> Unit) {
+private fun CardTitle(text: String, color: Color, modifier: Modifier) {
+    Text(
+        text = text,
+        modifier = modifier.webLineBox(11.25f, 15f),
+        maxLines = 2,
+        style = TextStyle(
+            fontFamily = Vazirmatn, fontWeight = FontWeight.Black, fontSize = 11.25.sp, lineHeight = 15.sp, color = color,
+            textDirection = TextDirection.Rtl,
+            lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+            textMotion = WebMetrics.Motion,
+            fontFeatureSettings = "tnum",
+        ),
+    )
+}
+
+@Composable
+private fun EmptyBox(p: BudgetsPalette, onUnwired: (BudgetUnwiredAction) -> Unit, actions: BudgetActions) {
     Column(
         Modifier.fillMaxWidth().box(p.BoxBg, p.BoxBorder, 22.5.dp).padding(31.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -394,7 +418,7 @@ private fun EmptyBox(p: BudgetsPalette, onUnwired: (BudgetUnwiredAction) -> Unit
         Spacer(Modifier.height(11.25.dp + 3.75.dp))
         Row(
             Modifier.height(30.dp).box(p.EmptyButtonBg, p.EmptyButtonBorder, 11.25.dp)
-                .tap { onUnwired(BudgetUnwiredAction.DEFINE_FIRST) }
+                .tap { onUnwired(BudgetUnwiredAction.DEFINE_FIRST); actions.onAdd() }
                 .padding(horizontal = 15.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

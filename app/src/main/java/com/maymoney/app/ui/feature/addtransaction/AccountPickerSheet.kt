@@ -84,6 +84,11 @@ fun AccountPickerSheet(
     onChoose: (Int) -> Unit,
     onDismiss: () -> Unit,
     palette: AccountPickerPalette = AccountPickerPalette.Dark,
+    /** فاز C (C-6): زیرعنوان سربرگ (`subtitle` در `Mr`)؛ null مثل فرم ثبت سند (بی زیرعنوان). */
+    subtitle: String? = null,
+    /** فاز C (C-6): ردیف گزینهٔ ویژه (`specialOption` در `Mr`) زیر سربرگ با ارتفاع CSS [specialHeight] (dp). */
+    special: (@Composable () -> Unit)? = null,
+    specialHeight: Float = 0f,
 ) {
     val density = LocalDensity.current
     // A-2: برگه خودش RTL و fontScale ۱ را می‌دهد (مثل `JalaliDatePickerSheet`)؛ پیش‌تر فقط فرم میزبان RTL بود و آزمون تصویری
@@ -93,7 +98,7 @@ fun AccountPickerSheet(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalWebTextMetrics provides true,
-    ) { PickerContent(state, onTab, onSearch, onToggle, onChoose, onDismiss) }
+    ) { PickerContent(state, onTab, onSearch, onToggle, onChoose, onDismiss, subtitle, special, specialHeight) }
 }
 
 @Composable
@@ -104,6 +109,9 @@ private fun PickerContent(
     onToggle: (Int) -> Unit,
     onChoose: (Int) -> Unit,
     onDismiss: () -> Unit,
+    subtitle: String? = null,
+    special: (@Composable () -> Unit)? = null,
+    specialHeight: Float = 0f,
 ) {
     Column(
         Modifier
@@ -114,9 +122,11 @@ private fun PickerContent(
     ) {
         // A-2: بالای فهرست با ارتفاع جمع CSS (سربرگ ۵۹٫۵ + فیلترها + نوار شمارنده ۲۸٫۸)؛ نوار شمارنده باقی را می‌گیرد تا گرد
         // کردن px هر padding (۷٫۵ ⇒ ۲۲٫۵px …) فهرست را ~۱dp پایین نبرد (درس ۳ A-1).
-        val topHeight = 59.5f + 7.5f + (if (state.tabs.size > 1) 28.3f + 1.875f + 7.5f else 0f) + 33f + 7.5f + 1f + 28.8f
+        val headerHeight = if (subtitle != null) 61f else 59.5f
+        val topHeight = headerHeight + specialHeight + 7.5f + (if (state.tabs.size > 1) 28.3f + 1.875f + 7.5f else 0f) + 33f + 7.5f + 1f + 28.8f
         Column(Modifier.fillMaxWidth().height(topHeight.dp)) {
-            PickerHeader(state.title, onDismiss)
+            if (subtitle != null) PickerHeaderWithSubtitle(state.title, subtitle, onDismiss) else PickerHeader(state.title, onDismiss)
+            if (special != null) Box(Modifier.fillMaxWidth().height(specialHeight.dp)) { special() }
             PickerFilters(state, onTab, onSearch)
             Box(Modifier.fillMaxWidth().weight(1f).background(AccountPickerColors.CountBg)) {
                 WebText(state.countText, 11f, AccountPickerColors.CountText, AccountPickerColors.PlainWeight, lineHeight = 16.5f, mono = true, modifier = Modifier.align(Alignment.CenterStart).padding(horizontal = 15.dp))
@@ -187,6 +197,35 @@ private fun PickerHeader(title: String, onDismiss: () -> Unit) {
                 contentAlignment = Alignment.Center,
             ) { LucideIcon(Lucide.ArrowRight, 21.dp, AccountPickerColors.Muted) }
             WebText(title, 15f, AccountPickerColors.Title, FontWeight.Black, lineHeight = 22.5f, modifier = Modifier.weight(1f), overflow = TextOverflow.Ellipsis)
+            Box(
+                Modifier.size(34.dp).clip(RoundedCornerShape(11.25.dp)).background(AccountPickerColors.HeaderButton).clickable(onClick = onDismiss),
+                contentAlignment = Alignment.Center,
+            ) { LucideIcon(Lucide.X, 19.dp, AccountPickerColors.Muted) }
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(AccountPickerColors.Divider))
+    }
+}
+
+/**
+ * فاز C (C-6): سربرگ `Mr` با زیرعنوان (`text-xs text-stone-400 truncate`): ارتفاع ۶۰ + خط ۱ (مرجع `budget-form-picker`)، عنوان
+ * ۱۵/۲۲٫۵ و زیرعنوان ۱۱٫۲۵/۱۵ زیر هم.
+ */
+@Composable
+private fun PickerHeaderWithSubtitle(title: String, subtitle: String, onDismiss: () -> Unit) {
+    Column(Modifier.fillMaxWidth().background(AccountPickerColors.Panel)) {
+        Row(
+            Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 15.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(11.25.dp),
+        ) {
+            Box(
+                Modifier.size(36.dp).clip(RoundedCornerShape(11.25.dp)).background(AccountPickerColors.HeaderButton).clickable(onClick = onDismiss),
+                contentAlignment = Alignment.Center,
+            ) { LucideIcon(Lucide.ArrowRight, 21.dp, AccountPickerColors.Muted) }
+            Column(Modifier.weight(1f)) {
+                WebText(title, 15f, AccountPickerColors.Title, FontWeight.Black, lineHeight = 22.5f, overflow = TextOverflow.Ellipsis)
+                WebText(subtitle, 11.25f, AccountPickerColors.Muted, AccountPickerColors.PlainWeight, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
+            }
             Box(
                 Modifier.size(34.dp).clip(RoundedCornerShape(11.25.dp)).background(AccountPickerColors.HeaderButton).clickable(onClick = onDismiss),
                 contentAlignment = Alignment.Center,

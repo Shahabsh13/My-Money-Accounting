@@ -1,6 +1,8 @@
 package com.maymoney.app.ui.feature.budgets
 
 import com.maymoney.app.domain.model.BudgetPageView
+import com.maymoney.app.ui.feature.addtransaction.AccountPickerUiState
+import com.maymoney.app.ui.feature.addtransaction.AmountKeypadUiState
 
 /**
  * وضعیت صفحهٔ «بودجه‌بندی هوشمند» (۵k). متن‌ها همان قالب WebView‌اند: مبلغ با `Ze` (جداکنندهٔ تنظیمات و برچسب ارز)
@@ -23,4 +25,15 @@ data class BudgetsUiState(
     /** «۶ مورد». */
     val countText: String = "",
     val cards: List<BudgetCardUi> = emptyList(),
+    /** فاز C (C-6): فرم باز (`j`)؛ null یعنی بسته. */
+    val form: BudgetFormUiState? = null,
+    /** انتخابگر سرفصل فرم (`p`)؛ [specialSelected] ردیف «کل هزینه‌ها» انتخاب‌شده است. */
+    val picker: AccountPickerUiState? = null,
+    val specialSelected: Boolean = false,
+    /** صفحه‌کلید مبلغ 214 روی «سقف مجاز بودجه». */
+    val keypad: AmountKeypadUiState? = null,
+    /** پنجرهٔ «مدل استاندارد بودجه ۵۰-۳۰-۲۰» (`z`). */
+    val modelOpen: Boolean = false,
+    /** پیام کوتاه پس از ثبت/ویرایش/حذف/مدل (`onToast` ← `.hn-toast`)؛ پیش‌نمایش آن را برمی‌دارد. */
+    val toast: com.maymoney.app.ui.feature.transactions.TransactionToastUi? = null,
 )
