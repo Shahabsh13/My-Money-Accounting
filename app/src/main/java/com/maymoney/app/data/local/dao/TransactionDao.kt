@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import com.maymoney.app.data.local.query.TransactionFilterRow
 import com.maymoney.app.data.local.query.TransactionListKeyRow
 import com.maymoney.app.data.local.query.TransactionListSql
 import com.maymoney.app.data.local.query.TransactionSortKeyRow
@@ -56,6 +57,10 @@ interface TransactionDao {
     /** ستون‌های سبک فهرست تراکنش‌ها (بدون متن و JSON). */
     @Query(TransactionListSql.LIST_KEYS)
     suspend fun getListKeys(): List<TransactionListKeyRow>
+
+    /** فاز C (C-1c): ستون‌های فیلتر پیشرفتهٔ فهرست تراکنش‌ها. */
+    @Query(TransactionListSql.FILTER_FIELDS)
+    suspend fun getFilterFields(): List<TransactionFilterRow>
 
     /**
      * جست‌وجوی سراسری صفحهٔ تراکنش‌ها؛ الگوها `%…%` با گریز `\` هستند ([TransactionListSql]).

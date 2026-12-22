@@ -72,6 +72,15 @@ object TransactionExtraFields {
         )
     }
 
+    /**
+     * فاز C (C-1c): متن‌های آرایهٔ `tags` سند (فیلتر «رویداد» `ke`: `ie.tags.some(...)`)؛ بدون `tags`، غیرآرایه یا extraJson خراب ⇒ خالی.
+     */
+    fun tags(extraJson: String?): List<String> {
+        if (extraJson == null || !extraJson.contains("\"tags\"")) return emptyList()
+        val array = parse(extraJson)?.get("tags") as? JsonArray ?: return emptyList()
+        return array.mapNotNull { (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.content }
+    }
+
     private fun parse(raw: String): JsonObject? = try {
         json.parseToJsonElement(raw) as? JsonObject
     } catch (error: Exception) {

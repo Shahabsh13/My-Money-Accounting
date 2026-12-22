@@ -1,0 +1,1415 @@
+{
+  "defaults": {
+    "types": {
+      "income": true,
+      "expense": true,
+      "transfer": true
+    },
+    "methods": {
+      "cash": true,
+      "bank": true,
+      "check": true
+    },
+    "startDate": "",
+    "endDate": "",
+    "receivedFrom": "",
+    "paidTo": "",
+    "minAmount": "",
+    "maxAmount": "",
+    "description": "",
+    "project": "",
+    "member": "",
+    "event": "",
+    "hasAttachmentOnly": false
+  },
+  "transactions": [
+    {
+      "id": 1,
+      "documentNumber": 1,
+      "title": "حقوق آذر",
+      "type": "income",
+      "amount": 50000000,
+      "date": "1405/09/14",
+      "account": "ATM Mellat",
+      "category": "حقوق",
+      "project": "بازسازی",
+      "familyMember": "مادر"
+    },
+    {
+      "id": 2,
+      "documentNumber": 2,
+      "title": "خرید نان",
+      "type": "expense",
+      "amount": 250000,
+      "date": "1405/09/15",
+      "account": "صندوق",
+      "category": "خوراک",
+      "description": "نان سنگک",
+      "attachment": ""
+    },
+    {
+      "id": 3,
+      "documentNumber": 3,
+      "title": "انتقال",
+      "type": "transfer",
+      "amount": 2000000,
+      "date": "1405/09/16",
+      "account": "ملت",
+      "destinationAccount": "بانک ملی"
+    },
+    {
+      "id": 4,
+      "documentNumber": 4,
+      "title": "چک اجاره",
+      "type": "expense",
+      "amount": 3000000,
+      "date": "1405/09/12",
+      "method": "check",
+      "account": "ملت",
+      "category": "اجاره",
+      "check": {
+        "number": "77",
+        "status": "pending"
+      }
+    },
+    {
+      "id": 5,
+      "documentNumber": 5,
+      "title": "چک دریافتی",
+      "type": "income",
+      "amount": 800000,
+      "date": "1405/09/13",
+      "account": "ملت",
+      "check": {
+        "number": "78"
+      }
+    },
+    {
+      "id": 6,
+      "documentNumber": 6,
+      "title": "واریز نقد",
+      "type": "transfer",
+      "amount": 600000,
+      "date": "1405/09/11",
+      "account": "ملت",
+      "destinationAccount": "صندوق نقد"
+    },
+    {
+      "id": 7,
+      "documentNumber": 7,
+      "title": "فیش فارسی",
+      "type": "expense",
+      "amount": 90000,
+      "date": "۱۴۰۵/۰۹/۰۸",
+      "account": "ملت",
+      "category": "قبوض"
+    },
+    {
+      "id": 8,
+      "documentNumber": 8,
+      "title": "تاریخ خط‌تیره",
+      "type": "expense",
+      "amount": 120000,
+      "date": "1405-09-13",
+      "account": "ملت",
+      "category": "تاکسی",
+      "project": "سفر شمال"
+    },
+    {
+      "id": 9,
+      "documentNumber": 9,
+      "title": "روز تک‌رقمی",
+      "type": "income",
+      "amount": 70000,
+      "date": "1405/9/5",
+      "account": "ملت",
+      "category": "سود"
+    },
+    {
+      "id": 10,
+      "documentNumber": 10,
+      "title": "بی‌مبلغ",
+      "type": "expense",
+      "date": "1405/09/10",
+      "account": "ملت",
+      "category": "متفرقه"
+    },
+    {
+      "id": 11,
+      "documentNumber": 11,
+      "title": "بی‌تاریخ",
+      "type": "expense",
+      "amount": 15000,
+      "account": "ملت",
+      "category": "متفرقه"
+    },
+    {
+      "id": 12,
+      "documentNumber": 12,
+      "title": "پیوست‌دار",
+      "type": "expense",
+      "amount": 450000,
+      "date": "1405/09/16",
+      "account": "ملت",
+      "category": "پزشکی",
+      "attachment": "attref:abc",
+      "familyMember": "پدر"
+    },
+    {
+      "id": 13,
+      "documentNumber": 13,
+      "title": "سفر کیش",
+      "type": "expense",
+      "amount": 9000000,
+      "date": "1405/09/17",
+      "account": "Bank Saman",
+      "category": "سفر",
+      "tags": [
+        "Travel",
+        "تعطیلات"
+      ],
+      "project": "بازسازی",
+      "familyMember": "مادر"
+    },
+    {
+      "id": 14,
+      "documentNumber": 14,
+      "title": "دریافت از علی",
+      "type": "income",
+      "amount": 1000000,
+      "date": "1405/09/17",
+      "account": "علی",
+      "category": "اشخاص",
+      "destinationAccount": "صندوق"
+    }
+  ],
+  "cases": [
+    {
+      "name": "default",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 0,
+      "min": 0,
+      "webView": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "native": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ]
+    },
+    {
+      "name": "no-income",
+      "filter": {
+        "types": {
+          "income": false,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "native": [
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "10",
+        "11",
+        "12",
+        "13"
+      ]
+    },
+    {
+      "name": "only-income",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": false,
+          "transfer": false
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "1",
+        "5",
+        "9",
+        "14"
+      ],
+      "native": [
+        "1",
+        "5",
+        "9",
+        "14"
+      ]
+    },
+    {
+      "name": "no-transfer",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": false
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "native": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ]
+    },
+    {
+      "name": "no-cash",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": false,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "1",
+        "3",
+        "4",
+        "5",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "native": [
+        "1",
+        "3",
+        "4",
+        "5",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13"
+      ]
+    },
+    {
+      "name": "no-bank",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": false,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "2",
+        "4",
+        "5",
+        "6",
+        "14"
+      ],
+      "native": [
+        "2",
+        "4",
+        "5",
+        "6",
+        "14"
+      ]
+    },
+    {
+      "name": "no-check",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": false
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "1",
+        "2",
+        "3",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "native": [
+        "1",
+        "2",
+        "3",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ]
+    },
+    {
+      "name": "only-check",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": false,
+          "bank": false,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "4",
+        "5"
+      ],
+      "native": [
+        "4",
+        "5"
+      ]
+    },
+    {
+      "name": "start-date",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "1405/09/10",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "native": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ]
+    },
+    {
+      "name": "end-date",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "1405/09/12",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "4",
+        "6",
+        "8",
+        "10",
+        "11"
+      ],
+      "native": [
+        "4",
+        "6",
+        "7",
+        "9",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "name": "range",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "1405/09/10",
+        "endDate": "1405/09/16",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "10",
+        "11",
+        "12"
+      ],
+      "native": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "name": "received-from",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "atm",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "1"
+      ],
+      "native": [
+        "1"
+      ]
+    },
+    {
+      "name": "received-category",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "حقوق",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "1"
+      ],
+      "native": [
+        "1"
+      ]
+    },
+    {
+      "name": "paid-to",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "صندوق",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "6",
+        "14"
+      ],
+      "native": [
+        "6",
+        "14"
+      ]
+    },
+    {
+      "name": "min-amount",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "۱۰۰،۰۰۰",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 100000,
+      "webView": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "10",
+        "12",
+        "13",
+        "14"
+      ],
+      "native": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "12",
+        "13",
+        "14"
+      ]
+    },
+    {
+      "name": "max-amount",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "۵۰۰،۰۰۰",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "2",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "native": [
+        "2",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "name": "amount-range",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "۱۰۰،۰۰۰",
+        "maxAmount": "۳،۰۰۰،۰۰۰",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 100000,
+      "webView": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14"
+      ],
+      "native": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "12",
+        "14"
+      ]
+    },
+    {
+      "name": "amount-zero",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "۰",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "native": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ]
+    },
+    {
+      "name": "description",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "سنگک",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "2"
+      ],
+      "native": [
+        "2"
+      ]
+    },
+    {
+      "name": "description-title",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "چک",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "4",
+        "5"
+      ],
+      "native": [
+        "4",
+        "5"
+      ]
+    },
+    {
+      "name": "project",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "بازسازی",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "1",
+        "13"
+      ],
+      "native": [
+        "1",
+        "13"
+      ]
+    },
+    {
+      "name": "member",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "پدر",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "12"
+      ],
+      "native": [
+        "12"
+      ]
+    },
+    {
+      "name": "attachment",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": true
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "12"
+      ],
+      "native": [
+        "12"
+      ]
+    },
+    {
+      "name": "event-tag",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "travel",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "13"
+      ],
+      "native": [
+        "13"
+      ]
+    },
+    {
+      "name": "event-title",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "",
+        "endDate": "",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "کیش",
+        "hasAttachmentOnly": false
+      },
+      "count": 1,
+      "min": 0,
+      "webView": [
+        "13"
+      ],
+      "native": [
+        "13"
+      ]
+    },
+    {
+      "name": "combined",
+      "filter": {
+        "types": {
+          "income": true,
+          "expense": true,
+          "transfer": false
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": true
+        },
+        "startDate": "1405/09/10",
+        "endDate": "1405/09/16",
+        "receivedFrom": "",
+        "paidTo": "",
+        "minAmount": "۱۰۰،۰۰۰",
+        "maxAmount": "",
+        "description": "",
+        "project": "",
+        "member": "",
+        "event": "",
+        "hasAttachmentOnly": false
+      },
+      "count": 3,
+      "min": 100000,
+      "webView": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "10",
+        "12"
+      ],
+      "native": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "8",
+        "12"
+      ]
+    },
+    {
+      "name": "everything",
+      "filter": {
+        "types": {
+          "income": false,
+          "expense": true,
+          "transfer": true
+        },
+        "methods": {
+          "cash": true,
+          "bank": true,
+          "check": false
+        },
+        "startDate": "1405/09/01",
+        "endDate": "",
+        "receivedFrom": "ملت",
+        "paidTo": "x",
+        "minAmount": "۱",
+        "maxAmount": "",
+        "description": "a",
+        "project": "p",
+        "member": "m",
+        "event": "e",
+        "hasAttachmentOnly": true
+      },
+      "count": 11,
+      "min": 1,
+      "webView": [],
+      "native": []
+    }
+  ],
+  "amounts": [
+    {
+      "raw": "",
+      "shown": "",
+      "bound": 0
+    },
+    {
+      "raw": "0",
+      "shown": "۰",
+      "bound": 0
+    },
+    {
+      "raw": "۱۲۳۴۵۶۷",
+      "shown": "۱،۲۳۴،۵۶۷",
+      "bound": 1234567
+    },
+    {
+      "raw": "12,345",
+      "shown": "۱۲،۳۴۵",
+      "bound": 12345
+    },
+    {
+      "raw": "۱۲٬۳۴۵",
+      "shown": "۱۲،۳۴۵",
+      "bound": 12345
+    },
+    {
+      "raw": "-500",
+      "shown": "",
+      "bound": 0
+    },
+    {
+      "raw": "1۲3abc",
+      "shown": "۱۲۳",
+      "bound": 123
+    },
+    {
+      "raw": "۰۰۷",
+      "shown": "۰۰۷",
+      "bound": 7
+    }
+  ],
+  "options": {
+    "projects": [
+      "بازسازی",
+      "سفر شمال"
+    ],
+    "members": [
+      "مادر",
+      "پدر"
+    ]
+  }
+}

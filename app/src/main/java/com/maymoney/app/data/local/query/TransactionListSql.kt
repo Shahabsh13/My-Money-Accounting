@@ -15,6 +15,11 @@ object TransactionListSql {
         "SELECT position, jsId, jsIdIsNumber, documentNumber, documentNumberIsNumber, date, time, type, amount, feeAmount, " +
             "method, isReversal, hasCheck, checkStatus, checkDebtCanceled FROM transactions ORDER BY position"
 
+    /** فاز C (C-1c): ستون‌های فیلتر پیشرفته ([TransactionFilterRow]) به ترتیب اصلی. */
+    const val FILTER_FIELDS =
+        "SELECT position, type, method, hasCheck, account, destinationAccount, category, date, amount, title, description, project, " +
+            "familyMember, attachment, extraJson FROM transactions ORDER BY position"
+
     private const val DOC_KEY =
         "(CASE WHEN documentNumber IS NULL OR documentNumber = '' OR (documentNumberIsNumber = 1 AND documentNumber = '0') " +
             "THEN jsId ELSE documentNumber END)"

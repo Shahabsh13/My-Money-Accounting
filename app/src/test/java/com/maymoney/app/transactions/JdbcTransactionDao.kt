@@ -2,6 +2,7 @@ package com.maymoney.app.transactions
 
 import com.maymoney.app.data.local.dao.TransactionDao
 import com.maymoney.app.data.local.entity.TransactionEntity
+import com.maymoney.app.data.local.query.TransactionFilterRow
 import com.maymoney.app.data.local.query.TransactionListKeyRow
 import com.maymoney.app.data.local.query.TransactionListSql
 import com.maymoney.app.data.local.query.TransactionSortKeyRow
@@ -73,6 +74,17 @@ class JdbcTransactionDao(transactions: List<Transaction>) : TransactionDao {
             date = rs.getString("date"), time = rs.getString("time"), type = rs.getString("type"), amount = rs.long("amount"),
             feeAmount = rs.long("feeAmount"), method = rs.getString("method"), isReversal = rs.bool("isReversal"),
             hasCheck = rs.bool("hasCheck") == true, checkStatus = rs.getString("checkStatus"), checkDebtCanceled = rs.bool("checkDebtCanceled"),
+        )
+    }
+
+    /** فاز C (C-1c): همان متن [TransactionListSql.FILTER_FIELDS]. */
+    override suspend fun getFilterFields(): List<TransactionFilterRow> = query(TransactionListSql.FILTER_FIELDS, emptyMap()) { rs ->
+        TransactionFilterRow(
+            position = rs.getInt("position"), type = rs.getString("type"), method = rs.getString("method"),
+            hasCheck = rs.bool("hasCheck") == true, account = rs.getString("account"), destinationAccount = rs.getString("destinationAccount"),
+            category = rs.getString("category"), date = rs.getString("date"), amount = rs.long("amount"), title = rs.getString("title"),
+            description = rs.getString("description"), project = rs.getString("project"), familyMember = rs.getString("familyMember"),
+            attachment = rs.getString("attachment"), extraJson = rs.getString("extraJson"),
         )
     }
 

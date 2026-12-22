@@ -86,7 +86,8 @@ object TodayTransactionRules {
         else -> transaction.id?.text.orEmpty()
     }
 
-    private fun normalizedDate(date: String?): String =
+    /** تاریخ نرمال‌شدهٔ `Qr`: `St`، `-` به `/` و هر بخش دو رقمی (C-1c: مقایسهٔ بازهٔ فیلتر هم همین را به کار می‌برد، B45). */
+    fun normalizedDate(date: String?): String =
         st(date.orEmpty()).replace('-', '/').split('/').joinToString("/") { it.padStart(2, '0') }
 
     /** `tN`: زمان نرمال‌شده یا رشتهٔ خالی. */

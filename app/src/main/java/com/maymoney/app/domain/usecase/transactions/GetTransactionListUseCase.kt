@@ -1,5 +1,7 @@
 package com.maymoney.app.domain.usecase.transactions
 
+import com.maymoney.app.domain.model.TransactionAdvancedFilter
+import com.maymoney.app.domain.model.TransactionFilterOptions
 import com.maymoney.app.domain.model.TransactionListFilter
 import com.maymoney.app.domain.model.TransactionListIcon
 import com.maymoney.app.domain.model.TransactionListIndex
@@ -22,12 +24,25 @@ class GetTransactionListUseCase(
     private val accounts: LedgerAccountsSource,
     private val logos: BankLogoRepository,
 ) {
-    /** نمایهٔ فیلتر [filter] و جست‌وجوی [query] (متن خام کادر جست‌وجو). */
-    suspend fun index(filter: TransactionListFilter, query: String): TransactionListIndex {
+    /**
+     * نمایهٔ زبانهٔ [filter]، جست‌وجوی [query] (متن خام کادر جست‌وجو) و «فیلتر تراکنش» [advanced] (فاز C، C-1c؛ شرط‌های `W` در
+     * `ke`). ستون‌های فیلتر فقط وقتی فیلتری فعال است خوانده می‌شوند.
+     */
+    suspend fun index(
+        filter: TransactionListFilter,
+        query: String,
+        advanced: TransactionAdvancedFilter = TransactionAdvancedFilter.DEFAULT,
+    ): TransactionListIndex {
         val keys = list.getListKeys()
         val terms = TransactionListRules.searchTerms(query)
         val found = terms?.let { (raw, ascii, digits) -> list.searchPositions(raw, ascii, digits) }
-        val filtered = keys.filter { key -> (found == null || key.position in found) && TransactionListRules.matches(key, filter) }
+        val fields = if (TransactionFilterRules.activeCount(advanced) > 0) list.getFilterFields().associateBy { it.position } else null
+        val min = TransactionFilterRules.amountBound(advanced.minAmount)
+        val max = TransactionFilterRules.amountBound(advanced.maxAmount)
+        val filtered = keys.filter { key ->
+            (found == null || key.position in found) && TransactionListRules.matches(key, filter) &&
+                (fields == null || fields[key.position]?.let { TransactionFilterRules.matches(it, advanced, min, max) } == true)
+        }
         return TransactionListIndex(
             entries = TransactionListRules.entries(filtered),
             // مثل WebView (seed9): «N سند مالی…» با زبانه و جست‌وجو تغییر نمی‌کند و تعداد کل اسناد است.
@@ -35,6 +50,9 @@ class GetTransactionListUseCase(
             reversalCount = keys.count { it.isReversal == true },
         )
     }
+
+    /** فاز C (C-1c): گزینه‌های «انتخاب پروژه»/«انتخاب اعضا» نمای پیشرفته از همهٔ اسناد (`F9`). */
+    suspend fun filterOptions(): TransactionFilterOptions = TransactionFilterRules.options(list.getFilterFields())
 
     /** کارت‌های اسناد [positions] به همان ترتیب. */
     suspend fun page(positions: List<Int>): List<TransactionListItem> {
