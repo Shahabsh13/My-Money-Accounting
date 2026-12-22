@@ -1,0 +1,1341 @@
+{
+  "source": "app/src/main/assets/src/scripts/067-inline.js (Dq submit C, Mq K/Q/he)",
+  "today": "1405/09/20",
+  "forms": [
+    {
+      "name": "new-monthly",
+      "state": {
+        "title": "  بودجه سوپرمارکت  ",
+        "category": "خوراک",
+        "period": "monthly",
+        "year": "1405",
+        "month": "09",
+        "limit": "۱،۵۰۰،۰۰۰",
+        "threshold": 80,
+        "rollover": true,
+        "notes": "  میوه  "
+      },
+      "editing": null,
+      "today": "1405/09/20",
+      "record": {
+        "id": 1000,
+        "title": "بودجه سوپرمارکت",
+        "category": "خوراک",
+        "period": "monthly",
+        "periodYear": "1405",
+        "periodMonth": "09",
+        "periodLabel": "آذر 1405",
+        "limitAmount": 1500000,
+        "alertThresholdPercent": 80,
+        "rollover": true,
+        "notes": "میوه",
+        "status": "active",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    },
+    {
+      "name": "new-all-expenses",
+      "state": {
+        "title": "سقف کل هزینه‌های ماهانه",
+        "category": "ALL_EXPENSES",
+        "period": "monthly",
+        "year": "1405",
+        "month": "09",
+        "limit": "30000000",
+        "threshold": 85,
+        "rollover": false,
+        "notes": ""
+      },
+      "editing": null,
+      "today": "1405/09/20",
+      "record": {
+        "id": 1000,
+        "title": "سقف کل هزینه‌های ماهانه",
+        "category": "ALL_EXPENSES",
+        "period": "monthly",
+        "periodYear": "1405",
+        "periodMonth": "09",
+        "periodLabel": "آذر 1405",
+        "limitAmount": 30000000,
+        "alertThresholdPercent": 85,
+        "rollover": false,
+        "status": "active",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    },
+    {
+      "name": "new-yearly",
+      "state": {
+        "title": "درمان",
+        "category": "پزشکی و دارو",
+        "period": "yearly",
+        "year": "1405",
+        "month": "07",
+        "limit": "۲,۰۰۰,۰۰۰",
+        "threshold": 80,
+        "rollover": false,
+        "notes": ""
+      },
+      "editing": null,
+      "today": "1405/09/20",
+      "record": {
+        "id": 1000,
+        "title": "درمان",
+        "category": "پزشکی و دارو",
+        "period": "yearly",
+        "periodYear": "1405",
+        "periodLabel": "1405",
+        "limitAmount": 2000000,
+        "alertThresholdPercent": 80,
+        "rollover": false,
+        "status": "active",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    },
+    {
+      "name": "new-quarterly",
+      "state": {
+        "title": "قبوض فصل",
+        "category": "قبض برق",
+        "period": "quarterly",
+        "year": "1406",
+        "month": "09",
+        "limit": "900000",
+        "threshold": 50,
+        "rollover": false,
+        "notes": ""
+      },
+      "editing": null,
+      "today": "1405/09/20",
+      "record": {
+        "id": 1000,
+        "title": "قبوض فصل",
+        "category": "قبض برق",
+        "period": "quarterly",
+        "periodYear": "1406",
+        "periodLabel": "1406",
+        "limitAmount": 900000,
+        "alertThresholdPercent": 50,
+        "rollover": false,
+        "status": "active",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    },
+    {
+      "name": "new-month-name",
+      "state": {
+        "title": "اسفند",
+        "category": "خوراک",
+        "period": "monthly",
+        "year": "1405",
+        "month": "12",
+        "limit": "1",
+        "threshold": 95,
+        "rollover": false,
+        "notes": ""
+      },
+      "editing": null,
+      "today": "1405/09/20",
+      "record": {
+        "id": 1000,
+        "title": "اسفند",
+        "category": "خوراک",
+        "period": "monthly",
+        "periodYear": "1405",
+        "periodMonth": "12",
+        "periodLabel": "اسفند 1405",
+        "limitAmount": 1,
+        "alertThresholdPercent": 95,
+        "rollover": false,
+        "status": "active",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    },
+    {
+      "name": "invalid-title",
+      "state": {
+        "title": "   ",
+        "category": "ALL_EXPENSES",
+        "period": "monthly",
+        "year": "1405",
+        "month": "09",
+        "limit": "1000",
+        "threshold": 80,
+        "rollover": false,
+        "notes": ""
+      },
+      "editing": null,
+      "today": "1405/09/20",
+      "record": null,
+      "closed": false
+    },
+    {
+      "name": "invalid-limit-zero",
+      "state": {
+        "title": "x",
+        "category": "ALL_EXPENSES",
+        "period": "monthly",
+        "year": "1405",
+        "month": "09",
+        "limit": "۰",
+        "threshold": 80,
+        "rollover": false,
+        "notes": ""
+      },
+      "editing": null,
+      "today": "1405/09/20",
+      "record": null,
+      "closed": false
+    },
+    {
+      "name": "invalid-limit-text",
+      "state": {
+        "title": "x",
+        "category": "ALL_EXPENSES",
+        "period": "monthly",
+        "year": "1405",
+        "month": "09",
+        "limit": "abc",
+        "threshold": 80,
+        "rollover": false,
+        "notes": ""
+      },
+      "editing": null,
+      "today": "1405/09/20",
+      "record": null,
+      "closed": false
+    },
+    {
+      "name": "edit-keeps-id-and-created",
+      "state": {
+        "title": "قدیمی ویرایش",
+        "category": "خوراک",
+        "period": "monthly",
+        "year": "1405",
+        "month": "08",
+        "limit": "۶۰۰،۰۰۰",
+        "threshold": 70,
+        "rollover": true,
+        "notes": ""
+      },
+      "editing": {
+        "id": 777,
+        "title": "قدیمی",
+        "category": "خوراک",
+        "period": "monthly",
+        "periodYear": "1405",
+        "periodMonth": "08",
+        "periodLabel": "آبان 1405",
+        "limitAmount": 500000,
+        "alertThresholdPercent": 70,
+        "rollover": true,
+        "notes": "یادداشت",
+        "status": "active",
+        "createdAt": "1405/01/05",
+        "color": "#10b981",
+        "icon": "Utensils"
+      },
+      "today": "1405/09/20",
+      "record": {
+        "id": 777,
+        "title": "قدیمی ویرایش",
+        "category": "خوراک",
+        "period": "monthly",
+        "periodYear": "1405",
+        "periodMonth": "08",
+        "periodLabel": "آبان 1405",
+        "limitAmount": 600000,
+        "alertThresholdPercent": 70,
+        "rollover": true,
+        "status": "active",
+        "createdAt": "1405/01/05"
+      },
+      "closed": true
+    },
+    {
+      "name": "edit-to-yearly",
+      "state": {
+        "title": "قدیمی",
+        "category": "خوراک",
+        "period": "yearly",
+        "year": "1405",
+        "month": "08",
+        "limit": "500000",
+        "threshold": 70,
+        "rollover": false,
+        "notes": "یادداشت"
+      },
+      "editing": {
+        "id": 777,
+        "title": "قدیمی",
+        "category": "خوراک",
+        "period": "monthly",
+        "periodYear": "1405",
+        "periodMonth": "08",
+        "periodLabel": "آبان 1405",
+        "limitAmount": 500000,
+        "alertThresholdPercent": 70,
+        "rollover": true,
+        "notes": "یادداشت",
+        "status": "active",
+        "createdAt": "1405/01/05",
+        "color": "#10b981",
+        "icon": "Utensils"
+      },
+      "today": "1405/09/20",
+      "record": {
+        "id": 777,
+        "title": "قدیمی",
+        "category": "خوراک",
+        "period": "yearly",
+        "periodYear": "1405",
+        "periodLabel": "1405",
+        "limitAmount": 500000,
+        "alertThresholdPercent": 70,
+        "rollover": false,
+        "notes": "یادداشت",
+        "status": "active",
+        "createdAt": "1405/01/05"
+      },
+      "closed": true
+    }
+  ],
+  "models": [
+    {
+      "name": "income-sum",
+      "transactions": [
+        {
+          "id": 1,
+          "type": "income",
+          "amount": 100000000,
+          "date": "1405/09/01"
+        },
+        {
+          "id": 2,
+          "type": "expense",
+          "amount": 7000000,
+          "date": "1405/09/02"
+        },
+        {
+          "id": 3,
+          "type": "income",
+          "amount": 50000001,
+          "date": "1405/07/03"
+        },
+        {
+          "id": 4,
+          "type": "transfer",
+          "amount": 9000000,
+          "date": "1405/09/04"
+        }
+      ],
+      "budgets": [
+        {
+          "id": 501,
+          "title": "سقف کل",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 30000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 502,
+          "title": "خوراک",
+          "category": "خوراک",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 1500000,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "status": "active",
+          "createdAt": "1405/08/01"
+        },
+        {
+          "id": 503,
+          "title": "درمان سالانه",
+          "category": "پزشکی و دارو",
+          "period": "yearly",
+          "periodYear": "1405",
+          "periodLabel": "1405",
+          "limitAmount": 2000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 504,
+          "title": "قبوض",
+          "category": "قبض",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 500000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "N": "1405",
+      "b": "09",
+      "today": "1405/09/20",
+      "idStart": 5000,
+      "result": [
+        {
+          "id": 502,
+          "title": "خوراک",
+          "category": "خوراک",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 1500000,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "status": "active",
+          "createdAt": "1405/08/01"
+        },
+        {
+          "id": 503,
+          "title": "درمان سالانه",
+          "category": "پزشکی و دارو",
+          "period": "yearly",
+          "periodYear": "1405",
+          "periodLabel": "1405",
+          "limitAmount": 2000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 5001,
+          "title": "سقف کل هزینه‌های ماهانه",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 120000001,
+          "alertThresholdPercent": 85,
+          "rollover": false,
+          "notes": "بر مبنای قاعده مدیریت مالی ۵۰-۳۰-۲۰",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        },
+        {
+          "id": 5003,
+          "title": "خوراک و سوپرمارکت (نیازهای ضروری)",
+          "category": "خرید روزانه و سوپرمارکت",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 37500001,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "notes": "۵۰٪ نیازهای ضروری",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        },
+        {
+          "id": 5005,
+          "title": "رستوران و کافه (خواسته‌ها و تفریح)",
+          "category": "رستوران و فست‌فود",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 18000000,
+          "alertThresholdPercent": 75,
+          "rollover": false,
+          "notes": "۳۰٪ خواسته‌ها و سبک زندگی",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        },
+        {
+          "id": 5007,
+          "title": "خودرو و بنزین",
+          "category": "بنزین و سوخت",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 18750000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "notes": "سوخت و هزینه‌های جاری خودرو",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        }
+      ],
+      "toasts": [
+        "بودجه‌بندی هوشمند بر اساس مدل ۵۰-۳۰-۲۰ با موفقیت اعمال شد ✨"
+      ]
+    },
+    {
+      "name": "no-income-fallback",
+      "transactions": [
+        {
+          "id": 2,
+          "type": "expense",
+          "amount": 7000000,
+          "date": "1405/09/02"
+        },
+        {
+          "id": 4,
+          "type": "transfer",
+          "amount": 9000000,
+          "date": "1405/09/04"
+        }
+      ],
+      "budgets": [
+        {
+          "id": 501,
+          "title": "سقف کل",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 30000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 502,
+          "title": "خوراک",
+          "category": "خوراک",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 1500000,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "status": "active",
+          "createdAt": "1405/08/01"
+        },
+        {
+          "id": 503,
+          "title": "درمان سالانه",
+          "category": "پزشکی و دارو",
+          "period": "yearly",
+          "periodYear": "1405",
+          "periodLabel": "1405",
+          "limitAmount": 2000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 504,
+          "title": "قبوض",
+          "category": "قبض",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 500000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "N": "1405",
+      "b": "09",
+      "today": "1405/09/20",
+      "idStart": 5000,
+      "result": [
+        {
+          "id": 502,
+          "title": "خوراک",
+          "category": "خوراک",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 1500000,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "status": "active",
+          "createdAt": "1405/08/01"
+        },
+        {
+          "id": 503,
+          "title": "درمان سالانه",
+          "category": "پزشکی و دارو",
+          "period": "yearly",
+          "periodYear": "1405",
+          "periodLabel": "1405",
+          "limitAmount": 2000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 5001,
+          "title": "سقف کل هزینه‌های ماهانه",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 280000000,
+          "alertThresholdPercent": 85,
+          "rollover": false,
+          "notes": "بر مبنای قاعده مدیریت مالی ۵۰-۳۰-۲۰",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        },
+        {
+          "id": 5003,
+          "title": "خوراک و سوپرمارکت (نیازهای ضروری)",
+          "category": "خرید روزانه و سوپرمارکت",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 87500000,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "notes": "۵۰٪ نیازهای ضروری",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        },
+        {
+          "id": 5005,
+          "title": "رستوران و کافه (خواسته‌ها و تفریح)",
+          "category": "رستوران و فست‌فود",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 42000000,
+          "alertThresholdPercent": 75,
+          "rollover": false,
+          "notes": "۳۰٪ خواسته‌ها و سبک زندگی",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        },
+        {
+          "id": 5007,
+          "title": "خودرو و بنزین",
+          "category": "بنزین و سوخت",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 43750000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "notes": "سوخت و هزینه‌های جاری خودرو",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        }
+      ],
+      "toasts": [
+        "بودجه‌بندی هوشمند بر اساس مدل ۵۰-۳۰-۲۰ با موفقیت اعمال شد ✨"
+      ]
+    },
+    {
+      "name": "odd-income-rounding",
+      "transactions": [
+        {
+          "type": "income",
+          "amount": 333333333
+        }
+      ],
+      "budgets": [],
+      "N": "1405",
+      "b": "12",
+      "today": "1405/09/20",
+      "idStart": 5000,
+      "result": [
+        {
+          "id": 5001,
+          "title": "سقف کل هزینه‌های ماهانه",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "12",
+          "periodLabel": "اسفند 1405",
+          "limitAmount": 266666667,
+          "alertThresholdPercent": 85,
+          "rollover": false,
+          "notes": "بر مبنای قاعده مدیریت مالی ۵۰-۳۰-۲۰",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        },
+        {
+          "id": 5003,
+          "title": "خوراک و سوپرمارکت (نیازهای ضروری)",
+          "category": "خرید روزانه و سوپرمارکت",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "12",
+          "periodLabel": "اسفند 1405",
+          "limitAmount": 83333334,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "notes": "۵۰٪ نیازهای ضروری",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        },
+        {
+          "id": 5005,
+          "title": "رستوران و کافه (خواسته‌ها و تفریح)",
+          "category": "رستوران و فست‌فود",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "12",
+          "periodLabel": "اسفند 1405",
+          "limitAmount": 40000000,
+          "alertThresholdPercent": 75,
+          "rollover": false,
+          "notes": "۳۰٪ خواسته‌ها و سبک زندگی",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        },
+        {
+          "id": 5007,
+          "title": "خودرو و بنزین",
+          "category": "بنزین و سوخت",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "12",
+          "periodLabel": "اسفند 1405",
+          "limitAmount": 41666667,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "notes": "سوخت و هزینه‌های جاری خودرو",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        }
+      ],
+      "toasts": [
+        "بودجه‌بندی هوشمند بر اساس مدل ۵۰-۳۰-۲۰ با موفقیت اعمال شد ✨"
+      ]
+    },
+    {
+      "name": "other-month-kept",
+      "transactions": [
+        {
+          "type": "income",
+          "amount": 1000
+        }
+      ],
+      "budgets": [
+        {
+          "id": 501,
+          "title": "سقف کل",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 30000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 502,
+          "title": "خوراک",
+          "category": "خوراک",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 1500000,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "status": "active",
+          "createdAt": "1405/08/01"
+        },
+        {
+          "id": 503,
+          "title": "درمان سالانه",
+          "category": "پزشکی و دارو",
+          "period": "yearly",
+          "periodYear": "1405",
+          "periodLabel": "1405",
+          "limitAmount": 2000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 504,
+          "title": "قبوض",
+          "category": "قبض",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 500000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "N": "1405",
+      "b": "08",
+      "today": "1405/09/20",
+      "idStart": 5000,
+      "result": [
+        {
+          "id": 501,
+          "title": "سقف کل",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 30000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 503,
+          "title": "درمان سالانه",
+          "category": "پزشکی و دارو",
+          "period": "yearly",
+          "periodYear": "1405",
+          "periodLabel": "1405",
+          "limitAmount": 2000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 504,
+          "title": "قبوض",
+          "category": "قبض",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 500000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 5001,
+          "title": "سقف کل هزینه‌های ماهانه",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 800,
+          "alertThresholdPercent": 85,
+          "rollover": false,
+          "notes": "بر مبنای قاعده مدیریت مالی ۵۰-۳۰-۲۰",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        },
+        {
+          "id": 5003,
+          "title": "خوراک و سوپرمارکت (نیازهای ضروری)",
+          "category": "خرید روزانه و سوپرمارکت",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 250,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "notes": "۵۰٪ نیازهای ضروری",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        },
+        {
+          "id": 5005,
+          "title": "رستوران و کافه (خواسته‌ها و تفریح)",
+          "category": "رستوران و فست‌فود",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 120,
+          "alertThresholdPercent": 75,
+          "rollover": false,
+          "notes": "۳۰٪ خواسته‌ها و سبک زندگی",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        },
+        {
+          "id": 5007,
+          "title": "خودرو و بنزین",
+          "category": "بنزین و سوخت",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 125,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "notes": "سوخت و هزینه‌های جاری خودرو",
+          "status": "active",
+          "createdAt": "1405/09/20"
+        }
+      ],
+      "toasts": [
+        "بودجه‌بندی هوشمند بر اساس مدل ۵۰-۳۰-۲۰ با موفقیت اعمال شد ✨"
+      ]
+    }
+  ],
+  "saves": [
+    {
+      "name": "replace-by-id-new-toast",
+      "record": {
+        "id": 502,
+        "title": "خوراک ویرایش",
+        "category": "خوراک",
+        "period": "monthly",
+        "periodYear": "1405",
+        "periodMonth": "08",
+        "periodLabel": "آبان 1405",
+        "limitAmount": 1500000,
+        "alertThresholdPercent": 80,
+        "rollover": true,
+        "status": "active",
+        "createdAt": "1405/08/01"
+      },
+      "editing": false,
+      "result": [
+        {
+          "id": 501,
+          "title": "سقف کل",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 30000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 502,
+          "title": "خوراک ویرایش",
+          "category": "خوراک",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 1500000,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "status": "active",
+          "createdAt": "1405/08/01"
+        },
+        {
+          "id": 503,
+          "title": "درمان سالانه",
+          "category": "پزشکی و دارو",
+          "period": "yearly",
+          "periodYear": "1405",
+          "periodLabel": "1405",
+          "limitAmount": 2000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 504,
+          "title": "قبوض",
+          "category": "قبض",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 500000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "بودجه‌بندی جدید با موفقیت ثبت شد 🎯"
+      ]
+    },
+    {
+      "name": "replace-by-id",
+      "record": {
+        "id": 502,
+        "title": "خوراک ویرایش",
+        "category": "خوراک",
+        "period": "monthly",
+        "periodYear": "1405",
+        "periodMonth": "08",
+        "periodLabel": "آبان 1405",
+        "limitAmount": 1500000,
+        "alertThresholdPercent": 80,
+        "rollover": true,
+        "status": "active",
+        "createdAt": "1405/08/01"
+      },
+      "editing": true,
+      "result": [
+        {
+          "id": 501,
+          "title": "سقف کل",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 30000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 502,
+          "title": "خوراک ویرایش",
+          "category": "خوراک",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 1500000,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "status": "active",
+          "createdAt": "1405/08/01"
+        },
+        {
+          "id": 503,
+          "title": "درمان سالانه",
+          "category": "پزشکی و دارو",
+          "period": "yearly",
+          "periodYear": "1405",
+          "periodLabel": "1405",
+          "limitAmount": 2000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 504,
+          "title": "قبوض",
+          "category": "قبض",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 500000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "بودجه با موفقیت بروزرسانی شد"
+      ]
+    },
+    {
+      "name": "prepend",
+      "record": {
+        "id": 999,
+        "title": "تازه",
+        "category": "ALL_EXPENSES",
+        "period": "monthly",
+        "periodYear": "1405",
+        "periodMonth": "09",
+        "periodLabel": "آذر 1405",
+        "limitAmount": 30000000,
+        "alertThresholdPercent": 80,
+        "rollover": false,
+        "status": "active",
+        "createdAt": "1405/09/01"
+      },
+      "editing": false,
+      "result": [
+        {
+          "id": 999,
+          "title": "تازه",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 30000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 501,
+          "title": "سقف کل",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 30000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 502,
+          "title": "خوراک",
+          "category": "خوراک",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 1500000,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "status": "active",
+          "createdAt": "1405/08/01"
+        },
+        {
+          "id": 503,
+          "title": "درمان سالانه",
+          "category": "پزشکی و دارو",
+          "period": "yearly",
+          "periodYear": "1405",
+          "periodLabel": "1405",
+          "limitAmount": 2000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 504,
+          "title": "قبوض",
+          "category": "قبض",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 500000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "بودجه‌بندی جدید با موفقیت ثبت شد 🎯"
+      ]
+    }
+  ],
+  "deletes": [
+    {
+      "name": "delete-by-id",
+      "id": 503,
+      "result": [
+        {
+          "id": 501,
+          "title": "سقف کل",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 30000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 502,
+          "title": "خوراک",
+          "category": "خوراک",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 1500000,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "status": "active",
+          "createdAt": "1405/08/01"
+        },
+        {
+          "id": 504,
+          "title": "قبوض",
+          "category": "قبض",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 500000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "بودجه حذف شد"
+      ]
+    },
+    {
+      "name": "delete-duplicate-ids",
+      "budgets": [
+        {
+          "id": 501,
+          "title": "سقف کل",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 30000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 502,
+          "title": "خوراک",
+          "category": "خوراک",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 1500000,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "status": "active",
+          "createdAt": "1405/08/01"
+        },
+        {
+          "id": 503,
+          "title": "درمان سالانه",
+          "category": "پزشکی و دارو",
+          "period": "yearly",
+          "periodYear": "1405",
+          "periodLabel": "1405",
+          "limitAmount": 2000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 504,
+          "title": "قبوض",
+          "category": "قبض",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 500000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 504,
+          "title": "قبوض تکراری",
+          "category": "قبض",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 500000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "id": 504,
+      "result": [
+        {
+          "id": 501,
+          "title": "سقف کل",
+          "category": "ALL_EXPENSES",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "09",
+          "periodLabel": "آذر 1405",
+          "limitAmount": 30000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 502,
+          "title": "خوراک",
+          "category": "خوراک",
+          "period": "monthly",
+          "periodYear": "1405",
+          "periodMonth": "08",
+          "periodLabel": "آبان 1405",
+          "limitAmount": 1500000,
+          "alertThresholdPercent": 80,
+          "rollover": true,
+          "status": "active",
+          "createdAt": "1405/08/01"
+        },
+        {
+          "id": 503,
+          "title": "درمان سالانه",
+          "category": "پزشکی و دارو",
+          "period": "yearly",
+          "periodYear": "1405",
+          "periodLabel": "1405",
+          "limitAmount": 2000000,
+          "alertThresholdPercent": 80,
+          "rollover": false,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "بودجه حذف شد"
+      ]
+    }
+  ]
+}

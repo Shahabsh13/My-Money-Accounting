@@ -286,6 +286,14 @@ class AppContainer(context: Context) {
     val budgetPageRepository: BudgetPageRepository by lazy { BudgetPageRepositoryImpl(database.budgetDao(), transactionRepository) }
     val getBudgetPage: GetBudgetPageUseCase by lazy { GetBudgetPageUseCase(budgetPageRepository, ledgerAccounts, ledgerRepository) }
 
+    // فاز C (C-6): دکمه‌های نوشتن «بودجه‌بندی هوشمند» (افزودن/ویرایش/حذف، مدل ۵۰-۳۰-۲۰)؛ فقط پایگاه پیش‌نمایش Native.
+    val budgetWriteRepository: com.maymoney.app.domain.repository.BudgetWriteRepository by lazy {
+        com.maymoney.app.data.repository.BudgetWriteRepositoryImpl(database.budgetDao(), transactionRunner)
+    }
+    val editBudget: com.maymoney.app.domain.usecase.budgets.EditBudgetUseCase by lazy {
+        com.maymoney.app.domain.usecase.budgets.EditBudgetUseCase(budgetWriteRepository, System::currentTimeMillis)
+    }
+
     /** ۵l: صفحهٔ فقط-خواندنی «پیامبانک هوشمند» (فقط دادهٔ `bank_sms`؛ بدون خواندن پیامک گوشی). */
     val bankSmsPageRepository: BankSmsPageRepository by lazy { BankSmsPageRepositoryImpl(database.bankSmsDao(), accountRepository) }
     val getBankSmsPage: GetBankSmsPageUseCase by lazy { GetBankSmsPageUseCase(bankSmsPageRepository) }

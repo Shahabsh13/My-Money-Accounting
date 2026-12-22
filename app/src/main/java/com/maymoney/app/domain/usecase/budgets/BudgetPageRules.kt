@@ -230,6 +230,7 @@ object BudgetPageRules {
                 remaining = maxOf(0L, cardLimit - cardSpent),
                 percent = cardPercent,
                 level = level(cardPercent),
+                position = b.position,
             )
         }
         return BudgetPageView(period.year, period.month, ReportCalendar.monthName(monthNumber), overview, cards)
