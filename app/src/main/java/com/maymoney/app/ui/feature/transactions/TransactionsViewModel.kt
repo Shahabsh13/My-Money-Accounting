@@ -9,6 +9,10 @@ import androidx.paging.cachedIn
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.LinkedCancelOpen
+import com.maymoney.app.domain.model.ReportDateRange
+import com.maymoney.app.domain.model.ReportRangePickerState
+import com.maymoney.app.domain.model.ReportRangeStep
+import com.maymoney.app.domain.model.TransactionAdvancedFilter
 import com.maymoney.app.domain.model.LinkedCancelResult
 import com.maymoney.app.domain.model.TransactionDeleteResult
 import com.maymoney.app.domain.model.TransactionDeleteUndo
@@ -18,10 +22,13 @@ import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.usecase.transactions.EditTransactionUseCase
 import com.maymoney.app.domain.usecase.transactions.GetTransactionCardUseCase
 import com.maymoney.app.domain.usecase.transactions.GetTransactionListUseCase
+import com.maymoney.app.domain.usecase.reports.ReportRangePickerRules
 import com.maymoney.app.domain.usecase.transactions.LinkedDocumentRules
+import com.maymoney.app.domain.usecase.transactions.TransactionFilterRules
 import com.maymoney.app.ui.feature.home.HomeFormatter
 import com.maymoney.app.ui.feature.home.HomeSettings
 import com.maymoney.app.ui.feature.home.RelativeDateLabel
+import com.maymoney.app.ui.feature.reports.ReportsViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -56,6 +63,10 @@ class TransactionsViewModel(
     private var entries: List<TransactionListEntry> = emptyList()
     private var settings = HomeSettings(numberFormatRaw = null, themeRaw = null)
     private val _state = MutableStateFlow(TransactionsUiState())
+    /** فاز C (C-1c): فیلتر اعمال‌شده (`W`) و انتخابگر بازهٔ باز (`ul`)؛ فقط در حافظه. */
+    private var applied = TransactionAdvancedFilter.DEFAULT
+    private var picker: ReportRangePickerState? = null
+    private var lastPicker: ReportRangePickerState? = null
     /** زبانه، جست‌وجو و نسل بارگذاری (برای [refresh] پس از تغییر داده). */
     private val request = MutableStateFlow(Triple(TransactionListFilter.All, "", 0))
 
@@ -73,7 +84,7 @@ class TransactionsViewModel(
             numberFormatRaw = raw(HomeSettings.KEY_NUM_FORMAT) ?: raw(HomeSettings.KEY_NUMBER_FORMAT),
             themeRaw = raw(HomeSettings.KEY_THEME),
         )
-        val index = getTransactionList.index(filter, query)
+        val index = getTransactionList.index(filter, query, applied)
         this@TransactionsViewModel.settings = settings
         entries = index.entries
         val today = localToday()
@@ -262,8 +273,166 @@ class TransactionsViewModel(
         }
     }
 
+    // ---- فاز C (C-1c): «فیلتر تراکنش» (فقط حافظه، هیچ نوشتن) ----
+
+    /** دکمهٔ سرصفحه (`C(!0)`): برگهٔ پایین با پیش‌نویس = فیلتر اعمال‌شده (`useEffect` در `F9`) و گزینه‌های پروژه/عضو. */
+    fun openFilter() {
+        picker = null
+        _state.update { it.copy(filterPanel = TransactionFilterPanelUi(draft = applied)) }
+        viewModelScope.launch {
+            val options = runCatching { getTransactionList.filterOptions() }.getOrNull() ?: return@launch
+            _state.update { s -> s.copy(filterPanel = s.filterPanel?.copy(projects = options.projects, members = options.members)) }
+        }
+    }
+
+    /** ✕ برگه (`s`): پیش‌نویس دور ریخته می‌شود. */
+    fun closeFilter() {
+        picker = null
+        _state.update { it.copy(filterPanel = null) }
+    }
+
+    /** Back: انتخابگر بازه ⇒ بستن آن؛ نمای پیشرفته ⇒ برگه («بازگشت»)؛ وگرنه بستن برگه. */
+    fun filterBack() {
+        val panel = _state.value.filterPanel ?: return
+        when {
+            panel.picker != null -> rangeCancel()
+            panel.advanced -> filterMode(false)
+            else -> closeFilter()
+        }
+    }
+
+    /** «فیلتر پیشرفته» (`u("advanced")`) و «بازگشت» (`u("basic")`)؛ پیش‌نویس می‌ماند. */
+    fun filterMode(advanced: Boolean) = _state.update { s -> s.copy(filterPanel = s.filterPanel?.copy(advanced = advanced)) }
+
+    private fun updateDraft(change: (TransactionAdvancedFilter) -> TransactionAdvancedFilter) =
+        _state.update { s -> s.copy(filterPanel = s.filterPanel?.let { it.copy(draft = change(it.draft)) }) }
+
+    /** کادرهای `z` (`j`/`k`) و «پیوست». */
+    fun toggleFilter(key: String) = updateDraft { d ->
+        when (key) {
+            TransactionFilterActions.INCOME -> d.copy(income = !d.income)
+            TransactionFilterActions.EXPENSE -> d.copy(expense = !d.expense)
+            TransactionFilterActions.TRANSFER -> d.copy(transfer = !d.transfer)
+            TransactionFilterActions.CASH -> d.copy(cash = !d.cash)
+            TransactionFilterActions.BANK -> d.copy(bank = !d.bank)
+            TransactionFilterActions.CHECK -> d.copy(check = !d.check)
+            TransactionFilterActions.ATTACHMENT -> d.copy(hasAttachmentOnly = !d.hasAttachmentOnly)
+            else -> d
+        }
+    }
+
+    /** کادرهای متن نمای پیشرفته؛ مبلغ‌ها مثل `Ot` قالب‌بندی می‌شوند (منفی/بی‌رقم ⇒ خالی، جداکنندهٔ `hesabno:numFormat`). */
+    fun filterText(key: String, value: String) = updateDraft { d ->
+        when (key) {
+            TransactionFilterActions.RECEIVED_FROM -> d.copy(receivedFrom = value)
+            TransactionFilterActions.PAID_TO -> d.copy(paidTo = value)
+            TransactionFilterActions.DESCRIPTION -> d.copy(description = value)
+            TransactionFilterActions.MIN_AMOUNT -> d.copy(minAmount = Numbers.parseAmountInput(value, settings.numberFormatRaw))
+            TransactionFilterActions.MAX_AMOUNT -> d.copy(maxAmount = Numbers.parseAmountInput(value, settings.numberFormatRaw))
+            else -> d
+        }
+    }
+
+    /** «انتخاب پروژه» (خالی = «همه پروژه‌ها»). */
+    fun filterProject(project: String) = updateDraft { it.copy(project = project) }
+
+    /** «انتخاب اعضا» (خالی = «همه اعضا»). */
+    fun filterMember(member: String) = updateDraft { it.copy(member = member) }
+
+    /** «ریست» نمای پیشرفته (`f(yb)`): فقط پیش‌نویس. */
+    fun resetFilter() = updateDraft { TransactionAdvancedFilter.DEFAULT }
+
+    /** «اعمال فیلتر» (`a(x), s()`): پیش‌نویس روی فهرست می‌نشیند و برگه بسته می‌شود. */
+    fun applyFilter() {
+        val panel = _state.value.filterPanel ?: return
+        picker = null
+        setApplied(panel.draft)
+    }
+
+    /** «پاک کردن فیلترها» نوار بنفش (`ce(yb)`). */
+    fun clearFilters() = setApplied(TransactionAdvancedFilter.DEFAULT)
+
+    private fun setApplied(filter: TransactionAdvancedFilter) {
+        applied = filter
+        val count = TransactionFilterRules.activeCount(filter)
+        _state.update { it.copy(filterCount = count, filterBanner = bannerText(count), filterPanel = null) }
+        refresh()
+    }
+
+    private fun todayKey(): String = localToday().toStorageString()
+
+    private fun renderPicker() {
+        val p = picker
+        _state.update { s -> s.copy(filterPanel = s.filterPanel?.copy(picker = p?.let { ReportsViewModel.pickerState(it, todayKey(), localToday()) })) }
+    }
+
+    /** لمس «از تاریخ»/«تا تاریخ» (`p(...)`): انتخابگر بازه همیشه از مرحلهٔ ۱ با تاریخ‌های پیش‌نویس (یا امروز) باز می‌شود. */
+    fun openRange() {
+        val panel = _state.value.filterPanel ?: return
+        picker = ReportRangePickerRules.open(panel.draft.startDate, panel.draft.endDate, todayKey(), lastPicker)
+        renderPicker()
+    }
+
+    private fun updatePicker(change: (ReportRangePickerState) -> ReportRangePickerState) {
+        val p = picker ?: return
+        picker = change(p)
+        renderPicker()
+    }
+
+    fun rangeStep(step: ReportRangeStep) = updatePicker { ReportRangePickerRules.selectStep(it, step) }
+
+    fun rangePrevious() = updatePicker(ReportRangePickerRules::previousMonth)
+
+    fun rangeNext() = updatePicker(ReportRangePickerRules::nextMonth)
+
+    fun rangeToday() = updatePicker { ReportRangePickerRules.chipToday(it, todayKey()) }
+
+    fun rangeMonthStart() = updatePicker { ReportRangePickerRules.chipMonthStart(it, todayKey()) }
+
+    fun rangeYearStart() = updatePicker { ReportRangePickerRules.chipYearStart(it, todayKey()) }
+
+    /** روز مرحلهٔ ۱ ⇒ مرحلهٔ ۲؛ روز مرحلهٔ ۲ ⇒ بازه در پیش‌نویس و بستن (`onConfirm`). */
+    fun rangeDay(day: Int) {
+        val p = picker ?: return
+        val (next, range) = ReportRangePickerRules.tapDay(p, day)
+        if (range != null) applyRange(next, range) else updatePicker { next }
+    }
+
+    /** «تأیید و اعمال بازه». */
+    fun rangeConfirm() {
+        val p = picker ?: return
+        applyRange(p, ReportRangePickerRules.confirm(p))
+    }
+
+    /** «انصراف»، ✕، پس‌زمینه یا Back: پیش‌نویس بی‌تغییر. */
+    fun rangeCancel() {
+        lastPicker = picker ?: lastPicker
+        picker = null
+        renderPicker()
+    }
+
+    private fun applyRange(state: ReportRangePickerState, range: ReportDateRange) {
+        lastPicker = state
+        picker = null
+        updateDraft { it.copy(startDate = range.start, endDate = range.end) }
+        renderPicker()
+    }
+
+    /** چیپ پانویس کارت بسته: «عطف به #N» ⇒ سند اصلی؛ «اصلاح در # N ↗» ⇒ سند اصلاحی (بی هدف: کارت خودش باز/بسته می‌شود). */
+    fun focusLinked(position: Int, parent: Boolean) {
+        val load = getCard ?: return
+        viewModelScope.launch {
+            val details = runCatching { load(position) }.getOrNull() ?: return@launch
+            val target = if (parent) details.reversalParentPosition else details.correctedPosition
+            if (target != null) focus(target) else if (!parent) toggle(position)
+        }
+    }
+
     companion object {
         const val PAGE_SIZE = 30
+
+        /** `${te(he)} فیلتر روی لیست اسناد اعمال شده است`؛ صفر ⇒ بی‌نوار. */
+        fun bannerText(count: Int): String? = if (count > 0) Numbers.toPersianDigits(count.toString()) + " فیلتر روی لیست اسناد اعمال شده است" else null
 
         /** ردیف‌های ثابت پیش از فهرست در `LazyColumn` (سرصفحه، جست‌وجو). */
         const val LIST_HEADER_ITEMS = 2

@@ -100,6 +100,7 @@ import com.maymoney.app.ui.feature.home.HomeViewModel
 import com.maymoney.app.ui.feature.nativemigration.NativeMigrationScreen
 import com.maymoney.app.ui.feature.nativemigration.NativeMigrationViewModel
 import com.maymoney.app.ui.feature.transactions.TransactionCardActions
+import com.maymoney.app.ui.feature.transactions.TransactionFilterActions
 import com.maymoney.app.ui.feature.transactions.TransactionToast
 import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 import com.maymoney.app.ui.feature.transactions.TransactionsScreen
@@ -1029,6 +1030,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 BackHandler(enabled = transactionsState.deleteDialog != null) { transactionsViewModel.closeDelete() }
                 BackHandler(enabled = transactionsState.cancelDialog != null) { transactionsViewModel.closeCancel() }
                 BackHandler(enabled = transactionsState.notice != null) { transactionsViewModel.closeNotice() }
+                // C-1c: Back انتخابگر بازه، نمای پیشرفته (← برگه) و برگهٔ «فیلتر تراکنش» را می‌بندد.
+                BackHandler(enabled = transactionsState.filterPanel != null) { transactionsViewModel.filterBack() }
                 TransactionsScreen(
                     state = transactionsState,
                     rows = rows,
@@ -1043,6 +1046,31 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                         onEdit = { openEdit(it, SCREEN_TRANSACTIONS) },
                         onDelete = transactionsViewModel::requestDelete,
                         onUnwired = transactionsViewModel::unwired,
+                        // C-1c: چیپ‌های «عطف به #N»/«اصلاح در # N ↗» کارت بسته کارت هدف را باز و نمایان می‌کنند.
+                        onChip = transactionsViewModel::focusLinked,
+                    ),
+                    // C-1c: «فیلتر تراکنش» (فقط حافظه، هیچ نوشتن).
+                    filterActions = TransactionFilterActions(
+                        onOpen = transactionsViewModel::openFilter,
+                        onClose = transactionsViewModel::closeFilter,
+                        onMode = transactionsViewModel::filterMode,
+                        onToggle = transactionsViewModel::toggleFilter,
+                        onText = transactionsViewModel::filterText,
+                        onProject = transactionsViewModel::filterProject,
+                        onMember = transactionsViewModel::filterMember,
+                        onDates = transactionsViewModel::openRange,
+                        onReset = transactionsViewModel::resetFilter,
+                        onApply = transactionsViewModel::applyFilter,
+                        onClear = transactionsViewModel::clearFilters,
+                        onRangeStep = transactionsViewModel::rangeStep,
+                        onRangePrevious = transactionsViewModel::rangePrevious,
+                        onRangeNext = transactionsViewModel::rangeNext,
+                        onRangeDay = transactionsViewModel::rangeDay,
+                        onRangeToday = transactionsViewModel::rangeToday,
+                        onRangeMonthStart = transactionsViewModel::rangeMonthStart,
+                        onRangeYearStart = transactionsViewModel::rangeYearStart,
+                        onRangeConfirm = transactionsViewModel::rangeConfirm,
+                        onRangeCancel = transactionsViewModel::rangeCancel,
                     ),
                     onConfirmDelete = transactionsViewModel::confirmDelete,
                     onDismissDelete = transactionsViewModel::closeDelete,

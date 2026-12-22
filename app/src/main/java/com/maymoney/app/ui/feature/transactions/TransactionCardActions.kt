@@ -3,7 +3,7 @@ package com.maymoney.app.ui.feature.transactions
 /**
  * لمس‌های کارت فهرست تراکنش‌ها (فاز C، C-1b): [onToggle] سرِ کارت (`xe`)، [onFocus] «مشاهده … ↗»/«عطف به #»/«سند اصلاحی #N»
  * (`H`)، [onEdit] «ویرایش» (`n(A)`؛ قفل 201 در فرم/پیش‌نمایش)، [onDelete] «حذف» یا «لغو …» (201)، [onUnwired] دکمه‌هایی که تا
- * برش خودشان کاری نمی‌کنند.
+ * برش خودشان کاری نمی‌کنند، [onChip] چیپ‌های پانویس کارت بسته (`H`).
  */
 data class TransactionCardActions(
     val onToggle: (Int) -> Unit = {},
@@ -11,4 +11,6 @@ data class TransactionCardActions(
     val onEdit: (Int) -> Unit = {},
     val onDelete: (Int) -> Unit = {},
     val onUnwired: (String) -> Unit = {},
+    /** فاز C (C-1c): چیپ‌های پانویس کارت بسته؛ `true` «عطف به #N» (سند اصلی)، `false` «اصلاح در # N ↗» (سند اصلاحی). */
+    val onChip: (Int, Boolean) -> Unit = { _, _ -> },
 )

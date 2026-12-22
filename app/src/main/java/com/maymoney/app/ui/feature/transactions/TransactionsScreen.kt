@@ -34,6 +34,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
@@ -71,6 +78,8 @@ import com.maymoney.app.ui.feature.home.HomeBottomNav
 import com.maymoney.app.ui.feature.home.HomePalette
 import com.maymoney.app.ui.feature.home.LocalHomePalette
 import com.maymoney.app.ui.feature.home.WebText
+import com.maymoney.app.ui.feature.reports.ReportRangePickerSheet
+import com.maymoney.app.ui.feature.reports.ReportsExtrasPalette
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
@@ -96,9 +105,12 @@ fun TransactionsScreen(
     onConfirmCancel: () -> Unit = {},
     onDismissCancel: () -> Unit = {},
     onDismissNotice: () -> Unit = {},
+    /** فاز C (C-1c): «فیلتر تراکنش» (دکمهٔ سرصفحه، برگه، نمای پیشرفته، انتخابگر بازه، نوار بنفش). */
+    filterActions: TransactionFilterActions = TransactionFilterActions(),
 ) {
     val density = LocalDensity.current
     val cardPalette = TransactionCardPalette.forTheme(state.themeRaw)
+    val filterPalette = TransactionFilterPalette.forTheme(state.themeRaw)
     val listState = rememberLazyListState()
     // `H(id)`: کارت هدف باز و نمایان می‌شود.
     LaunchedEffect(state.scrollRequest) { state.scrollIndex?.let { listState.animateScrollToItem(it) } }
@@ -118,8 +130,8 @@ fun TransactionsScreen(
                 modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars),
                 contentPadding = PaddingValues(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
             ) {
-                item(key = "header") { PageHeader(state.countText) }
-                item(key = "search") { SearchPanel(state, onFilter, onQuery) }
+                item(key = "header") { PageHeader(state.countText, state.filterCount > 0, filterPalette, filterActions.onOpen) }
+                item(key = "search") { SearchPanel(state, onFilter, onQuery, filterPalette, filterActions.onClear) }
                 items(count = rows.itemCount, key = rows.itemKey { it.key }) { index ->
                     when (val row = rows[index]) {
                         is TransactionListRowUi.Day -> DayHeader(row)
@@ -138,12 +150,23 @@ fun TransactionsScreen(
             state.deleteDialog?.let { TransactionListDeleteDialog(it, cardPalette, onConfirmDelete, onDismissDelete) }
             state.cancelDialog?.let { LinkedCancelDialogView(it, state.cancelError, cardPalette, onConfirmCancel, onDismissCancel) }
             state.notice?.let { LinkedNoticeDialog(it, cardPalette, onDismissNotice) }
+            state.filterPanel?.let { panel ->
+                if (panel.advanced) TransactionAdvancedFilterPage(panel, filterPalette, filterActions) else TransactionFilterSheet(panel, filterPalette, filterActions)
+                panel.picker?.let { picker ->
+                    ReportRangePickerSheet(
+                        picker, ReportsExtrasPalette.forTheme(state.themeRaw), onStep = filterActions.onRangeStep,
+                        onPreviousMonth = filterActions.onRangePrevious, onNextMonth = filterActions.onRangeNext, onDay = filterActions.onRangeDay,
+                        onToday = filterActions.onRangeToday, onMonthStart = filterActions.onRangeMonthStart, onYearStart = filterActions.onRangeYearStart,
+                        onConfirm = filterActions.onRangeConfirm, onCancel = filterActions.onRangeCancel,
+                    )
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun PageHeader(countText: String) {
+private fun PageHeader(countText: String, active: Boolean, filter: TransactionFilterPalette, onOpen: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -160,20 +183,46 @@ private fun PageHeader(countText: String) {
                 modifier = Modifier.padding(top = 1.875.dp),
             )
         }
-        // فیلتر پیشرفته هنوز بومی نشده است (فقط ظاهر دکمه).
+        // فاز C (C-1c): «فیلتر تراکنش‌ها»؛ با فیلتر فعال (`he > 0`) کهربایی با حلقهٔ `ring-1` بیرون حاشیه.
+        val shape = RoundedCornerShape(11.25.dp)
+        val ring = filter.ActiveButtonRing
         Box(
             modifier = Modifier
                 .size(35.dp)
-                .clip(RoundedCornerShape(11.25.dp))
-                .background(TransactionsColors.ButtonBg)
-                .border(1.dp, TransactionsColors.ButtonBorder, RoundedCornerShape(11.25.dp)),
+                .then(
+                    if (active) {
+                        Modifier.drawBehind {
+                            val w = 1.dp.toPx()
+                            drawRoundRect(
+                                ring,
+                                topLeft = Offset(-w / 2, -w / 2),
+                                size = Size(size.width + w, size.height + w),
+                                cornerRadius = CornerRadius(11.25.dp.toPx() + w / 2),
+                                style = Stroke(w),
+                            )
+                        }
+                    } else {
+                        Modifier
+                    },
+                )
+                .clip(shape)
+                .background(if (active) filter.ActiveButtonBg else TransactionsColors.ButtonBg)
+                .border(1.dp, if (active) filter.ActiveButtonBorder else TransactionsColors.ButtonBorder, shape)
+                .semantics { contentDescription = if (active) "فیلترهای فعال (برای ویرایش کلیک کنید)" else "فیلتر تراکنش‌ها" }
+                .clickable(onClick = onOpen),
             contentAlignment = Alignment.Center,
-        ) { LucideIcon(Lucide.SlidersHorizontal, 18.dp, TransactionsColors.Muted) }
+        ) { LucideIcon(Lucide.SlidersHorizontal, 18.dp, if (active) filter.ActiveButtonIcon else TransactionsColors.Muted) }
     }
 }
 
 @Composable
-private fun SearchPanel(state: TransactionsUiState, onFilter: (TransactionListFilter) -> Unit, onQuery: (String) -> Unit) {
+private fun SearchPanel(
+    state: TransactionsUiState,
+    onFilter: (TransactionListFilter) -> Unit,
+    onQuery: (String) -> Unit,
+    filter: TransactionFilterPalette,
+    onClear: () -> Unit,
+) {
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = Modifier
@@ -186,6 +235,7 @@ private fun SearchPanel(state: TransactionsUiState, onFilter: (TransactionListFi
         verticalArrangement = Arrangement.spacedBy(9.375.dp),
     ) {
         SearchField(state.query, onQuery)
+        state.filterBanner?.let { FilterBanner(it, filter, onClear) }
         FilterChips(state.filter, state.reversalCount, onFilter)
     }
 }
@@ -232,6 +282,36 @@ private fun SearchField(query: String, onQuery: (String) -> Unit) {
             }
         },
     )
+}
+
+/** نوار `he > 0` (`px-3 py-1.5 rounded-xl bg-purple-950/50`) با «پاک کردن فیلترها» (`ce(yb)`). */
+@Composable
+private fun FilterBanner(text: String, filter: TransactionFilterPalette, onClear: () -> Unit) {
+    val shape = RoundedCornerShape(11.25.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(28.25.dp)
+            .clip(shape)
+            .background(filter.BannerBg)
+            .border(1.dp, filter.BannerBorder, shape)
+            .padding(horizontal = 12.25.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
+            LucideIcon(Lucide.SlidersHorizontal, 13.dp, filter.BannerIcon)
+            WebText(text, 11.25f, filter.BannerText, filter.BannerWeight, lineHeight = 15f)
+        }
+        Row(
+            modifier = Modifier.clickable(onClick = onClear),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(3.75.dp),
+        ) {
+            LucideIcon(Lucide.RotateCcw, 11.dp, filter.ClearText)
+            WebText("پاک کردن فیلترها", 11f, filter.ClearText, filter.ClearWeight, lineHeight = 14.67f)
+        }
+    }
 }
 
 private fun chipColors(palette: TransactionsPalette, filter: TransactionListFilter): ChipColors = when (filter) {
@@ -429,11 +509,16 @@ private fun TransactionCard(
                 horizontalArrangement = Arrangement.spacedBy(5.625.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                // فاز C (C-1c): «عطف به #N» سند اصلی و «اصلاح در # N ↗» سند اصلاحی را باز و نمایان می‌کنند (`H`).
                 reversalChip?.let {
-                    FooterChip(Lucide.RotateCcw, it, palette.FooterChipBg, null, palette.FooterChipText, palette.ReversalFooterWeight)
+                    FooterChip(Lucide.RotateCcw, it, palette.FooterChipBg, null, palette.FooterChipText, palette.ReversalFooterWeight) {
+                        actions.onChip(row.position, true)
+                    }
                 }
                 correctedChip?.let {
-                    FooterChip(Lucide.CircleAlert, "اصلاح در # $it ↗", palette.CorrectedChipBg, palette.CorrectedChipBorder, palette.CorrectedChipText)
+                    FooterChip(Lucide.CircleAlert, "اصلاح در # $it ↗", palette.CorrectedChipBg, palette.CorrectedChipBorder, palette.CorrectedChipText) {
+                        actions.onChip(row.position, false)
+                    }
                 }
                 row.checkText?.let { FooterChip(Lucide.FileCheck2, it, palette.FooterChipBg, palette.StatusBadgeBorder, palette.FooterChipText) }
             }
@@ -496,7 +581,15 @@ private fun InlineChip(icon: Lucide, label: String, background: Color, border: C
 }
 
 @Composable
-private fun FooterChip(icon: Lucide, label: String, background: Color, border: Color?, color: Color, weight: FontWeight = FontWeight.ExtraBold) {
+private fun FooterChip(
+    icon: Lucide,
+    label: String,
+    background: Color,
+    border: Color?,
+    color: Color,
+    weight: FontWeight = FontWeight.ExtraBold,
+    onClick: (() -> Unit)? = null,
+) {
     val shape = RoundedCornerShape(6.dp)
     Row(
         modifier = Modifier
@@ -504,6 +597,7 @@ private fun FooterChip(icon: Lucide, label: String, background: Color, border: C
             .clip(shape)
             .background(background)
             .then(if (border != null) Modifier.border(1.dp, border, shape) else Modifier)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.75.dp),
