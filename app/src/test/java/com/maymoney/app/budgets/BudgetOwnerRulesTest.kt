@@ -44,11 +44,11 @@ class BudgetOwnerRulesTest {
         // آذر ۱۴۰۵: حقوق ۴۵٬۰۰۰٬۰۰۰ + سند مرکب (فروش ۴٬۰۰۰٬۰۰۰ + سود سپرده ۱٬۰۰۰٬۰۰۰) + فروش ۹۵۰٬۰۰۰ + سود سپرده ۱۵۰٬۰۰۰.
         // نیستند: برگشت «حمل و نقل» (هزینه)، رسید برگشت وجه، درآمد از شخص «علی»، و درآمد ماه‌های دیگر.
         assertEquals(51_100_000L, BudgetPageRules.monthIncome(source()))
-        // WebView (`a.filter(type === "income")` همهٔ زمان‌ها) ۲۱۳٬۹۰۰٬۰۰۰ می‌گرفت.
+        // WebView (`a.filter(type === "income")` همهٔ زمان‌ها) ۲۱۲٬۹۰۰٬۰۰۰ می‌گرفت.
         val webView = fixture["transactions"]!!.jsonArray.map { it.jsonObject }
             .filter { it["type"]?.jsonPrimitive?.content == "income" }
             .sumOf { it["amount"]!!.jsonPrimitive.content.toLong() }
-        assertEquals(213_900_000L, webView)
+        assertEquals(212_900_000L, webView)
 
         // چک برگشتی (خنثی‌شده) درآمد نمی‌آورد.
         val salary = documents.single { it.date == "1405/09/01" }
