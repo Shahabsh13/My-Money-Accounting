@@ -609,56 +609,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     ),
                 )
             } else if (screen == SCREEN_ACCOUNTS) {
-                val accountsState by accountsViewModel.state.collectAsState()
-                // مثل WebView نوار پایین در این صفحه نیست؛ Back (و دکمهٔ برگشت) به «بیشتر» برمی‌گردد اگر از آن‌جا باز شده
-                // بود (مثل WebView)، وگرنه (نوار «طلب و بدهی اشخاص») به خانه.
-                val closeAccounts = { if (accountsReturn == SCREEN_MORE) openMore() else openHome() }
-                BackHandler { closeAccounts() }
-                BackHandler(enabled = accountsState.menuKey != null) { accountsViewModel.closeMenu() }
-                BackHandler(
-                    enabled = accountsState.form != null || accountsState.dialog != null || accountsState.keypad != null || accountsState.bankPicker != null,
-                ) { accountsViewModel.back() }
-                AccountsScreen(
-                    state = accountsState,
-                    onBack = closeAccounts,
-                    onTab = accountsViewModel::selectTab,
-                    onSearch = accountsViewModel::search,
-                    onToggle = accountsViewModel::toggle,
-                    onMenu = accountsViewModel::toggleMenu,
-                    onCloseMenu = accountsViewModel::closeMenu,
-                    actions = AccountActions(
-                        onPin = accountsViewModel::pin,
-                        onEdit = accountsViewModel::edit,
-                        onToggleActive = accountsViewModel::toggleActive,
-                        onDelete = accountsViewModel::delete,
-                        onAdd = accountsViewModel::add,
-                        onDialogConfirm = accountsViewModel::dialogConfirm,
-                        onDialogDismiss = accountsViewModel::dialogDismiss,
-                        onUndo = accountsViewModel::undo,
-                        onToastDone = accountsViewModel::toastDone,
-                        onFormClose = accountsViewModel::closeForm,
-                        onFormSubmit = accountsViewModel::submit,
-                        onName = accountsViewModel::setName,
-                        onDescription = accountsViewModel::setDescription,
-                        onIconCategory = accountsViewModel::setIconCategory,
-                        onPicture = accountsViewModel::setPicture,
-                        onOpenBankPicker = accountsViewModel::openBankPicker,
-                        onBankSearch = accountsViewModel::bankSearch,
-                        onBankSelect = accountsViewModel::selectBank,
-                        onBankPickerClose = accountsViewModel::bankPickerClose,
-                        onAccountNumber = accountsViewModel::setAccountNumber,
-                        onTitle = accountsViewModel::setTitle,
-                        onBranch = accountsViewModel::setBranch,
-                        onCardNumber = accountsViewModel::setCardNumber,
-                        onSheba = accountsViewModel::setSheba,
-                        onOpenKeypad = accountsViewModel::openKeypad,
-                        onKeypadDigits = accountsViewModel::keypadDigits,
-                        onKeypadBackspace = accountsViewModel::keypadBackspace,
-                        onKeypadClear = accountsViewModel::keypadClear,
-                        onKeypadConfirm = accountsViewModel::keypadConfirm,
-                        onKeypadClose = accountsViewModel::keypadClose,
-                    ),
-                )
+                // C-3: میزبان صفحه در تابع جدا (بدنهٔ لامبدای setContent از سقف ۶۴KB متد JVM نگذرد — «Method too large»).
+                AccountsHost(accountsViewModel) { if (accountsReturn == SCREEN_MORE) openMore() else openHome() }
             } else if (screen == SCREEN_CHEQUES) {
                 val chequesState by chequesViewModel.state.collectAsState()
                 // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. دکمه‌های تأیید وصول/پاس، «برگشت چک»،
@@ -1307,6 +1259,61 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         const val SCREEN_EXPORTED = 17
         const val SCREEN_PROFILE = 18
     }
+}
+
+/** «سرفصل حساب‌ها» با فرم و پنجره‌های نوشتن (C-3)؛ [onClose] به «بیشتر» یا خانه برمی‌گردد. */
+@Composable
+private fun AccountsHost(viewModel: AccountsViewModel, onClose: () -> Unit) {
+    val accountsState by viewModel.state.collectAsState()
+    // مثل WebView نوار پایین در این صفحه نیست؛ Back (و دکمهٔ برگشت) به «بیشتر» برمی‌گردد اگر از آن‌جا باز شده
+    // بود (مثل WebView)، وگرنه (نوار «طلب و بدهی اشخاص») به خانه.
+    val closeAccounts = onClose
+    BackHandler { closeAccounts() }
+    BackHandler(enabled = accountsState.menuKey != null) { viewModel.closeMenu() }
+    BackHandler(
+        enabled = accountsState.form != null || accountsState.dialog != null || accountsState.keypad != null || accountsState.bankPicker != null,
+    ) { viewModel.back() }
+    AccountsScreen(
+        state = accountsState,
+        onBack = closeAccounts,
+        onTab = viewModel::selectTab,
+        onSearch = viewModel::search,
+        onToggle = viewModel::toggle,
+        onMenu = viewModel::toggleMenu,
+        onCloseMenu = viewModel::closeMenu,
+        actions = AccountActions(
+            onPin = viewModel::pin,
+            onEdit = viewModel::edit,
+            onToggleActive = viewModel::toggleActive,
+            onDelete = viewModel::delete,
+            onAdd = viewModel::add,
+            onDialogConfirm = viewModel::dialogConfirm,
+            onDialogDismiss = viewModel::dialogDismiss,
+            onUndo = viewModel::undo,
+            onToastDone = viewModel::toastDone,
+            onFormClose = viewModel::closeForm,
+            onFormSubmit = viewModel::submit,
+            onName = viewModel::setName,
+            onDescription = viewModel::setDescription,
+            onIconCategory = viewModel::setIconCategory,
+            onPicture = viewModel::setPicture,
+            onOpenBankPicker = viewModel::openBankPicker,
+            onBankSearch = viewModel::bankSearch,
+            onBankSelect = viewModel::selectBank,
+            onBankPickerClose = viewModel::bankPickerClose,
+            onAccountNumber = viewModel::setAccountNumber,
+            onTitle = viewModel::setTitle,
+            onBranch = viewModel::setBranch,
+            onCardNumber = viewModel::setCardNumber,
+            onSheba = viewModel::setSheba,
+            onOpenKeypad = viewModel::openKeypad,
+            onKeypadDigits = viewModel::keypadDigits,
+            onKeypadBackspace = viewModel::keypadBackspace,
+            onKeypadClear = viewModel::keypadClear,
+            onKeypadConfirm = viewModel::keypadConfirm,
+            onKeypadClose = viewModel::keypadClose,
+        ),
+    )
 }
 
 @Composable
