@@ -52,7 +52,7 @@ its record shape, never the key itself).
 | C-1b | Transactions list: expanded card (details, «ویرایش», «اصلاحی / برگشت وجه» display, «حذف» + dialog), 201 dependent-document cancel flow with parent cleanup, global toast + Undo (`__hesabnoUndoTransaction`) after save/edit/delete; WebView reference captures for the expanded card, list dialogs, toast, edit header and the C-1 dialogs (dark/light); C-1 dialogs recoloured to match. | ✅ code `1b4f8b3` (run 50747861592 both jobs green; see §4); B41/B42 |
 | C-1c | Transactions list filter (`F9` sheet + full-page advanced view, `ul` range picker, `he` amber button + purple banner, `ke` conditions; memory only, no write) with its WebView reference capture; closed-card footnote chips focus their target. | ✅ code `1bfec74` (run 50960366707 both jobs green; see §5); B43/B44/B45 |
 | C-2 | Rest of the document form: compound documents (add/edit, «تراز خودکار»), correction/refund documents (`Te`, 132/133) and editing them, attachments, «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut). | planned |
-| C-3 | Accounts page + account picker: add/edit/activate/deactivate/delete account, detail accounts, pin/unpin (15 max). | planned |
+| C-3 | Accounts page + account picker: add/edit/activate/deactivate/delete account, detail accounts, pin/unpin (15 max). | ✅ code `927df64`…`27d1a01` (see §8); B70–B74 |
 | C-4 | Cheques (status flows incl. bounce/settle/resolution) + check method in the form + payambank (register from SMS, toggles, delete, inbox ops; owner rule 10). | planned |
 | C-5 | Loans, purchases and installments (add/edit/delete, pay installment → document, cancel payment, lottery). | planned |
 | C-6 | Budgets (add, 50-30-20 model, edit, delete, «ثبت هزینه در این سرفصل» → prefilled form; owner rules 8/9). | ✅ code `1e0aa37`…`35e72d3` (see §7); B50–B57, owner decisions B58/B59 |
@@ -153,3 +153,29 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
   `BudgetOwnerRulesTest`, `BudgetPageRulesTest`, `BudgetActionsViewModelTest`, `BudgetActionsScreenshotTest`.
 - **Visual check:** references `docs/references/phaseC/budget-*` (dark/light); form views ≤ 1.0dp, picker ≤ 1.2dp, edit ≤ 0.7dp, model
   dialog ≤ 0.5dp; `budget-after-model` differs on purpose (B56/B58 amounts). Numbers in the audit «فاز C — C-6».
+
+## 8. C-3 — what was built
+- **Domain/data:** `AccountWriteRules` (auto code `V`/`F`, «افزودن …» draft `X`/`H` with the page/picker default picture, 15-pin limit,
+  activate/deactivate, lock/used/delete plan, 067/004 texts), `AccountFormRules` (`wk` handlers + `ce`/`ee` submit, `Jd` bank names),
+  `EditAccountsUseCase`, `AccountWriteRepository(Impl)` on a separate `AccountWriteDao` (multi-row writes in one Room transaction; used
+  names incl. fee account and compound legs, B72), `AccountRecordMapper` keeps unknown keys; no schema change.
+- **Accounts page:** pin/unpin (rows + pinned chips; limit ⇒ 004 alert), ⋮ edit / activate-deactivate / delete, «افزودن …» buttons, form
+  `wk` (plain with emoji categories; bank with bank picker, IBAN/card/branch, opening balance via the 214 keypad), delete dialog + 004
+  confirm/alert (B70), delete toast with undo in place (B74; shared `TransactionToastUi.undoKey`/`hasUndo`), Persian/Arabic digits kept (B73).
+- **Account picker of the document form (`Mr`):** pin/unpin on rows and chips (`_e` toasts incl. the 15 limit, tapped account only — B71)
+  and «افزودن سرفصل/حساب/زیرمجموعه …» / «+ ایجاد اولین حساب تفصیلی» (`H`) ⇒ the same `wk` form over the picker
+  (`AccountsViewModel.openPickerForm`); after save (`ke` → `Oe`) toast «حساب «…» با موفقیت ثبت شد ✨», picker reloads, switches to the
+  record's group, clears the search and opens its parent. `AccountPickerSheet` gained optional `onPin`/`onAdd` (null ⇒ display only, so
+  the budget picker is unchanged); `AddTransactionViewModel` gained `pickerPin`/`pickerAdd`/`pickerAccountSaved` and an optional
+  `EditAccountsUseCase` (additive; C-2 owns the rest of the form).
+- **Preview:** the accounts host moved out of the `setContent` lambda (`AccountsHost`, `accountActionsOf`, `PickerAccountFormHost`) after
+  run 51179773463 failed with «Method too large» (JVM 64KB method limit).
+- **WebView bugs fixed in Native only:** B70 (004 «بله» never deleted/deactivated), B71 (id-shared writes), B72 (in-use check ignored fee
+  and compound legs), B73 (Persian/Arabic digits dropped in account/card/IBAN), B74 (undo appended at the end). B75–B79 reserved by C-3 and
+  unused. Next B number: **B80**.
+- **Tests:** `AccountWriteRulesTest` (differential vs the real 067/000: generator `tools/js/native-account-write-fixtures.cjs`, fixture
+  `app/src/test/resources/accounts/js-account-write-fixtures.json`, freshness test `tests/native-account-write-fixtures.test.cjs`),
+  `AccountActionsViewModelTest`, `PickerAccountActionsViewModelTest`, `AccountActionsScreenshotTest`.
+- **Visual check:** references `docs/references/phaseC/account-*` (22 views, dark/light); forms and dialogs ≤ 0.7dp after the bank-form fix
+  (`27d1a01`: error banner line box, selected-bank button 60.5dp); bank list ≤ 1.5dp at the bottom (px rounding of the 7.5dp gap); bank
+  logos (Robolectric fallback icon) and the selected-bank row colour are known approximations. Numbers in the audit «فاز C — C-3».
