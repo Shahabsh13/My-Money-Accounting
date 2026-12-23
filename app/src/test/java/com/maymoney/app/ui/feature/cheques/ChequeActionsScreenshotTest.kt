@@ -29,6 +29,8 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -109,12 +111,17 @@ class ChequeActionsScreenshotTest {
         compose.waitForIdle()
     }
 
-    private fun shoot(theme: String?, name: String, action: (ChequesViewModel) -> Unit) {
+    private fun shoot(theme: String?, name: String, action: (ChequesViewModel) -> Unit): ChequesViewModel {
         val vm = viewModel(theme)
         action(vm)
         show(vm)
         capture("$name-${theme ?: "dark"}.png")
+        return vm
     }
+
+    /** متنی که روی صفحهٔ زیرین هم هست (برچسب وضعیت کارت، بنر قفل کارت): پنجره یک گره بیشتر می‌افزاید. */
+    private fun assertShownAtLeast(text: String, count: Int) =
+        assertTrue(text, compose.onAllNodesWithText(text).fetchSemanticsNodes().size >= count)
 
     @Test
     fun passDialogDark() {
@@ -152,28 +159,36 @@ class ChequeActionsScreenshotTest {
 
     @Test
     fun statusSheetDark() {
-        shoot(null, "cheque-status") { it.onCardAction(ChequeUnwiredAction.CHANGE_STATUS, 2) }
+        val vm = shoot(null, "cheque-status") { it.onCardAction(ChequeUnwiredAction.CHANGE_STATUS, 2) }
         compose.onNodeWithText("وضعیت چک ۴۴۱۲").assertExists()
-        compose.onNodeWithText("خوابیده در بانک").assertExists()
+        assertEquals("in_progress", vm.state.value.statusSheet?.current)
+        assertShownAtLeast("خوابیده در بانک", 2)
     }
 
     @Test
     fun statusSheetLight() {
-        shoot("light", "cheque-status") { it.onCardAction(ChequeUnwiredAction.CHANGE_STATUS, 2) }
+        val vm = shoot("light", "cheque-status") { it.onCardAction(ChequeUnwiredAction.CHANGE_STATUS, 2) }
         compose.onNodeWithText("وضعیت چک ۴۴۱۲").assertExists()
-        compose.onNodeWithText("خوابیده در بانک").assertExists()
+        assertEquals("in_progress", vm.state.value.statusSheet?.current)
+        assertShownAtLeast("خوابیده در بانک", 2)
     }
 
     @Test
     fun lockNoticeDark() {
-        shoot(null, "cheque-lock") { it.onCardAction(ChequeUnwiredAction.CHANGE_STATUS, 13) }
-        compose.onNodeWithText("تغییر وضعیت این چک انجام نشد. پیوست: پرداخت ثبت‌شده با حساب جایگزین «صندوق» (بدون سند جداگانه). ابتدا پیوست را لغو کنید.").assertExists()
+        val vm = shoot(null, "cheque-lock") { it.onCardAction(ChequeUnwiredAction.CHANGE_STATUS, 13) }
+        val text = "تغییر وضعیت این چک انجام نشد. پیوست: پرداخت ثبت‌شده با حساب جایگزین «صندوق» (بدون سند جداگانه). ابتدا پیوست را لغو کنید."
+        assertEquals(text, vm.state.value.notice?.text)
+        assertNull(vm.state.value.statusSheet)
+        assertShownAtLeast(text, 1)
     }
 
     @Test
     fun lockNoticeLight() {
-        shoot("light", "cheque-lock") { it.onCardAction(ChequeUnwiredAction.CHANGE_STATUS, 13) }
-        compose.onNodeWithText("تغییر وضعیت این چک انجام نشد. پیوست: پرداخت ثبت‌شده با حساب جایگزین «صندوق» (بدون سند جداگانه). ابتدا پیوست را لغو کنید.").assertExists()
+        val vm = shoot("light", "cheque-lock") { it.onCardAction(ChequeUnwiredAction.CHANGE_STATUS, 13) }
+        val text = "تغییر وضعیت این چک انجام نشد. پیوست: پرداخت ثبت‌شده با حساب جایگزین «صندوق» (بدون سند جداگانه). ابتدا پیوست را لغو کنید."
+        assertEquals(text, vm.state.value.notice?.text)
+        assertNull(vm.state.value.statusSheet)
+        assertShownAtLeast(text, 1)
     }
 
     @Test
