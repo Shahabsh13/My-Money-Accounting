@@ -51,6 +51,8 @@ import com.maymoney.app.ui.feature.accounts.AccountsScreen
 import com.maymoney.app.ui.feature.accounts.AccountsViewModel
 import com.maymoney.app.ui.feature.more.MoreScreen
 import com.maymoney.app.ui.feature.more.MoreViewModel
+import com.maymoney.app.ui.feature.cheques.ChequeDialogActions
+import com.maymoney.app.ui.feature.cheques.ChequeOverlays
 import com.maymoney.app.ui.feature.cheques.ChequesScreen
 import com.maymoney.app.ui.feature.cheques.ChequesViewModel
 import com.maymoney.app.ui.feature.budgets.BudgetActions
@@ -242,11 +244,14 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     localToday = PersianToday::currentLocal,
                 )
             }
-            // مرحلهٔ ۵i: «مدیریت چک‌ها» (فقط-خواندنی؛ زبانه/فیلتر/جست‌وجو فقط در حافظه).
+            // مرحلهٔ ۵i: «مدیریت چک‌ها»؛ فاز C (C-4): کنش‌های وضعیت چک (وصول/پاس با تاریخ 142، برگشت 144، قفل 143؛ فقط پایگاه Native).
             initializer {
                 ChequesViewModel(
                     getChequePage = container.getChequePage,
                     storedValues = container.storedValueRepository,
+                    editCheques = container.editCheques,
+                    pickerAccounts = { container.getPickerAccounts() },
+                    today = { PersianToday.current().toStorageString() },
                 )
             }
             // مرحلهٔ ۵j: «وام‌ها و تسهیلات» (فقط-خواندنی؛ زبانه/وضعیت/زمان‌بندی فقط در حافظه).
@@ -620,8 +625,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 AccountsHost(accountsViewModel) { if (accountsReturn == SCREEN_MORE) openMore() else openHome() }
             } else if (screen == SCREEN_CHEQUES) {
                 val chequesState by chequesViewModel.state.collectAsState()
-                // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. دکمه‌های تأیید وصول/پاس، «برگشت چک»،
-                // «تغییر وضعیت»، «تسویه یا لغو مانده» و «لغو ثبت پرداخت با حساب دیگر» وصل‌نشده‌اند (فهرست در ممیزی ۵i-2).
+                // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-4): دکمه‌های کارت به
+                // ChequesViewModel.onCardAction و پنجره‌ها با ChequeOverlays (Back هر پنجره را پیش از صفحه می‌بندد).
                 BackHandler { openMore() }
                 ChequesScreen(
                     state = chequesState,
@@ -629,6 +634,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onType = chequesViewModel::selectType,
                     onStatus = chequesViewModel::selectStatus,
                     onQuery = chequesViewModel::setQuery,
+                    onUnwired = chequesViewModel::onCardAction,
+                    dialogs = ChequeDialogActions.of(chequesViewModel),
                 )
             } else if (screen == SCREEN_LOANS) {
                 val loansState by loansViewModel.state.collectAsState()
@@ -1145,6 +1152,11 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                         onCorrection = openCorrection,
                         // C-1c: چیپ‌های «عطف به #N»/«اصلاح در # N ↗» کارت بسته کارت هدف را باز و نمایان می‌کنند.
                         onChip = transactionsViewModel::focusLinked,
+                        // C-4: دکمه‌های چک کارت بازشده ⇒ پنجره‌های چک (ChequesTransactionOverlays)؛ «مشاهده در بخش چک‌ها» ⇒ صفحهٔ چک‌ها.
+                        onCheckPass = chequesViewModel::cardPass,
+                        onCheckReturn = chequesViewModel::cardReturn,
+                        onCheckResume = chequesViewModel::cardResume,
+                        onOpenCheques = openCheques,
                     ),
                     // C-1c: «فیلتر تراکنش» (فقط حافظه، هیچ نوشتن).
                     filterActions = TransactionFilterActions(
@@ -1185,6 +1197,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                         }
                     },
                 )
+                ChequeTransactionOverlayHost(chequesViewModel, transactionsViewModel::refresh)
             } else if (screen == SCREEN_HOME) {
                 val homeState by homeViewModel.state.collectAsState()
                 BackHandler { screen = SCREEN_MENU }
@@ -1325,6 +1338,16 @@ private fun accountActionsOf(viewModel: AccountsViewModel): AccountActions = Acc
     onKeypadConfirm = viewModel::keypadConfirm,
     onKeypadClose = viewModel::keypadClose,
 )
+
+/**
+ * C-4: پنجره‌های کنش چک روی فهرست تراکنش‌ها (دکمه‌های چک کارت بازشده)؛ پس از هر نوشتن موفق فهرست دوباره خوانده می‌شود.
+ */
+@Composable
+private fun ChequeTransactionOverlayHost(viewModel: ChequesViewModel, reload: () -> Unit) {
+    val state by viewModel.state.collectAsState()
+    LaunchedEffect(state.writeCount) { if (state.writeCount > 0) reload() }
+    Box(Modifier.fillMaxSize()) { ChequeOverlays(state, ChequeDialogActions.of(viewModel)) }
+}
 
 /**
  * C-3: فرم `wk` که «افزودن …» انتخابگر حساب فرم سند باز می‌کند (روی انتخابگر)؛ Back اول صفحه‌کلید، «انتخاب بانک» و بعد خود

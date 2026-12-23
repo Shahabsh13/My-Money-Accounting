@@ -1,6 +1,6 @@
 package com.maymoney.app.ui.feature.cheques
 
-/** دکمه‌های فقط-ظاهر صفحه که به میزبان گزارش می‌شوند ولی هیچ کاری نمی‌کنند (نوشتن وصل نشده است). */
+/** دکمه‌های کارت صفحهٔ «مدیریت چک‌ها» که به [ChequesViewModel.onCardAction] می‌روند (فاز C، برش C-4: همه وصل‌اند). */
 object ChequeUnwiredAction {
     const val CONFIRM = "confirm"
     const val BOUNCE = "bounce"

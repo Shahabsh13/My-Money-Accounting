@@ -72,7 +72,8 @@ import com.maymoney.app.ui.theme.Vazirmatn
  * صفحهٔ فقط-خواندنی «مدیریت چک‌ها» (۵i)، پورت `B9` در `067-inline.js` با لایه‌های 115/138/140/143/069 و CSS 235:
  * سربرگ با دکمهٔ برگشت (زیرنویس با 140/235 پنهان است)، جعبهٔ زبانه‌ها/فیلتر وضعیت/جست‌وجو، کارت‌های چک (رنگ وضعیت، آیکون،
  * عنوان، شناسهٔ صیاد، چهار جعبهٔ سررسید/مبلغ/شماره/حساب، یادداشت‌ها، بنر قفل و پایین کارت) و جعبهٔ «چکی با این مشخصات
- * یافت نشد». مثل WebView نوار پایین ندارد. هر دکمهٔ تغییر وضعیت فقط [onUnwired] را با شناسهٔ دکمه و موقعیت سند صدا می‌زند.
+ * یافت نشد». مثل WebView نوار پایین ندارد. هر دکمهٔ تغییر وضعیت [onUnwired] را با شناسهٔ دکمه ([ChequeUnwiredAction]) و موقعیت
+ * سند صدا می‌زند؛ میزبان آن را به [ChequesViewModel.onCardAction] می‌دهد و پنجره‌ها با [dialogs] کشیده می‌شوند (فاز C، C-4).
  */
 @Composable
 fun ChequesScreen(
@@ -83,6 +84,8 @@ fun ChequesScreen(
     onStatus: (ChequeStatusFilter) -> Unit = {},
     onQuery: (String) -> Unit = {},
     onUnwired: (action: String, position: Int) -> Unit = { _, _ -> },
+    /** فاز C (C-4): پنجره‌های کنش چک ([ChequeOverlays])؛ null ⇒ بی لایه (آزمون‌های تصویری ۵i). */
+    dialogs: ChequeDialogActions? = null,
 ) {
     val density = LocalDensity.current
     val p = ChequesPalette.forTheme(state.themeRaw)
@@ -111,6 +114,7 @@ fun ChequesScreen(
                     CardStack(11.25.dp) { state.cards.forEach { card -> ChequeCardView(card, p, onUnwired) } }
                 }
             }
+            if (dialogs != null) ChequeOverlays(state, dialogs)
         }
     }
 }

@@ -15,4 +15,12 @@ data class TransactionCardActions(
     val onCorrection: (Int) -> Unit = {},
     /** فاز C (C-1c): چیپ‌های پانویس کارت بسته؛ `true` «عطف به #N» (سند اصلی)، `false` «اصلاح در # N ↗» (سند اصلاحی). */
     val onChip: (Int, Boolean) -> Unit = { _, _ -> },
+    /** فاز C (C-4): «وصول چک به حساب»/«پاس‌شدن چک و کسر از حساب» ⇒ `ChequesViewModel.cardPass`. */
+    val onCheckPass: (Int) -> Unit = {},
+    /** فاز C (C-4): «برگشت زدن» ⇒ 144 (`ChequesViewModel.cardReturn`). */
+    val onCheckReturn: (Int) -> Unit = {},
+    /** فاز C (C-4): «تغییر وضعیت به در جریان»/«برگشت به در جریان» ⇒ `ChequesViewModel.cardResume` (تأیید 135). */
+    val onCheckResume: (Int) -> Unit = {},
+    /** فاز C (C-4): «مشاهده در بخش چک‌ها» ⇒ صفحهٔ «مدیریت چک‌ها». */
+    val onOpenCheques: () -> Unit = {},
 )

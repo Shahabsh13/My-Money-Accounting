@@ -92,6 +92,7 @@ object TransactionsFormatter {
         }
         val check = d.check?.let { c ->
             val status = c.status
+            val terminal = status?.trim()?.lowercase() in setOf("bounced", "refunded")
             TransactionCheckUi(
                 status = status,
                 statusLabel = when (status) {
@@ -107,9 +108,16 @@ object TransactionsFormatter {
                 linkedLabel = if (d.type == "income") "حساب وصولی:" else "حساب دسته‌چک:",
                 linked = c.linkedBank?.takeIf { it.isNotEmpty() } ?: d.account?.takeIf { it.isNotEmpty() } ?: "—",
                 sayadi = c.sayadiId?.takeIf { it.isNotEmpty() }?.let(::te),
-                passLabel = if (status != "cleared") (if (d.type == "income") "وصول چک به حساب" else "پاس‌شدن چک و کسر از حساب") else null,
+                // 135: چک برگشت‌خورده/مسترد شده «پایانی» است؛ دکمهٔ «پاس‌شدن چک و کسر از حساب» پنهان و «برگشت به در جریان».
+                passLabel = when {
+                    status == "cleared" -> null
+                    d.type == "income" -> "وصول چک به حساب"
+                    terminal -> null
+                    else -> "پاس‌شدن چک و کسر از حساب"
+                },
                 canBounce = status != "bounced" && status != "cleared",
                 canReset = status == "cleared" || status == "bounced",
+                resetLabel = if (terminal) "برگشت به در جریان" else "تغییر وضعیت به در جریان",
             )
         }
         // دکمهٔ میانی: اصلاحیه هیچ؛ اصلاح‌شده «سند اصلاحی #N»؛ مرکب (218) و چک (135) و وابسته/تسویه‌شده (201) هیچ؛ بقیه «اصلاحی».

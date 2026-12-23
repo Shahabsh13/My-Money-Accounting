@@ -68,7 +68,7 @@ internal fun TransactionExpandedDetails(card: TransactionCardUi, actions: Transa
                 Column(Modifier.padding(top = 1.875.dp), verticalArrangement = Arrangement.spacedBy(5.625.dp)) {
                     card.reversalNote?.let { NoteRow(it, p.ReversalNote, Lucide.RotateCcw, actions) }
                     card.correctedNote?.let { NoteRow(it, p.CorrectedNote, Lucide.CircleAlert, actions) }
-                    card.check?.let { CheckBox(it, actions) }
+                    card.check?.let { CheckBox(it, card.position, actions) }
                 }
             }
             ActionsRow(card, actions)
@@ -287,7 +287,7 @@ private fun NoteRow(note: TransactionCardNoteUi, colors: ChipColors, icon: Lucid
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CheckBox(check: TransactionCheckUi, actions: TransactionCardActions) {
+private fun CheckBox(check: TransactionCheckUi, position: Int, actions: TransactionCardActions) {
     val p = LocalTransactionCardPalette.current
     val status = p.checkStatus(check.status)
     Column(Modifier.fillMaxWidth().boxed(p.CheckBg, p.CheckBorder, 11.25f).padding(12.25.dp)) {
@@ -316,15 +316,15 @@ private fun CheckBox(check: TransactionCheckUi, actions: TransactionCardActions)
                 }
             }
         }
-        // دکمه‌های وضعیت چک فقط نمایش‌اند تا برش C-4 (ثبت unwired).
+        // فاز C (C-4): دکمه‌های وضعیت چک به پنجره‌های کنش چک (ChequesViewModel) می‌روند.
         Column(Modifier.padding(top = 13.125.dp), verticalArrangement = Arrangement.spacedBy(5.625.dp)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalArrangement = Arrangement.spacedBy(5.625.dp)) {
-                check.passLabel?.let { CheckAction(it, Lucide.CircleCheck, p.CheckPass, FontWeight.Bold, 9.375f, 7.5f) { actions.onUnwired("check-status") } }
-                if (check.canBounce) CheckAction("برگشت زدن", null, p.CheckBounce, FontWeight.ExtraBold, 7.5f, 9f) { actions.onUnwired("check-status") }
-                if (check.canReset) CheckAction("تغییر وضعیت به در جریان", Lucide.RotateCcw, p.CheckBounce, FontWeight.Bold, 7.5f, 7.5f) { actions.onUnwired("check-status") }
+                check.passLabel?.let { CheckAction(it, Lucide.CircleCheck, p.CheckPass, FontWeight.Bold, 9.375f, 7.5f) { actions.onCheckPass(position) } }
+                if (check.canBounce) CheckAction("برگشت زدن", null, p.CheckBounce, FontWeight.ExtraBold, 7.5f, 9f) { actions.onCheckReturn(position) }
+                if (check.canReset) CheckAction(check.resetLabel, Lucide.RotateCcw, p.CheckBounce, FontWeight.Bold, 7.5f, 7.5f) { actions.onCheckResume(position) }
             }
             Row(
-                Modifier.clickable { actions.onUnwired("open-cheques") }.padding(end = 3.75.dp),
+                Modifier.clickable { actions.onOpenCheques() }.padding(end = 3.75.dp),
                 horizontalArrangement = Arrangement.spacedBy(3.75.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

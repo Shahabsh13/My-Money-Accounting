@@ -73,12 +73,15 @@ class EditChequesUseCase(
         }
     }
 
-    /** «برگشت خورده»/«مسترد شده»/«برگشت زدن»: قفل ⇒ Locked؛ چک دریافتی (B82) ⇒ Direct؛ پرداختی ⇒ پنجرهٔ 144. */
-    suspend fun openReturn(position: Int, checkLock: Boolean = true): Result {
+    /**
+     * «برگشت خورده»/«مسترد شده»/«برگشت زدن»: قفل ⇒ Locked؛ چک دریافتی (B82) ⇒ Direct؛ پرداختی ⇒ پنجرهٔ 144. «تسویه یا لغو مانده»
+     * صفحهٔ چک‌ها ([statusChange] false، `data-hesabno-return-next` اسکریپت 140) همیشه پنجرهٔ 144 را باز می‌کند، دریافتی یا پرداختی.
+     */
+    suspend fun openReturn(position: Int, checkLock: Boolean = true, statusChange: Boolean = true): Result {
         val (item, items) = target(position) ?: return Result.None
         if (item.transaction.check == null) return Result.None
         if (checkLock) ChequeWriteRules.lockMessage(item, items)?.let { return Result.Locked(it) }
-        if (ChequeWriteRules.directReturn(item.transaction)) return Result.Direct
+        if (statusChange && ChequeWriteRules.directReturn(item.transaction)) return Result.Direct
         return Result.Return(ChequeWriteRules.returnDialog(item.transaction, items))
     }
 
