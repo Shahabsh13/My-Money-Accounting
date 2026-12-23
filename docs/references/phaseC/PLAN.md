@@ -17,7 +17,7 @@ its record shape, never the key itself).
 | addtransaction | edit existing document (header «ویرایش …», «ذخیره تغییرات سند #N ✓») | `Vq` with `editingTransaction`, `Y` = `onUpdate` (replace in place), `isExistingTransaction` fiscal exemption | same | **C-1** (simple docs) |
 | addtransaction | header trash + centre confirm «حذف سند شماره #N» | `data-hesabno-delete-confirm` (docs/TRANSACTION-DELETE-CONFIRM.md) → `oe` = `onDelete` (filter + clear `reversedByDocNumber`), toast + `__hesabnoUndoTransaction` | same | **C-1** (no toast/undo yet → C-1b) |
 | addtransaction | zabane «سند مرکب» (compound form, «تراز خودکار») | `fe` branch of `Vq`, `compoundSources/Destinations` | `transactions` + `transaction_legs` | C-2 |
-| addtransaction | method «چک صیادی» (check form fields, due date, bank) | `zt` branch of `Vq`, `check` object, system accounts «اسناد دریافتنی/پرداختنی» | `transactions` (check columns) | C-4 |
+| addtransaction | method «چک صیادی» (check form fields, due date, bank) | `zt` branch of `Vq`, `check` object, system accounts «اسناد دریافتنی/پرداختنی» | `transactions` (check columns) | C-4b |
 | addtransaction | attachment («تصویر فیش / سند پیوست») | `__hesabnoSaveAttachment` → `attref:` | `transactions.attachment` (+ attachment store, design in C-2) | C-2 |
 | addtransaction | «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut; remembered open state) | `ne`/`Ee` fields, `onCreateShortcut`, `hesabno:always_show_more_tx_options` | `transactions.project/familyMember`, `shortcuts`, `stored_values` | C-2 |
 | account picker (`AccountPickerSheet`) | pin/unpin (max 15), «افزودن سرفصل», create detail account | `onTogglePin` (`_e`), `onSaveAccount` (`Oe`) | `hesabno:accounts_v5` → `accounts` | C-3 |
@@ -31,7 +31,7 @@ its record shape, never the key itself).
 | reports | remembered mode / simple-report settings | `hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter` | `stored_values` | C-8 |
 | **accounts** («سرفصل حساب‌ها») | pin, «افزودن سرفصل/حساب», «افزودن تفضیلی», ⋮ edit / activate-deactivate / delete | `I9` + `Oe`/`_e`, delete guarded by `usedAccountNames` | `hesabno:accounts_v5` → `accounts` | C-3 |
 | **cheques** | «تایید وصول/پاس»، «برگشت چک» (134/144 flow), «تغییر وضعیت», «تسویه یا لغو مانده», «لغو ثبت پرداخت با حساب دیگر» | `De` (status), 111/134/135/142/143/144, `hesabno:checks`, `hesabno:check_settlement_dates` | `transactions` (check columns), `cheques`, `stored_values` | C-4 |
-| **payambank** | register document from SMS (prefilled form, `isRegistered`), income/expense toggle, status toggle, delete, clear inbox, load samples, fetch from phone, analyzer/patterns tabs | `Fe` marks `hesabno:payambank:inbox`; 119 routing; owner rule 10 (bankName first, tie → none) | `bank_sms`, `transactions`, `stored_values` (custom patterns) | C-4 (phone SMS reading = roadmap step 7) |
+| **payambank** | register document from SMS (prefilled form, `isRegistered`), income/expense toggle, status toggle, delete, clear inbox, load samples, fetch from phone, analyzer/patterns tabs | `Fe` marks `hesabno:payambank:inbox`; 119 routing; owner rule 10 (bankName first, tie → none) | `bank_sms`, `transactions`, `stored_values` (custom patterns) | C-4b (phone SMS reading = roadmap step 7) |
 | **loans** / purchases / installments | add/edit/delete loan, «پرداخت» installment (creates document), cancel payment, lottery received, «ثبت وام/قسط جدید» | loans page + 006/007 migrations, document links `loanId`/`installmentId`/`isLoanTransaction` | `loans`, `installments`, `transactions` | C-5 |
 | **budgets** | add / 50-30-20 model / «ثبت هزینه در این سرفصل» (opens form prefilled) / edit / delete / define first | `Dq`, `Tq`, `Q` | `hesabno:budgets` → `budgets` | C-6 |
 | **recurring / shortcuts** | add/edit/delete/toggle rule, «ثبت نوبت» (creates document), add/edit/delete/toggle/reorder shortcut | recurring page, `hesabno:recurring_rules`, `hesabno:shortcuts` | `recurring_rules`, `shortcuts`, `transactions` | C-7 |
@@ -53,7 +53,8 @@ its record shape, never the key itself).
 | C-1c | Transactions list filter (`F9` sheet + full-page advanced view, `ul` range picker, `he` amber button + purple banner, `ke` conditions; memory only, no write) with its WebView reference capture; closed-card footnote chips focus their target. | ✅ code `1bfec74` (run 50960366707 both jobs green; see §5); B43/B44/B45 |
 | C-2 | Rest of the document form: compound documents (add/edit, «تراز خودکار»), correction/refund documents (`Te`, 132/133) and editing them, attachments, «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut). | ✅ code `98aa4eb`…`949897c` (see audit «فاز C — C-2»); B60 (owner decision 2026-12-23)–B66, B67–B69 unused |
 | C-3 | Accounts page + account picker: add/edit/activate/deactivate/delete account, detail accounts, pin/unpin (15 max). | ✅ code `927df64`…`27d1a01` (see §8); B70–B74 |
-| C-4 | Cheques (status flows incl. bounce/settle/resolution) + check method in the form + payambank (register from SMS, toggles, delete, inbox ops; owner rule 10). | planned |
+| C-4 | Cheques page + transaction-card cheque buttons: pass/clear with the 142 settlement date, «وضعیت چک N», 144 return flow (debt cancel, replacement payment), 143 lock + «لغو ثبت پرداخت با حساب دیگر», 135 «برگشت به در جریان», «مشاهده در بخش چک‌ها». | ✅ code `941cec8`…`d0e1102` (see §9); B80–B84 |
+| C-4b | «چک صیادی» method in the document form (`zt` branch of `Vq`, `check` object, system accounts) + payambank writes (register from SMS with owner rule 10, income/expense and status toggles, delete, inbox ops, samples, patterns). | planned; B85–B89 reserved |
 | C-5 | Loans, purchases and installments (add/edit/delete, pay installment → document, cancel payment, lottery). | planned |
 | C-6 | Budgets (add, 50-30-20 model, edit, delete, «ثبت هزینه در این سرفصل» → prefilled form; owner rules 8/9). | ✅ code `1e0aa37`…`35e72d3` (see §7); B50–B57, owner decisions B58/B59 |
 | C-7 | Recurring rules and shortcuts (CRUD, toggle, reorder, register occurrence) + projects/family members (CRUD with in-use guard). | planned |
@@ -179,3 +180,25 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
 - **Visual check:** references `docs/references/phaseC/account-*` (22 views, dark/light); forms and dialogs ≤ 0.7dp after the bank-form fix
   (`27d1a01`: error banner line box, selected-bank button 60.5dp); bank list ≤ 1.5dp at the bottom (px rounding of the 7.5dp gap); bank
   logos (Robolectric fallback icon) and the selected-bank row colour are known approximations. Numbers in the audit «فاز C — C-3».
+
+## 9. C-4 — what was built
+- **Domain/data (`941cec8`):** `ChequeWriteRules` (`De` status/account/`linkedBank` and its toasts, 142 `normalizeDate`/`settlementDefault`,
+  143 `lockMessage`/`cancelResolution`/`resumeDebtCanceled`, 134 `cancelDebt`/`replacementPayment`, 144 `returnDialog`/`paymentForm`,
+  `confirmTarget`), `EditChequesUseCase`, `ChequeWriteRepository(Impl)` + `ChequeWriteMapper` (unknown `check` keys kept; cheque and
+  replacement document in one Room transaction); no schema change.
+- **UI (`af68a56`…`d0e1102`):** cheques page cards: «تایید وصول به حساب» (`Mr` picker with the settlement-date box), «تایید پاس‌شدن و کسر از
+  حساب» (confirm dialog + settlement date, prev/next day, date picker floored at the due date), «تغییر وضعیت» (sheet «وضعیت چک N»),
+  «برگشت چک»/«تسویه یا لغو مانده» (full-page 144 «پیگیری برگشت چک»: «معامله / ماندهٔ بدهی لغو شده», «ثبت پرداخت جایگزین» form), 004
+  confirm for «لغو ثبت پرداخت با حساب دیگر», amber 143 lock notice; expanded transaction card: the same flows, 135 «برگشت به در جریان», pass
+  hidden on returned paid cheques, «مشاهده در بخش چک‌ها». Preview wiring in `NativeMigrationPreviewActivity`.
+- **WebView bugs fixed in Native only:** B80 (no-bank pass guard bypassed with the system account), B81 (143 lock matched any
+  refund/attachment-like key; now 201 `refKey`), B82 (received cheque «برگشت خورده»/«مسترد شده» opened the 144 debt dialog; now direct
+  `De`), B83 (hidden raw settlement-date input drawn), B84 (142 cannot identify the cheque on the cheques page ⇒ no due-date floor).
+  B85–B89 reserved for C-4b. Next B number: **B85**.
+- **Tests:** `ChequeWriteRulesTest` (differential vs the real 067/134/142/143/144/201: generator `tools/js/native-cheque-write-fixtures.cjs`,
+  fixture `app/src/test/resources/cheques/js-cheque-write-fixtures.json`, freshness test `tests/native-cheque-write-fixtures.test.cjs`),
+  `EditChequesUseCaseTest` (real SQLite), `ChequeActionsViewModelTest`, `ChequeActionsScreenshotTest` (capture names
+  `cheque-{pass,clear,status,confirm,lock,return,payment}-{dark,light}`; registers the sqlite-jdbc driver in the Robolectric sandbox).
+- **Visual check:** references `docs/references/phaseC/cheque-*` (14 views); numbers in the audit «فاز C — C-4». Known gaps: bank logo in the
+  pass dialog, inferred selected-state colours.
+- **Deferred:** 144 receipt image and editing a recorded replacement payment; «چک صیادی» form method and payambank writes ⇒ **C-4b**.
