@@ -1,0 +1,24 @@
+# Phase C worker rules and handoff
+
+Context: Shahab's native Kotlin rewrite of "My Money", repo github.com/Shahabsh13/My-Money-Accounting, branch `kotlin`; work in a local clone (git pull first). PHASE C (wire write buttons page by page) is authorised. Slice plan + inventory: docs/references/phaseC/PLAN.md. Read docs/HANDOFF.md, GUIDE.md §5/§7/§8, audit docs/native-kotlin-migration-audit.md (grep only; see «فاز C» sections). WebView reference: app/src/main/assets (READ ONLY), mainly src/scripts/*.js and src/domain/*.js.
+HARD RULES:
+- Never touch branch main or app/src/main/assets. WebView bugs fixed only in Native and logged in audit with next B number (see audit/HANDOFF for current next number).
+- Native writes only to preview Room DB maymoney_native.db; never kv_store. Never read/write hesabno:currency; always rial.
+- Never delete/skip/weaken tests; add JVM tests (differential vs JS for financial logic). No secrets/user data committed (public repo).
+- Biometric blocked without valid PIN. Backup page («پشتیبان‌گیری») stays display-only (owner review after all phases).
+- Owner rules: cheque Cs neutralises doc (fee remains); refund receipt finds source via refundSourceCategory; non-numeric amount → 0 + flagged, Native input never creates one; charts/percent hidden when sum ≤ 0; budget category match = exact name + sub-accounts; bank SMS match prefers bankName, tie → none; project/family member only from explicit field.
+- Page appearance must stay at phase-A parity; new visual pieces need WebView reference capture (tools/reference-capture, isMobile:true, --font-render-hinting=none, 393x873) and comparison noted in audit.
+- Kotlin is verified in CI (a local JDK is optional). Before every push: `node --test tests/native-room-data-layer.test.cjs`. Commit with `git -c user.name=Shahab -c user.email=56503744+Shahabsh13@users.noreply.github.com commit`. Avoid git grep. Push: `git push https://github.com/Shahabsh13/My-Money-Accounting.git kotlin` (use your own credential; never print or commit tokens).
+- Slice done only when both CI jobs ("Build debug APK", "Accounting and UI regression tests") green on final head (check via public api.github.com actions/runs?branch=kotlin, jobs, check-run annotations). Up to two reruns only for transient errors. Don't download APKs. No scheduled tasks. If looping >2 times on the same failure, stop and report.
+- Update audit (section «فاز C — <slice>»), GUIDE §7, HANDOFF status, PLAN.md progress.
+REPORT (concise English): final head SHA, CI run id + both conclusions, what was wired, what deferred, B numbers logged, next B number, any genuine owner decision needed (only if truly ambiguous; else follow WebView).
+
+
+## Open items for the next session (as of 2026-12-24)
+- Phase C done: C-1, C-1b, C-1c, C-2, C-3, C-6 (both CI jobs green on `b610109`). Remaining: C-4, C-5, C-7, C-8, C-9 (see PLAN.md). Next WebView bug number: **B80**.
+- Parallel slices were allowed by the owner (separate clones, rebase before push, don't touch another slice's files; each slice gets its own reserved B range of 10).
+- Owner review pending: date-picker test change in `f759c7c` (fallback to previous month on 1st of Persian month; no assertion removed).
+- Owner review after all phases: backup page («پشتیبان‌گیری»); owner has a change for it.
+- Phase D: final migration, Room as sole source, remove WebView and preview/debug launcher; list invalid-amount records once; check second user's `hesabno:currency` for "toman" only after asking owner.
+- Owner decisions so far are in GUIDE §7 «قواعد الزام‌آور» and in the audit (B58/B59 2026-12-22, B60 2026-12-23).
+- Reports to owner in Persian.
