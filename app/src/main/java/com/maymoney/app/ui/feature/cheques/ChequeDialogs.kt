@@ -60,6 +60,7 @@ import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.datepicker.JalaliDatePickerSheet
 import com.maymoney.app.ui.feature.addtransaction.AccountPickerPalette
 import com.maymoney.app.ui.feature.addtransaction.AccountPickerSheet
@@ -229,6 +230,12 @@ private fun textStyle(size: Float, color: Color, weight: FontWeight, lineHeight:
 @Composable
 private fun Para(text: String, size: Float, color: Color, weight: FontWeight, lineHeight: Float, modifier: Modifier = Modifier, align: TextAlign = TextAlign.Start) {
     Text(text, modifier, style = textStyle(size, color, weight, lineHeight, align))
+}
+
+/** [Para] با جعبهٔ سطر CSS ([webLineBox]): صفحهٔ «پیگیری برگشت چک» و فرم پرداخت جایگزین (۱۱٫۲۵/۱۵ ⇒ ۱۵ نه ۱۷٫۶۷). */
+@Composable
+private fun LinePara(text: String, size: Float, color: Color, weight: FontWeight, lineHeight: Float) {
+    Text(text, Modifier.webLineBox(size, lineHeight), style = textStyle(size, color, weight, lineHeight))
 }
 
 /** دکمهٔ بستن ۲۳٫۵dp (`p-1 rounded-lg`، آیکون X). */
@@ -418,8 +425,9 @@ private fun StatusDialog(sheet: ChequeStatusSheetUi, p: ChequeDialogPalette, act
 @Composable
 private fun ReturnPage(flow: ChequeReturnUi, p: ChequeDialogPalette, actions: ChequeDialogActions) {
     Column(Modifier.fillMaxSize().background(p.PageBg).tap {}.windowInsetsPadding(WindowInsets.statusBars)) {
-        Column(Modifier.fillMaxWidth().padding(start = 18.75.dp, end = 18.75.dp, top = 18.75.dp)) {
-            Row(Modifier.fillMaxWidth().height(30.dp).padding(top = 0.dp), verticalAlignment = Alignment.CenterVertically) {
+        // سربرگ `sticky … pt-1 pb-3`: ۳٫۷۵ بالای ردیف عنوان.
+        Column(Modifier.fillMaxWidth().padding(start = 18.75.dp, end = 18.75.dp, top = 22.5.dp)) {
+            Row(Modifier.fillMaxWidth().height(30.dp), verticalAlignment = Alignment.CenterVertically) {
                 WebText("پیگیری برگشت چک", 13.125f, p.ReturnTitle, p.black, lineHeight = 18.75f, modifier = Modifier.weight(1f))
                 Box(Modifier.width(15.dp).height(30.dp).boxed(p.CloseBg, null, 7.5f).clickable(onClick = actions.returnClose).semantics { contentDescription = "بستن" }, contentAlignment = Alignment.Center) {
                     WebText("×", 15f, p.CloseText, lineHeight = 22.5f)
@@ -435,17 +443,19 @@ private fun ReturnPage(flow: ChequeReturnUi, p: ChequeDialogPalette, actions: Ch
             Column(Modifier.fillMaxWidth().boxed(p.InfoBg, p.InfoBorder, 11.25f).padding(12.25.dp), verticalArrangement = Arrangement.spacedBy(3.75.dp)) {
                 Text(
                     buildAnnotatedString { append("مبلغ چک: "); withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(flow.amountText) } },
+                    Modifier.webLineBox(11.25f, 15f),
                     style = textStyle(11.25f, p.ReturnInfoText, FontWeight.Normal, 15f),
                 )
                 Text(
                     buildAnnotatedString { append("شماره چک: "); withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(flow.numberText) } },
-                    style = textStyle(11.25f, p.ReturnInfoText, FontWeight.Normal, 18f),
+                    Modifier.webLineBox(11.25f, 15f),
+                    style = textStyle(11.25f, p.ReturnInfoText, FontWeight.Normal, 15f),
                 )
             }
             val payment = flow.payment
             if (payment == null) {
                 if (flow.settled) {
-                    Para(flow.note, 11.25f, p.FieldLabel, FontWeight.Normal, 15f)
+                    LinePara(flow.note, 11.25f, p.FieldLabel, FontWeight.Normal, 15f)
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(7.5.dp)) {
                         Option("معامله / ماندهٔ بدهی لغو شده", "چک برگشتی می‌ماند؛ سند مالی تازه ساخته نمی‌شود.", p.CancelOptionBg, p.CancelOptionBorder, p.CancelOptionText, p, actions.returnCancelDebt)
@@ -477,9 +487,9 @@ private fun Label(text: String, p: ChequeDialogPalette, weight: FontWeight = if 
 @Composable
 private fun PaymentForm(f: ChequePaymentUi, p: ChequeDialogPalette, actions: ChequeDialogActions) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(11.25.dp)) {
-        if (f.intro.isNotEmpty()) Para(f.intro, 11.25f, p.FieldLabel, FontWeight.Normal, 15f)
+        if (f.intro.isNotEmpty()) LinePara(f.intro, 11.25f, p.FieldLabel, FontWeight.Normal, 15f)
         Box(Modifier.fillMaxWidth().boxed(p.RemainingBg, null, 7.5f).padding(horizontal = 11.25.dp, vertical = 7.5.dp)) {
-            Para(f.remainingText, 11f, p.RemainingText, p.strong, 16.5f)
+            LinePara(f.remainingText, 11f, p.RemainingText, p.strong, 16.5f)
         }
         Column(verticalArrangement = Arrangement.spacedBy(3.75.dp)) {
             Label("حساب پرداخت‌کننده", p, FontWeight.Medium)
@@ -496,8 +506,9 @@ private fun PaymentForm(f: ChequePaymentUi, p: ChequeDialogPalette, actions: Che
                 LucideIcon(Lucide.ChevronDown, 17.dp, p.ChevronIcon)
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(3.75.dp)) {
-            Label("مبلغ پرداختی", p, FontWeight.Medium)
+        Column {
+            // `<span>` درون `label.block` (15px/22.5): سطر ۲۲٫۵ و متن وسط آن، ورودی بی فاصله زیرش.
+            Box(Modifier.fillMaxWidth().height(22.5.dp), contentAlignment = Alignment.CenterStart) { Label("مبلغ پرداختی", p, FontWeight.Medium) }
             Field(f.amountText, "", p, 33f, KeyboardType.Number, singleLine = true, onChange = actions.paymentAmount)
         }
         Column(verticalArrangement = Arrangement.spacedBy(5.625.dp)) {
@@ -510,11 +521,14 @@ private fun PaymentForm(f: ChequePaymentUi, p: ChequeDialogPalette, actions: Che
                 WebText("(اختیاری)", 10f, p.Optional, FontWeight.Normal, lineHeight = 13.33f)
             }
             Field(f.notes, "توضیحاتی درباره این پرداخت بنویسید...", p, 65f, KeyboardType.Text, singleLine = false, notes = true, onChange = actions.paymentNotes)
+            // `textarea` درون‌خطی روی خط پایه: بلوک ۹۴٫۱ = ۱۵ + ۵٫۶۲۵ + ۶۵ + ۸٫۵.
+            Spacer(Modifier.height(2.875.dp))
         }
         // تصویر فیش: انتخاب تصویر برای پرداخت جایگزین در C-4 وصل نیست (ممیزی «فاز C — C-4»).
         Box(Modifier.fillMaxWidth().boxed(p.AttachSectionBg, p.AttachSectionBorder, 11.25f).padding(12.25.dp)) {
+            // ردیف ۲۸٫۳ بالای جعبهٔ ۶۴ (`p-3`، ردیف با `mb` ۱۱٫۲۵ و پیش‌نمایش خالی زیرش)، نه وسط آن.
             Row(
-                Modifier.fillMaxWidth().height(64.dp).boxed(p.NotesBg, p.NotesBorder, 11.25f).padding(horizontal = 12.25.dp),
+                Modifier.fillMaxWidth().height(64.dp).boxed(p.NotesBg, p.NotesBorder, 11.25f).padding(start = 12.25.dp, end = 12.25.dp, top = 12.25.dp, bottom = 23.45.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(9.375.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -531,7 +545,7 @@ private fun PaymentForm(f: ChequePaymentUi, p: ChequeDialogPalette, actions: Che
                 }
             }
         }
-        f.error?.let { Para(it, 11.25f, p.Error, p.strong, 15f) }
+        f.error?.let { LinePara(it, 11.25f, p.Error, p.strong, 15f) }
         Row(Modifier.fillMaxWidth().padding(vertical = 11.25.dp), horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
             Box(
                 // دکمهٔ غیرفعال 144 (`disabled` بی حساب/مانده) ظاهری مثل فعال دارد.
