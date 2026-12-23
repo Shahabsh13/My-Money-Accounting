@@ -211,6 +211,8 @@ class AddTransactionViewModel(
                     amountText = AddTransactionFormatter.amount(amountDigits, numberFormat),
                     partyName = party?.name,
                     walletName = wallet?.name,
+                    partyPicture = party?.picture,
+                    walletPicture = wallet?.picture,
                     themeRaw = themeRaw,
                 )
             }
@@ -380,7 +382,7 @@ class AddTransactionViewModel(
             2 -> wallet = account
             3 -> updateLeg(legSource, legIndex) { it.copy(account = account) }
         }
-        _state.update { it.copy(picker = 0, pickerState = null, partyName = party?.name, walletName = wallet?.name) }
+        _state.update { it.copy(picker = 0, pickerState = null, partyName = party?.name, walletName = wallet?.name, partyPicture = party?.picture, walletPicture = wallet?.picture) }
         revalidate()
     }
 
@@ -589,6 +591,8 @@ class AddTransactionViewModel(
             amountText = AddTransactionFormatter.amount(amountDigits, numberFormat),
             partyName = party?.name,
             walletName = wallet?.name,
+            partyPicture = party?.picture,
+            walletPicture = wallet?.picture,
             themeRaw = themeRaw,
             editing = true,
             compoundLabel = AddTransactionFormatter.compoundLabel(type),

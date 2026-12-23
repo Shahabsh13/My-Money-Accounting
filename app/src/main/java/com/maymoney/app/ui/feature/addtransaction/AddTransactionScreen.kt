@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -118,12 +119,15 @@ fun AddTransactionScreen(
           CompositionLocalProvider(LocalWebTextMetrics provides true, LocalWebTabularDigits provides true) {
             Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
                 Header(state, onClose, onOpenDelete)
+                val cssCompound = state.correction == null && state.compoundOn && state.compound != null
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
                         .verticalScroll(rememberScrollState())
-                        .padding(start = 15.dp, end = 15.dp, top = 11.25.dp, bottom = 96.dp),
+                        // C-2: فرم مرکب `#field-amount-input` ندارد، پس قواعد فشردهٔ `form:has(#field-amount-input)` (020-core-fixes.css:
+                        // pt .75rem، زبانه‌ها p .2rem / py .5rem) بر آن اعمال نمی‌شود: pt-4، زبانه‌ها p-1 / py-2.5، تاریخ بی حاشیهٔ عمودی.
+                        .padding(start = 15.dp, end = 15.dp, top = if (cssCompound) 15.dp else 11.25.dp, bottom = 96.dp),
                     verticalArrangement = Arrangement.spacedBy(15.dp),
                 ) {
                     val correction = state.correction
@@ -132,11 +136,12 @@ fun AddTransactionScreen(
                         CorrectionNotice(correction.noticeText, state.themeRaw)
                         if (correction.showTabs) CorrectionTabs(state.type, correction, actions.onCorrectionMode)
                     } else {
-                        ModeTabs(state.type, state.compoundOn, state.modeLocked, state.compoundLabel, actions.onCompound)
+                        ModeTabs(state.type, state.compoundOn, state.modeLocked, state.compoundLabel, actions.onCompound, cssCompound)
                     }
-                    DateRow(state, onPreviousDay, onNextDay, onOpenDatePicker)
+                    DateRow(state, onPreviousDay, onNextDay, onOpenDatePicker, cssCompound)
                     if (correction?.refundMode == true) {
-                        RefundPanel(correction, state.themeRaw, actions)
+                        // فاصلهٔ مرجع از جعبهٔ تاریخ تا پنل ۱۸ است (حاشیهٔ ۹٫۷۵ + جعبهٔ تاریخ ۳۵۷ پهن)، نه ۱۵ + ۳٫۷۵.
+                        Box(Modifier.offset(y = (-1.6).dp)) { RefundPanel(correction, state.themeRaw, actions) }
                     } else {
                         // حالت «اصلاح سند»: همهٔ کنترل‌ها جز زبانه‌ها، تاریخ و ثبت قفل‌اند (`opacity:.62`).
                         val locked = correction?.locked == true
@@ -288,9 +293,9 @@ private fun Header(state: AddTransactionUiState, onClose: () -> Unit, onOpenDele
 }
 
 @Composable
-private fun ModeTabs(type: String, compoundOn: Boolean, modeLocked: Boolean, compoundLabel: String?, onCompound: (Boolean) -> Unit) {
+private fun ModeTabs(type: String, compoundOn: Boolean, modeLocked: Boolean, compoundLabel: String?, onCompound: (Boolean) -> Unit, cssCompound: Boolean = false) {
     Row(
-        modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(4.dp),
+        modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(if (cssCompound) 4.75.dp else 4.dp),
         horizontalArrangement = Arrangement.spacedBy(5.625.dp),
     ) {
         val icon = when (type) {
@@ -298,20 +303,23 @@ private fun ModeTabs(type: String, compoundOn: Boolean, modeLocked: Boolean, com
             "transfer" -> Lucide.ArrowLeftRight
             else -> Lucide.ArrowUpLeft
         }
-        ModeTab(AddTransactionFormatter.modeLabel(type), icon, type, active = !compoundOn, locked = modeLocked && compoundOn) { onCompound(false) }
+        val tabHeight = if (cssCompound) 34.8.dp else 31.dp
+        ModeTab(AddTransactionFormatter.modeLabel(type), icon, type, active = !compoundOn, locked = modeLocked && compoundOn, height = tabHeight) { onCompound(false) }
         // C-2: زبانهٔ «پرداخت مرکب/دریافت مرکب»؛ فرم ویرایش زبانهٔ مقابل نوع سند را قفل می‌کند (`data-hesabno-tx-edit-mode-locked`، `opacity: 0.38`).
         compoundLabel?.let { label ->
-            ModeTab(label, Lucide.Layers, type, active = compoundOn, locked = modeLocked && !compoundOn) { onCompound(true) }
+            ModeTab(label, Lucide.Layers, type, active = compoundOn, locked = modeLocked && !compoundOn, height = tabHeight) { onCompound(true) }
         }
     }
 }
 
 @Composable
-private fun androidx.compose.foundation.layout.RowScope.ModeTab(label: String, icon: Lucide, type: String, active: Boolean, locked: Boolean, onClick: () -> Unit) {
+private fun androidx.compose.foundation.layout.RowScope.ModeTab(
+    label: String, icon: Lucide, type: String, active: Boolean, locked: Boolean, height: androidx.compose.ui.unit.Dp = 31.dp, onClick: () -> Unit,
+) {
     Row(
         modifier = Modifier
             .weight(1f)
-            .height(31.dp)
+            .height(height)
             .alpha(if (locked) 0.38f else 1f)
             .clip(RoundedCornerShape(11.25.dp))
             .then(if (active) Modifier.background(AddTransactionColors.solid(type)) else Modifier.clickable(enabled = !locked, onClick = onClick)),
@@ -329,10 +337,10 @@ private fun androidx.compose.foundation.layout.RowScope.ModeTab(label: String, i
 }
 
 @Composable
-private fun DateRow(state: AddTransactionUiState, onPreviousDay: () -> Unit, onNextDay: () -> Unit, onOpen: () -> Unit) {
+private fun DateRow(state: AddTransactionUiState, onPreviousDay: () -> Unit, onNextDay: () -> Unit, onOpen: () -> Unit, cssCompound: Boolean = false) {
     Row(
         modifier = Modifier
-            .padding(vertical = 3.75.dp)
+            .padding(vertical = if (cssCompound) 0.dp else 3.75.dp)
             .fillMaxWidth()
             .height(53.8.dp)
             .panel(AddTransactionColors.DateBg, AddTransactionColors.DateBorder, 15.dp)
@@ -445,8 +453,8 @@ private fun AccountsPanel(state: AddTransactionUiState, fieldErrors: Map<String,
             .padding(start = 12.25.dp, end = 12.25.dp, top = 20.5.dp, bottom = 12.25.dp),
         verticalArrangement = Arrangement.spacedBy(13.1.dp),
     ) {
-        AccountRow(state.partyLabel, state.partyName, state.partyPlaceholder, fieldErrors["party"]) { onOpenPicker(1) }
-        AccountRow(state.walletLabel, state.walletName, state.walletPlaceholder, fieldErrors["wallet"]) { onOpenPicker(2) }
+        AccountRow(state.partyLabel, state.partyName, state.partyPicture, state.partyPlaceholder, fieldErrors["party"]) { onOpenPicker(1) }
+        AccountRow(state.walletLabel, state.walletName, state.walletPicture, state.walletPlaceholder, fieldErrors["wallet"]) { onOpenPicker(2) }
     }
 }
 
@@ -455,13 +463,21 @@ private fun AccountsPanel(state: AddTransactionUiState, fieldErrors: Map<String,
  * (padding افقی ۰٫۷۵rem، ۱۱px، سطر ۱٫۴۵، راست‌چین، وسط عمودی) و محتوای دکمه `visibility: hidden` است؛ دکمه حلقهٔ صورتی دارد.
  */
 @Composable
-private fun AccountRow(label: String, value: String?, placeholder: String, error: String?, onClick: () -> Unit) {
+private fun AccountRow(label: String, value: String?, picture: String?, placeholder: String, error: String?, onClick: () -> Unit) {
+    // C-2 (067 `I ? [picture, name, code] : [placeholder, Zt]`): دکمهٔ پر نماد `text-lg` (۲۶٫۲۵) و نام دارد و فلش ندارد؛ ارتفاع با محتوا
+    // (p-3 + قاب): با نماد ۴۷٫۷۵، بی نماد ۳۶٫۵، خالی با فلش ۳۷٫۵. کد حساب را 099 پنهان می‌کند.
+    val icon = picture?.takeIf { value != null && it.isNotEmpty() }
+    val height = when {
+        value == null || error != null -> 37.5.dp
+        icon != null -> 47.75.dp
+        else -> 36.5.dp
+    }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
         WebText(label, 11.25f, AddTransactionColors.Muted, FontWeight.Medium, lineHeight = 15f, modifier = Modifier.width(63.8.dp))
         Box(
             modifier = Modifier
                 .weight(1f)
-                .height(37.5.dp)
+                .height(height)
                 .ring(if (error != null) AddTransactionColors.FieldErrorRing else Color.Transparent, 11.25.dp)
                 .panel(AddTransactionColors.FieldBg, if (error != null) AddTransactionColors.FieldErrorBorder else AddTransactionColors.InputBorder, 11.25.dp)
                 .clickable(onClick = onClick),
@@ -471,14 +487,18 @@ private fun AccountRow(label: String, value: String?, placeholder: String, error
                 modifier = Modifier.fillMaxSize().padding(horizontal = 12.25.dp).alpha(if (error != null) 0f else 1f),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                if (icon != null) {
+                    WebText(icon, 16.875f, AddTransactionColors.Title, lineHeight = 26.25f)
+                    Box(Modifier.width(11.25.dp))
+                }
                 Box(Modifier.weight(1f)) {
                     if (value != null) {
-                        WebText(value, 11.25f, AddTransactionColors.Title, FontWeight.Bold, lineHeight = 15f)
+                        WebText(value, 11.25f, AddTransactionColors.Title, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
                     } else {
                         WebText(placeholder, 11.25f, AddTransactionColors.Placeholder, AddTransactionColors.PlainWeight, lineHeight = 15f)
                     }
                 }
-                LucideIcon(Lucide.ChevronLeft, 15.dp, AddTransactionColors.Faint)
+                if (value == null) LucideIcon(Lucide.ChevronLeft, 15.dp, AddTransactionColors.Faint)
             }
             if (error != null) {
                 Text(

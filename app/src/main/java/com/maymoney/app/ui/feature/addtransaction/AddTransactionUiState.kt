@@ -22,6 +22,9 @@ data class AddTransactionUiState(
     val walletPlaceholder: String = "انتخاب بانک یا صندوق...",
     val partyName: String? = null,
     val walletName: String? = null,
+    /** C-2: نماد حساب انتخاب‌شده (`I.picture`، `text-lg`) کنار نام در دکمه؛ دکمهٔ پر بی فلش است (067). */
+    val partyPicture: String? = null,
+    val walletPicture: String? = null,
     val picker: Int = 0,
     /** انتخابگر درختی باز (۵ه-۱)؛ null یعنی بسته. */
     val pickerState: AccountPickerUiState? = null,

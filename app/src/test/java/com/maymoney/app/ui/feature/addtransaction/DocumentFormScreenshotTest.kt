@@ -289,6 +289,7 @@ class DocumentFormScreenshotTest {
         partyLabel = "دریافت از:",
         walletLabel = "به حساب:",
         partyName = "خوراک",
+        partyPicture = "🍔",
         walletName = "صندوق",
         feeApplies = false,
         submitLabel = "ثبت نهایی سند اصلاحیه #۷ ✓",
