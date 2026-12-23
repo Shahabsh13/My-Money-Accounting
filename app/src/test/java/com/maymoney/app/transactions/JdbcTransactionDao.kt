@@ -103,10 +103,17 @@ class JdbcTransactionDao(transactions: List<Transaction>) : TransactionDao {
     override suspend fun count(): Int = query("SELECT COUNT(*) FROM transactions", emptyMap()) { it.getInt(1) }.single()
     override suspend fun deleteAll() = error("read-only")
     override suspend fun getBetweenDates(fromDate: String, toDate: String): List<TransactionEntity> = error("not used")
-    override suspend fun getWithEmbeddedCheck(): List<TransactionEntity> = error("not used")
+    // فاز C (C-4): کنش‌های چک — همان متن کوئری‌های Room.
+    override suspend fun getWithEmbeddedCheck(): List<TransactionEntity> =
+        query("SELECT * FROM transactions WHERE hasCheck = 1 ORDER BY position", emptyMap(), ::entity)
     override suspend fun getCheckReplacementCandidates(): List<TransactionEntity> = error("not used")
     override suspend fun findFirstNonReversalByDocumentKey(key: String): TransactionEntity? = error("not used")
-    override suspend fun getSortKeys(): List<TransactionSortKeyRow> = error("not used")
+    override suspend fun getSortKeys(): List<TransactionSortKeyRow> = query(
+        "SELECT position, jsId, jsIdIsNumber, documentNumber, documentNumberIsNumber, date, time FROM transactions ORDER BY position", emptyMap(),
+    ) { rs ->
+        TransactionSortKeyRow(rs.getInt("position"), rs.getString("jsId"), rs.bool("jsIdIsNumber"), rs.getString("documentNumber"),
+            rs.bool("documentNumberIsNumber"), rs.getString("date"), rs.getString("time"))
+    }
     override suspend fun getByPositions(positions: List<Int>): List<TransactionEntity> = error("not used")
 
     // فاز C (C-1): ویرایش و حذف؛ همان متن کوئری‌های Room روی SQLite واقعی، سطرها با بازتاب ستون‌های [TransactionEntity].

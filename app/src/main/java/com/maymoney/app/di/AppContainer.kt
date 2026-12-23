@@ -20,6 +20,7 @@ import com.maymoney.app.data.repository.BudgetPageRepositoryImpl
 import com.maymoney.app.data.repository.BudgetRepositoryImpl
 import com.maymoney.app.data.repository.CatalogRepositoryImpl
 import com.maymoney.app.data.repository.ChequePageRepositoryImpl
+import com.maymoney.app.data.repository.ChequeWriteRepositoryImpl
 import com.maymoney.app.data.repository.ChequeRepositoryImpl
 import com.maymoney.app.data.repository.CloudDriveStatusRepositoryImpl
 import com.maymoney.app.data.repository.DevicePermissionRepositoryImpl
@@ -85,6 +86,7 @@ import com.maymoney.app.domain.usecase.GetMonthlyTotalsUseCase
 import com.maymoney.app.domain.usecase.GetPeriodTotalsUseCase
 import com.maymoney.app.domain.usecase.backup.GetBackupPageUseCase
 import com.maymoney.app.domain.usecase.budgets.GetBudgetPageUseCase
+import com.maymoney.app.domain.usecase.cheques.EditChequesUseCase
 import com.maymoney.app.domain.usecase.cheques.GetChequePageUseCase
 import com.maymoney.app.domain.usecase.fiscal.GetFiscalYearPageUseCase
 import com.maymoney.app.domain.usecase.home.GetCategoryBarsUseCase
@@ -307,6 +309,17 @@ class AppContainer(context: Context) {
     // صفحهٔ «مدیریت چک‌ها» (۵i، فقط-خواندنی): اسناد دارای چک، پرداخت‌های جایگزین، ارز و لوگوی بانک.
     val chequePageRepository: ChequePageRepository by lazy { ChequePageRepositoryImpl(database.transactionDao()) }
     val getChequePage: GetChequePageUseCase by lazy { GetChequePageUseCase(chequePageRepository, bankLogos) }
+
+    // فاز C (C-4): کنش‌های نوشتن «مدیریت چک‌ها» و دکمه‌های چک کارت تراکنش؛ فقط پایگاه پیش‌نمایش Native.
+    val editCheques: EditChequesUseCase by lazy {
+        EditChequesUseCase(
+            ChequeWriteRepositoryImpl(database.transactionDao(), transactionRunner),
+            ledgerAccounts,
+            clock = System::currentTimeMillis,
+            timeOfDay = timeOfDay,
+            attachments = transactionAttachments,
+        )
+    }
     val loanPageRepository: LoanPageRepository by lazy { LoanPageRepositoryImpl(database.loanDao(), database.installmentDao()) }
     val getLoanPage: GetLoanPageUseCase by lazy { GetLoanPageUseCase(loanPageRepository) }
     val budgetPageRepository: BudgetPageRepository by lazy { BudgetPageRepositoryImpl(database.budgetDao(), transactionRepository) }

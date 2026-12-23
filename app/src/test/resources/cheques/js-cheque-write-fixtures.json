@@ -1,0 +1,1937 @@
+{
+  "today": "1405/09/20",
+  "transactions": [
+    {
+      "id": 3001,
+      "documentNumber": 1,
+      "title": "چک فروش",
+      "type": "income",
+      "amount": 12000000,
+      "date": "1405/09/01",
+      "category": "فروش",
+      "account": "اسناد دریافتنی",
+      "method": "check",
+      "check": {
+        "number": "100",
+        "sayadiId": "1234567890123456",
+        "dueDate": "1405/09/15",
+        "bank": "بانک ملت",
+        "status": "received"
+      }
+    },
+    {
+      "id": 3002,
+      "documentNumber": 2,
+      "title": "چک اجاره",
+      "type": "expense",
+      "amount": 8000000,
+      "date": "1405/09/02",
+      "category": "اجاره",
+      "account": "اسناد پرداختنی",
+      "method": "check",
+      "check": {
+        "number": "200",
+        "dueDate": "1405/09/25",
+        "bank": "بانک صادرات",
+        "linkedBank": "بانک صادرات",
+        "status": "issued"
+      }
+    },
+    {
+      "id": 3003,
+      "documentNumber": 3,
+      "title": "چک بی‌بانک",
+      "type": "expense",
+      "amount": 500000,
+      "date": "1405/09/03",
+      "category": "خرید",
+      "account": "اسناد پرداختنی",
+      "method": "check",
+      "check": {
+        "number": "300",
+        "dueDate": "1405/09/10",
+        "status": "issued"
+      }
+    },
+    {
+      "id": 3004,
+      "documentNumber": 4,
+      "title": "چک وصول‌شده",
+      "type": "income",
+      "amount": 3000000,
+      "date": "1405/08/20",
+      "category": "فروش",
+      "account": "بانک ملت",
+      "method": "check",
+      "check": {
+        "number": "400",
+        "dueDate": "1405/08/25",
+        "bank": "بانک تجارت",
+        "linkedBank": "بانک ملت",
+        "status": "cleared",
+        "settlementDate": "1405/08/26"
+      }
+    },
+    {
+      "id": 3005,
+      "documentNumber": 5,
+      "title": "چک برگشتی",
+      "type": "expense",
+      "amount": 6000000,
+      "date": "1405/09/05",
+      "category": "خرید",
+      "account": "اسناد پرداختنی",
+      "method": "check",
+      "project": "خانه",
+      "check": {
+        "number": "500",
+        "dueDate": "1405/09/12",
+        "linkedBank": "بانک ملی",
+        "status": "bounced"
+      }
+    },
+    {
+      "id": 3006,
+      "documentNumber": 6,
+      "title": "چک لغو معامله",
+      "type": "expense",
+      "amount": 2000000,
+      "date": "1405/09/06",
+      "category": "خرید",
+      "account": "اسناد پرداختنی",
+      "method": "check",
+      "check": {
+        "number": "600",
+        "dueDate": "1405/09/12",
+        "linkedBank": "بانک ملی",
+        "status": "bounced",
+        "debtCanceled": true,
+        "debtCanceledDate": "۱۴۰۵/۰۹/۱۴",
+        "debtCanceledDescription": "توافق"
+      }
+    },
+    {
+      "id": 3007,
+      "documentNumber": 7,
+      "title": "چک حساب جایگزین",
+      "type": "expense",
+      "amount": 900000,
+      "date": "1405/09/07",
+      "category": "خرید",
+      "account": "صندوق",
+      "method": "check",
+      "check": {
+        "number": "700",
+        "dueDate": "1405/09/12",
+        "linkedBank": "صندوق",
+        "status": "cleared",
+        "resolutionAccount": "صندوق",
+        "resolutionOriginalAccount": "اسناد پرداختنی",
+        "resolutionOriginalStatus": "bounced",
+        "returnedWithCorrection": true
+      }
+    },
+    {
+      "id": 3008,
+      "documentNumber": 8,
+      "title": "چک با پرداخت",
+      "type": "expense",
+      "amount": 4000000,
+      "date": "1405/09/08",
+      "category": "خرید",
+      "account": "اسناد پرداختنی",
+      "method": "check",
+      "check": {
+        "number": "800",
+        "dueDate": "1405/09/12",
+        "linkedBank": "بانک ملی",
+        "status": "bounced"
+      }
+    },
+    {
+      "id": 3009,
+      "documentNumber": 9,
+      "title": "هزینه جایگزین سند #8: چک با پرداخت",
+      "type": "expense",
+      "amount": 1500000,
+      "date": "1405/09/13",
+      "time": "۱۰:۰۰:۰۰",
+      "feeAmount": 0,
+      "category": "خرید",
+      "account": "صندوق",
+      "method": "normal",
+      "description": "پرداخت از حساب «صندوق» بابت چک برگشتی #8 · چک با پرداخت",
+      "hasManualDescription": false,
+      "relatedCheckDocNumber": 8,
+      "relatedCheckId": 3008,
+      "isCheckReplacementPayment": true
+    },
+    {
+      "id": 3010,
+      "documentNumber": 10,
+      "title": "چک اصلاح‌شده",
+      "type": "income",
+      "amount": 700000,
+      "date": "1405/09/09",
+      "category": "فروش",
+      "account": "اسناد دریافتنی",
+      "method": "check",
+      "reversedByDocNumber": 11,
+      "check": {
+        "number": "1000",
+        "dueDate": "1405/09/12",
+        "status": "bounced"
+      }
+    },
+    {
+      "id": 3011,
+      "documentNumber": 11,
+      "title": "اصلاحیه",
+      "type": "expense",
+      "amount": 700000,
+      "date": "1405/09/12",
+      "isReversal": true,
+      "reversalOfDocNumber": 10
+    },
+    {
+      "id": 3012,
+      "documentNumber": 12,
+      "title": "چک خوابیده",
+      "type": "income",
+      "amount": 1100000,
+      "date": "1405/09/10",
+      "category": "فروش",
+      "account": "اسناد دریافتنی",
+      "method": "check",
+      "check": {
+        "number": "1200",
+        "dueDate": "1405/09/30",
+        "bank": "بانک سپه",
+        "status": "in_bank"
+      }
+    },
+    {
+      "id": 3013,
+      "documentNumber": 13,
+      "title": "هدیه",
+      "type": "income",
+      "amount": 25,
+      "date": "1405/09/10",
+      "category": "هدیه",
+      "account": "صندوق",
+      "refundAmount": 14
+    },
+    {
+      "id": 3014,
+      "documentNumber": 14,
+      "title": "چک با سند کلید پهن",
+      "type": "expense",
+      "amount": 300000,
+      "date": "1405/09/10",
+      "category": "خرید",
+      "account": "اسناد پرداختنی",
+      "method": "check",
+      "check": {
+        "number": "1400",
+        "dueDate": "1405/09/12",
+        "linkedBank": "بانک ملی",
+        "status": "issued"
+      }
+    },
+    {
+      "id": 3015,
+      "documentNumber": 15,
+      "title": "چک دریافتی بی‌بانک",
+      "type": "income",
+      "amount": 400000,
+      "date": "1405/09/10",
+      "category": "فروش",
+      "account": "اسناد دریافتنی",
+      "method": "check",
+      "check": {
+        "number": "1500",
+        "dueDate": "1405/09/12",
+        "status": "received"
+      }
+    }
+  ],
+  "status": [
+    {
+      "id": 3001,
+      "status": "cleared",
+      "chosen": "بانک ملت",
+      "settlement": "1405/09/18",
+      "note": "income received → cleared via picker",
+      "settlementDate": "1405/09/18",
+      "toast": "چک شماره 100 وصول شد ✓",
+      "changed": true,
+      "after": {
+        "id": 3001,
+        "documentNumber": 1,
+        "title": "چک فروش",
+        "type": "income",
+        "amount": 12000000,
+        "date": "1405/09/01",
+        "category": "فروش",
+        "account": "بانک ملت",
+        "method": "check",
+        "check": {
+          "number": "100",
+          "sayadiId": "1234567890123456",
+          "dueDate": "1405/09/15",
+          "bank": "بانک ملت",
+          "status": "cleared",
+          "settlementDate": "1405/09/18",
+          "linkedBank": "بانک ملت"
+        }
+      }
+    },
+    {
+      "id": 3002,
+      "status": "cleared",
+      "chosen": "بانک صادرات",
+      "settlement": "",
+      "note": "expense issued → passed (dialog), default date",
+      "settlementDate": "1405/09/25",
+      "toast": "چک شماره 200 پاس شد ✓",
+      "changed": true,
+      "after": {
+        "id": 3002,
+        "documentNumber": 2,
+        "title": "چک اجاره",
+        "type": "expense",
+        "amount": 8000000,
+        "date": "1405/09/02",
+        "category": "اجاره",
+        "account": "بانک صادرات",
+        "method": "check",
+        "check": {
+          "number": "200",
+          "dueDate": "1405/09/25",
+          "bank": "بانک صادرات",
+          "linkedBank": "بانک صادرات",
+          "status": "cleared",
+          "settlementDate": "1405/09/25"
+        }
+      }
+    },
+    {
+      "id": 3002,
+      "status": "cleared",
+      "chosen": "بانک صادرات",
+      "settlement": "1405/09/01",
+      "note": "settlement before due date is clamped",
+      "settlementDate": "1405/09/25",
+      "toast": "چک شماره 200 پاس شد ✓",
+      "changed": true,
+      "after": {
+        "id": 3002,
+        "documentNumber": 2,
+        "title": "چک اجاره",
+        "type": "expense",
+        "amount": 8000000,
+        "date": "1405/09/02",
+        "category": "اجاره",
+        "account": "بانک صادرات",
+        "method": "check",
+        "check": {
+          "number": "200",
+          "dueDate": "1405/09/25",
+          "bank": "بانک صادرات",
+          "linkedBank": "بانک صادرات",
+          "status": "cleared",
+          "settlementDate": "1405/09/25"
+        }
+      }
+    },
+    {
+      "id": 3003,
+      "status": "cleared",
+      "chosen": "اسناد پرداختنی",
+      "settlement": "1405/09/20",
+      "note": "B80: pass dialog sends the system account",
+      "settlementDate": "1405/09/20",
+      "toast": "چک شماره 300 پاس شد ✓",
+      "changed": true,
+      "after": {
+        "id": 3003,
+        "documentNumber": 3,
+        "title": "چک بی‌بانک",
+        "type": "expense",
+        "amount": 500000,
+        "date": "1405/09/03",
+        "category": "خرید",
+        "account": "اسناد پرداختنی",
+        "method": "check",
+        "check": {
+          "number": "300",
+          "dueDate": "1405/09/10",
+          "status": "cleared",
+          "settlementDate": "1405/09/20",
+          "linkedBank": "اسناد پرداختنی"
+        }
+      }
+    },
+    {
+      "id": 3015,
+      "status": "cleared",
+      "chosen": null,
+      "settlement": "",
+      "note": "guard: no bank",
+      "settlementDate": "1405/09/20",
+      "toast": "برای پاس شدن چک، ابتدا حساب بانکی آن را مشخص کنید.",
+      "changed": false,
+      "after": {
+        "id": 3015,
+        "documentNumber": 15,
+        "title": "چک دریافتی بی‌بانک",
+        "type": "income",
+        "amount": 400000,
+        "date": "1405/09/10",
+        "category": "فروش",
+        "account": "اسناد دریافتنی",
+        "method": "check",
+        "check": {
+          "number": "1500",
+          "dueDate": "1405/09/12",
+          "status": "received"
+        }
+      }
+    },
+    {
+      "id": 3004,
+      "status": "in_bank",
+      "note": "cleared → in bank (settlement removed)",
+      "chosen": null,
+      "settlementDate": null,
+      "toast": "وضعیت چک شماره 400 به خوابیده در بانک تغییر یافت.",
+      "changed": true,
+      "after": {
+        "id": 3004,
+        "documentNumber": 4,
+        "title": "چک وصول‌شده",
+        "type": "income",
+        "amount": 3000000,
+        "date": "1405/08/20",
+        "category": "فروش",
+        "account": "اسناد دریافتنی",
+        "method": "check",
+        "check": {
+          "number": "400",
+          "dueDate": "1405/08/25",
+          "bank": "بانک تجارت",
+          "linkedBank": "بانک ملت",
+          "status": "in_bank"
+        }
+      }
+    },
+    {
+      "id": 3004,
+      "status": "in_progress",
+      "note": "cleared → in progress",
+      "chosen": null,
+      "settlementDate": null,
+      "toast": "وضعیت چک شماره 400 به در جریان تغییر یافت.",
+      "changed": true,
+      "after": {
+        "id": 3004,
+        "documentNumber": 4,
+        "title": "چک وصول‌شده",
+        "type": "income",
+        "amount": 3000000,
+        "date": "1405/08/20",
+        "category": "فروش",
+        "account": "اسناد دریافتنی",
+        "method": "check",
+        "check": {
+          "number": "400",
+          "dueDate": "1405/08/25",
+          "bank": "بانک تجارت",
+          "linkedBank": "بانک ملت",
+          "status": "in_progress"
+        }
+      }
+    },
+    {
+      "id": 3004,
+      "status": "cleared",
+      "chosen": "بانک ملت",
+      "settlement": "",
+      "note": "same status: no change",
+      "settlementDate": "1405/09/20",
+      "toast": null,
+      "changed": true,
+      "after": {
+        "id": 3004,
+        "documentNumber": 4,
+        "title": "چک وصول‌شده",
+        "type": "income",
+        "amount": 3000000,
+        "date": "1405/08/20",
+        "category": "فروش",
+        "account": "بانک ملت",
+        "method": "check",
+        "check": {
+          "number": "400",
+          "dueDate": "1405/08/25",
+          "bank": "بانک تجارت",
+          "linkedBank": "بانک ملت",
+          "status": "cleared",
+          "settlementDate": "1405/09/20"
+        }
+      }
+    },
+    {
+      "id": 3005,
+      "status": "in_progress",
+      "note": "bounced → in progress",
+      "chosen": null,
+      "settlementDate": null,
+      "toast": "وضعیت چک شماره 500 به در جریان تغییر یافت.",
+      "changed": true,
+      "after": {
+        "id": 3005,
+        "documentNumber": 5,
+        "title": "چک برگشتی",
+        "type": "expense",
+        "amount": 6000000,
+        "date": "1405/09/05",
+        "category": "خرید",
+        "account": "اسناد پرداختنی",
+        "method": "check",
+        "project": "خانه",
+        "check": {
+          "number": "500",
+          "dueDate": "1405/09/12",
+          "linkedBank": "بانک ملی",
+          "status": "in_progress"
+        }
+      }
+    },
+    {
+      "id": 3001,
+      "status": "bounced",
+      "note": "pending income → bounced (cheques page button)",
+      "chosen": null,
+      "settlementDate": null,
+      "toast": "وضعیت چک شماره 100 به برگشت‌خورده تغییر یافت.",
+      "changed": true,
+      "after": {
+        "id": 3001,
+        "documentNumber": 1,
+        "title": "چک فروش",
+        "type": "income",
+        "amount": 12000000,
+        "date": "1405/09/01",
+        "category": "فروش",
+        "account": "اسناد دریافتنی",
+        "method": "check",
+        "check": {
+          "number": "100",
+          "sayadiId": "1234567890123456",
+          "dueDate": "1405/09/15",
+          "bank": "بانک ملت",
+          "status": "bounced"
+        }
+      }
+    },
+    {
+      "id": 3002,
+      "status": "bounced",
+      "note": "pending expense → bounced",
+      "chosen": null,
+      "settlementDate": null,
+      "toast": "وضعیت چک شماره 200 به برگشت‌خورده تغییر یافت.",
+      "changed": true,
+      "after": {
+        "id": 3002,
+        "documentNumber": 2,
+        "title": "چک اجاره",
+        "type": "expense",
+        "amount": 8000000,
+        "date": "1405/09/02",
+        "category": "اجاره",
+        "account": "اسناد پرداختنی",
+        "method": "check",
+        "check": {
+          "number": "200",
+          "dueDate": "1405/09/25",
+          "bank": "بانک صادرات",
+          "linkedBank": "بانک صادرات",
+          "status": "bounced"
+        }
+      }
+    },
+    {
+      "id": 3012,
+      "status": "refunded",
+      "note": "B82: income in bank → refunded",
+      "chosen": null,
+      "settlementDate": null,
+      "toast": "وضعیت چک شماره 1200 به مسترد شده تغییر یافت.",
+      "changed": true,
+      "after": {
+        "id": 3012,
+        "documentNumber": 12,
+        "title": "چک خوابیده",
+        "type": "income",
+        "amount": 1100000,
+        "date": "1405/09/10",
+        "category": "فروش",
+        "account": "اسناد دریافتنی",
+        "method": "check",
+        "check": {
+          "number": "1200",
+          "dueDate": "1405/09/30",
+          "bank": "بانک سپه",
+          "status": "refunded"
+        }
+      }
+    },
+    {
+      "id": 3012,
+      "status": "in_progress",
+      "note": "in bank → in progress",
+      "chosen": null,
+      "settlementDate": null,
+      "toast": "وضعیت چک شماره 1200 به در جریان تغییر یافت.",
+      "changed": true,
+      "after": {
+        "id": 3012,
+        "documentNumber": 12,
+        "title": "چک خوابیده",
+        "type": "income",
+        "amount": 1100000,
+        "date": "1405/09/10",
+        "category": "فروش",
+        "account": "اسناد دریافتنی",
+        "method": "check",
+        "check": {
+          "number": "1200",
+          "dueDate": "1405/09/30",
+          "bank": "بانک سپه",
+          "status": "in_progress"
+        }
+      }
+    }
+  ],
+  "resolve": [
+    {
+      "id": 3005,
+      "action": "cancelDebt",
+      "date": "۱۴۰۵/۰۹/۲۰",
+      "amount": 0,
+      "description": "",
+      "note": "cancel debt (today, Persian digits like 144)",
+      "ok": true,
+      "after": [
+        {
+          "id": 3001,
+          "documentNumber": 1,
+          "title": "چک فروش",
+          "type": "income",
+          "amount": 12000000,
+          "date": "1405/09/01",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "check": {
+            "number": "100",
+            "sayadiId": "1234567890123456",
+            "dueDate": "1405/09/15",
+            "bank": "بانک ملت",
+            "status": "received"
+          }
+        },
+        {
+          "id": 3002,
+          "documentNumber": 2,
+          "title": "چک اجاره",
+          "type": "expense",
+          "amount": 8000000,
+          "date": "1405/09/02",
+          "category": "اجاره",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "200",
+            "dueDate": "1405/09/25",
+            "bank": "بانک صادرات",
+            "linkedBank": "بانک صادرات",
+            "status": "issued"
+          }
+        },
+        {
+          "id": 3003,
+          "documentNumber": 3,
+          "title": "چک بی‌بانک",
+          "type": "expense",
+          "amount": 500000,
+          "date": "1405/09/03",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "300",
+            "dueDate": "1405/09/10",
+            "status": "issued"
+          }
+        },
+        {
+          "id": 3004,
+          "documentNumber": 4,
+          "title": "چک وصول‌شده",
+          "type": "income",
+          "amount": 3000000,
+          "date": "1405/08/20",
+          "category": "فروش",
+          "account": "بانک ملت",
+          "method": "check",
+          "check": {
+            "number": "400",
+            "dueDate": "1405/08/25",
+            "bank": "بانک تجارت",
+            "linkedBank": "بانک ملت",
+            "status": "cleared",
+            "settlementDate": "1405/08/26"
+          }
+        },
+        {
+          "id": 3005,
+          "documentNumber": 5,
+          "title": "چک برگشتی",
+          "type": "expense",
+          "amount": 6000000,
+          "date": "1405/09/05",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "project": "خانه",
+          "check": {
+            "number": "500",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "bounced",
+            "debtCanceled": true,
+            "debtCanceledDate": "۱۴۰۵/۰۹/۲۰",
+            "debtCanceledDescription": ""
+          }
+        },
+        {
+          "id": 3006,
+          "documentNumber": 6,
+          "title": "چک لغو معامله",
+          "type": "expense",
+          "amount": 2000000,
+          "date": "1405/09/06",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "600",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "bounced",
+            "debtCanceled": true,
+            "debtCanceledDate": "۱۴۰۵/۰۹/۱۴",
+            "debtCanceledDescription": "توافق"
+          }
+        },
+        {
+          "id": 3007,
+          "documentNumber": 7,
+          "title": "چک حساب جایگزین",
+          "type": "expense",
+          "amount": 900000,
+          "date": "1405/09/07",
+          "category": "خرید",
+          "account": "صندوق",
+          "method": "check",
+          "check": {
+            "number": "700",
+            "dueDate": "1405/09/12",
+            "linkedBank": "صندوق",
+            "status": "cleared",
+            "resolutionAccount": "صندوق",
+            "resolutionOriginalAccount": "اسناد پرداختنی",
+            "resolutionOriginalStatus": "bounced",
+            "returnedWithCorrection": true
+          }
+        },
+        {
+          "id": 3008,
+          "documentNumber": 8,
+          "title": "چک با پرداخت",
+          "type": "expense",
+          "amount": 4000000,
+          "date": "1405/09/08",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "800",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "bounced"
+          }
+        },
+        {
+          "id": 3009,
+          "documentNumber": 9,
+          "title": "هزینه جایگزین سند #8: چک با پرداخت",
+          "type": "expense",
+          "amount": 1500000,
+          "date": "1405/09/13",
+          "time": "۱۰:۰۰:۰۰",
+          "feeAmount": 0,
+          "category": "خرید",
+          "account": "صندوق",
+          "method": "normal",
+          "description": "پرداخت از حساب «صندوق» بابت چک برگشتی #8 · چک با پرداخت",
+          "hasManualDescription": false,
+          "relatedCheckDocNumber": 8,
+          "relatedCheckId": 3008,
+          "isCheckReplacementPayment": true
+        },
+        {
+          "id": 3010,
+          "documentNumber": 10,
+          "title": "چک اصلاح‌شده",
+          "type": "income",
+          "amount": 700000,
+          "date": "1405/09/09",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "reversedByDocNumber": 11,
+          "check": {
+            "number": "1000",
+            "dueDate": "1405/09/12",
+            "status": "bounced"
+          }
+        },
+        {
+          "id": 3011,
+          "documentNumber": 11,
+          "title": "اصلاحیه",
+          "type": "expense",
+          "amount": 700000,
+          "date": "1405/09/12",
+          "isReversal": true,
+          "reversalOfDocNumber": 10
+        },
+        {
+          "id": 3012,
+          "documentNumber": 12,
+          "title": "چک خوابیده",
+          "type": "income",
+          "amount": 1100000,
+          "date": "1405/09/10",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "check": {
+            "number": "1200",
+            "dueDate": "1405/09/30",
+            "bank": "بانک سپه",
+            "status": "in_bank"
+          }
+        },
+        {
+          "id": 3013,
+          "documentNumber": 13,
+          "title": "هدیه",
+          "type": "income",
+          "amount": 25,
+          "date": "1405/09/10",
+          "category": "هدیه",
+          "account": "صندوق",
+          "refundAmount": 14
+        },
+        {
+          "id": 3014,
+          "documentNumber": 14,
+          "title": "چک با سند کلید پهن",
+          "type": "expense",
+          "amount": 300000,
+          "date": "1405/09/10",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "1400",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "issued"
+          }
+        },
+        {
+          "id": 3015,
+          "documentNumber": 15,
+          "title": "چک دریافتی بی‌بانک",
+          "type": "income",
+          "amount": 400000,
+          "date": "1405/09/10",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "check": {
+            "number": "1500",
+            "dueDate": "1405/09/12",
+            "status": "received"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3008,
+      "action": "cancelDebt",
+      "date": "۱۴۰۵/۰۹/۲۰",
+      "amount": 0,
+      "description": "",
+      "note": "cancel remaining debt after a partial payment",
+      "ok": true,
+      "after": [
+        {
+          "id": 3001,
+          "documentNumber": 1,
+          "title": "چک فروش",
+          "type": "income",
+          "amount": 12000000,
+          "date": "1405/09/01",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "check": {
+            "number": "100",
+            "sayadiId": "1234567890123456",
+            "dueDate": "1405/09/15",
+            "bank": "بانک ملت",
+            "status": "received"
+          }
+        },
+        {
+          "id": 3002,
+          "documentNumber": 2,
+          "title": "چک اجاره",
+          "type": "expense",
+          "amount": 8000000,
+          "date": "1405/09/02",
+          "category": "اجاره",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "200",
+            "dueDate": "1405/09/25",
+            "bank": "بانک صادرات",
+            "linkedBank": "بانک صادرات",
+            "status": "issued"
+          }
+        },
+        {
+          "id": 3003,
+          "documentNumber": 3,
+          "title": "چک بی‌بانک",
+          "type": "expense",
+          "amount": 500000,
+          "date": "1405/09/03",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "300",
+            "dueDate": "1405/09/10",
+            "status": "issued"
+          }
+        },
+        {
+          "id": 3004,
+          "documentNumber": 4,
+          "title": "چک وصول‌شده",
+          "type": "income",
+          "amount": 3000000,
+          "date": "1405/08/20",
+          "category": "فروش",
+          "account": "بانک ملت",
+          "method": "check",
+          "check": {
+            "number": "400",
+            "dueDate": "1405/08/25",
+            "bank": "بانک تجارت",
+            "linkedBank": "بانک ملت",
+            "status": "cleared",
+            "settlementDate": "1405/08/26"
+          }
+        },
+        {
+          "id": 3005,
+          "documentNumber": 5,
+          "title": "چک برگشتی",
+          "type": "expense",
+          "amount": 6000000,
+          "date": "1405/09/05",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "project": "خانه",
+          "check": {
+            "number": "500",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "bounced"
+          }
+        },
+        {
+          "id": 3006,
+          "documentNumber": 6,
+          "title": "چک لغو معامله",
+          "type": "expense",
+          "amount": 2000000,
+          "date": "1405/09/06",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "600",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "bounced",
+            "debtCanceled": true,
+            "debtCanceledDate": "۱۴۰۵/۰۹/۱۴",
+            "debtCanceledDescription": "توافق"
+          }
+        },
+        {
+          "id": 3007,
+          "documentNumber": 7,
+          "title": "چک حساب جایگزین",
+          "type": "expense",
+          "amount": 900000,
+          "date": "1405/09/07",
+          "category": "خرید",
+          "account": "صندوق",
+          "method": "check",
+          "check": {
+            "number": "700",
+            "dueDate": "1405/09/12",
+            "linkedBank": "صندوق",
+            "status": "cleared",
+            "resolutionAccount": "صندوق",
+            "resolutionOriginalAccount": "اسناد پرداختنی",
+            "resolutionOriginalStatus": "bounced",
+            "returnedWithCorrection": true
+          }
+        },
+        {
+          "id": 3008,
+          "documentNumber": 8,
+          "title": "چک با پرداخت",
+          "type": "expense",
+          "amount": 4000000,
+          "date": "1405/09/08",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "800",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "bounced",
+            "debtCanceled": true,
+            "debtCanceledDate": "۱۴۰۵/۰۹/۲۰",
+            "debtCanceledDescription": ""
+          }
+        },
+        {
+          "id": 3009,
+          "documentNumber": 9,
+          "title": "هزینه جایگزین سند #8: چک با پرداخت",
+          "type": "expense",
+          "amount": 1500000,
+          "date": "1405/09/13",
+          "time": "۱۰:۰۰:۰۰",
+          "feeAmount": 0,
+          "category": "خرید",
+          "account": "صندوق",
+          "method": "normal",
+          "description": "پرداخت از حساب «صندوق» بابت چک برگشتی #8 · چک با پرداخت",
+          "hasManualDescription": false,
+          "relatedCheckDocNumber": 8,
+          "relatedCheckId": 3008,
+          "isCheckReplacementPayment": true
+        },
+        {
+          "id": 3010,
+          "documentNumber": 10,
+          "title": "چک اصلاح‌شده",
+          "type": "income",
+          "amount": 700000,
+          "date": "1405/09/09",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "reversedByDocNumber": 11,
+          "check": {
+            "number": "1000",
+            "dueDate": "1405/09/12",
+            "status": "bounced"
+          }
+        },
+        {
+          "id": 3011,
+          "documentNumber": 11,
+          "title": "اصلاحیه",
+          "type": "expense",
+          "amount": 700000,
+          "date": "1405/09/12",
+          "isReversal": true,
+          "reversalOfDocNumber": 10
+        },
+        {
+          "id": 3012,
+          "documentNumber": 12,
+          "title": "چک خوابیده",
+          "type": "income",
+          "amount": 1100000,
+          "date": "1405/09/10",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "check": {
+            "number": "1200",
+            "dueDate": "1405/09/30",
+            "bank": "بانک سپه",
+            "status": "in_bank"
+          }
+        },
+        {
+          "id": 3013,
+          "documentNumber": 13,
+          "title": "هدیه",
+          "type": "income",
+          "amount": 25,
+          "date": "1405/09/10",
+          "category": "هدیه",
+          "account": "صندوق",
+          "refundAmount": 14
+        },
+        {
+          "id": 3014,
+          "documentNumber": 14,
+          "title": "چک با سند کلید پهن",
+          "type": "expense",
+          "amount": 300000,
+          "date": "1405/09/10",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "1400",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "issued"
+          }
+        },
+        {
+          "id": 3015,
+          "documentNumber": 15,
+          "title": "چک دریافتی بی‌بانک",
+          "type": "income",
+          "amount": 400000,
+          "date": "1405/09/10",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "check": {
+            "number": "1500",
+            "dueDate": "1405/09/12",
+            "status": "received"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3006,
+      "action": "cancelDebt",
+      "date": "۱۴۰۵/۰۹/۲۰",
+      "amount": 0,
+      "description": "",
+      "note": "already canceled",
+      "ok": false,
+      "after": null
+    },
+    {
+      "id": 3010,
+      "action": "cancelDebt",
+      "date": "۱۴۰۵/۰۹/۲۰",
+      "amount": 0,
+      "description": "",
+      "note": "income + reversedBy",
+      "ok": false,
+      "after": null
+    },
+    {
+      "id": 3001,
+      "action": "cancelDebt",
+      "date": "۱۴۰۵/۰۹/۲۰",
+      "amount": 0,
+      "description": "",
+      "note": "income cheque",
+      "ok": false,
+      "after": null
+    },
+    {
+      "id": 3005,
+      "action": "account",
+      "account": "بانک ملت",
+      "date": "۱۴۰۵/۰۹/۱۸",
+      "amount": "۲٬۰۰۰٬۰۰۰",
+      "notes": "  قسط اول ",
+      "note": "partial replacement payment",
+      "ok": true,
+      "after": [
+        {
+          "id": 3001,
+          "documentNumber": 1,
+          "title": "چک فروش",
+          "type": "income",
+          "amount": 12000000,
+          "date": "1405/09/01",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "check": {
+            "number": "100",
+            "sayadiId": "1234567890123456",
+            "dueDate": "1405/09/15",
+            "bank": "بانک ملت",
+            "status": "received"
+          }
+        },
+        {
+          "id": 3002,
+          "documentNumber": 2,
+          "title": "چک اجاره",
+          "type": "expense",
+          "amount": 8000000,
+          "date": "1405/09/02",
+          "category": "اجاره",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "200",
+            "dueDate": "1405/09/25",
+            "bank": "بانک صادرات",
+            "linkedBank": "بانک صادرات",
+            "status": "issued"
+          }
+        },
+        {
+          "id": 3003,
+          "documentNumber": 3,
+          "title": "چک بی‌بانک",
+          "type": "expense",
+          "amount": 500000,
+          "date": "1405/09/03",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "300",
+            "dueDate": "1405/09/10",
+            "status": "issued"
+          }
+        },
+        {
+          "id": 3004,
+          "documentNumber": 4,
+          "title": "چک وصول‌شده",
+          "type": "income",
+          "amount": 3000000,
+          "date": "1405/08/20",
+          "category": "فروش",
+          "account": "بانک ملت",
+          "method": "check",
+          "check": {
+            "number": "400",
+            "dueDate": "1405/08/25",
+            "bank": "بانک تجارت",
+            "linkedBank": "بانک ملت",
+            "status": "cleared",
+            "settlementDate": "1405/08/26"
+          }
+        },
+        {
+          "id": 3005,
+          "documentNumber": 5,
+          "title": "چک برگشتی",
+          "type": "expense",
+          "amount": 6000000,
+          "date": "1405/09/05",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "project": "خانه",
+          "check": {
+            "number": "500",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "bounced"
+          }
+        },
+        {
+          "id": 3006,
+          "documentNumber": 6,
+          "title": "چک لغو معامله",
+          "type": "expense",
+          "amount": 2000000,
+          "date": "1405/09/06",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "600",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "bounced",
+            "debtCanceled": true,
+            "debtCanceledDate": "۱۴۰۵/۰۹/۱۴",
+            "debtCanceledDescription": "توافق"
+          }
+        },
+        {
+          "id": 3007,
+          "documentNumber": 7,
+          "title": "چک حساب جایگزین",
+          "type": "expense",
+          "amount": 900000,
+          "date": "1405/09/07",
+          "category": "خرید",
+          "account": "صندوق",
+          "method": "check",
+          "check": {
+            "number": "700",
+            "dueDate": "1405/09/12",
+            "linkedBank": "صندوق",
+            "status": "cleared",
+            "resolutionAccount": "صندوق",
+            "resolutionOriginalAccount": "اسناد پرداختنی",
+            "resolutionOriginalStatus": "bounced",
+            "returnedWithCorrection": true
+          }
+        },
+        {
+          "id": 3008,
+          "documentNumber": 8,
+          "title": "چک با پرداخت",
+          "type": "expense",
+          "amount": 4000000,
+          "date": "1405/09/08",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "800",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "bounced"
+          }
+        },
+        {
+          "id": 3009,
+          "documentNumber": 9,
+          "title": "هزینه جایگزین سند #8: چک با پرداخت",
+          "type": "expense",
+          "amount": 1500000,
+          "date": "1405/09/13",
+          "time": "۱۰:۰۰:۰۰",
+          "feeAmount": 0,
+          "category": "خرید",
+          "account": "صندوق",
+          "method": "normal",
+          "description": "پرداخت از حساب «صندوق» بابت چک برگشتی #8 · چک با پرداخت",
+          "hasManualDescription": false,
+          "relatedCheckDocNumber": 8,
+          "relatedCheckId": 3008,
+          "isCheckReplacementPayment": true
+        },
+        {
+          "id": 3010,
+          "documentNumber": 10,
+          "title": "چک اصلاح‌شده",
+          "type": "income",
+          "amount": 700000,
+          "date": "1405/09/09",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "reversedByDocNumber": 11,
+          "check": {
+            "number": "1000",
+            "dueDate": "1405/09/12",
+            "status": "bounced"
+          }
+        },
+        {
+          "id": 3011,
+          "documentNumber": 11,
+          "title": "اصلاحیه",
+          "type": "expense",
+          "amount": 700000,
+          "date": "1405/09/12",
+          "isReversal": true,
+          "reversalOfDocNumber": 10
+        },
+        {
+          "id": 3012,
+          "documentNumber": 12,
+          "title": "چک خوابیده",
+          "type": "income",
+          "amount": 1100000,
+          "date": "1405/09/10",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "check": {
+            "number": "1200",
+            "dueDate": "1405/09/30",
+            "bank": "بانک سپه",
+            "status": "in_bank"
+          }
+        },
+        {
+          "id": 3013,
+          "documentNumber": 13,
+          "title": "هدیه",
+          "type": "income",
+          "amount": 25,
+          "date": "1405/09/10",
+          "category": "هدیه",
+          "account": "صندوق",
+          "refundAmount": 14
+        },
+        {
+          "id": 3014,
+          "documentNumber": 14,
+          "title": "چک با سند کلید پهن",
+          "type": "expense",
+          "amount": 300000,
+          "date": "1405/09/10",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "1400",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "issued"
+          }
+        },
+        {
+          "id": 3015,
+          "documentNumber": 15,
+          "title": "چک دریافتی بی‌بانک",
+          "type": "income",
+          "amount": 400000,
+          "date": "1405/09/10",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "check": {
+            "number": "1500",
+            "dueDate": "1405/09/12",
+            "status": "received"
+          }
+        },
+        {
+          "id": 1796977805000,
+          "documentNumber": 16,
+          "date": "1405/09/18",
+          "time": "۱۲:۰۰:۰۵",
+          "type": "expense",
+          "amount": 2000000,
+          "feeAmount": 0,
+          "category": "خرید",
+          "account": "بانک ملت",
+          "method": "normal",
+          "title": "هزینه جایگزین سند #5: چک برگشتی",
+          "description": "پرداخت از حساب «بانک ملت» بابت چک برگشتی #5 · چک برگشتی",
+          "notes": "قسط اول",
+          "hasManualDescription": true,
+          "project": "خانه",
+          "relatedCheckDocNumber": 5,
+          "relatedCheckId": 3005,
+          "isCheckReplacementPayment": true
+        }
+      ]
+    },
+    {
+      "id": 3008,
+      "action": "account",
+      "account": "صندوق",
+      "date": "1405/09/20",
+      "amount": "2500000",
+      "notes": "",
+      "note": "pays the rest",
+      "ok": true,
+      "after": [
+        {
+          "id": 3001,
+          "documentNumber": 1,
+          "title": "چک فروش",
+          "type": "income",
+          "amount": 12000000,
+          "date": "1405/09/01",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "check": {
+            "number": "100",
+            "sayadiId": "1234567890123456",
+            "dueDate": "1405/09/15",
+            "bank": "بانک ملت",
+            "status": "received"
+          }
+        },
+        {
+          "id": 3002,
+          "documentNumber": 2,
+          "title": "چک اجاره",
+          "type": "expense",
+          "amount": 8000000,
+          "date": "1405/09/02",
+          "category": "اجاره",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "200",
+            "dueDate": "1405/09/25",
+            "bank": "بانک صادرات",
+            "linkedBank": "بانک صادرات",
+            "status": "issued"
+          }
+        },
+        {
+          "id": 3003,
+          "documentNumber": 3,
+          "title": "چک بی‌بانک",
+          "type": "expense",
+          "amount": 500000,
+          "date": "1405/09/03",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "300",
+            "dueDate": "1405/09/10",
+            "status": "issued"
+          }
+        },
+        {
+          "id": 3004,
+          "documentNumber": 4,
+          "title": "چک وصول‌شده",
+          "type": "income",
+          "amount": 3000000,
+          "date": "1405/08/20",
+          "category": "فروش",
+          "account": "بانک ملت",
+          "method": "check",
+          "check": {
+            "number": "400",
+            "dueDate": "1405/08/25",
+            "bank": "بانک تجارت",
+            "linkedBank": "بانک ملت",
+            "status": "cleared",
+            "settlementDate": "1405/08/26"
+          }
+        },
+        {
+          "id": 3005,
+          "documentNumber": 5,
+          "title": "چک برگشتی",
+          "type": "expense",
+          "amount": 6000000,
+          "date": "1405/09/05",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "project": "خانه",
+          "check": {
+            "number": "500",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "bounced"
+          }
+        },
+        {
+          "id": 3006,
+          "documentNumber": 6,
+          "title": "چک لغو معامله",
+          "type": "expense",
+          "amount": 2000000,
+          "date": "1405/09/06",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "600",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "bounced",
+            "debtCanceled": true,
+            "debtCanceledDate": "۱۴۰۵/۰۹/۱۴",
+            "debtCanceledDescription": "توافق"
+          }
+        },
+        {
+          "id": 3007,
+          "documentNumber": 7,
+          "title": "چک حساب جایگزین",
+          "type": "expense",
+          "amount": 900000,
+          "date": "1405/09/07",
+          "category": "خرید",
+          "account": "صندوق",
+          "method": "check",
+          "check": {
+            "number": "700",
+            "dueDate": "1405/09/12",
+            "linkedBank": "صندوق",
+            "status": "cleared",
+            "resolutionAccount": "صندوق",
+            "resolutionOriginalAccount": "اسناد پرداختنی",
+            "resolutionOriginalStatus": "bounced",
+            "returnedWithCorrection": true
+          }
+        },
+        {
+          "id": 3008,
+          "documentNumber": 8,
+          "title": "چک با پرداخت",
+          "type": "expense",
+          "amount": 4000000,
+          "date": "1405/09/08",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "800",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "bounced"
+          }
+        },
+        {
+          "id": 3009,
+          "documentNumber": 9,
+          "title": "هزینه جایگزین سند #8: چک با پرداخت",
+          "type": "expense",
+          "amount": 1500000,
+          "date": "1405/09/13",
+          "time": "۱۰:۰۰:۰۰",
+          "feeAmount": 0,
+          "category": "خرید",
+          "account": "صندوق",
+          "method": "normal",
+          "description": "پرداخت از حساب «صندوق» بابت چک برگشتی #8 · چک با پرداخت",
+          "hasManualDescription": false,
+          "relatedCheckDocNumber": 8,
+          "relatedCheckId": 3008,
+          "isCheckReplacementPayment": true
+        },
+        {
+          "id": 3010,
+          "documentNumber": 10,
+          "title": "چک اصلاح‌شده",
+          "type": "income",
+          "amount": 700000,
+          "date": "1405/09/09",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "reversedByDocNumber": 11,
+          "check": {
+            "number": "1000",
+            "dueDate": "1405/09/12",
+            "status": "bounced"
+          }
+        },
+        {
+          "id": 3011,
+          "documentNumber": 11,
+          "title": "اصلاحیه",
+          "type": "expense",
+          "amount": 700000,
+          "date": "1405/09/12",
+          "isReversal": true,
+          "reversalOfDocNumber": 10
+        },
+        {
+          "id": 3012,
+          "documentNumber": 12,
+          "title": "چک خوابیده",
+          "type": "income",
+          "amount": 1100000,
+          "date": "1405/09/10",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "check": {
+            "number": "1200",
+            "dueDate": "1405/09/30",
+            "bank": "بانک سپه",
+            "status": "in_bank"
+          }
+        },
+        {
+          "id": 3013,
+          "documentNumber": 13,
+          "title": "هدیه",
+          "type": "income",
+          "amount": 25,
+          "date": "1405/09/10",
+          "category": "هدیه",
+          "account": "صندوق",
+          "refundAmount": 14
+        },
+        {
+          "id": 3014,
+          "documentNumber": 14,
+          "title": "چک با سند کلید پهن",
+          "type": "expense",
+          "amount": 300000,
+          "date": "1405/09/10",
+          "category": "خرید",
+          "account": "اسناد پرداختنی",
+          "method": "check",
+          "check": {
+            "number": "1400",
+            "dueDate": "1405/09/12",
+            "linkedBank": "بانک ملی",
+            "status": "issued"
+          }
+        },
+        {
+          "id": 3015,
+          "documentNumber": 15,
+          "title": "چک دریافتی بی‌بانک",
+          "type": "income",
+          "amount": 400000,
+          "date": "1405/09/10",
+          "category": "فروش",
+          "account": "اسناد دریافتنی",
+          "method": "check",
+          "check": {
+            "number": "1500",
+            "dueDate": "1405/09/12",
+            "status": "received"
+          }
+        },
+        {
+          "id": 1796977805000,
+          "documentNumber": 16,
+          "date": "1405/09/20",
+          "time": "۱۲:۰۰:۰۵",
+          "type": "expense",
+          "amount": 2500000,
+          "feeAmount": 0,
+          "category": "خرید",
+          "account": "صندوق",
+          "method": "normal",
+          "title": "هزینه جایگزین سند #8: چک با پرداخت",
+          "description": "پرداخت از حساب «صندوق» بابت چک برگشتی #8 · چک با پرداخت",
+          "hasManualDescription": false,
+          "relatedCheckDocNumber": 8,
+          "relatedCheckId": 3008,
+          "isCheckReplacementPayment": true
+        }
+      ]
+    },
+    {
+      "id": 3008,
+      "action": "account",
+      "account": "صندوق",
+      "date": "1405/09/20",
+      "amount": "2500001",
+      "notes": "",
+      "note": "more than remaining",
+      "ok": false,
+      "after": null
+    },
+    {
+      "id": 3005,
+      "action": "account",
+      "account": "بانک ملت",
+      "date": "1405/09/04",
+      "amount": "1000",
+      "notes": "",
+      "note": "before the cheque date",
+      "ok": false,
+      "after": null
+    },
+    {
+      "id": 3005,
+      "action": "account",
+      "account": "بانک ملت",
+      "date": "1405/09/21",
+      "amount": "1000",
+      "notes": "",
+      "note": "after today",
+      "ok": false,
+      "after": null
+    },
+    {
+      "id": 3005,
+      "action": "account",
+      "account": "بانک ملت",
+      "date": "1405/13/01",
+      "amount": "1000",
+      "notes": "",
+      "note": "invalid date",
+      "ok": false,
+      "after": null
+    },
+    {
+      "id": 3005,
+      "action": "account",
+      "account": "  ",
+      "date": "1405/09/18",
+      "amount": "1000",
+      "notes": "",
+      "note": "blank account",
+      "ok": false,
+      "after": null
+    },
+    {
+      "id": 3006,
+      "action": "account",
+      "account": "بانک ملت",
+      "date": "1405/09/18",
+      "amount": "1000",
+      "notes": "",
+      "note": "debt canceled",
+      "ok": false,
+      "after": null
+    },
+    {
+      "id": 3015,
+      "action": "account",
+      "account": "بانک ملت",
+      "date": "1405/09/18",
+      "amount": "1000",
+      "notes": "",
+      "note": "income cheque",
+      "ok": false,
+      "after": null
+    },
+    {
+      "id": 3005,
+      "action": "account",
+      "account": "بانک ملت",
+      "date": "1405/09/18",
+      "amount": "0",
+      "notes": "",
+      "note": "zero amount",
+      "ok": false,
+      "after": null
+    }
+  ],
+  "lock": {
+    "locks": [
+      {
+        "id": 3001,
+        "locked": false,
+        "label": null
+      },
+      {
+        "id": 3002,
+        "locked": false,
+        "label": null
+      },
+      {
+        "id": 3003,
+        "locked": false,
+        "label": null
+      },
+      {
+        "id": 3004,
+        "locked": false,
+        "label": null
+      },
+      {
+        "id": 3005,
+        "locked": false,
+        "label": null
+      },
+      {
+        "id": 3006,
+        "locked": false,
+        "label": null
+      },
+      {
+        "id": 3007,
+        "locked": true,
+        "label": "تغییر وضعیت این چک انجام نشد. پیوست: پرداخت ثبت‌شده با حساب جایگزین «صندوق» (بدون سند جداگانه). ابتدا پیوست را لغو کنید."
+      },
+      {
+        "id": 3008,
+        "locked": true,
+        "label": "تغییر وضعیت این چک انجام نشد. پیوست: پرداخت جایگزین شماره #9 «هزینه جایگزین سند #8: چک با پرداخت». ابتدا پیوست را لغو کنید."
+      },
+      {
+        "id": 3010,
+        "locked": true,
+        "label": "تغییر وضعیت این چک انجام نشد. پیوست: سند اصلاحی شماره #11 «اصلاحیه». ابتدا پیوست را لغو کنید."
+      },
+      {
+        "id": 3012,
+        "locked": false,
+        "label": null
+      },
+      {
+        "id": 3014,
+        "locked": true,
+        "label": "تغییر وضعیت این چک انجام نشد. پیوست: سند پیوست شماره #13 «هدیه». ابتدا پیوست را لغو کنید."
+      },
+      {
+        "id": 3015,
+        "locked": false,
+        "label": null
+      }
+    ],
+    "cancelAccount": {
+      "id": 3007,
+      "documentNumber": 7,
+      "title": "چک حساب جایگزین",
+      "type": "expense",
+      "amount": 900000,
+      "date": "1405/09/07",
+      "category": "خرید",
+      "account": "اسناد پرداختنی",
+      "method": "check",
+      "check": {
+        "number": "700",
+        "dueDate": "1405/09/12",
+        "status": "bounced"
+      }
+    },
+    "resume": {
+      "id": 3006,
+      "documentNumber": 6,
+      "title": "چک لغو معامله",
+      "type": "expense",
+      "amount": 2000000,
+      "date": "1405/09/06",
+      "category": "خرید",
+      "account": "اسناد پرداختنی",
+      "method": "check",
+      "check": {
+        "number": "600",
+        "dueDate": "1405/09/12",
+        "linkedBank": "بانک ملی",
+        "status": "in_progress"
+      }
+    }
+  }
+}
