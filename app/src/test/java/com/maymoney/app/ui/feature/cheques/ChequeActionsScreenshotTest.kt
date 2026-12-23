@@ -51,7 +51,14 @@ import org.robolectric.annotation.GraphicsMode
 class ChequeActionsScreenshotTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
-    @Before fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
+    /**
+     * درایور sqlite-jdbc باید در classloader سندباکس Robolectric ثبت شود؛ وگرنه نخستین `DriverManager.getConnection` (درایوری که
+     * ServiceLoader با classloader دیگری ثبت کرده) «No suitable driver» می‌دهد.
+     */
+    @Before fun setUp() {
+        Class.forName("org.sqlite.JDBC")
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+    }
 
     @After fun tearDown() = Dispatchers.resetMain()
 
