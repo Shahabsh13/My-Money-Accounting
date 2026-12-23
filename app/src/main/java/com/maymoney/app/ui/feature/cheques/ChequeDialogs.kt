@@ -534,7 +534,8 @@ private fun PaymentForm(f: ChequePaymentUi, p: ChequeDialogPalette, actions: Che
         f.error?.let { Para(it, 11.25f, p.Error, p.strong, 15f) }
         Row(Modifier.fillMaxWidth().padding(vertical = 11.25.dp), horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
             Box(
-                Modifier.weight(1f).height(33.8.dp).alpha(if (f.canSave) 1f else 0.5f).boxed(p.SaveBg, null, 11.25f).clickable(enabled = f.canSave, onClick = actions.paymentSave),
+                // دکمهٔ غیرفعال 144 (`disabled` بی حساب/مانده) ظاهری مثل فعال دارد.
+                Modifier.weight(1f).height(33.8.dp).boxed(p.SaveBg, null, 11.25f).clickable(enabled = f.canSave, onClick = actions.paymentSave),
                 contentAlignment = Alignment.Center,
             ) { WebText("ثبت پرداخت جایگزین", 11.25f, Color.White, p.strong, lineHeight = 15f) }
             Box(Modifier.height(33.8.dp).boxed(p.CancelBg, null, 11.25f).clickable(onClick = actions.paymentBack).padding(horizontal = 11.25.dp), contentAlignment = Alignment.Center) {

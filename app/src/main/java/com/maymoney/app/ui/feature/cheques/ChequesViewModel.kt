@@ -390,7 +390,7 @@ class ChequesViewModel(
                 is EditChequesUseCase.Result.Return -> {
                     val d = r.dialog
                     paymentForm = null
-                    _state.update { it.copy(returnFlow = ChequeReturnUi(position, d.amountText, d.numberText, d.settled, d.note, ChequeWriteRules.RETURN_NOTE)) }
+                    _state.update { it.copy(returnFlow = ChequeReturnUi(position, returnAmount(position) ?: d.amountText, d.numberText, d.settled, d.note, ChequeWriteRules.RETURN_NOTE)) }
                 }
                 else -> Unit
             }
@@ -401,6 +401,12 @@ class ChequesViewModel(
         paymentForm = null
         _state.update { it.copy(returnFlow = null, picker = if (pickerPurpose == PickerPurpose.PAYMENT) null else it.picker) }
     }
+
+    /**
+     * 144 متن مبلغ را از پاراگراف «… ریال» کارت لمس‌شده می‌خواند (کارت صفحهٔ چک‌ها: «+ ۲۵،۰۰۰،۰۰۰ ریال» با قالب عدد کاربر)؛ بی کارت
+     * (کارت تراکنش) متن `toLocaleString("fa-IR")` دامنه.
+     */
+    private fun returnAmount(position: Int): String? = _state.value.cards.firstOrNull { it.card.position == position }?.amountText
 
     /** «معامله / ماندهٔ بدهی لغو شده» با تاریخ امروز. */
     fun returnCancelDebt() {
@@ -451,7 +457,8 @@ class ChequesViewModel(
             accountName = chosen?.name ?: "انتخاب حساب بانکی یا صندوق...",
             accountPicture = chosen?.picture?.takeIf { it.isNotEmpty() } ?: if (chosen?.group == "cash") "💵" else "🏦",
             amountText = if (paymentDigits.isEmpty()) "" else ChequeWriteRules.faGroup(paymentDigits.toLong()),
-            dateLabel = if (date != null && todayDate != null) AddTransactionFormatter.dateLabel(date, todayDate) else "",
+            // `Intl.DateTimeFormat("fa-IR-u-ca-persian", {day, month: "long", year})`: «۱۹ آذر ۱۴۰۵» بی روز هفته.
+            dateLabel = if (date != null) AddTransactionFormatter.dateLabel(date, JalaliDate(1, 1, 1)).substringAfter(' ') else "",
             canPrevious = date != null && (min == null || date > min),
             canNext = date != null && (todayDate == null || date < todayDate),
             notes = paymentNotes,
