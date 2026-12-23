@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.components.WebText as WebMetrics
 import com.maymoney.app.ui.feature.home.WebText
 import com.maymoney.app.ui.theme.Vazirmatn
@@ -383,7 +384,8 @@ private fun BankFields(form: AccountFormUiState, p: AccountFormPalette, actions:
             horizontalArrangement = Arrangement.spacedBy(9.375.dp),
         ) {
             LucideIcon(Lucide.CircleAlert, 16.dp, p.ErrorIcon)
-            Text(message, Modifier.weight(1f), style = fieldStyle(11.25f, 15f, p.ErrorText, FontWeight.Medium, ltr = false, mono = false))
+            // C-3 مقایسه: جعبهٔ سطر CSS (۱۵)؛ بی آن پیام ۱۷٫۶۷ بلند بود و بقیهٔ فرم ~۱٫۹dp پایین می‌رفت (مرجع account-bank-invalid).
+            Text(message, Modifier.weight(1f).webLineBox(11.25f, 15f), style = fieldStyle(11.25f, 15f, p.ErrorText, FontWeight.Medium, ltr = false, mono = false))
         }
         Spacer(Modifier.height(13.125.dp))
     }
@@ -436,7 +438,8 @@ private fun BankButton(form: AccountFormUiState, p: AccountFormPalette, onClick:
         Modifier
             .fillMaxWidth()
             .then(if (form.bankInvalid) Modifier.border(1.dp, p.Invalid, RoundedCornerShape(16.dp)) else Modifier)
-            .height(58.3.dp)
+            // C-3 مقایسه: با بانک انتخاب‌شده لوگوی ۳۶ + `p-3` ⇒ ۶۰٫۵ (مرجع account-bank-filled)؛ بی بانک جعبهٔ ۳۳٫۷۵ ⇒ ۵۸٫۳.
+            .height(if (form.bankName != null) 60.5.dp else 58.3.dp)
             .clip(shape)
             .background(p.BankButtonBg)
             .border(1.dp, if (form.bankInvalid) p.BankButtonInvalidBorder else p.BankButtonBorder, shape)
