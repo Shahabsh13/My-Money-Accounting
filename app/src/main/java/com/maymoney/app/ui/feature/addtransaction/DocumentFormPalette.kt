@@ -105,7 +105,7 @@ class DocumentFormPalette(
             Emerald = Color(0xFF007B40), EmeraldBorder = Color(0x662B8A73), EmeraldBadgeBg = Color(0x262B8A73),
             EmeraldBadgeBorder = Color(0x4D2B8A73), EmeraldSoftBorder = Color(0x332B8A73),
             Amber = Color(0xFF614C1D), AmberIcon = Color(0xFF986F14), AmberBorder = Color(0xFFD9C28C), AmberBadgeBg = Color(0xFFF5EFE0),
-            AmberBadgeBorder = Color(0xFFD9C28C), NoticeBg = Color(0xFFF5EFE0), NoticeBorder = Color(0xFFD9C28C), Dot = Color(0xFF986F14),
+            AmberBadgeBorder = Color(0xFFD9C28C), NoticeBg = Color(0xFFF5EFE0), NoticeBorder = Color(0xFFD9C28C), Dot = Color(0xCCFFB900),
             AmberSolid = Color(0xFFC08A2C), OnAmber = Color(0xFFFFFFFF),
             RoseBadgeBg = Color(0xFFF6E3E6), RoseBadgeBorder = Color(0xFFE2B4BA), Rose = Color(0xFFB42318),
             RoseButtonBg = Color(0xFFF6E3E6), RoseButtonBorder = Color(0xFFE2B4BA), RoseText = Color(0xFFC91C36),

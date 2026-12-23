@@ -493,7 +493,7 @@ internal fun AttachmentViewer(att: AttachmentUi, themeRaw: String?, onClose: () 
 @Composable
 internal fun MoreOptionsSection(more: MoreOptionsUi, themeRaw: String?, actions: DocumentFormActions, locked: Boolean) {
     val p = DocumentFormPalette.forTheme(themeRaw)
-    Column(verticalArrangement = Arrangement.spacedBy(11.25.dp)) {
+    Column {
         Row(
             modifier = Modifier.fillMaxWidth().height(41.5.dp).panel(AddTransactionColors.MoreBg, AddTransactionColors.PanelBorder, 15.dp)
                 .tap(!locked, actions.onToggleMore).padding(horizontal = 12.25.dp),
@@ -505,7 +505,8 @@ internal fun MoreOptionsSection(more: MoreOptionsUi, themeRaw: String?, actions:
             }
             LucideIcon(if (more.open) Lucide.ChevronUp else Lucide.ChevronDown, 17.dp, if (more.open) AddTransactionColors.AttachIcon else AddTransactionColors.Soft)
         }
-        if (more.open) {
+        // بخش باز با حاشیهٔ ۱۵ زیر دکمه (`space-y-4` فرم)؛ درون آن `space-y-3`.
+        if (more.open) Column(Modifier.padding(top = 15.dp), verticalArrangement = Arrangement.spacedBy(11.25.dp)) {
             Row(
                 Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, p.EmeraldSoftBorder, 15.dp).padding(12.25.dp),
                 verticalAlignment = Alignment.CenterVertically,
