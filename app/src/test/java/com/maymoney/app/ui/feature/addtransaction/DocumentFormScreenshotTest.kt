@@ -3,11 +3,15 @@ package com.maymoney.app.ui.feature.addtransaction
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
+import com.maymoney.app.ui.components.SemanticsBoundsDump
 import com.maymoney.app.ui.feature.transactions.RefundReceiptDialog
 import com.maymoney.app.ui.feature.transactions.RefundReceiptDialogUi
 import java.io.File
@@ -22,7 +26,8 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * فاز C (C-2): فرم سند مرکب با جعبهٔ «تراز حسابداری سند»، «گزینه‌ها و امکانات بیشتر» باز با پیوست، فرم «ثبت سند اصلاحی» و پنل
  * «برگشت وجه»، و پنجرهٔ «ویرایش مبلغ برگشت وجه» (132)؛ تصویرها (`doc-*.png`) در artifact `native-screenshots` برای مقایسه با مرجع
- * WebView.
+ * WebView. آزمون‌های `…LikeReference` همان داده‌های مرجع (`tools/reference-capture/screens/document-form.cjs`، seed9، سند #۱۴، امروز
+ * دوشنبه ۱۶ آذر ۱۴۰۵، سند #۷ «قبض» برای اصلاحی) را در تم تیره و روشن با `doc-*-dark/light` و `.bounds.txt` می‌کشند.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -36,6 +41,7 @@ class DocumentFormScreenshotTest {
         compose.runOnUiThread { root.draw(Canvas(bitmap)) }
         val dir = File(System.getProperty("user.dir"), "build/home-screenshots").apply { mkdirs() }
         File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, name)
     }
 
     private val date = "(امروز) سه\u200cشنبه ۱۷ آذر ۱۴۰۵"
@@ -88,7 +94,7 @@ class DocumentFormScreenshotTest {
         compose.onNodeWithText("تراز حسابداری سند").assertExists()
         compose.onNodeWithText("ناتراز").assertExists()
         compose.onNodeWithText("اختلاف: ۱۵۰,۰۰۰ ریال").assertExists()
-        save("doc-compound-dark")
+        save("doc-compound-filled-dark")
         compose.onNodeWithText("افزودن حساب پرداخت دیگر").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("خوراک").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("ثبت پرداخت").assertDoesNotExist()
@@ -121,7 +127,7 @@ class DocumentFormScreenshotTest {
         compose.onNodeWithText("ویلا").assertExists()
         compose.onNodeWithText("بدون انتساب (مشترک)").assertExists()
         compose.onNodeWithText("برای مشاهده تصویر بزرگ کلیک کنید").assertExists()
-        save("doc-more-light")
+        save("doc-more-attachment-light")
         compose.onNodeWithText("حذف").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("بدون انتساب (مشترک)").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(listOf("remove", "sheet:member"), events)
@@ -137,7 +143,7 @@ class DocumentFormScreenshotTest {
         compose.setContent { AddTransactionScreen(state = state, actions = DocumentFormActions(onChooseOption = { chosen = it })) }
         compose.waitForIdle()
         compose.onNodeWithText("انتخاب پروژه").assertExists()
-        save("doc-project-sheet-dark")
+        save("doc-project-sheet-items-dark")
         compose.onNodeWithText("دفتر").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals("دفتر", chosen)
     }
@@ -170,7 +176,7 @@ class DocumentFormScreenshotTest {
         compose.onNodeWithText("عطف به سند #۴").assertExists()
         compose.onNodeWithText("سند اصلاحی").assertExists()
         compose.onNodeWithText("ثبت نهایی سند اصلاحیه #۴ ✓").assertExists()
-        save("doc-correction-dark")
+        save("doc-correction-expense-dark")
         compose.onNodeWithText("برگشت وجه").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(listOf("refund:true"), events)
     }
@@ -188,7 +194,7 @@ class DocumentFormScreenshotTest {
         compose.onNodeWithText("مرتبط با سند پرداختی #4").assertExists()
         compose.onNodeWithText("۲۵۰٬۰۰۰ ریال").assertExists()
         compose.onNodeWithText("ثبت نهایی سند اصلاحیه #۴ ✓").assertDoesNotExist()
-        save("doc-refund-light")
+        save("doc-refund-amount-light")
         compose.onNodeWithContentDescription("مبلغ برگشتی").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("ثبت برگشت وجه").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(listOf("amount", "save"), events)
@@ -206,5 +212,113 @@ class DocumentFormScreenshotTest {
         compose.onNodeWithText("ثبت واریزی برگشت وجه").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithContentDescription("بستن").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(listOf("save", "close"), events)
+    }
+
+    // ——— همان داده‌های مرجع WebView (تیره و روشن) ———
+
+    private val shown = mutableStateOf<AddTransactionUiState?>(null)
+
+    /** `setContent` فقط یک‌بار در هر آزمون؛ تم دوم از راه [shown]. */
+    private fun show(state: AddTransactionUiState) {
+        val first = shown.value == null
+        shown.value = state
+        if (first) compose.setContent { val current by shown; current?.let { AddTransactionScreen(state = it) } }
+        compose.waitForIdle()
+    }
+
+    private val themes = listOf(null to "dark", "light" to "light")
+    private val refDate = "(امروز) دوشنبه ۱۶ آذر ۱۴۰۵"
+
+    private fun refCompound(theme: String?) = AddTransactionUiState(
+        title = "ثبت پرداخت مرکب (چندطرفه)",
+        subtitle = "پرداخت همزمان از چند حساب به چند هزینه/طرف‌حساب با تراز خودکار",
+        documentBadge = "سند #۱۴",
+        dateLabel = refDate,
+        submitLabel = "تکمیل و ثبت سند مرکب",
+        themeRaw = theme,
+        compoundOn = true,
+        compound = CompoundFormUi(
+            descriptionPlaceholder = "مثلاً پرداخت کرایه و خرید همزمان از کارت و نقد",
+            sections = listOf(
+                CompoundSectionUi(false, "سرفصل‌های هزینه (بابت):", "جمع: ۰ ریال", listOf(leg("dst-1", null, "", "+ انتخاب سرفصل هزینه...", false)), "افزودن سرفصل هزینه دیگر"),
+                CompoundSectionUi(true, "بانک و صندوق (پرداخت از):", "جمع: ۰ ریال", listOf(leg("src-1", null, "", "+ انتخاب حساب پرداخت (بانک/صندوق)...", false)), "افزودن حساب پرداخت دیگر"),
+            ),
+            balanced = false, badge = "ناتراز", firstLabel = "مجموع سرفصل‌ها:", firstValue = "۰ ریال",
+            secondLabel = "مجموع بانک/صندوق:", secondValue = "۰ ریال", statusText = "کاملاً تراز", statusBalanced = true,
+        ),
+    )
+
+    @Test
+    fun compoundLikeReference() {
+        for ((theme, suffix) in themes) {
+            show(refCompound(theme))
+            compose.onNodeWithText("تراز حسابداری سند").assertExists()
+            compose.onNodeWithText("کاملاً تراز").assertExists()
+            save("doc-compound-$suffix")
+        }
+    }
+
+    @Test
+    fun moreOptionsLikeReference() {
+        for ((theme, suffix) in themes) {
+            show(AddTransactionUiState(documentBadge = "سند #۱۴", dateLabel = refDate, themeRaw = theme, more = MoreOptionsUi(open = true)))
+            compose.onNodeWithText("بدون پروژه").assertExists()
+            compose.onNodeWithText("ذخیره به عنوان میانبر در داشبورد").performScrollTo()
+            compose.waitForIdle()
+            save("doc-more-$suffix")
+        }
+    }
+
+    @Test
+    fun projectSheetLikeReference() {
+        for ((theme, suffix) in themes) {
+            show(AddTransactionUiState(documentBadge = "سند #۱۴", dateLabel = refDate, themeRaw = theme, more = MoreOptionsUi(open = true, sheet = "project")))
+            // 087: فهرست بی پروژه «هنوز پروژه‌ای تعریف نشده است.» دارد.
+            compose.onNodeWithText("هنوز پروژه‌ای تعریف نشده است.").assertExists()
+            save("doc-project-sheet-$suffix")
+        }
+    }
+
+    private fun refCorrection(refund: Boolean, theme: String?) = AddTransactionUiState(
+        type = "income",
+        title = "ثبت سند اصلاحی",
+        subtitle = "اصلاح و خنثی‌سازی اقلام سند حسابداری شماره ۷",
+        documentBadge = "سند #۱۴",
+        dateLabel = refDate,
+        amountText = AddTransactionFormatter.amount("1200000", null),
+        partyLabel = "دریافت از:",
+        walletLabel = "به حساب:",
+        partyName = "خوراک",
+        walletName = "صندوق",
+        feeApplies = false,
+        submitLabel = "ثبت نهایی سند اصلاحیه #۷ ✓",
+        editing = true,
+        themeRaw = theme,
+        compoundLabel = "دریافت مرکب",
+        correction = CorrectionFormUi(
+            reversalBadge = "عطف به سند #۷",
+            noticeText = "این سند به عنوان سند اصلاحی برای سند شماره #۷ صادر می‌شود. مبالغ و گردش‌های مالی به صورت خودکار خنثی و در دفاتر تعدیل خواهند شد.",
+            showTabs = true, correctionEnabled = true, refundEnabled = true, refundMode = refund, locked = !refund,
+            referenceText = "مرتبط با سند پرداختی #7", amountText = "", remainingText = "۱٬۲۰۰٬۰۰۰ ریال", accountName = "صندوق", description = "",
+        ),
+    )
+
+    @Test
+    fun correctionLikeReference() {
+        for ((theme, suffix) in themes) {
+            show(refCorrection(false, theme))
+            compose.onNodeWithText("عطف به سند #۷").assertExists()
+            save("doc-correction-$suffix")
+        }
+    }
+
+    @Test
+    fun refundLikeReference() {
+        for ((theme, suffix) in themes) {
+            show(refCorrection(true, theme))
+            compose.onNodeWithText("مسیر حساب‌ها").assertExists()
+            compose.onNodeWithText("مبلغ برگشتی را وارد کنید").assertExists()
+            save("doc-refund-$suffix")
+        }
     }
 }

@@ -10,6 +10,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -110,7 +111,7 @@ internal fun CompoundForm(form: CompoundFormUi, description: String, onDescripti
     Column(verticalArrangement = Arrangement.spacedBy(13.125.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(3.75.dp)) {
             OptionalLabel("شرح کلی سند")
-            LineInput(description, form.descriptionPlaceholder, onDescription, AddTransactionColors.Panel, AddTransactionColors.PanelBorder, enabled = !locked)
+            LineInput(description, form.descriptionPlaceholder, onDescription, AddTransactionColors.InputBg, p.DescriptionBorder, enabled = !locked)
         }
         form.sections.forEach { CompoundSection(it, p, actions, locked) }
         BalancePanel(form, p)
@@ -131,7 +132,7 @@ private fun CompoundSection(section: CompoundSectionUi, p: DocumentFormPalette, 
                 }
                 WebText(section.sumText, 11f, AddTransactionColors.Label, FontWeight.Black, lineHeight = 16.5f, mono = true)
             }
-            Box(Modifier.fillMaxWidth().height(1.dp).background(p.Divider))
+            Box(Modifier.fillMaxWidth().height(1.dp).background(p.SectionDivider))
         }
         Column(verticalArrangement = Arrangement.spacedBy(7.5.dp)) {
             section.legs.forEachIndexed { index, leg -> LegRow(section.source, index, leg, p, actions, locked) }
@@ -139,7 +140,7 @@ private fun CompoundSection(section: CompoundSectionUi, p: DocumentFormPalette, 
         Row(
             Modifier
                 .fillMaxWidth()
-                .height(28.dp)
+                .height(28.3.dp)
                 .clip(RoundedCornerShape(7.5.dp))
                 .background(p.RowBg)
                 .dashed(p.FieldBorder, 7.5.dp)
@@ -148,7 +149,7 @@ private fun CompoundSection(section: CompoundSectionUi, p: DocumentFormPalette, 
             horizontalArrangement = Arrangement.spacedBy(5.625.dp, Alignment.CenterHorizontally),
         ) {
             LucideIcon(Lucide.Plus, 14.dp, AddTransactionColors.Soft)
-            WebText(section.addLabel, 11.25f, AddTransactionColors.Soft, FontWeight.Bold, lineHeight = 15f)
+            WebText(section.addLabel, 11.25f, p.AddText, AddTransactionColors.LabelWeight, lineHeight = 15f)
         }
     }
 }
@@ -163,7 +164,7 @@ private fun LegRow(source: Boolean, index: Int, leg: CompoundLegUi, p: DocumentF
         Row(
             Modifier
                 .weight(1f)
-                .height(30.dp)
+                .height(28.3.dp)
                 .panel(p.FieldBg, p.FieldBorder, 7.5.dp)
                 .tap(!locked) { actions.onLegPicker(source, index) }
                 .padding(horizontal = 10.375.dp),
@@ -181,17 +182,17 @@ private fun LegRow(source: Boolean, index: Int, leg: CompoundLegUi, p: DocumentF
         Box(
             Modifier
                 .width(120.dp)
-                .height(30.dp)
-                .panel(p.FieldBg, p.FieldBorder, 7.5.dp)
+                .height(29.3.dp)
+                .panel(p.AmountBg, p.AmountBorder, 7.5.dp)
                 .tap(!locked) { actions.onLegAmount(source, index) }
                 .semantics { contentDescription = "مبلغ ردیف" }
                 .padding(horizontal = 8.5.dp),
             contentAlignment = Alignment.CenterEnd,
         ) {
             if (leg.amountText.isEmpty()) {
-                WebText("مبلغ", 11.25f, AddTransactionColors.Faint, FontWeight.Black, lineHeight = 15f)
+                WebText("مبلغ", 12f, AddTransactionColors.Faint, FontWeight.Black, lineHeight = 16f)
             } else {
-                WebText(leg.amountText, 11.25f, AddTransactionColors.Title, FontWeight.Black, lineHeight = 15f, ltr = true, mono = true)
+                WebText(leg.amountText, 12f, AddTransactionColors.Title, FontWeight.Black, lineHeight = 16f, ltr = true, mono = true)
             }
         }
         if (leg.removable) {
@@ -207,7 +208,10 @@ private fun LegRow(source: Boolean, index: Int, leg: CompoundLegUi, p: DocumentF
 /** جعبهٔ «تراز حسابداری سند» (سبز «تراز شد (…)»، کهربایی «ناتراز»). */
 @Composable
 private fun BalancePanel(form: CompoundFormUi, p: DocumentFormPalette) {
-    Column(Modifier.fillMaxWidth().panel(p.DeepPanel, if (form.balanced) p.EmeraldBorder else p.AmberBorder, 15.dp).padding(12.25.dp)) {
+    Column(
+        Modifier.fillMaxWidth().panel(p.DeepPanel, if (form.balanced) p.EmeraldBorder else p.AmberBorder, 15.dp)
+            .padding(start = 12.25.dp, end = 12.25.dp, top = 12.25.dp, bottom = 15.7.dp),
+    ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
                 LucideIcon(Lucide.Scale, 16.dp, if (form.balanced) p.Emerald else p.AmberIcon)
@@ -223,21 +227,24 @@ private fun BalancePanel(form: CompoundFormUi, p: DocumentFormPalette) {
                 WebText(form.badge, 10f, if (form.balanced) p.Emerald else p.Amber, FontWeight.Bold, lineHeight = 15f)
             }
         }
-        Box(Modifier.padding(top = 7.5.dp).fillMaxWidth().height(1.dp).background(p.Divider))
-        Row(Modifier.fillMaxWidth().padding(top = 7.5.dp), verticalAlignment = Alignment.Top) {
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.Start) {
-                WebText(form.firstLabel, 10f, AddTransactionColors.Muted, lineHeight = 15f)
-                WebText(form.firstValue, 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f, mono = true)
-            }
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                WebText(form.secondLabel, 10f, AddTransactionColors.Muted, lineHeight = 15f)
-                WebText(form.secondValue, 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f, mono = true)
-            }
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-                WebText("وضعیت:", 10f, AddTransactionColors.Muted, lineHeight = 15f)
-                WebText(form.statusText, 11.25f, if (form.statusBalanced) p.Emerald else p.AmberIcon, FontWeight.Bold, lineHeight = 15f, mono = true)
+        // ردیف `flex justify-between … font-mono` در WebView به پهنای بلندترین برچسب جمع می‌شود و سه جمع زیر هم در ستون باریک راست
+        // می‌نشینند (راست/وسط/چپ)، با خط بالای خودش؛ فاصلهٔ پایین جعبه ۱۵٫۷.
+        Column(Modifier.padding(top = 7.5.dp).width(IntrinsicSize.Max)) {
+            Box(Modifier.fillMaxWidth().height(1.dp).background(p.Divider))
+            Column(Modifier.padding(top = 7.5.dp)) {
+                BalanceTotal(form.firstLabel, form.firstValue, AddTransactionColors.Label, Alignment.Start)
+                BalanceTotal(form.secondLabel, form.secondValue, AddTransactionColors.Label, Alignment.CenterHorizontally)
+                BalanceTotal("وضعیت:", form.statusText, if (form.statusBalanced) p.Emerald else p.AmberIcon, Alignment.End)
             }
         }
+    }
+}
+
+@Composable
+private fun BalanceTotal(label: String, value: String, color: Color, align: Alignment.Horizontal) {
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = align) {
+        WebText(label, 10f, AddTransactionColors.Muted, lineHeight = 13.33f)
+        WebText(value, 11.25f, color, FontWeight.Bold, lineHeight = 15f, mono = true)
     }
 }
 
@@ -299,37 +306,42 @@ internal fun RefundPanel(c: CorrectionFormUi, themeRaw: String?, actions: Docume
         Modifier.fillMaxWidth().panel(p.RefundPanel, AddTransactionColors.PanelBorder, 15.dp).padding(14.125.dp),
         verticalArrangement = Arrangement.spacedBy(11.25.dp),
     ) {
-        WebText(c.referenceText, 11f, AddTransactionColors.Muted, lineHeight = 16.5f)
-        Column(verticalArrangement = Arrangement.spacedBy(5.625.dp)) {
-            WebText("مبلغ برگشتی", 11.25f, AddTransactionColors.Soft, FontWeight.Bold, lineHeight = 15f)
+        WebText(c.referenceText, 11f, AddTransactionColors.Muted, AddTransactionColors.PlainWeight, lineHeight = 16.5f)
+        Column {
+            // برچسب `span` درون‌خطی در خط ۲۲٫۵ (`label` با `text-base`)؛ ورودی بی فاصله زیر آن.
+            Box(Modifier.fillMaxWidth().height(22.5.dp), contentAlignment = Alignment.CenterStart) {
+                WebText("مبلغ برگشتی", 11.25f, AddTransactionColors.Soft, FontWeight.Bold, lineHeight = 15f)
+            }
             Box(
-                Modifier.fillMaxWidth().height(52.dp).panel(p.RefundInput, p.RefundInputBorder, 11.25.dp).tap(onClick = actions.onRefundAmount)
+                Modifier.fillMaxWidth().height(46.3.dp).panel(p.RefundInput, p.RefundInputBorder, 11.25.dp).tap(onClick = actions.onRefundAmount)
                     .semantics { contentDescription = "مبلغ برگشتی" }.padding(horizontal = 12.25.dp),
                 contentAlignment = Alignment.CenterStart,
             ) {
                 if (c.amountText.isEmpty()) {
-                    WebText("مبلغ برگشتی را وارد کنید", 16.875f, AddTransactionColors.Faint, FontWeight.Black, lineHeight = 26.25f)
+                    WebText("مبلغ برگشتی را وارد کنید", 14f, AddTransactionColors.Faint, FontWeight.Black, lineHeight = 21.78f)
                 } else {
-                    WebText(c.amountText, 16.875f, AddTransactionColors.Title, FontWeight.Black, lineHeight = 26.25f)
+                    WebText(c.amountText, 14f, AddTransactionColors.Title, FontWeight.Black, lineHeight = 21.78f)
                 }
             }
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 3.75.dp), verticalAlignment = Alignment.CenterVertically) {
-            WebText("مانده قابل برگشت", 11.25f, AddTransactionColors.Muted, lineHeight = 15f, modifier = Modifier.weight(1f))
+            WebText("مانده قابل برگشت", 11.25f, AddTransactionColors.Muted, AddTransactionColors.PlainWeight, lineHeight = 15f, modifier = Modifier.weight(1f))
             WebText(c.remainingText, 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f)
         }
-        // مسیر ثابت: کپی بخش حساب‌ها با «دریافت از: ↩️ برگشت وجه» و «به حساب: حساب پرداخت اصلی» (دکمه‌ها غیرفعال).
-        Column(
-            Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp)
-                .padding(start = 12.25.dp, end = 12.25.dp, top = 20.5.dp, bottom = 12.25.dp),
-            verticalArrangement = Arrangement.spacedBy(13.1.dp),
-        ) {
+        // «مسیر حساب‌ها» (`bT` route): «دریافت از: ↩️ برگشت وجه» و «به حساب: حساب پرداخت اصلی» با برچسب بالای دکمه (دکمه‌ها غیرفعال).
+        Column(Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(16.dp)) {
+            Row(Modifier.padding(bottom = 13.125.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
+                LucideIcon(Lucide.Route, 16.dp, AddTransactionColors.AttachIcon)
+                WebText("مسیر حساب‌ها", 11.25f, AddTransactionColors.MoreText, AddTransactionColors.LabelWeight, lineHeight = 15f)
+            }
             StaticRoute("دریافت از:", "↩️", "برگشت وجه")
+            Box(Modifier.height(13.125.dp))
             StaticRoute("به حساب:", c.accountPicture, c.accountName)
         }
-        Column(verticalArrangement = Arrangement.spacedBy(5.625.dp)) {
+        Column(Modifier.padding(bottom = 8.5.dp)) {
             WebText("شرح / توضیحات", 11.25f, AddTransactionColors.Muted, FontWeight.Medium, lineHeight = 15f)
-            val style = webStyle(13.125f, AddTransactionColors.Soft, lineHeight = 18.75f)
+            Box(Modifier.height(5.625.dp))
+            val style = webStyle(14f, AddTransactionColors.Soft, lineHeight = 20f)
             BasicTextField(
                 value = c.description,
                 onValueChange = actions.onRefundDescription,
@@ -337,7 +349,7 @@ internal fun RefundPanel(c: CorrectionFormUi, themeRaw: String?, actions: Docume
                 cursorBrush = SolidColor(AddTransactionColors.Title),
                 modifier = Modifier.fillMaxWidth(),
                 decorationBox = { inner ->
-                    Box(Modifier.fillMaxWidth().heightIn(min = 62.dp).panel(p.RowBg, p.FieldBorder, 11.25.dp).padding(12.25.dp)) {
+                    Box(Modifier.fillMaxWidth().heightIn(min = 64.5.dp).panel(p.RowBg, p.FieldBorder, 11.25.dp).padding(12.25.dp)) {
                         if (c.description.isEmpty()) Text("توضیحاتی درباره این پرداخت یا دریافت بنویسید...", style = style.copy(color = AddTransactionColors.Faint))
                         inner()
                     }
@@ -346,20 +358,22 @@ internal fun RefundPanel(c: CorrectionFormUi, themeRaw: String?, actions: Docume
         }
         c.error?.let { Text(it, Modifier.webLineBox(12f, 16f), style = webStyle(12f, p.Rose, lineHeight = 16f)) }
         Box(
-            Modifier.fillMaxWidth().height(43.75.dp).clip(RoundedCornerShape(11.25.dp)).background(p.EmeraldSolid).tap(onClick = actions.onSaveRefund),
+            Modifier.fillMaxWidth().height(41.25.dp).clip(RoundedCornerShape(11.25.dp)).background(p.EmeraldSolid).tap(onClick = actions.onSaveRefund),
             contentAlignment = Alignment.Center,
         ) { WebText("ثبت برگشت وجه", 13.125f, p.OnEmerald, FontWeight.Black, lineHeight = 18.75f) }
     }
 }
 
+/** گروه برچسب بالای دکمهٔ حساب (`label.block mb-1.5` + `button p-3 gap-3`). */
 @Composable
 private fun StaticRoute(label: String, icon: String?, value: String) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
-        WebText(label, 11.25f, AddTransactionColors.Muted, FontWeight.Medium, lineHeight = 15f, modifier = Modifier.width(63.8.dp))
+    Column(Modifier.fillMaxWidth()) {
+        WebText(label, 11.25f, AddTransactionColors.Muted, FontWeight.Medium, lineHeight = 15f)
+        Box(Modifier.height(5.625.dp))
         Row(
-            Modifier.weight(1f).height(37.5.dp).panel(AddTransactionColors.FieldBg, AddTransactionColors.InputBorder, 11.25.dp).padding(horizontal = 12.25.dp),
+            Modifier.fillMaxWidth().panel(AddTransactionColors.FieldBg, AddTransactionColors.InputBorder, 11.25.dp).padding(12.25.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(7.5.dp),
+            horizontalArrangement = Arrangement.spacedBy(11.25.dp),
         ) {
             icon?.takeIf { it.isNotEmpty() }?.let { WebText(it, 16.875f, AddTransactionColors.Title, lineHeight = 26.25f) }
             WebText(value, 11.25f, AddTransactionColors.Title, FontWeight.Bold, lineHeight = 15f, modifier = Modifier.weight(1f), overflow = TextOverflow.Ellipsis)
@@ -562,9 +576,10 @@ internal fun OptionSheet(more: MoreOptionsUi, themeRaw: String?, actions: Docume
     val project = sheet == "project"
     val items = if (project) more.projects else more.members
     val selected = if (project) more.project else more.member
-    Box(Modifier.fillMaxSize().background(p.Scrim).tap { actions.onOptionSheet(null) }.padding(15.dp), contentAlignment = Alignment.BottomCenter) {
+    // `hesabno-catalog-picker-overlay` (087): برگه وسط صفحه (`align-items: center`)، `max-w-sm`؛ فهرست خالی «هنوز … تعریف نشده است.».
+    Box(Modifier.fillMaxSize().background(p.Scrim).tap { actions.onOptionSheet(null) }.padding(15.dp), contentAlignment = Alignment.Center) {
         Column(
-            Modifier.fillMaxWidth().panel(p.Sheet, p.SheetBorder, 22.5.dp).tap {}.padding(19.75.dp),
+            Modifier.widthIn(max = 360.dp).fillMaxWidth().panel(p.Sheet, p.SheetBorder, 22.5.dp).tap {}.padding(19.75.dp),
             verticalArrangement = Arrangement.spacedBy(11.25.dp),
         ) {
             Column {
@@ -573,17 +588,33 @@ internal fun OptionSheet(more: MoreOptionsUi, themeRaw: String?, actions: Docume
                         if (!project) LucideIcon(Lucide.Users, 16.dp, p.AmberIcon)
                         WebText(if (project) "انتخاب پروژه" else "انتخاب عضو خانواده", 13.125f, AddTransactionColors.Title, FontWeight.Black, lineHeight = 18.75f)
                     }
-                    Box(Modifier.size(26.dp).tap { actions.onOptionSheet(null) }.semantics { contentDescription = "بستن" }, contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(25.5.dp).tap { actions.onOptionSheet(null) }.semantics { contentDescription = "بستن" }, contentAlignment = Alignment.Center) {
                         LucideIcon(Lucide.X, 18.dp, AddTransactionColors.Muted)
                     }
                 }
-                Box(Modifier.fillMaxWidth().height(1.dp).background(p.Divider))
+                Box(Modifier.fillMaxWidth().height(1.dp).background(AddTransactionColors.PanelBorder))
             }
-            Column(Modifier.fillMaxWidth().heightIn(max = 210.dp).panel(p.ListBg, AddTransactionColors.PanelBorder, 15.dp).verticalScroll(rememberScrollState())) {
-                OptionRow(if (project) "بدون پروژه" else "بدون انتساب (مشترک)", selected.isEmpty(), plain = true) { actions.onChooseOption("") }
+            Column(
+                Modifier.fillMaxWidth().heightIn(max = 210.dp).panel(p.ListBg, p.ListBorder, 15.dp).padding(p.ListPadding.dp)
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                OptionRow(if (project) "بدون پروژه" else "بدون انتساب (مشترک)", selected.isEmpty(), plain = true, p) { actions.onChooseOption("") }
                 items.forEach { name ->
-                    Box(Modifier.fillMaxWidth().height(1.dp).background(p.Divider))
-                    OptionRow(name, selected == name, plain = false) { actions.onChooseOption(name) }
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(p.OptionDivider))
+                    OptionRow(name, selected == name, plain = false, p) { actions.onChooseOption(name) }
+                }
+                if (items.isEmpty()) {
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(p.OptionDivider))
+                    Box(
+                        Modifier.fillMaxWidth().background(p.EmptyBg).border(1.dp, p.EmptyBorder).padding(horizontal = 13.5.dp, vertical = 16.5.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            if (project) "هنوز پروژه‌ای تعریف نشده است." else "هنوز عضو خانواده‌ای تعریف نشده است.",
+                            Modifier.webLineBox(11.25f, 20.25f),
+                            style = webStyle(11.25f, p.EmptyText, lineHeight = 20.25f).copy(textAlign = androidx.compose.ui.text.style.TextAlign.Center),
+                        )
+                    }
                 }
             }
         }
@@ -591,10 +622,10 @@ internal fun OptionSheet(more: MoreOptionsUi, themeRaw: String?, actions: Docume
 }
 
 @Composable
-private fun OptionRow(text: String, selected: Boolean, plain: Boolean, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().tap(onClick = onClick).padding(11.25.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun OptionRow(text: String, selected: Boolean, plain: Boolean, p: DocumentFormPalette, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().background(p.OptionRowBg).tap(onClick = onClick).padding(11.25.dp), verticalAlignment = Alignment.CenterVertically) {
         WebText(
-            text, 11.25f, if (plain) AddTransactionColors.Muted else AddTransactionColors.Label, if (plain) FontWeight.Normal else FontWeight.Bold,
+            text, 11.25f, if (plain) AddTransactionColors.Muted else AddTransactionColors.Label, if (plain) AddTransactionColors.PlainWeight else FontWeight.Bold,
             lineHeight = 15f, modifier = Modifier.weight(1f),
         )
         if (selected) LucideIcon(Lucide.Check, 16.dp, AddTransactionColors.AttachIcon)
