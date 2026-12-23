@@ -51,7 +51,7 @@ its record shape, never the key itself).
 | **C-1** | Simple income/expense/transfer documents: new documents prepended like WebView; edit from home rows and every report document row (item 9 decision 2) with WebView prefill and in-place save; header trash + centre delete confirm; script-201 linked-document lock (notice) on every entry point; home/transactions/reports reload after save/delete. Compound, check, correction/refund and dependent documents stay unwired (logged) until their slice. | ✅ code `49fd3bd`, run 50737651968 both jobs green |
 | C-1b | Transactions list: expanded card (details, «ویرایش», «اصلاحی / برگشت وجه» display, «حذف» + dialog), 201 dependent-document cancel flow with parent cleanup, global toast + Undo (`__hesabnoUndoTransaction`) after save/edit/delete; WebView reference captures for the expanded card, list dialogs, toast, edit header and the C-1 dialogs (dark/light); C-1 dialogs recoloured to match. | ✅ code `1b4f8b3` (run 50747861592 both jobs green; see §4); B41/B42 |
 | C-1c | Transactions list filter (`F9` sheet + full-page advanced view, `ul` range picker, `he` amber button + purple banner, `ke` conditions; memory only, no write) with its WebView reference capture; closed-card footnote chips focus their target. | ✅ code `1bfec74` (run 50960366707 both jobs green; see §5); B43/B44/B45 |
-| C-2 | Rest of the document form: compound documents (add/edit, «تراز خودکار»), correction/refund documents (`Te`, 132/133) and editing them, attachments, «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut). | planned |
+| C-2 | Rest of the document form: compound documents (add/edit, «تراز خودکار»), correction/refund documents (`Te`, 132/133) and editing them, attachments, «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut). | ✅ code `98aa4eb`…`949897c` (see audit «فاز C — C-2»); B60 (owner decision 2026-12-23)–B66, B67–B69 unused |
 | C-3 | Accounts page + account picker: add/edit/activate/deactivate/delete account, detail accounts, pin/unpin (15 max). | ✅ code `927df64`…`27d1a01` (see §8); B70–B74 |
 | C-4 | Cheques (status flows incl. bounce/settle/resolution) + check method in the form + payambank (register from SMS, toggles, delete, inbox ops; owner rule 10). | planned |
 | C-5 | Loans, purchases and installments (add/edit/delete, pay installment → document, cancel payment, lottery). | planned |
@@ -103,7 +103,7 @@ its record shape, never the key itself).
   every document sharing the child's id). Next B number: **B43**.
 - **Tests:** `LinkedCancelRulesTest` (differential vs the real 201 cancel code), `TransactionActionsUseCaseTest` (real SQLite),
   `TransactionsActionsViewModelTest`, `AddTransactionEditViewModelTest` (toasts), `TransactionActionsScreenshotTest` (capture names).
-- **Still unwired:** «اصلاحی / برگشت وجه» and attachment view (C-2), check status buttons and «مشاهده در بخش چک‌ها» (C-4), collapsed-card
+- **Still unwired:** ~~«اصلاحی / برگشت وجه» and attachment view (C-2)~~ (C-2 ✅), check status buttons and «مشاهده در بخش چک‌ها» (C-4), collapsed-card
   footnote chips do not focus their target yet, toast swipe-to-dismiss, advanced filter (C-1c).
 
 ## 5. C-1c — what was built
