@@ -46,6 +46,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.compose.runtime.LaunchedEffect
 import com.maymoney.app.ui.feature.accounts.AccountActions
+import com.maymoney.app.ui.feature.accounts.AccountFormOverlay
 import com.maymoney.app.ui.feature.accounts.AccountsScreen
 import com.maymoney.app.ui.feature.accounts.AccountsViewModel
 import com.maymoney.app.ui.feature.more.MoreScreen
@@ -155,6 +156,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     // فاز C (C-2): سند اصلاحی/برگشت وجه و فهرست پروژه/عضو «گزینه‌ها و امکانات بیشتر».
                     correctionDocument = container.correctionDocument,
                     projectFamily = container.projectFamilyPageRepository,
+                    // فاز C (C-3): سنجاق و «افزودن …» انتخابگر حساب؛ فقط پایگاه پیش‌نمایش Native.
+                    editAccounts = container.editAccounts,
                 )
             }
             // مرحلهٔ ۵f: «سرفصل حساب‌ها» (فقط-خواندنی؛ فقط پایگاه دادهٔ Native).
@@ -607,7 +610,11 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                         onRefundDescription = addViewModel::setRefundDescription,
                         onSaveRefund = addViewModel::saveRefund,
                     ),
+                    // C-3: سنجاق و «افزودن …» انتخابگر حساب؛ فرم `wk` روی انتخابگر با AccountsViewModel.
+                    onPickerPin = addViewModel::pickerPin,
+                    onPickerAdd = { key -> addViewModel.pickerAdd(key) { group, parent -> accountsViewModel.openPickerForm(group, parent, addViewModel::pickerAccountSaved) } },
                 )
+                PickerAccountFormHost(accountsViewModel)
             } else if (screen == SCREEN_ACCOUNTS) {
                 // C-3: میزبان صفحه در تابع جدا (بدنهٔ لامبدای setContent از سقف ۶۴KB متد JVM نگذرد — «Method too large»).
                 AccountsHost(accountsViewModel) { if (accountsReturn == SCREEN_MORE) openMore() else openHome() }
@@ -1281,39 +1288,53 @@ private fun AccountsHost(viewModel: AccountsViewModel, onClose: () -> Unit) {
         onToggle = viewModel::toggle,
         onMenu = viewModel::toggleMenu,
         onCloseMenu = viewModel::closeMenu,
-        actions = AccountActions(
-            onPin = viewModel::pin,
-            onEdit = viewModel::edit,
-            onToggleActive = viewModel::toggleActive,
-            onDelete = viewModel::delete,
-            onAdd = viewModel::add,
-            onDialogConfirm = viewModel::dialogConfirm,
-            onDialogDismiss = viewModel::dialogDismiss,
-            onUndo = viewModel::undo,
-            onToastDone = viewModel::toastDone,
-            onFormClose = viewModel::closeForm,
-            onFormSubmit = viewModel::submit,
-            onName = viewModel::setName,
-            onDescription = viewModel::setDescription,
-            onIconCategory = viewModel::setIconCategory,
-            onPicture = viewModel::setPicture,
-            onOpenBankPicker = viewModel::openBankPicker,
-            onBankSearch = viewModel::bankSearch,
-            onBankSelect = viewModel::selectBank,
-            onBankPickerClose = viewModel::bankPickerClose,
-            onAccountNumber = viewModel::setAccountNumber,
-            onTitle = viewModel::setTitle,
-            onBranch = viewModel::setBranch,
-            onCardNumber = viewModel::setCardNumber,
-            onSheba = viewModel::setSheba,
-            onOpenKeypad = viewModel::openKeypad,
-            onKeypadDigits = viewModel::keypadDigits,
-            onKeypadBackspace = viewModel::keypadBackspace,
-            onKeypadClear = viewModel::keypadClear,
-            onKeypadConfirm = viewModel::keypadConfirm,
-            onKeypadClose = viewModel::keypadClose,
-        ),
+        actions = accountActionsOf(viewModel),
     )
+}
+
+/** کنش‌های نوشتن «سرفصل حساب‌ها» (صفحه و فرم انتخابگر حساب فرم سند). */
+private fun accountActionsOf(viewModel: AccountsViewModel): AccountActions = AccountActions(
+    onPin = viewModel::pin,
+    onEdit = viewModel::edit,
+    onToggleActive = viewModel::toggleActive,
+    onDelete = viewModel::delete,
+    onAdd = viewModel::add,
+    onDialogConfirm = viewModel::dialogConfirm,
+    onDialogDismiss = viewModel::dialogDismiss,
+    onUndo = viewModel::undo,
+    onToastDone = viewModel::toastDone,
+    onFormClose = viewModel::closeForm,
+    onFormSubmit = viewModel::submit,
+    onName = viewModel::setName,
+    onDescription = viewModel::setDescription,
+    onIconCategory = viewModel::setIconCategory,
+    onPicture = viewModel::setPicture,
+    onOpenBankPicker = viewModel::openBankPicker,
+    onBankSearch = viewModel::bankSearch,
+    onBankSelect = viewModel::selectBank,
+    onBankPickerClose = viewModel::bankPickerClose,
+    onAccountNumber = viewModel::setAccountNumber,
+    onTitle = viewModel::setTitle,
+    onBranch = viewModel::setBranch,
+    onCardNumber = viewModel::setCardNumber,
+    onSheba = viewModel::setSheba,
+    onOpenKeypad = viewModel::openKeypad,
+    onKeypadDigits = viewModel::keypadDigits,
+    onKeypadBackspace = viewModel::keypadBackspace,
+    onKeypadClear = viewModel::keypadClear,
+    onKeypadConfirm = viewModel::keypadConfirm,
+    onKeypadClose = viewModel::keypadClose,
+)
+
+/**
+ * C-3: فرم `wk` که «افزودن …» انتخابگر حساب فرم سند باز می‌کند (روی انتخابگر)؛ Back اول صفحه‌کلید، «انتخاب بانک» و بعد خود
+ * فرم را می‌بندد.
+ */
+@Composable
+private fun PickerAccountFormHost(viewModel: AccountsViewModel) {
+    val accountsState by viewModel.state.collectAsState()
+    BackHandler(enabled = accountsState.form != null) { viewModel.back() }
+    AccountFormOverlay(accountsState, accountActionsOf(viewModel))
 }
 
 @Composable

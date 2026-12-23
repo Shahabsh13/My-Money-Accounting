@@ -103,6 +103,9 @@ fun AddTransactionScreen(
     onDismissNotice: () -> Unit = {},
     /** فاز C (C-2): سند مرکب، پیوست، گزینه‌های بیشتر و سند اصلاحی/برگشت وجه. */
     actions: DocumentFormActions = DocumentFormActions(),
+    /** فاز C (C-3): سنجاق و «افزودن …» انتخابگر حساب (`onTogglePin`/`onSaveAccount`)؛ null ⇒ فقط ظاهر. */
+    onPickerPin: ((Int) -> Unit)? = null,
+    onPickerAdd: ((Int?) -> Unit)? = null,
 ) {
     val density = LocalDensity.current
     CompositionLocalProvider(
@@ -167,6 +170,8 @@ fun AddTransactionScreen(
                     onChoose = onChoose,
                     onDismiss = { onOpenPicker(0) },
                     palette = AccountPickerPalette.forTheme(state.themeRaw),
+                    onPin = onPickerPin,
+                    onAdd = onPickerAdd,
                 )
             }
             state.keypad?.let { keypad ->

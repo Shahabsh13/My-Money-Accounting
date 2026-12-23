@@ -7,6 +7,7 @@ import com.maymoney.app.domain.model.AccountDeletePlan
 import com.maymoney.app.domain.model.AccountDeleteUndo
 import com.maymoney.app.domain.model.AccountFormState
 import com.maymoney.app.domain.model.AccountPinOutcome
+import com.maymoney.app.domain.model.AccountRecord
 import com.maymoney.app.domain.model.LegacyId
 import com.maymoney.app.domain.model.PickerAccount
 import com.maymoney.app.domain.repository.BankLogoRepository
@@ -61,6 +62,8 @@ class AccountsViewModel(
     private var pendingPlan: AccountDeletePlan? = null
     private var toast: TransactionToastUi? = null
     private var pendingUndo: AccountDeleteUndo? = null
+    /** فرم باز از «افزودن …» انتخابگر حساب فرم سند (`Mr` → `ke`)؛ پس از ذخیره رکورد به میزبان داده می‌شود. */
+    private var pickerSaved: ((AccountRecord) -> Unit)? = null
 
     init {
         refresh()
@@ -132,6 +135,7 @@ class AccountsViewModel(
     }
 
     private fun closeAll() {
+        pickerSaved = null
         form = null
         editingPosition = null
         bankQuery = null
@@ -271,7 +275,25 @@ class AccountsViewModel(
         }
     }
 
+    /**
+     * فاز C (C-3): «افزودن …» در انتخابگر حساب فرم سند (`H(parent)` در `Mr`): پیش‌نویس گروه [groupId] زیر سرگروه
+     * [parentPosition] با تصویر پیش‌فرض انتخابگر (`⚖️` برای سرمایه)، همان فرم `wk`؛ پس از ذخیره [onSaved] (`ke`).
+     */
+    fun openPickerForm(groupId: String, parentPosition: Int?, onSaved: (AccountRecord) -> Unit) {
+        val use = editAccounts ?: return
+        viewModelScope.launch {
+            themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
+            items = pickerAccounts()
+            keys = IdentityHashMap<PickerAccount, Int>().apply { items.forEachIndexed { i, item -> put(item, i) } }
+            val draft = use.newDraft(groupId, parentPosition, picker = true)
+            openForm(AccountFormRules.open(draft, groupId == "bank", isNew = true, hierarchical = AccountWriteRules.isHierarchical(groupId)), null)
+            pickerSaved = onSaved
+            publish()
+        }
+    }
+
     private fun openForm(state: AccountFormState, position: Int?) {
+        pickerSaved = null
         form = state
         editingPosition = position
         iconCategory = AccountIcons.INITIAL
@@ -281,6 +303,7 @@ class AccountsViewModel(
     }
 
     fun closeForm() {
+        pickerSaved = null
         form = null
         editingPosition = null
         bankQuery = null
@@ -339,8 +362,18 @@ class AccountsViewModel(
             return
         }
         val position = editingPosition
+        val saved = pickerSaved
+        pickerSaved = null
         viewModelScope.launch {
             use.save(record, position)
+            if (saved != null) {
+                form = null
+                bankQuery = null
+                keypadDraft = null
+                saved(record)
+                reload()
+                return@launch
+            }
             expanded = AccountWriteRules.expandAfterSave(expanded, record)
             form = null
             editingPosition = null
@@ -432,9 +465,11 @@ class AccountsViewModel(
 
     private fun formUi(state: AccountFormState): AccountFormUiState {
         val d = state.draft
-        val pageGroup = AccountWriteRules.group(group)
+        // C-3: فرم انتخابگر حساب گروه پیش‌نویس خودش را دارد (زبانهٔ انتخابگر)، نه زبانهٔ صفحه.
+        val formGroup = if (pickerSaved != null) d.group ?: group else group
+        val pageGroup = AccountWriteRules.group(formGroup)
         val parentName = if (state.hierarchical && d.parentId != null) {
-            items.firstOrNull { it.explicitRoot && it.account.group == group && it.account.id == d.parentId }?.account?.name
+            items.firstOrNull { it.explicitRoot && it.account.group == formGroup && it.account.id == d.parentId }?.account?.name
         } else {
             null
         }

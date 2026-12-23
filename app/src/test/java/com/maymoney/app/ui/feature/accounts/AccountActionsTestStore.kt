@@ -61,10 +61,22 @@ class AccountActionsTestStore(used: List<String> = emptyList(), private val them
 
     val stored = Stored()
 
+    /** فهرست انتخابگر روی همین پایگاه (صفحه و انتخابگر فرم سند). */
+    fun pickerAccounts(): GetPickerAccountsUseCase =
+        GetPickerAccountsUseCase(LedgerAccountsSource(Accounts()), NoLogos, AccountExtraFields::isExplicitRoot, AccountExtraFields::description, AccountExtraFields::bankName)
+
+    /** مخزن حساب‌ها برای [com.maymoney.app.domain.usecase.transactions.AddTransactionUseCase] آزمون انتخابگر فرم سند. */
+    fun accountRepository(): AccountRepository = Accounts()
+
+    /** نوشتن واقعی روی همین پایگاه (یک نمونه برای صفحه و فرم سند، مثل container). */
+    val editAccounts: EditAccountsUseCase by lazy {
+        EditAccountsUseCase(AccountWriteRepositoryImpl(dao, DirectRunner, Dispatchers.Unconfined), { 1_700_000_000_000L })
+    }
+
     fun viewModel(): AccountsViewModel = AccountsViewModel(
-        GetPickerAccountsUseCase(LedgerAccountsSource(Accounts()), NoLogos, AccountExtraFields::isExplicitRoot, AccountExtraFields::description, AccountExtraFields::bankName),
+        pickerAccounts(),
         stored,
-        EditAccountsUseCase(AccountWriteRepositoryImpl(dao, DirectRunner, Dispatchers.Unconfined), { 1_700_000_000_000L }),
+        editAccounts,
         NoLogos,
     )
 }

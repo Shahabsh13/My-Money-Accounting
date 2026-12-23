@@ -8,6 +8,10 @@ import com.maymoney.app.domain.JalaliCalendar
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.AccountPickerView
+import com.maymoney.app.domain.model.AccountPinOutcome
+import com.maymoney.app.domain.model.AccountRecord
+import com.maymoney.app.domain.usecase.accounts.AccountWriteRules
+import com.maymoney.app.domain.usecase.accounts.EditAccountsUseCase
 import com.maymoney.app.domain.model.AddTransactionResult
 import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 import com.maymoney.app.domain.model.LegacyId
@@ -62,6 +66,8 @@ class AddTransactionViewModel(
     private val correctionDocument: CorrectionDocumentUseCase? = null,
     /** فاز C (C-2): فهرست پروژه‌ها/اعضای «گزینه‌ها و امکانات بیشتر». */
     private val projectFamily: ProjectFamilyPageRepository? = null,
+    /** فاز C (C-3): سنجاق و «افزودن …» انتخابگر حساب (`_e`/`Oe`)؛ null یعنی دکمه‌ها فقط ظاهرند. */
+    private val editAccounts: EditAccountsUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(AddTransactionUiState())
     val state: StateFlow<AddTransactionUiState> = _state.asStateFlow()
@@ -376,6 +382,60 @@ class AddTransactionViewModel(
         }
         _state.update { it.copy(picker = 0, pickerState = null, partyName = party?.name, walletName = wallet?.name) }
         revalidate()
+    }
+
+    // ── فاز C (C-3): سنجاق و «افزودن …» در انتخابگر حساب ─────────────────────────────────────────────────────────
+
+    /** انتخابگر با کنش‌های نوشتن (سنجاق و «افزودن …») کار می‌کند. */
+    val pickerWritable: Boolean get() = editAccounts != null
+
+    /**
+     * سنجاق/برداشتن سنجاق ردیف [key] (`_e`): سقف ۱۵ ⇒ فقط پیام؛ وگرنه فقط همان قلم (B71) و پیام کوتاه، و انتخابگر با همان
+     * زبانه/جست‌وجو/سرگروه باز تازه می‌شود.
+     */
+    fun pickerPin(key: Int) {
+        val use = editAccounts ?: return
+        val account = pickerItems.getOrNull(key)?.account ?: return
+        viewModelScope.launch {
+            val text = when (use.togglePin(account.position)) {
+                AccountPinOutcome.LIMIT -> AccountWriteRules.PICKER_PIN_LIMIT_TOAST
+                AccountPinOutcome.UNPINNED -> AccountWriteRules.PICKER_UNPIN_TOAST
+                AccountPinOutcome.PINNED -> AccountWriteRules.PICKER_PIN_TOAST
+            }
+            reloadPickerItems()
+            refreshPicker()
+            _state.update { it.copy(toast = TransactionToastUi(TransactionToastUi.nextId(), text)) }
+        }
+    }
+
+    /**
+     * «افزودن …» / «ایجاد اولین حساب تفصیلی» (`H(parent)` در `Mr`): [open] فرم `wk` را با گروه زبانهٔ فعلی و جای سرگروه
+     * [parentKey] (فقط در گروه درختی؛ وگرنه سطح اول) باز می‌کند.
+     */
+    fun pickerAdd(parentKey: Int?, open: (groupId: String, parentPosition: Int?) -> Unit) {
+        if (editAccounts == null || _state.value.picker == 0) return
+        val parent = if (AccountWriteRules.isHierarchical(pickerGroup)) parentKey?.let { pickerItems.getOrNull(it)?.account?.position } else null
+        open(pickerGroup, parent)
+    }
+
+    /**
+     * پس از ذخیرهٔ فرم انتخابگر (`ke` → `Oe`): فهرست تازه، سرگروه رکورد باز، زبانهٔ گروه رکورد، جست‌وجوی پاک و پیام
+     * «حساب «…» با موفقیت ثبت شد ✨».
+     */
+    fun pickerAccountSaved(record: AccountRecord) {
+        viewModelScope.launch {
+            reloadPickerItems()
+            record.parentId?.let { parent -> if (parent !in pickerExpanded) pickerExpanded = pickerExpanded + parent }
+            record.group?.let { pickerGroup = it }
+            pickerQuery = ""
+            refreshPicker()
+            _state.update { it.copy(toast = TransactionToastUi(TransactionToastUi.nextId(), AccountWriteRules.pickerSavedToast(record.name))) }
+        }
+    }
+
+    private suspend fun reloadPickerItems() {
+        pickerItems = pickerAccounts()
+        pickerKeys = pickerItems.withIndex().associate { it.value to it.index }
     }
 
     private fun allowedGroups(which: Int): List<String> = when (which) {

@@ -72,8 +72,8 @@ import com.maymoney.app.ui.theme.Vazirmatn
 /**
  * انتخابگر درختی حساب، پورت تمام‌صفحهٔ `Mr` در `067-inline.js` (با اسکریپت‌های 080 و 099): سربرگ با عنوان ردیف فرم،
  * زبانه‌های گروه، جست‌وجو، «N سرفصل/حساب»، سنجاق‌شده‌ها و سرگروه‌های بازشونده (هزینه/درآمد) یا فهرست ساده. ابعاد از
- * computed style WebView در ۳۹۳dp. فقط-خواندنی: دکمه‌های سنجاق و «افزودن …» مثل WebView دیده می‌شوند ولی در Native
- * هنوز کاری نمی‌کنند (ثبت در ممیزی ۵ه-۱). کد حساب (قاعدهٔ 099) هیچ‌جا نشان داده نمی‌شود.
+ * computed style WebView در ۳۹۳dp. دکمه‌های سنجاق و «افزودن …» با [onPin]/[onAdd] کار می‌کنند (فاز C، C-3)؛ بی آن‌ها
+ * مثل پیش فقط ظاهرند (ممیزی ۵ه-۱). کد حساب (قاعدهٔ 099) هیچ‌جا نشان داده نمی‌شود.
  */
 @Composable
 fun AccountPickerSheet(
@@ -91,6 +91,10 @@ fun AccountPickerSheet(
     specialHeight: Float = 0f,
     /** فاز C (C-6): دکمه‌های «افزودن سرفصل/زیرمجموعه/حساب جدید …» (`g` در `Mr`: فقط با `onSaveAccount`)؛ انتخابگر بودجه بی آن‌هاست. */
     showAddButtons: Boolean = true,
+    /** فاز C (C-3): دکمهٔ سنجاق ردیف‌ها و تراشه‌ها (`onTogglePin` = `_e`)؛ null ⇒ فقط ظاهر. */
+    onPin: ((Int) -> Unit)? = null,
+    /** فاز C (C-3): «افزودن …» و «ایجاد اولین حساب تفصیلی» (`H(parent)` در `Mr`): کلید سرگروه یا null؛ null ⇒ فقط ظاهر. */
+    onAdd: ((Int?) -> Unit)? = null,
 ) {
     val density = LocalDensity.current
     // A-2: برگه خودش RTL و fontScale ۱ را می‌دهد (مثل `JalaliDatePickerSheet`)؛ پیش‌تر فقط فرم میزبان RTL بود و آزمون تصویری
@@ -100,7 +104,7 @@ fun AccountPickerSheet(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalWebTextMetrics provides true,
-    ) { PickerContent(state, onTab, onSearch, onToggle, onChoose, onDismiss, subtitle, special, specialHeight, showAddButtons) }
+    ) { PickerContent(state, onTab, onSearch, onToggle, onChoose, onDismiss, subtitle, special, specialHeight, showAddButtons, PickerWrite(onPin, onAdd)) }
 }
 
 @Composable
@@ -115,6 +119,7 @@ private fun PickerContent(
     special: (@Composable () -> Unit)? = null,
     specialHeight: Float = 0f,
     showAddButtons: Boolean = true,
+    write: PickerWrite = PickerWrite(null, null),
 ) {
     Column(
         Modifier
@@ -144,10 +149,10 @@ private fun PickerContent(
                 .padding(horizontal = 15.dp, vertical = 11.25.dp),
         ) {
             if (state.pinned.isNotEmpty()) {
-                PinnedSection(state, onChoose)
+                PinnedSection(state, onChoose, write)
                 Spacer(Modifier.height(9.375.dp))
             }
-            if (state.hierarchical) HierarchicalList(state, onToggle, onChoose, showAddButtons) else FlatList(state, onChoose, showAddButtons)
+            if (state.hierarchical) HierarchicalList(state, onToggle, onChoose, showAddButtons, write) else FlatList(state, onChoose, showAddButtons, write)
         }
     }
 }
@@ -312,7 +317,7 @@ private fun Emoji(text: String, size: Float, color: Color = AccountPickerColors.
 }
 
 @Composable
-private fun PinnedSection(state: AccountPickerUiState, onChoose: (Int) -> Unit) {
+private fun PinnedSection(state: AccountPickerUiState, onChoose: (Int) -> Unit, write: PickerWrite) {
     val shape = RoundedCornerShape(15.dp)
     Column(
         // ارتفاع CSS: حاشیه ۱ + `p-2` ۷٫۵ + سطر ۱۵٫۷۵ + ۵٫۶۲۵ + تراشه‌ها ۳۵٫۷۵ + ۷٫۵ + ۱ = ۷۴٫۱۲۵ (بی آن گرد کردن px ~۰٫۵dp می‌افزود).
@@ -346,8 +351,8 @@ private fun PinnedSection(state: AccountPickerUiState, onChoose: (Int) -> Unit) 
                 ) {
                     if (item.bankBackground != null) PickerBankLogo(item, 16.dp) else Emoji(item.picture, 13.125f, text)
                     WebText(item.name, 11.25f, text, FontWeight.Bold, lineHeight = 14.0625f, modifier = Modifier.widthIn(max = 110.dp), overflow = TextOverflow.Ellipsis)
-                    // برداشتن سنجاق هنوز بومی نیست (فقط ظاهر).
-                    Box(Modifier.padding(1.875.dp)) { LucideIcon(Lucide.PinOff, 10.dp, AccountPickerColors.Chevron) }
+                    // C-3: برداشتن سنجاق (`Ee(ge, xe)`).
+                    Box(Modifier.then(write.pinModifier(item.key)).padding(1.875.dp)) { LucideIcon(Lucide.PinOff, 10.dp, AccountPickerColors.Chevron) }
                 }
             }
         }
@@ -355,21 +360,21 @@ private fun PinnedSection(state: AccountPickerUiState, onChoose: (Int) -> Unit) 
 }
 
 @Composable
-private fun HierarchicalList(state: AccountPickerUiState, onToggle: (Int) -> Unit, onChoose: (Int) -> Unit, showAddButtons: Boolean) {
+private fun HierarchicalList(state: AccountPickerUiState, onToggle: (Int) -> Unit, onChoose: (Int) -> Unit, showAddButtons: Boolean, write: PickerWrite) {
     Column(verticalArrangement = Arrangement.spacedBy(7.5.dp)) {
-        state.parents.forEach { parent -> ParentCard(parent, onToggle, onChoose, showAddButtons) }
+        state.parents.forEach { parent -> ParentCard(parent, onToggle, onChoose, showAddButtons, write) }
         if (state.parents.isEmpty()) EmptyText("سرفصلی در این گروه یافت نشد.")
-        // افزودن سرفصل هنوز بومی نیست (فقط ظاهر، مثل `onSaveAccount` WebView).
-        if (showAddButtons) AddButton("افزودن سرفصل جدید به «${state.groupLabel}» +")
+        // C-3: «افزودن سرفصل جدید» (`H(null)`).
+        if (showAddButtons) AddButton("افزودن سرفصل جدید به «${state.groupLabel}» +", write.addAction(null))
     }
 }
 
 @Composable
-private fun FlatList(state: AccountPickerUiState, onChoose: (Int) -> Unit, showAddButtons: Boolean) {
+private fun FlatList(state: AccountPickerUiState, onChoose: (Int) -> Unit, showAddButtons: Boolean, write: PickerWrite) {
     Column(verticalArrangement = Arrangement.spacedBy(7.5.dp)) {
-        state.flat.forEach { item -> FlatRow(item, onChoose) }
+        state.flat.forEach { item -> FlatRow(item, onChoose, write) }
         if (state.flat.isEmpty()) EmptyText("حسابی در این سرفصل یافت نشد.")
-        if (showAddButtons) AddButton("افزودن حساب جدید به «${state.groupLabel}» +")
+        if (showAddButtons) AddButton("افزودن حساب جدید به «${state.groupLabel}» +", write.addAction(null))
     }
 }
 
@@ -381,12 +386,13 @@ private fun EmptyText(text: String) {
 }
 
 @Composable
-private fun AddButton(label: String) {
+private fun AddButton(label: String, onClick: (() -> Unit)?) {
     Row(
         Modifier
             .fillMaxWidth()
             .height(48.3.dp)
             .clip(RoundedCornerShape(15.dp))
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .background(AccountPickerColors.AddButtonBg)
             .dashedBorder(AccountPickerColors.AddButtonBorder, 15.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -409,12 +415,13 @@ private fun PictureBox(item: PickerItemUi) {
 }
 
 @Composable
-private fun TrailingIcons(item: PickerItemUi, pinSize: Dp, pinPadding: Dp, chevron: Dp, check: Dp, checkIcon: Dp) {
+private fun TrailingIcons(item: PickerItemUi, pinSize: Dp, pinPadding: Dp, chevron: Dp, check: Dp, checkIcon: Dp, write: PickerWrite) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
-        // سنجاق کردن هنوز بومی نیست (فقط ظاهر).
+        // C-3: سنجاق/برداشتن سنجاق (`Ee(ge, A)`؛ لمس به ردیف نمی‌رسد، مثل `stopPropagation`).
         Box(
             Modifier
                 .clip(RoundedCornerShape(7.5.dp))
+                .then(write.pinModifier(item.key))
                 .then(if (item.pinned) Modifier.background(AccountPickerColors.PinActiveBg) else Modifier)
                 .padding(pinPadding),
         ) { LucideIcon(if (item.pinned) Lucide.PinOff else Lucide.Pin, pinSize, if (item.pinned) AccountPickerColors.PinActiveIcon else AccountPickerColors.Muted) }
@@ -429,7 +436,7 @@ private fun TrailingIcons(item: PickerItemUi, pinSize: Dp, pinPadding: Dp, chevr
 }
 
 @Composable
-private fun FlatRow(item: PickerItemUi, onChoose: (Int) -> Unit) {
+private fun FlatRow(item: PickerItemUi, onChoose: (Int) -> Unit, write: PickerWrite) {
     val shape = RoundedCornerShape(15.dp)
     Row(
         Modifier
@@ -449,12 +456,12 @@ private fun FlatRow(item: PickerItemUi, onChoose: (Int) -> Unit) {
                 WebText(it, 10f, AccountPickerColors.FaintText, lineHeight = 15f, modifier = Modifier.padding(top = 1.875.dp), overflow = TextOverflow.Ellipsis)
             }
         }
-        TrailingIcons(item, 15.dp, 5.625.dp, 16.dp, 22.5.dp, 14.dp)
+        TrailingIcons(item, 15.dp, 5.625.dp, 16.dp, 22.5.dp, 14.dp, write)
     }
 }
 
 @Composable
-private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose: (Int) -> Unit, showAddButtons: Boolean) {
+private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose: (Int) -> Unit, showAddButtons: Boolean, write: PickerWrite) {
     val shape = RoundedCornerShape(15.dp)
     val item = parent.item
     Column(Modifier.fillMaxWidth().clip(shape).background(AccountPickerColors.Card).border(1.dp, AccountPickerColors.CardBorder, shape)) {
@@ -502,14 +509,14 @@ private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose
                     Modifier.fillMaxWidth().padding(start = 8.5.dp, end = 8.5.dp, top = 7.5.dp, bottom = 8.5.dp),
                     verticalArrangement = Arrangement.spacedBy(3.75.dp),
                 ) {
-                    if (parent.childCount == 0) NoChildrenNote()
-                    parent.children.forEach { child -> ChildRow(child, onChoose) }
+                    if (parent.childCount == 0) NoChildrenNote(write.addAction(item.key))
+                    parent.children.forEach { child -> ChildRow(child, onChoose, write) }
                     if (parent.searching && parent.children.isEmpty()) {
                         Box(Modifier.fillMaxWidth().padding(vertical = 9.375.dp, horizontal = 15.dp), contentAlignment = Alignment.Center) {
                             WebText("زیرمجموعه‌ای مطابق جستجو در این دسته یافت نشد.", 11f, AccountPickerColors.FaintText, lineHeight = 16.5f)
                         }
                     }
-                    if (showAddButtons) AddChildButton(item.name)
+                    if (showAddButtons) AddChildButton(item.name, write.addAction(item.key))
                 }
             }
         }
@@ -517,7 +524,7 @@ private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose
 }
 
 @Composable
-private fun NoChildrenNote() {
+private fun NoChildrenNote(onAdd: (() -> Unit)?) {
     val shape = RoundedCornerShape(11.25.dp)
     Column(
         Modifier.fillMaxWidth().padding(vertical = 3.75.dp).clip(shape).background(AccountPickerColors.EmptyParentBg).border(1.dp, AccountPickerColors.EmptyParentBorder, shape).padding(12.25.dp),
@@ -529,9 +536,9 @@ private fun NoChildrenNote() {
             style = style(11f, AccountPickerColors.EmptyParentText, AccountPickerColors.PlainWeight, lineHeight = 16.5f, align = TextAlign.Center),
             modifier = Modifier.webLineBox(11f, 16.5f),
         )
-        // ساخت حساب تفصیلی هنوز بومی نیست (فقط ظاهر).
+        // C-3: «+ ایجاد اولین حساب تفصیلی» (`H(xe.id)`).
         Row(
-            Modifier.clip(RoundedCornerShape(11.25.dp)).background(AccountPickerColors.FirstChildBg).padding(horizontal = 11.25.dp, vertical = 5.625.dp),
+            Modifier.clip(RoundedCornerShape(11.25.dp)).then(if (onAdd != null) Modifier.clickable(onClick = onAdd) else Modifier).background(AccountPickerColors.FirstChildBg).padding(horizontal = 11.25.dp, vertical = 5.625.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(3.75.dp),
         ) {
@@ -542,7 +549,7 @@ private fun NoChildrenNote() {
 }
 
 @Composable
-private fun AddChildButton(parentName: String) {
+private fun AddChildButton(parentName: String, onClick: (() -> Unit)?) {
     val shape = RoundedCornerShape(11.25.dp)
     Row(
         Modifier
@@ -550,6 +557,7 @@ private fun AddChildButton(parentName: String) {
             .fillMaxWidth()
             .height(38.8.dp)
             .clip(shape)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .background(AccountPickerColors.AddChildBg)
             .dashedBorder(AccountPickerColors.AddChildBorder, 11.25.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -561,7 +569,7 @@ private fun AddChildButton(parentName: String) {
 }
 
 @Composable
-private fun ChildRow(item: PickerItemUi, onChoose: (Int) -> Unit) {
+private fun ChildRow(item: PickerItemUi, onChoose: (Int) -> Unit, write: PickerWrite) {
     val shape = RoundedCornerShape(11.25.dp)
     Row(
         Modifier
@@ -589,7 +597,7 @@ private fun ChildRow(item: PickerItemUi, onChoose: (Int) -> Unit) {
                 WebText(it, 10f, AccountPickerColors.FaintText, lineHeight = 15f, modifier = Modifier.padding(top = 1.875.dp), overflow = TextOverflow.Ellipsis)
             }
         }
-        TrailingIcons(item, 14.dp, 5.625.dp, 14.dp, 18.75.dp, 12.dp)
+        TrailingIcons(item, 14.dp, 5.625.dp, 14.dp, 18.75.dp, 12.dp, write)
     }
 }
 
@@ -619,3 +627,10 @@ private fun PickerBankLogo(item: PickerItemUi, size: Dp) {
 
 private const val DEFAULT_BANK_ICON =
     "M14 20L24 13L34 20V22H14V20ZM16 24H18V31H16V24ZM21 24H23V31H21V24ZM26 24H28V31H26V24ZM31 24H33V31H31V24ZM13 32H35V34H13V32Z"
+
+/** فاز C (C-3): کنش‌های نوشتن انتخابگر؛ هر کدام null بماند دکمه‌اش مثل پیش فقط ظاهر است. */
+private class PickerWrite(val onPin: ((Int) -> Unit)?, val onAdd: ((Int?) -> Unit)?) {
+    fun pinModifier(key: Int): Modifier = onPin?.let { pin -> Modifier.clickable { pin(key) } } ?: Modifier
+
+    fun addAction(parentKey: Int?): (() -> Unit)? = onAdd?.let { add -> { add(parentKey) } }
+}

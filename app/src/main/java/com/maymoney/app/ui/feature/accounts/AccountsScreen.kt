@@ -627,6 +627,26 @@ private fun BankLogo(item: AccountRowUi, size: Dp) {
 private const val DEFAULT_BANK_ICON =
     "M14 20L24 13L34 20V22H14V20ZM16 24H18V31H16V24ZM21 24H23V31H21V24ZM26 24H28V31H26V24ZM31 24H33V31H31V24ZM13 32H35V34H13V32Z"
 
+/**
+ * فاز C (C-3): فرم `wk` («تعریف حساب/تفضیلی جدید»)، «انتخاب بانک» و صفحه‌کلید مانده روی انتخابگر حساب فرم سند (`Mr` → `wk`)؛
+ * همان لایه‌های صفحه با همان RTL/چگالی/معیار متن. بی فرم باز چیزی نمی‌کشد.
+ */
+@Composable
+fun AccountFormOverlay(state: AccountsUiState, actions: AccountActions) {
+    if (state.form == null) return
+    val density = LocalDensity.current
+    CompositionLocalProvider(
+        LocalAccountsPalette provides AccountsPalette.forTheme(state.themeRaw),
+        LocalLayoutDirection provides LayoutDirection.Rtl,
+        LocalDensity provides Density(density.density, fontScale = 1f),
+        LocalWebTextMetrics provides true,
+        LocalWebTabularDigits provides true,
+        LocalAccountActions provides actions,
+    ) {
+        AccountOverlays(state.copy(dialog = null, toast = null), actions)
+    }
+}
+
 /** لایه‌های فاز C (C-3) روی صفحه: فرم حساب، «انتخاب بانک»، صفحه‌کلید مانده، پنجره‌ها و پیام کوتاه حذف با «برگرداندن». */
 @Composable
 private fun AccountOverlays(state: AccountsUiState, actions: AccountActions) {
