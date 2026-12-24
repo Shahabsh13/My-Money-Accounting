@@ -335,9 +335,11 @@ private fun DateButton(
     onOpen: () -> Unit,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
+    bg: Color = p.DateBg,
+    border: Color = p.DateBorder,
 ) {
     Row(
-        Modifier.fillMaxWidth().height(53.8.dp).boxed(p.DateBg, p.DateBorder, 15f).clickable(onClick = onOpen).padding(horizontal = 12.25.dp),
+        Modifier.fillMaxWidth().height(53.8.dp).boxed(bg, border, 15f).clickable(onClick = onOpen).padding(horizontal = 12.25.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(Modifier.weight(1f).padding(start = 3.75.dp), horizontalArrangement = Arrangement.spacedBy(11.25.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -513,7 +515,12 @@ private fun PaymentForm(f: ChequePaymentUi, p: ChequeDialogPalette, actions: Che
         }
         Column(verticalArrangement = Arrangement.spacedBy(5.625.dp)) {
             Label("تاریخ پرداخت", p)
-            DateButton(f.dateLabel, f.canPrevious, f.canNext, p, actions.paymentOpenDatePicker, { actions.paymentShift(-1) }, { actions.paymentShift(1) })
+            // روشن: جعبهٔ تاریخ فرم 144 سفید با کادر `slate-200` (جعبهٔ تاریخ وصول 142 همان `DateBg`).
+            DateButton(
+                f.dateLabel, f.canPrevious, f.canNext, p, actions.paymentOpenDatePicker, { actions.paymentShift(-1) }, { actions.paymentShift(1) },
+                bg = if (p.isLight) Color.White else p.DateBg,
+                border = if (p.isLight) Color(0xFFE2E8F0) else p.DateBorder,
+            )
         }
         Column(verticalArrangement = Arrangement.spacedBy(5.625.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(3.75.dp), verticalAlignment = Alignment.CenterVertically) {
