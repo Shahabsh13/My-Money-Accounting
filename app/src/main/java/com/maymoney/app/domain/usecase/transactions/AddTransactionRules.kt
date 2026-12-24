@@ -48,12 +48,23 @@ object AddTransactionRules {
     /**
      * خطاهای `nt` هر دو شاخه: سند مرکب ([CompoundDocumentRules.validate]، [money] قالب `Ze`) یا سند ساده ([validate]).
      */
-    fun validateAny(draft: TransactionDraft, accounts: List<Account>, money: (Long) -> String): List<TransactionDraftError> =
-        if (draft.compound) CompoundDocumentRules.validate(draft, accounts, money) else validate(draft, accounts)
+    fun validateAny(draft: TransactionDraft, accounts: List<Account>, money: (Long) -> String): List<TransactionDraftError> = when {
+        draft.compound -> CompoundDocumentRules.validate(draft, accounts, money)
+        // C-4b: روش «چک صیادی» (`zt`).
+        CheckFormRules.applies(draft) -> CheckFormRules.validate(draft, accounts)
+        else -> validate(draft, accounts)
+    }
 
-    /** رکورد نهایی هر دو شاخه (`Bt` مرکب یا `Xs` ساده). */
-    fun buildAny(draft: TransactionDraft, id: Long, documentNumber: Long, time: String, today: String): Transaction =
-        if (draft.compound) CompoundDocumentRules.build(draft, id, documentNumber, time, today) else build(draft, id, documentNumber, time, today)
+    /** رکورد نهایی هر سه شاخه (`Bt` مرکب، `Xs` چک با حساب سیستمی `Kt` از [accounts]، یا `Xs` ساده). */
+    fun buildAny(draft: TransactionDraft, id: Long, documentNumber: Long, time: String, today: String, accounts: List<Account> = emptyList()): Transaction = when {
+        draft.compound -> CompoundDocumentRules.build(draft, id, documentNumber, time, today)
+        CheckFormRules.applies(draft) -> CheckFormRules.build(
+            draft,
+            CheckFormRules.systemAccount(draft.type, accounts)?.name ?: CheckFormRules.systemName(draft.type),
+            id, documentNumber, time, today,
+        )
+        else -> build(draft, id, documentNumber, time, today)
+    }
 
     /** خطاهای `nt` به همان ترتیب WebView. */
     fun validate(draft: TransactionDraft, accounts: List<Account>): List<TransactionDraftError> {

@@ -78,4 +78,10 @@ data class AddTransactionUiState(
     val attachment: AttachmentUi = AttachmentUi(),
     /** فرم «ثبت سند اصلاحی» (`f.isReversal`)؛ null برای فرم عادی. */
     val correction: CorrectionFormUi? = null,
+    /** فاز C (C-4b): روش سند (`normal` / `check`)؛ زبانهٔ «چک صیادی» فقط برای دریافت/پرداخت ساده. */
+    val method: String = "normal",
+    /** زبانهٔ روش مقابل قفل (فرم ویرایش، `data-hesabno-tx-edit-mode-locked`). */
+    val methodLocked: Boolean = false,
+    /** بخش «مشخصات چک صیادی» (فقط با روش `check`). */
+    val check: CheckFormUi? = null,
 )

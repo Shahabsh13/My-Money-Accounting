@@ -150,15 +150,19 @@ fun AddTransactionScreen(
                             if (state.compoundOn && compound != null) {
                                 CompoundForm(compound, state.description, onDescription, actions, locked, state.themeRaw)
                             } else {
-                                MethodTabs()
+                                // C-4b: زبانه‌های روش («عادی / چک صیادی»؛ `!fe && k !== "transfer"` قابل لمس).
+                                MethodTabs(state.method, state.methodLocked, correction == null && state.type != "transfer", state.themeRaw, actions.onMethod)
                                 // خطاها مثل WebView درون هر فیلد (067 `gt &&` + 054–056)؛ فهرست جدای خطا در WebView نیست.
                                 val fieldErrors = if (state.showErrors) state.fieldErrors else emptyMap()
-                                AmountPanel(state, fieldErrors["amount"]) { onOpenKeypad(1) }
-                                AccountsPanel(state, fieldErrors, onOpenPicker)
+                                val check = state.check
+                                AmountPanel(state, fieldErrors["amount"], check != null) { onOpenKeypad(1) }
+                                AccountsPanel(state, fieldErrors, onOpenPicker, check)
+                                if (check != null) CheckSection(state.type, check, fieldErrors, state.themeRaw, actions)
                                 DescriptionField(state.description, onDescription)
-                                if (state.feeApplies) FeePanel(state, fieldErrors["fee"], onToggleFee) { onOpenKeypad(2) }
+                                // 136: بخش کارمزد در فرم چک پنهان است.
+                                if (state.feeApplies && check == null) FeePanel(state, fieldErrors["fee"], onToggleFee) { onOpenKeypad(2) }
                             }
-                            AttachmentSection(state.attachment, state.themeRaw, actions, locked)
+                            AttachmentSection(state.attachment, state.themeRaw, actions, locked, cheque = state.check != null && !state.compoundOn)
                             MoreOptionsSection(state.more, state.themeRaw, actions, locked)
                         }
                     }
@@ -199,6 +203,8 @@ fun AddTransactionScreen(
                     onDateSelected = onDateSelected,
                     onDismiss = onCloseDatePicker,
                     maxDate = picker.maxDate,
+                    // C-4b: سررسید چک (`B0 allowFuture`).
+                    allowFuture = picker.due,
                     themeRaw = state.themeRaw,
                 )
             }
@@ -369,23 +375,6 @@ private fun DateRow(state: AddTransactionUiState, onPreviousDay: () -> Unit, onN
     }
 }
 
-@Composable
-private fun MethodTabs() {
-    Row(
-        modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.MethodBorder, 11.25.dp).padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(3.75.dp),
-    ) {
-        Box(Modifier.weight(1f).height(30.dp).clip(RoundedCornerShape(7.5.dp)).background(AddTransactionColors.MethodActive), contentAlignment = Alignment.Center) {
-            WebText("عادی (نقد / واریز بانکی)", 11.25f, AddTransactionColors.MethodActiveText, FontWeight.Bold, lineHeight = 15f)
-        }
-        // چک صیادی هنوز بومی نیست (فقط ظاهر زبانه).
-        Row(Modifier.weight(1f).height(30.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally)) {
-            LucideIcon(Lucide.ReceiptText, 15.dp, AddTransactionColors.Muted)
-            WebText("چک صیادی", 11.25f, AddTransactionColors.Muted, FontWeight.Bold, lineHeight = 15f)
-        }
-    }
-}
-
 /**
  * فیلد مبلغ فقط-خواندنی (`readonly`، `inputmode=none` در 214): لمس آن صفحه‌کلید مبلغ را باز می‌کند و صفحه‌کلید سیستم
  * هرگز باز نمی‌شود.
@@ -417,7 +406,7 @@ private fun AmountInput(value: String, onTap: () -> Unit, size: Float, weight: F
 }
 
 @Composable
-private fun AmountPanel(state: AddTransactionUiState, error: String?, onTap: () -> Unit) {
+private fun AmountPanel(state: AddTransactionUiState, error: String?, check: Boolean, onTap: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -428,7 +417,7 @@ private fun AmountPanel(state: AddTransactionUiState, error: String?, onTap: () 
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
             LucideIcon(Lucide.CircleDollarSign, 16.dp, AddTransactionColors.accent(state.type))
-            WebText("مبلغ تراکنش", 11.25f, AddTransactionColors.MutedLabel, AddTransactionColors.LabelWeight, lineHeight = 15f)
+            WebText(if (check) "مبلغ چک" else "مبلغ تراکنش", 11.25f, AddTransactionColors.MutedLabel, AddTransactionColors.LabelWeight, lineHeight = 15f)
         }
         Row(Modifier.padding(top = 3.75.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
             AmountInput(state.amountText, onTap, 14f, FontWeight.Black, Modifier.weight(1f).height(20.5.dp))
@@ -446,7 +435,7 @@ private fun AmountPanel(state: AddTransactionUiState, error: String?, onTap: () 
 }
 
 @Composable
-private fun AccountsPanel(state: AddTransactionUiState, fieldErrors: Map<String, String>, onOpenPicker: (Int) -> Unit) {
+private fun AccountsPanel(state: AddTransactionUiState, fieldErrors: Map<String, String>, onOpenPicker: (Int) -> Unit, check: CheckFormUi? = null) {
     // بالا: padding ۱۱٫۲۵ + margin ۸٫۲۵ ردیف اول + قاب؛ پایین فقط padding ۱۱٫۲۵ + قاب (مرجع موبایل: بخش ۱۲۰٫۹، نه ۱۲۹).
     Column(
         modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp)
@@ -454,7 +443,9 @@ private fun AccountsPanel(state: AddTransactionUiState, fieldErrors: Map<String,
         verticalArrangement = Arrangement.spacedBy(13.1.dp),
     ) {
         AccountRow(state.partyLabel, state.partyName, state.partyPicture, state.partyPlaceholder, fieldErrors["party"]) { onOpenPicker(1) }
-        AccountRow(state.walletLabel, state.walletName, state.walletPicture, state.walletPlaceholder, fieldErrors["wallet"]) { onOpenPicker(2) }
+        // C-4b: چک «در جریان» ⇒ جعبهٔ غیرفعال حساب واسط «اسناد دریافتنی/پرداختنی» به‌جای انتخاب بانک/صندوق.
+        if (check != null) CheckSystemRow(state.walletLabel, check, state.themeRaw)
+        else AccountRow(state.walletLabel, state.walletName, state.walletPicture, state.walletPlaceholder, fieldErrors["wallet"]) { onOpenPicker(2) }
     }
 }
 

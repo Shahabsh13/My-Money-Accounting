@@ -31,6 +31,8 @@ import com.maymoney.app.domain.repository.ProjectFamilyPageRepository
 import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.usecase.transactions.AttachmentRules
 import com.maymoney.app.domain.usecase.transactions.CompoundDocumentRules
+import com.maymoney.app.domain.usecase.transactions.CheckFormRules
+import com.maymoney.app.domain.model.CheckDraft
 import com.maymoney.app.domain.usecase.transactions.CorrectionDocumentUseCase
 import com.maymoney.app.domain.usecase.transactions.TransactionMoreOptionsRules
 import com.maymoney.app.domain.usecase.transactions.AddTransactionRules
@@ -113,6 +115,15 @@ class AddTransactionViewModel(
     private var attachmentLabel = ""
     private var attachmentPreview: String? = null
 
+    // فاز C (C-4b): روش «چک صیادی» (`_`، `ze`، `Oe`، `pe`، `se`، `X`، `Se`).
+    private var method = "normal"
+    private var checkNumber = ""
+    private var sayadiId = ""
+    private var dueDate: JalaliDate? = null
+    private var issuerBank = ""
+    private var checkBank: Account? = null
+    private var checkStatus = CheckFormRules.IN_PROGRESS
+
     /** قاعدهٔ فشرده‌سازی «انتخاب تصویر» برای میزبان ([AttachmentImageReader]). */
     val attachmentPolicy = AttachmentImagePolicy(AttachmentRules::shouldCompress, AttachmentRules::scaledSize, AttachmentRules.QUALITY)
 
@@ -135,6 +146,13 @@ class AddTransactionViewModel(
         refundError = null
         legSource = true
         legIndex = 0
+        method = "normal"
+        checkNumber = ""
+        sayadiId = ""
+        dueDate = null
+        issuerBank = ""
+        checkBank = null
+        checkStatus = CheckFormRules.IN_PROGRESS
     }
 
     /** فرم «ثبت سند اصلاحی» (`f.isReversal`): فیلدها جز تاریخ قفل‌اند (حالت «اصلاح سند») یا پنهان (حالت «برگشت وجه»). */
@@ -304,6 +322,13 @@ class AddTransactionViewModel(
 
     /** «تأیید تاریخ»: تاریخ در انتظار انتخابگر تاریخ سند می‌شود. */
     fun setDate(value: JalaliDate) {
+        if (_state.value.datePicker?.due == true) {
+            dueDate = value
+            _state.update { it.copy(datePicker = null) }
+            refreshCheck()
+            revalidate()
+            return
+        }
         date = value
         dateTouched = true
         _state.update { it.copy(datePicker = null) }
@@ -381,8 +406,10 @@ class AddTransactionViewModel(
             1 -> party = account
             2 -> wallet = account
             3 -> updateLeg(legSource, legIndex) { it.copy(account = account) }
+            4 -> checkBank = account
         }
         _state.update { it.copy(picker = 0, pickerState = null, partyName = party?.name, walletName = wallet?.name, partyPicture = party?.picture, walletPicture = wallet?.picture) }
+        refreshCheck()
         revalidate()
     }
 
@@ -443,17 +470,19 @@ class AddTransactionViewModel(
     private fun allowedGroups(which: Int): List<String> = when (which) {
         1 -> AddTransactionRules.partyGroups(_state.value.type)
         3 -> if (legSource) CompoundDocumentRules.sourceGroups(_state.value.type) else CompoundDocumentRules.destinationGroups(_state.value.type)
+        4 -> CHECK_BANK_GROUPS
         else -> AddTransactionRules.walletGroups
     }
 
     private fun selectedId(which: Int): LegacyId? = when (which) {
         1 -> party?.id
         3 -> legs(legSource).getOrNull(legIndex)?.account?.id
+        4 -> checkBank?.id
         else -> wallet?.id
     }
 
     private fun excludeId(which: Int): LegacyId? =
-        if (which == 3 || _state.value.type != "transfer") null else if (which == 1) wallet?.id else party?.id
+        if (which >= 3 || _state.value.type != "transfer") null else if (which == 1) wallet?.id else party?.id
 
     private fun refreshPicker() {
         val which = _state.value.picker
@@ -464,6 +493,7 @@ class AddTransactionViewModel(
         val title = when (which) {
             1 -> _state.value.partyLabel
             3 -> CompoundDocumentRules.pickerTitle(_state.value.type, legSource, legIndex)
+            4 -> CHECK_BANK_TITLE
             else -> _state.value.walletLabel
         }
         _state.update { it.copy(pickerState = pickerUi(view, title, selectedId(which))) }
@@ -598,6 +628,8 @@ class AddTransactionViewModel(
             compoundLabel = AddTransactionFormatter.compoundLabel(type),
             compoundOn = p.compound,
             modeLocked = !reversal,
+            // C-4b: فرم ویرایش سند غیراصلاحی زبانهٔ روش مقابل («چک صیادی») را قفل می‌کند.
+            methodLocked = !reversal,
         )
         loadOptions(p.project, p.familyMember)
         refreshDate()
@@ -731,7 +763,7 @@ class AddTransactionViewModel(
     }
 
     private fun fieldErrorsFor(errors: List<com.maymoney.app.domain.model.TransactionDraftError>): Map<String, String> =
-        _state.value.let { AddTransactionFormatter.inlineErrors(errors, it.partyLabel, it.walletLabel, it.partyName) }
+        _state.value.let { AddTransactionFormatter.inlineErrors(errors, it.partyLabel, it.walletLabel, it.partyName, check = isCheck()) }
 
     private fun draft() = TransactionDraft(
         type = _state.value.type,
@@ -749,7 +781,9 @@ class AddTransactionViewModel(
         project = _state.value.more.project,
         familyMember = _state.value.more.member,
         attachment = attachmentValue,
-    )
+        method = if (isCheck()) CheckFormRules.METHOD else "normal",
+        check = if (isCheck()) CheckDraft(checkNumber, sayadiId, dueDate?.toStorageString().orEmpty(), issuerBank, checkBank, checkStatus) else null,
+    ).let { if (isCheck()) it.copy(feeEnabled = false, feeAmount = 0) else it }
 
     private fun revalidate() {
         val errors = AddTransactionRules.validateAny(draft(), accounts, ::money)
@@ -774,6 +808,8 @@ class AddTransactionViewModel(
                 )
             }
         }
+        // C-4b: زبانهٔ روش در فرم مرکب پنهان است؛ برگشت به فرم ساده روش قبلی (`_`) را نگه می‌دارد.
+        refreshCheck()
         revalidate()
     }
 
@@ -1049,7 +1085,102 @@ class AddTransactionViewModel(
         }
     }
 
+    // ——— فاز C (C-4b): روش «چک صیادی» (`zt`) ———
+
+    private fun isCheck(): Boolean = CheckFormRules.applies(method, _state.value.type) && !_state.value.compoundOn
+
+    /**
+     * زبانهٔ «عادی / چک صیادی» (`z(...)`, `Et(!1)`): خطاهای نشان‌داده پاک می‌شوند؛ فرم ویرایش و فرم اصلاحی زبانه را عوض نمی‌کنند.
+     * با چک: 096 سررسید خالی را امروز می‌کند (کلیک روز بعد و قبل) و 136 کلید کارمزد را خاموش و مبلغش را پاک می‌کند.
+     */
+    fun setMethod(value: String) {
+        val s = _state.value
+        if (s.editing || formLocked() || s.compoundOn || s.type == "transfer" || value == method) return
+        method = if (value == CheckFormRules.METHOD) CheckFormRules.METHOD else "normal"
+        if (method == CheckFormRules.METHOD) {
+            if (dueDate == null) dueDate = localToday()
+            feeDigits = ""
+            if (keypadDraft.isNotEmpty() && s.keypad?.field == 2) keypadClose()
+            _state.update { it.copy(feeEnabled = false, feeText = "") }
+        }
+        _state.update { it.copy(showErrors = false, method = method) }
+        refreshCheck()
+        revalidate()
+    }
+
+    fun setCheckNumber(text: String) {
+        checkNumber = text
+        refreshCheck()
+        revalidate()
+    }
+
+    /** `maxLength: 16`. */
+    fun setSayadiId(text: String) {
+        sayadiId = text.take(16)
+        refreshCheck()
+    }
+
+    fun setIssuerBank(text: String) {
+        issuerBank = text
+        refreshCheck()
+        revalidate()
+    }
+
+    /** روز قبل/بعد ردیف سررسید (`B0 allowFuture`: بی سقف). */
+    fun dueShift(days: Int) {
+        dueDate = JalaliDays.shift(dueDate ?: localToday(), days)
+        refreshCheck()
+        revalidate()
+    }
+
+    /** «+N ماه»: `lr(Rt(), N)` از امروز. */
+    fun quickDue(months: Int) {
+        dueDate = JalaliCalendar.addMonths(localToday(), months)
+        refreshCheck()
+        revalidate()
+    }
+
+    fun openDuePicker() {
+        keypadClose()
+        val today = localToday()
+        _state.update { it.copy(datePicker = DatePickerUiState(dueDate ?: today, today, today, due = true)) }
+    }
+
+    private fun refreshCheck() {
+        val s = _state.value
+        if (!isCheck()) {
+            _state.update { it.copy(check = null, subtitle = baseSubtitle(it)) }
+            return
+        }
+        val type = s.type
+        val system = CheckFormRules.systemAccount(type, accounts)
+        val due = dueDate
+        val ui = CheckFormUi(
+            chip = if (type == "expense") "چک صادرشده (پرداختی)" else null,
+            systemName = system?.name ?: "حساب اسناد",
+            systemPicture = system?.picture?.takeIf { it.isNotEmpty() } ?: "\uD83D\uDCC4",
+            statusLabel = CheckFormRules.statusLabel(checkStatus),
+            cleared = checkStatus == CheckFormRules.CLEARED,
+            dueBadge = CheckFormRules.dueBadge(due?.toStorageString().orEmpty()),
+            dueLabel = due?.let { AddTransactionFormatter.dateLabel(it, localToday()) }.orEmpty(),
+            number = checkNumber,
+            sayadiId = sayadiId,
+            issuerBank = issuerBank,
+            checkBankName = checkBank?.name,
+            checkBankPicture = checkBank?.picture,
+        )
+        _state.update { it.copy(check = ui, subtitle = baseSubtitle(it) + " (با چک صیادی)") }
+    }
+
+    /** زیرعنوان سربرگ بی پسوند چک (`Lt.subtitle`). */
+    private fun baseSubtitle(s: AddTransactionUiState): String =
+        if (s.editing || s.correction != null || s.compoundOn) s.subtitle.removeSuffix(" (با چک صیادی)") else AddTransactionFormatter.subtitle(s.type)
+
     companion object {
+        /** «انتخاب بانک دسته چک» (`Mr` با `allowedGroups: ["bank"]`). */
+        const val CHECK_BANK_TITLE = "انتخاب بانک دسته چک"
+        val CHECK_BANK_GROUPS = listOf("bank")
+
         /** یادآوری Native «همیشه در حالت گزینه‌های بیشتر» (کلید `hesabno:` WebView فقط به‌عنوان مقدار مهاجرت‌شده خوانده می‌شود). */
         const val NATIVE_ALWAYS_OPEN_KEY = "native:always_show_more_tx_options"
     }

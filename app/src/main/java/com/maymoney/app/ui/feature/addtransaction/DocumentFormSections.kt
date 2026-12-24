@@ -396,7 +396,7 @@ private fun rememberDataUrlBitmap(dataUrl: String?): ImageBitmap? = remember(dat
 
 /** «تصویر فیش / سند پیوست»: «انتخاب تصویر» یا نام پیوست با سطل، و ردیف پیش‌نمایش. */
 @Composable
-internal fun AttachmentSection(att: AttachmentUi, themeRaw: String?, actions: DocumentFormActions, locked: Boolean) {
+internal fun AttachmentSection(att: AttachmentUi, themeRaw: String?, actions: DocumentFormActions, locked: Boolean, cheque: Boolean = false) {
     val p = DocumentFormPalette.forTheme(themeRaw)
     Column(
         Modifier.fillMaxWidth().panel(AddTransactionColors.AttachBg, AddTransactionColors.DateBorder, 15.dp).padding(horizontal = 14.125.dp, vertical = 14.125.dp),
@@ -404,8 +404,9 @@ internal fun AttachmentSection(att: AttachmentUi, themeRaw: String?, actions: Do
     ) {
         Row(Modifier.fillMaxWidth().heightIn(min = 28.3.dp), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
-                LucideIcon(Lucide.Paperclip, 18.dp, AddTransactionColors.AttachIcon)
-                WebText("تصویر فیش / سند پیوست", 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f)
+                // C-4b: فرم چک «تصویر چک» با نماد تصویر (`zt ? _1 : …`).
+                LucideIcon(if (cheque) Lucide.Image else Lucide.Paperclip, 18.dp, AddTransactionColors.AttachIcon)
+                WebText(if (cheque) "تصویر چک" else "تصویر فیش / سند پیوست", 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f)
             }
             if (att.label.isNotEmpty()) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
@@ -422,7 +423,7 @@ internal fun AttachmentSection(att: AttachmentUi, themeRaw: String?, actions: Do
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(5.625.dp),
                 ) {
-                    LucideIcon(Lucide.Paperclip, 14.dp, AddTransactionColors.AttachIcon)
+                    LucideIcon(if (cheque) Lucide.Image else Lucide.Paperclip, 14.dp, AddTransactionColors.AttachIcon)
                     WebText("انتخاب تصویر", 11.25f, AddTransactionColors.AttachButtonText, AddTransactionColors.LabelWeight, lineHeight = 15f)
                 }
             }

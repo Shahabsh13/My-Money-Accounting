@@ -27,4 +27,18 @@ data class DocumentFormActions(
     val onRefundAmount: () -> Unit = {},
     val onRefundDescription: (String) -> Unit = {},
     val onSaveRefund: () -> Unit = {},
+    // ── فاز C (C-4b): روش «چک صیادی» ──
+    /** زبانهٔ روش: `normal` / `check`. */
+    val onMethod: (String) -> Unit = {},
+    /** ردیف سررسید: روز قبل/بعد و انتخابگر تقویمی (`allowFuture`). */
+    val onDuePrevious: () -> Unit = {},
+    val onDueNext: () -> Unit = {},
+    val onDuePicker: () -> Unit = {},
+    /** «+N ماه» (`lr(Rt(), N)`). */
+    val onQuickDue: (Int) -> Unit = {},
+    val onCheckNumber: (String) -> Unit = {},
+    val onSayadiId: (String) -> Unit = {},
+    val onIssuerBank: (String) -> Unit = {},
+    /** «حساب بانکی صاحب دسته‌چک» (انتخابگر فقط بانک). */
+    val onCheckBank: () -> Unit = {},
 )

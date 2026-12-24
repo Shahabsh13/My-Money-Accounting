@@ -614,7 +614,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                         onRefundAmount = { addViewModel.openKeypad(4) },
                         onRefundDescription = addViewModel::setRefundDescription,
                         onSaveRefund = addViewModel::saveRefund,
-                    ),
+                    ).withCheck(addViewModel),
                     // C-3: سنجاق و «افزودن …» انتخابگر حساب؛ فرم `wk` روی انتخابگر با AccountsViewModel.
                     onPickerPin = addViewModel::pickerPin,
                     onPickerAdd = { key -> addViewModel.pickerAdd(key) { group, parent -> accountsViewModel.openPickerForm(group, parent, addViewModel::pickerAccountSaved) } },
@@ -1506,3 +1506,21 @@ private fun NativeMigrationPreviewScreen(migrationViewModel: NativeMigrationView
         }
     }
 }
+
+/**
+ * فاز C (C-4b): کنش‌های روش «چک صیادی» فرم سند. بیرون از لامبدای `setContent` تا بدنهٔ آن از سقف ۶۴KB متد JVM نگذرد
+ * («Method too large»، مثل C-3).
+ */
+private fun com.maymoney.app.ui.feature.addtransaction.DocumentFormActions.withCheck(
+    vm: com.maymoney.app.ui.feature.addtransaction.AddTransactionViewModel,
+) = copy(
+    onMethod = vm::setMethod,
+    onDuePrevious = { vm.dueShift(-1) },
+    onDueNext = { vm.dueShift(1) },
+    onDuePicker = vm::openDuePicker,
+    onQuickDue = vm::quickDue,
+    onCheckNumber = vm::setCheckNumber,
+    onSayadiId = vm::setSayadiId,
+    onIssuerBank = vm::setIssuerBank,
+    onCheckBank = { vm.openPicker(4) },
+)

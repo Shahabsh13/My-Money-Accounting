@@ -1,0 +1,1106 @@
+{
+  "today": "1405/09/16",
+  "accounts": [
+    {
+      "id": 1,
+      "group": "bank",
+      "code": "11001",
+      "name": "بانک ملت",
+      "picture": "🏦",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 2,
+      "group": "cash",
+      "code": "11101",
+      "name": "صندوق",
+      "picture": "💵",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 3,
+      "group": "expense",
+      "code": "501",
+      "name": "خوراک",
+      "picture": "🍞",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 4,
+      "group": "expense",
+      "code": "50101",
+      "name": "نان",
+      "picture": "🥖",
+      "parentId": 3,
+      "active": true
+    },
+    {
+      "id": 5,
+      "group": "expense",
+      "code": "502",
+      "name": "اجاره",
+      "picture": "🏠",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 6,
+      "group": "income",
+      "code": "401",
+      "name": "حقوق",
+      "picture": "💰",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 9,
+      "group": "person",
+      "code": "13001",
+      "name": "علی",
+      "picture": "👤",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 10,
+      "group": "bank",
+      "code": "11002",
+      "name": "بانک ملی",
+      "picture": "🏦",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 22,
+      "group": "asset",
+      "code": "106",
+      "name": "اسناد دریافتنی",
+      "picture": "📄",
+      "parentId": null,
+      "active": true,
+      "pinned": false,
+      "system": true
+    },
+    {
+      "id": 23,
+      "group": "liability",
+      "code": "206",
+      "name": "اسناد پرداختنی",
+      "picture": "🧾",
+      "parentId": null,
+      "active": true,
+      "pinned": false,
+      "system": true
+    }
+  ],
+  "accountsWithoutSystem": [
+    {
+      "id": 1,
+      "group": "bank",
+      "code": "11001",
+      "name": "بانک ملت",
+      "picture": "🏦",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 2,
+      "group": "cash",
+      "code": "11101",
+      "name": "صندوق",
+      "picture": "💵",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 3,
+      "group": "expense",
+      "code": "501",
+      "name": "خوراک",
+      "picture": "🍞",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 4,
+      "group": "expense",
+      "code": "50101",
+      "name": "نان",
+      "picture": "🥖",
+      "parentId": 3,
+      "active": true
+    },
+    {
+      "id": 5,
+      "group": "expense",
+      "code": "502",
+      "name": "اجاره",
+      "picture": "🏠",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 6,
+      "group": "income",
+      "code": "401",
+      "name": "حقوق",
+      "picture": "💰",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 9,
+      "group": "person",
+      "code": "13001",
+      "name": "علی",
+      "picture": "👤",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 10,
+      "group": "bank",
+      "code": "11002",
+      "name": "بانک ملی",
+      "picture": "🏦",
+      "parentId": null,
+      "active": true
+    },
+    {
+      "id": 22,
+      "group": "asset",
+      "code": "106",
+      "name": "اسناد دریافتنی",
+      "picture": "📄",
+      "parentId": null,
+      "active": true,
+      "pinned": false,
+      "system": true
+    },
+    {
+      "id": 23,
+      "group": "liability",
+      "code": "206",
+      "name": "اسناد پرداختنی",
+      "picture": "🧾",
+      "parentId": null,
+      "active": true,
+      "pinned": false,
+      "system": false
+    }
+  ],
+  "statuses": [
+    {
+      "id": "in_progress",
+      "label": "در جریان"
+    },
+    {
+      "id": "in_bank",
+      "label": "خوابیده در بانک"
+    },
+    {
+      "id": "cleared",
+      "label": "وصول شده"
+    },
+    {
+      "id": "refunded",
+      "label": "مسترد شده"
+    },
+    {
+      "id": "bounced",
+      "label": "برگشت خورده"
+    }
+  ],
+  "statusLabels": [
+    {
+      "status": "in_progress",
+      "label": "در جریان"
+    },
+    {
+      "status": "received",
+      "label": "در جریان"
+    },
+    {
+      "status": "issued",
+      "label": "در جریان"
+    },
+    {
+      "status": "in_bank",
+      "label": "خوابیده در بانک"
+    },
+    {
+      "status": "cleared",
+      "label": "وصول شده"
+    },
+    {
+      "status": "refunded",
+      "label": "مسترد شده"
+    },
+    {
+      "status": "bounced",
+      "label": "برگشت خورده"
+    },
+    {
+      "status": "",
+      "label": "در جریان"
+    },
+    {
+      "status": "x",
+      "label": "در جریان"
+    }
+  ],
+  "quickDue": [
+    {
+      "from": "1405/09/16",
+      "plus": [
+        "1405/10/16",
+        "1405/11/16",
+        "1405/12/16",
+        "1406/03/16"
+      ]
+    },
+    {
+      "from": "1405/06/31",
+      "plus": [
+        "1405/07/30",
+        "1405/08/30",
+        "1405/09/30",
+        "1405/12/29"
+      ]
+    },
+    {
+      "from": "1405/11/30",
+      "plus": [
+        "1405/12/29",
+        "1406/01/30",
+        "1406/02/30",
+        "1406/05/30"
+      ]
+    },
+    {
+      "from": "1403/12/30",
+      "plus": [
+        "1404/01/30",
+        "1404/02/30",
+        "1404/03/30",
+        "1404/06/30"
+      ]
+    },
+    {
+      "from": "1405/12/29",
+      "plus": [
+        "1406/01/29",
+        "1406/02/29",
+        "1406/03/29",
+        "1406/06/29"
+      ]
+    },
+    {
+      "from": "",
+      "plus": [
+        "1405/09/16",
+        "1405/09/16",
+        "1405/09/16",
+        "1405/09/16"
+      ]
+    },
+    {
+      "from": "bad",
+      "plus": [
+        "bad",
+        "bad",
+        "bad",
+        "bad"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "expense-valid",
+      "type": "expense",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "اجاره",
+      "wallet": null,
+      "checkBank": "بانک ملت",
+      "status": "in_progress",
+      "number": " 123456 ",
+      "sayadiId": " 1234567890123456 ",
+      "dueDate": "1405/10/16",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد پرداختنی",
+      "errors": [],
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 14,
+        "title": "اجاره",
+        "category": "اجاره",
+        "amount": 12500000,
+        "date": "1405/09/16",
+        "time": "11:00:00",
+        "type": "expense",
+        "method": "check",
+        "account": "اسناد پرداختنی",
+        "hasManualDescription": false,
+        "check": {
+          "number": "123456",
+          "sayadiId": "1234567890123456",
+          "dueDate": "1405/10/16",
+          "bank": "بانک ملت",
+          "linkedBank": "بانک ملت",
+          "status": "in_progress"
+        }
+      },
+      "shortcutRecord": null
+    },
+    {
+      "name": "expense-valid-description",
+      "type": "expense",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "علی",
+      "wallet": null,
+      "checkBank": "بانک ملی",
+      "status": "in_progress",
+      "number": "77",
+      "sayadiId": "",
+      "dueDate": "1405/09/16",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "  قسط اول  ",
+      "project": "خانه",
+      "familyMember": "پدر",
+      "shortcut": "",
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد پرداختنی",
+      "errors": [],
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 14,
+        "title": "قسط اول",
+        "category": "علی",
+        "amount": 12500000,
+        "date": "1405/09/16",
+        "time": "11:00:00",
+        "type": "expense",
+        "method": "check",
+        "account": "اسناد پرداختنی",
+        "project": "خانه",
+        "familyMember": "پدر",
+        "notes": "قسط اول",
+        "hasManualDescription": true,
+        "check": {
+          "number": "77",
+          "dueDate": "1405/09/16",
+          "bank": "بانک ملی",
+          "linkedBank": "بانک ملی",
+          "status": "in_progress"
+        }
+      },
+      "shortcutRecord": {
+        "id": 1766400000001,
+        "name": "علی",
+        "type": "expense",
+        "from": "اسناد پرداختنی",
+        "to": "علی",
+        "project": "خانه",
+        "familyMember": "پدر",
+        "description": "  قسط اول  ",
+        "enabled": true
+      }
+    },
+    {
+      "name": "expense-no-bank",
+      "type": "expense",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "اجاره",
+      "wallet": null,
+      "checkBank": null,
+      "status": "in_progress",
+      "number": "1",
+      "sayadiId": "",
+      "dueDate": "1405/09/16",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد پرداختنی",
+      "errors": [
+        {
+          "field": "checkBank",
+          "message": "حساب بانکی صاحب دسته‌چک انتخاب نشده است."
+        }
+      ],
+      "record": null,
+      "shortcutRecord": null
+    },
+    {
+      "name": "expense-empty",
+      "type": "expense",
+      "method": "check",
+      "amountText": "",
+      "feeOn": false,
+      "feeText": "",
+      "party": null,
+      "wallet": null,
+      "checkBank": null,
+      "status": "in_progress",
+      "number": "",
+      "sayadiId": "",
+      "dueDate": "",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد پرداختنی",
+      "errors": [
+        {
+          "field": "amount",
+          "message": "مبلغ چک وارد نشده است."
+        },
+        {
+          "field": "party",
+          "message": "پرداخت به: انتخاب نشده است."
+        },
+        {
+          "field": "checkNumber",
+          "message": "شماره سریال برگ چک وارد نشده است."
+        },
+        {
+          "field": "dueDate",
+          "message": "تاریخ سررسید چک مشخص نشده است."
+        },
+        {
+          "field": "checkBank",
+          "message": "حساب بانکی صاحب دسته‌چک انتخاب نشده است."
+        }
+      ],
+      "record": null,
+      "shortcutRecord": null
+    },
+    {
+      "name": "expense-general",
+      "type": "expense",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "خوراک",
+      "wallet": null,
+      "checkBank": "بانک ملت",
+      "status": "in_progress",
+      "number": "9",
+      "sayadiId": "",
+      "dueDate": "1405/09/16",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد پرداختنی",
+      "errors": [
+        {
+          "field": "partyDetailed",
+          "message": "سرفصل «خوراک» سرفصل کلی است؛ لطفاً یکی از زیرمجموعه‌های دقیق آن را انتخاب کنید."
+        }
+      ],
+      "record": null,
+      "shortcutRecord": null
+    },
+    {
+      "name": "expense-blank-number",
+      "type": "expense",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "اجاره",
+      "wallet": null,
+      "checkBank": "بانک ملت",
+      "status": "in_progress",
+      "number": "   ",
+      "sayadiId": "",
+      "dueDate": "1405/09/16",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد پرداختنی",
+      "errors": [
+        {
+          "field": "checkNumber",
+          "message": "شماره سریال برگ چک وارد نشده است."
+        }
+      ],
+      "record": null,
+      "shortcutRecord": null
+    },
+    {
+      "name": "expense-cleared",
+      "type": "expense",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "اجاره",
+      "wallet": "صندوق",
+      "checkBank": "بانک ملت",
+      "status": "cleared",
+      "number": "55",
+      "sayadiId": "",
+      "dueDate": "1405/09/16",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد پرداختنی",
+      "errors": [],
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 14,
+        "title": "اجاره",
+        "category": "اجاره",
+        "amount": 12500000,
+        "date": "1405/09/16",
+        "time": "11:00:00",
+        "type": "expense",
+        "method": "check",
+        "account": "بانک ملت",
+        "hasManualDescription": false,
+        "check": {
+          "number": "55",
+          "dueDate": "1405/09/16",
+          "bank": "بانک ملت",
+          "linkedBank": "بانک ملت",
+          "status": "cleared"
+        }
+      },
+      "shortcutRecord": null
+    },
+    {
+      "name": "expense-no-system",
+      "type": "expense",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "اجاره",
+      "wallet": null,
+      "checkBank": "بانک ملت",
+      "status": "in_progress",
+      "number": "1",
+      "sayadiId": "",
+      "dueDate": "1405/09/16",
+      "issuerBank": "",
+      "systemAccounts": false,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": null,
+      "errors": [
+        {
+          "field": "systemCheckAccount",
+          "message": "حساب اسناد دریافتنی/پرداختنی در سیستم تعریف نشده است."
+        }
+      ],
+      "record": null,
+      "shortcutRecord": null
+    },
+    {
+      "name": "expense-fee-on",
+      "type": "expense",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": true,
+      "feeText": "۵۰۰",
+      "party": "اجاره",
+      "wallet": null,
+      "checkBank": "بانک ملت",
+      "status": "in_progress",
+      "number": "1",
+      "sayadiId": "",
+      "dueDate": "1405/09/16",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد پرداختنی",
+      "errors": [],
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 14,
+        "title": "اجاره",
+        "category": "اجاره",
+        "amount": 12500000,
+        "date": "1405/09/16",
+        "time": "11:00:00",
+        "type": "expense",
+        "method": "check",
+        "account": "اسناد پرداختنی",
+        "hasManualDescription": false,
+        "feeAmount": 500,
+        "feeAccount": "هزینه کارمزد و بهره",
+        "check": {
+          "number": "1",
+          "dueDate": "1405/09/16",
+          "bank": "بانک ملت",
+          "linkedBank": "بانک ملت",
+          "status": "in_progress"
+        }
+      },
+      "shortcutRecord": null
+    },
+    {
+      "name": "income-valid",
+      "type": "income",
+      "method": "check",
+      "amountText": "300000",
+      "feeOn": false,
+      "feeText": "",
+      "party": "علی",
+      "wallet": null,
+      "checkBank": null,
+      "status": "in_progress",
+      "number": "  8899 ",
+      "sayadiId": "",
+      "dueDate": "1405/09/16",
+      "issuerBank": " بانک تجارت شعبه مرکزی ",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد دریافتنی",
+      "errors": [],
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 14,
+        "title": "علی",
+        "category": "علی",
+        "amount": 300000,
+        "date": "1405/09/16",
+        "time": "11:00:00",
+        "type": "income",
+        "method": "check",
+        "account": "اسناد دریافتنی",
+        "hasManualDescription": false,
+        "check": {
+          "number": "8899",
+          "dueDate": "1405/09/16",
+          "bank": " بانک تجارت شعبه مرکزی ",
+          "status": "in_progress"
+        }
+      },
+      "shortcutRecord": null
+    },
+    {
+      "name": "income-no-issuer-bank",
+      "type": "income",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "حقوق",
+      "wallet": null,
+      "checkBank": null,
+      "status": "in_progress",
+      "number": "1",
+      "sayadiId": "   ",
+      "dueDate": "1405/09/16",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد دریافتنی",
+      "errors": [],
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 14,
+        "title": "حقوق",
+        "category": "حقوق",
+        "amount": 12500000,
+        "date": "1405/09/16",
+        "time": "11:00:00",
+        "type": "income",
+        "method": "check",
+        "account": "اسناد دریافتنی",
+        "hasManualDescription": false,
+        "check": {
+          "number": "1",
+          "dueDate": "1405/09/16",
+          "status": "in_progress"
+        }
+      },
+      "shortcutRecord": null
+    },
+    {
+      "name": "income-cleared-no-deposit",
+      "type": "income",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "علی",
+      "wallet": null,
+      "checkBank": null,
+      "status": "cleared",
+      "number": "1",
+      "sayadiId": "",
+      "dueDate": "1405/09/16",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد دریافتنی",
+      "errors": [
+        {
+          "field": "checkDepositBank",
+          "message": "حساب بانکی یا صندوق واریز چک انتخاب نشده است."
+        }
+      ],
+      "record": null,
+      "shortcutRecord": null
+    },
+    {
+      "name": "income-cleared",
+      "type": "income",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "علی",
+      "wallet": "بانک ملی",
+      "checkBank": null,
+      "status": "cleared",
+      "number": "2",
+      "sayadiId": "",
+      "dueDate": "1405/09/16",
+      "issuerBank": "ملی",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد دریافتنی",
+      "errors": [],
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 14,
+        "title": "علی",
+        "category": "علی",
+        "amount": 12500000,
+        "date": "1405/09/16",
+        "time": "11:00:00",
+        "type": "income",
+        "method": "check",
+        "account": "بانک ملی",
+        "hasManualDescription": false,
+        "check": {
+          "number": "2",
+          "dueDate": "1405/09/16",
+          "bank": "ملی",
+          "linkedBank": "بانک ملی",
+          "status": "cleared"
+        }
+      },
+      "shortcutRecord": null
+    },
+    {
+      "name": "income-bounced",
+      "type": "income",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "علی",
+      "wallet": "بانک ملی",
+      "checkBank": null,
+      "status": "bounced",
+      "number": "3",
+      "sayadiId": "",
+      "dueDate": "1405/09/16",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد دریافتنی",
+      "errors": [],
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 14,
+        "title": "علی",
+        "category": "علی",
+        "amount": 12500000,
+        "date": "1405/09/16",
+        "time": "11:00:00",
+        "type": "income",
+        "method": "check",
+        "account": "اسناد دریافتنی",
+        "hasManualDescription": false,
+        "check": {
+          "number": "3",
+          "dueDate": "1405/09/16",
+          "status": "bounced"
+        }
+      },
+      "shortcutRecord": null
+    },
+    {
+      "name": "income-no-due",
+      "type": "income",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "علی",
+      "wallet": null,
+      "checkBank": null,
+      "status": "in_progress",
+      "number": "3",
+      "sayadiId": "",
+      "dueDate": "",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد دریافتنی",
+      "errors": [
+        {
+          "field": "dueDate",
+          "message": "تاریخ سررسید چک مشخص نشده است."
+        }
+      ],
+      "record": null,
+      "shortcutRecord": null
+    },
+    {
+      "name": "transfer-check-method",
+      "type": "transfer",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "بانک ملت",
+      "wallet": "صندوق",
+      "checkBank": null,
+      "status": "in_progress",
+      "number": "1",
+      "sayadiId": "",
+      "dueDate": "1405/09/16",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": false,
+      "systemAccount": "اسناد پرداختنی",
+      "errors": [],
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 14,
+        "title": "انتقال به صندوق",
+        "category": "انتقال",
+        "amount": 12500000,
+        "date": "1405/09/16",
+        "time": "11:00:00",
+        "type": "transfer",
+        "method": "check",
+        "account": "بانک ملت",
+        "destinationAccount": "صندوق",
+        "hasManualDescription": false
+      },
+      "shortcutRecord": null
+    },
+    {
+      "name": "normal-method",
+      "type": "expense",
+      "method": "normal",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "اجاره",
+      "wallet": "صندوق",
+      "checkBank": "بانک ملت",
+      "status": "in_progress",
+      "number": "1",
+      "sayadiId": "",
+      "dueDate": "1405/09/16",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": null,
+      "documentNumber": 14,
+      "zt": false,
+      "systemAccount": "اسناد پرداختنی",
+      "errors": [],
+      "record": {
+        "id": 1766400000000,
+        "documentNumber": 14,
+        "title": "اجاره",
+        "category": "اجاره",
+        "amount": 12500000,
+        "date": "1405/09/16",
+        "time": "11:00:00",
+        "type": "expense",
+        "method": "normal",
+        "account": "صندوق",
+        "hasManualDescription": false
+      },
+      "shortcutRecord": null
+    },
+    {
+      "name": "edit-check",
+      "type": "expense",
+      "method": "check",
+      "amountText": "۱۲،۵۰۰،۰۰۰",
+      "feeOn": false,
+      "feeText": "",
+      "party": "اجاره",
+      "wallet": null,
+      "checkBank": "بانک ملت",
+      "status": "in_progress",
+      "number": "5",
+      "sayadiId": "",
+      "dueDate": "1405/09/16",
+      "issuerBank": "",
+      "systemAccounts": true,
+      "date": "1405/09/16",
+      "description": "",
+      "project": "",
+      "familyMember": "",
+      "shortcut": null,
+      "editing": {
+        "id": 77,
+        "documentNumber": 12,
+        "time": "08:00:00"
+      },
+      "documentNumber": 14,
+      "zt": true,
+      "systemAccount": "اسناد پرداختنی",
+      "errors": [],
+      "record": {
+        "id": 77,
+        "documentNumber": 12,
+        "title": "اجاره",
+        "category": "اجاره",
+        "amount": 12500000,
+        "date": "1405/09/16",
+        "time": "08:00:00",
+        "type": "expense",
+        "method": "check",
+        "account": "اسناد پرداختنی",
+        "hasManualDescription": false,
+        "check": {
+          "number": "5",
+          "dueDate": "1405/09/16",
+          "bank": "بانک ملت",
+          "linkedBank": "بانک ملت",
+          "status": "in_progress"
+        }
+      },
+      "shortcutRecord": null
+    }
+  ]
+}

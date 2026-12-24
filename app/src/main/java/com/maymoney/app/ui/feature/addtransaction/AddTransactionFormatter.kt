@@ -96,11 +96,17 @@ object AddTransactionFormatter {
      * است که خطا را نشان می‌دهد: `amount` (بخش مبلغ)، `party` و `wallet` (روی دکمهٔ انتخاب، 054–056)، `fee` (زیر فیلد کارمزد).
      * خطای تاریخ متن درون‌فیلد ندارد (فرم بومی تاریخ خالی ندارد).
      */
-    fun inlineErrors(errors: List<TransactionDraftError>, partyLabel: String, walletLabel: String, partyName: String?): Map<String, String> {
+    fun inlineErrors(errors: List<TransactionDraftError>, partyLabel: String, walletLabel: String, partyName: String?, check: Boolean = false): Map<String, String> {
         val out = LinkedHashMap<String, String>()
         for (e in errors) {
             when (e.field) {
-                "amount" -> out["amount"] = "لطفاً مبلغ تراکنش را وارد فرمایید."
+                "amount" -> out["amount"] = if (check) "لطفاً مبلغ چک را وارد فرمایید." else "لطفاً مبلغ تراکنش را وارد فرمایید."
+                // C-4b: بخش «مشخصات چک صیادی» (067 `gt &&` زیر هر فیلد؛ B85 بانک صادرکننده).
+                "checkNumber" -> out["checkNumber"] = "شماره برگ چک الزامی است."
+                "dueDate" -> out["dueDate"] = "لطفاً تاریخ سررسید چک را مشخص کنید."
+                "checkBank" -> out["checkBank"] = "لطفاً حساب بانکی صاحب دسته‌چک را انتخاب فرمایید."
+                "checkDepositBank" -> out["checkDepositBank"] = "لطفاً حساب واریز وجه چک را مشخص فرمایید."
+                "checkIssuerBank" -> out["checkIssuerBank"] = "بانک و شعبه صادرکنندهٔ چک الزامی است."
                 "party" -> out["party"] = "لطفاً $partyLabel را انتخاب کنید."
                 "partyDetailed" -> out["party"] = "سرفصل «${partyName.orEmpty()}» سرفصل کلی است؛ لطفاً یکی از زیرمجموعه‌های آن را انتخاب فرمایید."
                 "wallet" -> out["wallet"] = "لطفاً $walletLabel را مشخص کنید."

@@ -8,6 +8,8 @@ package com.maymoney.app.domain.model
  * فاز C (C-2): [compound] سند مرکب با ردیف‌های [sources]/[destinations] (`fe`)؛ [project]/[familyMember] («گزینه‌ها و امکانات بیشتر»،
  * `ne`/`Ee`) و [attachment] (مرجع `attref:` یا نام پیوست). null یعنی فرم این فیلد را تعیین نکرده (ویرایش: مقدار سند اصلی می‌ماند)؛
  * رشتهٔ خالی یعنی پاک شده.
+ *
+ * فاز C (C-4b): [method] روش سند (`_`: `normal` یا `check`) و [check] فیلدهای «مشخصات چک صیادی» (فقط با روش `check`).
  */
 data class TransactionDraft(
     val type: String,
@@ -24,4 +26,6 @@ data class TransactionDraft(
     val project: String? = null,
     val familyMember: String? = null,
     val attachment: String? = null,
+    val method: String = "normal",
+    val check: CheckDraft? = null,
 )

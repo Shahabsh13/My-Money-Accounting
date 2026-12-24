@@ -52,19 +52,22 @@ class AddTransactionUseCase(
         money: (Long) -> String = ::defaultMoney,
         shortcutName: String? = null,
     ): AddTransactionResult {
-        val errors = AddTransactionRules.validateAny(draft, accounts.accounts(), money)
+        val all = accounts.accounts()
+        val errors = AddTransactionRules.validateAny(draft, all, money)
         if (errors.isNotEmpty()) return AddTransactionResult.Invalid(errors)
         val id = nextId()
         val stored = draft.copy(attachment = storeAttachment(draft.attachment))
-        val transaction = AddTransactionRules.buildAny(stored, id, nextDocumentNumber(), timeOfDay(), today)
+        val transaction = AddTransactionRules.buildAny(stored, id, nextDocumentNumber(), timeOfDay(), today, all)
         val saved = writer.append(transaction)
         val store = shortcuts
         val shortcutSaved = shortcutName != null && store != null && run {
             val position = store.count()
-            val shortcut = if (draft.compound) {
-                TransactionMoreOptionsRules.compoundShortcut(draft, shortcutName, transaction.title.orEmpty(), id + 1, position)
-            } else {
-                TransactionMoreOptionsRules.simpleShortcut(draft, shortcutName, transaction.title.orEmpty(), id + 1, position)
+            val shortcut = when {
+                draft.compound -> TransactionMoreOptionsRules.compoundShortcut(draft, shortcutName, transaction.title.orEmpty(), id + 1, position)
+                // C-4b: میانبر سند چک `from: Gt || E?.name` = حساب سند (حساب سیستمی یا بانک وصول).
+                CheckFormRules.applies(draft) -> TransactionMoreOptionsRules.simpleShortcut(draft, shortcutName, transaction.title.orEmpty(), id + 1, position)
+                    .copy(fromAccount = transaction.account?.takeIf { it.isNotEmpty() } ?: draft.wallet?.name)
+                else -> TransactionMoreOptionsRules.simpleShortcut(draft, shortcutName, transaction.title.orEmpty(), id + 1, position)
             }
             store.append(shortcut)
             true
