@@ -1159,6 +1159,7 @@ class AddTransactionViewModel(
             chip = if (type == "expense") "چک صادرشده (پرداختی)" else null,
             systemName = system?.name ?: "حساب اسناد",
             systemPicture = system?.picture?.takeIf { it.isNotEmpty() } ?: "\uD83D\uDCC4",
+            systemHint = if (type == "income") CheckFormUi.SYSTEM_HINT else null,
             statusLabel = CheckFormRules.statusLabel(checkStatus),
             cleared = checkStatus == CheckFormRules.CLEARED,
             dueBadge = CheckFormRules.dueBadge(due?.toStorageString().orEmpty()),

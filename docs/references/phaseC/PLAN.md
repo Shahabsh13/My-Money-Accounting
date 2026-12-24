@@ -54,7 +54,7 @@ its record shape, never the key itself).
 | C-2 | Rest of the document form: compound documents (add/edit, «تراز خودکار»), correction/refund documents (`Te`, 132/133) and editing them, attachments, «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut). | ✅ code `98aa4eb`…`949897c` (see audit «فاز C — C-2»); B60 (owner decision 2026-12-23)–B66, B67–B69 unused |
 | C-3 | Accounts page + account picker: add/edit/activate/deactivate/delete account, detail accounts, pin/unpin (15 max). | ✅ code `927df64`…`27d1a01` (see §8); B70–B74 |
 | C-4 | Cheques page + transaction-card cheque buttons: pass/clear with the 142 settlement date, «وضعیت چک N», 144 return flow (debt cancel, replacement payment), 143 lock + «لغو ثبت پرداخت با حساب دیگر», 135 «برگشت به در جریان», «مشاهده در بخش چک‌ها». | ✅ code `941cec8`…`c6f65a7` (see §9); B80–B84 |
-| C-4b | «چک صیادی» method in the document form (`zt` branch of `Vq`, `check` object, system accounts) + payambank writes (register from SMS with owner rule 10, income/expense and status toggles, delete, inbox ops, samples, patterns). | planned; B85–B89 reserved |
+| C-4b | «چک صیادی» method in the document form (`zt` branch of `Vq`, `check` object, system accounts) + payambank writes (register from SMS with owner rule 10, income/expense and status toggles, delete, inbox ops, samples, patterns). | in progress: form method code `84d8876`+ (B85; owner question on the hidden status field, see audit «فاز C — C-4b»); payambank writes not started; B86–B89 reserved |
 | C-5 | Loans, purchases and installments (add/edit/delete, pay installment → document, cancel payment, lottery). | planned |
 | C-6 | Budgets (add, 50-30-20 model, edit, delete, «ثبت هزینه در این سرفصل» → prefilled form; owner rules 8/9). | ✅ code `1e0aa37`…`35e72d3` (see §7); B50–B57, owner decisions B58/B59 |
 | C-7 | Recurring rules and shortcuts (CRUD, toggle, reorder, register occurrence) + projects/family members (CRUD with in-use guard). | planned |
@@ -194,7 +194,7 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
 - **WebView bugs fixed in Native only:** B80 (no-bank pass guard bypassed with the system account), B81 (143 lock matched any
   refund/attachment-like key; now 201 `refKey`), B82 (received cheque «برگشت خورده»/«مسترد شده» opened the 144 debt dialog; now direct
   `De`), B83 (hidden raw settlement-date input drawn), B84 (142 cannot identify the cheque on the cheques page ⇒ no due-date floor).
-  B85–B89 reserved for C-4b. Next B number: **B85**.
+  B85–B89 reserved for C-4b (B85 used by the C-4b form method: issuer bank required for received cheques). Next B number: **B86**.
 - **Tests:** `ChequeWriteRulesTest` (differential vs the real 067/134/142/143/144/201: generator `tools/js/native-cheque-write-fixtures.cjs`,
   fixture `app/src/test/resources/cheques/js-cheque-write-fixtures.json`, freshness test `tests/native-cheque-write-fixtures.test.cjs`),
   `EditChequesUseCaseTest` (real SQLite), `ChequeActionsViewModelTest`, `ChequeActionsScreenshotTest` (capture names

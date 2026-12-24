@@ -58,6 +58,7 @@ class CheckFormScreenshotTest {
         chip = if (income) null else "چک صادرشده (پرداختی)",
         systemName = if (income) "اسناد دریافتنی" else "اسناد پرداختنی",
         systemPicture = if (income) "📄" else "🧾",
+        systemHint = if (income) CheckFormUi.SYSTEM_HINT else null,
         dueBadge = "سررسید: ۱۴۰۵/۰۹/۱۶",
         dueLabel = refDate,
     )
@@ -112,6 +113,7 @@ class CheckFormScreenshotTest {
             compose.waitForIdle()
             compose.onNodeWithText("چک صادرشده (پرداختی)").assertDoesNotExist()
             compose.onNodeWithText("اسناد دریافتنی").assertExists()
+            compose.onNodeWithText(CheckFormUi.SYSTEM_HINT).assertExists()
             save("check-form-income-section-$suffix")
         }
     }

@@ -116,6 +116,7 @@ class CheckFormViewModelTest {
         val check = s.check!!
         assertEquals("چک صادرشده (پرداختی)", check.chip)
         assertEquals("اسناد پرداختنی", check.systemName)
+        assertEquals(null, check.systemHint)
         assertEquals("🧾", check.systemPicture)
         assertEquals("در جریان", check.statusLabel)
         assertEquals("سررسید: ۱۴۰۵/۰۹/۱۶", check.dueBadge)
@@ -142,6 +143,7 @@ class CheckFormViewModelTest {
         val check = vm.state.value.check!!
         assertNull(check.chip)
         assertEquals("اسناد دریافتنی", check.systemName)
+        assertEquals(CheckFormUi.SYSTEM_HINT, check.systemHint)
         assertEquals("ثبت وجوه دریافتی یا واریزی به حساب‌ها (با چک صیادی)", vm.state.value.subtitle)
     }
 

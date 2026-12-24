@@ -85,6 +85,7 @@ class CheckFormPalette(
     val SystemChipBg: Color,
     val SystemChipBorder: Color,
     val SystemChipText: Color,
+    val SystemHint: Color,
     val ErrorText: Color,
     val ErrorSmall: Color,
     val ErrorRing: Color,
@@ -103,7 +104,7 @@ class CheckFormPalette(
             Placeholder = Color(0xFF64748B),
             ButtonBg = Color(0xFF181B20), ButtonBorder = Color(0xFF39414D), ButtonPlaceholder = Color(0xFF64748B), ButtonText = Color(0xFFF8FAFC),
             SystemBg = Color(0xFF181B20), SystemBorder = Color(0xFF3F4A57), SystemText = Color(0xFFE5E7EB),
-            SystemChipBg = Color(0xFF252A32), SystemChipBorder = Color(0xFF39414D), SystemChipText = Color(0xFF94A3B8),
+            SystemChipBg = Color(0xFF252A32), SystemChipBorder = Color(0xFF39414D), SystemChipText = Color(0xFF94A3B8), SystemHint = Color(0xFF64748B),
             ErrorText = Color(0xFFFDA4AF), ErrorSmall = Color(0xFFFF637E), ErrorRing = Color(0x59F43F5E), ErrorBorder = Color(0xCCFF2056),
         )
         val Light = CheckFormPalette(
@@ -118,7 +119,7 @@ class CheckFormPalette(
             Placeholder = Color(0xFF8796A3),
             ButtonBg = Color(0xFFEEF3F6), ButtonBorder = Color(0xFFC8D5DE), ButtonPlaceholder = Color(0xFF455060), ButtonText = Color(0xFF0F172A),
             SystemBg = Color(0xFFEEF3F6), SystemBorder = Color(0xFFC8D5DE), SystemText = Color(0xFF475569),
-            SystemChipBg = Color(0xFFF1F5F9), SystemChipBorder = Color(0xFFE2E8F0), SystemChipText = Color(0xFF475569),
+            SystemChipBg = Color(0xFFF1F5F9), SystemChipBorder = Color(0xFFE2E8F0), SystemChipText = Color(0xFF475569), SystemHint = Color(0xFF455060),
             ErrorText = Color(0xFFB42318), ErrorSmall = Color(0xFF911B32), ErrorRing = Color(0x59F43F5E), ErrorBorder = Color(0xFFE2B4BA),
         )
 
@@ -172,26 +173,35 @@ private fun RowScope.MethodTab(active: Boolean, locked: Boolean, activeBg: Color
 }
 
 /**
- * ردیف دوم «مسیر حساب‌ها» در فرم چک «در جریان»: جعبهٔ غیرفعال حساب واسط (`Kt`) با نماد، نام و نشان «در جریان» (`opacity-80`؛ زیرعنوان
- * «حساب واسط تا زمان وصول یا پاس‌شدن» را لایه‌های WebView پنهان می‌کنند).
+ * ردیف دوم «مسیر حساب‌ها» در فرم چک «در جریان»: جعبهٔ غیرفعال حساب واسط (`Kt`) با نماد، نام و نشان «در جریان» (`opacity-80`).
+ * زیرعنوان «حساب واسط تا زمان وصول یا پاس‌شدن» فقط در چک دریافتی دیده می‌شود (مرجع `check-form-income-*`: جعبهٔ ۵۶٫۴، نام و نشان
+ * در سطر ۱۵)؛ در چک پرداختی لایه‌های WebView آن را پنهان می‌کنند (جعبهٔ ۵۰٫۸، نام در سطر ۱۴٫۶۲۵ و نشان در سطر ۱۲).
  */
 @Composable
 internal fun CheckSystemRow(label: String, check: CheckFormUi, themeRaw: String?) {
     val p = CheckFormPalette.forTheme(themeRaw)
+    val hint = check.systemHint
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
         WebText(label, 11.25f, AddTransactionColors.Muted, FontWeight.Medium, lineHeight = 15f, modifier = Modifier.width(63.8.dp))
         Row(
-            Modifier.weight(1f).height(50.8.dp).alpha(0.8f).panel(p.SystemBg, p.SystemBorder, 11.25.dp).padding(horizontal = 12.25.dp)
+            Modifier.weight(1f).height(if (hint != null) 56.4.dp else 50.8.dp).alpha(0.8f).panel(p.SystemBg, p.SystemBorder, 11.25.dp)
+                .padding(horizontal = 12.25.dp)
                 .semantics { contentDescription = check.systemName },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(11.25.dp),
         ) {
             WebText(check.systemPicture, 16.875f, AddTransactionColors.Title, lineHeight = 26.25f)
-            Box(Modifier.weight(1f)) {
-                WebText(check.systemName, 11.25f, p.SystemText, FontWeight.Bold, lineHeight = 14.625f, overflow = TextOverflow.Ellipsis)
+            Column(Modifier.weight(1f)) {
+                WebText(
+                    check.systemName, 11.25f, p.SystemText, FontWeight.Bold,
+                    lineHeight = if (hint != null) 15f else 14.625f, overflow = TextOverflow.Ellipsis,
+                )
+                if (hint != null) {
+                    WebText(hint, 10f, p.SystemHint, FontWeight.Medium, lineHeight = 15f, modifier = Modifier.padding(top = 1.875.dp))
+                }
             }
             Box(Modifier.panel(p.SystemChipBg, p.SystemChipBorder, 3.75.dp).padding(horizontal = 8.5.dp, vertical = 2.875.dp)) {
-                WebText(check.statusLabel, 10f, p.SystemChipText, lineHeight = 12f)
+                WebText(check.statusLabel, 10f, p.SystemChipText, lineHeight = if (hint != null) 15f else 12f)
             }
         }
     }

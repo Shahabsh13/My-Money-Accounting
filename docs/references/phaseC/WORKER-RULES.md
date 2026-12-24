@@ -15,7 +15,7 @@ REPORT (concise English): final head SHA, CI run id + both conclusions, what was
 
 
 ## Open items for the next session (as of 2026-12-24, after C-4)
-- Phase C done: C-1, C-1b, C-1c, C-2, C-3, C-6, C-4 (cheques; see audit «فاز C — C-4»). Remaining: **C-4b** («چک صیادی» form method + payambank writes; B85–B89 reserved), C-5, C-7, C-8, C-9 (see PLAN.md). Next WebView bug number: **B85**.
+- Phase C done: C-1, C-1b, C-1c, C-2, C-3, C-6, C-4 (cheques; see audit «فاز C — C-4»). Remaining: **C-4b** (in progress: «چک صیادی» form method done 2026-12-25 with B85, owner question pending on the hidden «وضعیت چک» field; payambank writes not started; B86–B89 reserved), C-5, C-7, C-8, C-9 (see PLAN.md). Next WebView bug number: **B86**.
 - C-4 deferred: 144 receipt image («انتخاب تصویر» display-only) and editing a recorded replacement payment.
 - CI note: Robolectric tests that use sqlite-jdbc must load `org.sqlite.JDBC` inside the sandbox (`Class.forName` in `@Before`); Maven Central 429 while resolving Robolectric artifacts is transient (push again; token cannot rerun).
 - Parallel slices were allowed by the owner (separate clones, rebase before push, don't touch another slice's files; each slice gets its own reserved B range of 10).

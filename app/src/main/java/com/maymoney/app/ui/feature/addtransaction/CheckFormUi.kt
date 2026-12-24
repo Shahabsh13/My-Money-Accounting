@@ -10,6 +10,8 @@ data class CheckFormUi(
     val chip: String? = null,
     val systemName: String = "",
     val systemPicture: String = "",
+    /** زیرعنوان جعبهٔ حساب واسط: فقط چک دریافتی آن را نشان می‌دهد («حساب واسط تا زمان وصول یا پاس‌شدن»؛ در پرداختی پنهان است). */
+    val systemHint: String? = null,
     val statusLabel: String = "در جریان",
     val cleared: Boolean = false,
     val dueBadge: String = "",
@@ -19,4 +21,8 @@ data class CheckFormUi(
     val issuerBank: String = "",
     val checkBankName: String? = null,
     val checkBankPicture: String? = null,
-)
+) {
+    companion object {
+        const val SYSTEM_HINT = "حساب واسط تا زمان وصول یا پاس‌شدن"
+    }
+}
