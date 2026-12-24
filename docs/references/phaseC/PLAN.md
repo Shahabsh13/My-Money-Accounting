@@ -53,7 +53,7 @@ its record shape, never the key itself).
 | C-1c | Transactions list filter (`F9` sheet + full-page advanced view, `ul` range picker, `he` amber button + purple banner, `ke` conditions; memory only, no write) with its WebView reference capture; closed-card footnote chips focus their target. | ✅ code `1bfec74` (run 50960366707 both jobs green; see §5); B43/B44/B45 |
 | C-2 | Rest of the document form: compound documents (add/edit, «تراز خودکار»), correction/refund documents (`Te`, 132/133) and editing them, attachments, «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut). | ✅ code `98aa4eb`…`949897c` (see audit «فاز C — C-2»); B60 (owner decision 2026-12-23)–B66, B67–B69 unused |
 | C-3 | Accounts page + account picker: add/edit/activate/deactivate/delete account, detail accounts, pin/unpin (15 max). | ✅ code `927df64`…`27d1a01` (see §8); B70–B74 |
-| C-4 | Cheques page + transaction-card cheque buttons: pass/clear with the 142 settlement date, «وضعیت چک N», 144 return flow (debt cancel, replacement payment), 143 lock + «لغو ثبت پرداخت با حساب دیگر», 135 «برگشت به در جریان», «مشاهده در بخش چک‌ها». | ✅ code `941cec8`…`d0e1102` (see §9); B80–B84 |
+| C-4 | Cheques page + transaction-card cheque buttons: pass/clear with the 142 settlement date, «وضعیت چک N», 144 return flow (debt cancel, replacement payment), 143 lock + «لغو ثبت پرداخت با حساب دیگر», 135 «برگشت به در جریان», «مشاهده در بخش چک‌ها». | ✅ code `941cec8`…`c6f65a7` (see §9); B80–B84 |
 | C-4b | «چک صیادی» method in the document form (`zt` branch of `Vq`, `check` object, system accounts) + payambank writes (register from SMS with owner rule 10, income/expense and status toggles, delete, inbox ops, samples, patterns). | planned; B85–B89 reserved |
 | C-5 | Loans, purchases and installments (add/edit/delete, pay installment → document, cancel payment, lottery). | planned |
 | C-6 | Budgets (add, 50-30-20 model, edit, delete, «ثبت هزینه در این سرفصل» → prefilled form; owner rules 8/9). | ✅ code `1e0aa37`…`35e72d3` (see §7); B50–B57, owner decisions B58/B59 |
@@ -186,7 +186,7 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
   143 `lockMessage`/`cancelResolution`/`resumeDebtCanceled`, 134 `cancelDebt`/`replacementPayment`, 144 `returnDialog`/`paymentForm`,
   `confirmTarget`), `EditChequesUseCase`, `ChequeWriteRepository(Impl)` + `ChequeWriteMapper` (unknown `check` keys kept; cheque and
   replacement document in one Room transaction); no schema change.
-- **UI (`af68a56`…`d0e1102`):** cheques page cards: «تایید وصول به حساب» (`Mr` picker with the settlement-date box), «تایید پاس‌شدن و کسر از
+- **UI (`af68a56`…`c6f65a7`):** cheques page cards: «تایید وصول به حساب» (`Mr` picker with the settlement-date box), «تایید پاس‌شدن و کسر از
   حساب» (confirm dialog + settlement date, prev/next day, date picker floored at the due date), «تغییر وضعیت» (sheet «وضعیت چک N»),
   «برگشت چک»/«تسویه یا لغو مانده» (full-page 144 «پیگیری برگشت چک»: «معامله / ماندهٔ بدهی لغو شده», «ثبت پرداخت جایگزین» form), 004
   confirm for «لغو ثبت پرداخت با حساب دیگر», amber 143 lock notice; expanded transaction card: the same flows, 135 «برگشت به در جریان», pass
