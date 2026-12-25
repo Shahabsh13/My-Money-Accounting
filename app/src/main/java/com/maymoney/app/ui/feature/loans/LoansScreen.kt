@@ -79,8 +79,8 @@ import kotlin.math.roundToInt
 
 /**
  * صفحهٔ «وام‌ها و تسهیلات» / «خرید و اقساط» (۵j، `Sq` + 195/197/105/069) در تم تیره و روشن. فاز C (C-5): «پرداخت»، لغو پرداخت،
- * «ثبت دریافت وجه قرعه»، حذف و قفل ویرایش با [onAction] (ترتیب وام/قسط) و پنجره‌های [dialogs]؛ «ثبت وام/قسط جدید» و فرم ویرایش هنوز
- * فقط [onUnwired] را صدا می‌زنند.
+ * «ثبت دریافت وجه قرعه»، حذف و قفل ویرایش با [onAction] (ترتیب وام/قسط) و پنجره‌های [dialogs]. C-5b: «ثبت وام/قسط جدید» سربرگ و
+ * «ثبت اولین …» حالت خالی هم از [onAction] می‌گذرند (ترتیب ۱-)؛ بی [onAction] همه [onUnwired] را صدا می‌زنند.
  */
 @Composable
 fun LoansScreen(
@@ -119,7 +119,7 @@ fun LoansScreen(
             ) {
               // A-3: پشتهٔ کسری (درس ۳ A-1): فاصله‌ها و جعبه‌های با ارتفاع CSS کسری فقط هنگام گذاشتن گرد می‌شوند.
               FracColumn {
-                Header(purchase, p, onBack, onUnwired)
+                Header(purchase, p, onBack) { act(it, -1) }
                 Gap(15f)
                 Box(Modifier.css(39.5f)) { TopTabs(state.tab, p, onTab) }
                 val view = state.view
@@ -134,7 +134,7 @@ fun LoansScreen(
                         }
                         Gap(15f)
                         if (view.emptyTitle != null) {
-                            if (view.emptyIsCompact) CompactEmpty(view.emptyTitle, p) else EmptyBox(view.emptyTitle, view.emptyBody.orEmpty(), view.emptyButton.orEmpty(), purchase, p, onUnwired)
+                            if (view.emptyIsCompact) CompactEmpty(view.emptyTitle, p) else EmptyBox(view.emptyTitle, view.emptyBody.orEmpty(), view.emptyButton.orEmpty(), purchase, p) { act(it, -1) }
                         }
                         state.cards.forEachIndexed { index, card ->
                             if (index > 0 || view.emptyTitle != null) Gap(11.25f)

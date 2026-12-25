@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,6 +43,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
@@ -143,7 +145,8 @@ fun LoanFormPage(form: LoanFormUi, themeRaw: String?, actions: LoanFormActions, 
         LocalWebTextMetrics provides true,
     ) {
         BackHandler(enabled = !overlaysOpen && !form.spentDialog) { actions.close() }
-        Box(Modifier.fillMaxSize().background(p.Layer).tap {}) {
+        // لایه لمس‌ها را از صفحهٔ زیرین می‌گیرد بی آنکه معناشناسی فرم را در یک گره ادغام کند (clickable ادغام می‌کرد).
+        Box(Modifier.fillMaxSize().background(p.Layer).pointerInput(Unit) { detectTapGestures { } }) {
             Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).padding(top = 7.5.dp).background(p.Panel)) {
                 Header(form, p, actions.close)
                 Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(15.dp)) {
