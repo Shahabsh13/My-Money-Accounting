@@ -345,6 +345,14 @@ class AppContainer(context: Context) {
     val bankSmsPageRepository: BankSmsPageRepository by lazy { BankSmsPageRepositoryImpl(database.bankSmsDao(), accountRepository) }
     val getBankSmsPage: GetBankSmsPageUseCase by lazy { GetBankSmsPageUseCase(bankSmsPageRepository) }
 
+    /** فاز C (C-4b): نوشتن‌های «پیامبانک هوشمند» (صندوق `bank_sms` و الگوهای سفارشی در `stored_values`؛ فقط پایگاه پیش‌نمایش). */
+    val smsPatternRepository: com.maymoney.app.domain.repository.SmsPatternRepository by lazy {
+        com.maymoney.app.data.repository.SmsPatternRepositoryImpl(storedValueRepository)
+    }
+    val editBankSms: com.maymoney.app.domain.usecase.payambank.EditBankSmsUseCase by lazy {
+        com.maymoney.app.domain.usecase.payambank.EditBankSmsUseCase(bankSmsRepository, smsPatternRepository)
+    }
+
     /** بند ۳: صفحهٔ فقط-خواندنی «دوره‌ای و میانبرهای سریع» (قواعد دوره‌ای و میانبرها؛ لوگوی بانک). */
     val recurringPageRepository: RecurringPageRepository by lazy {
         RecurringPageRepositoryImpl(database.recurringRuleDao(), database.shortcutDao())

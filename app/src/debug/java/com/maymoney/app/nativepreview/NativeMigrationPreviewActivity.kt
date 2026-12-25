@@ -278,6 +278,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     getBankSmsPage = container.getBankSmsPage,
                     storedValues = container.storedValueRepository,
                     today = { PersianToday.current().toStorageString() },
+                    // فاز C (C-4b): نوشتن‌های صندوق و الگوها فقط در پایگاه پیش‌نمایش Native.
+                    editBankSms = container.editBankSms,
+                    logos = container.bankLogoRepository,
                 )
             }
             // بند ۳: «دوره‌ای و میانبرهای سریع» (فقط-خواندنی؛ زبانه/فیلتر فقط در حافظه).
@@ -480,6 +483,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             LaunchedEffect(Unit) {
                 transactionsViewModel.state.collect { s -> s.toast?.let { toast = it; transactionsViewModel.consumeToast() } }
             }
+            // فاز C (C-4b): پیام‌های کوتاه «پیامبانک هوشمند».
+            LaunchedEffect(Unit) {
+                payambankViewModel.state.collect { s -> s.toast?.let { toast = it; payambankViewModel.consumeToast() } }
+            }
             // فاز C (C-6): پیام‌های کوتاه «بودجه‌بندی هوشمند».
             LaunchedEffect(Unit) {
                 budgetsViewModel.state.collect { s -> s.toast?.let { toast = it; budgetsViewModel.consumeToast() } }
@@ -504,6 +511,11 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     }
                     // فاز C (C-6): «ثبت هزینه در این سرفصل» به صفحهٔ بودجه برمی‌گردد (فرم WebView لایه‌ای روی همان صفحه است).
                     SCREEN_BUDGETS -> openBudgets()
+                    // فاز C (C-4b): فرم ثبت سند از پیامک به «پیامبانک هوشمند» برمی‌گردد؛ پیامک فقط با ثبت موفق «ثبت شده» می‌شود (B86).
+                    SCREEN_PAYAMBANK -> {
+                        payambankViewModel.formClosed(addViewModel.state.value.saved)
+                        screen = SCREEN_PAYAMBANK
+                    }
                     else -> openHome()
                 }
                 Unit
@@ -704,15 +716,14 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 )
             } else if (screen == SCREEN_PAYAMBANK) {
                 val payambankState by payambankViewModel.state.collectAsState()
-                // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. زبانه‌های «پردازش و تست» و
-                // «الگوها»، «دریافت از گوشی»، پاک‌سازی، نوع/وضعیت، حذف و «ثبت تراکنش» وصل‌نشده‌اند (فهرست در ممیزی ۵l-2).
+                // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-4b): نوشتن‌ها وصل‌اند (فقط
+                // «دریافت از گوشی» نه، گام ۷)؛ Back اول پنجرهٔ تأیید، برگهٔ بانک و فرم الگو را می‌بندد.
                 BackHandler { openMore() }
-                PayambankScreen(
-                    state = payambankState,
-                    onBack = openMore,
-                    onFilter = payambankViewModel::selectFilter,
-                    onQuery = payambankViewModel::setQuery,
-                )
+                PayambankHost(payambankViewModel, payambankState, openMore) { open ->
+                    addViewModel.open(open.type, open.template)
+                    addReturn = SCREEN_PAYAMBANK
+                    screen = SCREEN_ADD
+                }
             } else if (screen == SCREEN_RECURRING) {
                 val recurringState by recurringViewModel.state.collectAsState()
                 // مثل WebView نوار پایین ندارد؛ دکمهٔ برگشت مثل `onBack: () => s("more")` به «بیشتر» می‌رود و Back سیستم به صفحهٔ
@@ -1282,6 +1293,51 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
 }
 
 /** «سرفصل حساب‌ها» با فرم و پنجره‌های نوشتن (C-3)؛ [onClose] به «بیشتر» یا خانه برمی‌گردد. */
+/** فاز C (C-4b): «پیامبانک هوشمند» با دکمه‌های نوشتن، بیرون از `setContent` (پرهیز از «Method too large»). */
+@Composable
+private fun PayambankHost(
+    viewModel: PayambankViewModel,
+    state: com.maymoney.app.ui.feature.payambank.PayambankUiState,
+    onBack: () -> Unit,
+    onOpenForm: (com.maymoney.app.domain.model.BankSmsRegistration.Open) -> Unit,
+) {
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+    BackHandler(enabled = state.tab == com.maymoney.app.ui.feature.payambank.PayambankTab.PATTERNS && state.patternForm.open) { viewModel.setPatternFormOpen(false) }
+    BackHandler(enabled = state.patternForm.pickerOpen) { viewModel.setBankPicker(false) }
+    BackHandler(enabled = state.clearConfirm) { viewModel.dismissClear() }
+    PayambankScreen(
+        state = state,
+        onBack = onBack,
+        onFilter = viewModel::selectFilter,
+        onQuery = viewModel::setQuery,
+        actions = com.maymoney.app.ui.feature.payambank.PayambankActions(
+            onTab = viewModel::selectTab,
+            onType = viewModel::setType,
+            onStatus = viewModel::toggleStatus,
+            onDelete = viewModel::delete,
+            onRegister = { position -> viewModel.register(position, onOpenForm) },
+            onClear = viewModel::requestClear,
+            onConfirmClear = viewModel::confirmClear,
+            onDismissClear = viewModel::dismissClear,
+            onLoadSamples = viewModel::loadSamples,
+            onAnalyzerText = viewModel::setAnalyzerText,
+            onPaste = { viewModel.paste(runCatching { clipboard.getText()?.text }.getOrNull()) },
+            onClearAnalyzer = viewModel::clearAnalyzer,
+            onAnalysisType = viewModel::setAnalysisType,
+            onAddAnalysis = viewModel::addAnalysis,
+            onRegisterAnalysis = { viewModel.registerAnalysis(onOpenForm) },
+            onPatternFromAnalyzer = viewModel::patternFromAnalyzer,
+            onPatternForm = viewModel::setPatternFormOpen,
+            onDraft = viewModel::updateDraft,
+            onBankPicker = viewModel::setBankPicker,
+            onBankSearch = viewModel::setBankSearch,
+            onChooseBank = viewModel::chooseBank,
+            onSubmitPattern = viewModel::submitPattern,
+            onDeletePattern = viewModel::deletePattern,
+        ),
+    )
+}
+
 @Composable
 private fun AccountsHost(viewModel: AccountsViewModel, onClose: () -> Unit) {
     val accountsState by viewModel.state.collectAsState()

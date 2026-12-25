@@ -87,6 +87,7 @@ object BankSmsPageRules {
             rawText = r.rawText.orEmpty(),
             registered = r.registered,
             accountName = matchAccount(r.bankName, source.accounts)?.name,
+            position = r.position,
         )
     }
 

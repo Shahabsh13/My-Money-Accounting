@@ -11,6 +11,7 @@ package com.maymoney.app.domain.model
  * @property amountText علامت و ارقام مبلغ بدون برچسب ارز (اصلاح Native: اعشار گرد و مبلغ منفی با قدرمطلق، نه `Ot` WebView).
  * @property balanceText «مانده: …» یا null وقتی `balance` نیست یا رقمی ندارد (اصلاح Native: WebView «مانده:» خالی می‌نوشت).
  * @property accountName نام تنها حساب بانکی منطبق (`_0`) یا null.
+ * @property position جایگاه پیامک در صندوق (`position`)؛ نوشتن‌های فاز C فقط همان پیامک را تغییر می‌دهند (B88).
  */
 data class BankSmsCard(
     val key: String,
@@ -25,6 +26,7 @@ data class BankSmsCard(
     val rawText: String,
     val registered: Boolean,
     val accountName: String?,
+    val position: Int = -1,
 ) {
     /** متن دکمهٔ وضعیت. */
     val statusLabel: String get() = if (registered) "ثبت شده ✓" else "در انتظار ثبت"

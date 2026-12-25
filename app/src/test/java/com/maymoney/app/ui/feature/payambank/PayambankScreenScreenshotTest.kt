@@ -70,6 +70,12 @@ class PayambankScreenScreenshotTest {
                 onBack = { events += "back" },
                 onFilter = { events += "filter:$it" },
                 onUnwired = { events += "unwired:$it" },
+                // فاز C (C-4b): زبانه‌ها، «ثبت تراکنش» و «بارگذاری پیامک‌های تستی شتاب» وصل شدند.
+                actions = PayambankActions(
+                    onTab = { events += "tab:$it" },
+                    onRegister = { events += "register:$it" },
+                    onLoadSamples = { events += "samples" },
+                ),
             )
         }
         compose.waitForIdle()
@@ -91,7 +97,7 @@ class PayambankScreenScreenshotTest {
         compose.onAllNodesWithText("ثبت تراکنش")[0].performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("آماده ثبت").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(
-            listOf("unwired:FETCH_FROM_PHONE", "unwired:TAB_PATTERNS", "unwired:REGISTER", "filter:UNREGISTERED"),
+            listOf("unwired:FETCH_FROM_PHONE", "tab:PATTERNS", "register:0", "filter:UNREGISTERED"),
             events,
         )
     }
@@ -112,7 +118,7 @@ class PayambankScreenScreenshotTest {
         compose.onNodeWithText("هیچ پیامکی در این دسته‌بندی یافت نشد").assertExists()
         capture("payambank-empty-dark.png")
         compose.onNodeWithText("بارگذاری پیامک‌های تستی شتاب").performSemanticsAction(SemanticsActions.OnClick)
-        assertEquals(listOf("unwired:LOAD_SAMPLES"), events)
+        assertEquals(listOf("samples"), events)
     }
 
     @Test

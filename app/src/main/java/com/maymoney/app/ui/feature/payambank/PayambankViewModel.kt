@@ -5,24 +5,45 @@ import androidx.lifecycle.viewModelScope
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.model.BankSmsFilter
 import com.maymoney.app.domain.model.BankSmsPageSource
+import com.maymoney.app.domain.model.BankSmsRecord
+import com.maymoney.app.domain.model.BankSmsRegistration
+import com.maymoney.app.domain.model.ParsedSms
+import com.maymoney.app.domain.model.SmsPattern
+import com.maymoney.app.domain.model.SmsPatternDraft
+import com.maymoney.app.domain.repository.BankLogoRepository
 import com.maymoney.app.domain.repository.StoredValueRepository
+import com.maymoney.app.domain.usecase.cheques.ChequePageRules
+import com.maymoney.app.domain.usecase.home.BankCatalog
 import com.maymoney.app.domain.usecase.payambank.BankSmsPageRules
+import com.maymoney.app.domain.usecase.payambank.BankSmsWriteRules
+import com.maymoney.app.domain.usecase.payambank.EditBankSmsUseCase
 import com.maymoney.app.domain.usecase.payambank.GetBankSmsPageUseCase
+import com.maymoney.app.domain.usecase.payambank.SmsBankCatalog
 import com.maymoney.app.domain.usecase.reports.ReportCalendar
 import com.maymoney.app.ui.feature.home.HomeSettings
+import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 /**
- * صفحهٔ فقط-خواندنی «پیامبانک هوشمند» (۵l، `zq`، زبانهٔ صندوق). پیامک‌های ذخیره‌شدهٔ `bank_sms` را با
- * [GetBankSmsPageUseCase] می‌خواند و نما را با [BankSmsPageRules] می‌سازد. هیچ چیز نمی‌نویسد و پیامک گوشی را نمی‌خواند؛
- * فیلتر و جست‌وجو فقط در حافظه‌اند. [today] امروز تهران (`yyyy/MM/dd`).
+ * صفحهٔ «پیامبانک هوشمند» (۵l، `zq`). خواندن با [GetBankSmsPageUseCase] و نما با [BankSmsPageRules]؛ فاز C (C-4b): نوشتن‌ها با
+ * [EditBankSmsUseCase] فقط در پایگاه پیش‌نمایش Native (null ⇒ صفحه مثل ۵l فقط‌خواندنی می‌ماند و دکمه‌ها کاری نمی‌کنند).
+ * «دریافت از گوشی» (خواندن پیامک گوشی، گام ۷ نقشهٔ راه) وصل نیست. فیلتر، جست‌وجو، متن زبانهٔ تحلیل و فرم الگو فقط در حافظه‌اند.
+ * [today] امروز تهران (`yyyy/MM/dd`).
+ *
+ * **B86 (فقط Native):** WebView شناسهٔ پیامک «ثبت تراکنش» (`ee(Le)` = `B`) را فقط پس از ثبت موفق پاک می‌کند؛ اگر کاربر فرم را
+ * بی‌ثبت ببندد، `B` می‌ماند و نخستین سند تازهٔ بعدی (حتی از خانه) همان پیامک را «ثبت شده» می‌کند. Native پیامک در انتظار را با
+ * بسته شدن فرم ([formClosed]) همیشه فراموش می‌کند و فقط با ثبت موفق همان فرم علامت می‌زند.
  */
 class PayambankViewModel(
     private val getBankSmsPage: GetBankSmsPageUseCase,
     private val storedValues: StoredValueRepository,
+    private val editBankSms: EditBankSmsUseCase? = null,
+    private val logos: BankLogoRepository? = null,
     private val today: () -> String,
 ) : ViewModel() {
     private val _state = MutableStateFlow(PayambankUiState())
@@ -30,13 +51,26 @@ class PayambankViewModel(
 
     private var source: BankSmsPageSource? = null
     private var separator: String = "،"
+    private var parsed: ParsedSms? = null
+    private var parsedType: String? = null
+    /** شناسهٔ نتیجهٔ تحلیل (`k.id`)؛ «افزودن» و «ثبت مستقیم» همان را به کار می‌برند. */
+    private var parsedId: String = ""
+    private var patterns: List<SmsPattern> = emptyList()
+    private var submitted = false
+    private val logoCache = mutableMapOf<String, ByteArray?>()
+
+    /** پیامکی که فرم ثبت سند برای آن باز است (`B`): کلید و جایگاه. */
+    private var pending: Pair<String, Int>? = null
 
     init {
         refresh()
     }
 
-    /** خواندن دوباره از پایگاه داده (باز شدن صفحه از «بیشتر»)؛ فیلتر و جست‌وجو مثل WebView از نو شروع می‌شوند. */
+    /** خواندن دوباره از پایگاه داده (باز شدن صفحه از «بیشتر»)؛ زبانه، فیلتر، جست‌وجو و فرم‌ها مثل WebView از نو شروع می‌شوند. */
     fun refresh() {
+        parsed = null
+        parsedType = null
+        submitted = false
         viewModelScope.launch {
             val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
             val format = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue
@@ -48,17 +82,298 @@ class PayambankViewModel(
                 else -> "،"
             }
             source = getBankSmsPage(today())
+            patterns = editBankSms?.patterns().orEmpty()
             render(
-                PayambankUiState(loaded = true, themeRaw = theme, currencyLabel = Numbers.CURRENCY_LABEL),
+                PayambankUiState(
+                    loaded = true, themeRaw = theme, currencyLabel = Numbers.CURRENCY_LABEL,
+                    patterns = patternCards(), libraryNames = SmsBankCatalog.names.joinToString("، "),
+                ),
             )
         }
     }
+
+    /** دوباره خواندن پس از نوشتن؛ زبانه، فیلتر، جست‌وجو، تحلیل و فرم می‌مانند (مثل `x(R)` در React). */
+    private suspend fun reload(toast: String?) {
+        source = getBankSmsPage(today())
+        patterns = editBankSms?.patterns().orEmpty()
+        val base = _state.value.copy(patterns = patternCards())
+        render(if (toast != null) base.copy(toast = toastOf(toast)) else base)
+    }
+
+    private fun toastOf(text: String) = TransactionToastUi(TransactionToastUi.nextId(), TransactionToastUi.clean(text))
+
+    private fun toast(text: String) = _state.update { it.copy(toast = toastOf(text)) }
+
+    fun consumeToast() = _state.update { it.copy(toast = null) }
 
     /** دکمه‌های فیلتر «همه / آماده ثبت / برداشت / واریز» (فقط نمایش). */
     fun selectFilter(filter: BankSmsFilter) = render(_state.value.copy(filter = filter))
 
     /** کادر «جستجو» (فقط نمایش). */
     fun setQuery(query: String) = render(_state.value.copy(query = query))
+
+    /** زبانه‌ها (`c(...)`). */
+    fun selectTab(tab: PayambankTab) = _state.update { it.copy(tab = tab) }
+
+    private fun record(position: Int): BankSmsRecord? = source?.messages?.firstOrNull { it.position == position }
+
+    private fun write(block: suspend EditBankSmsUseCase.() -> String?) {
+        val edit = editBankSms ?: return
+        viewModelScope.launch { reload(edit.block()) }
+    }
+
+    /** «واریز» / «پرداخت» کارت (`ne`). */
+    fun setType(position: Int, type: String) = write { setType(position, type) }
+
+    /** دکمهٔ وضعیت «در انتظار ثبت» / «ثبت شده ✓» (`F`). */
+    fun toggleStatus(position: Int) {
+        val registered = record(position)?.registered ?: return
+        write { toggleStatus(position, registered) }
+    }
+
+    /** سطل زبالهٔ کارت (`le`). */
+    fun delete(position: Int) = write { delete(position) }
+
+    /** «خالی کردن صندوق» ⇒ پنجرهٔ `confirm` 004. */
+    fun requestClear() {
+        if (editBankSms == null) return
+        _state.update { it.copy(clearConfirm = true) }
+    }
+
+    fun dismissClear() = _state.update { it.copy(clearConfirm = false) }
+
+    /** «بله» پنجرهٔ تأیید (`Pe`). */
+    fun confirmClear() {
+        _state.update { it.copy(clearConfirm = false) }
+        write { clear() }
+    }
+
+    /** «بارگذاری پیامک‌های تستی شتاب» (B87). */
+    fun loadSamples() = write { loadSamples() }
+
+    /**
+     * «ثبت تراکنش» / «ثبت مجدد سند» (`xe`): حساب منطبق یکتا ⇒ [onOpen] فرم ثبت سند را با قالب باز می‌کند و پیامک در انتظار ثبت
+     * می‌ماند؛ وگرنه فقط پیام.
+     */
+    fun register(position: Int, onOpen: (BankSmsRegistration.Open) -> Unit) {
+        if (editBankSms == null) return
+        val src = source ?: return
+        val r = record(position) ?: return
+        open(BankSmsWriteRules.register(r, src.accounts), onOpen)
+    }
+
+    private fun open(result: BankSmsRegistration, onOpen: (BankSmsRegistration.Open) -> Unit) {
+        when (result) {
+            is BankSmsRegistration.NoAccount -> toast(result.toast)
+            is BankSmsRegistration.Open -> {
+                pending = result.key to result.position
+                onOpen(result)
+                toast(result.toast)
+            }
+        }
+    }
+
+    /** بسته شدن فرم ثبت سند باز شده از پیامک: با [saved] پیامک «ثبت شده» می‌شود (`Fe`)؛ در هر حال فراموش می‌شود (B86). */
+    fun formClosed(saved: Boolean) {
+        val p = pending ?: return
+        pending = null
+        val edit = editBankSms ?: return
+        viewModelScope.launch {
+            if (saved) edit.markRegistered(p.second, p.first)
+            reload(null)
+        }
+    }
+
+    // ── زبانهٔ «پردازش و تست پیامک» ─────────────────────────────────────────────────────────────────────────────────────
+
+    /** تایپ در کادر متن یا «نمونه‌های آماده» (`Ee`). */
+    fun setAnalyzerText(text: String) {
+        val edit = editBankSms ?: run { _state.update { it.copy(analyzer = it.analyzer.copy(text = text, status = "")) }; return }
+        viewModelScope.launch {
+            parsed = if (text.trim().isEmpty()) null else edit.analyze(text)
+            parsedType = parsed?.type
+            parsedId = edit.newId()
+            _state.update { it.copy(analyzer = analyzerUi(text, "")) }
+        }
+    }
+
+    /** «چسباندن از حافظه» (`ke`): [clip] متن کلیپ‌بورد اندروید یا null وقتی در دسترس نیست. */
+    fun paste(clip: String?) {
+        val edit = editBankSms ?: return
+        when {
+            clip == null -> _state.update { it.copy(analyzer = it.analyzer.copy(status = PASTE_UNAVAILABLE)) }
+            clip.trim().isEmpty() -> _state.update { it.copy(analyzer = it.analyzer.copy(status = PASTE_EMPTY)) }
+            else -> viewModelScope.launch {
+                parsed = edit.analyze(clip)
+                parsedType = parsed?.type
+                parsedId = edit.newId()
+                _state.update { it.copy(analyzer = analyzerUi(clip, PASTE_DONE)) }
+            }
+        }
+    }
+
+    /** «پاک کردن متن و نتیجه». */
+    fun clearAnalyzer() {
+        parsed = null
+        parsedType = null
+        _state.update { it.copy(analyzer = SmsAnalyzerUi()) }
+    }
+
+    /** «واریز» / «پرداخت» کارت نتیجه (`S({...k, type})`، فقط حافظه). */
+    fun setAnalysisType(type: String) {
+        if (parsed == null) return
+        parsedType = type
+        _state.update { it.copy(analyzer = analyzerUi(it.analyzer.text, it.analyzer.status)) }
+    }
+
+    private fun currentParsed(): ParsedSms? = parsed?.let { p -> parsedType?.let { t -> if (t == p.type) p else p.copy(type = t) } ?: p }
+
+    /** «افزودن به صندوق پیامبانک» (`Ce`): پس از افزودن به زبانهٔ صندوق می‌رود. */
+    fun addAnalysis() {
+        val edit = editBankSms ?: return
+        val p = currentParsed() ?: return
+        viewModelScope.launch {
+            val text = edit.add(p, parsedId)
+            reload(text)
+            if (text == BankSmsWriteRules.TOAST_ADDED) _state.update { it.copy(tab = PayambankTab.INBOX) }
+        }
+    }
+
+    /** «ثبت مستقیم تراکنش» (`xe(k)`). */
+    fun registerAnalysis(onOpen: (BankSmsRegistration.Open) -> Unit) {
+        if (editBankSms == null) return
+        val src = source ?: return
+        val p = currentParsed() ?: return
+        val r = BankSmsRecord(
+            position = -1, key = parsedId, bankName = p.bankName, rawText = p.rawText, type = p.type, amountText = p.amount.toString(),
+            hasBalance = p.balance != null, balanceText = p.balance?.toString(), description = p.description, receivedAt = "امروز",
+            registered = false,
+        )
+        open(BankSmsWriteRules.register(r, src.accounts, position = -1), onOpen)
+    }
+
+    /** «ارسال پیامک و ساخت الگوی هوشمند جدید» (`A`): متن در فرم الگو، زبانهٔ الگوها. */
+    fun patternFromAnalyzer() {
+        if (editBankSms == null) return
+        val text = _state.value.analyzer.text
+        _state.update {
+            it.copy(
+                tab = PayambankTab.PATTERNS,
+                patternForm = it.patternForm.copy(open = true, draft = it.patternForm.draft.copy(sampleSms = text)),
+                toast = toastOf(BankSmsWriteRules.TOAST_PATTERN_FROM_SMS),
+            )
+        }
+    }
+
+    private fun analyzerUi(text: String, status: String): SmsAnalyzerUi {
+        val p = currentParsed()
+        val accounts = source?.accounts.orEmpty()
+        val result = p?.let {
+            SmsAnalysisUi(
+                bankName = it.bankName,
+                incomeSelected = it.type == "income",
+                expenseSelected = it.type == "expense",
+                amountText = BankSmsPageRules.amountDigits(it.amount.toString(), separator),
+                description = it.description,
+                balanceText = it.balance?.let { b -> BankSmsPageRules.amountDigits(b.toString(), separator, signed = true) },
+                accountName = BankSmsPageRules.matchAccount(it.bankName, accounts)?.name,
+            )
+        }
+        return SmsAnalyzerUi(text = text, status = status, result = result, unknown = result == null && text.trim().length > 5)
+    }
+
+    // ── زبانهٔ «الگوهای پیامک» ─────────────────────────────────────────────────────────────────────────────────────────
+
+    /** «ارسال الگوی جدید» / «انصراف» (`he`). */
+    fun setPatternFormOpen(open: Boolean) {
+        if (editBankSms == null) return
+        // `he(!1)` مثل WebView `_ps` را پاک نمی‌کند (حلقهٔ قرمز با باز کردن دوباره می‌ماند).
+        _state.update { it.copy(patternForm = it.patternForm.copy(open = open)) }
+    }
+
+    /** ویرایش فیلدهای فرم الگو. */
+    fun updateDraft(change: (SmsPatternDraft) -> SmsPatternDraft) = _state.update { s ->
+        val draft = change(s.patternForm.draft)
+        s.copy(patternForm = s.patternForm.copy(draft = draft, keywordError = submitted && BankSmsWriteRules.keywordInvalid(draft)))
+    }
+
+    /** دکمهٔ «برای انتخاب بانک اینجا کلیک کنید...» / «بازگشت — انتخاب بانک». */
+    fun setBankPicker(open: Boolean) {
+        _state.update { it.copy(patternForm = it.patternForm.copy(pickerOpen = open, pickerSearch = "", banks = if (open) bankOptions("", it.patternForm.draft.bankName) else emptyList())) }
+        if (open) loadPickerLogos()
+    }
+
+    fun setBankSearch(text: String) = _state.update {
+        it.copy(patternForm = it.patternForm.copy(pickerSearch = text, banks = bankOptions(text, it.patternForm.draft.bankName)))
+    }
+
+    /** ردیف بانک: `P(bank.name)`، `U(bank.shortName)`. */
+    fun chooseBank(name: String, shortName: String) {
+        _state.update { s ->
+            val draft = s.patternForm.draft.copy(bankName = name, bankKeyword = shortName)
+            s.copy(patternForm = s.patternForm.copy(draft = draft, pickerOpen = false, pickerSearch = "", banks = emptyList(), keywordError = submitted && BankSmsWriteRules.keywordInvalid(draft)))
+        }
+        viewModelScope.launch {
+            val logo = logo(ChequePageRules.bankLogoKey(name) ?: shortName)
+            _state.update { s -> if (s.patternForm.draft.bankName == name) s.copy(patternForm = s.patternForm.copy(bankLogo = logo)) else s }
+        }
+    }
+
+    /** «ثبت و فعال‌سازی الگو» (`ge`). */
+    fun submitPattern() {
+        val edit = editBankSms ?: return
+        submitted = true
+        val draft = _state.value.patternForm.draft
+        viewModelScope.launch {
+            val r = edit.savePattern(draft)
+            if (r.patterns == null) {
+                _state.update { it.copy(patternForm = it.patternForm.copy(keywordError = BankSmsWriteRules.keywordInvalid(draft)), toast = toastOf(r.toast)) }
+                return@launch
+            }
+            submitted = false
+            // `P("")`، `U("")`، `K("")`، `_sps(!1)`، `he(!1)`؛ نوع، کلمات کلیدی و پیشوند می‌مانند.
+            _state.update { s ->
+                val d = s.patternForm.draft.copy(bankName = "", bankKeyword = "", sampleSms = "")
+                s.copy(patternForm = SmsPatternFormUi(draft = d))
+            }
+            reload(r.toast)
+        }
+    }
+
+    /** سطل زبالهٔ کارت الگو (`Ae`). */
+    fun deletePattern(index: Int) = write { deletePattern(index) }
+
+    private fun bankOptions(query: String, selected: String): List<SmsBankOptionUi> {
+        fun norm(v: String) = v.replace('\u064A', '\u06CC').replace('\u0643', '\u06A9').replace(Regex("[\\s\u200C]+"), "").lowercase(Locale.ROOT)
+        val term = norm(query)
+        return BankCatalog.banks.filter { norm(it.name).contains(term) || norm(it.shortName).contains(term) }
+            .map { SmsBankOptionUi(it.name, it.shortName, it.background, logoCache[it.shortName], it.name == selected) }
+    }
+
+    private fun loadPickerLogos() {
+        val repo = logos ?: return
+        viewModelScope.launch {
+            BankCatalog.banks.forEach { b -> if (!logoCache.containsKey(b.shortName)) logoCache[b.shortName] = runCatching { repo.logo(b.shortName) }.getOrNull() }
+            _state.update { s -> if (s.patternForm.pickerOpen) s.copy(patternForm = s.patternForm.copy(banks = bankOptions(s.patternForm.pickerSearch, s.patternForm.draft.bankName))) else s }
+        }
+    }
+
+    private suspend fun logo(key: String?): ByteArray? {
+        if (key == null) return null
+        val repo = logos ?: return null
+        return logoCache.getOrPut(key) { runCatching { repo.logo(key) }.getOrNull() }
+    }
+
+    private suspend fun patternCards(): List<SmsPatternCardUi> = patterns.map { p ->
+        SmsPatternCardUi(
+            bankName = p.bankName.orEmpty(),
+            keyword = p.bankKeyword.orEmpty(),
+            income = p.incomeKeywords?.takeIf { it.isNotEmpty() } ?: DEFAULT_WORDS,
+            expense = p.expenseKeywords?.takeIf { it.isNotEmpty() } ?: DEFAULT_WORDS,
+            sample = p.sampleSms?.takeIf { it.isNotEmpty() },
+            logo = logo(ChequePageRules.bankLogoKey(p.bankName.orEmpty())),
+        )
+    }
 
     private fun render(base: PayambankUiState) {
         val src = source ?: run { _state.value = base; return }
@@ -67,5 +382,12 @@ class PayambankViewModel(
             view = view,
             pendingText = if (view.pendingCount > 0) ReportCalendar.fa(view.pendingCount) else "",
         )
+    }
+
+    companion object {
+        const val PASTE_UNAVAILABLE = "دسترسی خودکار به حافظه ممکن نیست؛ داخل کادر نگه دارید و «جای‌گذاری» را بزنید."
+        const val PASTE_EMPTY = "حافظهٔ کپی خالی است؛ ابتدا متن پیامک را کپی کنید."
+        const val PASTE_DONE = "متن پیامک از حافظه چسبانده و تحلیل شد."
+        private const val DEFAULT_WORDS = "پیش‌فرض"
     }
 }

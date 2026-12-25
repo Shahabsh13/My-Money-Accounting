@@ -1,0 +1,29 @@
+{
+  "source": "Synthetic extras for the C-4b payambank write views (tools/reference-capture/seeds/payambank-actions.cjs). No user data.",
+  "accounts": [
+    { "id": 9101, "group": "bank", "code": "1203", "name": "صادرات", "bankName": "بانک صادرات ایران", "picture": "🏦", "active": true }
+  ],
+  "patterns": [
+    {
+      "id": "pat-1765000000000",
+      "bankName": "بانک گردشگری",
+      "bankKeyword": "گردشگری",
+      "typeRule": "auto",
+      "incomeKeywords": "واریز, بستانکار, سود",
+      "expenseKeywords": "برداشت, خرید, کسر",
+      "amountPrefix": "مبلغ",
+      "sampleSms": "بانک گردشگری\nبرداشت از حساب: ۵۵۱۲\nمبلغ: ۷۵۰,۰۰۰ ریال\nمانده: ۳,۲۰۰,۰۰۰ ریال",
+      "createdAt": "امروز"
+    },
+    {
+      "id": "pat-1764000000000",
+      "bankName": "بانک سینا",
+      "bankKeyword": "سینا",
+      "typeRule": "income",
+      "incomeKeywords": "",
+      "expenseKeywords": "",
+      "sampleSms": "",
+      "createdAt": "امروز"
+    }
+  ]
+}
