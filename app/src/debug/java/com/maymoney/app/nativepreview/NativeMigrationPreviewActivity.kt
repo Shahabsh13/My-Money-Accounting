@@ -657,7 +657,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 val loansState by loansViewModel.state.collectAsState()
                 // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-5): «پرداخت»، لغو پرداخت، «ثبت
                 // دریافت وجه قرعه»، حذف و قفل 194 ویرایش وصل‌اند (پنجره‌ها در LoanOverlays؛ Back هر لایه را پیش از صفحه می‌بندد)؛
-                // «ثبت وام/قسط جدید» و فرم ویرایش هنوز نه.
+                // C-5b: «ثبت وام/قسط جدید»، «ثبت اولین …» و ویرایش وام آزاد ⇒ فرم تمام‌صفحه (اسناد هنگام ذخیره).
                 BackHandler { openMore() }
                 LoansScreen(
                     state = loansState,
@@ -1588,7 +1588,7 @@ private fun com.maymoney.app.ui.feature.addtransaction.DocumentFormActions.withC
     onCheckBank = { vm.openPicker(4) },
 )
 
-/** فاز C (C-5): دکمه‌های کارت/ردیف صفحهٔ وام‌ها (بیرون `setContent` تا متد بیش از ۶۴KB نشود). */
+/** فاز C (C-5/C-5b): دکمه‌های کارت/ردیف صفحهٔ وام‌ها (بیرون `setContent` تا متد بیش از ۶۴KB نشود). */
 private fun loanActionOf(vm: LoansViewModel): (LoanUnwiredAction, Int) -> Unit = { action, position ->
     when (action) {
         LoanUnwiredAction.PAY -> vm.openPay(position)
@@ -1596,6 +1596,8 @@ private fun loanActionOf(vm: LoansViewModel): (LoanUnwiredAction, Int) -> Unit =
         LoanUnwiredAction.LOTTERY_RECEIVED -> vm.openLottery(position)
         LoanUnwiredAction.DELETE -> vm.openDelete(position)
         LoanUnwiredAction.EDIT -> vm.requestEdit(position)
-        LoanUnwiredAction.ADD, LoanUnwiredAction.ADD_FIRST -> Unit
+        // C-5b: «ثبت وام جدید» / «ثبت قسط جدید» و «ثبت اولین …» ⇒ فرم `_q`.
+        LoanUnwiredAction.ADD -> vm.openAdd()
+        LoanUnwiredAction.ADD_FIRST -> vm.openAddFirst()
     }
 }

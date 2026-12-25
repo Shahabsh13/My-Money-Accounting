@@ -5,6 +5,7 @@ import com.maymoney.app.domain.model.LoanPageTab
 import com.maymoney.app.domain.model.LoanScheduleSelection
 import com.maymoney.app.domain.model.LoansPageView
 import com.maymoney.app.ui.feature.addtransaction.AccountPickerUiState
+import com.maymoney.app.ui.feature.addtransaction.AmountKeypadUiState
 import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 
 /**
@@ -32,6 +33,9 @@ data class LoansUiState(
     val pickerSubtitle: String? = null,
     val datePicker: LoanDatePickerUi? = null,
     val toast: TransactionToastUi? = null,
+    // فاز C (C-5b): فرم افزودن/ویرایش و صفحه‌کلید مبلغ آن.
+    val form: LoanFormUi? = null,
+    val keypad: AmountKeypadUiState? = null,
     /** شمار نوشتن‌های موفق (صفحه‌های دیگر پیش‌نمایش پس از آن دوباره خوانده می‌شوند). */
     val writeCount: Int = 0,
 )

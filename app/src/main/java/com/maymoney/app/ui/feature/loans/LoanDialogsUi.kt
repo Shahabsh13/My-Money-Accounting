@@ -35,4 +35,11 @@ data class LoanConfirmUi(val kind: Kind, val position: Int, val title: String, v
 }
 
 /** انتخابگر تقویمی پنجرهٔ پرداخت (سقف امروز) یا قرعه (بی سقف). */
-data class LoanDatePickerUi(val value: JalaliDate, val today: JalaliDate, val max: JalaliDate?, val forPay: Boolean)
+data class LoanDatePickerUi(
+    val value: JalaliDate,
+    val today: JalaliDate,
+    val max: JalaliDate?,
+    val forPay: Boolean,
+    /** C-5b: تاریخ فرم وام («receive»، «lottery»، «firstDue») یا null برای پنجره‌های C-5. */
+    val formTarget: String? = null,
+)

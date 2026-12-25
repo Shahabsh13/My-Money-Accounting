@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.maymoney.app.ui.components.LocalWebTabularDigits
 import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
@@ -53,6 +54,8 @@ import com.maymoney.app.ui.components.WebText as WebMetrics
 import com.maymoney.app.ui.datepicker.JalaliDatePickerSheet
 import com.maymoney.app.ui.feature.addtransaction.AccountPickerPalette
 import com.maymoney.app.ui.feature.addtransaction.AccountPickerSheet
+import com.maymoney.app.ui.feature.addtransaction.AmountKeypadPalette
+import com.maymoney.app.ui.feature.addtransaction.AmountKeypadPanel
 import com.maymoney.app.ui.feature.home.WebText
 import com.maymoney.app.ui.feature.transactions.TransactionToast
 import com.maymoney.app.ui.theme.Vazirmatn
@@ -80,6 +83,13 @@ data class LoanDialogActions(
     val datePicked: (com.maymoney.app.domain.JalaliDate) -> Unit = {},
     val closeDatePicker: () -> Unit = {},
     val consumeToast: () -> Unit = {},
+    // C-5b: فرم افزودن/ویرایش و صفحه‌کلید مبلغ آن.
+    val form: LoanFormActions = LoanFormActions(),
+    val keypadDigits: (String) -> Unit = {},
+    val keypadBackspace: () -> Unit = {},
+    val keypadClear: () -> Unit = {},
+    val keypadConfirm: () -> Unit = {},
+    val keypadClose: () -> Unit = {},
 ) {
     companion object {
         fun of(vm: LoansViewModel) = LoanDialogActions(
@@ -89,6 +99,8 @@ data class LoanDialogActions(
             confirmYes = vm::confirmYes, confirmNo = vm::closeConfirm, closeAlert = vm::closeAlert, pickerTab = vm::pickerTab,
             pickerSearch = vm::pickerSearch, pickerToggle = vm::pickerToggle, pickerChoose = vm::pickerChoose, closePicker = vm::closePicker,
             datePicked = vm::datePicked, closeDatePicker = vm::closeDatePicker, consumeToast = vm::consumeToast,
+            form = LoanFormActions.of(vm), keypadDigits = vm::keypadDigits, keypadBackspace = vm::keypadBackspace,
+            keypadClear = vm::keypadClear, keypadConfirm = vm::keypadConfirm, keypadClose = vm::keypadClose,
         )
     }
 }
@@ -205,6 +217,10 @@ fun BoxScope.LoanOverlays(state: LoansUiState, actions: LoanDialogActions) {
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalWebTextMetrics provides true,
     ) {
+        state.form?.let { form ->
+            val overlays = state.picker != null || state.datePicker != null || state.keypad != null || state.alert != null
+            LoanFormPage(form, state.themeRaw, actions.form, overlays)
+        }
         state.pay?.let { pay ->
             BackHandler(enabled = state.picker == null && state.datePicker == null) { actions.closePay() }
             PayPage(pay, p, actions)
@@ -230,6 +246,20 @@ fun BoxScope.LoanOverlays(state: LoansUiState, actions: LoanDialogActions) {
                 subtitle = state.pickerSubtitle,
                 showAddButtons = false,
             )
+        }
+        state.keypad?.let { keypad ->
+            BackHandler { actions.keypadClose() }
+            CompositionLocalProvider(LocalWebTabularDigits provides true) {
+                AmountKeypadPanel(
+                    state = keypad,
+                    palette = AmountKeypadPalette.forTheme(state.themeRaw),
+                    onDigits = actions.keypadDigits,
+                    onBackspace = actions.keypadBackspace,
+                    onClear = actions.keypadClear,
+                    onConfirm = actions.keypadConfirm,
+                    onClose = actions.keypadClose,
+                )
+            }
         }
         state.datePicker?.let { d ->
             JalaliDatePickerSheet(

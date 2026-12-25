@@ -199,4 +199,28 @@ class LoanWriteRepositoryImplTest {
         assertEquals(calls, DirectRunner.calls)
         assertEquals(loans.size, db.loanTable.count())
     }
+
+    /** C-5b: فرم «ثبت وام جدید» با کارمزد: وام اول آرایه، ۱۲ قسط در انتها و دو سند (واریز وام، سپس کارمزد) هر دو اول آرایه. */
+    @Test
+    fun loanFormSavePrependsLoanAppendsScheduleAndBothDocuments() = runBlocking {
+        val (db, tx, edit) = setUpDb()
+        val loansBefore = db.loanTable.count()
+        val installmentsBefore = db.installmentTable.count()
+        var d = com.maymoney.app.domain.usecase.loans.LoanFormRules.openNew("loans", null, "بانک ملی", "1405/09/19")
+        d = com.maymoney.app.domain.usecase.loans.LoanFormRules.principal(d.copy(name = "وام خودرو", destination = "بانک ملی", hasFee = true, feeText = "2000000"), "120000000")
+        d = com.maymoney.app.domain.usecase.loans.LoanFormRules.settle(d, "بانک ملی")
+        val result = edit.submitForm(d, "1405/09/19", "5")
+        assertTrue(result is com.maymoney.app.domain.model.LoanFormResult.Written)
+        val loans = db.loanTable.getAll()
+        assertEquals(loansBefore + 1, loans.size)
+        assertEquals("وام خودرو", loans[0].name)
+        assertEquals(loans.indices.toList(), loans.map { it.position })
+        val installments = db.installmentTable.getAll()
+        assertEquals(installmentsBefore + 12, installments.size)
+        assertTrue(installments.takeLast(12).all { it.loanName == "وام خودرو" && it.amount == 10_000_000L })
+        val rows = tx.rows()
+        assertEquals(listOf(0, 1, 2, 3, 4), rows.map { it.position })
+        assertEquals(listOf("کارمزد اولیه دریافت وام خودرو", "وام خودرو - وام دریافتی", "نان"), rows.take(3).map { it.description })
+        assertEquals(listOf("5", "4"), rows.take(2).map { it.documentNumber })
+    }
 }

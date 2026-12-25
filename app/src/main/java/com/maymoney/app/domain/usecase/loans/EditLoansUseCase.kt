@@ -1,5 +1,7 @@
 package com.maymoney.app.domain.usecase.loans
 
+import com.maymoney.app.domain.model.LoanFormDraft
+import com.maymoney.app.domain.model.LoanFormResult
 import com.maymoney.app.domain.model.LoanWriteOutcome
 import com.maymoney.app.domain.model.LoanWriteSnapshot
 import com.maymoney.app.domain.repository.LoanWriteRepository
@@ -48,6 +50,29 @@ class EditLoansUseCase(
         )
 
     suspend fun delete(loanPosition: Int): LoanWriteOutcome = write(LoanWriteRules.delete(repository.load(), loanPosition))
+
+    // ── فاز C (C-5b): فرم افزودن/ویرایش ([LoanFormRules]) ──
+
+    /** فرم ویرایش وام در [loanPosition] اگر آزاد است (قفل 194 را [editLock] می‌سنجد)؛ null اگر وام نیست یا قفل است. */
+    suspend fun openEditForm(loanPosition: Int, firstAccount: String, today: String): LoanFormDraft? {
+        val snapshot = repository.load()
+        val loan = snapshot.loans.getOrNull(loanPosition) ?: return null
+        if (LoanWriteRules.editLock(snapshot, loanPosition) != null) return null
+        return LoanFormRules.openEdit(loan, loanPosition, firstAccount, today)
+    }
+
+    /**
+     * ارسال فرم ([LoanFormRules.submit]): خطا ⇒ فرم با پیام؛ وگرنه وام/اقساط/اسناد در یک تراکنش. [alertDaysRaw] مقدار خام
+     * `hesabno:checkAlertDays` (فقط خواندنی).
+     */
+    suspend fun submitForm(draft: LoanFormDraft, today: String, alertDaysRaw: String?): LoanFormResult {
+        val result = LoanFormRules.submit(
+            draft, repository.load(), nextId(), ::nextId, today, LoanFormRules.alertDays(alertDaysRaw),
+            TransactionDateLimitRules::fiscalDateKey, fiscalEnd(),
+        )
+        if (result is LoanFormResult.Written) write(result.outcome)
+        return result
+    }
 
     private suspend fun write(outcome: LoanWriteOutcome): LoanWriteOutcome {
         if (outcome is LoanWriteOutcome.Saved) repository.apply(outcome.plan)
