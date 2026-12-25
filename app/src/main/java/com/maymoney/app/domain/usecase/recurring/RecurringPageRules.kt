@@ -145,6 +145,7 @@ object RecurringPageRules {
             nextDueText = LoanPageRules.te(r.nextDueDate),
             executionsText = "اجرا شده: " + LoanPageRules.te(r.totalExecutionsText) +
                 (r.maxExecutionsText?.let { " از " + LoanPageRules.te(it) } ?: " بار"),
+            position = r.position,
         )
     }
 }

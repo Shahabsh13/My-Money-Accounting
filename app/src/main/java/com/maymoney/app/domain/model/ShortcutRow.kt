@@ -9,6 +9,7 @@ package com.maymoney.app.domain.model
  * @property enabled ردیف فعال؛ غیرفعال با شفافیت ۰٫۵ و کلید خاموش.
  * @property canMoveUp/canMoveDown دکمه‌های جابه‌جایی (اولی بالا و آخری پایین غیرفعال با شفافیت ۰٫۲).
  * @property toggleTitle «فعال در داشبورد» یا «غیرفعال».
+ * @property position جای میانبر در آرایهٔ اصلی (فاز C، C-7).
  */
 data class ShortcutRow(
     val key: String,
@@ -20,4 +21,5 @@ data class ShortcutRow(
     val canMoveUp: Boolean,
     val canMoveDown: Boolean,
     val toggleTitle: String,
+    val position: Int = -1,
 )

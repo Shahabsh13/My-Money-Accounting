@@ -74,8 +74,8 @@ import com.maymoney.app.ui.theme.Vazirmatn
 /**
  * صفحهٔ دوتایی فقط-خواندنی «دوره‌ای و میانبرهای سریع» (بند ۳) در تم تیره و روشن: زبانهٔ «دوره‌ای» همان `Aq` («تراکنش‌های
  * دوره‌ای») و زبانهٔ «میانبرهای سریع» همان `P9` («مدیریت میانبرها»)، با نوار زبانهٔ مشترک `__HesabnoRecurringShortcutTabs`.
- * زبانه و فیلتر فقط نمایش را عوض می‌کنند؛ «تعریف جدید»، «ثبت نوبت جاری»، توقف/فعال‌سازی، ویرایش، حذف، «میانبر جدید»، کلید
- * فعال‌سازی و جابه‌جایی میانبر فقط [onUnwired] را صدا می‌زنند (هیچ نوشتنی). زیرعنوان سربرگ «تراکنش‌های دوره‌ای» و «مدیریت
+ * زبانه و فیلتر فقط نمایش را عوض می‌کنند. فاز C (C-7): «تعریف جدید»، «ثبت نوبت جاری»، توقف/فعال‌سازی، ویرایش، حذف، «میانبر جدید»،
+ * کلید فعال‌سازی، جابه‌جایی و حذف میانبر [onAction] را با جای قلم صدا می‌زنند (بی آن [onUnwired]) و لایه‌های نوشتن با [dialogs]. زیرعنوان سربرگ «تراکنش‌های دوره‌ای» و «مدیریت
  * میانبرها» مثل WebView در ۳۹۳px پنهان است. قلم ارقام (`font-mono` در WebView) وزیرمتن با `tnum` است.
  */
 @Composable
@@ -85,8 +85,13 @@ fun RecurringScreen(
     modifier: Modifier = Modifier,
     onTab: (RecurringTab) -> Unit = {},
     onFilter: (RecurringFilter) -> Unit = {},
-    onUnwired: (RecurringUnwiredAction) -> Unit = {},
+    onUnwired: (RecurringAction) -> Unit = {},
+    /** فاز C (C-7): کنش دکمهٔ سربرگ/کارت/ردیف با جای قلم (سربرگ -۱)؛ null ⇒ [onUnwired]. */
+    onAction: ((RecurringAction, Int) -> Unit)? = null,
+    /** فاز C (C-7): لایه‌های نوشتن (فرم‌ها، انتخابگرها، پنجرهٔ حذف، پیام‌ها)؛ null ⇒ بی لایه. */
+    dialogs: RecurringDialogActions? = null,
 ) {
+    val act: (RecurringAction, Int) -> Unit = { a, pos -> if (onAction != null) onAction(a, pos) else onUnwired(a) }
     val density = LocalDensity.current
     val p = RecurringPalette.forTheme(state.themeRaw)
     CompositionLocalProvider(
@@ -104,12 +109,12 @@ fun RecurringScreen(
                     .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
             ) {
                 if (state.tab == RecurringTab.RECURRING) {
-                    RecurringHeader(p, onBack) { onUnwired(RecurringUnwiredAction.ADD_RULE) }
+                    RecurringHeader(p, onBack) { act(RecurringAction.ADD_RULE, -1) }
                     Spacer(Modifier.height(15.dp))
                     Tabs(state.tab, p, onTab)
-                    if (state.view != null) RecurringBody(state, p, onFilter, onUnwired)
+                    if (state.view != null) RecurringBody(state, p, onFilter, act)
                 } else {
-                    ShortcutsHeader(p, onBack) { onUnwired(RecurringUnwiredAction.ADD_SHORTCUT) }
+                    ShortcutsHeader(p, onBack) { act(RecurringAction.ADD_SHORTCUT, -1) }
                     Spacer(Modifier.height(15.dp))
                     Tabs(state.tab, p, onTab)
                     Spacer(Modifier.height(15.dp))
@@ -120,11 +125,12 @@ fun RecurringScreen(
                         if (rows.isEmpty()) ShortcutsEmpty(p)
                         rows.forEachIndexed { i, row ->
                             if (i > 0) Spacer(Modifier.height(9.375.dp))
-                            ShortcutRowView(row, p, onUnwired)
+                            ShortcutRowView(row, p, act)
                         }
                     }
                 }
             }
+            if (dialogs != null) RecurringOverlays(state, dialogs)
         }
     }
 }
@@ -267,7 +273,7 @@ private fun RecurringBody(
     state: RecurringUiState,
     p: RecurringPalette,
     onFilter: (RecurringFilter) -> Unit,
-    onUnwired: (RecurringUnwiredAction) -> Unit,
+    act: (RecurringAction, Int) -> Unit,
 ) {
     Spacer(Modifier.height(15.dp))
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
@@ -318,10 +324,10 @@ private fun RecurringBody(
         }
     }
     Spacer(Modifier.height(15.dp))
-    if (state.cards.isEmpty()) RecurringEmpty(p) { onUnwired(RecurringUnwiredAction.ADD_RULE) }
+    if (state.cards.isEmpty()) RecurringEmpty(p) { act(RecurringAction.ADD_RULE, -1) }
     state.cards.forEachIndexed { i, c ->
         if (i > 0) Spacer(Modifier.height(11.25.dp))
-        RuleCard(c, p, onUnwired)
+        RuleCard(c, p) { a -> act(a, c.card.position) }
     }
 }
 
@@ -357,7 +363,7 @@ private fun Chip(text: String, bg: Color, border: Color, fg: Color) {
 }
 
 @Composable
-private fun RuleCard(ui: RecurringCardUi, p: RecurringPalette, onUnwired: (RecurringUnwiredAction) -> Unit) {
+private fun RuleCard(ui: RecurringCardUi, p: RecurringPalette, onUnwired: (RecurringAction) -> Unit) {
     val c = ui.card
     val k = kindColors(c.kind, p)
     val border = when {
@@ -445,7 +451,7 @@ private fun RuleCard(ui: RecurringCardUi, p: RecurringPalette, onUnwired: (Recur
             if (c.canRegister) {
                 Row(
                     modifier = Modifier.height(29.75.dp).box(p.RegisterBg, p.RegisterBorder, 11.25.dp)
-                        .tap { onUnwired(RecurringUnwiredAction.REGISTER) }.padding(horizontal = 12.25.dp),
+                        .tap { onUnwired(RecurringAction.REGISTER) }.padding(horizontal = 12.25.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     LucideIcon(Lucide.Zap, 13.dp, p.RegisterIcon)
@@ -456,13 +462,13 @@ private fun RuleCard(ui: RecurringCardUi, p: RecurringPalette, onUnwired: (Recur
             Spacer(Modifier.weight(1f))
             if (c.canToggle) {
                 IconButton(if (c.paused) Lucide.Play else Lucide.Pause, if (c.paused) p.PlayIcon else p.IconButton, null) {
-                    onUnwired(RecurringUnwiredAction.TOGGLE_RULE)
+                    onUnwired(RecurringAction.TOGGLE_RULE)
                 }
                 Spacer(Modifier.width(3.75.dp))
             }
-            IconButton(Lucide.Pencil, p.IconButton, null) { onUnwired(RecurringUnwiredAction.EDIT_RULE) }
+            IconButton(Lucide.Pencil, p.IconButton, null) { onUnwired(RecurringAction.EDIT_RULE) }
             Spacer(Modifier.width(3.75.dp))
-            IconButton(Lucide.Trash2, p.TrashIcon, p.TrashBg) { onUnwired(RecurringUnwiredAction.DELETE_RULE) }
+            IconButton(Lucide.Trash2, p.TrashIcon, p.TrashBg) { onUnwired(RecurringAction.DELETE_RULE) }
         }
     }
 }
@@ -544,7 +550,8 @@ private fun ShortcutsEmpty(p: RecurringPalette) {
 }
 
 @Composable
-private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, onUnwired: (RecurringUnwiredAction) -> Unit) {
+private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, act: (RecurringAction, Int) -> Unit) {
+    val onUnwired: (RecurringAction) -> Unit = { act(it, row.position) }
     val k = when (row.kind) {
         ShortcutRowKind.INCOME -> p.ShortcutIncome
         ShortcutRowKind.TRANSFER -> p.ShortcutTransfer
@@ -582,7 +589,7 @@ private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, onUnwired: (R
             Box(
                 modifier = Modifier.height(22.5.dp)
                     .box(if (row.enabled) p.ToggleOnBg else p.ToggleOffBg, if (row.enabled) p.ToggleOnBorder else p.ToggleOffBorder, 50.dp)
-                    .tap { onUnwired(RecurringUnwiredAction.TOGGLE_SHORTCUT) }.padding(horizontal = 4.75.dp),
+                    .tap { onUnwired(RecurringAction.TOGGLE_SHORTCUT) }.padding(horizontal = 4.75.dp),
                 // `justify-end` (روشن) در RTL سمت چپ و `justify-start` (خاموش) سمت راست.
                 contentAlignment = if (row.enabled) Alignment.CenterEnd else Alignment.CenterStart,
             ) {
@@ -597,14 +604,14 @@ private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, onUnwired: (R
             // A-1: ستون پیکان‌ها در WebView ۴۲٫۸۷۵ (۲۰٫۵ + ۱٫۸۷۵ + ۲۰٫۵) است؛ با گردکردن جداگانهٔ هر جزء به px (۳x) ۴۳٫۳۳ می‌شد و
             // هر ردیف ~۰٫۶dp بلندتر (رانش تجمعی). ارتفاع کل ستون یک‌بار گرد می‌شود.
             Column(Modifier.height(42.875.dp), verticalArrangement = Arrangement.SpaceBetween) {
-                ArrowButton(Lucide.ArrowUp, row.canMoveUp, p) { onUnwired(RecurringUnwiredAction.MOVE_UP) }
-                ArrowButton(Lucide.ArrowDown, row.canMoveDown, p) { onUnwired(RecurringUnwiredAction.MOVE_DOWN) }
+                ArrowButton(Lucide.ArrowUp, row.canMoveUp, p) { onUnwired(RecurringAction.MOVE_UP) }
+                ArrowButton(Lucide.ArrowDown, row.canMoveDown, p) { onUnwired(RecurringAction.MOVE_DOWN) }
             }
-            Box(Modifier.size(26.25.dp).tap { onUnwired(RecurringUnwiredAction.EDIT_SHORTCUT) }, contentAlignment = Alignment.Center) {
+            Box(Modifier.size(26.25.dp).tap { onUnwired(RecurringAction.EDIT_SHORTCUT) }, contentAlignment = Alignment.Center) {
                 LucideIcon(Lucide.Pencil, 15.dp, p.IconButton)
             }
             Box(
-                Modifier.size(26.25.dp).box(p.ShortcutTrashBg, null, 7.5.dp).tap { onUnwired(RecurringUnwiredAction.DELETE_SHORTCUT) },
+                Modifier.size(26.25.dp).box(p.ShortcutTrashBg, null, 7.5.dp).tap { onUnwired(RecurringAction.DELETE_SHORTCUT) },
                 contentAlignment = Alignment.Center,
             ) {
                 LucideIcon(Lucide.Trash2, 15.dp, p.ShortcutTrash)

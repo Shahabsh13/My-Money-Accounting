@@ -16,6 +16,7 @@ package com.maymoney.app.domain.model
  * @property frequencyText `hk(frequency)` و « (روز N)».
  * @property nextDueText `te(nextDueDate)`.
  * @property executionsText «اجرا شده: N از M» یا «اجرا شده: N بار».
+ * @property position جای قاعده در آرایهٔ اصلی (فاز C، C-7: کنش‌های کارت فقط همان قلم را تغییر می‌دهند).
  */
 data class RecurringCard(
     val key: String,
@@ -34,4 +35,5 @@ data class RecurringCard(
     val frequencyText: String,
     val nextDueText: String,
     val executionsText: String,
+    val position: Int = -1,
 )

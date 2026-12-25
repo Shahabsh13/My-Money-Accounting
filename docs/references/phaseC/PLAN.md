@@ -35,7 +35,7 @@ its record shape, never the key itself).
 | **loans** / purchases / installments | add/edit/delete loan, «پرداخت» installment (creates document), cancel payment, lottery received, «ثبت وام/قسط جدید» | loans page + 006/007 migrations, document links `loanId`/`installmentId`/`isLoanTransaction` | `loans`, `installments`, `transactions` | C-5 |
 | **budgets** | add / 50-30-20 model / «ثبت هزینه در این سرفصل» (opens form prefilled) / edit / delete / define first | `Dq`, `Tq`, `Q` | `hesabno:budgets` → `budgets` | C-6 |
 | **recurring / shortcuts** | add/edit/delete/toggle rule, «ثبت نوبت» (creates document), add/edit/delete/toggle/reorder shortcut | recurring page, `hesabno:recurring_rules`, `hesabno:shortcuts` | `recurring_rules`, `shortcuts`, `transactions` | C-7 |
-| **projects / members** | add / edit / delete (delete only when unused) | 077 `renderModal`, `hesabno:projects`, `hesabno:family_members`/`familyMembers` | `catalog_items`/`catalog_meta` | C-7 |
+| **projects / members** | add / edit / delete (delete only when unused) | 077 `renderModal`, `hesabno:projects`, `hesabno:family_members`/`familyMembers` | `catalog_items`/`catalog_meta` | C-7b |
 | **settings** | home widgets (`jk`), security (PIN + biometric), notifications (reminder, check/loan alert days), number format (`Oq` without currency) | `hesabno:homeWidgets`, `hesabno:pin`/`hesabno:lock`/`hesabno:biometric`, `hesabno:reminder*`, `hesabno:checkAlertDays`, `hesabno:numFormat` | `stored_values` | C-8 (biometric stays blocked without a valid PIN) |
 | **permissions** | per-permission switch, reset defaults, grant all (Android permission requests) | `hesabno:permissions` + `HnBridge` | `stored_values` + Android runtime permissions | C-8 |
 | **profile** | «ذخیره و تأیید» (valid form), one-time membership-date write (item 8 decision 7) | `Gq` save → `hesabno:user_profile` | `user_profile` | C-8 |
@@ -58,7 +58,8 @@ its record shape, never the key itself).
 | C-5 | Loans, purchases and installments: pay installment → document, cancel payment, lottery received, delete with the 194 lock, edit-button lock alert. | ✅ code `c25d55e`, `9894734` (see §11); B90–B92 |
 | C-5b | Add/edit loan or instalment-purchase form (`_q` + `yt`/`gt`, documents created on save; the form patch scripts turned out dead). Pay-form receipt image deferred. | ✅ code `677a37e`, `1e0f433` (see §12); B93–B97 |
 | C-6 | Budgets (add, 50-30-20 model, edit, delete, «ثبت هزینه در این سرفصل» → prefilled form; owner rules 8/9). | ✅ code `1e0aa37`…`35e72d3` (see §7); B50–B57, owner decisions B58/B59 |
-| C-7 | Recurring rules and shortcuts (CRUD, toggle, reorder, register occurrence) + projects/family members (CRUD with in-use guard). | planned (next) |
+| C-7 | Recurring rules and shortcuts (CRUD, toggle, reorder, register occurrence). | pushed, CI pending (see §13); B98–B108 |
+| C-7b | Projects / family members (add / edit / delete only when unused; 077 `renderModal`, `catalog_items`/`catalog_meta`). Split off C-7. | planned |
 | C-8 | Settings (home widgets, number format, notifications), security PIN + biometric (biometric blocked without a valid PIN), permissions, profile save + one-time membership date, persisted display preferences (theme, hidden amounts, reports mode, simple-report settings). | planned |
 | C-9 | Fiscal years (new period, auto/manual close with closing document, reopen, auto-close bar) + report exports and the exported-files archive. | planned |
 | — | Backup/restore page | deferred to the owner review |
@@ -263,3 +264,23 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
 - **Fix during CI:** `1e0f433` — header «ثبت وام/قسط جدید» and empty-state «ثبت اولین …» only reached `onUnwired`, so the add form never opened;
   the form layer's `clickable` merged the whole form into one semantics node (now `pointerInput`).
 - **Next:** C-7.
+
+## 13. C-7 — what was built
+- **Domain/data/UI:** `RecurringWriteRules` (port of `Eq` defaults/`Cq` templates/`ge` record, `Aq` `T`/`P`/`I`/`U`, `xk`/`lr`/`ns`),
+  `ShortcutWriteRules` (`P9` `L9`/`S`, labels and picker groups), `EditRecurringUseCase`, `EditShortcutsUseCase`,
+  `RecurringWriteRepository`/`RecurringWriteRepositoryImpl`, `ShortcutEditRepository` (on `ShortcutWriteRepositoryImpl`), `RecurringWriteMapper`;
+  `RecurringOverlays`/`RecurringFormUi`/`RecurringAction`, `RecurringViewModel`; `AppContainer.editRecurring`/`editShortcuts`, preview
+  `RecurringHost`.
+- **Wired:** every write button of the recurring page and the shortcuts tab (see audit «فاز C — C-7»). Native writes only to
+  `recurring_rules`, `shortcuts` and (register) `transactions`.
+- **WebView bugs fixed in Native only:** B98 register document number, B99 fiscal refusal writes
+  nothing, B100 missing run count = 0, B101 invalid amount refused, B102 pause a status-less rule, B103 actions only on the tapped item,
+  B104 edit keeps project/unknown keys, B105 edit form without amount, B106 legacy numeric shortcut amount, B107 transfer needs a distinct
+  destination, B108 type switch resets a mismatched category. Next B number: **B109**.
+- **Tests:** `RecurringWriteRulesTest` (differential: generator `tools/js/native-recurring-write-fixtures.cjs`, fixture
+  `app/src/test/resources/recurring/js-recurring-write-fixtures.json`, freshness `tests/native-recurring-write-fixtures.test.cjs`),
+  `RecurringWriteRepositoryImplTest` (real SQLite), `RecurringActionsViewModelTest`, `RecurringActionsScreenshotTest`
+  (`recurring-form-{new,invalid,transfer,bottom,edit}`, `recurring-after-register`, `shortcut-form-{new,invalid,edit}`, `shortcut-delete`).
+- **Owner question (WebView kept):** first due date = one period after the start date.
+- **Next:** C-7b (projects / family members).
+

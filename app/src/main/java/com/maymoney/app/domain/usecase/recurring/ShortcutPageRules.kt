@@ -45,6 +45,7 @@ object ShortcutPageRules {
                     canMoveUp = i != 0,
                     canMoveDown = i != shortcuts.size - 1,
                     toggleTitle = if (s.enabled) "فعال در داشبورد" else "غیرفعال",
+                    position = s.position,
                 )
             },
         )

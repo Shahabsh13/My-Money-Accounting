@@ -76,7 +76,10 @@ import com.maymoney.app.ui.feature.profile.ProfileViewModel
 import com.maymoney.app.ui.feature.permissions.PermissionsViewModel
 import com.maymoney.app.ui.feature.settings.SettingsScreen
 import com.maymoney.app.ui.feature.settings.SettingsViewModel
+import com.maymoney.app.ui.feature.recurring.RecurringAction
+import com.maymoney.app.ui.feature.recurring.RecurringDialogActions
 import com.maymoney.app.ui.feature.recurring.RecurringScreen
+import com.maymoney.app.ui.feature.recurring.RecurringUiState
 import com.maymoney.app.ui.feature.recurring.RecurringTab
 import com.maymoney.app.ui.feature.recurring.RecurringViewModel
 import com.maymoney.app.ui.feature.loans.LoanDialogActions
@@ -287,11 +290,15 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     logos = container.bankLogoRepository,
                 )
             }
-            // بند ۳: «دوره‌ای و میانبرهای سریع» (فقط-خواندنی؛ زبانه/فیلتر فقط در حافظه).
+            // بند ۳: «دوره‌ای و میانبرهای سریع»؛ فاز C (C-7): قاعده‌ها (فرم، توقف، حذف، «ثبت نوبت جاری») و میانبرها (فرم، کلید،
+            // جابه‌جایی، حذف) فقط در پایگاه پیش‌نمایش Native.
             initializer {
                 RecurringViewModel(
                     getRecurringPage = container.getRecurringPage,
                     storedValues = container.storedValueRepository,
+                    editRecurring = container.editRecurring,
+                    editShortcuts = container.editShortcuts,
+                    pickerAccounts = { container.getPickerAccounts() },
                     today = { PersianToday.current().toStorageString() },
                 )
             }
@@ -734,15 +741,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             } else if (screen == SCREEN_RECURRING) {
                 val recurringState by recurringViewModel.state.collectAsState()
                 // مثل WebView نوار پایین ندارد؛ دکمهٔ برگشت مثل `onBack: () => s("more")` به «بیشتر» می‌رود و Back سیستم به صفحهٔ
-                // مبدأ («بیشتر» یا خانه). «تعریف جدید»، «ثبت نوبت جاری»، توقف، ویرایش، حذف، «میانبر جدید»، کلید فعال‌سازی و
-                // جابه‌جایی میانبر وصل‌نشده‌اند (فهرست در ممیزی بند ۳-۲).
+                // مبدأ («بیشتر» یا خانه). فاز C (C-7): همهٔ دکمه‌های نوشتن وصل‌اند (لایه‌ها در RecurringOverlays؛ Back هر لایه را
+                // پیش از صفحه می‌بندد). میزبان در تابع جدا (سقف ۶۴KB متد setContent).
                 BackHandler { if (recurringReturn == SCREEN_HOME) openHome() else openMore() }
-                RecurringScreen(
-                    state = recurringState,
-                    onBack = openMore,
-                    onTab = recurringViewModel::selectTab,
-                    onFilter = recurringViewModel::selectFilter,
-                )
+                RecurringHost(recurringViewModel, recurringState, openMore)
             } else if (screen == SCREEN_PROJECT_FAMILY) {
                 val projectFamilyState by projectFamilyViewModel.state.collectAsState()
                 // بند ۴: مثل WebView (صفحهٔ تمام‌صفحهٔ 077 روی «بیشتر») نوار پایین ندارد؛ «‹» و Back سیستم (073) به «بیشتر»
@@ -1600,4 +1602,34 @@ private fun loanActionOf(vm: LoansViewModel): (LoanUnwiredAction, Int) -> Unit =
         LoanUnwiredAction.ADD -> vm.openAdd()
         LoanUnwiredAction.ADD_FIRST -> vm.openAddFirst()
     }
+}
+
+/** C-7: کنش دکمه‌های صفحهٔ دوره‌ای و میانبرها با جای قلم. */
+private fun recurringActionOf(vm: RecurringViewModel): (RecurringAction, Int) -> Unit = { action, position ->
+    when (action) {
+        RecurringAction.ADD_RULE -> vm.openNewRule()
+        RecurringAction.EDIT_RULE -> vm.openEditRule(position)
+        RecurringAction.TOGGLE_RULE -> vm.toggleRule(position)
+        RecurringAction.DELETE_RULE -> vm.deleteRule(position)
+        RecurringAction.REGISTER -> vm.registerRule(position)
+        RecurringAction.ADD_SHORTCUT -> vm.openNewShortcut()
+        RecurringAction.EDIT_SHORTCUT -> vm.openEditShortcut(position)
+        RecurringAction.TOGGLE_SHORTCUT -> vm.toggleShortcut(position)
+        RecurringAction.MOVE_UP -> vm.moveShortcut(position, -1)
+        RecurringAction.MOVE_DOWN -> vm.moveShortcut(position, 1)
+        RecurringAction.DELETE_SHORTCUT -> vm.askDeleteShortcut(position)
+    }
+}
+
+/** C-7: میزبان صفحهٔ دوره‌ای بیرون از بدنهٔ setContent («Method too large»). */
+@Composable
+private fun RecurringHost(vm: RecurringViewModel, state: RecurringUiState, onBack: () -> Unit) {
+    RecurringScreen(
+        state = state,
+        onBack = onBack,
+        onTab = vm::selectTab,
+        onFilter = vm::selectFilter,
+        onAction = recurringActionOf(vm),
+        dialogs = RecurringDialogActions.of(vm),
+    )
 }

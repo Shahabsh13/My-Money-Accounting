@@ -366,6 +366,25 @@ class AppContainer(context: Context) {
         RecurringPageRepositoryImpl(database.recurringRuleDao(), database.shortcutDao())
     }
     val getRecurringPage: GetRecurringPageUseCase by lazy { GetRecurringPageUseCase(recurringPageRepository, bankLogos) }
+    // فاز C (C-7): فرم «تعریف/ویرایش تراکنش دوره‌ای»، توقف/فعال‌سازی، حذف و «ثبت نوبت جاری» (سند در `transactions`)؛ فقط پایگاه
+    // پیش‌نمایش Native.
+    val editRecurring: com.maymoney.app.domain.usecase.recurring.EditRecurringUseCase by lazy {
+        com.maymoney.app.domain.usecase.recurring.EditRecurringUseCase(
+            com.maymoney.app.data.repository.RecurringWriteRepositoryImpl(database.recurringRuleDao(), database.transactionDao(), transactionRunner),
+            transactionListRepository,
+            accounts = { getPickerAccounts().map { it.account } },
+            clock = System::currentTimeMillis,
+            timeOfDay = timeOfDay,
+            fiscalEnd = { getTransactionDateLimit.fiscalEnd(com.maymoney.app.ui.datepicker.PersianToday.current()) },
+        )
+    }
+    // فاز C (C-7): نوشتن‌های «مدیریت میانبرها» (فرم، کلید، جابه‌جایی، حذف)؛ فقط جدول `shortcuts` پایگاه پیش‌نمایش Native.
+    val editShortcuts: com.maymoney.app.domain.usecase.recurring.EditShortcutsUseCase by lazy {
+        com.maymoney.app.domain.usecase.recurring.EditShortcutsUseCase(
+            ShortcutWriteRepositoryImpl(database.shortcutDao(), transactionRunner),
+            clock = System::currentTimeMillis,
+        )
+    }
 
     /** بند ۴: صفحهٔ فقط-خواندنی «مدیریت پروژه و خانواده» (فهرست‌ها، فراداده و نام‌های به‌کاررفته در اسناد). */
     val projectFamilyPageRepository: ProjectFamilyPageRepository by lazy {

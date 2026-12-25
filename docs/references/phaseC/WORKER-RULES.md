@@ -15,11 +15,12 @@ REPORT (concise English): final head SHA, CI run id + both conclusions, what was
 
 
 ## Open items for the next session (as of 2026-12-26, after C-5b)
-- Phase C done: C-1, C-1b, C-1c, C-2, C-3, C-6, C-4 (cheques), C-4b («چک صیادی» form method + payambank writes, B85–B89; see audit «فاز C — C-4b»), C-5 (loan page writes: pay/cancel/lottery/delete + 194 locks, B90–B92; see audit «فاز C — C-5»), C-5b (add/edit loan form, B93–B97; see audit «فاز C — C-5b»). Remaining: **C-7** (next), C-8, C-9 (see PLAN.md). Next WebView bug number: **B98**.
+- Phase C done: C-1, C-1b, C-1c, C-2, C-3, C-6, C-4 (cheques), C-4b («چک صیادی» form method + payambank writes, B85–B89; see audit «فاز C — C-4b»), C-5 (loan page writes: pay/cancel/lottery/delete + 194 locks, B90–B92; see audit «فاز C — C-5»), C-5b (add/edit loan form, B93–B97; see audit «فاز C — C-5b»). Remaining: **C-7** (pushed, CI pending; recurring rules + shortcuts, B98–B108; see audit «فاز C — C-7»), C-7b (projects / family members, split off C-7), C-8, C-9 (see PLAN.md). Next WebView bug number: **B109**.
 - C-5b deferred: pay-form receipt image (display-only).
 - C-4 deferred: 144 receipt image («انتخاب تصویر» display-only) and editing a recorded replacement payment.
 - CI note: Robolectric tests that use sqlite-jdbc must load `org.sqlite.JDBC` inside the sandbox (`Class.forName` in `@Before`); Maven Central 429 while resolving Robolectric artifacts is transient (push again; token cannot rerun).
 - Parallel slices were allowed by the owner (separate clones, rebase before push, don't touch another slice's files; each slice gets its own reserved B range of 10).
+- Owner question open (C-7, WebView kept): first due date of a recurring rule = one period after the start date.
 - Owner review pending: date-picker test change in `f759c7c` (fallback to previous month on 1st of Persian month; no assertion removed).
 - Owner review after all phases: backup page («پشتیبان‌گیری»); owner has a change for it.
 - Owner review after all phases: the hidden «وضعیت چک» field of the «چک صیادی» form (owner decision 2026-12-25: stays hidden as in WebView 110/115; new cheques always «در جریان»; no B number; the «وصول شده» branch is implemented and tested in the domain, only its display waits). See audit «فاز C — C-4b (بخش ۱)».

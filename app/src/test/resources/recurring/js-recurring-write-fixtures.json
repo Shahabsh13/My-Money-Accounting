@@ -1,0 +1,3940 @@
+{
+  "source": "app/src/main/assets/src/scripts/067-inline.js (Eq effect/Ce/ge, Aq T/P/I/U, xk/ns/lr, P9 L9/S/_/z/delete)",
+  "today": "1405/09/20",
+  "time": "10:15:00",
+  "accounts": [
+    {
+      "id": 1,
+      "name": "خوراک",
+      "group": "expense",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "اجاره‌بها",
+      "group": "expense",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "حقوق و دستمزد",
+      "group": "income",
+      "active": true
+    },
+    {
+      "id": 4,
+      "name": "بانک ملت",
+      "group": "bank",
+      "active": true
+    },
+    {
+      "id": 5,
+      "name": "صندوق",
+      "group": "cash",
+      "active": true
+    },
+    {
+      "id": 6,
+      "name": "بانک قدیمی",
+      "group": "bank",
+      "active": false
+    },
+    {
+      "id": 7,
+      "name": "اجاره دریافتی",
+      "group": "income",
+      "active": true
+    }
+  ],
+  "templates": [
+    {
+      "name": "اجاره‌بها",
+      "type": "expense",
+      "category": "اجاره‌بها",
+      "frequency": "monthly",
+      "dayOfMonth": 1,
+      "icon": "🏠",
+      "defaultTitle": "اجاره‌بها منزل مسکونی"
+    },
+    {
+      "name": "شارژ ساختمان",
+      "type": "expense",
+      "category": "شارژ ساختمان و مجتمع",
+      "frequency": "monthly",
+      "dayOfMonth": 5,
+      "icon": "🏢",
+      "defaultTitle": "شارژ و نگهداری مجتمع"
+    },
+    {
+      "name": "حقوق ماهانه",
+      "type": "income",
+      "category": "حقوق و دستمزد",
+      "frequency": "monthly",
+      "dayOfMonth": 28,
+      "icon": "💰",
+      "defaultTitle": "حقوق و دستمزد ماهانه"
+    },
+    {
+      "name": "اینترنت / موبایل",
+      "type": "expense",
+      "category": "تلفن همراه و ثابت",
+      "frequency": "monthly",
+      "dayOfMonth": 15,
+      "icon": "📶",
+      "defaultTitle": "بسته اینترنت و تلفن همراه"
+    },
+    {
+      "name": "اشتراک آنلاین",
+      "type": "expense",
+      "category": "نرم‌افزار و اشتراک‌های آنلاین",
+      "frequency": "monthly",
+      "dayOfMonth": 10,
+      "icon": "🎬",
+      "defaultTitle": "اشتراک فیلیمو / اسپاتیفای"
+    },
+    {
+      "name": "پس‌انداز منظم",
+      "type": "transfer",
+      "category": "انتقال دوره‌ای",
+      "frequency": "weekly",
+      "icon": "🪙",
+      "defaultTitle": "پس‌انداز هفتگی طلا / صندوق"
+    }
+  ],
+  "forms": [
+    {
+      "name": "defaults-new",
+      "editing": null,
+      "accounts": [
+        {
+          "id": 1,
+          "name": "خوراک",
+          "group": "expense",
+          "active": true
+        },
+        {
+          "id": 2,
+          "name": "اجاره‌بها",
+          "group": "expense",
+          "active": true
+        },
+        {
+          "id": 3,
+          "name": "حقوق و دستمزد",
+          "group": "income",
+          "active": true
+        },
+        {
+          "id": 4,
+          "name": "بانک ملت",
+          "group": "bank",
+          "active": true
+        },
+        {
+          "id": 5,
+          "name": "صندوق",
+          "group": "cash",
+          "active": true
+        },
+        {
+          "id": 6,
+          "name": "بانک قدیمی",
+          "group": "bank",
+          "active": false
+        },
+        {
+          "id": 7,
+          "name": "اجاره دریافتی",
+          "group": "income",
+          "active": true
+        }
+      ],
+      "state": {
+        "type": "expense",
+        "title": "",
+        "amount": "",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      }
+    },
+    {
+      "name": "defaults-new-no-banks",
+      "editing": null,
+      "accounts": [
+        {
+          "id": 1,
+          "name": "خوراک",
+          "group": "expense",
+          "active": true
+        },
+        {
+          "id": 2,
+          "name": "اجاره‌بها",
+          "group": "expense",
+          "active": true
+        },
+        {
+          "id": 3,
+          "name": "حقوق و دستمزد",
+          "group": "income",
+          "active": true
+        },
+        {
+          "id": 7,
+          "name": "اجاره دریافتی",
+          "group": "income",
+          "active": true
+        }
+      ],
+      "state": {
+        "type": "expense",
+        "title": "",
+        "amount": "",
+        "category": "خوراک",
+        "fromAccount": "بانک پاسارگاد",
+        "toAccount": "بانک ملی",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      }
+    },
+    {
+      "name": "defaults-new-income-type",
+      "editing": null,
+      "accounts": [
+        {
+          "id": 1,
+          "name": "خوراک",
+          "group": "expense",
+          "active": true
+        },
+        {
+          "id": 2,
+          "name": "اجاره‌بها",
+          "group": "expense",
+          "active": true
+        },
+        {
+          "id": 3,
+          "name": "حقوق و دستمزد",
+          "group": "income",
+          "active": true
+        },
+        {
+          "id": 4,
+          "name": "بانک ملت",
+          "group": "bank",
+          "active": true
+        },
+        {
+          "id": 5,
+          "name": "صندوق",
+          "group": "cash",
+          "active": true
+        },
+        {
+          "id": 6,
+          "name": "بانک قدیمی",
+          "group": "bank",
+          "active": false
+        },
+        {
+          "id": 7,
+          "name": "اجاره دریافتی",
+          "group": "income",
+          "active": true
+        }
+      ],
+      "state": {
+        "type": "expense",
+        "title": "",
+        "amount": "",
+        "category": "حقوق و دستمزد",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      }
+    },
+    {
+      "name": "defaults-edit",
+      "editing": {
+        "id": 777,
+        "title": "اجاره خانه",
+        "type": "expense",
+        "amount": 25000000,
+        "category": "اجاره‌بها",
+        "fromAccount": "بانک ملت",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 5,
+        "startDate": "1405/01/05",
+        "endDate": "1406/01/05",
+        "nextDueDate": "1405/10/05",
+        "lastExecutionDate": "1405/09/05",
+        "totalExecutions": 8,
+        "maxExecutions": 12,
+        "autoCreate": true,
+        "remindDaysBefore": 3,
+        "status": "paused",
+        "description": "قرارداد",
+        "createdAt": "1405/01/01",
+        "project": "خانه",
+        "color": "#f00"
+      },
+      "accounts": [
+        {
+          "id": 1,
+          "name": "خوراک",
+          "group": "expense",
+          "active": true
+        },
+        {
+          "id": 2,
+          "name": "اجاره‌بها",
+          "group": "expense",
+          "active": true
+        },
+        {
+          "id": 3,
+          "name": "حقوق و دستمزد",
+          "group": "income",
+          "active": true
+        },
+        {
+          "id": 4,
+          "name": "بانک ملت",
+          "group": "bank",
+          "active": true
+        },
+        {
+          "id": 5,
+          "name": "صندوق",
+          "group": "cash",
+          "active": true
+        },
+        {
+          "id": 6,
+          "name": "بانک قدیمی",
+          "group": "bank",
+          "active": false
+        },
+        {
+          "id": 7,
+          "name": "اجاره دریافتی",
+          "group": "income",
+          "active": true
+        }
+      ],
+      "state": {
+        "type": "expense",
+        "title": "اجاره خانه",
+        "amount": "۲۵,۰۰۰,۰۰۰",
+        "category": "اجاره‌بها",
+        "fromAccount": "بانک ملت",
+        "toAccount": "",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 5,
+        "startDate": "1405/01/05",
+        "endDateEnabled": true,
+        "endDate": "1406/01/05",
+        "maxExecutions": "12",
+        "autoCreate": true,
+        "remindDaysBefore": 3,
+        "description": "قرارداد"
+      }
+    },
+    {
+      "name": "defaults-edit-missing-amount",
+      "editing": {
+        "id": 777,
+        "title": "اجاره خانه",
+        "type": "expense",
+        "category": "اجاره‌بها",
+        "fromAccount": "بانک ملت",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 5,
+        "startDate": "1405/01/05",
+        "endDate": "1406/01/05",
+        "nextDueDate": "1405/10/05",
+        "lastExecutionDate": "1405/09/05",
+        "totalExecutions": 8,
+        "maxExecutions": 12,
+        "autoCreate": true,
+        "remindDaysBefore": 3,
+        "status": "paused",
+        "description": "قرارداد",
+        "createdAt": "1405/01/01",
+        "project": "خانه",
+        "color": "#f00"
+      },
+      "accounts": [
+        {
+          "id": 1,
+          "name": "خوراک",
+          "group": "expense",
+          "active": true
+        },
+        {
+          "id": 2,
+          "name": "اجاره‌بها",
+          "group": "expense",
+          "active": true
+        },
+        {
+          "id": 3,
+          "name": "حقوق و دستمزد",
+          "group": "income",
+          "active": true
+        },
+        {
+          "id": 4,
+          "name": "بانک ملت",
+          "group": "bank",
+          "active": true
+        },
+        {
+          "id": 5,
+          "name": "صندوق",
+          "group": "cash",
+          "active": true
+        },
+        {
+          "id": 6,
+          "name": "بانک قدیمی",
+          "group": "bank",
+          "active": false
+        },
+        {
+          "id": 7,
+          "name": "اجاره دریافتی",
+          "group": "income",
+          "active": true
+        }
+      ],
+      "state": {
+        "error": "Cannot read properties of undefined (reading 'toLocaleString')"
+      }
+    }
+  ],
+  "templateApplied": [
+    {
+      "name": "template-0",
+      "template": {
+        "name": "اجاره‌بها",
+        "type": "expense",
+        "category": "اجاره‌بها",
+        "frequency": "monthly",
+        "dayOfMonth": 1,
+        "icon": "🏠",
+        "defaultTitle": "اجاره‌بها منزل مسکونی"
+      },
+      "before": {
+        "type": "expense",
+        "title": "",
+        "amount": "",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "state": {
+        "type": "expense",
+        "title": "اجاره‌بها منزل مسکونی",
+        "amount": "",
+        "category": "اجاره‌بها",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      }
+    },
+    {
+      "name": "template-1",
+      "template": {
+        "name": "شارژ ساختمان",
+        "type": "expense",
+        "category": "شارژ ساختمان و مجتمع",
+        "frequency": "monthly",
+        "dayOfMonth": 5,
+        "icon": "🏢",
+        "defaultTitle": "شارژ و نگهداری مجتمع"
+      },
+      "before": {
+        "type": "expense",
+        "title": "",
+        "amount": "",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "state": {
+        "type": "expense",
+        "title": "شارژ و نگهداری مجتمع",
+        "amount": "",
+        "category": "شارژ ساختمان و مجتمع",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 5,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      }
+    },
+    {
+      "name": "template-2",
+      "template": {
+        "name": "حقوق ماهانه",
+        "type": "income",
+        "category": "حقوق و دستمزد",
+        "frequency": "monthly",
+        "dayOfMonth": 28,
+        "icon": "💰",
+        "defaultTitle": "حقوق و دستمزد ماهانه"
+      },
+      "before": {
+        "type": "expense",
+        "title": "",
+        "amount": "",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "state": {
+        "type": "income",
+        "title": "حقوق و دستمزد ماهانه",
+        "amount": "",
+        "category": "حقوق و دستمزد",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 28,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      }
+    },
+    {
+      "name": "template-3",
+      "template": {
+        "name": "اینترنت / موبایل",
+        "type": "expense",
+        "category": "تلفن همراه و ثابت",
+        "frequency": "monthly",
+        "dayOfMonth": 15,
+        "icon": "📶",
+        "defaultTitle": "بسته اینترنت و تلفن همراه"
+      },
+      "before": {
+        "type": "expense",
+        "title": "",
+        "amount": "",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "state": {
+        "type": "expense",
+        "title": "بسته اینترنت و تلفن همراه",
+        "amount": "",
+        "category": "تلفن همراه و ثابت",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 15,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      }
+    },
+    {
+      "name": "template-4",
+      "template": {
+        "name": "اشتراک آنلاین",
+        "type": "expense",
+        "category": "نرم‌افزار و اشتراک‌های آنلاین",
+        "frequency": "monthly",
+        "dayOfMonth": 10,
+        "icon": "🎬",
+        "defaultTitle": "اشتراک فیلیمو / اسپاتیفای"
+      },
+      "before": {
+        "type": "expense",
+        "title": "",
+        "amount": "",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "state": {
+        "type": "expense",
+        "title": "اشتراک فیلیمو / اسپاتیفای",
+        "amount": "",
+        "category": "نرم‌افزار و اشتراک‌های آنلاین",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 10,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      }
+    },
+    {
+      "name": "template-5",
+      "template": {
+        "name": "پس‌انداز منظم",
+        "type": "transfer",
+        "category": "انتقال دوره‌ای",
+        "frequency": "weekly",
+        "icon": "🪙",
+        "defaultTitle": "پس‌انداز هفتگی طلا / صندوق"
+      },
+      "before": {
+        "type": "expense",
+        "title": "",
+        "amount": "",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "state": {
+        "type": "transfer",
+        "title": "پس‌انداز هفتگی طلا / صندوق",
+        "amount": "",
+        "category": "انتقال دوره‌ای",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "weekly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      }
+    }
+  ],
+  "submits": [
+    {
+      "name": "new-expense-monthly",
+      "state": {
+        "type": "expense",
+        "title": "  اجاره  ",
+        "amount": "۲۵،۰۰۰،۰۰۰",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 5,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "۱۲",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": "  قرارداد  "
+      },
+      "editing": null,
+      "noBanks": false,
+      "record": {
+        "id": 1000,
+        "title": "اجاره",
+        "type": "expense",
+        "amount": 25000000,
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 5,
+        "startDate": "1405/09/20",
+        "nextDueDate": "1405/10/20",
+        "totalExecutions": 0,
+        "maxExecutions": 12,
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "status": "active",
+        "description": "قرارداد",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    },
+    {
+      "name": "new-income-weekly",
+      "state": {
+        "type": "income",
+        "title": "حقوق",
+        "amount": "1500000",
+        "category": "حقوق و دستمزد",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "weekly",
+        "intervalValue": 2,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": true,
+        "remindDaysBefore": 0,
+        "description": ""
+      },
+      "editing": null,
+      "noBanks": false,
+      "record": {
+        "id": 1000,
+        "title": "حقوق",
+        "type": "income",
+        "amount": 1500000,
+        "category": "حقوق و دستمزد",
+        "fromAccount": "بانک ملت",
+        "frequency": "weekly",
+        "intervalValue": 2,
+        "startDate": "1405/09/20",
+        "nextDueDate": "1405/10/04",
+        "totalExecutions": 0,
+        "autoCreate": true,
+        "remindDaysBefore": 0,
+        "status": "active",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    },
+    {
+      "name": "new-transfer-quarterly",
+      "state": {
+        "type": "transfer",
+        "title": "پس‌انداز",
+        "amount": "۳٬۰۰۰٬۰۰۰",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "quarterly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/11/30",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "editing": null,
+      "noBanks": false,
+      "record": {
+        "id": 1000,
+        "title": "پس‌انداز",
+        "type": "transfer",
+        "amount": 3000000,
+        "category": "انتقال دوره‌ای",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "quarterly",
+        "intervalValue": 1,
+        "startDate": "1405/11/30",
+        "nextDueDate": "1406/02/30",
+        "totalExecutions": 0,
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "status": "active",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    },
+    {
+      "name": "new-yearly-leap",
+      "state": {
+        "type": "expense",
+        "title": "بیمه",
+        "amount": "900000",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "yearly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1403/12/30",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "editing": null,
+      "noBanks": false,
+      "record": {
+        "id": 1000,
+        "title": "بیمه",
+        "type": "expense",
+        "amount": 900000,
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "frequency": "yearly",
+        "intervalValue": 1,
+        "startDate": "1403/12/30",
+        "nextDueDate": "1404/12/29",
+        "totalExecutions": 0,
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "status": "active",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    },
+    {
+      "name": "new-semiannual-31",
+      "state": {
+        "type": "expense",
+        "title": "عوارض",
+        "amount": "900000",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "semiannual",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/06/31",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "editing": null,
+      "noBanks": false,
+      "record": {
+        "id": 1000,
+        "title": "عوارض",
+        "type": "expense",
+        "amount": 900000,
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "frequency": "semiannual",
+        "intervalValue": 1,
+        "startDate": "1405/06/31",
+        "nextDueDate": "1405/12/29",
+        "totalExecutions": 0,
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "status": "active",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    },
+    {
+      "name": "new-daily-month-end",
+      "state": {
+        "type": "expense",
+        "title": "روزانه",
+        "amount": "1000",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "daily",
+        "intervalValue": 3,
+        "dayOfMonth": 1,
+        "startDate": "1405/12/28",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "editing": null,
+      "noBanks": false,
+      "record": {
+        "id": 1000,
+        "title": "روزانه",
+        "type": "expense",
+        "amount": 1000,
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "frequency": "daily",
+        "intervalValue": 3,
+        "startDate": "1405/12/28",
+        "nextDueDate": "1406/01/02",
+        "totalExecutions": 0,
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "status": "active",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    },
+    {
+      "name": "new-biweekly",
+      "state": {
+        "type": "expense",
+        "title": "دو هفته",
+        "amount": "1000",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "biweekly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/25",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "editing": null,
+      "noBanks": false,
+      "record": {
+        "id": 1000,
+        "title": "دو هفته",
+        "type": "expense",
+        "amount": 1000,
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "frequency": "biweekly",
+        "intervalValue": 1,
+        "startDate": "1405/09/25",
+        "nextDueDate": "1405/10/09",
+        "totalExecutions": 0,
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "status": "active",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    },
+    {
+      "name": "new-empty-category-and-from",
+      "state": {
+        "type": "expense",
+        "title": "خالی",
+        "amount": "5000",
+        "category": "",
+        "fromAccount": "",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "editing": null,
+      "noBanks": false,
+      "record": {
+        "id": 1000,
+        "title": "خالی",
+        "type": "expense",
+        "amount": 5000,
+        "category": "سایر",
+        "fromAccount": "بانک ملت",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "nextDueDate": "1405/10/20",
+        "totalExecutions": 0,
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "status": "active",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    },
+    {
+      "name": "new-max-zero",
+      "state": {
+        "type": "expense",
+        "title": "صفر",
+        "amount": "5000",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "۰",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "editing": null,
+      "noBanks": false,
+      "record": {
+        "id": 1000,
+        "title": "صفر",
+        "type": "expense",
+        "amount": 5000,
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "nextDueDate": "1405/10/20",
+        "totalExecutions": 0,
+        "maxExecutions": 0,
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "status": "active",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    },
+    {
+      "name": "invalid-title",
+      "state": {
+        "type": "expense",
+        "title": "   ",
+        "amount": "1000",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "editing": null,
+      "noBanks": false,
+      "record": null,
+      "closed": false
+    },
+    {
+      "name": "invalid-amount-zero",
+      "state": {
+        "type": "expense",
+        "title": "x",
+        "amount": "۰",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "editing": null,
+      "noBanks": false,
+      "record": null,
+      "closed": false
+    },
+    {
+      "name": "invalid-amount-text",
+      "state": {
+        "type": "expense",
+        "title": "x",
+        "amount": "abc",
+        "category": "خوراک",
+        "fromAccount": "بانک ملت",
+        "toAccount": "صندوق",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "editing": null,
+      "noBanks": false,
+      "record": null,
+      "closed": false
+    },
+    {
+      "name": "edit-keeps-schedule",
+      "state": {
+        "type": "expense",
+        "title": "اجاره ویرایش",
+        "amount": "۲۶،۰۰۰،۰۰۰",
+        "category": "اجاره‌بها",
+        "fromAccount": "بانک ملت",
+        "toAccount": "",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 5,
+        "startDate": "1405/02/01",
+        "endDateEnabled": true,
+        "endDate": "1406/01/05",
+        "maxExecutions": "12",
+        "autoCreate": true,
+        "remindDaysBefore": 3,
+        "description": "قرارداد"
+      },
+      "editing": {
+        "id": 777,
+        "title": "اجاره خانه",
+        "type": "expense",
+        "amount": 25000000,
+        "category": "اجاره‌بها",
+        "fromAccount": "بانک ملت",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 5,
+        "startDate": "1405/01/05",
+        "endDate": "1406/01/05",
+        "nextDueDate": "1405/10/05",
+        "lastExecutionDate": "1405/09/05",
+        "totalExecutions": 8,
+        "maxExecutions": 12,
+        "autoCreate": true,
+        "remindDaysBefore": 3,
+        "status": "paused",
+        "description": "قرارداد",
+        "createdAt": "1405/01/01",
+        "project": "خانه",
+        "color": "#f00"
+      },
+      "noBanks": false,
+      "record": {
+        "id": 777,
+        "title": "اجاره ویرایش",
+        "type": "expense",
+        "amount": 26000000,
+        "category": "اجاره‌بها",
+        "fromAccount": "بانک ملت",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 5,
+        "startDate": "1405/02/01",
+        "endDate": "1406/01/05",
+        "nextDueDate": "1405/10/05",
+        "lastExecutionDate": "1405/09/05",
+        "totalExecutions": 8,
+        "maxExecutions": 12,
+        "autoCreate": true,
+        "remindDaysBefore": 3,
+        "status": "paused",
+        "description": "قرارداد",
+        "createdAt": "1405/01/01"
+      },
+      "closed": true
+    },
+    {
+      "name": "edit-to-weekly-drops-day",
+      "state": {
+        "type": "expense",
+        "title": "اجاره خانه",
+        "amount": "۲۵,۰۰۰,۰۰۰",
+        "category": "اجاره‌بها",
+        "fromAccount": "بانک ملت",
+        "toAccount": "",
+        "frequency": "weekly",
+        "intervalValue": 2,
+        "dayOfMonth": 5,
+        "startDate": "1405/01/05",
+        "endDateEnabled": false,
+        "endDate": "1406/01/05",
+        "maxExecutions": "",
+        "autoCreate": true,
+        "remindDaysBefore": 3,
+        "description": ""
+      },
+      "editing": {
+        "id": 777,
+        "title": "اجاره خانه",
+        "type": "expense",
+        "amount": 25000000,
+        "category": "اجاره‌بها",
+        "fromAccount": "بانک ملت",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 5,
+        "startDate": "1405/01/05",
+        "endDate": "1406/01/05",
+        "nextDueDate": "1405/10/05",
+        "lastExecutionDate": "1405/09/05",
+        "totalExecutions": 8,
+        "maxExecutions": 12,
+        "autoCreate": true,
+        "remindDaysBefore": 3,
+        "status": "paused",
+        "description": "قرارداد",
+        "createdAt": "1405/01/01",
+        "project": "خانه",
+        "color": "#f00"
+      },
+      "noBanks": false,
+      "record": {
+        "id": 777,
+        "title": "اجاره خانه",
+        "type": "expense",
+        "amount": 25000000,
+        "category": "اجاره‌بها",
+        "fromAccount": "بانک ملت",
+        "frequency": "weekly",
+        "intervalValue": 2,
+        "startDate": "1405/01/05",
+        "nextDueDate": "1405/10/05",
+        "lastExecutionDate": "1405/09/05",
+        "totalExecutions": 8,
+        "autoCreate": true,
+        "remindDaysBefore": 3,
+        "status": "paused",
+        "createdAt": "1405/01/01"
+      },
+      "closed": true
+    },
+    {
+      "name": "new-no-banks-from",
+      "state": {
+        "type": "expense",
+        "title": "بی بانک",
+        "amount": "7000",
+        "category": "خوراک",
+        "fromAccount": "",
+        "toAccount": "بانک ملی",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "endDateEnabled": false,
+        "endDate": "",
+        "maxExecutions": "",
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "description": ""
+      },
+      "editing": null,
+      "noBanks": true,
+      "record": {
+        "id": 1000,
+        "title": "بی بانک",
+        "type": "expense",
+        "amount": 7000,
+        "category": "خوراک",
+        "fromAccount": "بانک",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 1,
+        "startDate": "1405/09/20",
+        "nextDueDate": "1405/10/20",
+        "totalExecutions": 0,
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "status": "active",
+        "createdAt": "1405/09/20"
+      },
+      "closed": true
+    }
+  ],
+  "xk": [
+    {
+      "date": "1405/09/20",
+      "frequency": "daily",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1405/09/21"
+    },
+    {
+      "date": "1405/06/31",
+      "frequency": "daily",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1405/07/01"
+    },
+    {
+      "date": "1405/12/29",
+      "frequency": "daily",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1406/01/01"
+    },
+    {
+      "date": "1403/12/29",
+      "frequency": "daily",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1403/12/30"
+    },
+    {
+      "date": "1405/09/20",
+      "frequency": "weekly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1405/09/27"
+    },
+    {
+      "date": "1405/09/28",
+      "frequency": "weekly",
+      "interval": 2,
+      "today": "1405/09/20",
+      "result": "1405/10/12"
+    },
+    {
+      "date": "1405/09/20",
+      "frequency": "biweekly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1405/10/04"
+    },
+    {
+      "date": "1405/12/25",
+      "frequency": "biweekly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1406/01/10"
+    },
+    {
+      "date": "1405/06/31",
+      "frequency": "monthly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1405/07/30"
+    },
+    {
+      "date": "1405/11/30",
+      "frequency": "monthly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1405/12/29"
+    },
+    {
+      "date": "1403/11/30",
+      "frequency": "monthly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1403/12/30"
+    },
+    {
+      "date": "1405/12/29",
+      "frequency": "monthly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1406/01/29"
+    },
+    {
+      "date": "1405/09/20",
+      "frequency": "quarterly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1405/12/20"
+    },
+    {
+      "date": "1405/11/30",
+      "frequency": "quarterly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1406/02/30"
+    },
+    {
+      "date": "1405/06/31",
+      "frequency": "semiannual",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1405/12/29"
+    },
+    {
+      "date": "1403/12/30",
+      "frequency": "yearly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1404/12/29"
+    },
+    {
+      "date": "1405/09/20",
+      "frequency": "yearly",
+      "interval": 2,
+      "today": "1405/09/20",
+      "result": "1407/09/20"
+    },
+    {
+      "date": "1405/09/20",
+      "frequency": "unknown",
+      "interval": 3,
+      "today": "1405/09/20",
+      "result": "1405/10/20"
+    },
+    {
+      "date": "",
+      "frequency": "monthly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1405/09/20"
+    },
+    {
+      "date": "۱۴۰۵/۰۹/۲۰",
+      "frequency": "monthly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1405/10/20"
+    },
+    {
+      "date": "1405-09-20",
+      "frequency": "weekly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1405/09/27"
+    },
+    {
+      "date": "1405/09",
+      "frequency": "monthly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1405/09"
+    },
+    {
+      "date": "abc/09/20",
+      "frequency": "monthly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "abc/09/20"
+    },
+    {
+      "date": "1405/12/30",
+      "frequency": "monthly",
+      "interval": 1,
+      "today": "1405/09/20",
+      "result": "1406/01/30"
+    },
+    {
+      "date": "1405/09/20",
+      "frequency": "monthly",
+      "interval": 12,
+      "today": "1405/09/20",
+      "result": "1406/09/20"
+    }
+  ],
+  "rules": [
+    {
+      "id": 11,
+      "title": "اجاره",
+      "type": "expense",
+      "amount": 25000000,
+      "category": "اجاره‌بها",
+      "fromAccount": "بانک ملت",
+      "frequency": "monthly",
+      "intervalValue": 1,
+      "dayOfMonth": 5,
+      "startDate": "1405/01/05",
+      "nextDueDate": "1405/09/05",
+      "totalExecutions": 8,
+      "maxExecutions": 12,
+      "autoCreate": false,
+      "remindDaysBefore": 2,
+      "status": "active",
+      "createdAt": "1405/01/01",
+      "project": "خانه"
+    },
+    {
+      "id": 12,
+      "title": "حقوق",
+      "type": "income",
+      "amount": 90000000,
+      "category": "حقوق و دستمزد",
+      "fromAccount": "بانک ملت",
+      "frequency": "monthly",
+      "intervalValue": 1,
+      "dayOfMonth": 28,
+      "startDate": "1405/01/28",
+      "nextDueDate": "1405/09/28",
+      "totalExecutions": 0,
+      "autoCreate": false,
+      "remindDaysBefore": 2,
+      "status": "paused",
+      "createdAt": "1405/01/01"
+    },
+    {
+      "id": 13,
+      "title": "پس‌انداز",
+      "type": "transfer",
+      "amount": 3000000,
+      "category": "انتقال دوره‌ای",
+      "fromAccount": "بانک ملت",
+      "toAccount": "صندوق",
+      "frequency": "weekly",
+      "intervalValue": 2,
+      "startDate": "1405/09/01",
+      "nextDueDate": "1405/09/15",
+      "totalExecutions": 1,
+      "maxExecutions": 2,
+      "autoCreate": false,
+      "remindDaysBefore": 1,
+      "status": "active",
+      "createdAt": "1405/09/01"
+    },
+    {
+      "id": 14,
+      "title": "بی‌وضعیت",
+      "type": "expense",
+      "amount": 1000,
+      "category": "خوراک",
+      "fromAccount": "صندوق",
+      "frequency": "yearly",
+      "startDate": "1404/12/30",
+      "createdAt": "1404/12/30"
+    },
+    {
+      "id": 13,
+      "title": "هم‌شناسه",
+      "type": "expense",
+      "amount": 2000,
+      "category": "خوراک",
+      "fromAccount": "صندوق",
+      "frequency": "daily",
+      "intervalValue": 1,
+      "nextDueDate": "1405/09/20",
+      "totalExecutions": 3,
+      "status": "active",
+      "createdAt": "1405/09/01"
+    }
+  ],
+  "saves": [
+    {
+      "name": "replace-by-id-new-toast",
+      "record": {
+        "id": 11,
+        "title": "اجاره ویرایش",
+        "type": "expense",
+        "amount": 25000000,
+        "category": "اجاره‌بها",
+        "fromAccount": "بانک ملت",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 5,
+        "startDate": "1405/01/05",
+        "nextDueDate": "1405/09/05",
+        "totalExecutions": 8,
+        "maxExecutions": 12,
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "status": "active",
+        "createdAt": "1405/01/01",
+        "project": "خانه"
+      },
+      "editing": false,
+      "result": [
+        {
+          "id": 11,
+          "title": "اجاره ویرایش",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/09/05",
+          "totalExecutions": 8,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01",
+          "project": "خانه"
+        },
+        {
+          "id": 12,
+          "title": "حقوق",
+          "type": "income",
+          "amount": 90000000,
+          "category": "حقوق و دستمزد",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 28,
+          "startDate": "1405/01/28",
+          "nextDueDate": "1405/09/28",
+          "totalExecutions": 0,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "paused",
+          "createdAt": "1405/01/01"
+        },
+        {
+          "id": 13,
+          "title": "پس‌انداز",
+          "type": "transfer",
+          "amount": 3000000,
+          "category": "انتقال دوره‌ای",
+          "fromAccount": "بانک ملت",
+          "toAccount": "صندوق",
+          "frequency": "weekly",
+          "intervalValue": 2,
+          "startDate": "1405/09/01",
+          "nextDueDate": "1405/09/15",
+          "totalExecutions": 1,
+          "maxExecutions": 2,
+          "autoCreate": false,
+          "remindDaysBefore": 1,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 14,
+          "title": "بی‌وضعیت",
+          "type": "expense",
+          "amount": 1000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "yearly",
+          "startDate": "1404/12/30",
+          "createdAt": "1404/12/30"
+        },
+        {
+          "id": 13,
+          "title": "هم‌شناسه",
+          "type": "expense",
+          "amount": 2000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "daily",
+          "intervalValue": 1,
+          "nextDueDate": "1405/09/20",
+          "totalExecutions": 3,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "تراکنش دوره‌ای جدید با موفقیت فعال شد ✨"
+      ]
+    },
+    {
+      "name": "replace-by-id",
+      "record": {
+        "id": 11,
+        "title": "اجاره ویرایش",
+        "type": "expense",
+        "amount": 25000000,
+        "category": "اجاره‌بها",
+        "fromAccount": "بانک ملت",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 5,
+        "startDate": "1405/01/05",
+        "nextDueDate": "1405/09/05",
+        "totalExecutions": 8,
+        "maxExecutions": 12,
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "status": "active",
+        "createdAt": "1405/01/01",
+        "project": "خانه"
+      },
+      "editing": true,
+      "result": [
+        {
+          "id": 11,
+          "title": "اجاره ویرایش",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/09/05",
+          "totalExecutions": 8,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01",
+          "project": "خانه"
+        },
+        {
+          "id": 12,
+          "title": "حقوق",
+          "type": "income",
+          "amount": 90000000,
+          "category": "حقوق و دستمزد",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 28,
+          "startDate": "1405/01/28",
+          "nextDueDate": "1405/09/28",
+          "totalExecutions": 0,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "paused",
+          "createdAt": "1405/01/01"
+        },
+        {
+          "id": 13,
+          "title": "پس‌انداز",
+          "type": "transfer",
+          "amount": 3000000,
+          "category": "انتقال دوره‌ای",
+          "fromAccount": "بانک ملت",
+          "toAccount": "صندوق",
+          "frequency": "weekly",
+          "intervalValue": 2,
+          "startDate": "1405/09/01",
+          "nextDueDate": "1405/09/15",
+          "totalExecutions": 1,
+          "maxExecutions": 2,
+          "autoCreate": false,
+          "remindDaysBefore": 1,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 14,
+          "title": "بی‌وضعیت",
+          "type": "expense",
+          "amount": 1000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "yearly",
+          "startDate": "1404/12/30",
+          "createdAt": "1404/12/30"
+        },
+        {
+          "id": 13,
+          "title": "هم‌شناسه",
+          "type": "expense",
+          "amount": 2000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "daily",
+          "intervalValue": 1,
+          "nextDueDate": "1405/09/20",
+          "totalExecutions": 3,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "تراکنش دوره‌ای با موفقیت بروزرسانی شد"
+      ]
+    },
+    {
+      "name": "replace-first-duplicate-id",
+      "record": {
+        "id": 13,
+        "title": "هم‌شناسه ویرایش",
+        "type": "expense",
+        "amount": 2000,
+        "category": "خوراک",
+        "fromAccount": "صندوق",
+        "frequency": "daily",
+        "intervalValue": 1,
+        "nextDueDate": "1405/09/20",
+        "totalExecutions": 3,
+        "status": "active",
+        "createdAt": "1405/09/01"
+      },
+      "editing": true,
+      "result": [
+        {
+          "id": 11,
+          "title": "اجاره",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/09/05",
+          "totalExecutions": 8,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01",
+          "project": "خانه"
+        },
+        {
+          "id": 12,
+          "title": "حقوق",
+          "type": "income",
+          "amount": 90000000,
+          "category": "حقوق و دستمزد",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 28,
+          "startDate": "1405/01/28",
+          "nextDueDate": "1405/09/28",
+          "totalExecutions": 0,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "paused",
+          "createdAt": "1405/01/01"
+        },
+        {
+          "id": 13,
+          "title": "هم‌شناسه ویرایش",
+          "type": "expense",
+          "amount": 2000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "daily",
+          "intervalValue": 1,
+          "nextDueDate": "1405/09/20",
+          "totalExecutions": 3,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 14,
+          "title": "بی‌وضعیت",
+          "type": "expense",
+          "amount": 1000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "yearly",
+          "startDate": "1404/12/30",
+          "createdAt": "1404/12/30"
+        },
+        {
+          "id": 13,
+          "title": "هم‌شناسه",
+          "type": "expense",
+          "amount": 2000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "daily",
+          "intervalValue": 1,
+          "nextDueDate": "1405/09/20",
+          "totalExecutions": 3,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "تراکنش دوره‌ای با موفقیت بروزرسانی شد"
+      ]
+    },
+    {
+      "name": "prepend",
+      "record": {
+        "id": 999,
+        "title": "تازه",
+        "type": "expense",
+        "amount": 25000000,
+        "category": "اجاره‌بها",
+        "fromAccount": "بانک ملت",
+        "frequency": "monthly",
+        "intervalValue": 1,
+        "dayOfMonth": 5,
+        "startDate": "1405/01/05",
+        "nextDueDate": "1405/09/05",
+        "totalExecutions": 8,
+        "maxExecutions": 12,
+        "autoCreate": false,
+        "remindDaysBefore": 2,
+        "status": "active",
+        "createdAt": "1405/01/01",
+        "project": "خانه"
+      },
+      "editing": false,
+      "result": [
+        {
+          "id": 999,
+          "title": "تازه",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/09/05",
+          "totalExecutions": 8,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01",
+          "project": "خانه"
+        },
+        {
+          "id": 11,
+          "title": "اجاره",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/09/05",
+          "totalExecutions": 8,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01",
+          "project": "خانه"
+        },
+        {
+          "id": 12,
+          "title": "حقوق",
+          "type": "income",
+          "amount": 90000000,
+          "category": "حقوق و دستمزد",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 28,
+          "startDate": "1405/01/28",
+          "nextDueDate": "1405/09/28",
+          "totalExecutions": 0,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "paused",
+          "createdAt": "1405/01/01"
+        },
+        {
+          "id": 13,
+          "title": "پس‌انداز",
+          "type": "transfer",
+          "amount": 3000000,
+          "category": "انتقال دوره‌ای",
+          "fromAccount": "بانک ملت",
+          "toAccount": "صندوق",
+          "frequency": "weekly",
+          "intervalValue": 2,
+          "startDate": "1405/09/01",
+          "nextDueDate": "1405/09/15",
+          "totalExecutions": 1,
+          "maxExecutions": 2,
+          "autoCreate": false,
+          "remindDaysBefore": 1,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 14,
+          "title": "بی‌وضعیت",
+          "type": "expense",
+          "amount": 1000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "yearly",
+          "startDate": "1404/12/30",
+          "createdAt": "1404/12/30"
+        },
+        {
+          "id": 13,
+          "title": "هم‌شناسه",
+          "type": "expense",
+          "amount": 2000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "daily",
+          "intervalValue": 1,
+          "nextDueDate": "1405/09/20",
+          "totalExecutions": 3,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "تراکنش دوره‌ای جدید با موفقیت فعال شد ✨"
+      ]
+    }
+  ],
+  "toggles": [
+    {
+      "name": "toggle-0",
+      "index": 0,
+      "result": [
+        {
+          "id": 11,
+          "title": "اجاره",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/09/05",
+          "totalExecutions": 8,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "paused",
+          "createdAt": "1405/01/01",
+          "project": "خانه"
+        },
+        {
+          "id": 12,
+          "title": "حقوق",
+          "type": "income",
+          "amount": 90000000,
+          "category": "حقوق و دستمزد",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 28,
+          "startDate": "1405/01/28",
+          "nextDueDate": "1405/09/28",
+          "totalExecutions": 0,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "paused",
+          "createdAt": "1405/01/01"
+        },
+        {
+          "id": 13,
+          "title": "پس‌انداز",
+          "type": "transfer",
+          "amount": 3000000,
+          "category": "انتقال دوره‌ای",
+          "fromAccount": "بانک ملت",
+          "toAccount": "صندوق",
+          "frequency": "weekly",
+          "intervalValue": 2,
+          "startDate": "1405/09/01",
+          "nextDueDate": "1405/09/15",
+          "totalExecutions": 1,
+          "maxExecutions": 2,
+          "autoCreate": false,
+          "remindDaysBefore": 1,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 14,
+          "title": "بی‌وضعیت",
+          "type": "expense",
+          "amount": 1000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "yearly",
+          "startDate": "1404/12/30",
+          "createdAt": "1404/12/30"
+        },
+        {
+          "id": 13,
+          "title": "هم‌شناسه",
+          "type": "expense",
+          "amount": 2000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "daily",
+          "intervalValue": 1,
+          "nextDueDate": "1405/09/20",
+          "totalExecutions": 3,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "تراکنش دوره‌ای «اجاره» موقتاً متوقف شد"
+      ]
+    },
+    {
+      "name": "toggle-1",
+      "index": 1,
+      "result": [
+        {
+          "id": 11,
+          "title": "اجاره",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/09/05",
+          "totalExecutions": 8,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01",
+          "project": "خانه"
+        },
+        {
+          "id": 12,
+          "title": "حقوق",
+          "type": "income",
+          "amount": 90000000,
+          "category": "حقوق و دستمزد",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 28,
+          "startDate": "1405/01/28",
+          "nextDueDate": "1405/09/28",
+          "totalExecutions": 0,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01"
+        },
+        {
+          "id": 13,
+          "title": "پس‌انداز",
+          "type": "transfer",
+          "amount": 3000000,
+          "category": "انتقال دوره‌ای",
+          "fromAccount": "بانک ملت",
+          "toAccount": "صندوق",
+          "frequency": "weekly",
+          "intervalValue": 2,
+          "startDate": "1405/09/01",
+          "nextDueDate": "1405/09/15",
+          "totalExecutions": 1,
+          "maxExecutions": 2,
+          "autoCreate": false,
+          "remindDaysBefore": 1,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 14,
+          "title": "بی‌وضعیت",
+          "type": "expense",
+          "amount": 1000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "yearly",
+          "startDate": "1404/12/30",
+          "createdAt": "1404/12/30"
+        },
+        {
+          "id": 13,
+          "title": "هم‌شناسه",
+          "type": "expense",
+          "amount": 2000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "daily",
+          "intervalValue": 1,
+          "nextDueDate": "1405/09/20",
+          "totalExecutions": 3,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "تراکنش دوره‌ای «حقوق» مجدداً فعال شد"
+      ]
+    },
+    {
+      "name": "toggle-3",
+      "index": 3,
+      "result": [
+        {
+          "id": 11,
+          "title": "اجاره",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/09/05",
+          "totalExecutions": 8,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01",
+          "project": "خانه"
+        },
+        {
+          "id": 12,
+          "title": "حقوق",
+          "type": "income",
+          "amount": 90000000,
+          "category": "حقوق و دستمزد",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 28,
+          "startDate": "1405/01/28",
+          "nextDueDate": "1405/09/28",
+          "totalExecutions": 0,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "paused",
+          "createdAt": "1405/01/01"
+        },
+        {
+          "id": 13,
+          "title": "پس‌انداز",
+          "type": "transfer",
+          "amount": 3000000,
+          "category": "انتقال دوره‌ای",
+          "fromAccount": "بانک ملت",
+          "toAccount": "صندوق",
+          "frequency": "weekly",
+          "intervalValue": 2,
+          "startDate": "1405/09/01",
+          "nextDueDate": "1405/09/15",
+          "totalExecutions": 1,
+          "maxExecutions": 2,
+          "autoCreate": false,
+          "remindDaysBefore": 1,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 14,
+          "title": "بی‌وضعیت",
+          "type": "expense",
+          "amount": 1000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "yearly",
+          "startDate": "1404/12/30",
+          "createdAt": "1404/12/30",
+          "status": "active"
+        },
+        {
+          "id": 13,
+          "title": "هم‌شناسه",
+          "type": "expense",
+          "amount": 2000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "daily",
+          "intervalValue": 1,
+          "nextDueDate": "1405/09/20",
+          "totalExecutions": 3,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "تراکنش دوره‌ای «بی‌وضعیت» مجدداً فعال شد"
+      ]
+    },
+    {
+      "name": "toggle-2",
+      "index": 2,
+      "result": [
+        {
+          "id": 11,
+          "title": "اجاره",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/09/05",
+          "totalExecutions": 8,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01",
+          "project": "خانه"
+        },
+        {
+          "id": 12,
+          "title": "حقوق",
+          "type": "income",
+          "amount": 90000000,
+          "category": "حقوق و دستمزد",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 28,
+          "startDate": "1405/01/28",
+          "nextDueDate": "1405/09/28",
+          "totalExecutions": 0,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "paused",
+          "createdAt": "1405/01/01"
+        },
+        {
+          "id": 13,
+          "title": "پس‌انداز",
+          "type": "transfer",
+          "amount": 3000000,
+          "category": "انتقال دوره‌ای",
+          "fromAccount": "بانک ملت",
+          "toAccount": "صندوق",
+          "frequency": "weekly",
+          "intervalValue": 2,
+          "startDate": "1405/09/01",
+          "nextDueDate": "1405/09/15",
+          "totalExecutions": 1,
+          "maxExecutions": 2,
+          "autoCreate": false,
+          "remindDaysBefore": 1,
+          "status": "paused",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 14,
+          "title": "بی‌وضعیت",
+          "type": "expense",
+          "amount": 1000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "yearly",
+          "startDate": "1404/12/30",
+          "createdAt": "1404/12/30"
+        },
+        {
+          "id": 13,
+          "title": "هم‌شناسه",
+          "type": "expense",
+          "amount": 2000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "daily",
+          "intervalValue": 1,
+          "nextDueDate": "1405/09/20",
+          "totalExecutions": 3,
+          "status": "paused",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "تراکنش دوره‌ای «پس‌انداز» موقتاً متوقف شد"
+      ]
+    }
+  ],
+  "deletes": [
+    {
+      "name": "delete-by-id",
+      "id": 12,
+      "result": [
+        {
+          "id": 11,
+          "title": "اجاره",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/09/05",
+          "totalExecutions": 8,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01",
+          "project": "خانه"
+        },
+        {
+          "id": 13,
+          "title": "پس‌انداز",
+          "type": "transfer",
+          "amount": 3000000,
+          "category": "انتقال دوره‌ای",
+          "fromAccount": "بانک ملت",
+          "toAccount": "صندوق",
+          "frequency": "weekly",
+          "intervalValue": 2,
+          "startDate": "1405/09/01",
+          "nextDueDate": "1405/09/15",
+          "totalExecutions": 1,
+          "maxExecutions": 2,
+          "autoCreate": false,
+          "remindDaysBefore": 1,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 14,
+          "title": "بی‌وضعیت",
+          "type": "expense",
+          "amount": 1000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "yearly",
+          "startDate": "1404/12/30",
+          "createdAt": "1404/12/30"
+        },
+        {
+          "id": 13,
+          "title": "هم‌شناسه",
+          "type": "expense",
+          "amount": 2000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "daily",
+          "intervalValue": 1,
+          "nextDueDate": "1405/09/20",
+          "totalExecutions": 3,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "تراکنش دوره‌ای حذف شد"
+      ]
+    },
+    {
+      "name": "delete-duplicate-ids",
+      "id": 13,
+      "result": [
+        {
+          "id": 11,
+          "title": "اجاره",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/09/05",
+          "totalExecutions": 8,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01",
+          "project": "خانه"
+        },
+        {
+          "id": 12,
+          "title": "حقوق",
+          "type": "income",
+          "amount": 90000000,
+          "category": "حقوق و دستمزد",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 28,
+          "startDate": "1405/01/28",
+          "nextDueDate": "1405/09/28",
+          "totalExecutions": 0,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "paused",
+          "createdAt": "1405/01/01"
+        },
+        {
+          "id": 14,
+          "title": "بی‌وضعیت",
+          "type": "expense",
+          "amount": 1000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "yearly",
+          "startDate": "1404/12/30",
+          "createdAt": "1404/12/30"
+        }
+      ],
+      "toasts": [
+        "تراکنش دوره‌ای حذف شد"
+      ]
+    }
+  ],
+  "registers": [
+    {
+      "name": "register-0",
+      "index": 0,
+      "today": "1405/09/20",
+      "time": "10:15:00",
+      "idStart": 5000,
+      "documents": [
+        {
+          "id": 5000,
+          "title": "اجاره (نوبت دوره‌ای ۹)",
+          "category": "اجاره‌بها",
+          "amount": 25000000,
+          "date": "1405/09/20",
+          "time": "10:15:00",
+          "type": "expense",
+          "account": "بانک ملت",
+          "project": "خانه"
+        }
+      ],
+      "result": [
+        {
+          "id": 11,
+          "title": "اجاره",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/10/05",
+          "totalExecutions": 9,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01",
+          "project": "خانه",
+          "lastExecutionDate": "1405/09/20"
+        },
+        {
+          "id": 12,
+          "title": "حقوق",
+          "type": "income",
+          "amount": 90000000,
+          "category": "حقوق و دستمزد",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 28,
+          "startDate": "1405/01/28",
+          "nextDueDate": "1405/09/28",
+          "totalExecutions": 0,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "paused",
+          "createdAt": "1405/01/01"
+        },
+        {
+          "id": 13,
+          "title": "پس‌انداز",
+          "type": "transfer",
+          "amount": 3000000,
+          "category": "انتقال دوره‌ای",
+          "fromAccount": "بانک ملت",
+          "toAccount": "صندوق",
+          "frequency": "weekly",
+          "intervalValue": 2,
+          "startDate": "1405/09/01",
+          "nextDueDate": "1405/09/15",
+          "totalExecutions": 1,
+          "maxExecutions": 2,
+          "autoCreate": false,
+          "remindDaysBefore": 1,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 14,
+          "title": "بی‌وضعیت",
+          "type": "expense",
+          "amount": 1000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "yearly",
+          "startDate": "1404/12/30",
+          "createdAt": "1404/12/30"
+        },
+        {
+          "id": 13,
+          "title": "هم‌شناسه",
+          "type": "expense",
+          "amount": 2000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "daily",
+          "intervalValue": 1,
+          "nextDueDate": "1405/09/20",
+          "totalExecutions": 3,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "نوبت جاری «اجاره» با موفقیت در تراکنش‌ها ثبت شد 🎉"
+      ]
+    },
+    {
+      "name": "register-2",
+      "index": 2,
+      "today": "1405/09/20",
+      "time": "10:15:00",
+      "idStart": 5000,
+      "documents": [
+        {
+          "id": 5000,
+          "title": "پس‌انداز (نوبت دوره‌ای ۲)",
+          "category": "انتقال دوره‌ای",
+          "amount": 3000000,
+          "date": "1405/09/20",
+          "time": "10:15:00",
+          "type": "transfer",
+          "account": "بانک ملت",
+          "destinationAccount": "صندوق"
+        }
+      ],
+      "result": [
+        {
+          "id": 11,
+          "title": "اجاره",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/09/05",
+          "totalExecutions": 8,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01",
+          "project": "خانه"
+        },
+        {
+          "id": 12,
+          "title": "حقوق",
+          "type": "income",
+          "amount": 90000000,
+          "category": "حقوق و دستمزد",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 28,
+          "startDate": "1405/01/28",
+          "nextDueDate": "1405/09/28",
+          "totalExecutions": 0,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "paused",
+          "createdAt": "1405/01/01"
+        },
+        {
+          "id": 13,
+          "title": "پس‌انداز",
+          "type": "transfer",
+          "amount": 3000000,
+          "category": "انتقال دوره‌ای",
+          "fromAccount": "بانک ملت",
+          "toAccount": "صندوق",
+          "frequency": "weekly",
+          "intervalValue": 2,
+          "startDate": "1405/09/01",
+          "nextDueDate": "1405/09/29",
+          "totalExecutions": 2,
+          "maxExecutions": 2,
+          "autoCreate": false,
+          "remindDaysBefore": 1,
+          "status": "completed",
+          "createdAt": "1405/09/01",
+          "lastExecutionDate": "1405/09/20"
+        },
+        {
+          "id": 14,
+          "title": "بی‌وضعیت",
+          "type": "expense",
+          "amount": 1000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "yearly",
+          "startDate": "1404/12/30",
+          "createdAt": "1404/12/30"
+        },
+        {
+          "id": 13,
+          "title": "هم‌شناسه",
+          "type": "expense",
+          "amount": 2000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "daily",
+          "intervalValue": 1,
+          "nextDueDate": "1405/09/29",
+          "totalExecutions": 4,
+          "status": "active",
+          "createdAt": "1405/09/01",
+          "lastExecutionDate": "1405/09/20"
+        }
+      ],
+      "toasts": [
+        "نوبت جاری «پس‌انداز» با موفقیت در تراکنش‌ها ثبت شد 🎉"
+      ]
+    },
+    {
+      "name": "register-3",
+      "index": 3,
+      "today": "1405/09/20",
+      "time": "10:15:00",
+      "idStart": 5000,
+      "documents": [
+        {
+          "id": 5000,
+          "title": "بی‌وضعیت (نوبت دوره‌ای NaN)",
+          "category": "خوراک",
+          "amount": 1000,
+          "date": "1405/09/20",
+          "time": "10:15:00",
+          "type": "expense",
+          "account": "صندوق"
+        }
+      ],
+      "result": [
+        {
+          "id": 11,
+          "title": "اجاره",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/09/05",
+          "totalExecutions": 8,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01",
+          "project": "خانه"
+        },
+        {
+          "id": 12,
+          "title": "حقوق",
+          "type": "income",
+          "amount": 90000000,
+          "category": "حقوق و دستمزد",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 28,
+          "startDate": "1405/01/28",
+          "nextDueDate": "1405/09/28",
+          "totalExecutions": 0,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "paused",
+          "createdAt": "1405/01/01"
+        },
+        {
+          "id": 13,
+          "title": "پس‌انداز",
+          "type": "transfer",
+          "amount": 3000000,
+          "category": "انتقال دوره‌ای",
+          "fromAccount": "بانک ملت",
+          "toAccount": "صندوق",
+          "frequency": "weekly",
+          "intervalValue": 2,
+          "startDate": "1405/09/01",
+          "nextDueDate": "1405/09/15",
+          "totalExecutions": 1,
+          "maxExecutions": 2,
+          "autoCreate": false,
+          "remindDaysBefore": 1,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        },
+        {
+          "id": 14,
+          "title": "بی‌وضعیت",
+          "type": "expense",
+          "amount": 1000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "yearly",
+          "startDate": "1404/12/30",
+          "createdAt": "1404/12/30",
+          "lastExecutionDate": "1405/09/20",
+          "nextDueDate": "1406/09/20",
+          "totalExecutions": null
+        },
+        {
+          "id": 13,
+          "title": "هم‌شناسه",
+          "type": "expense",
+          "amount": 2000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "daily",
+          "intervalValue": 1,
+          "nextDueDate": "1405/09/20",
+          "totalExecutions": 3,
+          "status": "active",
+          "createdAt": "1405/09/01"
+        }
+      ],
+      "toasts": [
+        "نوبت جاری «بی‌وضعیت» با موفقیت در تراکنش‌ها ثبت شد 🎉"
+      ]
+    },
+    {
+      "name": "register-4",
+      "index": 4,
+      "today": "1405/09/20",
+      "time": "10:15:00",
+      "idStart": 5000,
+      "documents": [
+        {
+          "id": 5000,
+          "title": "هم‌شناسه (نوبت دوره‌ای ۴)",
+          "category": "خوراک",
+          "amount": 2000,
+          "date": "1405/09/20",
+          "time": "10:15:00",
+          "type": "expense",
+          "account": "صندوق"
+        }
+      ],
+      "result": [
+        {
+          "id": 11,
+          "title": "اجاره",
+          "type": "expense",
+          "amount": 25000000,
+          "category": "اجاره‌بها",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 5,
+          "startDate": "1405/01/05",
+          "nextDueDate": "1405/09/05",
+          "totalExecutions": 8,
+          "maxExecutions": 12,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "active",
+          "createdAt": "1405/01/01",
+          "project": "خانه"
+        },
+        {
+          "id": 12,
+          "title": "حقوق",
+          "type": "income",
+          "amount": 90000000,
+          "category": "حقوق و دستمزد",
+          "fromAccount": "بانک ملت",
+          "frequency": "monthly",
+          "intervalValue": 1,
+          "dayOfMonth": 28,
+          "startDate": "1405/01/28",
+          "nextDueDate": "1405/09/28",
+          "totalExecutions": 0,
+          "autoCreate": false,
+          "remindDaysBefore": 2,
+          "status": "paused",
+          "createdAt": "1405/01/01"
+        },
+        {
+          "id": 13,
+          "title": "پس‌انداز",
+          "type": "transfer",
+          "amount": 3000000,
+          "category": "انتقال دوره‌ای",
+          "fromAccount": "بانک ملت",
+          "toAccount": "صندوق",
+          "frequency": "weekly",
+          "intervalValue": 2,
+          "startDate": "1405/09/01",
+          "nextDueDate": "1405/09/21",
+          "totalExecutions": 2,
+          "maxExecutions": 2,
+          "autoCreate": false,
+          "remindDaysBefore": 1,
+          "status": "completed",
+          "createdAt": "1405/09/01",
+          "lastExecutionDate": "1405/09/20"
+        },
+        {
+          "id": 14,
+          "title": "بی‌وضعیت",
+          "type": "expense",
+          "amount": 1000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "yearly",
+          "startDate": "1404/12/30",
+          "createdAt": "1404/12/30"
+        },
+        {
+          "id": 13,
+          "title": "هم‌شناسه",
+          "type": "expense",
+          "amount": 2000,
+          "category": "خوراک",
+          "fromAccount": "صندوق",
+          "frequency": "daily",
+          "intervalValue": 1,
+          "nextDueDate": "1405/09/21",
+          "totalExecutions": 4,
+          "status": "active",
+          "createdAt": "1405/09/01",
+          "lastExecutionDate": "1405/09/20"
+        }
+      ],
+      "toasts": [
+        "نوبت جاری «هم‌شناسه» با موفقیت در تراکنش‌ها ثبت شد 🎉"
+      ]
+    }
+  ],
+  "shortcuts": [
+    {
+      "id": 21,
+      "name": "نان",
+      "type": "expense",
+      "amount": "50000",
+      "from": "صندوق",
+      "to": "خوراک",
+      "enabled": true,
+      "project": "خانه"
+    },
+    {
+      "id": 22,
+      "name": "حقوق",
+      "type": "income",
+      "from": "بانک ملت",
+      "to": "حقوق و دستمزد",
+      "enabled": false,
+      "description": "ماهانه"
+    },
+    {
+      "id": 23,
+      "name": "انتقال",
+      "type": "transfer",
+      "amount": "100",
+      "from": "بانک ملت",
+      "to": "صندوق",
+      "enabled": true
+    },
+    {
+      "id": 21,
+      "name": "هم‌شناسه",
+      "type": "expense",
+      "from": "صندوق",
+      "to": "خوراک"
+    }
+  ],
+  "newShortcut": {
+    "id": "<nextId>",
+    "name": "",
+    "type": "expense",
+    "enabled": true
+  },
+  "shortcutSaves": [
+    {
+      "name": "new-append",
+      "form": {
+        "id": 6000,
+        "name": "  قهوه  ",
+        "type": "expense",
+        "enabled": true,
+        "amount": " 45000 ",
+        "from": " صندوق ",
+        "to": " خوراک ",
+        "description": "  صبح  "
+      },
+      "result": [
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        },
+        {
+          "id": 6000,
+          "name": "قهوه",
+          "type": "expense",
+          "enabled": true,
+          "amount": "45000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "description": "صبح"
+        }
+      ],
+      "closed": true,
+      "submitted": false,
+      "error": null
+    },
+    {
+      "name": "new-no-amount",
+      "form": {
+        "id": 6000,
+        "name": "اجاره",
+        "type": "income",
+        "enabled": true,
+        "from": "بانک ملت",
+        "to": "اجاره دریافتی",
+        "description": ""
+      },
+      "result": [
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        },
+        {
+          "id": 6000,
+          "name": "اجاره",
+          "type": "income",
+          "enabled": true,
+          "from": "بانک ملت",
+          "to": "اجاره دریافتی"
+        }
+      ],
+      "closed": true,
+      "submitted": false,
+      "error": null
+    },
+    {
+      "name": "edit-keeps-keys",
+      "form": {
+        "id": 21,
+        "name": "نان بربری",
+        "type": "expense",
+        "amount": "",
+        "from": "صندوق",
+        "to": "خوراک",
+        "enabled": true,
+        "project": "خانه"
+      },
+      "result": [
+        {
+          "id": 21,
+          "name": "نان بربری",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "نان بربری",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        }
+      ],
+      "closed": true,
+      "submitted": false,
+      "error": null
+    },
+    {
+      "name": "edit-duplicate-id",
+      "form": {
+        "id": 21,
+        "name": "هم‌شناسه ویرایش",
+        "type": "expense",
+        "from": "صندوق",
+        "to": "خوراک"
+      },
+      "result": [
+        {
+          "id": 21,
+          "name": "هم‌شناسه ویرایش",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه ویرایش",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        }
+      ],
+      "closed": true,
+      "submitted": false,
+      "error": null
+    },
+    {
+      "name": "edit-transfer-keeps-type",
+      "form": {
+        "id": 23,
+        "name": "انتقال ۲",
+        "type": "transfer",
+        "amount": "100",
+        "from": "بانک ملت",
+        "to": "صندوق",
+        "enabled": true
+      },
+      "result": [
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال ۲",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        }
+      ],
+      "closed": true,
+      "submitted": false,
+      "error": null
+    },
+    {
+      "name": "edit-numeric-amount",
+      "form": {
+        "id": 21,
+        "name": "نان",
+        "type": "expense",
+        "amount": 50000,
+        "from": "صندوق",
+        "to": "خوراک",
+        "enabled": true,
+        "project": "خانه"
+      },
+      "result": [
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        }
+      ],
+      "closed": false,
+      "submitted": true,
+      "error": "re.trim is not a function"
+    },
+    {
+      "name": "invalid-name",
+      "form": {
+        "id": 6000,
+        "name": "  ",
+        "type": "expense",
+        "enabled": true,
+        "from": "صندوق",
+        "to": "خوراک"
+      },
+      "result": [
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        }
+      ],
+      "closed": false,
+      "submitted": true,
+      "error": null
+    },
+    {
+      "name": "invalid-to",
+      "form": {
+        "id": 6000,
+        "name": "x",
+        "type": "expense",
+        "enabled": true,
+        "from": "صندوق"
+      },
+      "result": [
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        }
+      ],
+      "closed": false,
+      "submitted": true,
+      "error": null
+    },
+    {
+      "name": "invalid-from",
+      "form": {
+        "id": 6000,
+        "name": "x",
+        "type": "expense",
+        "enabled": true,
+        "to": "خوراک",
+        "from": "  "
+      },
+      "result": [
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        }
+      ],
+      "closed": false,
+      "submitted": true,
+      "error": null
+    }
+  ],
+  "shortcutMoves": [
+    {
+      "name": "move-0--1",
+      "index": 0,
+      "delta": -1,
+      "result": [
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        }
+      ]
+    },
+    {
+      "name": "move-0-1",
+      "index": 0,
+      "delta": 1,
+      "result": [
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        }
+      ]
+    },
+    {
+      "name": "move-2-1",
+      "index": 2,
+      "delta": 1,
+      "result": [
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "move-3-1",
+      "index": 3,
+      "delta": 1,
+      "result": [
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        }
+      ]
+    },
+    {
+      "name": "move-1--1",
+      "index": 1,
+      "delta": -1,
+      "result": [
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        }
+      ]
+    }
+  ],
+  "shortcutToggles": [
+    {
+      "name": "toggle-21",
+      "id": 21,
+      "result": [
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": false,
+          "project": "خانه"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "toggle-22",
+      "id": 22,
+      "result": [
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": true,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        }
+      ]
+    },
+    {
+      "name": "toggle-23",
+      "id": 23,
+      "result": [
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": false
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        }
+      ]
+    }
+  ],
+  "shortcutDeletes": [
+    {
+      "name": "delete-22",
+      "id": 22,
+      "result": [
+        {
+          "id": 21,
+          "name": "نان",
+          "type": "expense",
+          "amount": "50000",
+          "from": "صندوق",
+          "to": "خوراک",
+          "enabled": true,
+          "project": "خانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        },
+        {
+          "id": 21,
+          "name": "هم‌شناسه",
+          "type": "expense",
+          "from": "صندوق",
+          "to": "خوراک"
+        }
+      ]
+    },
+    {
+      "name": "delete-21",
+      "id": 21,
+      "result": [
+        {
+          "id": 22,
+          "name": "حقوق",
+          "type": "income",
+          "from": "بانک ملت",
+          "to": "حقوق و دستمزد",
+          "enabled": false,
+          "description": "ماهانه"
+        },
+        {
+          "id": 23,
+          "name": "انتقال",
+          "type": "transfer",
+          "amount": "100",
+          "from": "بانک ملت",
+          "to": "صندوق",
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

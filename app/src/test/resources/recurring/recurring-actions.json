@@ -1,0 +1,323 @@
+{
+  "source": "synthetic accounts + recurring/recurring-reference.json rules/shortcuts for the C-7 write views (no user data)",
+  "today": "1405/09/20",
+  "accounts": [
+    {
+      "id": 1,
+      "name": "بانک ملت",
+      "group": "bank",
+      "active": true,
+      "code": "1101"
+    },
+    {
+      "id": 2,
+      "name": "بانک سامان",
+      "group": "bank",
+      "active": true,
+      "code": "1102"
+    },
+    {
+      "id": 3,
+      "name": "صندوق",
+      "group": "cash",
+      "active": true,
+      "picture": "💵"
+    },
+    {
+      "id": 4,
+      "name": "بانک ملی",
+      "group": "bank",
+      "active": true,
+      "code": "1103"
+    },
+    {
+      "id": 10,
+      "name": "اجاره خانه",
+      "group": "expense",
+      "active": true,
+      "parentId": null,
+      "picture": "🏠"
+    },
+    {
+      "id": 11,
+      "name": "نان و لبنیات",
+      "group": "expense",
+      "active": true,
+      "parentId": null,
+      "picture": "🍞"
+    },
+    {
+      "id": 12,
+      "name": "بنزین و سوخت",
+      "group": "expense",
+      "active": true,
+      "parentId": null
+    },
+    {
+      "id": 13,
+      "name": "اینترنت و تلفن",
+      "group": "expense",
+      "active": true,
+      "parentId": null
+    },
+    {
+      "id": 20,
+      "name": "حقوق",
+      "group": "income",
+      "active": true,
+      "parentId": null,
+      "picture": "💰"
+    },
+    {
+      "id": 21,
+      "name": "یارانه",
+      "group": "income",
+      "active": true,
+      "parentId": null
+    },
+    {
+      "id": 30,
+      "name": "علی",
+      "group": "person",
+      "active": true
+    }
+  ],
+  "rules": [
+    {
+      "id": 701,
+      "title": "اجاره خانه",
+      "type": "expense",
+      "amount": 15000000,
+      "category": "اجاره خانه",
+      "fromAccount": "بانک ملت",
+      "toAccount": "",
+      "frequency": "monthly",
+      "intervalValue": 1,
+      "dayOfMonth": 1,
+      "startDate": "1405/06/01",
+      "nextDueDate": "1405/09/01",
+      "totalExecutions": 3,
+      "maxExecutions": 12,
+      "autoCreate": false,
+      "remindDaysBefore": 3,
+      "status": "active",
+      "description": "",
+      "createdAt": "1405/06/01"
+    },
+    {
+      "id": 702,
+      "title": "حقوق ماهانه",
+      "type": "income",
+      "amount": 45000000,
+      "category": "حقوق",
+      "fromAccount": "بانک سامان",
+      "frequency": "monthly",
+      "intervalValue": 1,
+      "dayOfMonth": 25,
+      "startDate": "1405/01/25",
+      "nextDueDate": "1405/09/25",
+      "totalExecutions": 8,
+      "autoCreate": false,
+      "status": "active",
+      "createdAt": "1405/01/20"
+    },
+    {
+      "id": 703,
+      "title": "اشتراک اینترنت",
+      "type": "expense",
+      "amount": 1200000,
+      "category": "اینترنت و تلفن",
+      "fromAccount": "بانک ملت",
+      "frequency": "quarterly",
+      "intervalValue": 1,
+      "startDate": "1405/03/20",
+      "nextDueDate": "1405/09/20",
+      "totalExecutions": 2,
+      "status": "active",
+      "createdAt": "1405/03/20"
+    },
+    {
+      "id": 704,
+      "title": "پس‌انداز ماهانه",
+      "type": "transfer",
+      "amount": 5000000,
+      "category": "پس‌انداز",
+      "fromAccount": "بانک ملت",
+      "toAccount": "صندوق",
+      "frequency": "monthly",
+      "intervalValue": 1,
+      "dayOfMonth": 5,
+      "nextDueDate": "1405/10/05",
+      "totalExecutions": 2,
+      "maxExecutions": 24,
+      "status": "active",
+      "createdAt": "1405/07/05"
+    },
+    {
+      "id": 705,
+      "title": "شارژ ساختمان",
+      "type": "expense",
+      "amount": 2500000,
+      "category": "شارژ ساختمان و مجتمع",
+      "fromAccount": "صندوق",
+      "frequency": "monthly",
+      "intervalValue": 1,
+      "dayOfMonth": 15,
+      "nextDueDate": "1405/08/15",
+      "totalExecutions": 6,
+      "status": "paused",
+      "createdAt": "1405/02/15"
+    },
+    {
+      "id": 706,
+      "title": "کلاس زبان",
+      "type": "expense",
+      "amount": 800000,
+      "category": "آموزش",
+      "fromAccount": "بانک ملت",
+      "frequency": "weekly",
+      "intervalValue": 1,
+      "nextDueDate": "۱۴۰۵/۰۹/۱۰",
+      "totalExecutions": 11,
+      "status": "active",
+      "createdAt": "1405/06/01"
+    },
+    {
+      "id": 707,
+      "title": "یارانه",
+      "type": "income",
+      "amount": 7000000,
+      "category": "یارانه",
+      "fromAccount": "بانک ملی",
+      "frequency": "semiannual",
+      "intervalValue": 1,
+      "nextDueDate": "1405/12/01",
+      "totalExecutions": 1,
+      "status": "active",
+      "createdAt": "1405/06/01"
+    },
+    {
+      "id": 708,
+      "title": "بیمه خودرو",
+      "type": "expense",
+      "amount": 12000000,
+      "category": "بیمه",
+      "fromAccount": "بانک ملت",
+      "frequency": "yearly",
+      "intervalValue": 1,
+      "nextDueDate": "1406/02/10",
+      "totalExecutions": 0,
+      "maxExecutions": 5,
+      "status": "active",
+      "createdAt": "1405/02/10"
+    },
+    {
+      "id": 709,
+      "title": "ناهار محل کار",
+      "type": "expense",
+      "amount": 250000,
+      "category": "رستوران و فست‌فود",
+      "fromAccount": "صندوق",
+      "frequency": "daily",
+      "intervalValue": 1,
+      "nextDueDate": "1405/09/21",
+      "totalExecutions": 40,
+      "status": "active",
+      "createdAt": "1405/07/01"
+    },
+    {
+      "id": 710,
+      "title": "کمک هزینه",
+      "type": "income",
+      "amount": 1000001,
+      "category": "درآمد متفرقه",
+      "fromAccount": "صندوق",
+      "frequency": "biweekly",
+      "intervalValue": 1,
+      "nextDueDate": "1405/09/30",
+      "totalExecutions": 5,
+      "status": "active",
+      "createdAt": "1405/07/01"
+    },
+    {
+      "id": 711,
+      "title": "قسط قدیمی",
+      "type": "expense",
+      "amount": 3000000,
+      "category": "اقساط",
+      "fromAccount": "بانک سامان",
+      "frequency": "custom",
+      "nextDueDate": "1405/10/10",
+      "totalExecutions": 12,
+      "maxExecutions": 12,
+      "status": "completed",
+      "createdAt": "1404/09/10"
+    },
+    {
+      "id": 712,
+      "title": "انتقال بی‌تاریخ",
+      "type": "transfer",
+      "amount": 600000,
+      "category": "جابجایی",
+      "fromAccount": "صندوق",
+      "toAccount": "بانک ملی",
+      "frequency": "monthly",
+      "totalExecutions": 0,
+      "createdAt": "1405/09/01"
+    }
+  ],
+  "shortcuts": [
+    {
+      "id": 101,
+      "name": "خرید نان",
+      "type": "expense",
+      "amount": "150000",
+      "to": "نان و لبنیات",
+      "from": "بانک ملت",
+      "enabled": true
+    },
+    {
+      "id": 102,
+      "name": "حقوق",
+      "type": "income",
+      "amount": "45000000",
+      "to": "حقوق",
+      "from": "بانک سامان",
+      "enabled": true,
+      "description": "حقوق ماه"
+    },
+    {
+      "id": 103,
+      "name": "بنزین",
+      "type": "expense",
+      "to": "بنزین و سوخت",
+      "from": "صندوق",
+      "enabled": false
+    },
+    {
+      "id": 104,
+      "name": "انتقال به پس‌انداز",
+      "type": "transfer",
+      "amount": "5000000",
+      "to": "صندوق",
+      "from": "بانک ملت",
+      "enabled": true
+    },
+    {
+      "id": 105,
+      "name": "میانبر بی‌نوع با عنوان خیلی بلند برای آزمون کوتاه‌سازی متن",
+      "amount": "۲۰۰٬۰۰۰",
+      "from": "",
+      "enabled": true
+    },
+    {
+      "id": 106,
+      "name": "پرداخت منفی",
+      "type": "expense",
+      "amount": "-200",
+      "to": "متفرقه",
+      "enabled": false
+    }
+  ],
+  "transactions": []
+}
