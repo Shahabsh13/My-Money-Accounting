@@ -56,7 +56,7 @@ its record shape, never the key itself).
 | C-4 | Cheques page + transaction-card cheque buttons: pass/clear with the 142 settlement date, «وضعیت چک N», 144 return flow (debt cancel, replacement payment), 143 lock + «لغو ثبت پرداخت با حساب دیگر», 135 «برگشت به در جریان», «مشاهده در بخش چک‌ها». | ✅ code `941cec8`…`c6f65a7` (see §9); B80–B84 |
 | C-4b | «چک صیادی» method in the document form (`zt` branch of `Vq`, `check` object, system accounts) + payambank writes (register from SMS with owner rule 10, income/expense and status toggles, delete, inbox ops, samples, patterns). | ✅ code `84d8876`…`43bad93` (see §10); B85–B89; owner decision 2026-12-25: cheque-status field stays hidden like WebView (open item for owner review after all phases) |
 | C-5 | Loans, purchases and installments: pay installment → document, cancel payment, lottery received, delete with the 194 lock, edit-button lock alert. | ✅ code `c25d55e`, `9894734` (see §11); B90–B92 |
-| C-5b | Add/edit loan or instalment-purchase form (`_q` + `yt`/`gt`, documents created on save; the form patch scripts turned out dead). Pay-form receipt image deferred. | ✅ code `677a37e` (see §12); B93–B97 |
+| C-5b | Add/edit loan or instalment-purchase form (`_q` + `yt`/`gt`, documents created on save; the form patch scripts turned out dead). Pay-form receipt image deferred. | ✅ code `677a37e`, `1e0f433` (see §12); B93–B97 |
 | C-6 | Budgets (add, 50-30-20 model, edit, delete, «ثبت هزینه در این سرفصل» → prefilled form; owner rules 8/9). | ✅ code `1e0aa37`…`35e72d3` (see §7); B50–B57, owner decisions B58/B59 |
 | C-7 | Recurring rules and shortcuts (CRUD, toggle, reorder, register occurrence) + projects/family members (CRUD with in-use guard). | planned (next) |
 | C-8 | Settings (home widgets, number format, notifications), security PIN + biometric (biometric blocked without a valid PIN), permissions, profile save + one-time membership date, persisted display preferences (theme, hidden amounts, reports mode, simple-report settings). | planned |
@@ -258,5 +258,8 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
   `app/src/test/resources/loans/js-loan-form-fixtures.json`, freshness `tests/native-loan-form-fixtures.test.cjs`), `LoanWriteRepositoryImplTest`,
   `LoanFormViewModelTest`, `LoanFormScreenshotTest` (`loan-form-*-{dark,light}`, 10 views).
 - **Deferred:** pay-form receipt image; no type selector inside the form (same as WebView).
-- **Visual check:** references `docs/references/phaseC/loan-form-*`; numbers in the audit «فاز C — C-5b».
+- **Visual check:** references `docs/references/phaseC/loan-form-*`; |ΔCy| of the form's own texts max 0.4–3.1 / mean 0.2–2.0 dp (≈1.3 dp of it is the
+  17.67 dp vs 15 px label line box; real glyph offset ≤ ~1.6 dp), run 51866760759; table in the audit «فاز C — C-5b».
+- **Fix during CI:** `1e0f433` — header «ثبت وام/قسط جدید» and empty-state «ثبت اولین …» only reached `onUnwired`, so the add form never opened;
+  the form layer's `clickable` merged the whole form into one semantics node (now `pointerInput`).
 - **Next:** C-7.
