@@ -54,7 +54,7 @@ its record shape, never the key itself).
 | C-2 | Rest of the document form: compound documents (add/edit, «تراز خودکار»), correction/refund documents (`Te`, 132/133) and editing them, attachments, «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut). | ✅ code `98aa4eb`…`949897c` (see audit «فاز C — C-2»); B60 (owner decision 2026-12-23)–B66, B67–B69 unused |
 | C-3 | Accounts page + account picker: add/edit/activate/deactivate/delete account, detail accounts, pin/unpin (15 max). | ✅ code `927df64`…`27d1a01` (see §8); B70–B74 |
 | C-4 | Cheques page + transaction-card cheque buttons: pass/clear with the 142 settlement date, «وضعیت چک N», 144 return flow (debt cancel, replacement payment), 143 lock + «لغو ثبت پرداخت با حساب دیگر», 135 «برگشت به در جریان», «مشاهده در بخش چک‌ها». | ✅ code `941cec8`…`c6f65a7` (see §9); B80–B84 |
-| C-4b | «چک صیادی» method in the document form (`zt` branch of `Vq`, `check` object, system accounts) + payambank writes (register from SMS with owner rule 10, income/expense and status toggles, delete, inbox ops, samples, patterns). | in progress: form method code `84d8876`+ (B85; owner question on the hidden status field, see audit «فاز C — C-4b»); payambank writes not started; B86–B89 reserved |
+| C-4b | «چک صیادی» method in the document form (`zt` branch of `Vq`, `check` object, system accounts) + payambank writes (register from SMS with owner rule 10, income/expense and status toggles, delete, inbox ops, samples, patterns). | ✅ code `84d8876`…`43bad93` (see §10); B85–B89; owner decision 2026-12-25: cheque-status field stays hidden like WebView (open item for owner review after all phases) |
 | C-5 | Loans, purchases and installments (add/edit/delete, pay installment → document, cancel payment, lottery). | planned |
 | C-6 | Budgets (add, 50-30-20 model, edit, delete, «ثبت هزینه در این سرفصل» → prefilled form; owner rules 8/9). | ✅ code `1e0aa37`…`35e72d3` (see §7); B50–B57, owner decisions B58/B59 |
 | C-7 | Recurring rules and shortcuts (CRUD, toggle, reorder, register occurrence) + projects/family members (CRUD with in-use guard). | planned |
@@ -194,7 +194,7 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
 - **WebView bugs fixed in Native only:** B80 (no-bank pass guard bypassed with the system account), B81 (143 lock matched any
   refund/attachment-like key; now 201 `refKey`), B82 (received cheque «برگشت خورده»/«مسترد شده» opened the 144 debt dialog; now direct
   `De`), B83 (hidden raw settlement-date input drawn), B84 (142 cannot identify the cheque on the cheques page ⇒ no due-date floor).
-  B85–B89 reserved for C-4b (B85 used by the C-4b form method: issuer bank required for received cheques). Next B number: **B86**.
+  B85–B89 reserved for C-4b (all used there, see §10).
 - **Tests:** `ChequeWriteRulesTest` (differential vs the real 067/134/142/143/144/201: generator `tools/js/native-cheque-write-fixtures.cjs`,
   fixture `app/src/test/resources/cheques/js-cheque-write-fixtures.json`, freshness test `tests/native-cheque-write-fixtures.test.cjs`),
   `EditChequesUseCaseTest` (real SQLite), `ChequeActionsViewModelTest`, `ChequeActionsScreenshotTest` (capture names
@@ -202,3 +202,25 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
 - **Visual check:** references `docs/references/phaseC/cheque-*` (14 views); numbers in the audit «فاز C — C-4». Known gaps: bank logo in the
   pass dialog, inferred selected-state colours.
 - **Deferred:** 144 receipt image and editing a recorded replacement payment; «چک صیادی» form method and payambank writes ⇒ **C-4b**.
+
+## 10. C-4b — what was built
+- **Part 1, «چک صیادی» form method (`84d8876`, `6131910`):** `CheckDraft`, `CheckFormRules` (`applies`, `systemAccount`, `validate`,
+  `build`, `quickDue`, `dueBadge`, `statusLabel`), third branch of `AddTransactionRules.validateAny/buildAny`; method tabs, system-account
+  box with «در جریان» badge (received: «حساب واسط تا زمان وصول یا پاس‌شدن»), «مشخصات چک صیادی» section (due date with ±day, picker and
+  «+N ماه», serial, 16-digit Sayad id, cheque-book bank picker / issuer bank). B85 (issuer bank required for received cheques, in-form error).
+  **Owner decision 2026-12-25:** the «وضعیت چک» field stays hidden as in WebView 110/115; new cheques are always «در جریان»; open item for owner
+  review after all phases (no B number). Tests: `CheckFormRulesTest` (differential vs `Vq`), `CheckFormViewModelTest`, `CheckFormScreenshotTest`.
+- **Part 2, payambank writes (`b38f091`, `7668292`, `c2ea9b3`, `43bad93`):** domain `BankSmsParser` (port of 005c `HnBankSmsLibrary` + `T1` custom patterns),
+  `SmsBankCatalog`, `BankSmsWriteRules`, `EditBankSmsUseCase`; data `SmsPatternRepositoryImpl` (`stored_values`
+  `hesabno:payambank:custom_patterns`, never `kv_store`); UI `PayambankWriteViews`/`PayambankWritePalette`/`PayambankViewModel`: type and
+  status toggles, delete, 004 clear confirm, samples, register from SMS (owner rule 10; SMS marked only after a successful save), analyzer tab,
+  custom-pattern tab with the full-page bank picker. Not wired: «دریافت از گوشی» (roadmap step 7).
+- **WebView bugs fixed in Native only:** B86 (pending SMS id kept after closing the form ⇒ the next unrelated save marked it), B87 («بارگذاری
+  پیامک‌های تستی شتاب» loads nothing and still reports success), B88 (type/status toggles hit every SMS with the same id/text, id-less ones all
+  together; delete no-op for id-less SMS), B89 (saving a pattern re-adds a duplicate sample SMS). Next B number: **B90**.
+- **Tests:** `BankSmsWriteRulesTest`, `BankSmsParserTest` (differential vs the real `zq`/005c/`T1`/`_0`/`ou`: generator
+  `tools/js/native-payambank-write-fixtures.cjs`, fixture `app/src/test/resources/payambank/js-payambank-write-fixtures.json`, freshness test
+  `tests/native-payambank-write-fixtures.test.cjs`), `PayambankWriteViewModelTest`, `PayambankActionsScreenshotTest`.
+- **Visual check:** references `docs/references/phaseC/check-form-*` and `payambank-*`; numbers in the audit «فاز C — C-4b». Known difference:
+  the WebView analyzer amount is shrunk to 7–8px by script 240; Native draws it at 15px inside the same 15px line box, so where WebView's 7px amount still fits beside the header Native wraps it to a second row (+~22.5dp below; `analyzer-nomatch`, `analyzer-match-light`). Other views ≤ 1.6dp after `43bad93`.
+- **Next:** C-5 (loans, purchases and installments).

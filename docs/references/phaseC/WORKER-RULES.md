@@ -14,13 +14,15 @@ HARD RULES:
 REPORT (concise English): final head SHA, CI run id + both conclusions, what was wired, what deferred, B numbers logged, next B number, any genuine owner decision needed (only if truly ambiguous; else follow WebView).
 
 
-## Open items for the next session (as of 2026-12-24, after C-4)
-- Phase C done: C-1, C-1b, C-1c, C-2, C-3, C-6, C-4 (cheques; see audit «فاز C — C-4»). Remaining: **C-4b** (in progress: «چک صیادی» form method done 2026-12-25 with B85, owner question pending on the hidden «وضعیت چک» field; payambank writes not started; B86–B89 reserved), C-5, C-7, C-8, C-9 (see PLAN.md). Next WebView bug number: **B86**.
+## Open items for the next session (as of 2026-12-25, after C-4b)
+- Phase C done: C-1, C-1b, C-1c, C-2, C-3, C-6, C-4 (cheques), C-4b («چک صیادی» form method + payambank writes, B85–B89; see audit «فاز C — C-4b»). Remaining: **C-5** (next), C-7, C-8, C-9 (see PLAN.md). Next WebView bug number: **B90**.
 - C-4 deferred: 144 receipt image («انتخاب تصویر» display-only) and editing a recorded replacement payment.
 - CI note: Robolectric tests that use sqlite-jdbc must load `org.sqlite.JDBC` inside the sandbox (`Class.forName` in `@Before`); Maven Central 429 while resolving Robolectric artifacts is transient (push again; token cannot rerun).
 - Parallel slices were allowed by the owner (separate clones, rebase before push, don't touch another slice's files; each slice gets its own reserved B range of 10).
 - Owner review pending: date-picker test change in `f759c7c` (fallback to previous month on 1st of Persian month; no assertion removed).
 - Owner review after all phases: backup page («پشتیبان‌گیری»); owner has a change for it.
+- Owner review after all phases: the hidden «وضعیت چک» field of the «چک صیادی» form (owner decision 2026-12-25: stays hidden as in WebView 110/115; new cheques always «در جریان»; no B number; the «وصول شده» branch is implemented and tested in the domain, only its display waits). See audit «فاز C — C-4b (بخش ۱)».
+- Payambank «دریافت از گوشی» (reading phone SMS) stays unwired until roadmap step 7.
 - Phase D: final migration, Room as sole source, remove WebView and preview/debug launcher; list invalid-amount records once; check second user's `hesabno:currency` for "toman" only after asking owner.
 - Owner decisions so far are in GUIDE §7 «قواعد الزام‌آور» and in the audit (B58/B59 2026-12-22, B60 2026-12-23).
 - Reports to owner in Persian.
