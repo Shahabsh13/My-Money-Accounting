@@ -25,6 +25,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -103,7 +104,8 @@ class LoanActionsScreenshotTest {
         compose.waitForIdle()
         tap("پرداخت")
         compose.onNodeWithText("پرداخت و تسویه قسط").assertExists()
-        compose.onNodeWithText("قسط ۶ از ۱۲").assertExists()
+        // ردیف زمان‌بندی زیر پنجره هم «قسط ۶ از ۱۲» دارد: پنجره یک گره بیشتر می‌افزاید.
+        assertTrue(compose.onAllNodesWithText("قسط ۶ از ۱۲").fetchSemanticsNodes().size >= 2)
         compose.onNodeWithText("انتخاب حساب بانکی / صندوق...").assertExists()
         capture("loan-pay-$suffix.png")
         assertEquals(0, store.applied)
