@@ -212,6 +212,7 @@ private fun TypeButton(label: String, active: Boolean, bg: Color, border: Color,
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AnalysisCard(r: SmsAnalysisUi, currency: String, w: PayambankWritePalette, actions: PayambankActions) {
     Column(
