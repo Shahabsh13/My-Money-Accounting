@@ -14,8 +14,8 @@ HARD RULES:
 REPORT (concise English): final head SHA, CI run id + both conclusions, what was wired, what deferred, B numbers logged, next B number, any genuine owner decision needed (only if truly ambiguous; else follow WebView).
 
 
-## Open items for the next session (as of 2026-12-25, after C-4b)
-- Phase C done: C-1, C-1b, C-1c, C-2, C-3, C-6, C-4 (cheques), C-4b («چک صیادی» form method + payambank writes, B85–B89; see audit «فاز C — C-4b»). Remaining: **C-5** (next), C-7, C-8, C-9 (see PLAN.md). Next WebView bug number: **B90**.
+## Open items for the next session (as of 2026-12-25, after C-5)
+- Phase C done: C-1, C-1b, C-1c, C-2, C-3, C-6, C-4 (cheques), C-4b («چک صیادی» form method + payambank writes, B85–B89; see audit «فاز C — C-4b»), C-5 (loan page writes: pay/cancel/lottery/delete + 194 locks, B90–B92; see audit «فاز C — C-5»). Remaining: **C-5b** (next: add/edit loan form with the five patch scripts and documents created on save; pay-form receipt image), C-7, C-8, C-9 (see PLAN.md). Next WebView bug number: **B93**.
 - C-4 deferred: 144 receipt image («انتخاب تصویر» display-only) and editing a recorded replacement payment.
 - CI note: Robolectric tests that use sqlite-jdbc must load `org.sqlite.JDBC` inside the sandbox (`Class.forName` in `@Before`); Maven Central 429 while resolving Robolectric artifacts is transient (push again; token cannot rerun).
 - Parallel slices were allowed by the owner (separate clones, rebase before push, don't touch another slice's files; each slice gets its own reserved B range of 10).

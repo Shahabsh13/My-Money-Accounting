@@ -55,7 +55,8 @@ its record shape, never the key itself).
 | C-3 | Accounts page + account picker: add/edit/activate/deactivate/delete account, detail accounts, pin/unpin (15 max). | ✅ code `927df64`…`27d1a01` (see §8); B70–B74 |
 | C-4 | Cheques page + transaction-card cheque buttons: pass/clear with the 142 settlement date, «وضعیت چک N», 144 return flow (debt cancel, replacement payment), 143 lock + «لغو ثبت پرداخت با حساب دیگر», 135 «برگشت به در جریان», «مشاهده در بخش چک‌ها». | ✅ code `941cec8`…`c6f65a7` (see §9); B80–B84 |
 | C-4b | «چک صیادی» method in the document form (`zt` branch of `Vq`, `check` object, system accounts) + payambank writes (register from SMS with owner rule 10, income/expense and status toggles, delete, inbox ops, samples, patterns). | ✅ code `84d8876`…`43bad93` (see §10); B85–B89; owner decision 2026-12-25: cheque-status field stays hidden like WebView (open item for owner review after all phases) |
-| C-5 | Loans, purchases and installments (add/edit/delete, pay installment → document, cancel payment, lottery). | planned |
+| C-5 | Loans, purchases and installments: pay installment → document, cancel payment, lottery received, delete with the 194 lock, edit-button lock alert. | ✅ code `c25d55e`, `9894734` (see §11); B90–B92 |
+| C-5b | Add/edit loan or instalment-purchase form (the five patch scripts on the form, documents created on save) + pay-form receipt image (display-only in C-5). | planned (next) |
 | C-6 | Budgets (add, 50-30-20 model, edit, delete, «ثبت هزینه در این سرفصل» → prefilled form; owner rules 8/9). | ✅ code `1e0aa37`…`35e72d3` (see §7); B50–B57, owner decisions B58/B59 |
 | C-7 | Recurring rules and shortcuts (CRUD, toggle, reorder, register occurrence) + projects/family members (CRUD with in-use guard). | planned |
 | C-8 | Settings (home widgets, number format, notifications), security PIN + biometric (biometric blocked without a valid PIN), permissions, profile save + one-time membership date, persisted display preferences (theme, hidden amounts, reports mode, simple-report settings). | planned |
@@ -224,3 +225,20 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
 - **Visual check:** references `docs/references/phaseC/check-form-*` and `payambank-*`; numbers in the audit «فاز C — C-4b». Known difference:
   the WebView analyzer amount is shrunk to 7–8px by script 240; Native draws it at 15px inside the same 15px line box, so where WebView's 7px amount still fits beside the header Native wraps it to a second row (+~22.5dp below; `analyzer-nomatch`, `analyzer-match-light`). Other views ≤ 1.6dp after `43bad93`.
 - **Next:** C-5 (loans, purchases and installments).
+
+## 11. C-5 — what was built
+- **Domain/data/UI:** `LoanWriteRules` (port of `Sq` `Xt`/`Lt`/`zt`/`Et`, `wrapPaymentJsx` `onAddTransaction` document number `max + 1`,
+  194 `hasLinkedTransactions` and lock texts, fiscal-end check), `EditLoansUseCase`, `LoanWriteRepository`/`LoanWriteRepositoryImpl` +
+  `LoanWriteMapper` (`loans`, `installments`, `transactions`), `LoanDialogs`/`LoanDialogsUi`, `LoansViewModel`; preview wiring in
+  `NativeMigrationPreviewActivity`.
+- **Wired:** «پرداخت» → full-page pay form (date capped at today + picker, paying account default `Oe[0]`, notes) creating the linked expense
+  document; «لغو پرداخت» confirm; «ثبت دریافت وجه قرعه‌کشی» (income document); «حذف کامل» with the 194 lock; edit button on a linked loan → 004
+  lock alert. **Not wired (C-5b):** add/edit loan form, empty-state «ثبت نخستین …»; pay-form receipt image is display-only.
+- **WebView bugs fixed in Native only:** B90 (document after the active fiscal year end: WebView still marks the installment paid / lottery
+  received without a document; Native refuses the whole action), B91 (lottery date free-text box; Native opens the date picker), B92 (194 lock
+  found the loan by card text, so duplicate/contained names skipped or misplaced the lock; Native checks the tapped card). Next B number: **B93**.
+- **Tests:** `LoanWriteRulesTest` (differential: generator `tools/js/native-loan-write-fixtures.cjs`, fixture
+  `app/src/test/resources/loans/js-loan-write-fixtures.json`, freshness `tests/native-loan-write-fixtures.test.cjs`), `LoanWriteRepositoryImplTest`
+  (real SQLite), `LoanActionsViewModelTest`, `LoanActionsScreenshotTest` (`loan-{pay,cancel,lottery,delete,locked}-{dark,light}`).
+- **Visual check:** references `docs/references/phaseC/loan-*`; numbers in the audit «فاز C — C-5».
+- **Next:** C-5b.
