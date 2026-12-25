@@ -1790,4 +1790,5 @@ B85–B89 رزرو C-4b (فرم «چک صیادی» و پیامبانک). شما
 - انتخابگر نوع وام/خرید در فرم: مثل WebView نوع از زبانه/دکمهٔ آغاز تعیین می‌شود و فرم انتخابگر نوع ندارد (همان‌طور ماند).
 
 #### commitها و CI
-- `677a37e` (کد + آزمون‌ها + مرجع‌ها؛ run 51862577859: APK ❌ گذرا — ۳۰۸ آزمون Robolectric با `MavenArtifactFetcher` / `IOException` در دریافت android-all، نه از تغییر کد).
+- `677a37e` (کد + آزمون‌ها + مرجع‌ها؛ run 51862577859: آزمون‌های رگرسیون ✅، APK ❌ گذرا — ۳۰۸ آزمون Robolectric با `MavenArtifactFetcher` / `IOException` در دریافت android-all، نه از تغییر کد).
+- `e90e888` (مستندات؛ run 51863190353: APK ❌ گذرا — Maven Central `429 Too Many Requests` هنگام دریافت `nativeruntime-dist-compat-1.0.16.jar`).
