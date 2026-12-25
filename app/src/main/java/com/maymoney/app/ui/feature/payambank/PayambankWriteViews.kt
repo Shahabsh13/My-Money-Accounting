@@ -182,7 +182,8 @@ internal fun AnalyzerTab(state: PayambankUiState, actions: PayambankActions) {
 @Composable
 private fun AnalyzerInput(text: String, w: PayambankWritePalette, onText: (String) -> Unit) {
     val style = paraStyle(12f, 19.5f, w.TextAreaText, FontWeight.Normal, mono = true)
-    Box(Modifier.fillMaxWidth().height(106.3.dp).boxed(w.TextArea, w.TextAreaBorder, 15.dp).padding(14.125.dp)) {
+    // `mb-2` + جعبهٔ سطر inline خود textarea: ۸٫۵px بیش از فاصلهٔ `space-y-2` تا نمونه‌ها (مرجع ۳۶۱٫۹ ⇒ ۳۷۷٫۹).
+    Box(Modifier.padding(bottom = 8.5.dp).fillMaxWidth().height(106.3.dp).boxed(w.TextArea, w.TextAreaBorder, 15.dp).padding(14.125.dp)) {
         BasicTextField(
             value = text,
             onValueChange = onText,
@@ -418,6 +419,8 @@ private fun PatternCard(c: SmsPatternCardUi, w: PayambankWritePalette, onDelete:
                 // `<p class="line-clamp-2">`: CSS فاصله‌ها و سطرهای تازه را یکی می‌کند.
                 Text(c.sample.replace(Regex("\\s+"), " ").trim(), Modifier.webLineBox(10f, 15f), maxLines = 2, overflow = TextOverflow.Ellipsis, style = paraStyle(10f, 15f, w.SampleText, FontWeight.Normal, mono = true))
             }
+            // مرجع: کارت دارای پیامک نمونه ۷٫۵px بلندتر از جمع فرزندانش است (۱۶۰٫۸ = ۱۵۳٫۳ + ۷٫۵)؛ فاصلهٔ `space-y-2` پس از جعبهٔ نمونه.
+            Spacer(Modifier.height(0.dp))
         }
     }
 }
@@ -519,7 +522,8 @@ private fun PatternForm(form: SmsPatternFormUi, w: PayambankWritePalette, action
         Column(verticalArrangement = Arrangement.spacedBy(3.75.dp)) {
             WebText("متن پیامک نمونه دریافتی (جهت آزمایش و اعتبارسنجی)", 11.25f, w.Label, FontWeight.Bold, lineHeight = 15f)
             val style = paraStyle(11f, 14.67f, w.TextAreaText, FontWeight.Normal, mono = true)
-            Box(Modifier.fillMaxWidth().height(68.5.dp).boxed(w.TextArea, w.TextAreaBorder, 11.25.dp).padding(12.25.dp)) {
+            // textarea inline است: جعبهٔ سطر پدرش (۱۱٫۲۵/۱۵) ۴٫۹px زیر آن می‌افزاید (مرجع ۸۱۷٫۴ ⇒ ۸۲۲٫۳).
+            Box(Modifier.padding(bottom = 4.9.dp).fillMaxWidth().height(68.5.dp).boxed(w.TextArea, w.TextAreaBorder, 11.25.dp).padding(12.25.dp)) {
                 BasicTextField(
                     value = d.sampleSms,
                     onValueChange = { v -> actions.onDraft { it.copy(sampleSms = v) } },
