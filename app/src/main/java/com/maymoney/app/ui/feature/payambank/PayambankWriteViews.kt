@@ -61,6 +61,7 @@ import com.maymoney.app.domain.model.SmsPatternDraft
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.home.WebText
 import com.maymoney.app.ui.theme.Vazirmatn
 
@@ -103,7 +104,7 @@ private fun paraStyle(size: Float, lineHeight: Float, color: Color, weight: Font
 /** بند چندخطی (`<p>`). */
 @Composable
 private fun Para(text: String, size: Float, color: Color, weight: FontWeight, lineHeight: Float, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) {
-    Text(text, modifier, style = paraStyle(size, lineHeight, color, weight), maxLines = maxLines, overflow = TextOverflow.Ellipsis)
+    Text(text, modifier.webLineBox(size, lineHeight), style = paraStyle(size, lineHeight, color, weight), maxLines = maxLines, overflow = TextOverflow.Ellipsis)
 }
 
 @Composable
@@ -217,24 +218,31 @@ private fun AnalysisCard(r: SmsAnalysisUi, currency: String, w: PayambankWritePa
         Modifier.fillMaxWidth().boxed(w.ResultBg, w.ResultBorder, 15.dp).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(11.25.dp),
     ) {
-        Row(Modifier.fillMaxWidth().height(30.3.dp), verticalAlignment = Alignment.CenterVertically) {
+        // `flex flex-wrap items-center justify-between gap-2`: مبلغ وقتی جا نیست به سطر دوم (ابتدای سطر) می‌رود.
+        FlowRow(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.spacedBy(7.5.dp),
+        ) {
+          Row(Modifier.height(30.3.dp), verticalAlignment = Alignment.CenterVertically) {
             WebText(r.bankName, 13.125f, w.Title, if (w.light) FontWeight.Medium else FontWeight.Black, lineHeight = 18.75f)
             Spacer(Modifier.width(7.5.dp))
             Row(Modifier.height(30.3.dp).boxed(w.ToggleBg, w.CardBorder, 11.25.dp).padding(2.875.dp), verticalAlignment = Alignment.CenterVertically) {
                 TypeButton("واریز", r.incomeSelected, w.IncomeBg, w.IncomeBorder, w.IncomeText, w) { actions.onAnalysisType("income") }
                 TypeButton("پرداخت", r.expenseSelected, w.ExpenseBg, w.ExpenseBorder, w.ExpenseText, w) { actions.onAnalysisType("expense") }
             }
-            Spacer(Modifier.weight(1f))
-            // 240 مبلغ را در WebView تا ۷–۸px کوچک می‌کند؛ Native آن را خوانا (۱۵px) و در صورت کمبود جا کوتاه می‌کند (ممیزی C-4b).
+          }
+            // 240 مبلغ را در WebView تا ۷–۸px کوچک می‌کند؛ Native آن را خوانا (۱۵px) می‌کشد، در همان جعبهٔ سطر ۱۵px (ممیزی C-4b).
             Text(
                 buildAnnotatedString {
                     withStyle(SpanStyle(fontWeight = FontWeight.Black, fontFeatureSettings = "tnum")) { append(r.amountText) }
                     append(" ")
                     withStyle(SpanStyle(fontSize = 11.25.sp, color = w.Muted, fontWeight = FontWeight.Normal)) { append(currency) }
                 },
+                modifier = Modifier.align(Alignment.CenterVertically).webLineBox(15f, 15f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                style = paraStyle(15f, 22.5f, w.Value, FontWeight.Black),
+                style = paraStyle(15f, 15f, w.Value, FontWeight.Black),
             )
         }
         Row(Modifier.fillMaxWidth().topRule(w.CardBorder).padding(top = 8.5.dp)) {
@@ -262,6 +270,7 @@ private fun AnalysisCard(r: SmsAnalysisUi, currency: String, w: PayambankWritePa
                         append("حساب بانکی منطبق در سیستم: ")
                         withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = w.MatchStrong)) { append(r.accountName) }
                     },
+                    modifier = Modifier.webLineBox(11.25f, 15f),
                     style = paraStyle(11.25f, 15f, w.MatchText, w.normal()),
                 )
             }
@@ -348,6 +357,7 @@ internal fun PatternsTab(state: PayambankUiState, actions: PayambankActions) {
                 Box(Modifier.fillMaxWidth().boxed(w.Card, w.CardBorder, 15.dp).padding(16.dp), contentAlignment = Alignment.Center) {
                     Text(
                         "هنوز الگوی سفارشی تعریف نکرده‌اید. با دکمه «ارسال الگوی جدید» می‌توانید فرمت هر بانکی را به برنامه یاد دهید.",
+                        modifier = Modifier.webLineBox(11.25f, 15f),
                         style = paraStyle(11.25f, 15f, w.Muted, w.normal(), TextAlign.Center),
                     )
                 }
@@ -388,6 +398,7 @@ private fun PatternCard(c: SmsPatternCardUi, w: PayambankWritePalette, onDelete:
                     append("کلمه کلیدی بانک: ")
                     withStyle(SpanStyle(color = w.Keyword, fontFeatureSettings = "tnum")) { append(c.keyword) }
                 },
+                modifier = Modifier.webLineBox(11f, 16.5f),
                 style = paraStyle(11f, 16.5f, w.Muted, w.normal()),
             )
             Text(
@@ -397,12 +408,14 @@ private fun PatternCard(c: SmsPatternCardUi, w: PayambankWritePalette, onDelete:
                     append(" | برداشت: ")
                     withStyle(SpanStyle(color = w.ExpenseWord)) { append(c.expense) }
                 },
+                modifier = Modifier.webLineBox(11f, 16.5f),
                 style = paraStyle(11f, 16.5f, w.Muted, w.normal()),
             )
         }
         if (c.sample != null) {
             Box(Modifier.fillMaxWidth().boxed(w.SampleBg, w.CardBorder, 11.25.dp).padding(8.5.dp)) {
-                Text(c.sample, maxLines = 2, overflow = TextOverflow.Ellipsis, style = paraStyle(10f, 15f, w.SampleText, FontWeight.Normal, mono = true))
+                // `<p class="line-clamp-2">`: CSS فاصله‌ها و سطرهای تازه را یکی می‌کند.
+                Text(c.sample.replace(Regex("\\s+"), " ").trim(), Modifier.webLineBox(10f, 15f), maxLines = 2, overflow = TextOverflow.Ellipsis, style = paraStyle(10f, 15f, w.SampleText, FontWeight.Normal, mono = true))
             }
         }
     }
@@ -418,7 +431,7 @@ private fun FieldLabel(text: String, required: Boolean, w: PayambankWritePalette
                 withStyle(SpanStyle(color = w.Star)) { append("*") }
             }
         },
-        modifier = Modifier.padding(bottom = 3.75.dp),
+        modifier = Modifier.padding(bottom = 3.75.dp).webLineBox(11.25f, 15f),
         style = paraStyle(11.25f, 15f, w.Label, FontWeight.Bold),
     )
 }
