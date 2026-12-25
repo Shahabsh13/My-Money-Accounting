@@ -22,7 +22,11 @@ import java.sql.ResultSet
  * [TransactionDao] روی SQLite واقعی (sqlite-jdbc) با جدول ساخته‌شده از شِمای exportشدهٔ Room و **همان متن
  * کوئری‌های [TransactionListSql]**؛ مثل `JdbcLedgerDao`. فقط کوئری‌های فهرست تراکنش‌ها و نوشتن سند تازهٔ ۵د پیاده شده‌اند.
  */
-class JdbcTransactionDao(transactions: List<Transaction>) : TransactionDao {
+class JdbcTransactionDao(
+    transactions: List<Transaction>,
+    /** فاز C (C-5): نوشتن وام/قسط مثل WebView همهٔ اسناد را برای قفل 194 می‌خواند؛ فهرست تراکنش‌ها هرگز. */
+    private val allowGetAll: Boolean = false,
+) : TransactionDao {
     private val connection: Connection = DriverManager.getConnection("jdbc:sqlite::memory:")
     var searches = 0
         private set
@@ -99,7 +103,8 @@ class JdbcTransactionDao(transactions: List<Transaction>) : TransactionDao {
         insert(item.copy(rowId = next))
         next
     }
-    override suspend fun getAll(): List<TransactionEntity> = error("the list must never load every document")
+    override suspend fun getAll(): List<TransactionEntity> =
+        if (allowGetAll) rows() else error("the list must never load every document")
     override suspend fun count(): Int = query("SELECT COUNT(*) FROM transactions", emptyMap()) { it.getInt(1) }.single()
     override suspend fun deleteAll() = error("read-only")
     override suspend fun getBetweenDates(fromDate: String, toDate: String): List<TransactionEntity> = error("not used")

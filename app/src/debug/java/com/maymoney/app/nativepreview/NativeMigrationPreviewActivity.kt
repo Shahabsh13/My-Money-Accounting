@@ -79,6 +79,8 @@ import com.maymoney.app.ui.feature.settings.SettingsViewModel
 import com.maymoney.app.ui.feature.recurring.RecurringScreen
 import com.maymoney.app.ui.feature.recurring.RecurringTab
 import com.maymoney.app.ui.feature.recurring.RecurringViewModel
+import com.maymoney.app.ui.feature.loans.LoanDialogActions
+import com.maymoney.app.ui.feature.loans.LoanUnwiredAction
 import com.maymoney.app.ui.feature.loans.LoansScreen
 import com.maymoney.app.ui.feature.loans.LoansViewModel
 import com.maymoney.app.domain.model.ReportsMode
@@ -254,11 +256,13 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     today = { PersianToday.current().toStorageString() },
                 )
             }
-            // مرحلهٔ ۵j: «وام‌ها و تسهیلات» (فقط-خواندنی؛ زبانه/وضعیت/زمان‌بندی فقط در حافظه).
+            // مرحلهٔ ۵j: «وام‌ها و تسهیلات»؛ فاز C (C-5): پرداخت/لغو پرداخت قسط، دریافت وجه قرعه، حذف و قفل 194 (فقط پایگاه Native).
             initializer {
                 LoansViewModel(
                     getLoanPage = container.getLoanPage,
                     storedValues = container.storedValueRepository,
+                    editLoans = container.editLoans,
+                    pickerAccounts = { container.getPickerAccounts() },
                     today = { PersianToday.current().toStorageString() },
                 )
             }
@@ -651,8 +655,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 )
             } else if (screen == SCREEN_LOANS) {
                 val loansState by loansViewModel.state.collectAsState()
-                // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. «ثبت وام/قسط جدید»، ویرایش، حذف،
-                // «پرداخت»، لغو پرداخت و «ثبت دریافت وجه قرعه» وصل‌نشده‌اند (فهرست در ممیزی ۵j-2).
+                // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-5): «پرداخت»، لغو پرداخت، «ثبت
+                // دریافت وجه قرعه»، حذف و قفل 194 ویرایش وصل‌اند (پنجره‌ها در LoanOverlays؛ Back هر لایه را پیش از صفحه می‌بندد)؛
+                // «ثبت وام/قسط جدید» و فرم ویرایش هنوز نه.
                 BackHandler { openMore() }
                 LoansScreen(
                     state = loansState,
@@ -663,6 +668,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onCloseSchedule = loansViewModel::closeSchedule,
                     onScheduleStatus = loansViewModel::selectScheduleStatus,
                     onScheduleLoan = loansViewModel::selectScheduleLoan,
+                    onAction = loanActionOf(loansViewModel),
+                    dialogs = LoanDialogActions.of(loansViewModel),
                 )
             } else if (screen == SCREEN_BUDGETS) {
                 val budgetsState by budgetsViewModel.state.collectAsState()
@@ -1580,3 +1587,15 @@ private fun com.maymoney.app.ui.feature.addtransaction.DocumentFormActions.withC
     onIssuerBank = vm::setIssuerBank,
     onCheckBank = { vm.openPicker(4) },
 )
+
+/** فاز C (C-5): دکمه‌های کارت/ردیف صفحهٔ وام‌ها (بیرون `setContent` تا متد بیش از ۶۴KB نشود). */
+private fun loanActionOf(vm: LoansViewModel): (LoanUnwiredAction, Int) -> Unit = { action, position ->
+    when (action) {
+        LoanUnwiredAction.PAY -> vm.openPay(position)
+        LoanUnwiredAction.CANCEL_PAYMENT -> vm.openCancel(position)
+        LoanUnwiredAction.LOTTERY_RECEIVED -> vm.openLottery(position)
+        LoanUnwiredAction.DELETE -> vm.openDelete(position)
+        LoanUnwiredAction.EDIT -> vm.requestEdit(position)
+        LoanUnwiredAction.ADD, LoanUnwiredAction.ADD_FIRST -> Unit
+    }
+}

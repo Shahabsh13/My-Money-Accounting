@@ -36,4 +36,6 @@ data class LoanCard(
     val progressPercent: Int,
     val linkText: String,
     val note: String,
+    /** فاز C (C-5): ترتیب وام در `hesabno:loans` (کنش‌های حذف/ویرایش/قرعه). */
+    val position: Int = -1,
 )

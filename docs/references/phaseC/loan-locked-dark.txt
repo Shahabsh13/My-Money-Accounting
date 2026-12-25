@@ -1,0 +1,5 @@
+<div> "" [0,0 393x873] c=rgb(248, 250, 252) bg=rgb(24, 27, 32) fs=15px/400/22.5px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=20px .
+  <div> "" [20,343.8 353x185.5] c=rgb(243, 244, 246) bg=rgb(31, 41, 55) fs=15px/400/28.5px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=20px r=16px sh=rgba(0, 0, 0, 0.3) 0px 10px 40px 0px .
+    <div> "این وام یا خرید اقساطی تراکنش ثبت‌شده دارد و قابل حذف نیست. ابتدا تراکنش‌های مرتبط را از بخش تراکنش‌ها حذف کنید." [40,363.8 313x85.5] c=rgb(243, 244, 246) bg=rgba(0, 0, 0, 0) fs=15px/400/28.5px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=0px .
+    <div> "" [40,465.3 313x44] c=rgb(243, 244, 246) bg=rgba(0, 0, 0, 0) fs=15px/400/28.5px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=0px m=16px 0px 0px gap=10px .
+      <button> "باشه" [40,465.3 313x44] c=rgb(255, 255, 255) bg=rgb(37, 99, 235) fs=16px/400/30.4px ff=Vazirmatn, IRANSans, -apple-system, Blin ffs="calt", "kern", "liga" p=0px r=12px .

@@ -14,4 +14,6 @@ data class InstallmentRow(
     val amount: Long,
     val iconKind: LoanIconKind,
     val glyph: String?,
+    /** فاز C (C-5): ترتیب قسط در `hesabno:installments` (کنش‌های پرداخت/لغو). */
+    val position: Int = -1,
 )

@@ -183,6 +183,7 @@ object LoanPageRules {
             progressPercent = percent(paidSum, total),
             linkText = if (purchase) "مشاهده و تسویه اقساط این مورد" else "مشاهده و تسویه اقساط این وام",
             note = loan.description?.takeIf { it.isNotEmpty() } ?: "بدون یادداشت",
+            position = loan.position,
         )
     }
 
@@ -235,6 +236,7 @@ object LoanPageRules {
             amount = amountOf(item),
             iconKind = kind,
             glyph = glyph,
+            position = item.position,
         )
     }
 

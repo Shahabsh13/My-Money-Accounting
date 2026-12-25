@@ -320,6 +320,14 @@ class AppContainer(context: Context) {
             attachments = transactionAttachments,
         )
     }
+    // فاز C (C-5): دکمه‌های نوشتن صفحهٔ وام‌ها (پرداخت/لغو پرداخت قسط، دریافت وجه قرعه، حذف با قفل 194)؛ فقط پایگاه پیش‌نمایش Native.
+    val editLoans: com.maymoney.app.domain.usecase.loans.EditLoansUseCase by lazy {
+        com.maymoney.app.domain.usecase.loans.EditLoansUseCase(
+            com.maymoney.app.data.repository.LoanWriteRepositoryImpl(database.loanDao(), database.installmentDao(), database.transactionDao(), transactionRunner),
+            fiscalEnd = { getTransactionDateLimit.fiscalEnd(com.maymoney.app.ui.datepicker.PersianToday.current()) },
+            clock = System::currentTimeMillis,
+        )
+    }
     val loanPageRepository: LoanPageRepository by lazy { LoanPageRepositoryImpl(database.loanDao(), database.installmentDao()) }
     val getLoanPage: GetLoanPageUseCase by lazy { GetLoanPageUseCase(loanPageRepository) }
     val budgetPageRepository: BudgetPageRepository by lazy { BudgetPageRepositoryImpl(database.budgetDao(), transactionRepository) }

@@ -78,8 +78,9 @@ import com.maymoney.app.ui.theme.Vazirmatn
 import kotlin.math.roundToInt
 
 /**
- * صفحهٔ فقط-خواندنی «وام‌ها و تسهیلات» / «خرید و اقساط» (۵j، `Sq` + 195/197/105/069) در تم تیره و روشن. هیچ نوشتنی
- * ندارد: «ثبت وام/قسط جدید»، ویرایش، حذف، «پرداخت»، لغو پرداخت و «ثبت دریافت وجه قرعه» فقط [onUnwired] را صدا می‌زنند.
+ * صفحهٔ «وام‌ها و تسهیلات» / «خرید و اقساط» (۵j، `Sq` + 195/197/105/069) در تم تیره و روشن. فاز C (C-5): «پرداخت»، لغو پرداخت،
+ * «ثبت دریافت وجه قرعه»، حذف و قفل ویرایش با [onAction] (ترتیب وام/قسط) و پنجره‌های [dialogs]؛ «ثبت وام/قسط جدید» و فرم ویرایش هنوز
+ * فقط [onUnwired] را صدا می‌زنند.
  */
 @Composable
 fun LoansScreen(
@@ -93,7 +94,12 @@ fun LoansScreen(
     onScheduleStatus: (InstallmentStatusFilter) -> Unit = {},
     onScheduleLoan: (LegacyId?) -> Unit = {},
     onUnwired: (LoanUnwiredAction) -> Unit = {},
+    /** فاز C (C-5): کنش دکمهٔ کارت/ردیف با ترتیب وام/قسط؛ null ⇒ [onUnwired]. */
+    onAction: ((LoanUnwiredAction, Int) -> Unit)? = null,
+    /** فاز C (C-5): پنجره‌های نوشتن روی صفحه؛ null ⇒ هیچ. */
+    dialogs: LoanDialogActions? = null,
 ) {
+    val act: (LoanUnwiredAction, Int) -> Unit = { a, pos -> if (onAction != null) onAction(a, pos) else onUnwired(a) }
     val density = LocalDensity.current
     val p = LoansPalette.forTheme(state.themeRaw)
     val purchase = state.tab == LoanPageTab.PURCHASES
@@ -132,16 +138,17 @@ fun LoansScreen(
                         }
                         state.cards.forEachIndexed { index, card ->
                             if (index > 0 || view.emptyTitle != null) Gap(11.25f)
-                            CardView(card, p, onOpenSchedule, onUnwired)
+                            CardView(card, p, onOpenSchedule, act)
                         }
                     } else {
                         Box(Modifier.css(35.8f)) { ScheduleBack(purchase, p, onCloseSchedule) }
                         Gap(15f)
-                        Schedule(state, schedule, p, onScheduleStatus, onScheduleLoan, onUnwired)
+                        Schedule(state, schedule, p, onScheduleStatus, onScheduleLoan, act)
                     }
                 }
               }
             }
+            if (dialogs != null) LoanOverlays(state, dialogs)
         }
     }
 }
@@ -444,8 +451,9 @@ private fun IconBox(kind: LoanIconKind, glyph: String?, size: Dp, radius: Dp, lo
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?) -> Unit, onUnwired: (LoanUnwiredAction) -> Unit) {
+private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?) -> Unit, onAction: (LoanUnwiredAction, Int) -> Unit) {
     val card = ui.card
+    val onUnwired: (LoanUnwiredAction) -> Unit = { onAction(it, card.position) }
     val purchase = card.badge.isPurchase
     FracColumn(Modifier.fillMaxWidth().box(p.CardBg, p.CardBorder, 22.5.dp).padding(16.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
@@ -607,7 +615,7 @@ private fun Schedule(
     p: LoansPalette,
     onStatus: (InstallmentStatusFilter) -> Unit,
     onLoan: (LegacyId?) -> Unit,
-    onUnwired: (LoanUnwiredAction) -> Unit,
+    onAction: (LoanUnwiredAction, Int) -> Unit,
 ) {
     schedule.bannerText?.let { banner ->
         Row(
@@ -651,7 +659,7 @@ private fun Schedule(
     }
     state.rows.forEachIndexed { index, ui ->
         if (index > 0) Gap(9.375f)
-        RowView(ui, state.currencyLabel, p, onUnwired)
+        RowView(ui, state.currencyLabel, p, onAction)
     }
 }
 
@@ -680,8 +688,9 @@ private fun LoanSelect(schedule: LoanScheduleView, p: LoansPalette, onLoan: (Leg
 }
 
 @Composable
-private fun RowView(ui: InstallmentRowUi, currency: String, p: LoansPalette, onUnwired: (LoanUnwiredAction) -> Unit) {
+private fun RowView(ui: InstallmentRowUi, currency: String, p: LoansPalette, onAction: (LoanUnwiredAction, Int) -> Unit) {
     val row = ui.row
+    val onUnwired: (LoanUnwiredAction) -> Unit = { onAction(it, row.position) }
     val bg = if (row.overdue) p.RowOverdueBg else p.RowBg
     val border = if (row.overdue) p.RowOverdueBorder else p.RowBorder
     Row(

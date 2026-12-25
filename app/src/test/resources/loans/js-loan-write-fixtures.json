@@ -1,0 +1,6759 @@
+{
+  "source": "app/src/main/assets/src/scripts/067-inline.js (Sq $t/Xt/Lt/zt/Et, wrapPaymentJsx onAddTransaction) + 194 hasLinkedTransactions",
+  "today": "1405/09/19",
+  "fiscalEnd": "1405/12/29",
+  "idStart": 1796977805000,
+  "lockMessages": {
+    "edit": "این وام یا خرید اقساطی تراکنش ثبت‌شده دارد و تا زمانی که تراکنش‌های مرتبط وجود دارند، قابل ویرایش نیست. ابتدا تراکنش‌های مرتبط را از بخش تراکنش‌ها حذف کنید.",
+    "delete": "این وام یا خرید اقساطی تراکنش ثبت‌شده دارد و قابل حذف نیست. ابتدا تراکنش‌های مرتبط را از بخش تراکنش‌ها حذف کنید."
+  },
+  "data": {
+    "loans": [
+      {
+        "id": 1,
+        "type": "bank_loan",
+        "name": "وام مسکن",
+        "amount": 100000000,
+        "totalRepaymentAmount": 120000000,
+        "installmentsCount": 3,
+        "installmentAmount": 40000000,
+        "receiveDate": "1405/01/10",
+        "status": "active",
+        "createdAt": "1405/01/10"
+      },
+      {
+        "id": 2,
+        "type": "purchase",
+        "name": "گوشی موبایل",
+        "amount": 50000000,
+        "hasDownPayment": true,
+        "downPaymentAmount": 10000000,
+        "installmentsCount": 2,
+        "installmentAmount": 20000000,
+        "receiveDate": "1405/06/05",
+        "status": "active",
+        "custom": "x"
+      },
+      {
+        "id": 3,
+        "type": "lottery",
+        "name": "صندوق فامیلی",
+        "amount": 60000000,
+        "installmentsCount": 2,
+        "installmentAmount": 30000000,
+        "receiveDate": "1405/04/01",
+        "isLotteryReceived": false,
+        "lotteryRoundNote": "دور سوم",
+        "status": "active"
+      },
+      {
+        "id": "4",
+        "type": "other_installment",
+        "name": "بیمه خودرو",
+        "amount": 12000000,
+        "installmentsCount": 2,
+        "installmentAmount": 6000000,
+        "receiveDate": "1404/12/01",
+        "status": "completed"
+      },
+      {
+        "id": 5,
+        "type": "personal",
+        "name": "وام",
+        "amount": 10000000,
+        "installmentsCount": 1,
+        "installmentAmount": 10000000,
+        "receiveDate": "1405/09/01",
+        "status": "active"
+      }
+    ],
+    "installments": [
+      {
+        "id": 101,
+        "loanId": 1,
+        "loanName": "وام مسکن",
+        "loanType": "bank_loan",
+        "installmentNumber": 1,
+        "totalInstallments": 3,
+        "amount": 40000000,
+        "dueDate": "1405/02/10",
+        "status": "paid",
+        "paidDate": "1405/02/08",
+        "paidFromAccount": "بانک ملی"
+      },
+      {
+        "id": 102,
+        "loanId": 1,
+        "loanName": "وام مسکن",
+        "loanType": "bank_loan",
+        "installmentNumber": 2,
+        "totalInstallments": 3,
+        "amount": 40000000,
+        "dueDate": "1405/03/10",
+        "status": "pending"
+      },
+      {
+        "id": 103,
+        "loanId": 1,
+        "loanName": "وام مسکن",
+        "loanType": "bank_loan",
+        "installmentNumber": 3,
+        "totalInstallments": 3,
+        "amount": 40000000,
+        "dueDate": "1405/04/10",
+        "status": "pending",
+        "notes": "یادداشت قسط"
+      },
+      {
+        "id": 201,
+        "loanId": 2,
+        "loanName": "گوشی موبایل",
+        "loanType": "purchase",
+        "installmentNumber": 1,
+        "totalInstallments": 2,
+        "amount": 20000000,
+        "dueDate": "1405/07/05",
+        "status": "paid",
+        "paidDate": "1405/07/05",
+        "paidFromAccount": "صندوق",
+        "transactionId": 9002
+      },
+      {
+        "id": 202,
+        "loanId": 2,
+        "loanName": "گوشی موبایل",
+        "loanType": "purchase",
+        "installmentNumber": 2,
+        "totalInstallments": 2,
+        "amount": 20000000,
+        "dueDate": "1405/08/05",
+        "status": "pending"
+      },
+      {
+        "id": 301,
+        "loanId": 3,
+        "loanName": "صندوق فامیلی",
+        "loanType": "lottery",
+        "installmentNumber": 1,
+        "totalInstallments": 2,
+        "amount": 30000000,
+        "dueDate": "1405/05/01",
+        "status": "pending"
+      },
+      {
+        "id": 302,
+        "loanId": 3,
+        "loanName": "صندوق فامیلی",
+        "loanType": "lottery",
+        "installmentNumber": 2,
+        "totalInstallments": 2,
+        "amount": 30000000,
+        "dueDate": "1405/06/01",
+        "status": "pending"
+      },
+      {
+        "id": 401,
+        "loanId": "4",
+        "loanName": "بیمه خودرو",
+        "loanType": "other_installment",
+        "installmentNumber": 1,
+        "totalInstallments": 2,
+        "amount": 6000000,
+        "dueDate": "1405/01/01",
+        "status": "paid",
+        "paidDate": "1405/01/01",
+        "paidFromAccount": "صندوق"
+      },
+      {
+        "id": 402,
+        "loanId": "4",
+        "loanName": "بیمه خودرو",
+        "loanType": "other_installment",
+        "installmentNumber": 2,
+        "totalInstallments": 2,
+        "amount": 6000000,
+        "dueDate": "1405/02/01",
+        "status": "paid",
+        "paidDate": "1405/02/01",
+        "paidFromAccount": "صندوق"
+      },
+      {
+        "id": 501,
+        "loanId": 5,
+        "loanName": "وام",
+        "loanType": "personal",
+        "installmentNumber": 1,
+        "totalInstallments": 1,
+        "amount": 10000000,
+        "dueDate": "1405/10/01",
+        "status": "pending"
+      }
+    ],
+    "transactions": [
+      {
+        "id": 1796000000001,
+        "documentNumber": 12,
+        "amount": 5000,
+        "type": "expense",
+        "account": "صندوق",
+        "category": "خوراک",
+        "date": "1405/09/01",
+        "title": "نان"
+      },
+      {
+        "id": 1796000000002,
+        "documentNumber": 1796000000002,
+        "amount": 7000,
+        "type": "income",
+        "account": "صندوق",
+        "category": "حقوق",
+        "date": "1405/09/02"
+      },
+      {
+        "id": 1796000000003,
+        "documentNumber": "15",
+        "amount": 40000000,
+        "type": "expense",
+        "account": "بانک ملی",
+        "category": "پرداخت قسط وام",
+        "date": "1405/02/08",
+        "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+        "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+        "isLoanTransaction": true,
+        "loanId": 1,
+        "installmentId": 101
+      },
+      {
+        "id": 9002,
+        "documentNumber": 3,
+        "amount": 20000000,
+        "type": "expense",
+        "account": "صندوق",
+        "category": "قسط خرید کالا و خدمات",
+        "date": "1405/07/05",
+        "isLoanTransaction": true,
+        "loanId": 2,
+        "installmentId": "201"
+      },
+      {
+        "id": 9003,
+        "documentNumber": 4,
+        "amount": 20000000,
+        "type": "income",
+        "account": "صندوق",
+        "category": "x",
+        "date": "1405/07/05",
+        "loanId": 2,
+        "installmentId": 201
+      },
+      {
+        "id": 9004,
+        "documentNumber": "abc",
+        "amount": 1,
+        "type": "expense",
+        "account": "صندوق",
+        "category": "خوراک",
+        "date": "1405/07/06"
+      }
+    ]
+  },
+  "pays": [
+    {
+      "name": "bank-loan-first-pending",
+      "kind": "pay",
+      "input": null,
+      "installmentId": 102,
+      "date": "1405/09/10",
+      "account": "بانک ملی",
+      "draft": null,
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "paid",
+          "paidDate": "1405/09/10",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/09/10",
+          "description": "پرداخت قسط ۲ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 102,
+          "documentNumber": 16,
+          "title": "پرداخت قسط ۲ از ۳ وام مسکن",
+          "id": 1796977805000
+        },
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [
+        "سند شماره #۱۶ با موفقیت ثبت شد ✓"
+      ],
+      "closed": [
+        [
+          "pay",
+          null
+        ]
+      ]
+    },
+    {
+      "name": "bank-loan-last-completes",
+      "kind": "pay",
+      "input": {
+        "loans": [
+          {
+            "id": 1,
+            "type": "bank_loan",
+            "name": "وام مسکن",
+            "amount": 100000000,
+            "totalRepaymentAmount": 120000000,
+            "installmentsCount": 3,
+            "installmentAmount": 40000000,
+            "receiveDate": "1405/01/10",
+            "status": "active",
+            "createdAt": "1405/01/10"
+          },
+          {
+            "id": 2,
+            "type": "purchase",
+            "name": "گوشی موبایل",
+            "amount": 50000000,
+            "hasDownPayment": true,
+            "downPaymentAmount": 10000000,
+            "installmentsCount": 2,
+            "installmentAmount": 20000000,
+            "receiveDate": "1405/06/05",
+            "status": "active",
+            "custom": "x"
+          },
+          {
+            "id": 3,
+            "type": "lottery",
+            "name": "صندوق فامیلی",
+            "amount": 60000000,
+            "installmentsCount": 2,
+            "installmentAmount": 30000000,
+            "receiveDate": "1405/04/01",
+            "isLotteryReceived": false,
+            "lotteryRoundNote": "دور سوم",
+            "status": "active"
+          },
+          {
+            "id": "4",
+            "type": "other_installment",
+            "name": "بیمه خودرو",
+            "amount": 12000000,
+            "installmentsCount": 2,
+            "installmentAmount": 6000000,
+            "receiveDate": "1404/12/01",
+            "status": "completed"
+          },
+          {
+            "id": 5,
+            "type": "personal",
+            "name": "وام",
+            "amount": 10000000,
+            "installmentsCount": 1,
+            "installmentAmount": 10000000,
+            "receiveDate": "1405/09/01",
+            "status": "active"
+          }
+        ],
+        "installments": [
+          {
+            "id": 101,
+            "loanId": 1,
+            "loanName": "وام مسکن",
+            "loanType": "bank_loan",
+            "installmentNumber": 1,
+            "totalInstallments": 3,
+            "amount": 40000000,
+            "dueDate": "1405/02/10",
+            "status": "paid",
+            "paidDate": "1405/02/08",
+            "paidFromAccount": "بانک ملی"
+          },
+          {
+            "id": 102,
+            "loanId": 1,
+            "loanName": "وام مسکن",
+            "loanType": "bank_loan",
+            "installmentNumber": 2,
+            "totalInstallments": 3,
+            "amount": 40000000,
+            "dueDate": "1405/03/10",
+            "status": "paid",
+            "paidDate": "1405/03/09",
+            "paidFromAccount": "بانک ملی"
+          },
+          {
+            "id": 103,
+            "loanId": 1,
+            "loanName": "وام مسکن",
+            "loanType": "bank_loan",
+            "installmentNumber": 3,
+            "totalInstallments": 3,
+            "amount": 40000000,
+            "dueDate": "1405/04/10",
+            "status": "pending",
+            "notes": "یادداشت قسط"
+          },
+          {
+            "id": 201,
+            "loanId": 2,
+            "loanName": "گوشی موبایل",
+            "loanType": "purchase",
+            "installmentNumber": 1,
+            "totalInstallments": 2,
+            "amount": 20000000,
+            "dueDate": "1405/07/05",
+            "status": "paid",
+            "paidDate": "1405/07/05",
+            "paidFromAccount": "صندوق",
+            "transactionId": 9002
+          },
+          {
+            "id": 202,
+            "loanId": 2,
+            "loanName": "گوشی موبایل",
+            "loanType": "purchase",
+            "installmentNumber": 2,
+            "totalInstallments": 2,
+            "amount": 20000000,
+            "dueDate": "1405/08/05",
+            "status": "pending"
+          },
+          {
+            "id": 301,
+            "loanId": 3,
+            "loanName": "صندوق فامیلی",
+            "loanType": "lottery",
+            "installmentNumber": 1,
+            "totalInstallments": 2,
+            "amount": 30000000,
+            "dueDate": "1405/05/01",
+            "status": "pending"
+          },
+          {
+            "id": 302,
+            "loanId": 3,
+            "loanName": "صندوق فامیلی",
+            "loanType": "lottery",
+            "installmentNumber": 2,
+            "totalInstallments": 2,
+            "amount": 30000000,
+            "dueDate": "1405/06/01",
+            "status": "pending"
+          },
+          {
+            "id": 401,
+            "loanId": "4",
+            "loanName": "بیمه خودرو",
+            "loanType": "other_installment",
+            "installmentNumber": 1,
+            "totalInstallments": 2,
+            "amount": 6000000,
+            "dueDate": "1405/01/01",
+            "status": "paid",
+            "paidDate": "1405/01/01",
+            "paidFromAccount": "صندوق"
+          },
+          {
+            "id": 402,
+            "loanId": "4",
+            "loanName": "بیمه خودرو",
+            "loanType": "other_installment",
+            "installmentNumber": 2,
+            "totalInstallments": 2,
+            "amount": 6000000,
+            "dueDate": "1405/02/01",
+            "status": "paid",
+            "paidDate": "1405/02/01",
+            "paidFromAccount": "صندوق"
+          },
+          {
+            "id": 501,
+            "loanId": 5,
+            "loanName": "وام",
+            "loanType": "personal",
+            "installmentNumber": 1,
+            "totalInstallments": 1,
+            "amount": 10000000,
+            "dueDate": "1405/10/01",
+            "status": "pending"
+          }
+        ],
+        "transactions": [
+          {
+            "id": 1796000000001,
+            "documentNumber": 12,
+            "amount": 5000,
+            "type": "expense",
+            "account": "صندوق",
+            "category": "خوراک",
+            "date": "1405/09/01",
+            "title": "نان"
+          },
+          {
+            "id": 1796000000002,
+            "documentNumber": 1796000000002,
+            "amount": 7000,
+            "type": "income",
+            "account": "صندوق",
+            "category": "حقوق",
+            "date": "1405/09/02"
+          },
+          {
+            "id": 1796000000003,
+            "documentNumber": "15",
+            "amount": 40000000,
+            "type": "expense",
+            "account": "بانک ملی",
+            "category": "پرداخت قسط وام",
+            "date": "1405/02/08",
+            "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+            "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+            "isLoanTransaction": true,
+            "loanId": 1,
+            "installmentId": 101
+          },
+          {
+            "id": 9002,
+            "documentNumber": 3,
+            "amount": 20000000,
+            "type": "expense",
+            "account": "صندوق",
+            "category": "قسط خرید کالا و خدمات",
+            "date": "1405/07/05",
+            "isLoanTransaction": true,
+            "loanId": 2,
+            "installmentId": "201"
+          },
+          {
+            "id": 9003,
+            "documentNumber": 4,
+            "amount": 20000000,
+            "type": "income",
+            "account": "صندوق",
+            "category": "x",
+            "date": "1405/07/05",
+            "loanId": 2,
+            "installmentId": 201
+          },
+          {
+            "id": 9004,
+            "documentNumber": "abc",
+            "amount": 1,
+            "type": "expense",
+            "account": "صندوق",
+            "category": "خوراک",
+            "date": "1405/07/06"
+          }
+        ]
+      },
+      "installmentId": 103,
+      "date": "1405/09/19",
+      "account": "صندوق",
+      "draft": null,
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "completed",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "paid",
+          "paidDate": "1405/03/09",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "paid",
+          "notes": "یادداشت قسط",
+          "paidDate": "1405/09/19",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "amount": 40000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "پرداخت قسط وام",
+          "date": "1405/09/19",
+          "description": "پرداخت قسط ۳ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 103,
+          "documentNumber": 16,
+          "title": "پرداخت قسط ۳ از ۳ وام مسکن",
+          "id": 1796977805000
+        },
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [
+        "سند شماره #۱۶ با موفقیت ثبت شد ✓"
+      ],
+      "closed": [
+        [
+          "pay",
+          null
+        ]
+      ]
+    },
+    {
+      "name": "purchase-category-and-draft",
+      "kind": "pay",
+      "input": null,
+      "installmentId": 202,
+      "date": "1405/08/05",
+      "account": "صندوق",
+      "draft": {
+        "description": "  پرداخت با کارت  ",
+        "attachment": "attref:abc",
+        "attachmentName": "fish.jpg"
+      },
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "completed",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "paid",
+          "paidDate": "1405/08/05",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/08/05",
+          "description": "پرداخت قسط ۲ از ۲ گوشی موبایل",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": 202,
+          "documentNumber": 16,
+          "title": "پرداخت قسط ۲ از ۲ گوشی موبایل",
+          "notes": "پرداخت با کارت",
+          "hasManualDescription": true,
+          "attachment": "attref:abc",
+          "id": 1796977805000
+        },
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [
+        "سند شماره #۱۶ با موفقیت ثبت شد ✓"
+      ],
+      "closed": [
+        [
+          "pay",
+          null
+        ]
+      ]
+    },
+    {
+      "name": "lottery-category",
+      "kind": "pay",
+      "input": null,
+      "installmentId": 301,
+      "date": "1405/05/01",
+      "account": "بانک ملی",
+      "draft": null,
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "paid",
+          "paidDate": "1405/05/01",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "amount": 30000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "سهم قرعه‌کشی خانگی",
+          "date": "1405/05/01",
+          "description": "پرداخت قسط ۱ از ۲ صندوق فامیلی",
+          "isLoanTransaction": true,
+          "loanId": 3,
+          "installmentId": 301,
+          "documentNumber": 16,
+          "title": "پرداخت قسط ۱ از ۲ صندوق فامیلی",
+          "id": 1796977805000
+        },
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [
+        "سند شماره #۱۶ با موفقیت ثبت شد ✓"
+      ],
+      "closed": [
+        [
+          "pay",
+          null
+        ]
+      ]
+    },
+    {
+      "name": "no-account-no-document",
+      "kind": "pay",
+      "input": null,
+      "installmentId": 302,
+      "date": "1405/06/01",
+      "account": "",
+      "draft": null,
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "paid",
+          "paidDate": "1405/06/01",
+          "paidFromAccount": ""
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [],
+      "closed": [
+        [
+          "pay",
+          null
+        ]
+      ]
+    },
+    {
+      "name": "personal-only-installment-completes",
+      "kind": "pay",
+      "input": null,
+      "installmentId": 501,
+      "date": "1405/09/18",
+      "account": "بانک ملت",
+      "draft": null,
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "completed"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "paid",
+          "paidDate": "1405/09/18",
+          "paidFromAccount": "بانک ملت"
+        }
+      ],
+      "transactions": [
+        {
+          "amount": 10000000,
+          "type": "expense",
+          "account": "بانک ملت",
+          "category": "پرداخت قسط وام",
+          "date": "1405/09/18",
+          "description": "پرداخت قسط ۱ از ۱ وام",
+          "isLoanTransaction": true,
+          "loanId": 5,
+          "installmentId": 501,
+          "documentNumber": 16,
+          "title": "پرداخت قسط ۱ از ۱ وام",
+          "id": 1796977805000
+        },
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [
+        "سند شماره #۱۶ با موفقیت ثبت شد ✓"
+      ],
+      "closed": [
+        [
+          "pay",
+          null
+        ]
+      ]
+    },
+    {
+      "name": "guard-linked-expense",
+      "kind": "pay",
+      "input": {
+        "loans": [
+          {
+            "id": 1,
+            "type": "bank_loan",
+            "name": "وام مسکن",
+            "amount": 100000000,
+            "totalRepaymentAmount": 120000000,
+            "installmentsCount": 3,
+            "installmentAmount": 40000000,
+            "receiveDate": "1405/01/10",
+            "status": "active",
+            "createdAt": "1405/01/10"
+          },
+          {
+            "id": 2,
+            "type": "purchase",
+            "name": "گوشی موبایل",
+            "amount": 50000000,
+            "hasDownPayment": true,
+            "downPaymentAmount": 10000000,
+            "installmentsCount": 2,
+            "installmentAmount": 20000000,
+            "receiveDate": "1405/06/05",
+            "status": "active",
+            "custom": "x"
+          },
+          {
+            "id": 3,
+            "type": "lottery",
+            "name": "صندوق فامیلی",
+            "amount": 60000000,
+            "installmentsCount": 2,
+            "installmentAmount": 30000000,
+            "receiveDate": "1405/04/01",
+            "isLotteryReceived": false,
+            "lotteryRoundNote": "دور سوم",
+            "status": "active"
+          },
+          {
+            "id": "4",
+            "type": "other_installment",
+            "name": "بیمه خودرو",
+            "amount": 12000000,
+            "installmentsCount": 2,
+            "installmentAmount": 6000000,
+            "receiveDate": "1404/12/01",
+            "status": "completed"
+          },
+          {
+            "id": 5,
+            "type": "personal",
+            "name": "وام",
+            "amount": 10000000,
+            "installmentsCount": 1,
+            "installmentAmount": 10000000,
+            "receiveDate": "1405/09/01",
+            "status": "active"
+          }
+        ],
+        "installments": [
+          {
+            "id": 101,
+            "loanId": 1,
+            "loanName": "وام مسکن",
+            "loanType": "bank_loan",
+            "installmentNumber": 1,
+            "totalInstallments": 3,
+            "amount": 40000000,
+            "dueDate": "1405/02/10",
+            "status": "paid",
+            "paidDate": "1405/02/08",
+            "paidFromAccount": "بانک ملی"
+          },
+          {
+            "id": 102,
+            "loanId": 1,
+            "loanName": "وام مسکن",
+            "loanType": "bank_loan",
+            "installmentNumber": 2,
+            "totalInstallments": 3,
+            "amount": 40000000,
+            "dueDate": "1405/03/10",
+            "status": "pending"
+          },
+          {
+            "id": 103,
+            "loanId": 1,
+            "loanName": "وام مسکن",
+            "loanType": "bank_loan",
+            "installmentNumber": 3,
+            "totalInstallments": 3,
+            "amount": 40000000,
+            "dueDate": "1405/04/10",
+            "status": "pending",
+            "notes": "یادداشت قسط"
+          },
+          {
+            "id": 201,
+            "loanId": 2,
+            "loanName": "گوشی موبایل",
+            "loanType": "purchase",
+            "installmentNumber": 1,
+            "totalInstallments": 2,
+            "amount": 20000000,
+            "dueDate": "1405/07/05",
+            "status": "paid",
+            "paidDate": "1405/07/05",
+            "paidFromAccount": "صندوق",
+            "transactionId": 9002
+          },
+          {
+            "id": 202,
+            "loanId": 2,
+            "loanName": "گوشی موبایل",
+            "loanType": "purchase",
+            "installmentNumber": 2,
+            "totalInstallments": 2,
+            "amount": 20000000,
+            "dueDate": "1405/08/05",
+            "status": "pending"
+          },
+          {
+            "id": 301,
+            "loanId": 3,
+            "loanName": "صندوق فامیلی",
+            "loanType": "lottery",
+            "installmentNumber": 1,
+            "totalInstallments": 2,
+            "amount": 30000000,
+            "dueDate": "1405/05/01",
+            "status": "pending"
+          },
+          {
+            "id": 302,
+            "loanId": 3,
+            "loanName": "صندوق فامیلی",
+            "loanType": "lottery",
+            "installmentNumber": 2,
+            "totalInstallments": 2,
+            "amount": 30000000,
+            "dueDate": "1405/06/01",
+            "status": "pending"
+          },
+          {
+            "id": 401,
+            "loanId": "4",
+            "loanName": "بیمه خودرو",
+            "loanType": "other_installment",
+            "installmentNumber": 1,
+            "totalInstallments": 2,
+            "amount": 6000000,
+            "dueDate": "1405/01/01",
+            "status": "paid",
+            "paidDate": "1405/01/01",
+            "paidFromAccount": "صندوق"
+          },
+          {
+            "id": 402,
+            "loanId": "4",
+            "loanName": "بیمه خودرو",
+            "loanType": "other_installment",
+            "installmentNumber": 2,
+            "totalInstallments": 2,
+            "amount": 6000000,
+            "dueDate": "1405/02/01",
+            "status": "paid",
+            "paidDate": "1405/02/01",
+            "paidFromAccount": "صندوق"
+          },
+          {
+            "id": 501,
+            "loanId": 5,
+            "loanName": "وام",
+            "loanType": "personal",
+            "installmentNumber": 1,
+            "totalInstallments": 1,
+            "amount": 10000000,
+            "dueDate": "1405/10/01",
+            "status": "pending"
+          }
+        ],
+        "transactions": [
+          {
+            "id": 1796000000001,
+            "documentNumber": 12,
+            "amount": 5000,
+            "type": "expense",
+            "account": "صندوق",
+            "category": "خوراک",
+            "date": "1405/09/01",
+            "title": "نان"
+          },
+          {
+            "id": 1796000000002,
+            "documentNumber": 1796000000002,
+            "amount": 7000,
+            "type": "income",
+            "account": "صندوق",
+            "category": "حقوق",
+            "date": "1405/09/02"
+          },
+          {
+            "id": 1796000000003,
+            "documentNumber": "15",
+            "amount": 40000000,
+            "type": "expense",
+            "account": "بانک ملی",
+            "category": "پرداخت قسط وام",
+            "date": "1405/02/08",
+            "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+            "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+            "isLoanTransaction": true,
+            "loanId": 1,
+            "installmentId": 101
+          },
+          {
+            "id": 9002,
+            "documentNumber": 3,
+            "amount": 20000000,
+            "type": "expense",
+            "account": "صندوق",
+            "category": "قسط خرید کالا و خدمات",
+            "date": "1405/07/05",
+            "isLoanTransaction": true,
+            "loanId": 2,
+            "installmentId": "201"
+          },
+          {
+            "id": 9003,
+            "documentNumber": 4,
+            "amount": 20000000,
+            "type": "income",
+            "account": "صندوق",
+            "category": "x",
+            "date": "1405/07/05",
+            "loanId": 2,
+            "installmentId": 201
+          },
+          {
+            "id": 9004,
+            "documentNumber": "abc",
+            "amount": 1,
+            "type": "expense",
+            "account": "صندوق",
+            "category": "خوراک",
+            "date": "1405/07/06"
+          },
+          {
+            "id": 9100,
+            "type": "expense",
+            "amount": 1,
+            "loanId": "1",
+            "installmentId": "102",
+            "date": "1405/09/01"
+          }
+        ]
+      },
+      "installmentId": 102,
+      "date": "1405/09/10",
+      "account": "بانک ملی",
+      "draft": null,
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        },
+        {
+          "id": 9100,
+          "type": "expense",
+          "amount": 1,
+          "loanId": "1",
+          "installmentId": "102",
+          "date": "1405/09/01"
+        }
+      ],
+      "toasts": [],
+      "closed": []
+    },
+    {
+      "name": "guard-paid-same-id-text",
+      "kind": "pay",
+      "input": {
+        "loans": [
+          {
+            "id": 1,
+            "type": "bank_loan",
+            "name": "وام مسکن",
+            "amount": 100000000,
+            "totalRepaymentAmount": 120000000,
+            "installmentsCount": 3,
+            "installmentAmount": 40000000,
+            "receiveDate": "1405/01/10",
+            "status": "active",
+            "createdAt": "1405/01/10"
+          },
+          {
+            "id": 2,
+            "type": "purchase",
+            "name": "گوشی موبایل",
+            "amount": 50000000,
+            "hasDownPayment": true,
+            "downPaymentAmount": 10000000,
+            "installmentsCount": 2,
+            "installmentAmount": 20000000,
+            "receiveDate": "1405/06/05",
+            "status": "active",
+            "custom": "x"
+          },
+          {
+            "id": 3,
+            "type": "lottery",
+            "name": "صندوق فامیلی",
+            "amount": 60000000,
+            "installmentsCount": 2,
+            "installmentAmount": 30000000,
+            "receiveDate": "1405/04/01",
+            "isLotteryReceived": false,
+            "lotteryRoundNote": "دور سوم",
+            "status": "active"
+          },
+          {
+            "id": "4",
+            "type": "other_installment",
+            "name": "بیمه خودرو",
+            "amount": 12000000,
+            "installmentsCount": 2,
+            "installmentAmount": 6000000,
+            "receiveDate": "1404/12/01",
+            "status": "completed"
+          },
+          {
+            "id": 5,
+            "type": "personal",
+            "name": "وام",
+            "amount": 10000000,
+            "installmentsCount": 1,
+            "installmentAmount": 10000000,
+            "receiveDate": "1405/09/01",
+            "status": "active"
+          }
+        ],
+        "installments": [
+          {
+            "id": 101,
+            "loanId": 1,
+            "loanName": "وام مسکن",
+            "loanType": "bank_loan",
+            "installmentNumber": 1,
+            "totalInstallments": 3,
+            "amount": 40000000,
+            "dueDate": "1405/02/10",
+            "status": "paid",
+            "paidDate": "1405/02/08",
+            "paidFromAccount": "بانک ملی"
+          },
+          {
+            "id": 102,
+            "loanId": 1,
+            "loanName": "وام مسکن",
+            "loanType": "bank_loan",
+            "installmentNumber": 2,
+            "totalInstallments": 3,
+            "amount": 40000000,
+            "dueDate": "1405/03/10",
+            "status": "pending"
+          },
+          {
+            "id": 103,
+            "loanId": 1,
+            "loanName": "وام مسکن",
+            "loanType": "bank_loan",
+            "installmentNumber": 3,
+            "totalInstallments": 3,
+            "amount": 40000000,
+            "dueDate": "1405/04/10",
+            "status": "pending",
+            "notes": "یادداشت قسط"
+          },
+          {
+            "id": 201,
+            "loanId": 2,
+            "loanName": "گوشی موبایل",
+            "loanType": "purchase",
+            "installmentNumber": 1,
+            "totalInstallments": 2,
+            "amount": 20000000,
+            "dueDate": "1405/07/05",
+            "status": "paid",
+            "paidDate": "1405/07/05",
+            "paidFromAccount": "صندوق",
+            "transactionId": 9002
+          },
+          {
+            "id": 202,
+            "loanId": 2,
+            "loanName": "گوشی موبایل",
+            "loanType": "purchase",
+            "installmentNumber": 2,
+            "totalInstallments": 2,
+            "amount": 20000000,
+            "dueDate": "1405/08/05",
+            "status": "pending"
+          },
+          {
+            "id": 301,
+            "loanId": 3,
+            "loanName": "صندوق فامیلی",
+            "loanType": "lottery",
+            "installmentNumber": 1,
+            "totalInstallments": 2,
+            "amount": 30000000,
+            "dueDate": "1405/05/01",
+            "status": "pending"
+          },
+          {
+            "id": 302,
+            "loanId": 3,
+            "loanName": "صندوق فامیلی",
+            "loanType": "lottery",
+            "installmentNumber": 2,
+            "totalInstallments": 2,
+            "amount": 30000000,
+            "dueDate": "1405/06/01",
+            "status": "pending"
+          },
+          {
+            "id": 401,
+            "loanId": "4",
+            "loanName": "بیمه خودرو",
+            "loanType": "other_installment",
+            "installmentNumber": 1,
+            "totalInstallments": 2,
+            "amount": 6000000,
+            "dueDate": "1405/01/01",
+            "status": "paid",
+            "paidDate": "1405/01/01",
+            "paidFromAccount": "صندوق"
+          },
+          {
+            "id": 402,
+            "loanId": "4",
+            "loanName": "بیمه خودرو",
+            "loanType": "other_installment",
+            "installmentNumber": 2,
+            "totalInstallments": 2,
+            "amount": 6000000,
+            "dueDate": "1405/02/01",
+            "status": "paid",
+            "paidDate": "1405/02/01",
+            "paidFromAccount": "صندوق"
+          },
+          {
+            "id": 501,
+            "loanId": 5,
+            "loanName": "وام",
+            "loanType": "personal",
+            "installmentNumber": 1,
+            "totalInstallments": 1,
+            "amount": 10000000,
+            "dueDate": "1405/10/01",
+            "status": "pending"
+          },
+          {
+            "id": "102",
+            "loanId": 9,
+            "loanName": "x",
+            "loanType": "bank_loan",
+            "installmentNumber": 1,
+            "totalInstallments": 1,
+            "amount": 1,
+            "dueDate": "1405/01/01",
+            "status": "paid"
+          }
+        ],
+        "transactions": [
+          {
+            "id": 1796000000001,
+            "documentNumber": 12,
+            "amount": 5000,
+            "type": "expense",
+            "account": "صندوق",
+            "category": "خوراک",
+            "date": "1405/09/01",
+            "title": "نان"
+          },
+          {
+            "id": 1796000000002,
+            "documentNumber": 1796000000002,
+            "amount": 7000,
+            "type": "income",
+            "account": "صندوق",
+            "category": "حقوق",
+            "date": "1405/09/02"
+          },
+          {
+            "id": 1796000000003,
+            "documentNumber": "15",
+            "amount": 40000000,
+            "type": "expense",
+            "account": "بانک ملی",
+            "category": "پرداخت قسط وام",
+            "date": "1405/02/08",
+            "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+            "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+            "isLoanTransaction": true,
+            "loanId": 1,
+            "installmentId": 101
+          },
+          {
+            "id": 9002,
+            "documentNumber": 3,
+            "amount": 20000000,
+            "type": "expense",
+            "account": "صندوق",
+            "category": "قسط خرید کالا و خدمات",
+            "date": "1405/07/05",
+            "isLoanTransaction": true,
+            "loanId": 2,
+            "installmentId": "201"
+          },
+          {
+            "id": 9003,
+            "documentNumber": 4,
+            "amount": 20000000,
+            "type": "income",
+            "account": "صندوق",
+            "category": "x",
+            "date": "1405/07/05",
+            "loanId": 2,
+            "installmentId": 201
+          },
+          {
+            "id": 9004,
+            "documentNumber": "abc",
+            "amount": 1,
+            "type": "expense",
+            "account": "صندوق",
+            "category": "خوراک",
+            "date": "1405/07/06"
+          }
+        ]
+      },
+      "installmentId": 102,
+      "date": "1405/09/10",
+      "account": "بانک ملی",
+      "draft": null,
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        },
+        {
+          "id": "102",
+          "loanId": 9,
+          "loanName": "x",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 1,
+          "dueDate": "1405/01/01",
+          "status": "paid"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [],
+      "closed": []
+    },
+    {
+      "name": "fiscal-refused-document",
+      "kind": "pay",
+      "input": null,
+      "installmentId": 102,
+      "date": "1406/01/05",
+      "account": "بانک ملی",
+      "draft": null,
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "paid",
+          "paidDate": "1406/01/05",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [
+        "تاریخ سند نمی‌تواند بعد از پایان دوره مالی فعال (۱۴۰۵/۱۲/۲۹) باشد."
+      ],
+      "closed": [
+        [
+          "pay",
+          null
+        ]
+      ]
+    },
+    {
+      "name": "whitespace-draft-ignored",
+      "kind": "pay",
+      "input": null,
+      "installmentId": 102,
+      "date": "1405/09/10",
+      "account": "بانک ملی",
+      "draft": {
+        "description": "   ",
+        "attachment": "",
+        "attachmentName": ""
+      },
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "paid",
+          "paidDate": "1405/09/10",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/09/10",
+          "description": "پرداخت قسط ۲ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 102,
+          "documentNumber": 16,
+          "title": "پرداخت قسط ۲ از ۳ وام مسکن",
+          "id": 1796977805000
+        },
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [
+        "سند شماره #۱۶ با موفقیت ثبت شد ✓"
+      ],
+      "closed": [
+        [
+          "pay",
+          null
+        ]
+      ]
+    }
+  ],
+  "cancels": [
+    {
+      "name": "bank-loan-paid-with-document",
+      "kind": "cancel",
+      "installmentId": 101,
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "pending"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [],
+      "closed": [
+        [
+          "cancel",
+          null
+        ]
+      ]
+    },
+    {
+      "name": "purchase-string-ids-and-income-kept",
+      "kind": "cancel",
+      "installmentId": 201,
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "pending"
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [],
+      "closed": [
+        [
+          "cancel",
+          null
+        ]
+      ]
+    },
+    {
+      "name": "completed-loan-back-to-active",
+      "kind": "cancel",
+      "installmentId": 402,
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "active"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "pending"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [],
+      "closed": [
+        [
+          "cancel",
+          null
+        ]
+      ]
+    }
+  ],
+  "lotteries": [
+    {
+      "name": "received-with-account",
+      "kind": "lottery",
+      "loanId": 3,
+      "date": "1405/09/15",
+      "account": "بانک ملی",
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": true,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active",
+          "lotteryReceivedDate": "1405/09/15",
+          "lotteryReceivedAccount": "بانک ملی"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "amount": 60000000,
+          "type": "income",
+          "account": "بانک ملی",
+          "category": "دریافت سهم قرعه‌کشی خانگی",
+          "date": "1405/09/15",
+          "description": "دریافت کل وجه قرعه‌کشی صندوق فامیلی",
+          "isLoanTransaction": true,
+          "loanId": 3,
+          "documentNumber": 16,
+          "title": "دریافت کل وجه قرعه‌کشی صندوق فامیلی",
+          "id": 1796977805000
+        },
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [
+        "سند شماره #۱۶ با موفقیت ثبت شد ✓"
+      ],
+      "closed": [
+        [
+          "lottery",
+          null
+        ]
+      ]
+    },
+    {
+      "name": "received-without-account",
+      "kind": "lottery",
+      "loanId": 3,
+      "date": "1405/09/15",
+      "account": "",
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": true,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active",
+          "lotteryReceivedDate": "1405/09/15",
+          "lotteryReceivedAccount": ""
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [],
+      "closed": [
+        [
+          "lottery",
+          null
+        ]
+      ]
+    },
+    {
+      "name": "fiscal-refused-document",
+      "kind": "lottery",
+      "loanId": 3,
+      "date": "1406/02/01",
+      "account": "بانک ملی",
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": true,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active",
+          "lotteryReceivedDate": "1406/02/01",
+          "lotteryReceivedAccount": "بانک ملی"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [
+        "تاریخ سند نمی‌تواند بعد از پایان دوره مالی فعال (۱۴۰۵/۱۲/۲۹) باشد."
+      ],
+      "closed": [
+        [
+          "lottery",
+          null
+        ]
+      ]
+    }
+  ],
+  "deletes": [
+    {
+      "name": "personal-loan",
+      "kind": "delete",
+      "loanId": 5,
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": "4",
+          "type": "other_installment",
+          "name": "بیمه خودرو",
+          "amount": 12000000,
+          "installmentsCount": 2,
+          "installmentAmount": 6000000,
+          "receiveDate": "1404/12/01",
+          "status": "completed"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [],
+      "closed": [
+        [
+          "delete",
+          null
+        ]
+      ]
+    },
+    {
+      "name": "string-id-purchase",
+      "kind": "delete",
+      "loanId": "4",
+      "loans": [
+        {
+          "id": 1,
+          "type": "bank_loan",
+          "name": "وام مسکن",
+          "amount": 100000000,
+          "totalRepaymentAmount": 120000000,
+          "installmentsCount": 3,
+          "installmentAmount": 40000000,
+          "receiveDate": "1405/01/10",
+          "status": "active",
+          "createdAt": "1405/01/10"
+        },
+        {
+          "id": 2,
+          "type": "purchase",
+          "name": "گوشی موبایل",
+          "amount": 50000000,
+          "hasDownPayment": true,
+          "downPaymentAmount": 10000000,
+          "installmentsCount": 2,
+          "installmentAmount": 20000000,
+          "receiveDate": "1405/06/05",
+          "status": "active",
+          "custom": "x"
+        },
+        {
+          "id": 3,
+          "type": "lottery",
+          "name": "صندوق فامیلی",
+          "amount": 60000000,
+          "installmentsCount": 2,
+          "installmentAmount": 30000000,
+          "receiveDate": "1405/04/01",
+          "isLotteryReceived": false,
+          "lotteryRoundNote": "دور سوم",
+          "status": "active"
+        },
+        {
+          "id": 5,
+          "type": "personal",
+          "name": "وام",
+          "amount": 10000000,
+          "installmentsCount": 1,
+          "installmentAmount": 10000000,
+          "receiveDate": "1405/09/01",
+          "status": "active"
+        }
+      ],
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "toasts": [],
+      "closed": [
+        [
+          "delete",
+          null
+        ]
+      ]
+    }
+  ],
+  "locks": [
+    {
+      "name": "by-loan-id",
+      "loanId": 1,
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "locked": true
+    },
+    {
+      "name": "by-installment-id",
+      "loanId": 1,
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 7,
+          "type": "expense",
+          "amount": 1,
+          "installmentId": "102"
+        }
+      ],
+      "locked": true
+    },
+    {
+      "name": "by-transaction-id",
+      "loanId": 2,
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 9002,
+          "type": "expense",
+          "amount": 1
+        }
+      ],
+      "locked": true
+    },
+    {
+      "name": "string-loan-id",
+      "loanId": "4",
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1,
+          "loanId": 4,
+          "type": "expense",
+          "amount": 1
+        }
+      ],
+      "locked": true
+    },
+    {
+      "name": "none",
+      "loanId": 5,
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1796000000001,
+          "documentNumber": 12,
+          "amount": 5000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/09/01",
+          "title": "نان"
+        },
+        {
+          "id": 1796000000002,
+          "documentNumber": 1796000000002,
+          "amount": 7000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "حقوق",
+          "date": "1405/09/02"
+        },
+        {
+          "id": 1796000000003,
+          "documentNumber": "15",
+          "amount": 40000000,
+          "type": "expense",
+          "account": "بانک ملی",
+          "category": "پرداخت قسط وام",
+          "date": "1405/02/08",
+          "description": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "title": "پرداخت قسط ۱ از ۳ وام مسکن",
+          "isLoanTransaction": true,
+          "loanId": 1,
+          "installmentId": 101
+        },
+        {
+          "id": 9002,
+          "documentNumber": 3,
+          "amount": 20000000,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "قسط خرید کالا و خدمات",
+          "date": "1405/07/05",
+          "isLoanTransaction": true,
+          "loanId": 2,
+          "installmentId": "201"
+        },
+        {
+          "id": 9003,
+          "documentNumber": 4,
+          "amount": 20000000,
+          "type": "income",
+          "account": "صندوق",
+          "category": "x",
+          "date": "1405/07/05",
+          "loanId": 2,
+          "installmentId": 201
+        },
+        {
+          "id": 9004,
+          "documentNumber": "abc",
+          "amount": 1,
+          "type": "expense",
+          "account": "صندوق",
+          "category": "خوراک",
+          "date": "1405/07/06"
+        }
+      ],
+      "locked": false
+    },
+    {
+      "name": "none-only-other-loans",
+      "loanId": 3,
+      "installments": [
+        {
+          "id": 101,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 1,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/02/10",
+          "status": "paid",
+          "paidDate": "1405/02/08",
+          "paidFromAccount": "بانک ملی"
+        },
+        {
+          "id": 102,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 2,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/03/10",
+          "status": "pending"
+        },
+        {
+          "id": 103,
+          "loanId": 1,
+          "loanName": "وام مسکن",
+          "loanType": "bank_loan",
+          "installmentNumber": 3,
+          "totalInstallments": 3,
+          "amount": 40000000,
+          "dueDate": "1405/04/10",
+          "status": "pending",
+          "notes": "یادداشت قسط"
+        },
+        {
+          "id": 201,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/07/05",
+          "status": "paid",
+          "paidDate": "1405/07/05",
+          "paidFromAccount": "صندوق",
+          "transactionId": 9002
+        },
+        {
+          "id": 202,
+          "loanId": 2,
+          "loanName": "گوشی موبایل",
+          "loanType": "purchase",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 20000000,
+          "dueDate": "1405/08/05",
+          "status": "pending"
+        },
+        {
+          "id": 301,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/05/01",
+          "status": "pending"
+        },
+        {
+          "id": 302,
+          "loanId": 3,
+          "loanName": "صندوق فامیلی",
+          "loanType": "lottery",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 30000000,
+          "dueDate": "1405/06/01",
+          "status": "pending"
+        },
+        {
+          "id": 401,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 1,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/01/01",
+          "status": "paid",
+          "paidDate": "1405/01/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 402,
+          "loanId": "4",
+          "loanName": "بیمه خودرو",
+          "loanType": "other_installment",
+          "installmentNumber": 2,
+          "totalInstallments": 2,
+          "amount": 6000000,
+          "dueDate": "1405/02/01",
+          "status": "paid",
+          "paidDate": "1405/02/01",
+          "paidFromAccount": "صندوق"
+        },
+        {
+          "id": 501,
+          "loanId": 5,
+          "loanName": "وام",
+          "loanType": "personal",
+          "installmentNumber": 1,
+          "totalInstallments": 1,
+          "amount": 10000000,
+          "dueDate": "1405/10/01",
+          "status": "pending"
+        }
+      ],
+      "transactions": [
+        {
+          "id": 1,
+          "loanId": 9,
+          "installmentId": 999
+        }
+      ],
+      "locked": false
+    }
+  ]
+}
