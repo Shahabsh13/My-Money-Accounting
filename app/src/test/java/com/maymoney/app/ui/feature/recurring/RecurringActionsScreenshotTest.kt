@@ -9,7 +9,9 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performSemanticsAction
 import com.maymoney.app.domain.usecase.recurring.RecurringWriteRules
 import com.maymoney.app.ui.components.SemanticsBoundsDump
@@ -107,7 +109,10 @@ class RecurringActionsScreenshotTest {
         capture("recurring-form-transfer-${suffix(theme)}.png")
         f.vm.closeForm()
         click("تعریف جدید")
-        compose.onNodeWithText("توضیحات و یادداشت (اختیاری)").performScrollTo()
+        // مثل مرجع (`form.scrollTop = scrollHeight`): تا ته فرم.
+        compose.onNode(hasScrollAction() and hasAnyDescendant(hasText("حداکثر دفعات اجرا")))
+            .performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 100_000f) }
+        compose.onNodeWithText("توضیحات و یادداشت (اختیاری)").assertExists()
         capture("recurring-form-bottom-${suffix(theme)}.png")
         f.vm.closeForm()
         f.vm.openEditRule(f.vm.state.value.cards[0].card.position)

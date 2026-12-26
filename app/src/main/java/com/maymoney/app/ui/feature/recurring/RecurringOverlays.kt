@@ -34,6 +34,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -269,11 +270,13 @@ fun BoxScope.RecurringOverlays(state: RecurringUiState, actions: RecurringDialog
         val sub = state.picker != null || state.datePicker != null || state.keypad != null || state.select != null
         state.form?.let { form ->
             BackHandler(enabled = !sub) { actions.closeForm() }
-            RecurringFormPage(form, p, actions)
+            // هر فرم تازه (تعریف جدید / ویرایش قاعدهٔ دیگر) از بالا شروع می‌شود؛ بی key، rememberScrollState فرم قبلی می‌ماند
+            // وقتی بستن و باز کردن در یک قاب رخ دهد.
+            key(form.editingPosition ?: -1) { RecurringFormPage(form, p, actions) }
         }
         state.shortcutForm?.let { form ->
             BackHandler(enabled = !sub) { actions.closeShortcut() }
-            ShortcutFormPage(form, p, actions)
+            key(form.editingPosition ?: -1) { ShortcutFormPage(form, p, actions) }
         }
         state.shortcutDelete?.let {
             BackHandler { actions.cancelDelete() }

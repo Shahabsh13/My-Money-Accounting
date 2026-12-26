@@ -17,6 +17,15 @@ const textButton = (label) => async (page) => {
   }, label);
   await wait(700);
 };
+// «ثبت نوبت جاری» کارت اول (textButton آخرین دکمهٔ هم‌متن را می‌زد، یعنی کارت آخر).
+const firstButton = (label) => async (page) => {
+  await page.evaluate((l) => {
+    const b = [...document.querySelectorAll('button')].find((x) => x.textContent.replace(/\s+/g, ' ').trim() === l);
+    if (!b) throw new Error(`no button ${l}`);
+    b.click();
+  }, label);
+  await wait(700);
+};
 const titled = (title, index = 0) => async (page) => {
   await page.evaluate(([t, i]) => {
     const b = [...document.querySelectorAll(`button[title="${t}"]`)][i];
@@ -55,7 +64,7 @@ module.exports = {
     // «ویرایش تراکنش دوره‌ای» کارت اول.
     'recurring-form-edit': { seed, open, steps: [titled('ویرایش', 0), closeKeypad], target: FORM },
     // صفحه پس از «ثبت نوبت جاری» کارت اول (پیام کوتاه رفته).
-    'recurring-after-register': { seed, open, steps: [textButton('ثبت نوبت جاری'), async () => { await wait(5000); }], target: 'document.body' },
+    'recurring-after-register': { seed, open, steps: [firstButton('ثبت نوبت جاری'), async () => { await wait(5000); }], target: 'document.body' },
     // پایین‌برگهٔ «میانبر جدید».
     'shortcut-form-new': { seed, open, steps: [shortcutsTab, textButton('میانبر جدید'), closeKeypad], target: SHEET },
     // «ذخیره میانبر» روی فرم خالی: «الزامی است» و حاشیه‌های صورتی.
