@@ -406,6 +406,15 @@ class AppContainer(context: Context) {
     val settingsPageRepository: SettingsPageRepository by lazy { SettingsPageRepositoryImpl(database.storedValueDao()) }
     val devicePermissionRepository: DevicePermissionRepository by lazy { DevicePermissionRepositoryImpl(appContext) }
     val getSettingsPage: GetSettingsPageUseCase by lazy { GetSettingsPageUseCase(settingsPageRepository) }
+
+    /** فاز C (C-8): نوشتن پنجره‌های «تنظیمات پایه» فقط در `stored_values` پایگاه پیش‌نمایش. */
+    val settingsWriteRepository: com.maymoney.app.domain.repository.SettingsWriteRepository by lazy {
+        com.maymoney.app.data.repository.SettingsWriteRepositoryImpl(database.storedValueDao())
+    }
+
+    val editSettings: com.maymoney.app.domain.usecase.settings.EditSettingsUseCase by lazy {
+        com.maymoney.app.domain.usecase.settings.EditSettingsUseCase(settingsPageRepository, settingsWriteRepository)
+    }
     val getPermissionsPage: GetPermissionsPageUseCase by lazy { GetPermissionsPageUseCase(settingsPageRepository, devicePermissionRepository) }
 
     // بند ۶: «سال مالی و دوره‌ها» (فقط-خواندنی؛ پیش‌نمایش بستن سال با مانده‌های SQL؛ دورهٔ پیش‌فرض هرگز ذخیره نمی‌شود).

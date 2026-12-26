@@ -65,7 +65,7 @@ class SettingsScreenScreenshotTest {
 
     private fun show(state: SettingsUiState, events: MutableList<String>) {
         compose.setContent {
-            SettingsScreen(state = state, onBack = { events += "back" }, onUnwired = { events += "unwired:$it" })
+            SettingsScreen(state = state, onBack = { events += "back" }, onAction = { events += "action:$it" })
         }
         compose.waitForIdle()
     }
@@ -88,7 +88,7 @@ class SettingsScreenScreenshotTest {
         }
         compose.onNodeWithContentDescription("بازگشت").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(
-            listOf("unwired:HOME_WIDGETS", "unwired:SECURITY", "unwired:NOTIFICATIONS", "unwired:NUMBER_FORMAT", "back"),
+            listOf("action:HOME_WIDGETS", "action:SECURITY", "action:NOTIFICATIONS", "action:NUMBER_FORMAT", "back"),
             events,
         )
     }

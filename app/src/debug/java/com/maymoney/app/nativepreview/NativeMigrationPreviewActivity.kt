@@ -75,7 +75,11 @@ import com.maymoney.app.ui.feature.profile.ProfileClipboard
 import com.maymoney.app.ui.feature.profile.ProfileScreen
 import com.maymoney.app.ui.feature.profile.ProfileViewModel
 import com.maymoney.app.ui.feature.permissions.PermissionsViewModel
+import com.maymoney.app.ui.feature.settings.NotificationsDialogActions
+import com.maymoney.app.ui.feature.settings.NumberFormatDialogActions
+import com.maymoney.app.ui.feature.settings.SecurityDialogActions
 import com.maymoney.app.ui.feature.settings.SettingsScreen
+import com.maymoney.app.ui.feature.settings.SettingsUiState
 import com.maymoney.app.ui.feature.settings.SettingsViewModel
 import com.maymoney.app.ui.feature.recurring.RecurringAction
 import com.maymoney.app.ui.feature.recurring.RecurringDialogActions
@@ -311,11 +315,12 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     edit = container.editProjectFamily,
                 )
             }
-            // بند ۵: «تنظیمات پایه» و «مدیریت دسترسی‌ها» (فقط-خواندنی؛ هیچ نوشتن و هیچ درخواست مجوز اندرویدی).
+            // بند ۵: «تنظیمات پایه» و «مدیریت دسترسی‌ها»؛ C-8: پنجره‌های قفل، اعلان‌ها و جداسازی ارقام فقط در stored_values.
             initializer {
                 SettingsViewModel(
                     getSettingsPage = container.getSettingsPage,
                     storedValues = container.storedValueRepository,
+                    edit = container.editSettings,
                 )
             }
             initializer {
@@ -499,6 +504,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             // فاز C (C-4b): پیام‌های کوتاه «پیامبانک هوشمند».
             LaunchedEffect(Unit) {
                 payambankViewModel.state.collect { s -> s.toast?.let { toast = it; payambankViewModel.consumeToast() } }
+            }
+            // فاز C (C-8): پیام‌های کوتاه پنجره‌های «تنظیمات پایه».
+            LaunchedEffect(Unit) {
+                settingsViewModel.state.collect { s -> s.toast?.let { toast = it; settingsViewModel.consumeToast() } }
             }
             // فاز C (C-6): پیام‌های کوتاه «بودجه‌بندی هوشمند».
             LaunchedEffect(Unit) {
@@ -756,9 +765,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             } else if (screen == SCREEN_SETTINGS) {
                 val settingsState by settingsViewModel.state.collectAsState()
                 // بند ۵: مثل WebView (`base-settings` در فهرست صفحه‌های بی‌نوار) نوار پایین ندارد؛ دکمهٔ برگشت (`onBack: () =>
-                // s("more")`) و Back سیستم به «بیشتر». چهار ردیف پنجره‌های نوشتنی WebView‌اند و وصل نشده‌اند (ممیزی بند ۵-۲).
-                BackHandler { openMore() }
-                SettingsScreen(state = settingsState, onBack = openMore)
+                // s("more")`) و Back سیستم به «بیشتر». C-8: «قفل امنیتی»، «اعلان‌ها» و «جداسازی ارقام» وصل‌اند؛ Back با پنجرهٔ
+                // باز فقط پنجره را می‌بندد (بی ذخیره). میزبان در تابع جدا (سقف ۶۴KB متد setContent).
+                BackHandler { if (settingsViewModel.dialogOpen) settingsViewModel.closeDialog() else openMore() }
+                SettingsHost(settingsViewModel, settingsState, openMore)
             } else if (screen == SCREEN_PERMISSIONS) {
                 val permissionsState by permissionsViewModel.state.collectAsState()
                 // بند ۵: پنجرهٔ تمام‌صفحهٔ `oq` روی «بیشتر»؛ برگشت، «تأیید و ذخیره» (در WebView فقط بستن) و Back سیستم به «بیشتر».
@@ -1645,5 +1655,44 @@ private fun ProjectFamilyHost(vm: ProjectFamilyViewModel, state: ProjectFamilyUi
         onFormIcon = vm::formIcon,
         onFormClose = vm::closeForm,
         onFormSave = vm::saveForm,
+    )
+}
+
+/** C-8: میزبان «تنظیمات پایه» و پنجره‌های نوشتنی بیرون از بدنهٔ setContent («Method too large»). */
+@Composable
+private fun SettingsHost(vm: SettingsViewModel, state: SettingsUiState, onBack: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    SettingsScreen(
+        state = state,
+        onBack = onBack,
+        onAction = vm::onAction,
+        securityActions = SecurityDialogActions(
+            onLock = vm::securityLock,
+            onPin = vm::securityPin,
+            onConfirm = vm::securityConfirm,
+            onPinEye = vm::securityPinEye,
+            onConfirmEye = vm::securityConfirmEye,
+            onBiometric = vm::securityBiometric,
+            onSave = vm::securitySave,
+            onClose = vm::closeDialog,
+        ),
+        notificationsActions = NotificationsDialogActions(
+            onTab = vm::notificationsTab,
+            onReminder = vm::reminder,
+            // `input type=time`: انتخابگر ساعت سیستم (۲۴ ساعته) مثل WebView اندروید.
+            onTime = {
+                val (h, m) = vm.reminderTimeParts()
+                android.app.TimePickerDialog(context, { _, hour, minute -> vm.reminderTime(hour, minute) }, h, m, true).show()
+            },
+            onSave = vm::saveNotifications,
+            onPickDays = vm::pickDays,
+            onConfirmDays = vm::confirmDays,
+            onClose = vm::closeDialog,
+        ),
+        numberFormatActions = NumberFormatDialogActions(
+            onPick = vm::pickNumberFormat,
+            onSave = vm::saveNumberFormat,
+            onClose = vm::closeDialog,
+        ),
     )
 }

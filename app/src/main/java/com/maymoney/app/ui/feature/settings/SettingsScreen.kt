@@ -57,14 +57,18 @@ import com.maymoney.app.ui.theme.Vazirmatn
  * صفحهٔ فقط-خواندنی «تنظیمات پایه» (بند ۵، `Rq` + `Ql` در 067) در تم تیره و روشن: سربرگ با دکمهٔ گرد برگشت (chevron) و
  * «تنظیمات پایه»، سپس چهار ردیف: «تنظیمات صفحه اول»، «قفل امنیتی» (فعال/غیرفعال)، «اعلان‌ها» (ساعت یادآوری · چک وام و قسط N روز)
  * و «جداسازی ارقام». ردیف چهارم WebView («واحد پول و جداسازی ارقام» با «ریال · …») به تصمیم صاحب پروژه بی‌گزینهٔ ریال/تومان
- * است. هر ردیف فقط [onUnwired] را صدا می‌زند (پنجره‌های نوشتنی WebView هنوز وصل نیستند)؛ مثل WebView نوار پایین ندارد.
+ * است. هر ردیف [onAction] را صدا می‌زند؛ فاز C (C-8): «قفل امنیتی»، «اعلان‌ها» و «جداسازی ارقام» پنجرهٔ نوشتنی خود را روی صفحه
+ * باز می‌کنند ([SecurityDialog]، [NotificationsDialog]، [NumberFormatSheet])؛ «تنظیمات صفحه اول» تا C-8b. مثل WebView نوار پایین ندارد.
  */
 @Composable
 fun SettingsScreen(
     state: SettingsUiState,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    onUnwired: (SettingsUnwiredAction) -> Unit = {},
+    onAction: (SettingsAction) -> Unit = {},
+    securityActions: SecurityDialogActions = SecurityDialogActions(),
+    notificationsActions: NotificationsDialogActions = NotificationsDialogActions(),
+    numberFormatActions: NumberFormatDialogActions = NumberFormatDialogActions(),
 ) {
     val density = LocalDensity.current
     val p = SettingsPalette.forTheme(state.themeRaw)
@@ -87,20 +91,23 @@ fun SettingsScreen(
                         verticalArrangement = Arrangement.spacedBy(if (p.cards) 8.dp else 0.dp),
                     ) {
                         view.rows.forEachIndexed { i, row ->
-                            SettingRow(row, i, p) { onUnwired(action(row.kind)) }
+                            SettingRow(row, i, p) { onAction(action(row.kind)) }
                         }
                     }
                 }
             }
+            state.security?.let { SecurityDialog(it, state.themeRaw, securityActions) }
+            state.notifications?.let { NotificationsDialog(it, state.themeRaw, notificationsActions) }
+            state.numberFormat?.let { NumberFormatSheet(it, state.themeRaw, numberFormatActions) }
         }
     }
 }
 
-private fun action(kind: SettingsRowKind): SettingsUnwiredAction = when (kind) {
-    SettingsRowKind.HOME_WIDGETS -> SettingsUnwiredAction.HOME_WIDGETS
-    SettingsRowKind.SECURITY -> SettingsUnwiredAction.SECURITY
-    SettingsRowKind.NOTIFICATIONS -> SettingsUnwiredAction.NOTIFICATIONS
-    SettingsRowKind.NUMBER_FORMAT -> SettingsUnwiredAction.NUMBER_FORMAT
+private fun action(kind: SettingsRowKind): SettingsAction = when (kind) {
+    SettingsRowKind.HOME_WIDGETS -> SettingsAction.HOME_WIDGETS
+    SettingsRowKind.SECURITY -> SettingsAction.SECURITY
+    SettingsRowKind.NOTIFICATIONS -> SettingsAction.NOTIFICATIONS
+    SettingsRowKind.NUMBER_FORMAT -> SettingsAction.NUMBER_FORMAT
 }
 
 private fun icon(kind: SettingsRowKind): Lucide = when (kind) {

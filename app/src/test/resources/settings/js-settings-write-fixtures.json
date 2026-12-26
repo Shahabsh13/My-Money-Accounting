@@ -1,0 +1,4954 @@
+{
+ "options76": [
+  {
+   "value": "1",
+   "label": "۱ روز قبل از سررسید"
+  },
+  {
+   "value": "2",
+   "label": "۲ روز قبل از سررسید"
+  },
+  {
+   "value": "3",
+   "label": "۳ روز قبل از سررسید (پیش‌فرض)"
+  },
+  {
+   "value": "5",
+   "label": "۵ روز قبل از سررسید"
+  },
+  {
+   "value": "7",
+   "label": "۱ هفته قبل از سررسید"
+  }
+ ],
+ "scenarios": [
+  {
+   "name": "enable-lock",
+   "seed": {},
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {}
+   },
+   "steps": [
+    {
+     "step": "openSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": false,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "lock",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی فعال شد."
+      ],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "pin",
+     "arg": "12",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "12",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "confirm",
+     "arg": "1",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "12",
+       "pinVisible": false,
+       "confirm": "1",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": {
+        "text": "رمز را کامل وارد کنید",
+        "role": "status",
+        "tone": "amber"
+       },
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "pin",
+     "arg": "1234",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "confirm",
+     "arg": "123",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "123",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": {
+        "text": "رمز را کامل وارد کنید",
+        "role": "status",
+        "tone": "amber"
+       },
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "confirm",
+     "arg": "1235",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "1235",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": {
+        "text": "✕ رمزها مطابقت ندارند",
+        "role": "alert",
+        "tone": "rose"
+       },
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "confirm",
+     "arg": "1234",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "1234",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": false,
+       "biometricSubtitle": "بازگشایی سریع با اسکنر اثر انگشت دستگاه",
+       "message": {
+        "text": "✓ رمزها مطابقت دارند",
+        "role": "status",
+        "tone": "emerald"
+       },
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "biometric",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "1234",
+       "confirmVisible": false,
+       "biometric": true,
+       "biometricDisabled": false,
+       "biometricSubtitle": "بازگشایی سریع با اسکنر اثر انگشت دستگاه",
+       "message": {
+        "text": "✓ رمزها مطابقت دارند",
+        "role": "status",
+        "tone": "emerald"
+       },
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "pinEye",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": true,
+       "confirm": "1234",
+       "confirmVisible": false,
+       "biometric": true,
+       "biometricDisabled": false,
+       "biometricSubtitle": "بازگشایی سریع با اسکنر اثر انگشت دستگاه",
+       "message": {
+        "text": "✓ رمزها مطابقت دارند",
+        "role": "status",
+        "tone": "emerald"
+       },
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "confirmEye",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": true,
+       "confirm": "1234",
+       "confirmVisible": true,
+       "biometric": true,
+       "biometricDisabled": false,
+       "biometricSubtitle": "بازگشایی سریع با اسکنر اثر انگشت دستگاه",
+       "message": {
+        "text": "✓ رمزها مطابقت دارند",
+        "role": "status",
+        "tone": "emerald"
+       },
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "saveSecurity",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی برنامه ذخیره و فعال شد 🔒"
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:lock": "true",
+       "hesabno:pin": "1234",
+       "hesabno:biometric": "true",
+       "hesabno:permissions": "{\"biometrics\":true}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "enable-lock-persian-digits",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"biometrics\":false,\"network\":true}"
+   },
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {
+     "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"biometrics\":false,\"network\":true}"
+    }
+   },
+   "steps": [
+    {
+     "step": "openSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": false,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"biometrics\":false,\"network\":true}"
+      }
+     }
+    },
+    {
+     "step": "lock",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی فعال شد."
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"biometrics\":false,\"network\":true}"
+      }
+     }
+    },
+    {
+     "step": "pin",
+     "arg": "۱۲a۳۴۵",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"biometrics\":false,\"network\":true}"
+      }
+     }
+    },
+    {
+     "step": "confirm",
+     "arg": "۱۲",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "12",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": {
+        "text": "رمز را کامل وارد کنید",
+        "role": "status",
+        "tone": "amber"
+       },
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"biometrics\":false,\"network\":true}"
+      }
+     }
+    },
+    {
+     "step": "confirm",
+     "arg": "۱۲۳۴",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "1234",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": false,
+       "biometricSubtitle": "بازگشایی سریع با اسکنر اثر انگشت دستگاه",
+       "message": {
+        "text": "✓ رمزها مطابقت دارند",
+        "role": "status",
+        "tone": "emerald"
+       },
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"biometrics\":false,\"network\":true}"
+      }
+     }
+    },
+    {
+     "step": "saveSecurity",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی برنامه ذخیره و فعال شد 🔒"
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:lock": "true",
+       "hesabno:pin": "1234",
+       "hesabno:biometric": "false",
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"biometrics\":false,\"network\":true}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "save-short-pin",
+   "seed": {},
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {}
+   },
+   "steps": [
+    {
+     "step": "openSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": false,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "lock",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی فعال شد."
+      ],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "pin",
+     "arg": "12",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "12",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "saveSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "12",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": [
+        "hesabno-security-pin-input"
+       ]
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "⚠️ لطفاً رمز عبور ۴ رقمی (PIN) را کامل وارد کنید"
+      ],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "pin",
+     "arg": "123",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "123",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    }
+   ]
+  },
+  {
+   "name": "save-mismatch",
+   "seed": {},
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {}
+   },
+   "steps": [
+    {
+     "step": "openSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": false,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "lock",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی فعال شد."
+      ],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "pin",
+     "arg": "1234",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "confirm",
+     "arg": "4321",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "4321",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": {
+        "text": "✕ رمزها مطابقت ندارند",
+        "role": "alert",
+        "tone": "rose"
+       },
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "saveSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "4321",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": {
+        "text": "✕ رمزها مطابقت ندارند",
+        "role": "alert",
+        "tone": "rose"
+       },
+       "invalid": [
+        "hesabno-security-pin-confirm-input"
+       ]
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "⚠️ رمزها یکسان نیستند؛ لطفاً رمز را دوباره بررسی کنید"
+      ],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "confirm",
+     "arg": "432",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "432",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": {
+        "text": "رمز را کامل وارد کنید",
+        "role": "status",
+        "tone": "amber"
+       },
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    }
+   ]
+  },
+  {
+   "name": "biometric-blocked",
+   "seed": {},
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {}
+   },
+   "steps": [
+    {
+     "step": "openSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": false,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "lock",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی فعال شد."
+      ],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "biometric",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "pin",
+     "arg": "1234",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "biometric",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "confirm",
+     "arg": "1234",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "1234",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": false,
+       "biometricSubtitle": "بازگشایی سریع با اسکنر اثر انگشت دستگاه",
+       "message": {
+        "text": "✓ رمزها مطابقت دارند",
+        "role": "status",
+        "tone": "emerald"
+       },
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "biometric",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "1234",
+       "confirmVisible": false,
+       "biometric": true,
+       "biometricDisabled": false,
+       "biometricSubtitle": "بازگشایی سریع با اسکنر اثر انگشت دستگاه",
+       "message": {
+        "text": "✓ رمزها مطابقت دارند",
+        "role": "status",
+        "tone": "emerald"
+       },
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "pin",
+     "arg": "123",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "123",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": true,
+       "biometricDisabled": false,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "saveSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "123",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": true,
+       "biometricDisabled": false,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": [
+        "hesabno-security-pin-input"
+       ]
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "⚠️ لطفاً رمز عبور ۴ رقمی (PIN) را کامل وارد کنید"
+      ],
+      "bridge": [],
+      "storage": {}
+     }
+    }
+   ]
+  },
+  {
+   "name": "disable-lock",
+   "seed": {
+    "hesabno:lock": "true",
+    "hesabno:pin": "4321",
+    "hesabno:biometric": "true",
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"biometrics\":false,\"network\":true}"
+   },
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "فعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {
+     "hesabno:lock": "true",
+     "hesabno:pin": "4321",
+     "hesabno:biometric": "true",
+     "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"biometrics\":false,\"network\":true}"
+    }
+   },
+   "steps": [
+    {
+     "step": "openSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "4321",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": true,
+       "biometricDisabled": false,
+       "biometricSubtitle": "بازگشایی سریع با اسکنر اثر انگشت دستگاه",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:lock": "true",
+       "hesabno:pin": "4321",
+       "hesabno:biometric": "true",
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"biometrics\":false,\"network\":true}"
+      }
+     }
+    },
+    {
+     "step": "lock",
+     "arg": false,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": false,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی غیرفعال شد."
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:lock": "true",
+       "hesabno:pin": "4321",
+       "hesabno:biometric": "true",
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"biometrics\":false,\"network\":true}"
+      }
+     }
+    },
+    {
+     "step": "saveSecurity",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی غیرفعال شد"
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:lock": "false",
+       "hesabno:pin": "4321",
+       "hesabno:biometric": "false",
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"biometrics\":false,\"network\":true}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "lock-toggle-drops-biometric",
+   "seed": {
+    "hesabno:biometric": "true"
+   },
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {
+     "hesabno:biometric": "true"
+    }
+   },
+   "steps": [
+    {
+     "step": "openSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": false,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:biometric": "true"
+      }
+     }
+    },
+    {
+     "step": "lock",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی فعال شد."
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:biometric": "true"
+      }
+     }
+    },
+    {
+     "step": "lock",
+     "arg": false,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": false,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی غیرفعال شد."
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:biometric": "true"
+      }
+     }
+    },
+    {
+     "step": "lock",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی فعال شد."
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:biometric": "true"
+      }
+     }
+    },
+    {
+     "step": "saveSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": [
+        "hesabno-security-pin-input"
+       ]
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "⚠️ لطفاً رمز عبور ۴ رقمی (PIN) را کامل وارد کنید"
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:biometric": "true"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "off-save",
+   "seed": {
+    "hesabno:permissions": "not json"
+   },
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {
+     "hesabno:permissions": "not json"
+    }
+   },
+   "steps": [
+    {
+     "step": "openSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": false,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:permissions": "not json"
+      }
+     }
+    },
+    {
+     "step": "saveSecurity",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی غیرفعال شد"
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:lock": "false",
+       "hesabno:biometric": "false",
+       "hesabno:permissions": "not json"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "notifications",
+   "seed": {},
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {}
+   },
+   "steps": [
+    {
+     "step": "openNotifications",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "daily",
+       "reminder": true,
+       "time": "21:00"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "reminder",
+     "arg": false,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "daily",
+       "reminder": false,
+       "time": null
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "خاموش · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:reminder": "false"
+      }
+     }
+    },
+    {
+     "step": "reminder",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "daily",
+       "reminder": true,
+       "time": "21:00"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:reminder": "true"
+      }
+     }
+    },
+    {
+     "step": "time",
+     "arg": "07:30",
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "daily",
+       "reminder": true,
+       "time": "07:30"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۰۷:۳۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:reminder": "true",
+       "hesabno:reminderTime": "07:30"
+      }
+     }
+    },
+    {
+     "step": "saveNotifications",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۰۷:۳۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "تنظیمات اعلان‌ها ذخیره شد."
+      ],
+      "bridge": [
+       "requestNotificationPermission",
+       "saveDailyReminderConfig:true:07:30"
+      ],
+      "storage": {
+       "hesabno:reminder": "true",
+       "hesabno:reminderTime": "07:30"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "notifications-off",
+   "seed": {
+    "hesabno:reminder": "false",
+    "hesabno:reminderTime": "06:15"
+   },
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "خاموش · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {
+     "hesabno:reminder": "false",
+     "hesabno:reminderTime": "06:15"
+    }
+   },
+   "steps": [
+    {
+     "step": "openNotifications",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "daily",
+       "reminder": false,
+       "time": null
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "خاموش · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:reminder": "false",
+       "hesabno:reminderTime": "06:15"
+      }
+     }
+    },
+    {
+     "step": "saveNotifications",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "خاموش · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "تنظیمات اعلان‌ها ذخیره شد."
+      ],
+      "bridge": [
+       "saveDailyReminderConfig:false:06:15"
+      ],
+      "storage": {
+       "hesabno:reminder": "false",
+       "hesabno:reminderTime": "06:15"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "notifications-close",
+   "seed": {},
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {}
+   },
+   "steps": [
+    {
+     "step": "openNotifications",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "daily",
+       "reminder": true,
+       "time": "21:00"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "time",
+     "arg": "22:45",
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "daily",
+       "reminder": true,
+       "time": "22:45"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۲:۴۵ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:reminderTime": "22:45"
+      }
+     }
+    },
+    {
+     "step": "closeDialog",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۲:۴۵ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:reminderTime": "22:45"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "check-days",
+   "seed": {},
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {}
+   },
+   "steps": [
+    {
+     "step": "openNotifications",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "daily",
+       "reminder": true,
+       "time": "21:00"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "checksTab",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "checks",
+       "reminder": true,
+       "time": "21:00",
+       "selected": "3"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "pickDays",
+     "arg": 7,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "checks",
+       "reminder": true,
+       "time": "21:00",
+       "selected": "7"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "confirmDays",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۷ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "تنظیمات هشدار چک وام و قسط ذخیره شد."
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "7"
+      }
+     }
+    },
+    {
+     "step": "openNotifications",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "daily",
+       "reminder": true,
+       "time": "21:00"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۷ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "7"
+      }
+     }
+    },
+    {
+     "step": "checksTab",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "checks",
+       "reminder": true,
+       "time": "21:00",
+       "selected": "7"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۷ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "7"
+      }
+     }
+    },
+    {
+     "step": "pickDays",
+     "arg": 1,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "checks",
+       "reminder": true,
+       "time": "21:00",
+       "selected": "1"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۷ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "7"
+      }
+     }
+    },
+    {
+     "step": "dailyTab",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "daily",
+       "reminder": true,
+       "time": "21:00"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۷ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "7"
+      }
+     }
+    },
+    {
+     "step": "checksTab",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "checks",
+       "reminder": true,
+       "time": "21:00",
+       "selected": "1"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۷ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "7"
+      }
+     }
+    },
+    {
+     "step": "closeDialog",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۷ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "7"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "check-days-stored",
+   "seed": {
+    "hesabno:checkAlertDays": "5"
+   },
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۵ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {
+     "hesabno:checkAlertDays": "5"
+    }
+   },
+   "steps": [
+    {
+     "step": "openNotifications",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "daily",
+       "reminder": true,
+       "time": "21:00"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۵ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "5"
+      }
+     }
+    },
+    {
+     "step": "checksTab",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "checks",
+       "reminder": true,
+       "time": "21:00",
+       "selected": "5"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۵ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "5"
+      }
+     }
+    },
+    {
+     "step": "confirmDays",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۵ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "تنظیمات هشدار چک وام و قسط ذخیره شد."
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "check-days-unknown",
+   "seed": {
+    "hesabno:checkAlertDays": "4"
+   },
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۴ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {
+     "hesabno:checkAlertDays": "4"
+    }
+   },
+   "steps": [
+    {
+     "step": "openNotifications",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "daily",
+       "reminder": true,
+       "time": "21:00"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۴ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "4"
+      }
+     }
+    },
+    {
+     "step": "checksTab",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "checks",
+       "reminder": true,
+       "time": "21:00",
+       "selected": "3"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۴ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "4"
+      }
+     }
+    },
+    {
+     "step": "confirmDays",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "تنظیمات هشدار چک وام و قسط ذخیره شد."
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "number-format",
+   "seed": {},
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {}
+   },
+   "steps": [
+    {
+     "step": "openNumberFormat",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "numberFormat",
+       "preview": "۲۵،۰۰۰،۰۰۰ ریال",
+       "options": [
+        {
+         "label": "ویرگول فارسی (،)",
+         "sample": "۵۰،۰۰۰،۰۰۰",
+         "selected": true
+        },
+        {
+         "label": "کاما انگلیسی (,)",
+         "sample": "۵۰,۰۰۰,۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "فاصله خالی (Space)",
+         "sample": "۵۰ ۰۰۰ ۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "خط مورب اسلش (/)",
+         "sample": "۵۰/۰۰۰/۰۰۰",
+         "selected": false
+        }
+       ]
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "pickFormat",
+     "arg": "خط مورب اسلش (/)",
+     "after": {
+      "dialog": {
+       "kind": "numberFormat",
+       "preview": "۲۵/۰۰۰/۰۰۰ ریال",
+       "options": [
+        {
+         "label": "ویرگول فارسی (،)",
+         "sample": "۵۰،۰۰۰،۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "کاما انگلیسی (,)",
+         "sample": "۵۰,۰۰۰,۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "فاصله خالی (Space)",
+         "sample": "۵۰ ۰۰۰ ۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "خط مورب اسلش (/)",
+         "sample": "۵۰/۰۰۰/۰۰۰",
+         "selected": true
+        }
+       ]
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "saveNumberFormat",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · اسلش (/)"
+       }
+      ],
+      "toasts": [
+       "واحد پول و فرمت جداسازی ارقام با موفقیت ذخیره شد."
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:numFormat": "slash"
+      }
+     }
+    },
+    {
+     "step": "openNumberFormat",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "numberFormat",
+       "preview": "۲۵/۰۰۰/۰۰۰ ریال",
+       "options": [
+        {
+         "label": "ویرگول فارسی (،)",
+         "sample": "۵۰،۰۰۰،۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "کاما انگلیسی (,)",
+         "sample": "۵۰,۰۰۰,۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "فاصله خالی (Space)",
+         "sample": "۵۰ ۰۰۰ ۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "خط مورب اسلش (/)",
+         "sample": "۵۰/۰۰۰/۰۰۰",
+         "selected": true
+        }
+       ]
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · اسلش (/)"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:numFormat": "slash"
+      }
+     }
+    },
+    {
+     "step": "pickFormat",
+     "arg": "فاصله خالی (Space)",
+     "after": {
+      "dialog": {
+       "kind": "numberFormat",
+       "preview": "۲۵ ۰۰۰ ۰۰۰ ریال",
+       "options": [
+        {
+         "label": "ویرگول فارسی (،)",
+         "sample": "۵۰،۰۰۰،۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "کاما انگلیسی (,)",
+         "sample": "۵۰,۰۰۰,۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "فاصله خالی (Space)",
+         "sample": "۵۰ ۰۰۰ ۰۰۰",
+         "selected": true
+        },
+        {
+         "label": "خط مورب اسلش (/)",
+         "sample": "۵۰/۰۰۰/۰۰۰",
+         "selected": false
+        }
+       ]
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · اسلش (/)"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:numFormat": "slash"
+      }
+     }
+    },
+    {
+     "step": "cancelNumberFormat",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · اسلش (/)"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:numFormat": "slash"
+      }
+     }
+    },
+    {
+     "step": "openNumberFormat",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "numberFormat",
+       "preview": "۲۵/۰۰۰/۰۰۰ ریال",
+       "options": [
+        {
+         "label": "ویرگول فارسی (،)",
+         "sample": "۵۰،۰۰۰،۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "کاما انگلیسی (,)",
+         "sample": "۵۰,۰۰۰,۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "فاصله خالی (Space)",
+         "sample": "۵۰ ۰۰۰ ۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "خط مورب اسلش (/)",
+         "sample": "۵۰/۰۰۰/۰۰۰",
+         "selected": true
+        }
+       ]
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · اسلش (/)"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:numFormat": "slash"
+      }
+     }
+    },
+    {
+     "step": "pickFormat",
+     "arg": "کاما انگلیسی (,)",
+     "after": {
+      "dialog": {
+       "kind": "numberFormat",
+       "preview": "۲۵,۰۰۰,۰۰۰ ریال",
+       "options": [
+        {
+         "label": "ویرگول فارسی (،)",
+         "sample": "۵۰،۰۰۰،۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "کاما انگلیسی (,)",
+         "sample": "۵۰,۰۰۰,۰۰۰",
+         "selected": true
+        },
+        {
+         "label": "فاصله خالی (Space)",
+         "sample": "۵۰ ۰۰۰ ۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "خط مورب اسلش (/)",
+         "sample": "۵۰/۰۰۰/۰۰۰",
+         "selected": false
+        }
+       ]
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · اسلش (/)"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:numFormat": "slash"
+      }
+     }
+    },
+    {
+     "step": "saveNumberFormat",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · کاما انگلیسی"
+       }
+      ],
+      "toasts": [
+       "واحد پول و فرمت جداسازی ارقام با موفقیت ذخیره شد."
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:numFormat": "standard"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "number-format-legacy-key",
+   "seed": {
+    "hesabno:number_format": "space"
+   },
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · فاصله"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {
+     "hesabno:number_format": "space"
+    }
+   },
+   "steps": [
+    {
+     "step": "openNumberFormat",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "numberFormat",
+       "preview": "۲۵ ۰۰۰ ۰۰۰ ریال",
+       "options": [
+        {
+         "label": "ویرگول فارسی (،)",
+         "sample": "۵۰،۰۰۰،۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "کاما انگلیسی (,)",
+         "sample": "۵۰,۰۰۰,۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "فاصله خالی (Space)",
+         "sample": "۵۰ ۰۰۰ ۰۰۰",
+         "selected": true
+        },
+        {
+         "label": "خط مورب اسلش (/)",
+         "sample": "۵۰/۰۰۰/۰۰۰",
+         "selected": false
+        }
+       ]
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · فاصله"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:number_format": "space"
+      }
+     }
+    },
+    {
+     "step": "saveNumberFormat",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · فاصله"
+       }
+      ],
+      "toasts": [
+       "واحد پول و فرمت جداسازی ارقام با موفقیت ذخیره شد."
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:numFormat": "space",
+       "hesabno:number_format": "space"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "number-format-unknown",
+   "seed": {
+    "hesabno:numFormat": "dots"
+   },
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {
+     "hesabno:numFormat": "dots"
+    }
+   },
+   "steps": [
+    {
+     "step": "openNumberFormat",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "numberFormat",
+       "preview": "۲۵،۰۰۰،۰۰۰ ریال",
+       "options": [
+        {
+         "label": "ویرگول فارسی (،)",
+         "sample": "۵۰،۰۰۰،۰۰۰",
+         "selected": true
+        },
+        {
+         "label": "کاما انگلیسی (,)",
+         "sample": "۵۰,۰۰۰,۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "فاصله خالی (Space)",
+         "sample": "۵۰ ۰۰۰ ۰۰۰",
+         "selected": false
+        },
+        {
+         "label": "خط مورب اسلش (/)",
+         "sample": "۵۰/۰۰۰/۰۰۰",
+         "selected": false
+        }
+       ]
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:numFormat": "dots"
+      }
+     }
+    },
+    {
+     "step": "closeDialog",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:numFormat": "dots"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "name": "B114-close-keeps-unsaved",
+   "seed": {},
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {}
+   },
+   "steps": [
+    {
+     "step": "openSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": false,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "lock",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی فعال شد."
+      ],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "pin",
+     "arg": "1234",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "closeSecurity",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "openSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "1234",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    }
+   ],
+   "note": "WebView: × بی ذخیره، قفل و PIN تایپ‌شده در state صفحه می‌مانند؛ نشان «فعال» با ذخیرهٔ false، بازگشایی همان مقادیر را نشان می‌دهد."
+  },
+  {
+   "name": "B115-unchanged-pin-needs-confirm",
+   "seed": {
+    "hesabno:lock": "true",
+    "hesabno:pin": "2468"
+   },
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "فعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {
+     "hesabno:lock": "true",
+     "hesabno:pin": "2468"
+    }
+   },
+   "steps": [
+    {
+     "step": "openSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "2468",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": false,
+       "biometricSubtitle": "بازگشایی سریع با اسکنر اثر انگشت دستگاه",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:lock": "true",
+       "hesabno:pin": "2468"
+      }
+     }
+    },
+    {
+     "step": "biometric",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "2468",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": true,
+       "biometricDisabled": false,
+       "biometricSubtitle": "بازگشایی سریع با اسکنر اثر انگشت دستگاه",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:lock": "true",
+       "hesabno:pin": "2468"
+      }
+     }
+    },
+    {
+     "step": "saveSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "2468",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": true,
+       "biometricDisabled": false,
+       "biometricSubtitle": "بازگشایی سریع با اسکنر اثر انگشت دستگاه",
+       "message": null,
+       "invalid": [
+        "hesabno-security-pin-confirm-input"
+       ]
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "⚠️ رمزها یکسان نیستند؛ لطفاً رمز را دوباره بررسی کنید"
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:lock": "true",
+       "hesabno:pin": "2468"
+      }
+     }
+    }
+   ],
+   "note": "WebView: PIN ذخیره‌شدهٔ معتبر «آماده» است و اثر انگشت روشن می‌شود، ولی «ذخیره» تکرار رمز را می‌خواهد."
+  },
+  {
+   "name": "B116-arabic-digits",
+   "seed": {},
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {}
+   },
+   "steps": [
+    {
+     "step": "openSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": false,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "lock",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "قفل امنیتی فعال شد."
+      ],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "pin",
+     "arg": "١٢٣٤",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "confirm",
+     "arg": "1234",
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "",
+       "pinVisible": false,
+       "confirm": "1234",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": true,
+       "biometricSubtitle": "ابتدا رمز ۴ رقمی را وارد و تأیید کنید",
+       "message": {
+        "text": "✕ رمزها مطابقت ندارند",
+        "role": "alert",
+        "tone": "rose"
+       },
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {}
+     }
+    }
+   ],
+   "note": "WebView: ارقام عربی-هندی (٠-٩) دور ریخته می‌شوند."
+  },
+  {
+   "name": "B117-invalid-stored-pin-ready",
+   "seed": {
+    "hesabno:lock": "true",
+    "hesabno:pin": "12a4"
+   },
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "فعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {
+     "hesabno:lock": "true",
+     "hesabno:pin": "12a4"
+    }
+   },
+   "steps": [
+    {
+     "step": "openSecurity",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "12a4",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": false,
+       "biometricDisabled": false,
+       "biometricSubtitle": "بازگشایی سریع با اسکنر اثر انگشت دستگاه",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:lock": "true",
+       "hesabno:pin": "12a4"
+      }
+     }
+    },
+    {
+     "step": "biometric",
+     "arg": true,
+     "after": {
+      "dialog": {
+       "kind": "security",
+       "lock": true,
+       "pin": "12a4",
+       "pinVisible": false,
+       "confirm": "",
+       "confirmVisible": false,
+       "biometric": true,
+       "biometricDisabled": false,
+       "biometricSubtitle": "بازگشایی سریع با اسکنر اثر انگشت دستگاه",
+       "message": null,
+       "invalid": []
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "فعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۳ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:lock": "true",
+       "hesabno:pin": "12a4"
+      }
+     }
+    }
+   ],
+   "note": "WebView: PIN ذخیره‌شدهٔ نامعتبر چهارنویسه‌ای (۱۲a۴) «آماده» شمرده و اثر انگشت روشن می‌شود."
+  },
+  {
+   "name": "B118-eleven-days-selects-one",
+   "seed": {
+    "hesabno:checkAlertDays": "11"
+   },
+   "start": {
+    "dialog": null,
+    "rows": [
+     {
+      "id": "setting-row-home",
+      "badge": "شخصی‌سازی"
+     },
+     {
+      "id": "setting-row-security",
+      "badge": "غیرفعال"
+     },
+     {
+      "id": "setting-row-notifications",
+      "badge": "۲۱:۰۰ · چک وام و قسط ۱۱ روز"
+     },
+     {
+      "id": "setting-row-currency-format",
+      "badge": "ریال · ویرگول فارسی"
+     }
+    ],
+    "toasts": [],
+    "bridge": [],
+    "storage": {
+     "hesabno:checkAlertDays": "11"
+    }
+   },
+   "steps": [
+    {
+     "step": "openNotifications",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "daily",
+       "reminder": true,
+       "time": "21:00"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۱۱ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "11"
+      }
+     }
+    },
+    {
+     "step": "checksTab",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "kind": "notifications",
+       "tab": "checks",
+       "reminder": true,
+       "time": "21:00",
+       "selected": "1"
+      },
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۱۱ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "11"
+      }
+     }
+    },
+    {
+     "step": "confirmDays",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "rows": [
+       {
+        "id": "setting-row-home",
+        "badge": "شخصی‌سازی"
+       },
+       {
+        "id": "setting-row-security",
+        "badge": "غیرفعال"
+       },
+       {
+        "id": "setting-row-notifications",
+        "badge": "۲۱:۰۰ · چک وام و قسط ۱ روز"
+       },
+       {
+        "id": "setting-row-currency-format",
+        "badge": "ریال · ویرگول فارسی"
+       }
+      ],
+      "toasts": [
+       "تنظیمات هشدار چک وام و قسط ذخیره شد."
+      ],
+      "bridge": [],
+      "storage": {
+       "hesabno:checkAlertDays": "1"
+      }
+     }
+    }
+   ],
+   "note": "WebView (076): گزینهٔ آغازین از زیررشتهٔ متن ردیف؛ «۱۱ روز» ⇒ «۱ روز» و «تأیید» بی دست‌زدن ۱ می‌نویسد."
+  }
+ ],
+ "numberFormat": {
+  "ویرگول فارسی (،)": {
+   "kind": "numberFormat",
+   "preview": "۲۵،۰۰۰،۰۰۰ ریال",
+   "options": [
+    {
+     "label": "ویرگول فارسی (،)",
+     "sample": "۵۰،۰۰۰،۰۰۰",
+     "selected": true
+    },
+    {
+     "label": "کاما انگلیسی (,)",
+     "sample": "۵۰,۰۰۰,۰۰۰",
+     "selected": false
+    },
+    {
+     "label": "فاصله خالی (Space)",
+     "sample": "۵۰ ۰۰۰ ۰۰۰",
+     "selected": false
+    },
+    {
+     "label": "خط مورب اسلش (/)",
+     "sample": "۵۰/۰۰۰/۰۰۰",
+     "selected": false
+    }
+   ]
+  },
+  "کاما انگلیسی (,)": {
+   "kind": "numberFormat",
+   "preview": "۲۵,۰۰۰,۰۰۰ ریال",
+   "options": [
+    {
+     "label": "ویرگول فارسی (،)",
+     "sample": "۵۰،۰۰۰،۰۰۰",
+     "selected": false
+    },
+    {
+     "label": "کاما انگلیسی (,)",
+     "sample": "۵۰,۰۰۰,۰۰۰",
+     "selected": true
+    },
+    {
+     "label": "فاصله خالی (Space)",
+     "sample": "۵۰ ۰۰۰ ۰۰۰",
+     "selected": false
+    },
+    {
+     "label": "خط مورب اسلش (/)",
+     "sample": "۵۰/۰۰۰/۰۰۰",
+     "selected": false
+    }
+   ]
+  },
+  "فاصله خالی (Space)": {
+   "kind": "numberFormat",
+   "preview": "۲۵ ۰۰۰ ۰۰۰ ریال",
+   "options": [
+    {
+     "label": "ویرگول فارسی (،)",
+     "sample": "۵۰،۰۰۰،۰۰۰",
+     "selected": false
+    },
+    {
+     "label": "کاما انگلیسی (,)",
+     "sample": "۵۰,۰۰۰,۰۰۰",
+     "selected": false
+    },
+    {
+     "label": "فاصله خالی (Space)",
+     "sample": "۵۰ ۰۰۰ ۰۰۰",
+     "selected": true
+    },
+    {
+     "label": "خط مورب اسلش (/)",
+     "sample": "۵۰/۰۰۰/۰۰۰",
+     "selected": false
+    }
+   ]
+  },
+  "خط مورب اسلش (/)": {
+   "kind": "numberFormat",
+   "preview": "۲۵/۰۰۰/۰۰۰ ریال",
+   "options": [
+    {
+     "label": "ویرگول فارسی (،)",
+     "sample": "۵۰،۰۰۰،۰۰۰",
+     "selected": false
+    },
+    {
+     "label": "کاما انگلیسی (,)",
+     "sample": "۵۰,۰۰۰,۰۰۰",
+     "selected": false
+    },
+    {
+     "label": "فاصله خالی (Space)",
+     "sample": "۵۰ ۰۰۰ ۰۰۰",
+     "selected": false
+    },
+    {
+     "label": "خط مورب اسلش (/)",
+     "sample": "۵۰/۰۰۰/۰۰۰",
+     "selected": true
+    }
+   ]
+  }
+ }
+}
