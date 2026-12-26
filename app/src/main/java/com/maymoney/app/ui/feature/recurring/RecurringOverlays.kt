@@ -361,8 +361,9 @@ private fun RecurringFormPage(form: RecurringFormUi, p: RecurringFormPalette, ac
                 contentAlignment = Alignment.Center,
             ) { LucideIcon(Lucide.X, 18.dp, p.CloseIcon) }
         }
+        // پایین: `space-y-4` (۱۵) تا پانویس چسبان داخل فرم WebView (فرم `pb-0`)، نه ۱۸٫۷۵.
         Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 18.75.dp, end = 18.75.dp, top = 18.75.dp, bottom = 18.75.dp),
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 18.75.dp, end = 18.75.dp, top = 18.75.dp, bottom = 15.dp),
             verticalArrangement = Arrangement.spacedBy(15.dp),
         ) {
             if (!form.editing) Templates(form.templates, p, actions)
