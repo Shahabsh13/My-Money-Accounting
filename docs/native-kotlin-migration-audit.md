@@ -1957,3 +1957,29 @@ commit `1e0f433` / run 51866760759. سربرگ (آیکون و عنوان) ۰٫۴
 شمارهٔ بعدی اشکال WebView: **B120**.
 
 **تفاوت‌های شناخته‌شده (نه اشکال):** کادر ساعت ۲۴ساعته («21:00») است؛ Chromium مرجع «09:00 PM» نشان می‌دهد (نمایش `input type=time` به زبان دستگاه بستگی دارد). حلقهٔ خطای `data-hesabno-invalid` در مرجع موبایل دیده نمی‌شود (لایهٔ دیگری آن را پاک می‌کند)؛ Native هم حلقه نمی‌کشد ولی وضعیت خطا را مثل WebView نگه می‌دارد و با تایپ پاک می‌کند. محوشدگی پرده (`backdrop-blur-xs`) کشیده نمی‌شود. مرجع‌های `settings-numformat*` با حذف بخش واحد پول در DOM مرجع (گام `nativeNumFormat`، تصمیم ۳) گرفته شده‌اند؛ برگهٔ دست‌نخوردهٔ WebView در `settings-numformat-webview-*` برای سند می‌ماند.
+
+#### مرجع تصویری و مقایسه
+مرجع موبایل WebView (`tools/reference-capture/screens/settings-actions.cjs` روی seed پایه، ۳۹۳×۸۷۳، `isMobile:true`، `--font-render-hinting=none`، تیره و روشن) در `docs/references/phaseC/settings-{security-off,security-on,security-mismatch,security-incomplete,security-invalid,security-ready,after-security,notifications,notifications-off,notifications-checks,check-alert,numformat,numformat-slash,numformat-webview}-{dark,light}`، همه با لمس/تایپ واقعی روی کنترل‌های 067/075/076. مقایسه روی artifact `native-screenshots` با `formdelta.py` (|ΔCy| متن‌های هم‌نام، dp؛ هر دو تم برابر)، run 52010023194 (head `cd587aa`):
+
+| نما | جفت‌شده | بیشینه / میانگین |ΔCy| |
+|---|---|---|
+| `security-off` (کارت وسط) | ۴ | ۰٫۸ / ۰٫۴۰ |
+| `security-on` (تمام‌صفحه) | ۶ | ۱٫۲ / ۰٫۶۵ |
+| `security-mismatch` / `-incomplete` / `-invalid` | ۷ | ۱٫۴ / ۰٫۷۸ |
+| `security-ready` | ۸ | ۱٫۸ / ۰٫۹۱ («✓ رمزها مطابقت دارند» و ردیف اثر انگشت) |
+| `after-security` (صفحه با «فعال») | ۹ | ۰٫۶ / ۰٫۳۲ |
+| `notifications` (کارت وسط) | ۷ | ۰٫۳ / ۰٫۲۱ |
+| `notifications-off` | ۶ | ۰٫۸ / ۰٫۳۱ |
+| `notifications-checks` / `check-alert` (تمام‌صفحه) | ۶ | ۰٫۳ / ۰٫۰۷ |
+| `numformat` / `-slash` (تمام‌صفحه) | ۱۴ | ۰٫۵ / ۰٫۱۵ |
+
+جای کارت وسط (`[16.5,336.2 360×200.7]` قفل خاموش، `[16.5,249.2 360×374.6]` اعلان‌ها) و تمام‌صفحه شدن (قفل روشن، زبانهٔ «چک وام و قسط»، برگهٔ ارقام) مثل مرجع. نقطه‌های رمز در head `cd587aa` ۱۷dp راست‌تر و با گام ۶ بودند (`pl-12` در مرجع بی‌اثر است چون `px-3` چیره است؛ `tracking-widest` در رمز پنهان دیده نمی‌شود) ⇒ اصلاح `bd4a9c4` (وسط کل کادر، گام ~۴٫۷).
+
+**تفاوت‌های عمدی/شناخته‌شده در تصویر:** کادر ساعت «21:00» در برابر «09:00 PM» مرجع (بالا)؛ نمونهٔ قالب‌ها خوانا (B119)؛ پیام کوتاه سراسری در عکس Native نیست (میزبان پیش‌نمایش نشان می‌دهد)؛ در `check-alert-light` مرجع رنگ متن گزینه‌ها وسط `transition` گرفته شده (گزینهٔ ۳ هنوز نارنجی، ۷ هنوز خاکستری)؛ سایهٔ `shadow-lg` دکمهٔ «تأیید و ذخیره» در تم روشن کشیده نمی‌شود.
+
+#### commitها و CI
+- کد `f9dbbc1` — run 52008283951: «Accounting and UI regression tests» ✅، «Build debug APK» ❌ (۱۳ آزمون `SettingsActionsScreenshotTest`: `setContent` دو بار در یک آزمون).
+- `47f24be` (آزمون: یک `setContent` در هر آزمون، هر تم یک مخزن تازه با `key`) — run 52009422635: «Build debug APK» ❌ فقط با خطای گذرای Maven (`MavenArtifactFetcher` IOException، ۳۳۷ آزمون Robolectric)؛ تکرار با commit مستندات.
+- `cd587aa` (مستندات) — run 52010023194: هر دو job ✅؛ artifact مقایسهٔ بالا.
+- `bd4a9c4` (اصلاح نقطه‌های رمز) — run 52011175955: هر دو job ✅. بررسی پیکسلی artifact `native-screenshots` همان run (`settings-security-{ready,mismatch}-{dark,light}`، هر دو کادر رمز): چهار نقطهٔ ۳dp با مرکزهای ۱۸۹٫۵ / ۱۹۴٫۲ / ۱۹۸٫۸ / ۲۰۳٫۵ ⇒ وسط **x≈۱۹۶٫۵** (= وسط کادر `[43.3 + 306.3/2]`) و **گام ۴٫۶۷dp** مثل مرجع WebView؛ اختلاف ۱۷dp برطرف شد.
+- commit مستندات پایانی (این بخش)؛ برش فقط با سبز بودن هر دو job روی head نهایی بسته شد.
