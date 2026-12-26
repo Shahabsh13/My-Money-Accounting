@@ -47,16 +47,16 @@ internal fun TodayTransactionsWidget(today: HomeTodayUi, onOpenTransaction: (Int
     // space-y-4 بین دو بخش.
     Column(verticalArrangement = Arrangement.spacedBy(15.dp)) {
         today.expenses?.let {
-            TodaySection("هزینه‌های امروز", "هیچ هزینه‌ای برای امروز ثبت نشده است.", it, expense = true, onOpenTransaction)
+            TodaySection("todayExpenses", "هزینه‌های امروز", "هیچ هزینه‌ای برای امروز ثبت نشده است.", it, expense = true, onOpenTransaction)
         }
         today.incomes?.let {
-            TodaySection("درآمدهای امروز", "هیچ درآمدی برای امروز ثبت نشده است.", it, expense = false, onOpenTransaction)
+            TodaySection("todayIncomes", "درآمدهای امروز", "هیچ درآمدی برای امروز ثبت نشده است.", it, expense = false, onOpenTransaction)
         }
     }
 }
 
 @Composable
-private fun TodaySection(title: String, emptyText: String, section: TodaySectionUi, expense: Boolean, onOpen: (Int) -> Unit) {
+private fun TodaySection(menuKey: String, title: String, emptyText: String, section: TodaySectionUi, expense: Boolean, onOpen: (Int) -> Unit) {
     val tone = if (expense) HomeColors.Rose else HomeColors.Emerald
     val icon = if (expense) Lucide.ArrowUpLeft else Lucide.ArrowDownRight
     val shape = RoundedCornerShape(22.5.dp)
@@ -93,15 +93,7 @@ private fun TodaySection(title: String, emptyText: String, section: TodaySection
                 null -> RowsList(section.rows, expense, tone, onOpen)
             }
         }
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(top = 10.375.dp, end = 10.375.dp)
-                .size(29.25.dp)
-                .clip(RoundedCornerShape(11.25.dp))
-                .background(HomeColors.WidgetMenuButton),
-            contentAlignment = Alignment.Center,
-        ) { LucideIcon(Lucide.Ellipsis, 18.dp, HomeColors.TextMuted) }
+        WidgetMenuButton(menuKey, Modifier.align(Alignment.TopEnd).padding(top = 10.375.dp, end = 10.375.dp))
     }
 }
 

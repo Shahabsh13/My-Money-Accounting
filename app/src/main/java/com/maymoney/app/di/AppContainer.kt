@@ -415,6 +415,14 @@ class AppContainer(context: Context) {
     val editSettings: com.maymoney.app.domain.usecase.settings.EditSettingsUseCase by lazy {
         com.maymoney.app.domain.usecase.settings.EditSettingsUseCase(settingsPageRepository, settingsWriteRepository)
     }
+    /** فاز C (C-8b): «تنظیمات صفحه اول»، منوی «…» ویجت‌ها و دکمهٔ تم خانه؛ فقط `stored_values` پایگاه پیش‌نمایش. */
+    val homeDisplayWriteRepository: com.maymoney.app.domain.repository.HomeDisplayWriteRepository by lazy {
+        com.maymoney.app.data.repository.HomeDisplayWriteRepositoryImpl(database.storedValueDao())
+    }
+
+    val editHomeDisplay: com.maymoney.app.domain.usecase.home.EditHomeDisplayUseCase by lazy {
+        com.maymoney.app.domain.usecase.home.EditHomeDisplayUseCase(homeDisplayWriteRepository)
+    }
     val getPermissionsPage: GetPermissionsPageUseCase by lazy { GetPermissionsPageUseCase(settingsPageRepository, devicePermissionRepository) }
 
     // بند ۶: «سال مالی و دوره‌ها» (فقط-خواندنی؛ پیش‌نمایش بستن سال با مانده‌های SQL؛ دورهٔ پیش‌فرض هرگز ذخیره نمی‌شود).

@@ -40,6 +40,7 @@ import com.maymoney.app.ui.components.LucideIcon
 internal fun LoansWidget(ui: LoansUi, onAction: (HomeAction) -> Unit) {
     val open = { onAction(HomeAction.Loans) }
     WidgetCard(
+        menuKey = "loansCard",
         title = "کارت اقساط و وام‌های بانکی",
         icon = Lucide.CreditCard,
         iconTint = HomeColors.Purple.icon,
@@ -85,6 +86,7 @@ internal fun LoansWidget(ui: LoansUi, onAction: (HomeAction) -> Unit) {
 @Composable
 internal fun BanksWidget(rows: List<BankRowUi>, onAction: (HomeAction) -> Unit) {
     WidgetCard(
+        menuKey = "banksCard",
         title = "حساب‌های بانکی",
         icon = Lucide.Landmark,
         iconTint = HomeColors.Sky.icon,

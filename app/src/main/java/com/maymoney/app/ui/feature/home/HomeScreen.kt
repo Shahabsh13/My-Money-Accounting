@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -85,8 +86,16 @@ fun HomeScreen(
     onDonutSlice: (Int) -> Unit = {},
     /** لمس کاشی میانبر نوع‌دار: فرم ثبت با قالب آن (۵ه-۲). */
     onShortcut: (com.maymoney.app.domain.model.TransactionTemplate) -> Unit = {},
+    /** فاز C (C-8b): باز/بستن منوی «…» ویجت (null = بستن). */
+    onWidgetMenu: (String?) -> Unit = {},
+    /** «مدیریت» منوی «…»: پنجرهٔ «تنظیمات صفحه اول». */
+    onManageWidgets: () -> Unit = {},
+    /** «حذف» منوی «…» (`ce`). */
+    onRemoveWidget: (String) -> Unit = {},
 ) {
     val density = LocalDensity.current
+    val anchors = remember { mutableStateMapOf<String, androidx.compose.ui.geometry.Rect>() }
+    val menu = WidgetMenuState(state.widgetMenu, onToggle = { key -> onWidgetMenu(if (state.widgetMenu == key) null else key) }, anchors = anchors)
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
@@ -94,6 +103,7 @@ fun HomeScreen(
         // گذر میانی: خانه با مرجع موبایل سنجیده شده است.
         LocalWebTextMetrics provides true,
         LocalWebTabularDigits provides true,
+        LocalWidgetMenu provides menu,
     ) {
         Box(modifier = modifier.fillMaxSize().background(HomeColors.ShellBackground)) {
             Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
@@ -134,6 +144,7 @@ fun HomeScreen(
                 }
             }
             HomeBottomNav(modifier = Modifier.align(Alignment.BottomCenter), onAction = onAction)
+            WidgetMenuOverlay(menu, onManage = { onWidgetMenu(null); onManageWidgets() }, onRemove = { onWidgetMenu(null); onRemoveWidget(it) }, onDismiss = { onWidgetMenu(null) })
         }
     }
 }

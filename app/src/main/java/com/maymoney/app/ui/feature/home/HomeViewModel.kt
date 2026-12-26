@@ -24,6 +24,8 @@ import com.maymoney.app.domain.usecase.home.GetRecentTransactionsUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeCardsUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeQuickListsUseCase
 import com.maymoney.app.domain.usecase.home.GetTodayTransactionsUseCase
+import com.maymoney.app.domain.usecase.home.EditHomeDisplayUseCase
+import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,6 +54,8 @@ class HomeViewModel(
     private val localToday: () -> JalaliDate = today,
     /** تاریخ میلادی محلی دستگاه برای «سررسید نزدیک» (`new Date()` در اسکریپت 090). */
     private val gregorianToday: () -> LocalDate = { LocalDate.now() },
+    /** فاز C (C-8b): منوی «…» (حذف ویجت) و دکمهٔ تم؛ بی آن خانه مثل ۵ب فقط‌خواندنی است. */
+    private val editDisplay: EditHomeDisplayUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(HomeUiState())
     private var summary: HomeSummary? = null
@@ -75,6 +79,46 @@ class HomeViewModel(
 
     init {
         refresh()
+    }
+
+    /** فاز C (C-8b): منوی «…» ویجت [key] باز (null ⇒ بسته). بی [editDisplay] کاری نمی‌کند. */
+    fun widgetMenu(key: String?) {
+        if (editDisplay == null) return
+        _state.update { it.copy(widgetMenu = key) }
+    }
+
+    /** «حذف» منوی «…» (`ce`): `hesabno:homeWidgets` با [key] = false، پیام محلی و خواندن دوباره. */
+    fun removeWidget(key: String) {
+        val e = editDisplay ?: return
+        _state.update { it.copy(widgetMenu = null) }
+        viewModelScope.launch {
+            val text = e.removeWidget(key)
+            _state.update { it.copy(homeToast = HomeToastUi.of(text)) }
+            refresh()
+        }
+    }
+
+    /** دکمهٔ تم سربرگ (`N`): `hesabno:theme` برعکس، پیام سراسری و خواندن دوباره. */
+    fun toggleTheme() {
+        val e = editDisplay ?: return
+        viewModelScope.launch {
+            val (_, text) = e.toggleTheme()
+            _state.update { it.copy(toast = TransactionToastUi(TransactionToastUi.nextId(), TransactionToastUi.clean(text))) }
+            refresh()
+        }
+    }
+
+    /** پیام کوتاه محلی خانه از بیرون (پنجرهٔ «تنظیمات صفحه اول» باز از منوی «…»). */
+    fun showToast(toast: HomeToastUi) {
+        _state.update { it.copy(homeToast = toast) }
+    }
+
+    fun consumeHomeToast(id: Long) {
+        _state.update { if (it.homeToast?.id == id) it.copy(homeToast = null) else it }
+    }
+
+    fun consumeToast() {
+        _state.update { it.copy(toast = null) }
     }
 
     /** خواندن دوبارهٔ همه‌چیز (مثلاً بعد از مهاجرت). */

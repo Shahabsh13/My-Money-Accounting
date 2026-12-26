@@ -110,6 +110,27 @@ class HomePalette private constructor(val isLight: Boolean) {
     val WidgetSurface = pick(0xFF181B20, 0xFFEEF3F6)
     val WidgetMenuButton = pick(0xFF2C323B, 0xFFE2E8F0)
     val WidgetIconBorder = pick(0xFF46515F, 0xFFC8D5DE)
+    /** فاز C (C-8b): «…» باز (`bg-stone-800 ring-1`؛ حلقهٔ ۱px به رنگ آیکون). */
+    val WidgetMenuButtonOpen = pick(0xFF2C323B, 0xFFF1F5F9)
+
+    // فاز C (C-8b): منوی «…» ویجت (`fc`). قاعدهٔ سراسری `[class*="bg-stone-800"]` کلاس `hover:bg-stone-800` «مدیریت» را هم می‌گیرد.
+    val MenuBg = pick(0xFF181B20, 0xFFEEF3F6)
+    val MenuBorder = pick(0xFF39414D, 0xFFC8D5DE)
+    val MenuDivider = pick(0xFF292524, 0xFFE2E8F0)
+    val MenuManageBg = pick(0xFF252A32, 0xFFF8FBFD)
+    val MenuManageText = pick(0xFFE5E7EB, 0xFF475569)
+    val MenuManageIcon = pick(0xFFC27AFF, 0xFF695085)
+    val MenuRemoveBg = pick(0x00000000, 0xFFF7E8E9)
+    val MenuRemoveText = pick(0xFFFF637E, 0xFF813041)
+    val MenuRemoveIcon = pick(0xFFFF637E, 0xFFC91C36)
+    val MenuWeight = weight(FontWeight.Bold, FontWeight.Medium)
+
+    // فاز C (C-8b): پیام کوتاه محلی خانه (`W`).
+    val HomeToastBg = pick(0xFF181B20, 0xFFEEF3F6)
+    val HomeToastBorder = pick(0xFF39414D, 0xFFC8D5DE)
+    val HomeToastText = pick(0xFFE5E7EB, 0xFF445266)
+    val HomeToastIcon = pick(0xFF00D492, 0xFF007B40)
+    val HomeToastWeight = weight(FontWeight.Bold, FontWeight.Medium)
     val WidgetActionBg = pick(0xFF2C323B, 0xFFE1E8ED)
     val WidgetActionBorder = pick(0xFF596575, 0xFFC8D5DE)
     val WidgetActionWeight = weight(FontWeight.Bold, FontWeight.Medium)

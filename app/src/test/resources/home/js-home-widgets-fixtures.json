@@ -1,0 +1,4527 @@
+{
+ "cl": [
+  "receivablesPayables",
+  "payamBank",
+  "quickAccess",
+  "todayExpenses",
+  "chartCategoryBars",
+  "chartDonut",
+  "shortcuts",
+  "recurring",
+  "checksCard",
+  "loansCard",
+  "banksCard",
+  "recentTransactions"
+ ],
+ "dl": {
+  "chartCategoryBars": true,
+  "chartDonut": true,
+  "shortcuts": true,
+  "quickAccess": true,
+  "recurring": true,
+  "todayTransactions": true,
+  "todayExpenses": true,
+  "todayIncomes": true,
+  "receivablesPayables": true,
+  "checksCard": true,
+  "loansCard": true,
+  "banksCard": true,
+  "recentTransactions": true,
+  "payamBank": true,
+  "order": [
+   "receivablesPayables",
+   "payamBank",
+   "quickAccess",
+   "todayExpenses",
+   "chartCategoryBars",
+   "chartDonut",
+   "shortcuts",
+   "recurring",
+   "checksCard",
+   "loansCard",
+   "banksCard",
+   "recentTransactions"
+  ]
+ },
+ "iN": {
+  "receivablesPayables": {
+   "label": "نوار طلب از اشخاص و بدهی/اقساط",
+   "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط"
+  },
+  "payamBank": {
+   "label": "ویجت پیامبانک و پیامک بانکی",
+   "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب"
+  },
+  "quickAccess": {
+   "label": "ویجت دسترسی سریع",
+   "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها"
+  },
+  "todayExpenses": {
+   "label": "هزینه‌ها و درآمدهای امروز",
+   "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری"
+  },
+  "chartCategoryBars": {
+   "label": "نمودار افقی سرفصل‌ها",
+   "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم"
+  },
+  "chartDonut": {
+   "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+   "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها"
+  },
+  "shortcuts": {
+   "label": "میانبرهای سریع ثبت تراکنش",
+   "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک"
+  },
+  "recurring": {
+   "label": "تراکنش‌های دوره‌ای و سررسیدها",
+   "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری"
+  },
+  "checksCard": {
+   "label": "کارت یادآوری چک‌های صیادی",
+   "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان"
+  },
+  "loansCard": {
+   "label": "کارت اقساط و وام‌های بانکی",
+   "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها"
+  },
+  "banksCard": {
+   "label": "کارت حساب‌های بانکی و مانده",
+   "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت"
+  },
+  "recentTransactions": {
+   "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+   "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی"
+  }
+ },
+ "fixed": {
+  "keys": [
+   "payamBank",
+   "checksCard",
+   "quickAccess"
+  ],
+  "labels": [
+   "ویجت پیامبانک و پیامک بانکی",
+   "کارت یادآوری چک‌های صیادی",
+   "ویجت دسترسی سریع"
+  ]
+ },
+ "scenarios": [
+  {
+   "name": "settings-move-save",
+   "seed": {
+    "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+   },
+   "start": {
+    "dialog": null,
+    "toasts": [],
+    "storage": {
+     "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+    }
+   },
+   "steps": [
+    {
+     "step": "openSettings",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "activeCount": "۹",
+       "inactiveCount": "۳",
+       "active": [
+        {
+         "key": "receivablesPayables",
+         "number": "۱",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۲",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۳",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۴",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۵",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۶",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۷",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۸",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۹",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "down",
+     "arg": "receivablesPayables",
+     "after": {
+      "dialog": {
+       "activeCount": "۹",
+       "inactiveCount": "۳",
+       "active": [
+        {
+         "key": "todayExpenses",
+         "number": "۱",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۲",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۳",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۴",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۵",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۶",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۷",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۸",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۹",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "up",
+     "arg": "chartDonut",
+     "after": {
+      "dialog": {
+       "activeCount": "۹",
+       "inactiveCount": "۳",
+       "active": [
+        {
+         "key": "todayExpenses",
+         "number": "۱",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۲",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۳",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۴",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۵",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۶",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۷",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۸",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۹",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "remove",
+     "arg": "shortcuts",
+     "after": {
+      "dialog": {
+       "activeCount": "۸",
+       "inactiveCount": "۴",
+       "active": [
+        {
+         "key": "todayExpenses",
+         "number": "۱",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۲",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۳",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۴",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۵",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۶",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۷",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۸",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        },
+        {
+         "key": "shortcuts",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "add",
+     "arg": "shortcuts",
+     "after": {
+      "dialog": {
+       "activeCount": "۹",
+       "inactiveCount": "۳",
+       "active": [
+        {
+         "key": "todayExpenses",
+         "number": "۱",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۲",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۳",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۴",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۵",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۶",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۷",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۸",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۹",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "remove",
+     "arg": "loansCard",
+     "after": {
+      "dialog": {
+       "activeCount": "۸",
+       "inactiveCount": "۴",
+       "active": [
+        {
+         "key": "todayExpenses",
+         "number": "۱",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۲",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۳",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۴",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۵",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۶",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۷",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۸",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        },
+        {
+         "key": "loansCard",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "drag",
+     "arg": [
+      "recentTransactions",
+      "todayExpenses"
+     ],
+     "after": {
+      "dialog": {
+       "activeCount": "۸",
+       "inactiveCount": "۴",
+       "active": [
+        {
+         "key": "recentTransactions",
+         "number": "۱",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۲",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۳",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۴",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۵",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۶",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۷",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۸",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        },
+        {
+         "key": "loansCard",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "touchDrag",
+     "arg": [
+      "chartCategoryBars",
+      "receivablesPayables"
+     ],
+     "after": {
+      "dialog": {
+       "activeCount": "۸",
+       "inactiveCount": "۴",
+       "active": [
+        {
+         "key": "recentTransactions",
+         "number": "۱",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۲",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۳",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۴",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۵",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۶",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۷",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۸",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        },
+        {
+         "key": "loansCard",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "save",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "تنظیمات صفحه اول به‌روزرسانی شد.",
+        "scope": "global"
+       },
+       {
+        "text": "تنظیمات صفحه اول با موفقیت ذخیره شد ✓",
+        "scope": "global"
+       }
+      ],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":true,\"chartDonut\":true,\"shortcuts\":true,\"quickAccess\":false,\"recurring\":true,\"todayTransactions\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"receivablesPayables\":true,\"checksCard\":false,\"loansCard\":false,\"banksCard\":true,\"recentTransactions\":true,\"payamBank\":false,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartCategoryBars\",\"receivablesPayables\",\"chartDonut\",\"recurring\",\"banksCard\",\"shortcuts\",\"payamBank\",\"quickAccess\",\"checksCard\",\"loansCard\"]}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "settings-custom-close",
+   "seed": {
+    "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+   },
+   "start": {
+    "dialog": null,
+    "toasts": [],
+    "storage": {
+     "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+    }
+   },
+   "steps": [
+    {
+     "step": "openSettings",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "activeCount": "۶",
+       "inactiveCount": "۶",
+       "active": [
+        {
+         "key": "recentTransactions",
+         "number": "۱",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۲",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۳",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۴",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۵",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۶",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "banksCard",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "remove",
+     "arg": "chartDonut",
+     "after": {
+      "dialog": {
+       "activeCount": "۵",
+       "inactiveCount": "۷",
+       "active": [
+        {
+         "key": "recentTransactions",
+         "number": "۱",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۲",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۳",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۴",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۵",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "banksCard",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        },
+        {
+         "key": "chartDonut",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "close",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "openSettings",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "activeCount": "۶",
+       "inactiveCount": "۶",
+       "active": [
+        {
+         "key": "recentTransactions",
+         "number": "۱",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۲",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۳",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۴",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۵",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۶",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "banksCard",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "settings-today-pair",
+   "seed": {
+    "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+   },
+   "start": {
+    "dialog": null,
+    "toasts": [],
+    "storage": {
+     "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+    }
+   },
+   "steps": [
+    {
+     "step": "openSettings",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "activeCount": "۶",
+       "inactiveCount": "۶",
+       "active": [
+        {
+         "key": "recentTransactions",
+         "number": "۱",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۲",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۳",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۴",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۵",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۶",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "banksCard",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "remove",
+     "arg": "todayExpenses",
+     "after": {
+      "dialog": {
+       "activeCount": "۵",
+       "inactiveCount": "۷",
+       "active": [
+        {
+         "key": "recentTransactions",
+         "number": "۱",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۲",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۳",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۴",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۵",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "banksCard",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        },
+        {
+         "key": "todayExpenses",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "add",
+     "arg": "todayExpenses",
+     "after": {
+      "dialog": {
+       "activeCount": "۶",
+       "inactiveCount": "۶",
+       "active": [
+        {
+         "key": "recentTransactions",
+         "number": "۱",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۲",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۳",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۴",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۵",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۶",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "banksCard",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "remove",
+     "arg": "todayExpenses",
+     "after": {
+      "dialog": {
+       "activeCount": "۵",
+       "inactiveCount": "۷",
+       "active": [
+        {
+         "key": "recentTransactions",
+         "number": "۱",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۲",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۳",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۴",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۵",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "banksCard",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        },
+        {
+         "key": "todayExpenses",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "save",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "تنظیمات صفحه اول به‌روزرسانی شد.",
+        "scope": "global"
+       },
+       {
+        "text": "تنظیمات صفحه اول با موفقیت ذخیره شد ✓",
+        "scope": "global"
+       }
+      ],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"quickAccess\":false,\"recurring\":false,\"todayTransactions\":true,\"todayExpenses\":false,\"todayIncomes\":false,\"receivablesPayables\":true,\"checksCard\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"payamBank\":false,\"order\":[\"recentTransactions\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\",\"payamBank\",\"quickAccess\",\"checksCard\",\"todayExpenses\"]}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "settings-all-off",
+   "seed": {
+    "hesabno:homeWidgets": "{\"receivablesPayables\":false,\"todayExpenses\":false,\"todayIncomes\":false,\"chartCategoryBars\":false,\"chartDonut\":false,\"shortcuts\":false,\"recurring\":false,\"loansCard\":false,\"banksCard\":false,\"recentTransactions\":false,\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+   },
+   "start": {
+    "dialog": null,
+    "toasts": [],
+    "storage": {
+     "hesabno:homeWidgets": "{\"receivablesPayables\":false,\"todayExpenses\":false,\"todayIncomes\":false,\"chartCategoryBars\":false,\"chartDonut\":false,\"shortcuts\":false,\"recurring\":false,\"loansCard\":false,\"banksCard\":false,\"recentTransactions\":false,\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+    }
+   },
+   "steps": [
+    {
+     "step": "openSettings",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "activeCount": "۰",
+       "inactiveCount": "۱۲",
+       "active": [],
+       "inactive": [
+        {
+         "key": "receivablesPayables",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "todayExpenses",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        },
+        {
+         "key": "loansCard",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "hidden": false
+        }
+       ],
+       "empty": [
+        "هیچ ویجتی در داشبورد فعال نیست. از بخش پایین ویجت اضافه کنید."
+       ]
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":false,\"todayExpenses\":false,\"todayIncomes\":false,\"chartCategoryBars\":false,\"chartDonut\":false,\"shortcuts\":false,\"recurring\":false,\"loansCard\":false,\"banksCard\":false,\"recentTransactions\":false,\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "add",
+     "arg": "banksCard",
+     "after": {
+      "dialog": {
+       "activeCount": "۱",
+       "inactiveCount": "۱۱",
+       "active": [
+        {
+         "key": "banksCard",
+         "number": "۱",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": true,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "receivablesPayables",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "todayExpenses",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        },
+        {
+         "key": "loansCard",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":false,\"todayExpenses\":false,\"todayIncomes\":false,\"chartCategoryBars\":false,\"chartDonut\":false,\"shortcuts\":false,\"recurring\":false,\"loansCard\":false,\"banksCard\":false,\"recentTransactions\":false,\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "add",
+     "arg": "chartDonut",
+     "after": {
+      "dialog": {
+       "activeCount": "۲",
+       "inactiveCount": "۱۰",
+       "active": [
+        {
+         "key": "banksCard",
+         "number": "۱",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۲",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "receivablesPayables",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "todayExpenses",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        },
+        {
+         "key": "loansCard",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":false,\"todayExpenses\":false,\"todayIncomes\":false,\"chartCategoryBars\":false,\"chartDonut\":false,\"shortcuts\":false,\"recurring\":false,\"loansCard\":false,\"banksCard\":false,\"recentTransactions\":false,\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "up",
+     "arg": "chartDonut",
+     "after": {
+      "dialog": {
+       "activeCount": "۲",
+       "inactiveCount": "۱۰",
+       "active": [
+        {
+         "key": "chartDonut",
+         "number": "۱",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۲",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "receivablesPayables",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "todayExpenses",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        },
+        {
+         "key": "loansCard",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":false,\"todayExpenses\":false,\"todayIncomes\":false,\"chartCategoryBars\":false,\"chartDonut\":false,\"shortcuts\":false,\"recurring\":false,\"loansCard\":false,\"banksCard\":false,\"recentTransactions\":false,\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "save",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "تنظیمات صفحه اول به‌روزرسانی شد.",
+        "scope": "global"
+       },
+       {
+        "text": "تنظیمات صفحه اول با موفقیت ذخیره شد ✓",
+        "scope": "global"
+       }
+      ],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":false,\"quickAccess\":false,\"recurring\":false,\"todayTransactions\":true,\"todayExpenses\":false,\"todayIncomes\":false,\"receivablesPayables\":false,\"checksCard\":false,\"loansCard\":false,\"banksCard\":true,\"recentTransactions\":false,\"payamBank\":false,\"order\":[\"chartDonut\",\"banksCard\",\"receivablesPayables\",\"payamBank\",\"quickAccess\",\"todayExpenses\",\"chartCategoryBars\",\"shortcuts\",\"recurring\",\"checksCard\",\"loansCard\",\"recentTransactions\"]}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "home-manage-save",
+   "seed": {
+    "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+   },
+   "start": {
+    "dialog": null,
+    "toasts": [],
+    "storage": {
+     "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+    }
+   },
+   "steps": [
+    {
+     "step": "openHome",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "activeCount": "۶",
+       "inactiveCount": "۶",
+       "active": [
+        {
+         "key": "recentTransactions",
+         "number": "۱",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۲",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۳",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۴",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۵",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۶",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "banksCard",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "down",
+     "arg": "recentTransactions",
+     "after": {
+      "dialog": {
+       "activeCount": "۶",
+       "inactiveCount": "۶",
+       "active": [
+        {
+         "key": "todayExpenses",
+         "number": "۱",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۲",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۳",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۴",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۵",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۶",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "banksCard",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "remove",
+     "arg": "receivablesPayables",
+     "after": {
+      "dialog": {
+       "activeCount": "۵",
+       "inactiveCount": "۷",
+       "active": [
+        {
+         "key": "todayExpenses",
+         "number": "۱",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۲",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۳",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۴",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۵",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "banksCard",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        },
+        {
+         "key": "receivablesPayables",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "add",
+     "arg": "recurring",
+     "after": {
+      "dialog": {
+       "activeCount": "۶",
+       "inactiveCount": "۶",
+       "active": [
+        {
+         "key": "todayExpenses",
+         "number": "۱",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۲",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۳",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۴",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۵",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۶",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "banksCard",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        },
+        {
+         "key": "receivablesPayables",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "save",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "تنظیمات ویجت‌های صفحه اول با موفقیت ذخیره شد",
+        "scope": "home"
+       },
+       {
+        "text": "تنظیمات صفحه اول با موفقیت ذخیره شد ✓",
+        "scope": "home"
+       }
+      ],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"quickAccess\":false,\"recurring\":true,\"todayTransactions\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"receivablesPayables\":false,\"checksCard\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"payamBank\":false,\"order\":[\"todayExpenses\",\"recentTransactions\",\"chartDonut\",\"shortcuts\",\"loansCard\",\"recurring\",\"banksCard\",\"chartCategoryBars\",\"payamBank\",\"quickAccess\",\"checksCard\",\"receivablesPayables\"]}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "home-remove-widgets",
+   "seed": {
+    "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+   },
+   "start": {
+    "dialog": null,
+    "toasts": [],
+    "storage": {
+     "hesabno:homeWidgets": "{\"receivablesPayables\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"chartCategoryBars\":false,\"chartDonut\":true,\"shortcuts\":true,\"recurring\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"],\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+    }
+   },
+   "steps": [
+    {
+     "step": "removeFromHome",
+     "arg": "chartDonut",
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "ویجت با موفقیت از صفحه اصلی حذف شد",
+        "scope": "home"
+       }
+      ],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":false,\"chartDonut\":false,\"shortcuts\":true,\"quickAccess\":false,\"recurring\":false,\"todayTransactions\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"receivablesPayables\":true,\"checksCard\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"payamBank\":false,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"]}"
+      }
+     }
+    },
+    {
+     "step": "removeFromHome",
+     "arg": "todayExpenses",
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "ویجت با موفقیت از صفحه اصلی حذف شد",
+        "scope": "home"
+       }
+      ],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":false,\"chartDonut\":false,\"shortcuts\":true,\"quickAccess\":false,\"recurring\":false,\"todayTransactions\":true,\"todayExpenses\":false,\"todayIncomes\":true,\"receivablesPayables\":true,\"checksCard\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"payamBank\":false,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"]}"
+      }
+     }
+    },
+    {
+     "step": "removeFromHome",
+     "arg": "todayIncomes",
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "ویجت با موفقیت از صفحه اصلی حذف شد",
+        "scope": "home"
+       }
+      ],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":false,\"chartDonut\":false,\"shortcuts\":true,\"quickAccess\":false,\"recurring\":false,\"todayTransactions\":true,\"todayExpenses\":false,\"todayIncomes\":false,\"receivablesPayables\":true,\"checksCard\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"payamBank\":false,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"]}"
+      }
+     }
+    },
+    {
+     "step": "openHome",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "activeCount": "۴",
+       "inactiveCount": "۸",
+       "active": [
+        {
+         "key": "recentTransactions",
+         "number": "۱",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۲",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۳",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۴",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "todayExpenses",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":false,\"chartDonut\":false,\"shortcuts\":true,\"quickAccess\":false,\"recurring\":false,\"todayTransactions\":true,\"todayExpenses\":false,\"todayIncomes\":false,\"receivablesPayables\":true,\"checksCard\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"payamBank\":false,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"]}"
+      }
+     }
+    },
+    {
+     "step": "close",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":false,\"chartDonut\":false,\"shortcuts\":true,\"quickAccess\":false,\"recurring\":false,\"todayTransactions\":true,\"todayExpenses\":false,\"todayIncomes\":false,\"receivablesPayables\":true,\"checksCard\":false,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"payamBank\":false,\"order\":[\"recentTransactions\",\"todayExpenses\",\"chartDonut\",\"receivablesPayables\",\"shortcuts\",\"loansCard\",\"banksCard\",\"chartCategoryBars\",\"recurring\"]}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "theme-toggle",
+   "seed": {},
+   "start": {
+    "dialog": null,
+    "toasts": [],
+    "storage": {}
+   },
+   "steps": [
+    {
+     "step": "toggleTheme",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "تم روشن فعال شد ☀️",
+        "scope": "global"
+       }
+      ],
+      "storage": {
+       "hesabno:theme": "light"
+      }
+     }
+    },
+    {
+     "step": "toggleTheme",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "تم تیره فعال شد 🌙",
+        "scope": "global"
+       }
+      ],
+      "storage": {
+       "hesabno:theme": "dark"
+      }
+     }
+    },
+    {
+     "step": "toggleTheme",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "تم روشن فعال شد ☀️",
+        "scope": "global"
+       }
+      ],
+      "storage": {
+       "hesabno:theme": "light"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "theme-toggle-light",
+   "seed": {
+    "hesabno:theme": "light"
+   },
+   "start": {
+    "dialog": null,
+    "toasts": [],
+    "storage": {
+     "hesabno:theme": "light"
+    }
+   },
+   "steps": [
+    {
+     "step": "toggleTheme",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "تم تیره فعال شد 🌙",
+        "scope": "global"
+       }
+      ],
+      "storage": {
+       "hesabno:theme": "dark"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "theme-toggle-unknown",
+   "seed": {
+    "hesabno:theme": "sepia"
+   },
+   "start": {
+    "dialog": null,
+    "toasts": [],
+    "storage": {
+     "hesabno:theme": "sepia"
+    }
+   },
+   "steps": [
+    {
+     "step": "toggleTheme",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "تم روشن فعال شد ☀️",
+        "scope": "global"
+       }
+      ],
+      "storage": {
+       "hesabno:theme": "light"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "name": "B120-fixed-widgets-counted",
+   "seed": {
+    "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+   },
+   "start": {
+    "dialog": null,
+    "toasts": [],
+    "storage": {
+     "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+    }
+   },
+   "steps": [
+    {
+     "step": "openSettings",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "activeCount": "۹",
+       "inactiveCount": "۳",
+       "active": [
+        {
+         "key": "receivablesPayables",
+         "number": "۱",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۲",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۳",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۴",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۵",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۶",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۷",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۸",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۹",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "reset",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "activeCount": "۱۲",
+       "inactiveCount": "۰",
+       "active": [
+        {
+         "key": "receivablesPayables",
+         "number": "۱",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "number": "۲",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "number": "۳",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۴",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۵",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۶",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۷",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۸",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "checksCard",
+         "number": "۹",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "loansCard",
+         "number": "۱۰",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۱۱",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۱۲",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [],
+       "empty": [
+        "تمام ویجت‌های موجود در داشبورد فعال هستند."
+       ]
+      },
+      "toasts": [
+       {
+        "text": "چیدمان ویجت‌ها به حالت پیش‌فرض بازنشانی شد.",
+        "scope": "global"
+       }
+      ],
+      "storage": {
+       "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "remove",
+     "arg": "todayExpenses",
+     "after": {
+      "dialog": {
+       "activeCount": "۱۱",
+       "inactiveCount": "۱",
+       "active": [
+        {
+         "key": "receivablesPayables",
+         "number": "۱",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "number": "۲",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "number": "۳",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۴",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۵",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۶",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۷",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "checksCard",
+         "number": "۸",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "loansCard",
+         "number": "۹",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۱۰",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۱۱",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "todayExpenses",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false}"
+      }
+     }
+    },
+    {
+     "step": "save",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "تنظیمات صفحه اول به‌روزرسانی شد.",
+        "scope": "global"
+       },
+       {
+        "text": "تنظیمات صفحه اول با موفقیت ذخیره شد ✓",
+        "scope": "global"
+       }
+      ],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":true,\"chartDonut\":true,\"shortcuts\":true,\"quickAccess\":true,\"recurring\":true,\"todayTransactions\":true,\"todayExpenses\":false,\"todayIncomes\":false,\"receivablesPayables\":true,\"checksCard\":true,\"loansCard\":true,\"banksCard\":true,\"recentTransactions\":true,\"payamBank\":true,\"order\":[\"receivablesPayables\",\"payamBank\",\"quickAccess\",\"chartCategoryBars\",\"chartDonut\",\"shortcuts\",\"recurring\",\"checksCard\",\"loansCard\",\"banksCard\",\"recentTransactions\",\"todayExpenses\"]}"
+      }
+     }
+    }
+   ],
+   "note": "WebView: سه ویجت ثابت (پیامبانک، چک‌ها، دسترسی سریع) را 095 فقط با برچسب پنهان می‌کند؛ در شمار «سایر ویجت‌ها» هستند (پیام «تمام ویجت‌ها فعال‌اند» هرگز نمی‌آید)، «پیش‌فرض» آن‌ها را روشن و جزو «فعال» می‌کند (شماره‌ها ۱، ۴، ۵… می‌پرند) و «ذخیره» true می‌نویسد."
+  },
+  {
+   "name": "B121-unknown-keys-listed",
+   "seed": {
+    "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false,\"chartTrend\":true,\"todayIncomes\":true,\"order\":[\"chartTrend\",\"receivablesPayables\",\"todayIncomes\",\"todayExpenses\",\"legacyWidget\",\"chartCategoryBars\",\"chartDonut\",\"shortcuts\",\"recurring\",\"loansCard\",\"banksCard\",\"recentTransactions\"]}"
+   },
+   "start": {
+    "dialog": null,
+    "toasts": [],
+    "storage": {
+     "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false,\"chartTrend\":true,\"todayIncomes\":true,\"order\":[\"chartTrend\",\"receivablesPayables\",\"todayIncomes\",\"todayExpenses\",\"legacyWidget\",\"chartCategoryBars\",\"chartDonut\",\"shortcuts\",\"recurring\",\"loansCard\",\"banksCard\",\"recentTransactions\"]}"
+    }
+   },
+   "steps": [
+    {
+     "step": "openHome",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "activeCount": "۱۱",
+       "inactiveCount": "۴",
+       "active": [
+        {
+         "key": "chartTrend",
+         "number": "۱",
+         "label": "chartTrend",
+         "desc": "ویجت داشبورد",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۲",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "todayIncomes",
+         "number": "۳",
+         "label": "todayIncomes",
+         "desc": "ویجت داشبورد",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۴",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۵",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۶",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۷",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۸",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۹",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۱۰",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۱۱",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "legacyWidget",
+         "label": "legacyWidget",
+         "desc": "ویجت داشبورد",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"payamBank\":false,\"checksCard\":false,\"quickAccess\":false,\"chartTrend\":true,\"todayIncomes\":true,\"order\":[\"chartTrend\",\"receivablesPayables\",\"todayIncomes\",\"todayExpenses\",\"legacyWidget\",\"chartCategoryBars\",\"chartDonut\",\"shortcuts\",\"recurring\",\"loansCard\",\"banksCard\",\"recentTransactions\"]}"
+      }
+     }
+    },
+    {
+     "step": "save",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "تنظیمات ویجت‌های صفحه اول با موفقیت ذخیره شد",
+        "scope": "home"
+       },
+       {
+        "text": "تنظیمات صفحه اول با موفقیت ذخیره شد ✓",
+        "scope": "home"
+       }
+      ],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":true,\"chartDonut\":true,\"shortcuts\":true,\"quickAccess\":false,\"recurring\":true,\"todayTransactions\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"receivablesPayables\":true,\"checksCard\":false,\"loansCard\":true,\"banksCard\":true,\"recentTransactions\":true,\"payamBank\":false,\"order\":[\"chartTrend\",\"receivablesPayables\",\"todayIncomes\",\"todayExpenses\",\"legacyWidget\",\"chartCategoryBars\",\"chartDonut\",\"shortcuts\",\"recurring\",\"loansCard\",\"banksCard\",\"recentTransactions\"],\"chartTrend\":true}"
+      }
+     }
+    },
+    {
+     "step": "openSettings",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "activeCount": "۱۰",
+       "inactiveCount": "۴",
+       "active": [
+        {
+         "key": "receivablesPayables",
+         "number": "۱",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "todayIncomes",
+         "number": "۲",
+         "label": "todayIncomes",
+         "desc": "ویجت داشبورد",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۳",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۴",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۵",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۶",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۷",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "loansCard",
+         "number": "۸",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۹",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۱۰",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "legacyWidget",
+         "label": "legacyWidget",
+         "desc": "ویجت داشبورد",
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "hidden": true
+        },
+        {
+         "key": "checksCard",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "hidden": true
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":true,\"chartDonut\":true,\"shortcuts\":true,\"quickAccess\":false,\"recurring\":true,\"todayTransactions\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"receivablesPayables\":true,\"checksCard\":false,\"loansCard\":true,\"banksCard\":true,\"recentTransactions\":true,\"payamBank\":false,\"order\":[\"chartTrend\",\"receivablesPayables\",\"todayIncomes\",\"todayExpenses\",\"legacyWidget\",\"chartCategoryBars\",\"chartDonut\",\"shortcuts\",\"recurring\",\"loansCard\",\"banksCard\",\"recentTransactions\"],\"chartTrend\":true}"
+      }
+     }
+    }
+   ],
+   "note": "WebView: کلید حذف‌شدهٔ chartTrend (از منوی «…» خانه)، todayIncomes و کلید ناشناخته در ترتیب ذخیره‌شده با نام خام و «ویجت داشبورد» فهرست می‌شوند؛ صفحهٔ خانه هیچ‌کدام را جدا رسم نمی‌کند."
+  },
+  {
+   "name": "B120-no-stored-value",
+   "seed": {},
+   "start": {
+    "dialog": null,
+    "toasts": [],
+    "storage": {}
+   },
+   "steps": [
+    {
+     "step": "openSettings",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "activeCount": "۱۲",
+       "inactiveCount": "۰",
+       "active": [
+        {
+         "key": "receivablesPayables",
+         "number": "۱",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "number": "۲",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "number": "۳",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۴",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۵",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۶",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۷",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۸",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "checksCard",
+         "number": "۹",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "loansCard",
+         "number": "۱۰",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۱۱",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۱۲",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [],
+       "empty": [
+        "تمام ویجت‌های موجود در داشبورد فعال هستند."
+       ]
+      },
+      "toasts": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "remove",
+     "arg": "recentTransactions",
+     "after": {
+      "dialog": {
+       "activeCount": "۱۱",
+       "inactiveCount": "۱",
+       "active": [
+        {
+         "key": "receivablesPayables",
+         "number": "۱",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "number": "۲",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "number": "۳",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۴",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۵",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۶",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۷",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۸",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "checksCard",
+         "number": "۹",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "loansCard",
+         "number": "۱۰",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۱۱",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "recentTransactions",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {}
+     }
+    },
+    {
+     "step": "save",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "تنظیمات صفحه اول به‌روزرسانی شد.",
+        "scope": "global"
+       },
+       {
+        "text": "تنظیمات صفحه اول با موفقیت ذخیره شد ✓",
+        "scope": "global"
+       }
+      ],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":true,\"chartDonut\":true,\"shortcuts\":true,\"quickAccess\":true,\"recurring\":true,\"todayTransactions\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"receivablesPayables\":true,\"checksCard\":true,\"loansCard\":true,\"banksCard\":true,\"recentTransactions\":false,\"payamBank\":true,\"order\":[\"receivablesPayables\",\"payamBank\",\"quickAccess\",\"todayExpenses\",\"chartCategoryBars\",\"chartDonut\",\"shortcuts\",\"recurring\",\"checksCard\",\"loansCard\",\"banksCard\",\"recentTransactions\"]}"
+      }
+     }
+    }
+   ],
+   "note": "WebView بی مقدار ذخیره‌شده (پیش از پاک‌سازی 000b/095): سه ویجت ثابت روشن، پنهان ولی شمرده و در ترتیب فعال‌ها؛ «ذخیره» آن‌ها را true می‌نویسد."
+  },
+  {
+   "name": "B120-broken-json",
+   "seed": {
+    "hesabno:homeWidgets": "{oops"
+   },
+   "start": {
+    "dialog": null,
+    "toasts": [],
+    "storage": {
+     "hesabno:homeWidgets": "{oops"
+    }
+   },
+   "steps": [
+    {
+     "step": "openSettings",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "activeCount": "۱۲",
+       "inactiveCount": "۰",
+       "active": [
+        {
+         "key": "receivablesPayables",
+         "number": "۱",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "number": "۲",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "number": "۳",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۴",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۵",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۶",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۷",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۸",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "checksCard",
+         "number": "۹",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "loansCard",
+         "number": "۱۰",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۱۱",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۱۲",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [],
+       "empty": [
+        "تمام ویجت‌های موجود در داشبورد فعال هستند."
+       ]
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{oops"
+      }
+     }
+    },
+    {
+     "step": "down",
+     "arg": "receivablesPayables",
+     "after": {
+      "dialog": {
+       "activeCount": "۱۲",
+       "inactiveCount": "۰",
+       "active": [
+        {
+         "key": "payamBank",
+         "number": "۱",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "receivablesPayables",
+         "number": "۲",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "quickAccess",
+         "number": "۳",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۴",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۵",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۶",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۷",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۸",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "checksCard",
+         "number": "۹",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "loansCard",
+         "number": "۱۰",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "banksCard",
+         "number": "۱۱",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۱۲",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [],
+       "empty": [
+        "تمام ویجت‌های موجود در داشبورد فعال هستند."
+       ]
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{oops"
+      }
+     }
+    },
+    {
+     "step": "save",
+     "arg": null,
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "تنظیمات صفحه اول به‌روزرسانی شد.",
+        "scope": "global"
+       },
+       {
+        "text": "تنظیمات صفحه اول با موفقیت ذخیره شد ✓",
+        "scope": "global"
+       }
+      ],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":true,\"chartDonut\":true,\"shortcuts\":true,\"quickAccess\":true,\"recurring\":true,\"todayTransactions\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"receivablesPayables\":true,\"checksCard\":true,\"loansCard\":true,\"banksCard\":true,\"recentTransactions\":true,\"payamBank\":true,\"order\":[\"payamBank\",\"receivablesPayables\",\"quickAccess\",\"todayExpenses\",\"chartCategoryBars\",\"chartDonut\",\"shortcuts\",\"recurring\",\"checksCard\",\"loansCard\",\"banksCard\",\"recentTransactions\"]}"
+      }
+     }
+    }
+   ],
+   "note": "WebView: ذخیرهٔ خراب ⇒ dl؛ «پایین» نخستین ردیف آن را با ویجت ثابت پنهان «پیامبانک» جابه‌جا می‌کند (ترتیب دیدنی عوض نمی‌شود)."
+  },
+  {
+   "name": "B120-home-remove-fresh",
+   "seed": {},
+   "start": {
+    "dialog": null,
+    "toasts": [],
+    "storage": {}
+   },
+   "steps": [
+    {
+     "step": "removeFromHome",
+     "arg": "banksCard",
+     "after": {
+      "dialog": null,
+      "toasts": [
+       {
+        "text": "ویجت با موفقیت از صفحه اصلی حذف شد",
+        "scope": "home"
+       }
+      ],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":true,\"chartDonut\":true,\"shortcuts\":true,\"quickAccess\":true,\"recurring\":true,\"todayTransactions\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"receivablesPayables\":true,\"checksCard\":true,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"payamBank\":true,\"order\":[\"receivablesPayables\",\"payamBank\",\"quickAccess\",\"todayExpenses\",\"chartCategoryBars\",\"chartDonut\",\"shortcuts\",\"recurring\",\"checksCard\",\"loansCard\",\"banksCard\",\"recentTransactions\"]}"
+      }
+     }
+    },
+    {
+     "step": "openSettings",
+     "arg": null,
+     "after": {
+      "dialog": {
+       "activeCount": "۱۱",
+       "inactiveCount": "۱",
+       "active": [
+        {
+         "key": "receivablesPayables",
+         "number": "۱",
+         "label": "نوار طلب از اشخاص و بدهی/اقساط",
+         "desc": "خلاصه مبالغ طلبکاری و بدهکاری اشخاص و مانده کل اقساط",
+         "upDisabled": true,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "payamBank",
+         "number": "۲",
+         "label": "ویجت پیامبانک و پیامک بانکی",
+         "desc": "خواندن خودکار و استخراج سریع تراکنش از پیامک‌های بانک‌های عضو شتاب",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "quickAccess",
+         "number": "۳",
+         "label": "ویجت دسترسی سریع",
+         "desc": "دسترسی فوری با یک لمس به ثبت هزینه، درآمد، انتقال، چک، وام و حساب‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "todayExpenses",
+         "number": "۴",
+         "label": "هزینه‌ها و درآمدهای امروز",
+         "desc": "نمایش لیست و جمع هزینه‌ها و درآمدهای ثبت‌شده امروز همراه با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartCategoryBars",
+         "number": "۵",
+         "label": "نمودار افقی سرفصل‌ها",
+         "desc": "رتبه‌بندی دسته‌های پرخرج و پردرآمد با درصد سهم",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "chartDonut",
+         "number": "۶",
+         "label": "نمودار دایره‌ای دسته‌ها (دونات)",
+         "desc": "نمایش سهم درصدی دسته‌ها و توزیع مخارج در بازه‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "shortcuts",
+         "number": "۷",
+         "label": "میانبرهای سریع ثبت تراکنش",
+         "desc": "دکمه‌های الگوهای پرکاربرد مالی برای ثبت سریع با یک کلیک",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recurring",
+         "number": "۸",
+         "label": "تراکنش‌های دوره‌ای و سررسیدها",
+         "desc": "کارت مستقل اقساط، حقوق، اجاره و سررسیدها با دکمه ثبت فوری",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "checksCard",
+         "number": "۹",
+         "label": "کارت یادآوری چک‌های صیادی",
+         "desc": "نمایش تعداد و نزدیک‌ترین سررسید چک‌های در جریان",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": true
+        },
+        {
+         "key": "loansCard",
+         "number": "۱۰",
+         "label": "کارت اقساط و وام‌های بانکی",
+         "desc": "نمایش اقساط پیش‌رو و مانده بدهی وام‌ها",
+         "upDisabled": false,
+         "downDisabled": false,
+         "hidden": false
+        },
+        {
+         "key": "recentTransactions",
+         "number": "۱۱",
+         "label": "فهرست آخرین تراکنش‌های ثبت‌شده",
+         "desc": "نمایش ۵ سند اخیر ثبت‌شده همراه با وضعیت اصلاحی",
+         "upDisabled": false,
+         "downDisabled": true,
+         "hidden": false
+        }
+       ],
+       "inactive": [
+        {
+         "key": "banksCard",
+         "label": "کارت حساب‌های بانکی و مانده",
+         "desc": "فهرست بانک‌ها با مانده لحظه‌ای و باز شدن صورتحساب با لمس کارت",
+         "hidden": false
+        }
+       ],
+       "empty": []
+      },
+      "toasts": [],
+      "storage": {
+       "hesabno:homeWidgets": "{\"chartCategoryBars\":true,\"chartDonut\":true,\"shortcuts\":true,\"quickAccess\":true,\"recurring\":true,\"todayTransactions\":true,\"todayExpenses\":true,\"todayIncomes\":true,\"receivablesPayables\":true,\"checksCard\":true,\"loansCard\":true,\"banksCard\":false,\"recentTransactions\":true,\"payamBank\":true,\"order\":[\"receivablesPayables\",\"payamBank\",\"quickAccess\",\"todayExpenses\",\"chartCategoryBars\",\"chartDonut\",\"shortcuts\",\"recurring\",\"checksCard\",\"loansCard\",\"banksCard\",\"recentTransactions\"]}"
+      }
+     }
+    }
+   ],
+   "note": "WebView: «حذف» منوی «…» بی مقدار ذخیره‌شده `{...dl}` را با سه ویجت ثابت true می‌نویسد."
+  }
+ ]
+}

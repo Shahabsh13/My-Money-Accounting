@@ -45,6 +45,7 @@ import com.maymoney.app.ui.components.LucideIcon
 @Composable
 internal fun RecentTransactionsWidget(rows: List<RecentRowUi>, onAction: (HomeAction) -> Unit, onOpenTransaction: (Int) -> Unit) {
     WidgetCard(
+        menuKey = "recentTransactions",
         title = "آخرین تراکنش‌ها",
         icon = Lucide.ArrowLeftRight,
         iconTint = HomeColors.EmeraldStrong,

@@ -78,6 +78,7 @@ import com.maymoney.app.ui.feature.permissions.PermissionsViewModel
 import com.maymoney.app.ui.feature.settings.NotificationsDialogActions
 import com.maymoney.app.ui.feature.settings.NumberFormatDialogActions
 import com.maymoney.app.ui.feature.settings.SecurityDialogActions
+import com.maymoney.app.ui.feature.settings.SettingsAction
 import com.maymoney.app.ui.feature.settings.SettingsScreen
 import com.maymoney.app.ui.feature.settings.SettingsUiState
 import com.maymoney.app.ui.feature.settings.SettingsViewModel
@@ -116,6 +117,12 @@ import com.maymoney.app.domain.model.LinkedDocumentNotice
 import com.maymoney.app.ui.feature.home.HomeAction
 import com.maymoney.app.ui.feature.home.HomeScreen
 import com.maymoney.app.ui.feature.home.HomeViewModel
+import com.maymoney.app.ui.feature.home.HomeToast
+import com.maymoney.app.ui.feature.home.HomeToastUi
+import com.maymoney.app.ui.feature.homewidgets.HomeWidgetsActions
+import com.maymoney.app.ui.feature.homewidgets.HomeWidgetsDialog
+import com.maymoney.app.ui.feature.homewidgets.HomeWidgetsOrigin
+import com.maymoney.app.ui.feature.homewidgets.HomeWidgetsViewModel
 import com.maymoney.app.ui.feature.nativemigration.NativeMigrationScreen
 import com.maymoney.app.ui.feature.nativemigration.NativeMigrationViewModel
 import com.maymoney.app.ui.feature.transactions.TransactionCardActions
@@ -153,8 +160,12 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     getHomeBanks = container.getHomeBanks,
                     getRecentTransactions = container.getRecentTransactions,
                     localToday = PersianToday::currentLocal,
+                    // فاز C (C-8b): منوی «…» ویجت‌ها (حذف) و دکمهٔ تم؛ فقط `stored_values` پایگاه پیش‌نمایش.
+                    editDisplay = container.editHomeDisplay,
                 )
             }
+            // فاز C (C-8b): پنجرهٔ «تنظیمات صفحه اول» (`jk`) از «تنظیمات پایه» و منوی «…» خانه.
+            initializer { HomeWidgetsViewModel(edit = container.editHomeDisplay, storedValues = container.storedValueRepository) }
             // مرحلهٔ ۵د: ثبت سند ساده (آزمایشی؛ فقط پایگاه دادهٔ Native، هرگز kv_store/WebView).
             initializer {
                 AddTransactionViewModel(
@@ -396,6 +407,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val recurringViewModel = provider[RecurringViewModel::class.java]
         val projectFamilyViewModel = provider[ProjectFamilyViewModel::class.java]
         val settingsViewModel = provider[SettingsViewModel::class.java]
+        val homeWidgetsViewModel = provider[HomeWidgetsViewModel::class.java]
         val permissionsViewModel = provider[PermissionsViewModel::class.java]
         val fiscalYearsViewModel = provider[FiscalYearsViewModel::class.java]
         val backupViewModel = provider[BackupViewModel::class.java]
@@ -768,7 +780,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 // s("more")`) و Back سیستم به «بیشتر». C-8: «قفل امنیتی»، «اعلان‌ها» و «جداسازی ارقام» وصل‌اند؛ Back با پنجرهٔ
                 // باز فقط پنجره را می‌بندد (بی ذخیره). میزبان در تابع جدا (سقف ۶۴KB متد setContent).
                 BackHandler { if (settingsViewModel.dialogOpen) settingsViewModel.closeDialog() else openMore() }
-                SettingsHost(settingsViewModel, settingsState, openMore)
+                SettingsHost(settingsViewModel, settingsState, openMore, homeWidgetsViewModel)
             } else if (screen == SCREEN_PERMISSIONS) {
                 val permissionsState by permissionsViewModel.state.collectAsState()
                 // بند ۵: پنجرهٔ تمام‌صفحهٔ `oq` روی «بیشتر»؛ برگشت، «تأیید و ذخیره» (در WebView فقط بستن) و Back سیستم به «بیشتر».
@@ -1229,6 +1241,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             } else if (screen == SCREEN_HOME) {
                 val homeState by homeViewModel.state.collectAsState()
                 BackHandler { screen = SCREEN_MENU }
+                // فاز C (C-8b): Back اول منوی «…» باز را می‌بندد.
+                BackHandler(enabled = homeState.widgetMenu != null) { homeViewModel.widgetMenu(null) }
                 HomeScreen(
                     state = homeState,
                     onToggleHidden = homeViewModel::toggleHidden,
@@ -1245,6 +1259,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     },
                     // فاز C (C-1): ردیف‌های «تراکنش‌های امروز» و «آخرین تراکنش‌ها» (`onEditTransaction`) فرم ویرایش Native را باز می‌کنند.
                     onOpenTransaction = { openEdit(it, SCREEN_HOME) },
+                    // فاز C (C-8b): منوی «…» ویجت‌ها: «مدیریت» ⇒ «تنظیمات صفحه اول»، «حذف» ⇒ `ce`.
+                    onWidgetMenu = homeViewModel::widgetMenu,
+                    onManageWidgets = { homeWidgetsViewModel.open(HomeWidgetsOrigin.HOME) },
+                    onRemoveWidget = homeViewModel::removeWidget,
                     onAction = { action ->
                         // «مشاهده همه» و زبانهٔ «تراکنش‌ها» به فهرست بومی می‌روند؛ بقیه هنوز بومی نشده‌اند (فهرست در ممیزی ۵ه-۲:
                         // بانک ← صورتحساب بانک، وام‌ها، دوره‌ای، چک‌ها، پیام‌بانک، اشخاص، جزئیات hero، تقویم، اعلان، تم،
@@ -1266,6 +1284,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                             HomeAction.ShortcutSettings -> openRecurring(RecurringTab.SHORTCUTS, SCREEN_HOME)
                             // بند ۸-۲: آواتار سربرگ (`i9`، «مشاهده و ویرایش پروفایل کاربری») ← «ویرایش پروفایل».
                             HomeAction.Profile -> openProfile(SCREEN_HOME)
+                            // فاز C (C-8b): دکمهٔ تم سربرگ (`N`) ⇒ `hesabno:theme` و پیام سراسری.
+                            HomeAction.Theme -> homeViewModel.toggleTheme()
                             else -> Unit
                         }
                     },
@@ -1277,6 +1297,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onClose = ::finish,
                 )
             }
+            // فاز C (C-8b): پنجرهٔ «تنظیمات صفحه اول» و پیام کوتاه محلی خانه روی هر صفحه (میزبان در تابع جدا، سقف ۶۴KB متد).
+            HomeWidgetsHost(homeWidgetsViewModel, homeViewModel, showHomeToast = screen == SCREEN_HOME) { toast = it }
             notice?.let { LinkedDocumentNoticeDialog(it, noticeTheme) { notice = null } }
             toast?.let { t ->
                 TransactionToast(t, onUndo = undoDelete, onDone = { if (toast?.id == t.id) toast = null }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp))
@@ -1660,12 +1682,13 @@ private fun ProjectFamilyHost(vm: ProjectFamilyViewModel, state: ProjectFamilyUi
 
 /** C-8: میزبان «تنظیمات پایه» و پنجره‌های نوشتنی بیرون از بدنهٔ setContent («Method too large»). */
 @Composable
-private fun SettingsHost(vm: SettingsViewModel, state: SettingsUiState, onBack: () -> Unit) {
+private fun SettingsHost(vm: SettingsViewModel, state: SettingsUiState, onBack: () -> Unit, homeWidgets: HomeWidgetsViewModel) {
     val context = androidx.compose.ui.platform.LocalContext.current
     SettingsScreen(
         state = state,
         onBack = onBack,
-        onAction = vm::onAction,
+        // فاز C (C-8b): «تنظیمات صفحه اول» پنجرهٔ `jk` را باز می‌کند (پیام‌ها سراسری).
+        onAction = { action -> if (action == SettingsAction.HOME_WIDGETS) homeWidgets.open(HomeWidgetsOrigin.SETTINGS) else vm.onAction(action) },
         securityActions = SecurityDialogActions(
             onLock = vm::securityLock,
             onPin = vm::securityPin,
@@ -1695,4 +1718,50 @@ private fun SettingsHost(vm: SettingsViewModel, state: SettingsUiState, onBack: 
             onClose = vm::closeDialog,
         ),
     )
+}
+
+/**
+ * فاز C (C-8b): پنجرهٔ «تنظیمات صفحه اول» (Back بی ذخیره می‌بندد)، پیام‌های سراسری خانه و پنجره (به [onToast])، پیام محلی خانه
+ * (`W`، ۲٫۵ ثانیه، فقط روی خانه) و خواندن دوبارهٔ خانه پس از ذخیره. بیرون از `setContent` به‌خاطر سقف اندازهٔ متد.
+ */
+@Composable
+private fun HomeWidgetsHost(vm: HomeWidgetsViewModel, home: HomeViewModel, showHomeToast: Boolean, onToast: (TransactionToastUi) -> Unit) {
+    val state by vm.state.collectAsState()
+    val homeState by home.state.collectAsState()
+    LaunchedEffect(state.toast?.id, state.homeToast?.id) {
+        state.toast?.let(onToast)
+        state.homeToast?.let(home::showToast)
+        if (state.toast != null || state.homeToast != null) vm.consumeToast()
+    }
+    LaunchedEffect(homeState.toast?.id) {
+        homeState.toast?.let { onToast(it); home.consumeToast() }
+    }
+    LaunchedEffect(state.saved) { if (state.saved > 0) home.refresh() }
+    state.dialog?.let { ui ->
+        BackHandler { vm.close() }
+        HomeWidgetsDialog(
+            ui = ui,
+            themeRaw = state.themeRaw,
+            actions = HomeWidgetsActions(
+                onUp = vm::up,
+                onDown = vm::down,
+                onRemove = vm::remove,
+                onAdd = vm::add,
+                onDragStart = vm::dragStart,
+                onDragOver = vm::dragOver,
+                onDragEnd = vm::dragEnd,
+                onReset = vm::reset,
+                onSave = vm::save,
+                onClose = vm::close,
+            ),
+        )
+    }
+    val homeToast = homeState.homeToast
+    if (homeToast != null) {
+        LaunchedEffect(homeToast.id) {
+            kotlinx.coroutines.delay(HomeToastUi.DURATION_MS)
+            home.consumeHomeToast(homeToast.id)
+        }
+        if (showHomeToast || state.dialog != null) HomeToast(homeToast, homeState.themeRaw)
+    }
 }

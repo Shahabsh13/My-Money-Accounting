@@ -131,6 +131,8 @@ internal const val WEBVIEW_WRAPPED_BADGE_FONT_PX = 7f
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun WidgetCard(
+    /** کلید `hesabno:homeWidgets` برای منوی «…» (فاز C، C-8b). */
+    menuKey: String,
     title: String,
     icon: Lucide,
     iconTint: Color,
@@ -204,15 +206,7 @@ internal fun WidgetCard(
             content()
         }
         // absolute left-2.5 top-2.5 (نسبت به لبهٔ داخلی border).
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(start = 0.dp, top = 10.375.dp, end = 10.375.dp)
-                .size(29.25.dp)
-                .clip(RoundedCornerShape(11.25.dp))
-                .background(HomeColors.WidgetMenuButton),
-            contentAlignment = Alignment.Center,
-        ) { LucideIcon(Lucide.Ellipsis, 18.dp, HomeColors.TextMuted) }
+        WidgetMenuButton(menuKey, Modifier.align(Alignment.TopEnd).padding(top = 10.375.dp, end = 10.375.dp))
     }
 }
 
@@ -250,7 +244,7 @@ private fun WidgetActionButton(action: WidgetHeaderAction, compact: Boolean) {
 @Composable
 internal fun ReceivablesPayablesWidget(cards: HomeCardsUi, onAction: (HomeAction) -> Unit) {
     val open = { onAction(HomeAction.Accounts) }
-    WidgetCard(title = "طلب و بدهی اشخاص", icon = Lucide.Users, iconTint = HomeColors.EmeraldStrong, onHeaderClick = open) {
+    WidgetCard(menuKey = "receivablesPayables", title = "طلب و بدهی اشخاص", icon = Lucide.Users, iconTint = HomeColors.EmeraldStrong, onHeaderClick = open) {
         val shape = RoundedCornerShape(15.dp)
         Row(
             modifier = Modifier

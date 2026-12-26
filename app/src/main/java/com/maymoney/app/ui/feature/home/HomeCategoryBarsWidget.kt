@@ -94,15 +94,7 @@ internal fun CategoryBarsWidget(ui: CategoryBarsUi, onPeriod: (CategoryPeriod) -
                 if (empty != null) EmptyDashed(empty) else ui.rows.forEach { BarRow(it, ui.expense) }
             }
         }
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(top = 10.375.dp, end = 10.375.dp)
-                .size(29.25.dp)
-                .clip(RoundedCornerShape(11.25.dp))
-                .background(HomeColors.WidgetMenuButton),
-            contentAlignment = Alignment.Center,
-        ) { LucideIcon(Lucide.Ellipsis, 18.dp, HomeColors.TextMuted) }
+        WidgetMenuButton("chartCategoryBars", Modifier.align(Alignment.TopEnd).padding(top = 10.375.dp, end = 10.375.dp))
     }
 }
 

@@ -43,6 +43,7 @@ import com.maymoney.app.ui.components.LucideIcon
 @Composable
 internal fun ShortcutsWidget(items: List<ShortcutUi>, onAction: (HomeAction) -> Unit, onShortcut: (TransactionTemplate) -> Unit = {}) {
     WidgetCard(
+        menuKey = "shortcuts",
         title = "میانبرهای سریع",
         icon = Lucide.Zap,
         iconTint = HomeColors.Amber.icon,
@@ -121,6 +122,7 @@ private fun ShortcutTile(item: ShortcutUi, onClick: () -> Unit) {
 internal fun RecurringWidget(items: List<RecurringCardUi>, onAction: (HomeAction) -> Unit) {
     val open = { onAction(HomeAction.Recurring) }
     WidgetCard(
+        menuKey = "recurring",
         title = "تراکنش‌های دوره‌ای و سررسیدها",
         icon = Lucide.Repeat,
         iconTint = HomeColors.Purple.icon,

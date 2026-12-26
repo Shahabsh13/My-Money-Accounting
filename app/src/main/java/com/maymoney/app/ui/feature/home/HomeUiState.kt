@@ -35,4 +35,10 @@ data class HomeUiState(
     /** ردیف‌های «آخرین تراکنش‌ها»؛ null تا بارگذاری. */
     val recent: List<RecentRowUi>? = null,
     val errorMessage: String? = null,
+    /** فاز C (C-8b): کلید ویجتی که منوی «…» آن باز است (`fc`، یکی در هر لحظه). */
+    val widgetMenu: String? = null,
+    /** فاز C (C-8b): پیام کوتاه محلی خانه (`W`)؛ میزبان روی همهٔ لایه‌ها نشانش می‌دهد. */
+    val homeToast: HomeToastUi? = null,
+    /** فاز C (C-8b): پیام کوتاه سراسری (`.hn-toast`، دکمهٔ تم). */
+    val toast: com.maymoney.app.ui.feature.transactions.TransactionToastUi? = null,
 )
