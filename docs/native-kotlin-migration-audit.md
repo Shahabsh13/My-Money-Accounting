@@ -1883,3 +1883,35 @@ commit `1e0f433` / run 51866760759. سربرگ (آیکون و عنوان) ۰٫۴
 - `4658828` (key فرم، اسکرول آزمون، مرجع پس از ثبت؛ run 51997698350: هر دو job ✅).
 - `345ea79` (فاصلهٔ پایین فرم ۱۵dp؛ run 51999231724: هر دو job ✅).
 - commit مستندات پایانی (این بخش)؛ برش فقط با سبز بودن هر دو job روی head نهایی بسته شد.
+
+## فاز C — C-7b: نوشتن‌های «مدیریت پروژه و خانواده» (پروژه‌ها / اعضای خانواده) (۲۰۲۶-۱۲-۲۶)
+
+> **وضعیت:** جدا شده از C-7؛ پس از ✅ شدن C-7 روی `origin/kotlin` rebase و push شد. شماره‌های B از **B109** (پس از B98–B108 در C-7).
+
+نوشتن فقط در پایگاه پیش‌نمایش `maymoney_native.db` (`catalog_items` و `catalog_meta`؛ هرگز `kv_store`/`stored_values`). مرجع رفتار: `077-hesabno-project-family-management.js` — `openModal(index)` (تازه: آیکون اول؛ ویرایش: `items[index]`، آیکون فراداده یا آیکون چرخشی `icons[index % n]`)، `renderModal` (عنوان «افزودن/ویرایش پروژه|عضو خانواده»، «نام …»، شبکهٔ آیکون، «توضیحات»، خط خطا، «افزودن …»/«ذخیره تغییرات»)، و شاخه‌های `onClick`: «save-modal» (`clean`، «نام را وارد کنید.» ← «این نام قبلاً ثبت شده است.» با `same` ← «این مورد در اسناد استفاده شده و نامش قابل تغییر نیست.»؛ افزودن به انتها، ویرایش در همان اندیس با انتقال فراداده به نام تازه) و «delete» (فقط قلم استفاده‌نشده؛ «این مورد در اسناد استفاده شده و قابل حذف نیست.»). اعضا مثل WebView در هر دو کلید `hesabno:familyMembers` و `hesabno:family_members` نوشته می‌شوند (هر دو `catalog_items` با `sourceKey` خود، در یک تراکنش). نام‌های به‌کاررفته فقط از ستون‌های صریح `project`/`familyMember` اسناد (قاعدهٔ مالک).
+
+- **وصل شد:** «＋ افزودن پروژه» / «＋ افزودن عضو خانواده» ⇒ پنجرهٔ `renderModal` (لایهٔ تیرهٔ تمام‌صفحه که لمس زیرین را با `pointerInput` می‌گیرد و مثل WebView با لمس بیرون بسته نمی‌شود؛ «×»؛ Enter در کادر نام = ذخیره؛ Back سیستم با پنجرهٔ باز فقط پنجره را می‌بندد)، «ویرایش» هر ردیف ⇒ همان پنجره پیش‌پر با «ذخیره تغییرات»، «حذف» ردیف (بی پنجرهٔ تایید، مثل WebView؛ غیرفعال برای قلم استفاده‌شده مثل بند ۴)؛ پیام صفحه (`.hpf-status`) زیر دکمهٔ افزودن («مورد جدید اضافه شد.»، «تغییرات ذخیره شد.»، «مورد حذف شد.»، پیام رد حذف) که با تغییر زبانه پاک می‌شود.
+- **کد:** دامنه `ProjectFamilyWriteRules`، `EditProjectFamilyUseCase`، مدل‌های `ProjectFamilyCatalog`/`ProjectFamilyFormDraft`/`ProjectFamilyWriteResult`، درگاه `ProjectFamilyWriteRepository`؛ داده `ProjectFamilyWriteRepositoryImpl`، `ProjectFamilyWriteMapper` (کلیدهای ناشناختهٔ فراداده در `extraJson`)؛ رابط `ProjectFamilyFormDialog`/`ProjectFamilyFormUi`/`ProjectFamilyFormPalette`، `ProjectFamilyAction` (جای `ProjectFamilyUnwiredAction`)، `ProjectFamilyViewModel`، `ProjectFamilyScreen` (`onAction` و خط پیام)؛ `AppContainer.editProjectFamily` و `NativeMigrationPreviewActivity` (`ProjectFamilyHost` بیرون از `setContent`، سقف ۶۴KB متد).
+- **آزمون‌ها:** `ProjectFamilyWriteRulesTest` (تفاضلی در برابر کد واقعی 077 روی DOM ساختگی: مولد `tools/js/native-project-family-write-fixtures.cjs`، fixture `app/src/test/resources/projects/js-project-family-write-fixtures.json`، تازگی `tests/native-project-family-write-fixtures.test.cjs`؛ ۱۶ سناریو / بیش از ۴۵ گام روی ViewModel و مخزن‌های واقعی با `catalog_items`/`catalog_meta` درون‌حافظه (`ProjectFamilyWriteTestStore`): پیام صفحه، پنجره، ردیف‌ها و همهٔ کلیدها برابر؛ B109–B113 هر کدام صریح با رفتار WebView همان fixture)، `ProjectFamilyActionsScreenshotTest` (`projectfamily-{add,add-member,edit,invalid,after-add,after-delete}-{dark,light}`)، `ProjectFamilyScreenScreenshotTest` (اکنون `onAction`: `Add`/`Edit(0)`/`Delete(0)`). آزمون‌های قبلی بی‌تغییر؛ هیچ آزمونی حذف یا سست نشد.
+
+#### اصلاح‌های فقط Native (WebView دست نخورد)
+| # | رفتار WebView | چرا اشکال است | رفتار Native |
+|---|---|---|---|
+| **B109** | کلید اصلی اعضا `[]` و کلید قدیمی `family_members` پر: صفحه فهرست خالی می‌خواند و افزودن یک عضو هر دو کلید را فقط با همان عضو می‌نویسد. | اعضای قدیمی بی‌صدا پاک می‌شوند. | فهرست همان است که صفحه نشان می‌دهد (اصلاح ۱ بند ۴: کلید اصلی ناخالی، وگرنه قدیمی)؛ عضو تازه به آن افزوده و هر دو کلید با کل فهرست نوشته می‌شوند. |
+| **B110** | نگهبان حذف/تغییر نام نام خام قلم را با نام پاک‌شدهٔ سند دقیقاً مقایسه می‌کند؛ «Home Office» با سند «home office» حذف یا تغییر نام می‌پذیرد، هرچند صفحه آن را «استفاده‌شده در سند» نشان می‌دهد. | سند یتیم (پروژه‌ای که دیگر در فهرست نیست). | همان معیار نمایش (`same`: بی‌توجه به بزرگی حروف و فاصله‌ها) ⇒ حذف و تغییر نام رد می‌شوند. |
+| **B111** | «ذخیره» شیء فراداده را از نو فقط با `icon`/`description` می‌سازد. | کلیدهای دیگر فراداده (مثل رنگ، دادهٔ واردشده) از دست می‌روند. | کلیدهای ناشناخته (از نام قبلی هنگام تغییر نام) می‌مانند؛ فقط `icon`/`description` عوض می‌شوند. |
+| **B112** | دو قلم هم‌نام: حذف یکی `delete meta[name]` می‌کند. | آیکون/توضیح قلم باقی‌مانده پاک می‌شود. | فرادادهٔ نامی که قلم دیگری هنوز دارد می‌ماند. |
+| **B113** | لمس آیکون و ذخیرهٔ ناموفق پنجره را با مقدار آغازین `state.modal` از نو می‌کشند. | نام و توضیح تایپ‌شده پاک می‌شوند (پس از خطا باید دوباره تایپ شود). | متن تایپ‌شده در پنجره می‌ماند؛ خطا همان متن WebView. |
+
+شمارهٔ بعدی اشکال WebView: **B114**.
+
+#### مرجع تصویری و مقایسه
+مرجع موبایل WebView (`tools/reference-capture/screens/projects-actions.cjs` روی seed بند ۴ `seeds/projects.cjs` / fixture ساختگی `projects/projects-family-reference.json`، ۳۹۳×۸۷۳، `isMobile:true`، `--font-render-hinting=none`) در `docs/references/phaseC/projectfamily-{add,add-member,edit,invalid,after-add,after-delete}-{dark,light}` (همه با کلیک واقعی روی دکمه‌های 077). مقایسه روی artifact `native-screenshots`: پس از سبز شدن CI این‌جا ثبت می‌شود (Robolectric روی سندباکس ARM فقط بدون گرافیک بومی اجرا می‌شود؛ منطق و معناشناسی همهٔ ۱۲ آزمون تصویری محلی با `GraphicsMode.LEGACY` موقت سبز بود).
+
+**تفاوت‌های شناخته‌شده:**
+- محوشدگی پس‌زمینهٔ پنجره (`backdrop-filter: blur(5px)`) در Native کشیده نمی‌شود؛ لایهٔ تیره همان رنگ است.
+- ایموجی آیکون‌ها در مرجع خالی است (فونت ایموجی در Chromium headless نیست).
+- بررسی «نام تکراری» قلم‌های نامعتبر (غیررشته‌ای، مثل عدد/بولی قدیمی که ردیف «نامعتبر» دارند) را مثل `same` روی متن WebView نمی‌سنجد و از آن‌ها می‌گذرد (fixture سناریوی `non-string` برابر است).
+
+#### commitها و CI
+- کد `ba89e43` (پس از ✅ شدن C-7 روی `7987159` rebase شد؛ آزمون‌های واحد محلی همه سبز جز ۳۲۴ آزمون Robolectric گرافیکی که روی ARM با `UnsatisfiedLinkError` conscrypt از کار می‌افتند — محیطی، نه کد).
