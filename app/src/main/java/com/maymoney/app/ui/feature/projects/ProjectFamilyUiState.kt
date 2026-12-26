@@ -4,8 +4,9 @@ import com.maymoney.app.domain.model.ProjectFamilyPageView
 import com.maymoney.app.domain.model.ProjectFamilyTab
 
 /**
- * وضعیت صفحهٔ فقط-خواندنی «مدیریت پروژه و خانواده» (بند ۴). زبانه فقط در حافظه است (مثل `state.type` در 077) و هیچ نوشتنی
- * ندارد. متن‌های ثابت از قواعد دامنه پر می‌شوند تا Composable منطق نداشته باشد.
+ * وضعیت صفحهٔ «مدیریت پروژه و خانواده» (بند ۴؛ نوشتن‌ها از C-7b). زبانه فقط در حافظه است (مثل `state.type` در 077). [form]
+ * پنجرهٔ افزودن/ویرایش (`state.modal`) و [status] پیام صفحه (`state.status`، `.hpf-status`). متن‌های ثابت از قواعد دامنه پر
+ * می‌شوند تا Composable منطق نداشته باشد.
  */
 data class ProjectFamilyUiState(
     val loaded: Boolean = false,
@@ -17,4 +18,6 @@ data class ProjectFamilyUiState(
     val usedBadge: String = "",
     val editLabel: String = "",
     val deleteLabel: String = "",
+    val status: String = "",
+    val form: ProjectFamilyFormUi? = null,
 )

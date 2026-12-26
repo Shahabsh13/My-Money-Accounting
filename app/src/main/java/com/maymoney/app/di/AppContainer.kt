@@ -392,6 +392,16 @@ class AppContainer(context: Context) {
     }
     val getProjectFamilyPage: GetProjectFamilyPageUseCase by lazy { GetProjectFamilyPageUseCase(projectFamilyPageRepository) }
 
+    /** فاز C، C-7b: نوشتن پروژه‌ها/اعضای خانواده فقط در `catalog_items`/`catalog_meta` پایگاه پیش‌نمایش (هر جایگزینی در یک تراکنش). */
+    val projectFamilyWriteRepository: com.maymoney.app.domain.repository.ProjectFamilyWriteRepository by lazy {
+        com.maymoney.app.data.repository.ProjectFamilyWriteRepositoryImpl(
+            database.catalogItemDao(), database.catalogMetaDao(), database.projectFamilyDao(), transactionRunner,
+        )
+    }
+    val editProjectFamily: com.maymoney.app.domain.usecase.projects.EditProjectFamilyUseCase by lazy {
+        com.maymoney.app.domain.usecase.projects.EditProjectFamilyUseCase(projectFamilyWriteRepository)
+    }
+
     // بند ۵: «تنظیمات پایه» و «مدیریت دسترسی‌ها» (فقط-خواندنی؛ وضعیت مجوزها فقط با checkSelfPermission، بی‌درخواست).
     val settingsPageRepository: SettingsPageRepository by lazy { SettingsPageRepositoryImpl(database.storedValueDao()) }
     val devicePermissionRepository: DevicePermissionRepository by lazy { DevicePermissionRepositoryImpl(appContext) }

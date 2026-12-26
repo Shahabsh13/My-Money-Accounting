@@ -61,7 +61,8 @@ import com.maymoney.app.ui.theme.Vazirmatn
  * صفحهٔ فقط-خواندنی «مدیریت پروژه و خانواده» (بند ۴، اسکریپت 077 با CSS `050-hesabno-project-family-management`) در تم تیره و
  * روشن: سربرگ با دکمهٔ «‹» و «مدیریت پروژه و خانواده»، دو زبانهٔ «پروژه‌ها / اعضای خانواده»، پنل با عنوان و «N مورد»، دکمهٔ
  * «＋ افزودن …»، فهرست ردیف‌ها (آیکون، نام، توضیح، «استفاده‌شده در سند»، «ویرایش»/«حذف») یا جعبهٔ خالی خط‌چین (087).
- * زبانه فقط نمایش را عوض می‌کند؛ افزودن، ویرایش و حذف فقط [onUnwired] را صدا می‌زنند (هیچ نوشتنی). نام و توضیح بلند مثل
+ * زبانه فقط نمایش را عوض می‌کند. فاز C (C-7b): «＋ افزودن …»، «ویرایش» و «حذف» [onAction] را با اندیس قلم صدا می‌زنند؛ پیام صفحه
+ * (`.hpf-status`: ۹ فاصله، کمینهٔ ۱۸، متن ۱۰/۱۵) زیر دکمهٔ افزودن و پنجرهٔ [ProjectFamilyFormDialog] روی صفحه. نام و توضیح بلند مثل
  * `text-overflow: ellipsis` کوتاه می‌شوند (اصلاح ۵: WebView ردیف بلند را از پنل بیرون می‌برد).
  */
 @Composable
@@ -70,7 +71,12 @@ fun ProjectFamilyScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     onTab: (ProjectFamilyTab) -> Unit = {},
-    onUnwired: (ProjectFamilyUnwiredAction) -> Unit = {},
+    onAction: (ProjectFamilyAction) -> Unit = {},
+    onFormName: (String) -> Unit = {},
+    onFormDescription: (String) -> Unit = {},
+    onFormIcon: (String) -> Unit = {},
+    onFormClose: () -> Unit = {},
+    onFormSave: () -> Unit = {},
 ) {
     val density = LocalDensity.current
     val p = ProjectFamilyPalette.forTheme(state.themeRaw)
@@ -104,17 +110,27 @@ fun ProjectFamilyScreen(
                                 T(view.countText, 10f, p.Count, p.CountWeight, mono = true)
                             }
                             Spacer(Modifier.height(10.dp))
-                            AddButton(view.addLabel, p) { onUnwired(ProjectFamilyUnwiredAction.ADD) }
+                            AddButton(view.addLabel, p) { onAction(ProjectFamilyAction.Add) }
+                            if (state.status.isNotEmpty()) {
+                                Spacer(Modifier.height(9.dp))
+                                Box(Modifier.fillMaxWidth().height(18.dp), contentAlignment = Alignment.TopStart) {
+                                    T(state.status, 10f, p.StatusText, lineHeight = 15f)
+                                }
+                            }
                             Spacer(Modifier.height(10.dp))
                             val empty = view.emptyText
                             if (empty != null) EmptyBox(empty, p)
                             view.rows.forEachIndexed { i, row ->
                                 if (i > 0) Spacer(Modifier.height(8.dp))
-                                ItemRow(row, state, p, onUnwired)
+                                ItemRow(row, state, p, onAction)
                             }
                         }
                     }
                 }
+            }
+            val form = state.form
+            if (form != null) {
+                ProjectFamilyFormDialog(form, state.themeRaw, onFormName, onFormDescription, onFormIcon, onFormClose, onFormSave)
             }
         }
     }
@@ -249,7 +265,7 @@ private fun EmptyBox(text: String, p: ProjectFamilyPalette) {
 
 /** `.hpf-item`: آیکون ۳۵، ستون نام/توضیح/نشان و ستون «ویرایش»/«حذف»؛ پدینگ ۱۱ و فاصلهٔ ۹. */
 @Composable
-private fun ItemRow(row: ProjectFamilyRow, state: ProjectFamilyUiState, p: ProjectFamilyPalette, onUnwired: (ProjectFamilyUnwiredAction) -> Unit) {
+private fun ItemRow(row: ProjectFamilyRow, state: ProjectFamilyUiState, p: ProjectFamilyPalette, onAction: (ProjectFamilyAction) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().box(p.ItemBg, p.ItemBorder, 15.dp).padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -275,9 +291,9 @@ private fun ItemRow(row: ProjectFamilyRow, state: ProjectFamilyUiState, p: Proje
         }
         Spacer(Modifier.width(9.dp))
         Column(Modifier.width(IntrinsicSize.Max)) {
-            ActionButton(state.editLabel, p.ActionText, true, p) { onUnwired(ProjectFamilyUnwiredAction.EDIT) }
+            ActionButton(state.editLabel, p.ActionText, true, p) { onAction(ProjectFamilyAction.Edit(row.position)) }
             Spacer(Modifier.height(5.dp))
-            ActionButton(state.deleteLabel, p.DangerText, row.deleteEnabled, p) { onUnwired(ProjectFamilyUnwiredAction.DELETE) }
+            ActionButton(state.deleteLabel, p.DangerText, row.deleteEnabled, p) { onAction(ProjectFamilyAction.Delete(row.position)) }
         }
     }
 }

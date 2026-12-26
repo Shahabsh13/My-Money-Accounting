@@ -72,7 +72,7 @@ class ProjectFamilyScreenScreenshotTest {
                 state = state,
                 onBack = { events += "back" },
                 onTab = { events += "tab:$it" },
-                onUnwired = { events += "unwired:$it" },
+                onAction = { events += "action:$it" },
             )
         }
         compose.waitForIdle()
@@ -95,7 +95,7 @@ class ProjectFamilyScreenScreenshotTest {
         compose.onAllNodesWithText("حذف")[0].performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("اعضای خانواده").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("‹").performSemanticsAction(SemanticsActions.OnClick)
-        assertEquals(listOf("unwired:ADD", "unwired:EDIT", "unwired:DELETE", "tab:MEMBERS", "back"), events)
+        assertEquals(listOf("action:${ProjectFamilyAction.Add}", "action:${ProjectFamilyAction.Edit(0)}", "action:${ProjectFamilyAction.Delete(0)}", "tab:MEMBERS", "back"), events)
     }
 
     @Test

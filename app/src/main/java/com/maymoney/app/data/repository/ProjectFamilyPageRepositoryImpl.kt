@@ -8,17 +8,21 @@ import com.maymoney.app.data.migration.LegacyStorageKeys
 import com.maymoney.app.domain.model.ProjectFamilyEntry
 import com.maymoney.app.domain.model.ProjectFamilyMetaRecord
 import com.maymoney.app.domain.repository.ProjectFamilyPageRepository
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
  * خواندن فقط-خواندنی جدول‌های `catalog_items`، `catalog_meta` و نام‌های متمایز `project`/`familyMember` جدول `transactions`
- * برای صفحهٔ «مدیریت پروژه و خانواده» (بند ۴). هیچ متد نوشتنی صدا زده نمی‌شود؛ افزودن، ویرایش و حذف فقط ظاهرند.
+ * برای صفحهٔ «مدیریت پروژه و خانواده» (بند ۴). هیچ متد نوشتنی صدا زده نمی‌شود؛ نوشتن‌ها (C-7b) در
+ * [ProjectFamilyWriteRepositoryImpl] است.
  */
 class ProjectFamilyPageRepositoryImpl(
     private val items: CatalogItemDao,
     private val metaDao: CatalogMetaDao,
     private val documents: ProjectFamilyDao,
+    /** آزمون‌های ViewModel (C-7b) همان dispatcher اصلی را می‌دهند تا خواندن پس از نوشتن هم‌گام بماند. */
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ProjectFamilyPageRepository {
     override suspend fun getProjects(): List<ProjectFamilyEntry> = entries(LegacyStorageKeys.PROJECTS)
 
@@ -30,11 +34,11 @@ class ProjectFamilyPageRepositoryImpl(
 
     override suspend fun getFamilyMemberMeta(): List<ProjectFamilyMetaRecord> = meta(LegacyStorageKeys.FAMILY_MEMBER_META)
 
-    override suspend fun getDocumentProjects(): List<String> = withContext(Dispatchers.IO) { documents.documentProjects() }
+    override suspend fun getDocumentProjects(): List<String> = withContext(ioDispatcher) { documents.documentProjects() }
 
-    override suspend fun getDocumentFamilyMembers(): List<String> = withContext(Dispatchers.IO) { documents.documentFamilyMembers() }
+    override suspend fun getDocumentFamilyMembers(): List<String> = withContext(ioDispatcher) { documents.documentFamilyMembers() }
 
-    private suspend fun entries(key: String) = withContext(Dispatchers.IO) { items.getBySource(key).map(ProjectFamilyPageMapper::entry) }
+    private suspend fun entries(key: String) = withContext(ioDispatcher) { items.getBySource(key).map(ProjectFamilyPageMapper::entry) }
 
-    private suspend fun meta(key: String) = withContext(Dispatchers.IO) { metaDao.getBySource(key).map(ProjectFamilyPageMapper::meta) }
+    private suspend fun meta(key: String) = withContext(ioDispatcher) { metaDao.getBySource(key).map(ProjectFamilyPageMapper::meta) }
 }

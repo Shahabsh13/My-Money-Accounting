@@ -90,6 +90,7 @@ object ProjectFamilyPageRules {
             icon = meta?.icon?.takeIf { it.isNotEmpty() } ?: defaultIcon(icons, position),
             description = meta?.description?.takeIf { it.isNotEmpty() }?.let(::display),
             used = used,
+            position = position,
         )
 
     /** `icons[type][index % icons[type].length]`. */

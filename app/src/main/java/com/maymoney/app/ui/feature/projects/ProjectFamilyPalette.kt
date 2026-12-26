@@ -45,6 +45,8 @@ class ProjectFamilyPalette(
     val DangerText: Color,
     val EmptyBorder: Color,
     val EmptyText: Color,
+    /** `.hpf-status` (پیام صفحه پس از نوشتن، C-7b؛ مرجع `projectfamily-after-*`). */
+    val StatusText: Color = Color(0xFFF5B98B),
 ) {
     companion object {
         val Dark = ProjectFamilyPalette(
@@ -123,6 +125,7 @@ class ProjectFamilyPalette(
             DangerText = Color(0xFF3C5465),
             EmptyBorder = Color(0xFFC4D4DC),
             EmptyText = Color(0xFF475868),
+            StatusText = Color(0xFF60504C),
         )
 
         /** مثل بقیهٔ صفحه‌ها: فقط `hesabno:theme = light` روشن است. */

@@ -61,6 +61,7 @@ import com.maymoney.app.ui.feature.budgets.BudgetsViewModel
 import com.maymoney.app.ui.feature.payambank.PayambankScreen
 import com.maymoney.app.ui.feature.payambank.PayambankViewModel
 import com.maymoney.app.ui.feature.projects.ProjectFamilyScreen
+import com.maymoney.app.ui.feature.projects.ProjectFamilyUiState
 import com.maymoney.app.ui.feature.projects.ProjectFamilyViewModel
 import com.maymoney.app.ui.feature.backup.BackupScreen
 import com.maymoney.app.ui.feature.backup.BackupViewModel
@@ -302,11 +303,12 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     today = { PersianToday.current().toStorageString() },
                 )
             }
-            // بند ۴: «مدیریت پروژه و خانواده» (فقط-خواندنی؛ زبانه فقط در حافظه).
+            // بند ۴: «مدیریت پروژه و خانواده» (زبانه فقط در حافظه)؛ C-7b: افزودن/ویرایش/حذف فقط در catalog_items/catalog_meta.
             initializer {
                 ProjectFamilyViewModel(
                     getPage = container.getProjectFamilyPage,
                     storedValues = container.storedValueRepository,
+                    edit = container.editProjectFamily,
                 )
             }
             // بند ۵: «تنظیمات پایه» و «مدیریت دسترسی‌ها» (فقط-خواندنی؛ هیچ نوشتن و هیچ درخواست مجوز اندرویدی).
@@ -748,13 +750,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             } else if (screen == SCREEN_PROJECT_FAMILY) {
                 val projectFamilyState by projectFamilyViewModel.state.collectAsState()
                 // بند ۴: مثل WebView (صفحهٔ تمام‌صفحهٔ 077 روی «بیشتر») نوار پایین ندارد؛ «‹» و Back سیستم (073) به «بیشتر»
-                // برمی‌گردند. «افزودن …»، «ویرایش» و «حذف» وصل‌نشده‌اند (فهرست در ممیزی بند ۴-۲).
-                BackHandler { openMore() }
-                ProjectFamilyScreen(
-                    state = projectFamilyState,
-                    onBack = openMore,
-                    onTab = projectFamilyViewModel::selectTab,
-                )
+                // برمی‌گردند. C-7b: «افزودن …»، «ویرایش» و «حذف» وصل‌اند؛ Back با پنجرهٔ باز فقط پنجره را می‌بندد. میزبان در تابع جدا (سقف ۶۴KB متد setContent).
+                BackHandler { if (projectFamilyState.form != null) projectFamilyViewModel.closeForm() else openMore() }
+                ProjectFamilyHost(projectFamilyViewModel, projectFamilyState, openMore)
             } else if (screen == SCREEN_SETTINGS) {
                 val settingsState by settingsViewModel.state.collectAsState()
                 // بند ۵: مثل WebView (`base-settings` در فهرست صفحه‌های بی‌نوار) نوار پایین ندارد؛ دکمهٔ برگشت (`onBack: () =>
@@ -1631,5 +1629,21 @@ private fun RecurringHost(vm: RecurringViewModel, state: RecurringUiState, onBac
         onFilter = vm::selectFilter,
         onAction = recurringActionOf(vm),
         dialogs = RecurringDialogActions.of(vm),
+    )
+}
+
+/** C-7b: میزبان صفحهٔ «مدیریت پروژه و خانواده» بیرون از بدنهٔ setContent («Method too large»). */
+@Composable
+private fun ProjectFamilyHost(vm: ProjectFamilyViewModel, state: ProjectFamilyUiState, onBack: () -> Unit) {
+    ProjectFamilyScreen(
+        state = state,
+        onBack = onBack,
+        onTab = vm::selectTab,
+        onAction = vm::onAction,
+        onFormName = vm::formName,
+        onFormDescription = vm::formDescription,
+        onFormIcon = vm::formIcon,
+        onFormClose = vm::closeForm,
+        onFormSave = vm::saveForm,
     )
 }
