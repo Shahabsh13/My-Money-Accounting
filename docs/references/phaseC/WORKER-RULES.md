@@ -14,8 +14,8 @@ HARD RULES:
 REPORT (concise English): final head SHA, CI run id + both conclusions, what was wired, what deferred, B numbers logged, next B number, any genuine owner decision needed (only if truly ambiguous; else follow WebView).
 
 
-## Open items for the next session (as of 2026-12-26, after C-5b)
-- Phase C done: C-1, C-1b, C-1c, C-2, C-3, C-6, C-4 (cheques), C-4b («چک صیادی» form method + payambank writes, B85–B89; see audit «فاز C — C-4b»), C-5 (loan page writes: pay/cancel/lottery/delete + 194 locks, B90–B92; see audit «فاز C — C-5»), C-5b (add/edit loan form, B93–B97; see audit «فاز C — C-5b»). Remaining: **C-7** (pushed, CI pending; recurring rules + shortcuts, B98–B108; see audit «فاز C — C-7»), C-7b (projects / family members, split off C-7), C-8, C-9 (see PLAN.md). Next WebView bug number: **B109**.
+## Open items for the next session (as of 2026-12-26, after C-7)
+- Phase C done: C-1, C-1b, C-1c, C-2, C-3, C-6, C-4 (cheques), C-4b («چک صیادی» form method + payambank writes, B85–B89; see audit «فاز C — C-4b»), C-5 (loan page writes: pay/cancel/lottery/delete + 194 locks, B90–B92; see audit «فاز C — C-5»), C-5b (add/edit loan form, B93–B97; see audit «فاز C — C-5b»), C-7 (recurring rules + shortcuts, B98–B108; code `54f5d79`, `4658828`, `345ea79`; see audit «فاز C — C-7»). Remaining: **C-7b** (next; projects / family members, split off C-7), C-8, C-9 (see PLAN.md). Next WebView bug number: **B109**.
 - C-5b deferred: pay-form receipt image (display-only).
 - C-4 deferred: 144 receipt image («انتخاب تصویر» display-only) and editing a recorded replacement payment.
 - CI note: Robolectric tests that use sqlite-jdbc must load `org.sqlite.JDBC` inside the sandbox (`Class.forName` in `@Before`); Maven Central 429 while resolving Robolectric artifacts is transient (push again; token cannot rerun).
