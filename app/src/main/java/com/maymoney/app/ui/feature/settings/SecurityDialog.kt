@@ -72,8 +72,9 @@ fun SecurityDialog(ui: SecurityDialogUi, themeRaw: String?, actions: SecurityDia
 }
 
 /**
- * کادر رمز ۳۸٫۸ (`px-3 py-2 pl-12`، حاشیه، گوشهٔ ۱۱٫۲۵، متن ۱۴ وسط با `tracking-widest` و `font-mono`)، `inputMode=numeric`؛
- * پنهان با «•». چشم در انتهای RTL (چپ).
+ * کادر رمز ۳۸٫۸ (`px-3 py-2 pl-12`، حاشیه، گوشهٔ ۱۱٫۲۵، متن ۱۴ وسط با `font-mono`)، `inputMode=numeric`؛ پنهان با «•». در
+ * مرجع `px-3` بر `pl-12` چیره است (پدینگ هر دو سو ۱۱٫۲۵ ⇒ نقطه‌ها وسط کل کادر) و گام نقطه‌های رمز ~۴٫۷ است (بی `tracking-widest`).
+ * چشم در انتهای RTL (چپ) روی متن.
  */
 @Composable
 private fun PinField(
@@ -91,11 +92,11 @@ private fun PinField(
             onValueChange = onChange,
             singleLine = true,
             textStyle = settingsStyle(14f, 21.78f, p.InputText, FontWeight.Normal, mono = true, align = TextAlign.Center)
-                .copy(letterSpacing = 1.4.sp),
+                .copy(letterSpacing = if (visible) 1.4.sp else 0.sp),
             cursorBrush = SolidColor(p.InputText),
             visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation('•'),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-            modifier = Modifier.fillMaxSize().padding(start = 12.25.dp, end = 46.dp).semantics { contentDescription = label },
+            modifier = Modifier.fillMaxSize().padding(horizontal = 12.25.dp).semantics { contentDescription = label },
             decorationBox = { inner -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { inner() } },
         )
         SettingsEye(visible, p.Eye, eyeLabel, onEye)
