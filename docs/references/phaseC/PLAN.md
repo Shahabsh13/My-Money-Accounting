@@ -59,7 +59,7 @@ its record shape, never the key itself).
 | C-5b | Add/edit loan or instalment-purchase form (`_q` + `yt`/`gt`, documents created on save; the form patch scripts turned out dead). Pay-form receipt image deferred. | ✅ code `677a37e`, `1e0f433` (see §12); B93–B97 |
 | C-6 | Budgets (add, 50-30-20 model, edit, delete, «ثبت هزینه در این سرفصل» → prefilled form; owner rules 8/9). | ✅ code `1e0aa37`…`35e72d3` (see §7); B50–B57, owner decisions B58/B59 |
 | C-7 | Recurring rules and shortcuts (CRUD, toggle, reorder, register occurrence). | ✅ code `54f5d79`, `4658828`, `345ea79` (see §13); B98–B108 |
-| C-7b | Projects / family members (add / edit / delete only when unused; 077 `renderModal`, `catalog_items`/`catalog_meta`). Split off C-7. | pushed, CI pending (see §14); B109–B113 |
+| C-7b | Projects / family members (add / edit / delete only when unused; 077 `renderModal`, `catalog_items`/`catalog_meta`). Split off C-7. | ✅ code `ba89e43` (see §14); B109–B113 |
 | C-8 | Settings (home widgets, number format, notifications), security PIN + biometric (biometric blocked without a valid PIN), permissions, profile save + one-time membership date, persisted display preferences (theme, hidden amounts, reports mode, simple-report settings). | planned |
 | C-9 | Fiscal years (new period, auto/manual close with closing document, reopen, auto-close bar) + report exports and the exported-files archive. | planned |
 | — | Backup/restore page | deferred to the owner review |
@@ -306,5 +306,8 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
   `app/src/test/resources/projects/js-project-family-write-fixtures.json`, freshness `tests/native-project-family-write-fixtures.test.cjs`;
   real repositories on in-memory `catalog_items`/`catalog_meta` via `ProjectFamilyWriteTestStore`), `ProjectFamilyActionsScreenshotTest`
   (`projectfamily-{add,add-member,edit,invalid,after-add,after-delete}`), `ProjectFamilyScreenScreenshotTest` (now `onAction`).
-- **Known differences:** no modal backdrop blur; emoji blank in the references; invalid (non-string) items are skipped in the duplicate check.
+- **Visual check:** references `docs/references/phaseC/projectfamily-*`; |ΔCy| modal texts max 0.2 dp (error line 1.5), page after add/delete
+  max 1.3 / mean 0.21 dp (run 52001906409); table in the audit «فاز C — C-7b».
+- **Known differences:** no modal backdrop blur; no textarea resize grip; emoji blank in the references; invalid (non-string) items are
+  skipped in the duplicate check.
 - **Next:** C-8.

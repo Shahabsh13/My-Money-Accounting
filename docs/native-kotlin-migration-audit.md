@@ -1886,7 +1886,7 @@ commit `1e0f433` / run 51866760759. سربرگ (آیکون و عنوان) ۰٫۴
 
 ## فاز C — C-7b: نوشتن‌های «مدیریت پروژه و خانواده» (پروژه‌ها / اعضای خانواده) (۲۰۲۶-۱۲-۲۶)
 
-> **وضعیت:** جدا شده از C-7؛ پس از ✅ شدن C-7 روی `origin/kotlin` rebase و push شد. شماره‌های B از **B109** (پس از B98–B108 در C-7).
+> **وضعیت:** ✅ جدا شده از C-7؛ پس از ✅ شدن C-7 روی `origin/kotlin` rebase و push شد. شماره‌های B از **B109** (پس از B98–B108 در C-7).
 
 نوشتن فقط در پایگاه پیش‌نمایش `maymoney_native.db` (`catalog_items` و `catalog_meta`؛ هرگز `kv_store`/`stored_values`). مرجع رفتار: `077-hesabno-project-family-management.js` — `openModal(index)` (تازه: آیکون اول؛ ویرایش: `items[index]`، آیکون فراداده یا آیکون چرخشی `icons[index % n]`)، `renderModal` (عنوان «افزودن/ویرایش پروژه|عضو خانواده»، «نام …»، شبکهٔ آیکون، «توضیحات»، خط خطا، «افزودن …»/«ذخیره تغییرات»)، و شاخه‌های `onClick`: «save-modal» (`clean`، «نام را وارد کنید.» ← «این نام قبلاً ثبت شده است.» با `same` ← «این مورد در اسناد استفاده شده و نامش قابل تغییر نیست.»؛ افزودن به انتها، ویرایش در همان اندیس با انتقال فراداده به نام تازه) و «delete» (فقط قلم استفاده‌نشده؛ «این مورد در اسناد استفاده شده و قابل حذف نیست.»). اعضا مثل WebView در هر دو کلید `hesabno:familyMembers` و `hesabno:family_members` نوشته می‌شوند (هر دو `catalog_items` با `sourceKey` خود، در یک تراکنش). نام‌های به‌کاررفته فقط از ستون‌های صریح `project`/`familyMember` اسناد (قاعدهٔ مالک).
 
@@ -1906,12 +1906,26 @@ commit `1e0f433` / run 51866760759. سربرگ (آیکون و عنوان) ۰٫۴
 شمارهٔ بعدی اشکال WebView: **B114**.
 
 #### مرجع تصویری و مقایسه
-مرجع موبایل WebView (`tools/reference-capture/screens/projects-actions.cjs` روی seed بند ۴ `seeds/projects.cjs` / fixture ساختگی `projects/projects-family-reference.json`، ۳۹۳×۸۷۳، `isMobile:true`، `--font-render-hinting=none`) در `docs/references/phaseC/projectfamily-{add,add-member,edit,invalid,after-add,after-delete}-{dark,light}` (همه با کلیک واقعی روی دکمه‌های 077). مقایسه روی artifact `native-screenshots`: پس از سبز شدن CI این‌جا ثبت می‌شود (Robolectric روی سندباکس ARM فقط بدون گرافیک بومی اجرا می‌شود؛ منطق و معناشناسی همهٔ ۱۲ آزمون تصویری محلی با `GraphicsMode.LEGACY` موقت سبز بود).
+مرجع موبایل WebView (`tools/reference-capture/screens/projects-actions.cjs` روی seed بند ۴ `seeds/projects.cjs` / fixture ساختگی `projects/projects-family-reference.json`، ۳۹۳×۸۷۳، `isMobile:true`، `--font-render-hinting=none`) در `docs/references/phaseC/projectfamily-{add,add-member,edit,invalid,after-add,after-delete}-{dark,light}` (همه با کلیک واقعی روی دکمه‌های 077). مقایسه روی artifact `native-screenshots`: |ΔCy| متن‌های هم‌نام (dp؛ پنجره‌ها فقط زیر‌درخت خود پنجره، صفحه‌ها کل صفحه)، run 52001906409 (head `578182a`):
+
+| نما | جفت‌شده | بیشینه / میانگین |ΔCy| (هر دو تم برابر) |
+|---|---|---|
+| `add` | ۱۸ | ۰٫۲ / ۰٫۰۱ |
+| `add-member` | ۱۸ | ۰٫۲ / ۰٫۰۱ |
+| `edit` | ۱۸ | ۰٫۲ / ۰٫۰۱ |
+| `invalid` | ۱۹ | ۱٫۵ / ۰٫۰۹ (خط خطا «نام را وارد کنید.» ۱٫۵) |
+| `after-add` | ۳۶ | ۱٫۳ / ۰٫۲۱ (پیام «مورد جدید اضافه شد.» ۱٫۳) |
+| `after-delete` | ۳۵ | ۱٫۳ / ۰٫۲۱ (پیام «مورد حذف شد.» ۱٫۳) |
+
+کارت پنجره در هر دو `[16,215 361×443]`، هم‌اندازهٔ مرجع. در صفحه‌های پس از نوشتن، «Home Office»/«میز و صندلی» (۱۱٫۷dp) و جفت اشتباه نشان «استفاده‌شده در سند» کنار گذاشته شدند: همان اصلاح ۳ بند ۴ (نشان «استفاده‌شده در سند» برای «Home Office» در Native)؛ شمار «۹/۷ مورد» با ارقام فارسی و ردیف بلند (اصلاح ۵) هم از بند ۴‌اند. رنگ لایهٔ تیره در هر دو تم برابر (`rgba(9,14,18,.7)`؛ تفاوت ≤ ۱۰ واحد رنگ فقط از محوشدگی). Placeholderها در dump مرجع نیستند (ویژگی `placeholder`، نه گرهٔ متن).
 
 **تفاوت‌های شناخته‌شده:**
 - محوشدگی پس‌زمینهٔ پنجره (`backdrop-filter: blur(5px)`) در Native کشیده نمی‌شود؛ لایهٔ تیره همان رنگ است.
+- دستگیرهٔ تغییر اندازهٔ `textarea` («توضیحات») در Native نیست.
 - ایموجی آیکون‌ها در مرجع خالی است (فونت ایموجی در Chromium headless نیست).
 - بررسی «نام تکراری» قلم‌های نامعتبر (غیررشته‌ای، مثل عدد/بولی قدیمی که ردیف «نامعتبر» دارند) را مثل `same` روی متن WebView نمی‌سنجد و از آن‌ها می‌گذرد (fixture سناریوی `non-string` برابر است).
 
 #### commitها و CI
 - کد `ba89e43` (پس از ✅ شدن C-7 روی `7987159` rebase شد؛ آزمون‌های واحد محلی همه سبز جز ۳۲۴ آزمون Robolectric گرافیکی که روی ARM با `UnsatisfiedLinkError` conscrypt از کار می‌افتند — محیطی، نه کد).
+- `578182a` (مستندات؛ run 52001906409: هر دو job ✅ — «Build debug APK» و «Accounting and UI regression tests»؛ artifact مقایسه).
+- commit مستندات پایانی (این بخش)؛ برش فقط با سبز بودن هر دو job روی head نهایی بسته شد.
