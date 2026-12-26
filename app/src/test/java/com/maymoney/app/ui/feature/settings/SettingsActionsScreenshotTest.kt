@@ -3,8 +3,11 @@ package com.maymoney.app.ui.feature.settings
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -56,28 +59,43 @@ class SettingsActionsScreenshotTest {
         SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, name.removeSuffix(".png"))
     }
 
+    /** `setContent` فقط یک بار در هر آزمون مجاز است؛ هر تم با یک [SettingsWriteTestStore] تازه در همان محتوا (کلید = مخزن). */
+    private val current = mutableStateOf<SettingsWriteTestStore?>(null)
+    private var contentSet = false
+
     private fun show(theme: String?, seed: Map<String, String> = emptyMap()): SettingsWriteTestStore {
         val store = SettingsWriteTestStore(seed, theme)
-        val vm = store.vm
-        compose.setContent {
-            val state by vm.state.collectAsState()
-            SettingsScreen(
-                state = state,
-                onBack = {},
-                onAction = vm::onAction,
-                securityActions = SecurityDialogActions(
-                    onLock = vm::securityLock, onPin = vm::securityPin, onConfirm = vm::securityConfirm, onPinEye = vm::securityPinEye,
-                    onConfirmEye = vm::securityConfirmEye, onBiometric = vm::securityBiometric, onSave = vm::securitySave, onClose = vm::closeDialog,
-                ),
-                notificationsActions = NotificationsDialogActions(
-                    onTab = vm::notificationsTab, onReminder = vm::reminder, onSave = vm::saveNotifications, onPickDays = vm::pickDays,
-                    onConfirmDays = vm::confirmDays, onClose = vm::closeDialog,
-                ),
-                numberFormatActions = NumberFormatDialogActions(onPick = vm::pickNumberFormat, onSave = vm::saveNumberFormat, onClose = vm::closeDialog),
-            )
+        if (contentSet) {
+            compose.runOnUiThread { current.value = store }
+        } else {
+            current.value = store
+            contentSet = true
+            compose.setContent {
+                current.value?.let { s -> key(s) { Content(s) } }
+            }
         }
         compose.waitForIdle()
         return store
+    }
+
+    @Composable
+    private fun Content(store: SettingsWriteTestStore) {
+        val vm = store.vm
+        val state by vm.state.collectAsState()
+        SettingsScreen(
+            state = state,
+            onBack = {},
+            onAction = vm::onAction,
+            securityActions = SecurityDialogActions(
+                onLock = vm::securityLock, onPin = vm::securityPin, onConfirm = vm::securityConfirm, onPinEye = vm::securityPinEye,
+                onConfirmEye = vm::securityConfirmEye, onBiometric = vm::securityBiometric, onSave = vm::securitySave, onClose = vm::closeDialog,
+            ),
+            notificationsActions = NotificationsDialogActions(
+                onTab = vm::notificationsTab, onReminder = vm::reminder, onSave = vm::saveNotifications, onPickDays = vm::pickDays,
+                onConfirmDays = vm::confirmDays, onClose = vm::closeDialog,
+            ),
+            numberFormatActions = NumberFormatDialogActions(onPick = vm::pickNumberFormat, onSave = vm::saveNumberFormat, onClose = vm::closeDialog),
+        )
     }
 
     private fun tap(text: String) {
