@@ -63,8 +63,8 @@ its record shape, never the key itself).
 | C-8 | «تنظیمات پایه» write dialogs: security PIN + biometric (biometric blocked without a valid PIN), notifications (reminder toggle/time, 075 tabs, 076 inline check-alert days), number format (`Oq` without currency). Split into C-8 / C-8b / C-8c on 2026-12-27 (too big for one slice). | ✅ code `f9dbbc1` (see §15); B114–B119 |
 | C-8b | Home widgets dialog (`jk` «تنظیمات صفحه اول», from «تنظیمات پایه» and from «مدیریت» of the widget menu), home widget «…» menus («مدیریت»/«حذف» `ce`), header theme toggle. Split off C-8; split again into C-8b / C-8b2 on 2026-12-27. | ✅ code `e6593bb` (see §16); B120–B121 |
 | C-8b2 | Eye (hidden amounts, memory only like WebView) shared with the transactions list; `hesabno:numFormat` applied to every amount (incl. the legacy `hesabno:number_format` fallback and the hardcoded «٬» spots, B122). Split off C-8b; reports state moved to C-8b3. | ✅ code `fab3d8a`, test fix `a481217` (see §17); B122 |
-| C-8b3 | Remembered reports mode / simple-report settings / date filter (`hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter`). Split off C-8b2. | planned (next) |
-| C-8c | Permissions page (per-permission switch, reset defaults, grant all with Android runtime permission requests; notification-permission request of «ذخیره اعلان‌ها») + profile «ذخیره و تأیید» + one-time membership-date write (item 8 decision 7). Split off C-8. | planned |
+| C-8b3 | Remembered reports mode / simple-report settings / date filter (`hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter`). Split off C-8b2. | ✅ code `a413d43` (see §18); B123 |
+| C-8c | Permissions page (per-permission switch, reset defaults, grant all with Android runtime permission requests; notification-permission request of «ذخیره اعلان‌ها») + profile «ذخیره و تأیید» + one-time membership-date write (item 8 decision 7). Split off C-8. | planned (next) |
 | C-9 | Fiscal years (new period, auto/manual close with closing document, reopen, auto-close bar) + report exports and the exported-files archive. | planned |
 | — | Backup/restore page | deferred to the owner review |
 
@@ -383,10 +383,30 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
 - **WebView bug fixed in Native only:** B122 (`toLocaleString("fa-IR")` / `Intl.NumberFormat("fa-IR")` spots — 101 day totals, 109 family/project,
   `tq` trial balance, `U9` comparison axis, 132/133 refund, 140/144 cheques, 201 linked cancel, 214 keypad — ignore the stored separator; Native uses it,
   and keeps «٬» only when no format is stored). Next B number: **B123**.
-- **Owner question:** with no format stored, keep «٬» in the B122 spots or switch them to the WebView default «،»?
+- **Owner decision (2026-12-28):** with no format stored the B122 spots KEEP «٬» (same as WebView; «٬» is the correct Persian thousands separator); unifying, if ever, is a phase D topic.
 - **Tests:** `NumberFormatHiddenAmountsTest` (differential vs the real 067 `te`/`uk`/`F0`/`R9`: generator `tools/js/native-number-format-fixtures.cjs`,
   fixture `app/src/test/resources/settings/js-number-format-fixtures.json`, freshness `tests/native-number-format-fixtures.test.cjs`),
   `TransactionsHiddenScreenshotTest` (`tx-hidden-{list,expanded,delete}-{dark,light}`).
 - **Visual check:** references `docs/references/phaseC/tx-hidden-*` (`tools/reference-capture/screens/transactions-hidden.cjs`); numbers in the audit
   «فاز C — C-8b2» (list ≤ 2.8 dp, expanded card ≤ 1.6 dp, delete dialog ≤ 0.5 dp).
 - **Next:** C-8b3.
+
+## 18. C-8b3 — what was built
+- **Keys (`stored_values` only, never `kv_store`, never `hesabno:currency`):** `hesabno:reports_dateFilter` on every page open (`aq`: kept when
+  `all`/`1405`/`month`/`quarter`, else `1405`; no button changes it and the filter reaches no view), `hesabno:simpleReports_*` while the simple report
+  is shown (`rq` save effect: mount with normalised values + every period/side/chart/breakdown/sheet/custom change; `String(year/month)`, raw
+  `currentDateStr`, `JSON.stringify(customRange)` keeping an unchanged stored object; nothing in advanced mode; drill-down `sq` only reads),
+  `hesabno:reportsMode` on every «ساده»/«پیشرفته» tap incl. the active one (replaces the phase-A memory-only decision 8).
+- **Code:** `ReportsPreferenceRules`, `EditReportsPreferencesUseCase`, `ReportsPreferencesWriteRepository`/`ReportsPreferencesWriteRepositoryImpl`
+  (only changed keys, one `upsertAll`; rejects any other key), `ReportsPreferencesMapper`; `ReportsViewModel(editPreferences)` (ordered writes under a
+  Mutex outside the cancellable render job; none without the use case); `AppContainer.editReportsPreferences`, preview wiring. No schema change.
+- **WebView bug fixed in Native only:** B123 (142 `appDate()` prefers `hesabno:simpleReports_currentDateStr` over today ⇒ stale default settlement
+  date after visiting reports; Native `settlementDefault` keeps Tehran today). Next B number: **B124**.
+- **Known difference:** unknown stored mode (B14) shows the simple report in Native, so its normalised keys are written at open (WebView writes them
+  on the «ساده» tap).
+- **Tests:** `ReportsPreferencesWriteRulesTest` (differential vs the real 067 `aq`/`rq` + 142 `appDate`: generator
+  `tools/js/native-reports-preferences-fixtures.cjs`, fixture `app/src/test/resources/reports/js-reports-preferences-fixtures.json`, freshness
+  `tests/native-reports-preferences-fixtures.test.cjs`; real ViewModel/use case/repository on in-memory `stored_values` via
+  `ReportsPreferencesWriteTestStore`).
+- **Visual check:** no new visual piece (state persistence only) ⇒ no new reference capture.
+- **Next:** C-8c.
