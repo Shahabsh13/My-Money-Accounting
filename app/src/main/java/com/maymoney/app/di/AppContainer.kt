@@ -147,6 +147,8 @@ class AppContainer(context: Context) {
     val bankSmsRepository: BankSmsRepository by lazy { BankSmsRepositoryImpl(database.bankSmsDao(), transactionRunner) }
     val userProfileRepository: UserProfileRepository by lazy { UserProfileRepositoryImpl(database.userProfileDao()) }
     val storedValueRepository: StoredValueRepository by lazy { StoredValueRepositoryImpl(database.storedValueDao()) }
+    /** فاز C (C-8b2): چشم «مخفی کردن مبالغ» خانه، مشترک با فهرست تراکنش‌ها؛ فقط حافظه (مثل `x` ریشهٔ WebView)، هرگز ذخیره نمی‌شود. */
+    val amountsVisibility: com.maymoney.app.ui.state.AmountsVisibility by lazy { com.maymoney.app.ui.state.AmountsVisibility() }
     val catalogRepository: CatalogRepository by lazy {
         CatalogRepositoryImpl(database.catalogItemDao(), database.catalogMetaDao(), transactionRunner)
     }

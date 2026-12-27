@@ -26,6 +26,7 @@ import com.maymoney.app.domain.usecase.home.GetHomeQuickListsUseCase
 import com.maymoney.app.domain.usecase.home.GetTodayTransactionsUseCase
 import com.maymoney.app.domain.usecase.home.EditHomeDisplayUseCase
 import com.maymoney.app.ui.feature.transactions.TransactionToastUi
+import com.maymoney.app.ui.state.AmountsVisibility
 import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -56,8 +57,10 @@ class HomeViewModel(
     private val gregorianToday: () -> LocalDate = { LocalDate.now() },
     /** فاز C (C-8b): منوی «…» (حذف ویجت) و دکمهٔ تم؛ بی آن خانه مثل ۵ب فقط‌خواندنی است. */
     private val editDisplay: EditHomeDisplayUseCase? = null,
+    /** فاز C (C-8b2): وضعیت چشم مشترک با فهرست تراکنش‌ها (فقط حافظه، مثل `x` ریشهٔ WebView). */
+    private val visibility: AmountsVisibility = AmountsVisibility(),
 ) : ViewModel() {
-    private val _state = MutableStateFlow(HomeUiState())
+    private val _state = MutableStateFlow(HomeUiState(hidden = visibility.hidden.value))
     private var summary: HomeSummary? = null
     private var cards: HomeCards? = null
     private var settings = HomeSettings()
@@ -79,6 +82,7 @@ class HomeViewModel(
 
     init {
         refresh()
+        viewModelScope.launch { visibility.hidden.collect { applyHidden(it) } }
     }
 
     /** فاز C (C-8b): منوی «…» ویجت [key] باز (null ⇒ بسته). بی [editDisplay] کاری نمی‌کند. */
@@ -127,7 +131,7 @@ class HomeViewModel(
             try {
                 val date = today()
                 settings = HomeSettings(
-                    numberFormatRaw = raw(HomeSettings.KEY_NUM_FORMAT) ?: raw(HomeSettings.KEY_NUMBER_FORMAT),
+                    numberFormatRaw = HomeSettings.numberFormat(storedValues),
                     includeCashRaw = raw(HomeSettings.KEY_INCLUDE_CASH),
                     dashboardPeriodRaw = raw(HomeSettings.KEY_DASHBOARD_PERIOD),
                     themeRaw = raw(HomeSettings.KEY_THEME),
@@ -181,10 +185,15 @@ class HomeViewModel(
         }
     }
 
-    /** دکمهٔ چشم: پنهان/نمایش مبالغ (مثل WebView ذخیره نمی‌شود). */
+    /** دکمهٔ چشم: پنهان/نمایش مبالغ (مثل WebView ذخیره نمی‌شود)؛ فاز C (C-8b2): همان وضعیت فهرست تراکنش‌ها. */
     fun toggleHidden() {
+        visibility.toggle()
+        applyHidden(visibility.hidden.value)
+    }
+
+    private fun applyHidden(hidden: Boolean) {
         _state.update { current ->
-            val hidden = !current.hidden
+            if (current.hidden == hidden) return@update current
             current.copy(
                 hidden = hidden,
                 hero = summary?.let { HomeFormatter.hero(it, settings, hidden) },

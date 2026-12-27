@@ -64,6 +64,8 @@ class AccountsViewModel(
     private var pendingUndo: AccountDeleteUndo? = null
     /** فرم باز از «افزودن …» انتخابگر حساب فرم سند (`Mr` → `ke`)؛ پس از ذخیره رکورد به میزبان داده می‌شود. */
     private var pickerSaved: ((AccountRecord) -> Unit)? = null
+    /** فاز C (C-8b2، B122): قالب ارقام (`numFormat || number_format`) برای نمایش صفحه‌کلید مبلغ. */
+    private var numberFormat: String? = null
 
     init {
         refresh()
@@ -82,6 +84,7 @@ class AccountsViewModel(
     fun refresh() {
         viewModelScope.launch {
             themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
+            numberFormat = HomeSettings.numberFormat(storedValues)
             items = pickerAccounts()
             keys = IdentityHashMap<PickerAccount, Int>().apply { items.forEachIndexed { i, item -> put(item, i) } }
             publish()
@@ -283,6 +286,7 @@ class AccountsViewModel(
         val use = editAccounts ?: return
         viewModelScope.launch {
             themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
+            numberFormat = HomeSettings.numberFormat(storedValues)
             items = pickerAccounts()
             keys = IdentityHashMap<PickerAccount, Int>().apply { items.forEachIndexed { i, item -> put(item, i) } }
             val draft = use.newDraft(groupId, parentPosition, picker = true)
@@ -542,7 +546,7 @@ class AccountsViewModel(
         _state.value = formatter.state(view, { keys[it] ?: -1 }, query, menuKey, themeRaw).copy(
             form = form?.let(::formUi),
             bankPicker = if (form != null) bankPickerUi() else null,
-            keypad = keypadDraft?.let { AmountKeypadUiState(1, AmountKeypadRules.display(it), Numbers.CURRENCY_LABEL) },
+            keypad = keypadDraft?.let { AmountKeypadUiState(1, AmountKeypadRules.display(it, numberFormat), Numbers.CURRENCY_LABEL) },
             dialog = dialog,
             toast = toast,
         )

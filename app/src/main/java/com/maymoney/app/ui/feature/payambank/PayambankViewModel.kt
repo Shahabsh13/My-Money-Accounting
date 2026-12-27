@@ -73,8 +73,7 @@ class PayambankViewModel(
         submitted = false
         viewModelScope.launch {
             val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
-            val format = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue
-                ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT)?.rawValue
+            val format = HomeSettings.numberFormat(storedValues)
             separator = when (format) {
                 "slash" -> "/"
                 "space" -> " "

@@ -324,8 +324,7 @@ class ReportsViewModel(
         job?.cancel()
         job = viewModelScope.launch {
             if (reloadDisplay) {
-                val numFormat = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue
-                    ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT)?.rawValue
+                val numFormat = HomeSettings.numberFormat(storedValues)
                 val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
                 display = HomeSettings(numberFormatRaw = numFormat, themeRaw = theme)
             }

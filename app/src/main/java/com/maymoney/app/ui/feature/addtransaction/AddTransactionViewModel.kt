@@ -206,7 +206,7 @@ class AddTransactionViewModel(
         viewModelScope.launch {
             loadOptions(template?.project.orEmpty(), template?.familyMember.orEmpty())
             val settings = HomeSettings(
-                numberFormatRaw = (storedValues.get(HomeSettings.KEY_NUM_FORMAT) ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT))?.rawValue,
+                numberFormatRaw = HomeSettings.numberFormat(storedValues),
             )
             numberFormat = settings.numberFormatRaw
             // تاریخ اولیهٔ فرم = `__hesabnoTransactionDateLimit()` (امروز یا پایان سال مالی فعال اگر زودتر است).
@@ -258,7 +258,7 @@ class AddTransactionViewModel(
                 else -> amountDigits
             },
         )
-        _state.update { it.copy(keypad = AmountKeypadUiState(field, AmountKeypadRules.display(keypadDraft), it.currency)) }
+        _state.update { it.copy(keypad = AmountKeypadUiState(field, AmountKeypadRules.display(keypadDraft, numberFormat), it.currency)) }
     }
 
     /** رقم یا «۰۰»/«۰۰۰» (`appendDigits`). */
@@ -292,7 +292,7 @@ class AddTransactionViewModel(
     private fun updateDraft(draft: String) {
         if (_state.value.keypad == null) return
         keypadDraft = draft
-        _state.update { s -> s.copy(keypad = s.keypad?.copy(display = AmountKeypadRules.display(draft))) }
+        _state.update { s -> s.copy(keypad = s.keypad?.copy(display = AmountKeypadRules.display(draft, numberFormat))) }
     }
 
     fun previousDay() {
@@ -594,7 +594,7 @@ class AddTransactionViewModel(
         val (preview, label) = AttachmentRules.formAttachment(p.attachment, editTransaction?.resolveAttachment(p.attachment))
         attachmentPreview = preview
         attachmentLabel = label
-        numberFormat = (storedValues.get(HomeSettings.KEY_NUM_FORMAT) ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT))?.rawValue
+        numberFormat = HomeSettings.numberFormat(storedValues)
         val themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
         limit = dateLimit?.invoke(localToday()) ?: localToday()
         // `C(f.date || __hesabnoTransactionDateLimit())`.
@@ -1065,8 +1065,8 @@ class AddTransactionViewModel(
             refundMode = refundMode && showTabs,
             locked = !(refundMode && showTabs),
             referenceText = c?.let { "مرتبط با سند پرداختی #" + LinkedDocumentRules.truthyText(it.documentKey).orEmpty() }.orEmpty(),
-            amountText = if (refundDigits.isEmpty()) "" else AddTransactionFormatter.faLocale(refundDigits.toLong()),
-            remainingText = c?.let { AddTransactionFormatter.faLocale(it.remaining) + " ریال" }.orEmpty(),
+            amountText = if (refundDigits.isEmpty()) "" else AddTransactionFormatter.faLocale(refundDigits.toLong(), numberFormat),
+            remainingText = c?.let { AddTransactionFormatter.faLocale(it.remaining, numberFormat) + " ریال" }.orEmpty(),
             accountName = c?.accountName?.ifEmpty { "حساب پرداختی مشخص نشده" } ?: "حساب پرداختی مشخص نشده",
             accountPicture = c?.accountName?.let { name -> accounts.firstOrNull { it.name == name }?.picture },
             description = refundDescription,

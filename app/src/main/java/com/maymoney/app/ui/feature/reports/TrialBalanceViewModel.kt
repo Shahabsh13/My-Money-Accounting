@@ -2,6 +2,7 @@ package com.maymoney.app.ui.feature.reports
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.maymoney.app.core.format.NumberFormatPreference
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.Installment
@@ -129,7 +130,7 @@ class TrialBalanceViewModel(
         job?.cancel()
         job = viewModelScope.launch {
             if (reloadDisplay || !_state.value.loaded) {
-                val numFormat = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT)?.rawValue
+                val numFormat = HomeSettings.numberFormat(storedValues)
                 display = HomeSettings(numberFormatRaw = numFormat, themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue)
             }
             val d = data ?: Data(getReport.accounts(), getReport.documents(), getReport.loans(), getReport.installments()).also { data = it }
@@ -138,13 +139,17 @@ class TrialBalanceViewModel(
     }
 
     companion object {
-        /** `te(n)` / `Ee(n)`: fa-IR با «٬». */
-        fun num(value: Long): String {
-            val text = ReportCalendar.fa("%,d".format(kotlin.math.abs(value)).replace(",", "٬"))
+        /**
+         * `te(n)` / `Ee(n)`: fa-IR با «٬». فاز C (C-8b2، B122): [separator] تنظیم «جداسازی ارقام» وقتی ذخیره شده
+         * ([NumberFormatPreference.localeSeparator])، پیش‌فرض همان «٬».
+         */
+        fun num(value: Long, separator: String = NumberFormatPreference.FA_LOCALE_SEPARATOR): String {
+            val text = ReportCalendar.fa(NumberFormatPreference.group(kotlin.math.abs(value).toString(), separator))
             return if (value < 0) "\u200e−$text" else text
         }
 
-        private fun cells(r: TrialBalanceRow, four: Boolean): List<TrialCellUi> {
+        private fun cells(r: TrialBalanceRow, four: Boolean, sep: String): List<TrialCellUi> {
+            fun num(value: Long) = TrialBalanceViewModel.num(value, sep)
             // مبلغ نامعتبر: ⚠ پیش از ماندهٔ ردیف (بستانکار اگر فقط آن مثبت است، وگرنه بدهکار).
             val onCredit = r.invalidAmount && r.creditBalance > 0 && r.debitBalance <= 0
             val balances = listOf(
@@ -154,25 +159,27 @@ class TrialBalanceViewModel(
             return if (four) listOf(TrialCellUi(num(r.totalDebits), r.totalDebits > 0, false), TrialCellUi(num(r.totalCredits), r.totalCredits > 0, false)) + balances else balances
         }
 
-        private fun line(kind: String, r: TrialBalanceRow, four: Boolean, expanded: Boolean = false) = TrialLineUi(
+        private fun line(kind: String, r: TrialBalanceRow, four: Boolean, sep: String, expanded: Boolean = false) = TrialLineUi(
             kind, r.id, r.name, if (kind != "child" && r.hasChildren) ReportCalendar.fa(r.children.size) else null,
             TrialBalanceRules.shownCode(r)?.takeIf { kind == "child" || !r.hasChildren }?.let { ReportCalendar.fa(it) },
-            cells(r, four), kind != "child" && r.hasChildren, expanded, r.account?.id?.text, r.invalidAmount,
+            cells(r, four, sep), kind != "child" && r.hasChildren, expanded, r.account?.id?.text, r.invalidAmount,
         )
 
         fun state(d: Data, view: View, settings: HomeSettings, today: String, localToday: JalaliDate): TrialBalanceUiState {
+            val sep = NumberFormatPreference.localeSeparator(settings.numberFormatRaw)
+            fun num(value: Long) = TrialBalanceViewModel.num(value, sep)
             val range = TrialBalanceRules.period(view.kind, today)
             val report = TrialBalanceRules.report(d.accounts, d.docs, d.loans, d.installments, range)
             val four = view.four
-            val rows = TrialBalanceRules.filterGroups(report.groups, view.search, view.noZero).map { line("group", it, four) }
+            val rows = TrialBalanceRules.filterGroups(report.groups, view.search, view.noZero).map { line("group", it, four, sep) }
             val footer = (if (four) listOf(TrialCellUi(num(report.totalDebits), true, false), TrialCellUi(num(report.totalCredits), true, false)) else emptyList()) +
                 listOf(TrialCellUi(num(report.debitBalance), true, true), TrialCellUi(num(report.creditBalance), true, true))
             val group = view.group?.let { id ->
                 val g = report.groups.firstOrNull { it.id == id } ?: return@let null
                 val lines = TrialBalanceRules.filterRows(g, view.groupSearch, view.groupNoZero).flatMap { r ->
                     val open = r.hasChildren && r.id in view.expanded
-                    listOf(line("row", r, four, open)) + if (!open) emptyList() else {
-                        val children = TrialBalanceRules.filterChildren(r, view.groupSearch, view.groupNoZero).map { line("child", it, four) }
+                    listOf(line("row", r, four, sep, open)) + if (!open) emptyList() else {
+                        val children = TrialBalanceRules.filterChildren(r, view.groupSearch, view.groupNoZero).map { line("child", it, four, sep) }
                         children + (if (children.isEmpty()) listOf(TrialLineUi("childEmpty", "${r.id}:empty", "تمام زیرحساب‌ها مانده صفر دارند و مخفی شده‌اند.", null, null, emptyList(), false, false, null, false)) else emptyList()) +
                             TrialLineUi("end", "${r.id}:end", "پایان زیرحساب‌های ${r.name}", null, null, emptyList(), false, false, null, false)
                     }

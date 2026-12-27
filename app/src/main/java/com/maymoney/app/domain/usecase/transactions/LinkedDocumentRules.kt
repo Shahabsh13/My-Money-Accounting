@@ -156,6 +156,7 @@ object LinkedDocumentRules {
         parents: List<Transaction>,
         items: List<Transaction>,
         fields: (Transaction) -> TransactionReferenceFields,
+        separator: String = FA_SEPARATOR,
     ): LinkedCancelDialog {
         val f = fields(child)
         val label = cancelLabel(child, f)
@@ -171,7 +172,7 @@ object LinkedDocumentRules {
         } else {
             base
         }
-        val reference = "سند #" + (docText(child) ?: "—") + " · مبلغ " + faLocale(amountOf(child)) + " ریال · پیوست به " +
+        val reference = "سند #" + (docText(child) ?: "—") + " · مبلغ " + faLocale(amountOf(child), separator) + " ریال · پیوست به " +
             parents.joinToString("، ") { "#" + (docText(it) ?: "—") }
         return LinkedCancelDialog("$label؟", description, reference, "تأیید $label")
     }
@@ -235,10 +236,16 @@ object LinkedDocumentRules {
         return if (digits.isEmpty()) 0.0 else digits.toDouble()
     }
 
-    /** `n.toLocaleString("fa-IR")` برای عدد صحیح: ارقام فارسی با جداکنندهٔ «٬». */
-    fun faLocale(value: Long): String {
+    /** جداکنندهٔ `toLocaleString("fa-IR")`. */
+    const val FA_SEPARATOR = "٬"
+
+    /**
+     * `n.toLocaleString("fa-IR")` برای عدد صحیح: ارقام فارسی با جداکنندهٔ «٬». فاز C (C-8b2، B122): [separator] تنظیم «جداسازی
+     * ارقام» وقتی ذخیره شده (لایهٔ رابط می‌دهد)، پیش‌فرض «٬».
+     */
+    fun faLocale(value: Long, separator: String = FA_SEPARATOR): String {
         val negative = value < 0
-        val grouped = kotlin.math.abs(value).toString().reversed().chunked(3).joinToString("٬").reversed()
+        val grouped = kotlin.math.abs(value).toString().reversed().chunked(3).joinToString(separator).reversed()
         val digits = grouped.map { c -> if (c in '0'..'9') '۰' + (c - '0') else c }.joinToString("")
         return if (negative) "-$digits" else digits
     }

@@ -86,8 +86,7 @@ class ChequesViewModel(
     fun refresh() {
         viewModelScope.launch {
             val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
-            numFormat = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue
-                ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT)?.rawValue
+            numFormat = HomeSettings.numberFormat(storedValues)
             source = getChequePage()
             render(_state.value.copy(loaded = true, themeRaw = theme))
         }
@@ -105,7 +104,7 @@ class ChequesViewModel(
             _state.value = base
             return
         }
-        val view = ChequePageRules.view(src, base.type, base.status, base.query)
+        val view = ChequePageRules.view(src, base.type, base.status, base.query, localeSeparator())
         _state.value = base.copy(
             pendingCountText = ChequePageRules.te(view.pendingCount.toString()),
             cards = view.cards.map { card ->
@@ -384,7 +383,7 @@ class ChequesViewModel(
     private fun openReturn(position: Int, checkLock: Boolean, status: String = "bounced", statusChange: Boolean = true) {
         val edit = editCheques ?: return
         viewModelScope.launch {
-            when (val r = edit.openReturn(position, checkLock, statusChange)) {
+            when (val r = edit.openReturn(position, checkLock, statusChange, localeSeparator())) {
                 is EditChequesUseCase.Result.Locked -> notice(r.message)
                 EditChequesUseCase.Result.Direct -> handle(edit.changeStatus(position, status, null, null))
                 is EditChequesUseCase.Result.Return -> {
@@ -428,7 +427,7 @@ class ChequesViewModel(
         if (flow.settled) return
         val edit = editCheques ?: return
         viewModelScope.launch {
-            val form = edit.paymentForm(flow.position) ?: return@launch
+            val form = edit.paymentForm(flow.position, localeSeparator()) ?: return@launch
             paymentForm = form
             paymentAccount = form.defaultAccount
             paymentDigits = form.amountDigits
@@ -456,7 +455,7 @@ class ChequesViewModel(
             remainingText = form.remainingText,
             accountName = chosen?.name ?: "انتخاب حساب بانکی یا صندوق...",
             accountPicture = chosen?.picture?.takeIf { it.isNotEmpty() } ?: if (chosen?.group == "cash") "💵" else "🏦",
-            amountText = if (paymentDigits.isEmpty()) "" else ChequeWriteRules.faGroup(paymentDigits.toLong()),
+            amountText = if (paymentDigits.isEmpty()) "" else ChequeWriteRules.faGroup(paymentDigits.toLong(), localeSeparator()),
             // `Intl.DateTimeFormat("fa-IR-u-ca-persian", {day, month: "long", year})`: «۱۹ آذر ۱۴۰۵» بی روز هفته.
             dateLabel = if (date != null) AddTransactionFormatter.dateLabel(date, JalaliDate(1, 1, 1)).substringAfter(' ') else "",
             canPrevious = date != null && (min == null || date > min),
@@ -553,5 +552,8 @@ class ChequesViewModel(
     fun consumeNotice() = _state.update { it.copy(notice = null) }
 
     /** `Ze(amount)`: مبلغ با قالب عدد کاربر و « ریال». */
+    /** فاز C (C-8b2، B122): جداکنندهٔ جاهای `toLocaleString("fa-IR")` (140/144) از تنظیم «جداسازی ارقام». */
+    private fun localeSeparator(): String = com.maymoney.app.core.format.NumberFormatPreference.localeSeparator(numFormat)
+
     private fun money(amount: Long?): String = Numbers.formatMoney((amount ?: 0L).toDouble(), numFormat)
 }

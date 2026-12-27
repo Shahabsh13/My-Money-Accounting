@@ -125,14 +125,14 @@ class EditTransactionUseCase(
     }
 
     /** لمس «لغو اصلاحی / لغو برگشت وجه / لغو سند پیوست»: سند وابستهٔ پیوست‌دار ⇒ پنجرهٔ قفل، وگرنه پنجرهٔ تأیید (رهگیری 201). */
-    suspend fun cancelOpen(position: Int): LinkedCancelOpen {
+    suspend fun cancelOpen(position: Int, separator: String = LinkedDocumentRules.FA_SEPARATOR): LinkedCancelOpen {
         val t = repository.getAt(position) ?: return LinkedCancelOpen.Missing
         val items = linkItems(t)
         val parents = LinkedDocumentRules.parentsFor(t, items, references)
         if (parents.isEmpty()) return LinkedCancelOpen.NotDependent
         val childLinks = LinkedDocumentRules.linkedDocuments(t, items, references)
         if (childLinks.isNotEmpty()) return LinkedCancelOpen.Locked(LinkedDocumentRules.notice(childLinks, null, references))
-        return LinkedCancelOpen.Dialog(LinkedDocumentRules.cancelDialog(t, parents, items, references))
+        return LinkedCancelOpen.Dialog(LinkedDocumentRules.cancelDialog(t, parents, items, references, separator))
     }
 
     /** «تأیید لغو …» (`cancelLinkedDocument`): سند و پاک‌سازی اسناد اصلی در یک تراکنش، یا پیام خطای پنجره. */

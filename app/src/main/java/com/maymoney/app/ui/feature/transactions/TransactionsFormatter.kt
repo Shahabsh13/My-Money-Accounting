@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.transactions
 
+import com.maymoney.app.core.format.NumberFormatPreference
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.RecentKind
@@ -19,19 +20,30 @@ object TransactionsFormatter {
     fun reversalBadge(count: Int): String? = if (count > 0) Numbers.toPersianDigits(count.toString()) else null
 
     /**
-     * متن گردش روز پس از اسکریپت 101: `(منفی ? "−" : "") + abs.toLocaleString("fa-IR") + " " + واحد`
-     * (علامت + مثبت حذف می‌شود و جداکننده همیشه «٬» فارسی است، مستقل از تنظیم جداکنندهٔ ارقام).
+     * متن گردش روز پس از اسکریپت 101: `(منفی ? "−" : "") + abs.toLocaleString("fa-IR") + " " + واحد` (علامت + مثبت حذف می‌شود).
+     * فاز C (C-8b2، B122): جداکننده تنظیم «جداسازی ارقام» است وقتی ذخیره شده ([NumberFormatPreference.localeSeparator])، وگرنه «٬»
+     * همان WebView. [hidden] (چشم خانه، `x` در `R9`): مثبت «+•••»، منفی «−•••»، صفر «•••» بی واحد (101 متن نقطه‌دار را دست نمی‌زند).
      */
-    fun dayBalance(net: Long, settings: HomeSettings): String {
+    fun dayBalance(net: Long, settings: HomeSettings, hidden: Boolean = false): String {
+        if (hidden) return when {
+            net > 0 -> "+" + HIDDEN_DAY
+            net < 0 -> "−" + HIDDEN_DAY
+            else -> HIDDEN_DAY
+        }
         val abs = if (net < 0) -net else net
-        val grouped = abs.toString().reversed().chunked(3).joinToString("٬").reversed()
+        val grouped = NumberFormatPreference.group(abs.toString(), NumberFormatPreference.localeSeparator(settings.numberFormatRaw))
         return (if (net < 0) "−" else "") + Numbers.toPersianDigits(grouped) + " " + HomeFormatter.currencyLabel(settings)
     }
 
-    fun day(day: TransactionListDay, today: JalaliDate, settings: HomeSettings) = TransactionListRowUi.Day(
+    /** نقطه‌های مبالغ پنهان `R9`: گردش روز، کارمزد و قلم‌های مرکب «•••»؛ مبلغ کارت و پنجرهٔ حذف «••••». */
+    const val HIDDEN_DAY = "•••"
+    const val HIDDEN_AMOUNT = "••••"
+    const val HIDDEN_SMALL = "•••"
+
+    fun day(day: TransactionListDay, today: JalaliDate, settings: HomeSettings, hidden: Boolean = false) = TransactionListRowUi.Day(
         date = day.date,
         label = RelativeDateLabel.label(day.date, today),
-        balanceText = dayBalance(day.netTotal, settings),
+        balanceText = dayBalance(day.netTotal, settings, hidden),
     )
 
     /** علامت `Ee`: دریافت +، پرداخت −، انتقال ⇄، اصلاحی ↺. */
@@ -42,12 +54,12 @@ object TransactionsFormatter {
         else -> "−"
     }
 
-    fun item(item: TransactionListItem, settings: HomeSettings) = TransactionListRowUi.Item(
+    fun item(item: TransactionListItem, settings: HomeSettings, hidden: Boolean = false) = TransactionListRowUi.Item(
         position = item.position,
         title = item.title,
         struck = item.correctedBy != null,
         kind = item.kind,
-        amountText = sign(item.kind) + " " + HomeFormatter.money(item.amount, settings),
+        amountText = sign(item.kind) + " " + if (hidden) HIDDEN_AMOUNT else HomeFormatter.money(item.amount, settings),
         fee = item.hasFee,
         compound = item.isCompound,
         reversalText = item.reversalOf?.let { "عطف به #" + Numbers.toPersianDigits(it) },
@@ -64,7 +76,8 @@ object TransactionsFormatter {
      * پروژه/عضو، شرح، ردیف‌های مرکب، پیوست، سطرهای عطف/اصلاح، چک) و دکمه‌ها با قواعد 201 (قفل، لغو سند وابسته)، 218 (مرکب بی
      * «اصلاحی») و 135 (چک بی «اصلاحی»).
      */
-    fun card(d: TransactionCardDetails, settings: HomeSettings): TransactionCardUi {
+    fun card(d: TransactionCardDetails, settings: HomeSettings, hidden: Boolean = false): TransactionCardUi {
+        fun money(value: Long?): String = if (hidden) HIDDEN_SMALL else HomeFormatter.money(value, settings)
         val transfer = d.type == "transfer"
         val expense = d.type == "expense"
         val (from, to) = when {
@@ -138,15 +151,15 @@ object TransactionsFormatter {
                 "cash" -> "نقدی"
                 else -> "بانک"
             },
-            feeText = d.feeAmount?.takeIf { it > 0 }?.let { HomeFormatter.money(it, settings) },
+            feeText = d.feeAmount?.takeIf { it > 0 }?.let { money(it) },
             project = d.project,
             member = d.familyMember,
             compound = d.isCompound,
             description = d.description,
             legsFromLabel = if (d.isCompound) (if (expense) "به:" else "از:") else null,
-            legsFrom = d.legsFrom.map { TransactionLegUi(it.account.orEmpty(), HomeFormatter.money(it.amount, settings)) },
+            legsFrom = d.legsFrom.map { TransactionLegUi(it.account.orEmpty(), money(it.amount)) },
             legsToLabel = if (d.isCompound) (if (expense) "از:" else "به:") else null,
-            legsTo = d.legsTo.map { TransactionLegUi(it.account.orEmpty(), HomeFormatter.money(it.amount, settings)) },
+            legsTo = d.legsTo.map { TransactionLegUi(it.account.orEmpty(), money(it.amount)) },
             attachmentLabel = d.attachment?.let { if (it.startsWith("data:") || it.startsWith("attref:")) "تصویر ضمیمه سند" else it },
             reversalNote = reversal,
             correctedNote = corrected,

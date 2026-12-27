@@ -74,8 +74,7 @@ class LoansViewModel(
     fun refresh() {
         viewModelScope.launch {
             val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
-            numFormat = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue
-                ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT)?.rawValue
+            numFormat = HomeSettings.numberFormat(storedValues)
             source = getLoanPage(today())
             render(_state.value.copy(loaded = true, themeRaw = theme))
         }
@@ -592,7 +591,7 @@ class LoansViewModel(
             else -> d.installmentText
         }
         keypadDraft = AmountKeypadRules.normalize(LoanFormRules.digits(current)).trimStart('0')
-        _state.update { it.copy(keypad = AmountKeypadUiState(1, AmountKeypadRules.display(keypadDraft), Numbers.CURRENCY_LABEL)) }
+        _state.update { it.copy(keypad = AmountKeypadUiState(1, AmountKeypadRules.display(keypadDraft, numFormat), Numbers.CURRENCY_LABEL)) }
     }
 
     fun keypadDigits(value: String) = updateKeypad(AmountKeypadRules.append(keypadDraft, value))
@@ -624,7 +623,7 @@ class LoansViewModel(
     private fun updateKeypad(next: String) {
         if (_state.value.keypad == null) return
         keypadDraft = next
-        _state.update { s -> s.copy(keypad = s.keypad?.copy(display = AmountKeypadRules.display(next))) }
+        _state.update { s -> s.copy(keypad = s.keypad?.copy(display = AmountKeypadRules.display(next, numFormat))) }
     }
 
     /** دکمهٔ پایین فرم (`we`). */

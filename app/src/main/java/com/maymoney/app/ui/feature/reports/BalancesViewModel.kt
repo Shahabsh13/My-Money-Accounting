@@ -111,7 +111,7 @@ class BalancesViewModel(
         job?.cancel()
         job = viewModelScope.launch {
             if (reloadDisplay || !_state.value.loaded) {
-                val numFormat = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT)?.rawValue
+                val numFormat = HomeSettings.numberFormat(storedValues)
                 display = HomeSettings(numberFormatRaw = numFormat, themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue)
             }
             val d = data ?: Data(getReport.accounts(), getReport.documents(), getReport.loans(), getReport.installments(), getReport.logoKeys()).also { data = it }

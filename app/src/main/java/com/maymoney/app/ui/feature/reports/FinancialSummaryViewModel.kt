@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.core.format.NumberFormatPreference
 import android.util.Base64
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
@@ -265,8 +266,7 @@ class FinancialSummaryViewModel(
         job?.cancel()
         job = viewModelScope.launch {
             if (reloadDisplay || !_state.value.loaded) {
-                val numFormat = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue
-                    ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT)?.rawValue
+                val numFormat = HomeSettings.numberFormat(storedValues)
                 val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
                 display = HomeSettings(numberFormatRaw = numFormat, themeRaw = theme)
             }
@@ -301,9 +301,12 @@ class FinancialSummaryViewModel(
             "person" to Lucide.Users, "asset" to Lucide.Gem, "liability" to Lucide.HandCoins, "equity" to Lucide.BadgeDollarSign,
         )
 
-        /** `Intl.NumberFormat("fa-IR")` محور «مقایسه جزیی» (جداکنندهٔ «٬»). */
-        fun axisNumber(value: Long): String {
-            val digits = kotlin.math.abs(value).toString().reversed().chunked(3).joinToString("٬").reversed()
+        /**
+         * `Intl.NumberFormat("fa-IR")` محور «مقایسه جزیی» (جداکنندهٔ «٬»). فاز C (C-8b2، B122): [separator] تنظیم «جداسازی ارقام»
+         * وقتی ذخیره شده ([NumberFormatPreference.localeSeparator])، پیش‌فرض همان «٬».
+         */
+        fun axisNumber(value: Long, separator: String = NumberFormatPreference.FA_LOCALE_SEPARATOR): String {
+            val digits = NumberFormatPreference.group(kotlin.math.abs(value).toString(), separator)
             return (if (value < 0) "-" else "") + ReportCalendar.fa(digits)
         }
 
@@ -429,7 +432,7 @@ class FinancialSummaryViewModel(
                 legend = slices.take(6),
                 drillable = top,
                 bars = bars,
-                axis = if (bars.isEmpty()) emptyList() else summary.axis.map(::axisNumber) + "۰",
+                axis = if (bars.isEmpty()) emptyList() else summary.axis.map { axisNumber(it, NumberFormatPreference.localeSeparator(settings.numberFormatRaw)) } + "۰",
                 detailEmptyText = if (bars.isEmpty()) "داده‌ای برای مقایسه جزیی وجود ندارد." else null,
                 compareTitle = "مقایسه با ${period.previousLabel}",
                 previousText = money(summary.previousTotal),

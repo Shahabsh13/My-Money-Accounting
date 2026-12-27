@@ -34,10 +34,16 @@ object AmountKeypadRules {
     /** `removeDigit`. */
     fun backspace(draft: String): String = normalize(draft.dropLast(1))
 
-    /** `formattedDigits`: خالی «۰»، وگرنه جداکنندهٔ «٬» هر سه رقم و ارقام فارسی. */
-    fun display(draft: String): String {
+    /**
+     * `formattedDigits`: خالی «۰»، وگرنه جداکنندهٔ «٬» هر سه رقم و ارقام فارسی. فاز C (C-8b2، B122): با قالب ذخیره‌شده
+     * ([numberFormatRaw] = `numFormat || number_format`) جداکنندهٔ همان قالب (مثل کادر مبلغ زیر صفحه‌کلید)، وگرنه «٬».
+     */
+    fun display(draft: String, numberFormatRaw: String? = null): String {
         if (draft.isEmpty()) return "۰"
-        val grouped = draft.reversed().chunked(3).joinToString("\u066C").reversed()
+        val grouped = com.maymoney.app.core.format.NumberFormatPreference.group(
+            draft,
+            com.maymoney.app.core.format.NumberFormatPreference.localeSeparator(numberFormatRaw),
+        )
         return grouped.map { if (it in '0'..'9') '\u06F0' + (it - '0') else it }.joinToString("")
     }
 }

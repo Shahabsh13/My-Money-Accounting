@@ -78,8 +78,7 @@ class RecurringViewModel(
     fun refresh() {
         viewModelScope.launch {
             val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
-            numFormat = storedValues.get(HomeSettings.KEY_NUM_FORMAT)?.rawValue
-                ?: storedValues.get(HomeSettings.KEY_NUMBER_FORMAT)?.rawValue
+            numFormat = HomeSettings.numberFormat(storedValues)
             source = getRecurringPage(today())
             render(_state.value.copy(loaded = true, themeRaw = theme, filter = RecurringFilter.ALL))
         }
@@ -401,7 +400,7 @@ class RecurringViewModel(
     }
 
     private fun publishKeypad() = _state.update {
-        it.copy(keypad = keypadDraft?.let { d -> AmountKeypadUiState(1, AmountKeypadRules.display(d), Numbers.CURRENCY_LABEL) })
+        it.copy(keypad = keypadDraft?.let { d -> AmountKeypadUiState(1, AmountKeypadRules.display(d, numFormat), Numbers.CURRENCY_LABEL) })
     }
 
     private fun updateKeypad(change: (String) -> String) {

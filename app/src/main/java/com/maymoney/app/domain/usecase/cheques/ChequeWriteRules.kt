@@ -242,11 +242,11 @@ object ChequeWriteRules {
         maxOf(0L, kotlin.math.abs(target.amount ?: 0L) - paid(target, items))
 
     /** پنجرهٔ «پیگیری برگشت چک» (`open` اسکریپت 144). */
-    fun returnDialog(target: Transaction, items: List<ChequeWriteItem>): ChequeReturnDialog {
+    fun returnDialog(target: Transaction, items: List<ChequeWriteItem>, separator: String = FA_SEPARATOR): ChequeReturnDialog {
         val settled = remaining(target, items) <= 0
         return ChequeReturnDialog(
             position = target.position,
-            amountText = faGroup(target.amount ?: 0L) + " ریال",
+            amountText = faGroup(target.amount ?: 0L, separator) + " ریال",
             numberText = LinkedDocumentRules.clean(target.check?.number).let { if (it.isEmpty()) "—" else ChequePageRules.te(it) },
             settled = settled,
             note = if (settled) SETTLED_NOTE else RETURN_NOTE,
@@ -271,14 +271,14 @@ object ChequeWriteRules {
             LinkedDocumentRules.truthyText(item.transaction.reversedByDocNumber) != null
 
     /** فرم «ثبت پرداخت جایگزین» (`showAccounts`). */
-    fun paymentForm(target: Transaction, items: List<ChequeWriteItem>, accounts: List<Account>): ChequePaymentForm {
+    fun paymentForm(target: Transaction, items: List<ChequeWriteItem>, accounts: List<Account>, separator: String = FA_SEPARATOR): ChequePaymentForm {
         val list = accounts.filter { (it.group == "bank" || it.group == "cash") && it.active != false }
         val paid = paid(target, items)
         val remaining = remaining(target, items)
         val remainingText = if (remaining <= 0) {
             "این بدهی قبلاً کامل تسویه شده است."
         } else {
-            "پرداخت‌شده: " + faGroup(paid) + " · مانده: " + faGroup(remaining) + " ریال"
+            "پرداخت‌شده: " + faGroup(paid, separator) + " · مانده: " + faGroup(remaining, separator) + " ریال"
         }
         return ChequePaymentForm(
             position = target.position,
@@ -404,9 +404,15 @@ object ChequeWriteRules {
         )
     }
 
-    /** `Math.round(x).toLocaleString("fa-IR")`: ارقام فارسی با «٬». */
-    fun faGroup(value: Long): String {
-        val grouped = kotlin.math.abs(value).toString().reversed().chunked(3).joinToString("٬").reversed()
+    /** جداکنندهٔ `toLocaleString("fa-IR")`. */
+    const val FA_SEPARATOR = "٬"
+
+    /**
+     * `Math.round(x).toLocaleString("fa-IR")`: ارقام فارسی با «٬». فاز C (C-8b2، B122): [separator] تنظیم «جداسازی ارقام» وقتی
+     * ذخیره شده (لایهٔ رابط می‌دهد)، پیش‌فرض «٬».
+     */
+    fun faGroup(value: Long, separator: String = FA_SEPARATOR): String {
+        val grouped = kotlin.math.abs(value).toString().reversed().chunked(3).joinToString(separator).reversed()
         return (if (value < 0) "-" else "") + JalaliCalendar.toPersianDigits(grouped)
     }
 }

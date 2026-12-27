@@ -1,5 +1,8 @@
 package com.maymoney.app.ui.feature.home
 
+import com.maymoney.app.core.format.NumberFormatPreference
+import com.maymoney.app.domain.repository.StoredValueRepository
+
 /**
  * تنظیمات نمایشی خانه که WebView از localStorage می‌خواند (مقدار خام همان رشتهٔ ذخیره‌شده است).
  *
@@ -27,5 +30,14 @@ data class HomeSettings(
         const val KEY_INCLUDE_CASH = "hesabno:includeCashInDashboard"
         const val KEY_DASHBOARD_PERIOD = "hesabno:dashboardPeriod"
         const val KEY_THEME = "hesabno:theme"
+
+        /**
+         * فاز C (C-8b2): قالب ارقام همهٔ صفحه‌ها از یک جا، دقیقاً مثل `uk`: `numFormat || number_format` (رشتهٔ خالی هم به کلید
+         * قدیمی می‌رسد).
+         */
+        suspend fun numberFormat(storedValues: StoredValueRepository): String? = NumberFormatPreference.resolve(
+            storedValues.get(KEY_NUM_FORMAT)?.rawValue,
+            storedValues.get(KEY_NUMBER_FORMAT)?.rawValue,
+        )
     }
 }

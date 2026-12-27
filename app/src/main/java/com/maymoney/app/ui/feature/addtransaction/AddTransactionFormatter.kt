@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.addtransaction
 
+import com.maymoney.app.core.format.NumberFormatPreference
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.JalaliCalendar
 import com.maymoney.app.domain.JalaliDate
@@ -66,9 +67,12 @@ object AddTransactionFormatter {
         else -> if (source) "افزودن حساب مبدأ دیگر" else "افزودن حساب مقصد دیگر"
     }
 
-    /** `Number(n).toLocaleString("fa-IR")`: ارقام فارسی با جداکنندهٔ هزارگان «٬» (مبالغ پنل/پنجرهٔ برگشت وجه). */
-    fun faLocale(value: Long): String {
-        val grouped = kotlin.math.abs(value).toString().reversed().chunked(3).joinToString("\u066C").reversed()
+    /**
+     * `Number(n).toLocaleString("fa-IR")`: ارقام فارسی با جداکنندهٔ هزارگان «٬» (مبالغ پنل/پنجرهٔ برگشت وجه 132/133). فاز C (C-8b2،
+     * B122): با قالب ذخیره‌شده ([numberFormatRaw] = `numFormat || number_format`) جداکنندهٔ همان قالب، وگرنه «٬».
+     */
+    fun faLocale(value: Long, numberFormatRaw: String? = null): String {
+        val grouped = NumberFormatPreference.group(kotlin.math.abs(value).toString(), NumberFormatPreference.localeSeparator(numberFormatRaw))
         return (if (value < 0) "\u2212" else "") + Numbers.toPersianDigits(grouped)
     }
 

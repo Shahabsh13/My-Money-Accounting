@@ -162,6 +162,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     localToday = PersianToday::currentLocal,
                     // فاز C (C-8b): منوی «…» ویجت‌ها (حذف) و دکمهٔ تم؛ فقط `stored_values` پایگاه پیش‌نمایش.
                     editDisplay = container.editHomeDisplay,
+                    // فاز C (C-8b2): چشم مشترک با فهرست تراکنش‌ها (فقط حافظه).
+                    visibility = container.amountsVisibility,
                 )
             }
             // فاز C (C-8b): پنجرهٔ «تنظیمات صفحه اول» (`jk`) از «تنظیمات پایه» و منوی «…» خانه.
@@ -383,6 +385,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     editTransaction = container.editTransaction,
                     // فاز C (C-2): پنجرهٔ «ویرایش مبلغ برگشت وجه» (132).
                     correctionDocument = container.correctionDocument,
+                    // فاز C (C-8b2): همان چشم خانه (`hidden:x`).
+                    visibility = container.amountsVisibility,
                 )
             }
         }

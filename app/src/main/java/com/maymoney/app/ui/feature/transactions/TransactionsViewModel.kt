@@ -6,6 +6,7 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
+import com.maymoney.app.core.format.NumberFormatPreference
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.LinkedCancelOpen
@@ -32,6 +33,7 @@ import com.maymoney.app.ui.feature.home.HomeFormatter
 import com.maymoney.app.ui.feature.home.HomeSettings
 import com.maymoney.app.ui.feature.home.RelativeDateLabel
 import com.maymoney.app.ui.feature.reports.ReportsViewModel
+import com.maymoney.app.ui.state.AmountsVisibility
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -63,7 +65,11 @@ class TransactionsViewModel(
     private val editTransaction: EditTransactionUseCase? = null,
     /** فاز C (C-2): پنجرهٔ «ویرایش مبلغ برگشت وجه» (132) برای رسید برگشت وجه. */
     private val correctionDocument: CorrectionDocumentUseCase? = null,
+    /** فاز C (C-8b2): چشم سربرگ خانه (`hidden:x` در `R9`)؛ فقط حافظه، مشترک با [com.maymoney.app.ui.feature.home.HomeViewModel]. */
+    private val visibility: AmountsVisibility = AmountsVisibility(),
 ) : ViewModel() {
+    /** آخرین وضعیت چشم که ردیف‌ها و کارت با آن ساخته شده‌اند. */
+    private var hidden = visibility.hidden.value
     /** ترتیب رسید برگشت وجهی که پنجرهٔ 132 برای آن باز است. */
     private var receiptPosition = -1
     /** ردیف‌های تخت آخرین نمایه (برای نمایان کردن کارت با `H`). */
@@ -80,6 +86,28 @@ class TransactionsViewModel(
     /** وضعیت سرصفحه. */
     val state: StateFlow<TransactionsUiState> = _state.asStateFlow()
 
+    /** مبلغ (با کارمزد) پنجرهٔ حذف باز، برای بازنویسی آن با تغییر چشم. */
+    private var deleteAmount: Long? = null
+
+    init {
+        // فاز C (C-8b2): تغییر چشم در خانه ⇒ ردیف‌ها، کارت بازشده و پنجرهٔ حذف با همان وضعیت دوباره ساخته می‌شوند.
+        viewModelScope.launch {
+            visibility.hidden.collect { value ->
+                if (value == hidden) return@collect
+                hidden = value
+                refresh()
+                _state.value.expanded?.let { position ->
+                    val details = getCard?.let { load -> runCatching { load(position) }.getOrNull() }
+                    _state.update { s -> if (s.expanded == position) s.copy(card = details?.let { TransactionsFormatter.card(it, settings, value) }) else s }
+                }
+                _state.update { s ->
+                    val dialog = s.deleteDialog ?: return@update s
+                    s.copy(deleteDialog = dialog.copy(amountText = if (value) TransactionsFormatter.HIDDEN_AMOUNT else HomeFormatter.money(deleteAmount, settings)))
+                }
+            }
+        }
+    }
+
     /** ردیف‌های صفحه‌بندی‌شده برای زبانه و جست‌وجوی فعلی. */
     @OptIn(ExperimentalCoroutinesApi::class)
     val rows: Flow<PagingData<TransactionListRowUi>> = request
@@ -88,13 +116,15 @@ class TransactionsViewModel(
 
     private fun pages(filter: TransactionListFilter, query: String): Flow<PagingData<TransactionListRowUi>> = flow {
         val settings = HomeSettings(
-            numberFormatRaw = raw(HomeSettings.KEY_NUM_FORMAT) ?: raw(HomeSettings.KEY_NUMBER_FORMAT),
+            numberFormatRaw = HomeSettings.numberFormat(storedValues),
             themeRaw = raw(HomeSettings.KEY_THEME),
         )
         val index = getTransactionList.index(filter, query, applied)
         this@TransactionsViewModel.settings = settings
         entries = index.entries
         val today = localToday()
+        val hidden = visibility.hidden.value
+        this@TransactionsViewModel.hidden = hidden
         _state.update {
             it.copy(
                 countText = TransactionsFormatter.countText(index.count),
@@ -106,8 +136,8 @@ class TransactionsViewModel(
         val pager = Pager(PagingConfig(pageSize = pageSize, initialLoadSize = pageSize, enablePlaceholders = false)) {
             TransactionListPagingSource(index.entries, { positions -> getTransactionList.page(positions) }) { entry, item ->
                 when (entry) {
-                    is TransactionListEntry.Header -> TransactionsFormatter.day(entry.day, today, settings)
-                    is TransactionListEntry.Item -> item?.let { TransactionsFormatter.item(it, settings) }
+                    is TransactionListEntry.Header -> TransactionsFormatter.day(entry.day, today, settings, hidden)
+                    is TransactionListEntry.Item -> item?.let { TransactionsFormatter.item(it, settings, hidden) }
                 }
             }
         }
@@ -160,7 +190,7 @@ class TransactionsViewModel(
         _state.update { it.copy(expanded = position, card = if (it.card?.position == position) it.card else null) }
         viewModelScope.launch {
             val details = runCatching { load(position) }.getOrNull()
-            _state.update { s -> if (s.expanded == position) s.copy(card = details?.let { TransactionsFormatter.card(it, settings) }) else s }
+            _state.update { s -> if (s.expanded == position) s.copy(card = details?.let { TransactionsFormatter.card(it, settings, hidden) }) else s }
         }
     }
 
@@ -182,13 +212,14 @@ class TransactionsViewModel(
             if (lockedNotice(position)) return@launch
             val details = getCard?.invoke(position) ?: return@launch
             val key = Numbers.toPersianDigits(LinkedDocumentRules.truthyText(details.documentKey).orEmpty())
+            deleteAmount = details.amountWithFee
             _state.update {
                 it.copy(
                     deleteDialog = TransactionListDeleteUi(
                         position = position,
                         title = "حذف سند شماره #$key",
                         subtitle = details.title,
-                        amountText = HomeFormatter.money(details.amountWithFee, settings),
+                        amountText = if (hidden) TransactionsFormatter.HIDDEN_AMOUNT else HomeFormatter.money(details.amountWithFee, settings),
                         dateText = details.date?.let { d -> RelativeDateLabel.label(d, localToday()) }.orEmpty(),
                     ),
                 )
@@ -229,7 +260,7 @@ class TransactionsViewModel(
     fun requestCancel(position: Int) {
         val edit = editTransaction ?: return
         viewModelScope.launch {
-            when (val open = edit.cancelOpen(position)) {
+            when (val open = edit.cancelOpen(position, NumberFormatPreference.localeSeparator(settings.numberFormatRaw))) {
                 is LinkedCancelOpen.Dialog -> _state.update { it.copy(cancelDialog = open.dialog, cancelPosition = position, cancelError = null) }
                 is LinkedCancelOpen.Locked -> _state.update { it.copy(notice = open.notice) }
                 LinkedCancelOpen.NotDependent, LinkedCancelOpen.Missing -> Unit
@@ -279,7 +310,7 @@ class TransactionsViewModel(
                         title = "ویرایش مبلغ برگشت وجه",
                         reference = "مرتبط با سند پرداختی #" + LinkedDocumentRules.truthyText(context.documentKey).orEmpty(),
                         account = context.accountName.ifEmpty { "حساب پرداختی مشخص نشده" },
-                        remaining = AddTransactionFormatter.faLocale(context.remaining) + " ریال",
+                        remaining = AddTransactionFormatter.faLocale(context.remaining, settings.numberFormatRaw) + " ریال",
                         amountText = (receipt.amount ?: 0).toString(),
                     ),
                 )

@@ -612,7 +612,10 @@ private fun FooterChip(
     }
 }
 
-/** ارقام (با جداکنندهٔ میان ارقام) با [digitStyle]؛ مثل `span.font-mono` که اسکریپت 240 دور ارقام می‌گذارد. */
+/**
+ * ارقام (با جداکنندهٔ میان ارقام) با [digitStyle]؛ مثل `span.font-mono` که اسکریپت 240 دور ارقام می‌گذارد. فاز C (C-8b2): هر چهار
+ * جداکنندهٔ «جداسازی ارقام» (« ،»، «,»، « »، «/») و «٬» میان ارقام، و نقطه‌های مبلغ پنهان («••••» در `span.font-mono` `R9`).
+ */
 internal fun digitStyled(text: String, digitStyle: SpanStyle): AnnotatedString = buildAnnotatedString {
     var last = 0
     for (match in DIGIT_RUN.findAll(text)) {
@@ -623,7 +626,7 @@ internal fun digitStyled(text: String, digitStyle: SpanStyle): AnnotatedString =
     append(text.substring(last))
 }
 
-private val DIGIT_RUN = Regex("[0-9۰-۹]+(?:[،٬,][0-9۰-۹]+)*")
+private val DIGIT_RUN = Regex("[0-9۰-۹]+(?:[،٬,/ ][0-9۰-۹]+)*|•+")
 
 /** مثل [WebText] برای متن چندسبکی. */
 @Composable

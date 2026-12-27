@@ -25,14 +25,20 @@ object ChequePageRules {
     const val RESOLUTION_BUTTON = "تسویه یا لغو مانده"
     const val BANNER_BUTTON = "لغو ثبت پرداخت با حساب دیگر"
     private const val BOUNCED_FOOTER = "چک برگشت خورده است"
+    /** جداکنندهٔ `toLocaleString("fa-IR")`. */
+    private const val FA_SEPARATOR = "٬"
+
     private val PENDING = setOf("received", "issued", "in_progress", "in_bank")
 
-    /** نمای صفحه برای یک انتخاب؛ [query] همان متن خام کادر جست‌وجو (بدون trim، مثل `B9`). */
-    fun view(source: ChequePageSource, type: ChequeTypeFilter, status: ChequeStatusFilter, query: String): ChequesPageView {
+    /**
+     * نمای صفحه برای یک انتخاب؛ [query] همان متن خام کادر جست‌وجو (بدون trim، مثل `B9`). فاز C (C-8b2، B122): [separator]
+     * جداکنندهٔ مبالغ یادداشت 140 (`toLocaleString("fa-IR")`)؛ لایهٔ رابط تنظیم «جداسازی ارقام» را می‌دهد، پیش‌فرض «٬».
+     */
+    fun view(source: ChequePageSource, type: ChequeTypeFilter, status: ChequeStatusFilter, query: String, separator: String = FA_SEPARATOR): ChequesPageView {
         val all = source.records
         val pendingCount = all.count { it.method == "check" && pending(it) }
         val list = all.filter { matches(it, type, status, query) }.sortedWith(Comparator { a, b -> compare(a, b) })
-        return ChequesPageView(type, status, query, pendingCount, list.map { card(it, source) })
+        return ChequesPageView(type, status, query, pendingCount, list.map { card(it, source, separator) })
     }
 
     private fun matches(t: ChequeRecord, type: ChequeTypeFilter, status: ChequeStatusFilter, query: String): Boolean {
@@ -95,7 +101,8 @@ object ChequePageRules {
         return s.toDoubleOrNull() ?: Double.NaN
     }
 
-    private fun card(t: ChequeRecord, source: ChequePageSource): ChequeCard {
+    private fun card(t: ChequeRecord, source: ChequePageSource, separator: String): ChequeCard {
+        fun fa(value: Double) = this@ChequePageRules.fa(value, separator)
         val c = t.check
         val income = t.type == "income"
         val pending = c.status == "received" || c.status == "issued"
@@ -295,10 +302,10 @@ object ChequePageRules {
     private fun clean(value: String?): String = value.orEmpty().replace(Regex("\\s+"), " ").trim()
 
     /** `Math.round(x).toLocaleString("fa-IR")`: ارقام فارسی با جداکنندهٔ «٬». */
-    private fun fa(value: Double): String {
+    private fun fa(value: Double, separator: String = FA_SEPARATOR): String {
         val rounded = kotlin.math.floor(value + 0.5).toLong()
         val negative = rounded < 0
-        val grouped = kotlin.math.abs(rounded).toString().reversed().chunked(3).joinToString("٬").reversed()
+        val grouped = kotlin.math.abs(rounded).toString().reversed().chunked(3).joinToString(separator).reversed()
         return (if (negative) "-" else "") + te(grouped)
     }
 }

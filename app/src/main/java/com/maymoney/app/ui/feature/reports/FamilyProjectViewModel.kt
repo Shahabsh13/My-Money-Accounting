@@ -2,6 +2,7 @@ package com.maymoney.app.ui.feature.reports
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.maymoney.app.core.format.NumberFormatPreference
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.FamilyProjectEntry
 import com.maymoney.app.domain.repository.StoredValueRepository
@@ -32,6 +33,8 @@ class FamilyProjectViewModel(
     private var type = FamilyProjectRules.PROJECT
     private var selected = ""
     private var themeRaw: String? = null
+    /** فاز C (C-8b2): `numFormat || number_format` (B122: جداکنندهٔ مبالغ این گزارش). */
+    private var numberFormatRaw: String? = null
     private var data: GetFamilyProjectReportUseCase.Data? = null
     private var job: Job? = null
 
@@ -58,25 +61,38 @@ class FamilyProjectViewModel(
     private fun render(reloadDisplay: Boolean = false) {
         job?.cancel()
         job = viewModelScope.launch {
-            if (reloadDisplay || !_state.value.loaded) themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
+            if (reloadDisplay || !_state.value.loaded) {
+                themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
+                numberFormatRaw = HomeSettings.numberFormat(storedValues)
+            }
             val d = data ?: getReport().also { data = it }
-            _state.value = state(d, type, selected, themeRaw, localToday())
+            _state.value = state(d, type, selected, themeRaw, localToday(), NumberFormatPreference.localeSeparator(numberFormatRaw))
         }
     }
 
     companion object {
         private const val RIAL = "ریال"
 
-        /** `toLocaleString("fa-IR")`: جداکنندهٔ «٬» و منفی «‎−». */
-        fun digits(value: Long): String {
-            val text = ReportCalendar.fa("%,d".format(kotlin.math.abs(value)).replace(",", "٬"))
+        /**
+         * `toLocaleString("fa-IR")`: جداکنندهٔ «٬» و منفی «‎−». فاز C (C-8b2، B122): [separator] تنظیم «جداسازی ارقام» وقتی ذخیره
+         * شده ([NumberFormatPreference.localeSeparator])؛ پیش‌فرض همان «٬» 109.
+         */
+        fun digits(value: Long, separator: String = NumberFormatPreference.FA_LOCALE_SEPARATOR): String {
+            val text = ReportCalendar.fa(NumberFormatPreference.group(kotlin.math.abs(value).toString(), separator))
             return if (value < 0) "\u200e−$text" else text
         }
 
-        private fun kpi(tone: String, label: String, value: Long, invalid: Boolean = false) =
-            FamilyKpiUi(tone, label, digits(value), RIAL, value < 0, invalid)
-
-        fun state(d: GetFamilyProjectReportUseCase.Data, type: String, selected: String, themeRaw: String?, localToday: JalaliDate): FamilyProjectUiState {
+        fun state(
+            d: GetFamilyProjectReportUseCase.Data,
+            type: String,
+            selected: String,
+            themeRaw: String?,
+            localToday: JalaliDate,
+            separator: String = NumberFormatPreference.FA_LOCALE_SEPARATOR,
+        ): FamilyProjectUiState {
+            fun digits(value: Long) = FamilyProjectViewModel.digits(value, separator)
+            fun kpi(tone: String, label: String, value: Long, invalid: Boolean = false) =
+                FamilyKpiUi(tone, label, digits(value), RIAL, value < 0, invalid)
             val project = type == FamilyProjectRules.PROJECT
             val refund: (String) -> String? = { d.refunds[it] }
             val names = FamilyProjectRules.names(type, if (project) d.projects else d.familyMembers, d.documents)

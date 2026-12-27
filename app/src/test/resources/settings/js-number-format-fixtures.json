@@ -1,0 +1,848 @@
+{
+ "values": [
+  0,
+  7,
+  999,
+  1000,
+  1205000,
+  -1234567,
+  71745000,
+  1234.5
+ ],
+ "formats": [
+  {
+   "numFormat": null,
+   "numberFormat": null,
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": null,
+   "numberFormat": "",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": null,
+   "numberFormat": "comma",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": null,
+   "numberFormat": "standard",
+   "separator": ",",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱,۰۰۰",
+    "۱,۲۰۵,۰۰۰",
+    "-۱,۲۳۴,۵۶۷",
+    "۷۱,۷۴۵,۰۰۰",
+    "۱,۲۳۵"
+   ]
+  },
+  {
+   "numFormat": null,
+   "numberFormat": "space",
+   "separator": " ",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱ ۰۰۰",
+    "۱ ۲۰۵ ۰۰۰",
+    "-۱ ۲۳۴ ۵۶۷",
+    "۷۱ ۷۴۵ ۰۰۰",
+    "۱ ۲۳۵"
+   ]
+  },
+  {
+   "numFormat": null,
+   "numberFormat": "slash",
+   "separator": "/",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱/۰۰۰",
+    "۱/۲۰۵/۰۰۰",
+    "-۱/۲۳۴/۵۶۷",
+    "۷۱/۷۴۵/۰۰۰",
+    "۱/۲۳۵"
+   ]
+  },
+  {
+   "numFormat": null,
+   "numberFormat": "bogus",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "",
+   "numberFormat": null,
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "",
+   "numberFormat": "",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "",
+   "numberFormat": "comma",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "",
+   "numberFormat": "standard",
+   "separator": ",",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱,۰۰۰",
+    "۱,۲۰۵,۰۰۰",
+    "-۱,۲۳۴,۵۶۷",
+    "۷۱,۷۴۵,۰۰۰",
+    "۱,۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "",
+   "numberFormat": "space",
+   "separator": " ",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱ ۰۰۰",
+    "۱ ۲۰۵ ۰۰۰",
+    "-۱ ۲۳۴ ۵۶۷",
+    "۷۱ ۷۴۵ ۰۰۰",
+    "۱ ۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "",
+   "numberFormat": "slash",
+   "separator": "/",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱/۰۰۰",
+    "۱/۲۰۵/۰۰۰",
+    "-۱/۲۳۴/۵۶۷",
+    "۷۱/۷۴۵/۰۰۰",
+    "۱/۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "",
+   "numberFormat": "bogus",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "comma",
+   "numberFormat": null,
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "comma",
+   "numberFormat": "",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "comma",
+   "numberFormat": "comma",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "comma",
+   "numberFormat": "standard",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "comma",
+   "numberFormat": "space",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "comma",
+   "numberFormat": "slash",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "comma",
+   "numberFormat": "bogus",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "standard",
+   "numberFormat": null,
+   "separator": ",",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱,۰۰۰",
+    "۱,۲۰۵,۰۰۰",
+    "-۱,۲۳۴,۵۶۷",
+    "۷۱,۷۴۵,۰۰۰",
+    "۱,۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "standard",
+   "numberFormat": "",
+   "separator": ",",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱,۰۰۰",
+    "۱,۲۰۵,۰۰۰",
+    "-۱,۲۳۴,۵۶۷",
+    "۷۱,۷۴۵,۰۰۰",
+    "۱,۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "standard",
+   "numberFormat": "comma",
+   "separator": ",",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱,۰۰۰",
+    "۱,۲۰۵,۰۰۰",
+    "-۱,۲۳۴,۵۶۷",
+    "۷۱,۷۴۵,۰۰۰",
+    "۱,۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "standard",
+   "numberFormat": "standard",
+   "separator": ",",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱,۰۰۰",
+    "۱,۲۰۵,۰۰۰",
+    "-۱,۲۳۴,۵۶۷",
+    "۷۱,۷۴۵,۰۰۰",
+    "۱,۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "standard",
+   "numberFormat": "space",
+   "separator": ",",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱,۰۰۰",
+    "۱,۲۰۵,۰۰۰",
+    "-۱,۲۳۴,۵۶۷",
+    "۷۱,۷۴۵,۰۰۰",
+    "۱,۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "standard",
+   "numberFormat": "slash",
+   "separator": ",",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱,۰۰۰",
+    "۱,۲۰۵,۰۰۰",
+    "-۱,۲۳۴,۵۶۷",
+    "۷۱,۷۴۵,۰۰۰",
+    "۱,۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "standard",
+   "numberFormat": "bogus",
+   "separator": ",",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱,۰۰۰",
+    "۱,۲۰۵,۰۰۰",
+    "-۱,۲۳۴,۵۶۷",
+    "۷۱,۷۴۵,۰۰۰",
+    "۱,۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "space",
+   "numberFormat": null,
+   "separator": " ",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱ ۰۰۰",
+    "۱ ۲۰۵ ۰۰۰",
+    "-۱ ۲۳۴ ۵۶۷",
+    "۷۱ ۷۴۵ ۰۰۰",
+    "۱ ۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "space",
+   "numberFormat": "",
+   "separator": " ",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱ ۰۰۰",
+    "۱ ۲۰۵ ۰۰۰",
+    "-۱ ۲۳۴ ۵۶۷",
+    "۷۱ ۷۴۵ ۰۰۰",
+    "۱ ۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "space",
+   "numberFormat": "comma",
+   "separator": " ",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱ ۰۰۰",
+    "۱ ۲۰۵ ۰۰۰",
+    "-۱ ۲۳۴ ۵۶۷",
+    "۷۱ ۷۴۵ ۰۰۰",
+    "۱ ۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "space",
+   "numberFormat": "standard",
+   "separator": " ",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱ ۰۰۰",
+    "۱ ۲۰۵ ۰۰۰",
+    "-۱ ۲۳۴ ۵۶۷",
+    "۷۱ ۷۴۵ ۰۰۰",
+    "۱ ۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "space",
+   "numberFormat": "space",
+   "separator": " ",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱ ۰۰۰",
+    "۱ ۲۰۵ ۰۰۰",
+    "-۱ ۲۳۴ ۵۶۷",
+    "۷۱ ۷۴۵ ۰۰۰",
+    "۱ ۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "space",
+   "numberFormat": "slash",
+   "separator": " ",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱ ۰۰۰",
+    "۱ ۲۰۵ ۰۰۰",
+    "-۱ ۲۳۴ ۵۶۷",
+    "۷۱ ۷۴۵ ۰۰۰",
+    "۱ ۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "space",
+   "numberFormat": "bogus",
+   "separator": " ",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱ ۰۰۰",
+    "۱ ۲۰۵ ۰۰۰",
+    "-۱ ۲۳۴ ۵۶۷",
+    "۷۱ ۷۴۵ ۰۰۰",
+    "۱ ۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "slash",
+   "numberFormat": null,
+   "separator": "/",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱/۰۰۰",
+    "۱/۲۰۵/۰۰۰",
+    "-۱/۲۳۴/۵۶۷",
+    "۷۱/۷۴۵/۰۰۰",
+    "۱/۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "slash",
+   "numberFormat": "",
+   "separator": "/",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱/۰۰۰",
+    "۱/۲۰۵/۰۰۰",
+    "-۱/۲۳۴/۵۶۷",
+    "۷۱/۷۴۵/۰۰۰",
+    "۱/۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "slash",
+   "numberFormat": "comma",
+   "separator": "/",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱/۰۰۰",
+    "۱/۲۰۵/۰۰۰",
+    "-۱/۲۳۴/۵۶۷",
+    "۷۱/۷۴۵/۰۰۰",
+    "۱/۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "slash",
+   "numberFormat": "standard",
+   "separator": "/",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱/۰۰۰",
+    "۱/۲۰۵/۰۰۰",
+    "-۱/۲۳۴/۵۶۷",
+    "۷۱/۷۴۵/۰۰۰",
+    "۱/۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "slash",
+   "numberFormat": "space",
+   "separator": "/",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱/۰۰۰",
+    "۱/۲۰۵/۰۰۰",
+    "-۱/۲۳۴/۵۶۷",
+    "۷۱/۷۴۵/۰۰۰",
+    "۱/۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "slash",
+   "numberFormat": "slash",
+   "separator": "/",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱/۰۰۰",
+    "۱/۲۰۵/۰۰۰",
+    "-۱/۲۳۴/۵۶۷",
+    "۷۱/۷۴۵/۰۰۰",
+    "۱/۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "slash",
+   "numberFormat": "bogus",
+   "separator": "/",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱/۰۰۰",
+    "۱/۲۰۵/۰۰۰",
+    "-۱/۲۳۴/۵۶۷",
+    "۷۱/۷۴۵/۰۰۰",
+    "۱/۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "bogus",
+   "numberFormat": null,
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "bogus",
+   "numberFormat": "",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "bogus",
+   "numberFormat": "comma",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "bogus",
+   "numberFormat": "standard",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "bogus",
+   "numberFormat": "space",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "bogus",
+   "numberFormat": "slash",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  },
+  {
+   "numFormat": "bogus",
+   "numberFormat": "bogus",
+   "separator": "،",
+   "amounts": [
+    "۰",
+    "۷",
+    "۹۹۹",
+    "۱،۰۰۰",
+    "۱،۲۰۵،۰۰۰",
+    "-۱،۲۳۴،۵۶۷",
+    "۷۱،۷۴۵،۰۰۰",
+    "۱،۲۳۵"
+   ]
+  }
+ ],
+ "faLocale": [
+  {
+   "value": 0,
+   "text": "۰",
+   "intl": "۰"
+  },
+  {
+   "value": 7,
+   "text": "۷",
+   "intl": "۷"
+  },
+  {
+   "value": 999,
+   "text": "۹۹۹",
+   "intl": "۹۹۹"
+  },
+  {
+   "value": 1000,
+   "text": "۱٬۰۰۰",
+   "intl": "۱٬۰۰۰"
+  },
+  {
+   "value": 1205000,
+   "text": "۱٬۲۰۵٬۰۰۰",
+   "intl": "۱٬۲۰۵٬۰۰۰"
+  },
+  {
+   "value": 71745000,
+   "text": "۷۱٬۷۴۵٬۰۰۰",
+   "intl": "۷۱٬۷۴۵٬۰۰۰"
+  },
+  {
+   "value": 3000000,
+   "text": "۳٬۰۰۰٬۰۰۰",
+   "intl": "۳٬۰۰۰٬۰۰۰"
+  },
+  {
+   "value": -1234567,
+   "text": "‎−۱٬۲۳۴٬۵۶۷",
+   "intl": "‎−۱٬۲۳۴٬۵۶۷"
+  }
+ ],
+ "hidden": {
+  "branches": [
+   {
+    "label": "dayPositive",
+    "text": "•••",
+    "mono": false
+   },
+   {
+    "label": "dayNegative",
+    "text": "•••",
+    "mono": false
+   },
+   {
+    "label": "dayZero",
+    "text": "•••",
+    "mono": false
+   },
+   {
+    "label": "itemAmount",
+    "text": "••••",
+    "mono": true
+   },
+   {
+    "label": "fee",
+    "text": "•••",
+    "mono": false
+   },
+   {
+    "label": "leg",
+    "text": "•••",
+    "mono": false
+   },
+   {
+    "label": "leg",
+    "text": "•••",
+    "mono": false
+   },
+   {
+    "label": "deleteAmount",
+    "text": "••••",
+    "mono": false
+   }
+  ],
+  "rootSharesWith": [
+   "i9",
+   "M9",
+   "R9"
+  ],
+  "rootState": true,
+  "toggle": true,
+  "dayTotal101SkipsHidden": true,
+  "day101Rendered": [
+   "۷۱٬۷۴۵٬۰۰۰ ریال",
+   "−۳٬۰۰۰٬۰۰۰ ریال",
+   "۰ ریال"
+  ]
+ }
+}
