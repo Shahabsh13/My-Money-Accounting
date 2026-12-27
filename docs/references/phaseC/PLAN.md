@@ -38,7 +38,7 @@ its record shape, never the key itself).
 | **projects / members** | add / edit / delete (delete only when unused) | 077 `renderModal`, `hesabno:projects`, `hesabno:family_members`/`familyMembers` | `catalog_items`/`catalog_meta` | C-7b |
 | **settings** | home widgets (`jk`), security (PIN + biometric), notifications (reminder, check/loan alert days), number format (`Oq` without currency) | `hesabno:homeWidgets`, `hesabno:pin`/`hesabno:lock`/`hesabno:biometric`, `hesabno:reminder*`, `hesabno:checkAlertDays`, `hesabno:numFormat` | `stored_values` | security/notifications/number format: **C-8** ✅ (biometric blocked without a valid PIN); home widgets `jk`: **C-8b** ✅ |
 | **permissions** | per-permission switch, reset defaults, grant all (Android permission requests) | `hesabno:permissions` + `HnBridge` | `stored_values` + Android runtime permissions | C-8c |
-| **profile** | «ذخیره و تأیید» (valid form), one-time membership-date write (item 8 decision 7) | `Gq` save → `hesabno:user_profile` | `user_profile` | C-8c |
+| **profile** | «ذخیره و تأیید» (valid form), one-time membership-date write (item 8 decision 7) | `Gq` save → `hesabno:user_profile` | `user_profile` | **C-8c** ✅ |
 | **fiscal years** | «+» new period, auto open/close bar, auto close, manual step-by-step close (closing document), reopen | `Lq`, `G4`, `Bq`, `hesabno:fiscal_years` | `fiscal_years`, `transactions` (closing documents) | C-9 |
 | **exported files** | «ذخیره» (save file), delete one, clear all | `hesabno:exported_files` | exported-files store + Android file save | C-9 |
 | **backup** | Drive connect/sync/change/disconnect, JSON/Excel download, Parmis tool, restore from Drive/device, backup + reset, reset without backup, safe repair | 078/108/203 | — | **deferred** (owner review after all phases) |
@@ -64,7 +64,7 @@ its record shape, never the key itself).
 | C-8b | Home widgets dialog (`jk` «تنظیمات صفحه اول», from «تنظیمات پایه» and from «مدیریت» of the widget menu), home widget «…» menus («مدیریت»/«حذف» `ce`), header theme toggle. Split off C-8; split again into C-8b / C-8b2 on 2026-12-27. | ✅ code `e6593bb` (see §16); B120–B121 |
 | C-8b2 | Eye (hidden amounts, memory only like WebView) shared with the transactions list; `hesabno:numFormat` applied to every amount (incl. the legacy `hesabno:number_format` fallback and the hardcoded «٬» spots, B122). Split off C-8b; reports state moved to C-8b3. | ✅ code `fab3d8a`, test fix `a481217` (see §17); B122 |
 | C-8b3 | Remembered reports mode / simple-report settings / date filter (`hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter`). Split off C-8b2. | ✅ code `a413d43` (see §18); B123 |
-| C-8c | Permissions page (per-permission switch, reset defaults, grant all with Android runtime permission requests; notification-permission request of «ذخیره اعلان‌ها») + profile «ذخیره و تأیید» + one-time membership-date write (item 8 decision 7). Split off C-8. | planned (next) |
+| C-8c | Permissions page (per-permission switch, reset defaults, grant all with Android runtime permission requests; notification-permission request of «ذخیره اعلان‌ها») + profile «ذخیره و تأیید» + one-time membership-date write (item 8 decision 7). Split off C-8. | ✅ code `aaddd0e` (see §19); B124–B127 |
 | C-9 | Fiscal years (new period, auto/manual close with closing document, reopen, auto-close bar) + report exports and the exported-files archive. | planned |
 | — | Backup/restore page | deferred to the owner review |
 
@@ -410,3 +410,39 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
   `ReportsPreferencesWriteTestStore`).
 - **Visual check:** no new visual piece (state persistence only) ⇒ no new reference capture.
 - **Next:** C-8c.
+
+## 19. C-8c — what was built
+- **Scope (no further split):** permissions page writes, the notification-permission request of «ذخیره اعلان‌ها», profile «ذخیره و تأیید» and the
+  one-time membership date. C-8 is complete.
+- **Keys / tables:** `hesabno:permissions`, `hesabno:sms`, `hesabno:biometric` in `stored_values` (one `upsertAll` per action); profile in `user_profile`
+  (one `upsert`, only changed keys, the same keys removed from `extraJson`). Never `kv_store`, never `hesabno:currency`.
+- **Permissions:** switch on ⇒ `db({k:false})`; switch off ⇒ request (network/clipboard/biometric at once, device-backed keys at once when the OS
+  already grants them, else the Android dialog or, for notifications on Android 8–12 with notifications off, the app notification settings);
+  dialog result from the real device state ⇒ `{k: ok, smsGranted/cameraGranted}` + the `hn-permissions-updated` toast; «بازنشانی پیش‌فرض» = exact
+  `db(vu)`; «اعطای همه» in `p` order with every Android permission in one dialog; «تأیید و ذخیره» only closes. The dialog is launched only by the debug
+  preview host (`PermissionsProfileEffects`, `RequestMultiplePermissions`); `MainActivity` untouched; `onResume` re-reads the page.
+- **«ذخیره اعلان‌ها»:** with the reminder on, `POST_NOTIFICATIONS` (13+) or the app notification settings (8–12, notifications off); result written like
+  `__hesabnoOnNativePermissionResult("notifications", ok)`. Reminder scheduling (`HnBridge.saveDailyReminderConfig`) stays roadmap step 7 / phase D.
+- **Profile:** `ProfileSaveRules.plan` (phase A B1–B6) on the current row; unchanged form with a stored `joinDate` writes nothing (B6) but still shows the
+  global toast and closes to More/Home; `joinDate` empty/legacy is written once at the first valid save with the date the page showed (decision 7);
+  opening never writes (B7).
+- **Code:** `PermissionsWriteRules`, `EditPermissionsUseCase`, `PermissionsWriteRepository(Impl)`, `PermissionsPatchMapper`,
+  `DevicePermissionRepository.requestKind`, `DevicePermissionRepositoryImpl.manifestPermissions`, `DeviceRequestKind`/`PermissionDeviceRequest`/
+  `PermissionsOutcome`; `PermissionsAction` (replaces `PermissionsUnwiredAction`), `PermissionsViewModel(edit)`, `ui/state/DeviceRequestUi`,
+  `SettingsViewModel(permissions)`; `ProfileWriteRepository(Impl)`, `EditProfileUseCase`, `ProfileViewModel(edit)` + `ProfileSavedUi` (replaces
+  `ProfileUnwiredAction`); `AppContainer.editPermissions`/`editProfile`; preview `PermissionsHost`/`ProfileHost`/`PermissionsProfileEffects` outside
+  `setContent` (method size). No schema change.
+- **WebView bugs fixed in Native only:** B124 (biometric switch / grant all without lock + valid PIN), B125 (first write merges `vu` ⇒ other OS grants
+  shown off; `hesabno:sms`/`hesabno:biometric` re-derived on every write ⇒ biometric re-enabled), B126 (grant all = three concurrent
+  `requestPermissions` ⇒ SMS/camera recorded denied unasked), B127 (clipboard never granted in the APK: `readText` rejected, no `onPermissionRequest`;
+  assumption from code, not verified on device). Next B number: **B128**.
+- **Tests:** `PermissionsWriteRulesTest`, `ProfileWriteRulesTest` (differential vs the real 067 code with a `MainActivity`-like fake bridge: generator
+  `tools/js/native-profile-permissions-fixtures.cjs`, fixture `app/src/test/resources/settings/js-profile-permissions-fixtures.json`, freshness
+  `tests/native-profile-permissions-fixtures.test.cjs`; real ViewModels/use cases/repositories on in-memory `stored_values` via
+  `PermissionsWriteTestStore` and an in-memory `user_profile`), `PermissionsActionsScreenshotTest` (`permissions-{off-toast,after-reset}-{dark,light}`).
+- **Visual check:** references `docs/references/phaseC/permissions-{off-toast,after-reset}-*` (`tools/reference-capture/screens/permissions-actions.cjs`);
+  numbers in the audit «فاز C — C-8c». Profile save adds no new visual piece (existing global toast + More card).
+- **Deferred:** reading phone SMS after an SMS grant (`__hesabnoSyncDeviceBankSms`, roadmap step 7); `MainActivity`'s own Android Toasts after a dialog;
+  reminder scheduling and the start-up lock screen (step 7 / phase D).
+- **Next:** C-9.
+
