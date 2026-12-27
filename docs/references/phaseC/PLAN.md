@@ -22,13 +22,13 @@ its record shape, never the key itself).
 | addtransaction | «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut; remembered open state) | `ne`/`Ee` fields, `onCreateShortcut`, `hesabno:always_show_more_tx_options` | `transactions.project/familyMember`, `shortcuts`, `stored_values` | C-2 |
 | account picker (`AccountPickerSheet`) | pin/unpin (max 15), «افزودن سرفصل», create detail account | `onTogglePin` (`_e`), `onSaveAccount` (`Oe`) | `hesabno:accounts_v5` → `accounts` | C-3 |
 | **home** | rows of «تراکنش‌های امروز»/«آخرین تراکنش‌ها» → edit form | `onEditTransaction` (+ 201 lock on `title="برای ویرایش سند کلیک کنید"`) | — | **C-1** |
-| home | eye toggle (hide amounts), theme toggle, widget «…» menus (remove widget), `onRemove` of today rows | `x`/`f(!x)` (memory), `hesabno:theme`, `hesabno:homeWidgets` | `stored_values` | C-8b |
+| home | eye toggle (hide amounts), theme toggle, widget «…» menus (remove widget), `onRemove` of today rows | `x`/`f(!x)` (memory), `hesabno:theme`, `hesabno:homeWidgets` | `stored_values` | theme + widget menus: **C-8b** ✅; eye: C-8b2 |
 | home | navigation still to non-native targets (bank → statement, persons, hero details, calendar, notifications) | navigation only, no write | — | as pages exist (C-3/C-8b) |
 | **transactions** list | card tap → expanded card (details, «ویرایش», «اصلاحی / برگشت وجه», «حذف» + centre dialog), dependent-document «لغو اصلاحی/لغو برگشت وجه/لغو سند پیوست» (201 `cancelLinkedDocument`: parent refund recalculation, check restore) | `R9` expanded card, `P(A)` dialog, 201 | `transactions` | C-1b |
 | transactions | advanced filter panel (`W`, `yb`) | memory filter (no write) | — | C-1c (moved out of C-1b) |
 | **reports** (simple, drill-down, summary, pnl, balances, statement, trial) | document-row tap → edit form | `onEditTransaction` (item 9 PLAN decision 2) | — | **C-1** |
 | reports | Excel/PDF export buttons | build file + `hesabno:exported_files` | exported-files store | C-9 |
-| reports | remembered mode / simple-report settings | `hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter` | `stored_values` | C-8b |
+| reports | remembered mode / simple-report settings | `hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter` | `stored_values` | C-8b2 |
 | **accounts** («سرفصل حساب‌ها») | pin, «افزودن سرفصل/حساب», «افزودن تفضیلی», ⋮ edit / activate-deactivate / delete | `I9` + `Oe`/`_e`, delete guarded by `usedAccountNames` | `hesabno:accounts_v5` → `accounts` | C-3 |
 | **cheques** | «تایید وصول/پاس»، «برگشت چک» (134/144 flow), «تغییر وضعیت», «تسویه یا لغو مانده», «لغو ثبت پرداخت با حساب دیگر» | `De` (status), 111/134/135/142/143/144, `hesabno:checks`, `hesabno:check_settlement_dates` | `transactions` (check columns), `cheques`, `stored_values` | C-4 |
 | **payambank** | register document from SMS (prefilled form, `isRegistered`), income/expense toggle, status toggle, delete, clear inbox, load samples, fetch from phone, analyzer/patterns tabs | `Fe` marks `hesabno:payambank:inbox`; 119 routing; owner rule 10 (bankName first, tie → none) | `bank_sms`, `transactions`, `stored_values` (custom patterns) | C-4b (phone SMS reading = roadmap step 7) |
@@ -36,7 +36,7 @@ its record shape, never the key itself).
 | **budgets** | add / 50-30-20 model / «ثبت هزینه در این سرفصل» (opens form prefilled) / edit / delete / define first | `Dq`, `Tq`, `Q` | `hesabno:budgets` → `budgets` | C-6 |
 | **recurring / shortcuts** | add/edit/delete/toggle rule, «ثبت نوبت» (creates document), add/edit/delete/toggle/reorder shortcut | recurring page, `hesabno:recurring_rules`, `hesabno:shortcuts` | `recurring_rules`, `shortcuts`, `transactions` | C-7 |
 | **projects / members** | add / edit / delete (delete only when unused) | 077 `renderModal`, `hesabno:projects`, `hesabno:family_members`/`familyMembers` | `catalog_items`/`catalog_meta` | C-7b |
-| **settings** | home widgets (`jk`), security (PIN + biometric), notifications (reminder, check/loan alert days), number format (`Oq` without currency) | `hesabno:homeWidgets`, `hesabno:pin`/`hesabno:lock`/`hesabno:biometric`, `hesabno:reminder*`, `hesabno:checkAlertDays`, `hesabno:numFormat` | `stored_values` | security/notifications/number format: **C-8** ✅ (biometric blocked without a valid PIN); home widgets `jk`: C-8b |
+| **settings** | home widgets (`jk`), security (PIN + biometric), notifications (reminder, check/loan alert days), number format (`Oq` without currency) | `hesabno:homeWidgets`, `hesabno:pin`/`hesabno:lock`/`hesabno:biometric`, `hesabno:reminder*`, `hesabno:checkAlertDays`, `hesabno:numFormat` | `stored_values` | security/notifications/number format: **C-8** ✅ (biometric blocked without a valid PIN); home widgets `jk`: **C-8b** ✅ |
 | **permissions** | per-permission switch, reset defaults, grant all (Android permission requests) | `hesabno:permissions` + `HnBridge` | `stored_values` + Android runtime permissions | C-8c |
 | **profile** | «ذخیره و تأیید» (valid form), one-time membership-date write (item 8 decision 7) | `Gq` save → `hesabno:user_profile` | `user_profile` | C-8c |
 | **fiscal years** | «+» new period, auto open/close bar, auto close, manual step-by-step close (closing document), reopen | `Lq`, `G4`, `Bq`, `hesabno:fiscal_years` | `fiscal_years`, `transactions` (closing documents) | C-9 |
@@ -61,7 +61,8 @@ its record shape, never the key itself).
 | C-7 | Recurring rules and shortcuts (CRUD, toggle, reorder, register occurrence). | ✅ code `54f5d79`, `4658828`, `345ea79` (see §13); B98–B108 |
 | C-7b | Projects / family members (add / edit / delete only when unused; 077 `renderModal`, `catalog_items`/`catalog_meta`). Split off C-7. | ✅ code `ba89e43` (see §14); B109–B113 |
 | C-8 | «تنظیمات پایه» write dialogs: security PIN + biometric (biometric blocked without a valid PIN), notifications (reminder toggle/time, 075 tabs, 076 inline check-alert days), number format (`Oq` without currency). Split into C-8 / C-8b / C-8c on 2026-12-27 (too big for one slice). | ✅ code `f9dbbc1` (see §15); B114–B119 |
-| C-8b | Home widgets (`jk` «تنظیمات صفحه اول») + persisted display preferences: theme toggle, hidden amounts (eye), home widget «…» menus, reports mode / simple-report settings / date filter, and applying `hesabno:numFormat` to every amount on screen. Split off C-8. | planned (next) |
+| C-8b | Home widgets dialog (`jk` «تنظیمات صفحه اول», from «تنظیمات پایه» and from «مدیریت» of the widget menu), home widget «…» menus («مدیریت»/«حذف» `ce`), header theme toggle. Split off C-8; split again into C-8b / C-8b2 on 2026-12-27. | ✅ code `e6593bb` (see §16); B120–B121 |
+| C-8b2 | Eye (hidden amounts) state shared with the transactions list; `hesabno:numFormat` applied to every amount (incl. the legacy `hesabno:number_format` fallback and the hardcoded «٬» in the family/project report); remembered reports mode / simple-report settings / date filter. Split off C-8b. | planned (next) |
 | C-8c | Permissions page (per-permission switch, reset defaults, grant all with Android runtime permission requests; notification-permission request of «ذخیره اعلان‌ها») + profile «ذخیره و تأیید» + one-time membership-date write (item 8 decision 7). Split off C-8. | planned |
 | C-9 | Fiscal years (new period, auto/manual close with closing document, reopen, auto-close bar) + report exports and the exported-files archive. | planned |
 | — | Backup/restore page | deferred to the owner review |
@@ -343,3 +344,28 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
   «فاز C — C-8».
 - **Next:** C-8b.
 
+## 16. C-8b — what was built
+- **Split (2026-12-27):** C-8b ⇒ C-8b (home widgets dialog + widget menus + theme toggle, this section) and C-8b2 (eye state shared with the
+  transactions list; `numFormat` on all amounts incl. the legacy `hesabno:number_format` fallback and the hardcoded «٬» in the family/project
+  report; remembered reports mode/settings/date filter). Recorded in GUIDE §7, HANDOFF and WORKER-RULES.
+- **Domain/data/UI:** `HomeWidgetSettingsRules` (merge `{...dl, ...stored}`, rows `N`/`y`, move/add/remove rebuilding `order = [...N, ...y]`,
+  `todayExpenses` ⇔ `todayIncomes`, `removeFromHome` of `ce`, theme toggle), `EditHomeDisplayUseCase`, models `HomeWidgetDraft`/`HomeWidgetLabel`/
+  `HomeWidgetRow`/`HomeWidgetsView`/`HomeWidgetsText` (texts in the domain model so the ui layer reaches no use case),
+  `HomeDisplayWriteRepository`/`HomeDisplayWriteRepositoryImpl` + `HomeWidgetsMapper` (`stored_values` only); `ui/feature/homewidgets/*`
+  (`HomeWidgetsDialog`, `HomeWidgetsViewModel`, palette, origin SETTINGS/HOME), `home/WidgetMenu.kt`, `home/HomeToastUi.kt`, `WidgetCard(menuKey)`,
+  `HomeViewModel` (optional `editDisplay`), `SettingsAction`; `AppContainer`, preview `HomeWidgetsHost` (outside `setContent`).
+- **Wired:** «تنظیمات صفحه اول» (up/down/drag, remove/add, «پیش‌فرض», «تأیید و ذخیره تنظیمات» ⇒ `hesabno:homeWidgets`; × / Back without saving;
+  global toast from settings, local home toast from the widget menu), widget «…» menu («مدیریت», «حذف» ⇒ only that key false + local toast),
+  header theme toggle (`hesabno:theme` + toast). Never `kv_store`, never `hesabno:currency`.
+- **Not wired (deferred):** eye state, app-wide `numFormat`, remembered reports state (C-8b2).
+- **WebView bugs fixed in Native only:** B120 (three fixed widgets `payamBank`/`checksCard`/`quickAccess` hidden but counted in «سایر ویجت‌ها»
+  and turned on by «پیش‌فرض»), B121 (unlabelled keys — removed `chartTrend`, `todayIncomes`, unknown/duplicate `order` keys — listed with raw
+  names). Next B number: **B122**.
+- **Known differences:** static pulse dot; an outside tap closes the widget menu but does not pass through to what is below.
+- **Tests:** `HomeWidgetsWriteRulesTest` (differential vs the real 067 code: generator `tools/js/native-home-widgets-fixtures.cjs`, fixture
+  `app/src/test/resources/home/js-home-widgets-fixtures.json`, freshness `tests/native-home-widgets-fixtures.test.cjs`; real ViewModel/use case/
+  repository on in-memory `stored_values` via `HomeWidgetsWriteTestStore`), `HomeWidgetsScreenshotTest`
+  (`homewidgets-{settings,settings-end,after-remove,all-off}-{dark,light}` + save), `HomeWidgetMenuScreenshotTest` (`home-widget-{menu,removed}-{dark,light}`).
+- **Visual check:** references `docs/references/phaseC/homewidgets-*` / `home-widget-*` (`tools/reference-capture/screens/home-widgets.cjs`);
+  numbers in the audit «فاز C — C-8b» (≤ 1.1 dp; only the «سایر ویجت‌ها» count differs, by B120).
+- **Next:** C-8b2.

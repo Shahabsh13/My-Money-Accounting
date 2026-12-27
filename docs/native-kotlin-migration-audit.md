@@ -1987,3 +1987,43 @@ commit `1e0f433` / run 51866760759. سربرگ (آیکون و عنوان) ۰٫۴
 - `bd4a9c4` (اصلاح نقطه‌های رمز) — run 52011175955: هر دو job ✅. بررسی پیکسلی artifact `native-screenshots` همان run (`settings-security-{ready,mismatch}-{dark,light}`، هر دو کادر رمز): چهار نقطهٔ ۳dp با مرکزهای ۱۸۹٫۵ / ۱۹۴٫۲ / ۱۹۸٫۸ / ۲۰۳٫۵ ⇒ وسط **x≈۱۹۶٫۵** (= وسط کادر `[43.3 + 306.3/2]`) و **گام ۴٫۶۷dp** مثل مرجع WebView؛ اختلاف ۱۷dp برطرف شد.
 - `488f435` (مستندات این بخش) — run 52012700075: «Build debug APK» ❌ فقط با خطای گذرای Maven Central (429 Too Many Requests روی `robolectric:nativeruntime-dist-compat:1.0.16`)؛ تکرار با commit مستندات.
 - commit مستندات پایانی؛ برش فقط با سبز بودن هر دو job روی head نهایی بسته شد.
+
+## فاز C — C-8b: «تنظیمات صفحه اول» (`jk`)، منوهای «…» ویجت‌های خانه و دکمهٔ تم (۲۰۲۶-۱۲-۲۷)
+
+> **وضعیت:** ✅ بخش ۱ از دو بخش C-8b. **تقسیم (این برش):** C-8b = پنجرهٔ «تنظیمات صفحه اول» (`jk`، از ردیف «تنظیمات پایه» و از «مدیریت» منوی «…» خانه)، منوهای «…» ویجت‌های خانه («مدیریت» / «حذف») و دکمهٔ تم سربرگ؛ **C-8b2** = وضعیت چشم (پنهان کردن مبالغ) مشترک با فهرست تراکنش‌ها، اعمال `hesabno:numFormat` بر همهٔ مبالغ (با پشتیبان کلید قدیمی `hesabno:number_format` و «٬» سخت‌نوشتهٔ گزارش خانواده/پروژه)، و حالت/تنظیمات/بازهٔ تاریخ به‌یادمانده‌ی گزارش‌ها. شماره‌های B از **B120**.
+
+نوشتن فقط در پایگاه پیش‌نمایش `maymoney_native.db` (جدول `stored_values`، همان کلیدهای WebView: `hesabno:homeWidgets` و `hesabno:theme`؛ هرگز `kv_store`؛ `hesabno:currency` نه خوانده و نه نوشته می‌شود). مرجع رفتار: `cl`/`dl`/`iN`/`jk`/`fc` و `ce`/`M9`/`N` خانه در `067-inline.js` + اسکریپت 095.
+
+- **وصل شد — «تنظیمات صفحه اول»** (ردیف «تنظیمات پایه» و «مدیریت» منوی «…»): هر بار از ذخیره باز می‌شود (`{...dl, ...ذخیره}`، ذخیرهٔ نامعتبر/غیرشیء ⇒ `dl`؛ `chartTrend` حذف)، «ویجت‌های فعال در داشبورد» با شمار، شماره‌ی ردیف، «انتقال به بالا/پایین»، کشیدن با دستگیره، «حذف از داشبورد و انتقال به لیست پایین»؛ «سایر ویجت‌ها (غیرفعال)» با «افزودن»؛ پیام‌های خالی بودن هر دو بخش؛ «پیش‌فرض» (`V`، پیام «چیدمان ویجت‌ها به حالت پیش‌فرض بازنشانی شد.»)؛ «تأیید و ذخیره تنظیمات» (`hesabno:homeWidgets` = `JSON.stringify`، بستن و «تنظیمات صفحه اول با موفقیت ذخیره شد ✓» — از تنظیمات پیام سراسری، از خانه پیام کوتاه محلی خانه)؛ «×»/Back بی ذخیره می‌بندد. `todayExpenses` همیشه `todayIncomes` را هم‌راه خود روشن/خاموش می‌کند (مثل WebView).
+- **وصل شد — منوی «…» ویجت خانه** (`fc`، روی هر ویجت دارای «…»): «مدیریت» (پنجرهٔ بالا) و «حذف» (`ce`: فقط همان کلید false، `order` دست نمی‌خورد؛ پیام محلی «ویجت با موفقیت از صفحه اصلی حذف شد» و خواندن دوباره‌ی خانه). لمس بیرون منو را می‌بندد.
+- **وصل شد — دکمهٔ تم سربرگ خانه** (`N`): `hesabno:theme` برعکس («light»/«dark»)، پیام «تم روشن فعال شد ☀️» / «تم تیره فعال شد 🌙» و رنگ‌های خانه از همان ذخیره.
+- **وصل نشده ⇒ C-8b2:** چشم پنهان کردن مبالغ (ذخیره و اشتراک با فهرست تراکنش‌ها)، اعمال `numFormat` بر همهٔ مبالغ، حالت/تنظیمات/بازهٔ تاریخ گزارش‌ها.
+- **کد:** دامنه `HomeWidgetSettingsRules`، `EditHomeDisplayUseCase`، مدل‌های `HomeWidgetDraft`/`HomeWidgetLabel`/`HomeWidgetRow`/`HomeWidgetsView`/`HomeWidgetsText` (متن‌ها در مدل دامنه تا لایهٔ ui بی use case بخواندشان — قاعدهٔ `native-room-data-layer.test.cjs`)، درگاه `HomeDisplayWriteRepository`؛ داده `HomeWidgetsMapper`، `HomeDisplayWriteRepositoryImpl`؛ رابط `ui/feature/homewidgets/*` (`HomeWidgetsDialog`، `HomeWidgetsViewModel`، `HomeWidgetsPalette`، `HomeWidgetsOrigin`، …)، `home/WidgetMenu.kt`، `home/HomeToastUi.kt`، `WidgetCard(menuKey)`، `HomeViewModel` (اختیاری `editDisplay`؛ بی آن خانه فقط‌خواندنی می‌ماند)، `SettingsAction`؛ `AppContainer`، `NativeMigrationPreviewActivity` (`HomeWidgetsHost` بیرون از `setContent`).
+- **آزمون‌ها:** `HomeWidgetsWriteRulesTest` (۷ آزمون؛ تفاضلی در برابر **کد واقعی** 067 که `tools/js/native-home-widgets-fixtures.cjs` با رندرکنندهٔ کوچک اجرا می‌کند؛ fixture `app/src/test/resources/home/js-home-widgets-fixtures.json` با ۹ سناریو / ۳۸ گام و ۵ مورد اشکال؛ تازگی `tests/native-home-widgets-fixtures.test.cjs`؛ ViewModel/use case/مخزن واقعی روی `stored_values` درون‌حافظه با `HomeWidgetsWriteTestStore`)، `HomeWidgetsScreenshotTest` (۵ آزمون: `homewidgets-{settings,settings-end,after-remove,all-off}-{dark,light}` + ذخیره و بستن)، `HomeWidgetMenuScreenshotTest` (`home-widget-{menu,removed}-{dark,light}` + «حذف» از منو). هر آزمون یک `setContent`. آزمون‌های قبلی بی‌تغییر؛ هیچ آزمونی حذف یا سست نشد.
+
+#### اصلاح‌های فقط Native (WebView دست نخورد)
+| # | رفتار WebView | چرا اشکال است | رفتار Native |
+|---|---|---|---|
+| **B120** | سه ویجت ثابت (`payamBank`، `checksCard`، `quickAccess` — جایشان کارت‌های ثابت 090 است) فقط با برچسب در فهرست پنهان می‌شوند ولی در شمار «سایر ویجت‌ها» هستند (مرجع: «۶» با سه ردیف دیده‌شده)؛ «پیش‌فرض» آن‌ها را فعال و نامرئی می‌کند و شماره‌های ردیف‌ها می‌پرند. | شمار و شماره‌ها با آنچه دیده می‌شود نمی‌خواند؛ «پیش‌فرض» کلیدهای بی‌اثر را روشن می‌کند. | این سه همیشه false‌اند، هرگز فهرست یا شمرده نمی‌شوند و «پیش‌فرض» روشنشان نمی‌کند (شمار «سایر ویجت‌ها» = ردیف‌های دیده‌شده، مثلاً «۳»). |
+| **B121** | کلید بی‌برچسب (`chartTrend` حذف‌شده، `todayIncomes`، کلید ناشناخته یا تکراری در `order`) در منوی خانه با نام خام و «ویجت داشبورد» نشان داده می‌شود. | ردیف بی‌معنی و تکراری در فهرست. | فهرست نمی‌شود؛ `chartTrend` از هر دو ورودی کنار گذاشته می‌شود. |
+
+شمارهٔ بعدی اشکال WebView: **B122**.
+
+**تفاوت‌های شناخته‌شده (نه اشکال):** نقطهٔ سبز تپندهٔ («pulse») کنار «ویجت‌های فعال در داشبورد» ایستا کشیده می‌شود؛ لمس بیرون منوی «…» فقط منو را می‌بندد و به زیر آن (مثلاً ویجت دیگر) نمی‌رسد (WebView همان لمس را به زیر هم می‌دهد).
+
+#### مرجع تصویری و مقایسه
+مرجع موبایل WebView (`tools/reference-capture/screens/home-widgets.cjs`، ۳۹۳×۸۷۳، `isMobile:true`، تیره و روشن) در `docs/references/phaseC/{homewidgets-settings,homewidgets-settings-end,homewidgets-after-remove,homewidgets-all-off,home-widget-menu,home-widget-removed}-{dark,light}`. مقایسه روی artifact `native-screenshots` run 52016229571 (head `e6593bb`) با `formdelta.py` (|ΔCy| متن‌های هم‌نام، dp؛ هر دو تم برابر):
+
+| نما | جفت‌شده | بیشینه / میانگین |ΔCy| |
+|---|---|---|
+| `homewidgets-settings` / `-settings-end` | ۳۶ (+ شمار) | ۱٫۱ / ۰٫۴۳ |
+| `homewidgets-after-remove` | ۳۶ (+ شمار) | ۰٫۷ / ۰٫۲۲ |
+| `homewidgets-all-off` | ۳۸ | ۰٫۵ / ۰٫۱۳ |
+| `home-widget-menu` (منوی باز روی «طلب و بدهی اشخاص») | ۶ | ۰٫۶ / ۰٫۴۷ |
+| `home-widget-removed` (پیام کوتاه و نوار پایین) | ۲ | ۰٫۲ / ۰٫۲ |
+
+تنها جفت دور، شمار «سایر ویجت‌ها» است: Native «۳» / «۴» در برابر «۶» مرجع (B120، عمدی؛ ابزار آن را به شمارهٔ ردیف «۳» / «۴» جفت می‌کند: ۲۶۵٫۶ / ۱۳۱٫۵dp). در `home-widget-removed` مرجع خانه را اسکرول‌شده با seed کامل گرفته و Native خانهٔ اسکرول‌نشده با یک ویجت؛ پس فقط پیام کوتاه (مرکز ۷۷۴٫۵ در برابر ۷۷۴٫۳) و نوار پایین مقایسه‌پذیرند. همهٔ محتوای پنجره در یک صفحه جا می‌شود، پس `-settings-end` همان چیدمان `-settings` است.
+
+#### commitها و CI
+- کد `e6593bb` (rebase روی `8efcca3`) — run 52016229571: «Build debug APK» ✅، «Accounting and UI regression tests» ✅؛ artifact مقایسهٔ بالا.
+- commit مستندات پایانی؛ برش فقط با سبز بودن هر دو job روی head نهایی بسته شد.
