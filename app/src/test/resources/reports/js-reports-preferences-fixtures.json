@@ -1,0 +1,1157 @@
+{
+  "today": "1405/09/19",
+  "keys": [
+    "hesabno:reportsMode",
+    "hesabno:reports_dateFilter",
+    "hesabno:simpleReports_periodType",
+    "hesabno:simpleReports_year",
+    "hesabno:simpleReports_month",
+    "hesabno:simpleReports_currentDateStr",
+    "hesabno:simpleReports_customRange",
+    "hesabno:simpleReports_activeTab",
+    "hesabno:simpleReports_chartMode",
+    "hesabno:simpleReports_breakdownView"
+  ],
+  "scenarios": [
+    {
+      "name": "fresh-open",
+      "seed": {},
+      "steps": [
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "fresh-advanced-open",
+      "seed": {
+        "hesabno:reportsMode": "advanced"
+      },
+      "steps": [
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": false,
+            "storage": {
+              "hesabno:reportsMode": "advanced",
+              "hesabno:reports_dateFilter": "1405"
+            }
+          }
+        },
+        {
+          "action": "mode",
+          "arg": "simple",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reportsMode": "simple",
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "mode",
+          "arg": "advanced",
+          "after": {
+            "simpleShown": false,
+            "storage": {
+              "hesabno:reportsMode": "advanced",
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "monthly-navigation",
+      "seed": {
+        "hesabno:simpleReports_year": "1405",
+        "hesabno:simpleReports_month": "12"
+      },
+      "steps": [
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "12",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "next",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1406",
+              "hesabno:simpleReports_month": "1",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "next",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1406",
+              "hesabno:simpleReports_month": "2",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "previous",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1406",
+              "hesabno:simpleReports_month": "1",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "previous",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "12",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "previous",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "11",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "side",
+          "arg": "income",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "11",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "income",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "chart",
+          "arg": "daily",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "11",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "income",
+              "hesabno:simpleReports_chartMode": "daily",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "breakdown",
+          "arg": "chart",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "11",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "income",
+              "hesabno:simpleReports_chartMode": "daily",
+              "hesabno:simpleReports_breakdownView": "chart"
+            }
+          }
+        },
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "11",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "income",
+              "hesabno:simpleReports_chartMode": "daily",
+              "hesabno:simpleReports_breakdownView": "chart"
+            }
+          }
+        },
+        {
+          "action": "breakdown",
+          "arg": "list",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "11",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "income",
+              "hesabno:simpleReports_chartMode": "daily",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "chart",
+          "arg": "compare",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "11",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "income",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "side",
+          "arg": "expense",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "11",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "weekly-and-daily",
+      "seed": {
+        "hesabno:simpleReports_currentDateStr": "1405/9/3"
+      },
+      "steps": [
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/9/3",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "period",
+          "arg": "weekly",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "weekly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/9/3",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "previous",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "weekly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/08/26",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "next",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "weekly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/03",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "next",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "weekly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/10",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "period",
+          "arg": "daily",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "daily",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/10",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "previous",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "daily",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/09",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "previous",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "daily",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/08",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "chart",
+          "arg": "daily",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "daily",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/08",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "period",
+          "arg": "yearly",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "yearly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/08",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "previous",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "yearly",
+              "hesabno:simpleReports_year": "1404",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/08",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "chart",
+          "arg": "daily",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "yearly",
+              "hesabno:simpleReports_year": "1404",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/08",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "daily",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "period",
+          "arg": "daily",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "daily",
+              "hesabno:simpleReports_year": "1404",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/08",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "period",
+          "arg": "monthly",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1404",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/08",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "daily-chart-normalised",
+      "seed": {
+        "hesabno:simpleReports_periodType": "daily",
+        "hesabno:simpleReports_chartMode": "daily",
+        "hesabno:simpleReports_currentDateStr": "1405/01/01"
+      },
+      "steps": [
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "daily",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/01/01",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "previous",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "daily",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1404/12/29",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "next",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "daily",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/01/01",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "next",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "daily",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/01/02",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "custom-range",
+      "seed": {},
+      "steps": [
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "period",
+          "arg": "weekly",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "weekly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "custom",
+          "arg": {
+            "chip": "yearStart",
+            "start": "1405/01/01",
+            "end": "1405/09/19"
+          },
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "custom",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/01/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "previous",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "custom",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/01/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "next",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "custom",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/01/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "custom",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/01/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "custom",
+          "arg": {
+            "chip": "today",
+            "start": "1405/09/19",
+            "end": "1405/09/19"
+          },
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "custom",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/19\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "period",
+          "arg": "monthly",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/19\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "invalid-stored-values",
+      "seed": {
+        "hesabno:reportsMode": "foo",
+        "hesabno:reports_dateFilter": "week",
+        "hesabno:simpleReports_periodType": "bogus",
+        "hesabno:simpleReports_year": "abc",
+        "hesabno:simpleReports_month": "13",
+        "hesabno:simpleReports_currentDateStr": "1405-09-01",
+        "hesabno:simpleReports_customRange": "{broken",
+        "hesabno:simpleReports_activeTab": "Income",
+        "hesabno:simpleReports_chartMode": "weekly",
+        "hesabno:simpleReports_breakdownView": "grid"
+      },
+      "steps": [
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": false,
+            "storage": {
+              "hesabno:reportsMode": "foo",
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "bogus",
+              "hesabno:simpleReports_year": "abc",
+              "hesabno:simpleReports_month": "13",
+              "hesabno:simpleReports_currentDateStr": "1405-09-01",
+              "hesabno:simpleReports_customRange": "{broken",
+              "hesabno:simpleReports_activeTab": "Income",
+              "hesabno:simpleReports_chartMode": "weekly",
+              "hesabno:simpleReports_breakdownView": "grid"
+            }
+          }
+        },
+        {
+          "action": "mode",
+          "arg": "simple",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reportsMode": "simple",
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        },
+        {
+          "action": "mode",
+          "arg": "simple",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reportsMode": "simple",
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "lenient-stored-values",
+      "seed": {
+        "hesabno:reportsMode": "simple",
+        "hesabno:reports_dateFilter": "quarter",
+        "hesabno:simpleReports_periodType": "yearly",
+        "hesabno:simpleReports_year": " 1399.7",
+        "hesabno:simpleReports_month": "07abc",
+        "hesabno:simpleReports_currentDateStr": "1404/12/29",
+        "hesabno:simpleReports_customRange": "{ \"start\" : \"1404/12/01\", \"end\" : \"1405/01/15\", \"note\": \"x\" }",
+        "hesabno:simpleReports_activeTab": "income",
+        "hesabno:simpleReports_chartMode": "daily",
+        "hesabno:simpleReports_breakdownView": "chart"
+      },
+      "steps": [
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reportsMode": "simple",
+              "hesabno:reports_dateFilter": "quarter",
+              "hesabno:simpleReports_periodType": "yearly",
+              "hesabno:simpleReports_year": "1399",
+              "hesabno:simpleReports_month": "7",
+              "hesabno:simpleReports_currentDateStr": "1404/12/29",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1404/12/01\",\"end\":\"1405/01/15\",\"note\":\"x\"}",
+              "hesabno:simpleReports_activeTab": "income",
+              "hesabno:simpleReports_chartMode": "daily",
+              "hesabno:simpleReports_breakdownView": "chart"
+            }
+          }
+        },
+        {
+          "action": "next",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reportsMode": "simple",
+              "hesabno:reports_dateFilter": "quarter",
+              "hesabno:simpleReports_periodType": "yearly",
+              "hesabno:simpleReports_year": "1400",
+              "hesabno:simpleReports_month": "7",
+              "hesabno:simpleReports_currentDateStr": "1404/12/29",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1404/12/01\",\"end\":\"1405/01/15\",\"note\":\"x\"}",
+              "hesabno:simpleReports_activeTab": "income",
+              "hesabno:simpleReports_chartMode": "daily",
+              "hesabno:simpleReports_breakdownView": "chart"
+            }
+          }
+        },
+        {
+          "action": "period",
+          "arg": "monthly",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reportsMode": "simple",
+              "hesabno:reports_dateFilter": "quarter",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1400",
+              "hesabno:simpleReports_month": "7",
+              "hesabno:simpleReports_currentDateStr": "1404/12/29",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1404/12/01\",\"end\":\"1405/01/15\",\"note\":\"x\"}",
+              "hesabno:simpleReports_activeTab": "income",
+              "hesabno:simpleReports_chartMode": "daily",
+              "hesabno:simpleReports_breakdownView": "chart"
+            }
+          }
+        },
+        {
+          "action": "mode",
+          "arg": "advanced",
+          "after": {
+            "simpleShown": false,
+            "storage": {
+              "hesabno:reportsMode": "advanced",
+              "hesabno:reports_dateFilter": "quarter",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1400",
+              "hesabno:simpleReports_month": "7",
+              "hesabno:simpleReports_currentDateStr": "1404/12/29",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1404/12/01\",\"end\":\"1405/01/15\",\"note\":\"x\"}",
+              "hesabno:simpleReports_activeTab": "income",
+              "hesabno:simpleReports_chartMode": "daily",
+              "hesabno:simpleReports_breakdownView": "chart"
+            }
+          }
+        },
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": false,
+            "storage": {
+              "hesabno:reportsMode": "advanced",
+              "hesabno:reports_dateFilter": "quarter",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1400",
+              "hesabno:simpleReports_month": "7",
+              "hesabno:simpleReports_currentDateStr": "1404/12/29",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1404/12/01\",\"end\":\"1405/01/15\",\"note\":\"x\"}",
+              "hesabno:simpleReports_activeTab": "income",
+              "hesabno:simpleReports_chartMode": "daily",
+              "hesabno:simpleReports_breakdownView": "chart"
+            }
+          }
+        },
+        {
+          "action": "mode",
+          "arg": "simple",
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reportsMode": "simple",
+              "hesabno:reports_dateFilter": "quarter",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1400",
+              "hesabno:simpleReports_month": "7",
+              "hesabno:simpleReports_currentDateStr": "1404/12/29",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1404/12/01\",\"end\":\"1405/01/15\",\"note\":\"x\"}",
+              "hesabno:simpleReports_activeTab": "income",
+              "hesabno:simpleReports_chartMode": "daily",
+              "hesabno:simpleReports_breakdownView": "chart"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "date-filter-kept",
+      "seed": {
+        "hesabno:reports_dateFilter": "all",
+        "hesabno:reportsMode": "advanced"
+      },
+      "steps": [
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": false,
+            "storage": {
+              "hesabno:reportsMode": "advanced",
+              "hesabno:reports_dateFilter": "all"
+            }
+          }
+        },
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": false,
+            "storage": {
+              "hesabno:reportsMode": "advanced",
+              "hesabno:reports_dateFilter": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "date-filter-month",
+      "seed": {
+        "hesabno:reports_dateFilter": "month"
+      },
+      "steps": [
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "month",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "date-filter-empty",
+      "seed": {
+        "hesabno:reports_dateFilter": ""
+      },
+      "steps": [
+        {
+          "action": "open",
+          "arg": null,
+          "after": {
+            "simpleShown": true,
+            "storage": {
+              "hesabno:reports_dateFilter": "1405",
+              "hesabno:simpleReports_periodType": "monthly",
+              "hesabno:simpleReports_year": "1405",
+              "hesabno:simpleReports_month": "9",
+              "hesabno:simpleReports_currentDateStr": "1405/09/19",
+              "hesabno:simpleReports_customRange": "{\"start\":\"1405/09/01\",\"end\":\"1405/09/19\"}",
+              "hesabno:simpleReports_activeTab": "expense",
+              "hesabno:simpleReports_chartMode": "compare",
+              "hesabno:simpleReports_breakdownView": "list"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "bugs": [
+    {
+      "name": "B123-settlement-default-follows-report-date",
+      "today": "1405/09/19",
+      "cases": [
+        {
+          "stored": null,
+          "webViewAppDate": "1405/09/19"
+        },
+        {
+          "stored": "1405/07/02",
+          "webViewAppDate": "1405/07/02"
+        },
+        {
+          "stored": "1404/12/29",
+          "webViewAppDate": "1404/12/29"
+        },
+        {
+          "stored": "1405/9/3",
+          "webViewAppDate": "1405/09/03"
+        },
+        {
+          "stored": "bad",
+          "webViewAppDate": "1405/09/19"
+        }
+      ]
+    }
+  ]
+}

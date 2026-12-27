@@ -10,8 +10,8 @@ import com.maymoney.app.domain.model.SimpleReportSettings
 
 /**
  * انتخاب دورهٔ گزارش ساده (`rq` در `067-inline.js`): وضعیت اولیه از کلیدهای `hesabno:simpleReports_*` با همان
- * اعتبارسنجی، دورهٔ جاری/قبل/دو قبل/بعد و برچسب‌ها، و جابه‌جایی «دوره قبل»/«دوره بعد». خالص و فقط-خواندنی؛ برخلاف
- * WebView که هر تغییر را با `__safeSet` ذخیره می‌کند، Native هیچ چیز نمی‌نویسد.
+ * اعتبارسنجی، دورهٔ جاری/قبل/دو قبل/بعد و برچسب‌ها، و جابه‌جایی «دوره قبل»/«دوره بعد». خالص؛ نوشتن هر تغییر (مثل `__safeSet`
+ * WebView) از فاز C (C-8b3) با [ReportsPreferenceRules] و `EditReportsPreferencesUseCase` فقط در `stored_values` پیش‌نمایش است.
  */
 object ReportPeriodRules {
     const val KEY_PERIOD_TYPE = "hesabno:simpleReports_periodType"

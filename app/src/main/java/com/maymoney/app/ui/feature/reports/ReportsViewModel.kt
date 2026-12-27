@@ -21,6 +21,7 @@ import com.maymoney.app.domain.model.SimpleReport
 import com.maymoney.app.domain.model.SimpleReportSettings
 import com.maymoney.app.domain.repository.BankLogoRepository
 import com.maymoney.app.domain.repository.StoredValueRepository
+import com.maymoney.app.domain.usecase.reports.EditReportsPreferencesUseCase
 import com.maymoney.app.domain.usecase.reports.GetReportDrillDownUseCase
 import com.maymoney.app.domain.usecase.reports.ReportDayTooltipRules
 import com.maymoney.app.domain.usecase.reports.ReportDrillDownListRules
@@ -41,6 +42,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * صفحهٔ فقط-خواندنی «گزارش‌ها» (۵h-2، `rq`؛ بند ۹-۲): وضعیت اولیه از `hesabno:simpleReports_*`، گزارش از
@@ -51,6 +54,11 @@ import kotlinx.coroutines.launch
  * بند ۹-۲ (فاز A، همه در حافظه): حالت «ساده/پیشرفته» از `hesabno:reportsMode` ([getMode]، فقط خواندن؛ تصمیم ۸)، حباب ستون
  * روزانه، انتخابگر «بازه زمانی دلخواه» (`ul`)، صفحهٔ «ریز سرفصل» (`sq`، [getDrillDown]) با دوره، نمودار، حباب و بازهٔ خودش، و
  * منوی پیشرفته. لمس ردیف سند و ردیف‌های منو فقط در [unwired] ثبت می‌شوند.
+ *
+ * فاز C (C-8b3): با [editPreferences] ترجیح‌ها مثل WebView به‌یاد می‌مانند، فقط در `stored_values` پایگاه پیش‌نمایش: باز شدن صفحه ⇒
+ * `hesabno:reports_dateFilter`؛ هر وضعیت گزارش ساده تا وقتی حالت «ساده» دیده می‌شود ⇒ `hesabno:simpleReports_*`؛ لمس «ساده»/«پیشرفته»
+ * ⇒ `hesabno:reportsMode`. نوشتن‌ها به ترتیب و بیرون از کار رسم (که لغو می‌شود) انجام می‌شوند. بی [editPreferences] هیچ چیز نوشته
+ * نمی‌شود (رفتار فاز A).
  */
 class ReportsViewModel(
     private val getSimpleReport: GetSimpleReportUseCase,
@@ -60,6 +68,7 @@ class ReportsViewModel(
     private val getDrillDown: GetReportDrillDownUseCase? = null,
     private val getMode: GetReportsModeUseCase? = null,
     private val bankLogos: BankLogoRepository? = null,
+    private val editPreferences: EditReportsPreferencesUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(ReportsUiState(menu = AdvancedReportMenuRules.entries))
     val state: StateFlow<ReportsUiState> = _state.asStateFlow()
@@ -74,6 +83,8 @@ class ReportsViewModel(
     private var advancedReport: String? = null
     private var selectedDay: String? = null
     private var job: Job? = null
+    private val writeLock = Mutex()
+    private var savedSimple: SimpleReportSettings? = null
 
     private var drillName: String? = null
     private var drillHeader: ReportRowUi? = null
@@ -103,7 +114,22 @@ class ReportsViewModel(
         selectedDay = null
         closeDrillState()
         picker = null
+        savedSimple = null
+        persist { it.openPage() }
         launchRender(reloadDisplay = true)
+    }
+
+    /** نوشتن ترتیبی ترجیح‌ها (C-8b3)؛ بیرون از [job] تا رسم تازه آن را لغو نکند. */
+    private fun persist(write: suspend (EditReportsPreferencesUseCase) -> Unit) {
+        val edit = editPreferences ?: return
+        viewModelScope.launch { writeLock.withLock { write(edit) } }
+    }
+
+    /** `useEffect` ذخیرهٔ `rq`: فقط وقتی گزارش ساده دیده می‌شود و وضعیت عوض شده است. */
+    private fun persistSimple(mode: ReportsMode, s: SimpleReportSettings) {
+        if (mode != ReportsMode.SIMPLE || s == savedSimple || editPreferences == null) return
+        savedSimple = s
+        persist { it.saveSimpleReport(s) }
     }
 
     fun previous() = update { ReportPeriodRules.previous(it, todayKey()) }
@@ -137,8 +163,12 @@ class ReportsViewModel(
         update { ReportPeriodRules.selectType(it, type) }
     }
 
-    /** «ساده/پیشرفته» (فقط در حافظه؛ `hesabno:reportsMode` نوشته نمی‌شود، تصمیم ۸ بند ۹ و B1). */
+    /**
+     * «ساده/پیشرفته». فاز A فقط در حافظه بود (تصمیم ۸ بند ۹ و B1)؛ فاز C (C-8b3) با [editPreferences] مثل WebView
+     * `hesabno:reportsMode` را با هر لمس (حتی دکمهٔ فعال) می‌نویسد.
+     */
     fun selectMode(value: ReportsMode) {
+        persist { it.saveMode(value) }
         if (mode == value) return
         mode = value
         launchRender(reloadDisplay = false)
@@ -330,6 +360,7 @@ class ReportsViewModel(
             }
             val m = mode ?: (getMode?.invoke() ?: ReportsMode.SIMPLE).also { mode = it }
             val s = settings ?: getSimpleReport.settings(todayKey()).also { settings = it }
+            persistSimple(m, s)
             val report = getSimpleReport(s, todayKey())
             var ui = state(report, display, localToday(), sheetOpen, selectedDay).copy(
                 advanced = m == ReportsMode.ADVANCED, menu = AdvancedReportMenuRules.entries, advancedReport = advancedReport,

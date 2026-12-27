@@ -3,8 +3,8 @@ package com.maymoney.app.domain.usecase.reports.advanced
 import com.maymoney.app.domain.model.ReportsMode
 
 /**
- * حالت اول صفحهٔ «گزارش‌ها» از `hesabno:reportsMode` (تصمیم ۸ بند ۹: Native می‌خواند و در فاز A هرگز نمی‌نویسد؛ جابه‌جایی
- * فقط در حافظه است). WebView `__safeGet(...) || "simple"` را بی‌اعتبارسنجی نگه می‌دارد: هر مقدار ناشناخته (مثلاً `foo`) منوی
+ * حالت اول صفحهٔ «گزارش‌ها» از `hesabno:reportsMode` (تصمیم ۸ بند ۹: Native در فاز A فقط می‌خواند؛ از فاز C، C-8b3، لمس
+ * «ساده»/«پیشرفته» آن را در `stored_values` پیش‌نمایش می‌نویسد). WebView `__safeGet(...) || "simple"` را بی‌اعتبارسنجی نگه می‌دارد: هر مقدار ناشناخته (مثلاً `foo`) منوی
  * پیشرفته را **بدون هیچ دکمهٔ فعال** «ساده/پیشرفته» نشان می‌دهد ([webViewMode]، B14). Native فقط `advanced` را پیشرفته
  * می‌داند و بقیه را «ساده» (پیش‌فرض WebView).
  */

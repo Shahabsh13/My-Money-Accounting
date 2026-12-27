@@ -203,17 +203,18 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     appVersion = { runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() },
                 )
             }
-            // مرحلهٔ ۵h: «گزارش‌ها» (حالت ساده؛ فقط-خواندنی؛ وضعیت انتخاب فقط در حافظه).
+            // مرحلهٔ ۵h: «گزارش‌ها»؛ فاز C (C-8b3): حالت، بازهٔ تاریخ و وضعیت گزارش ساده مثل WebView در `stored_values` پیش‌نمایش.
             initializer {
                 ReportsViewModel(
                     getSimpleReport = container.getSimpleReport,
                     storedValues = container.storedValueRepository,
                     today = PersianToday::current,
                     localToday = PersianToday::currentLocal,
-                    // بند ۹-۲: «ریز سرفصل»، حالت خوانده‌شده از `hesabno:reportsMode` (هرگز نوشته نمی‌شود) و لوگوی بانک.
+                    // بند ۹-۲: «ریز سرفصل»، حالت از `hesabno:reportsMode` و لوگوی بانک.
                     getDrillDown = container.getReportDrillDown,
                     getMode = container.getReportsMode,
                     bankLogos = container.bankLogoRepository,
+                    editPreferences = container.editReportsPreferences,
                 )
             }
             // بند ۹-۳: «خلاصه گزارش مالی» (فقط-خواندنی؛ انتخاب حساب، بازه و نما فقط در حافظه).

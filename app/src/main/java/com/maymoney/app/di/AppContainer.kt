@@ -425,6 +425,14 @@ class AppContainer(context: Context) {
     val editHomeDisplay: com.maymoney.app.domain.usecase.home.EditHomeDisplayUseCase by lazy {
         com.maymoney.app.domain.usecase.home.EditHomeDisplayUseCase(homeDisplayWriteRepository)
     }
+    /** فاز C (C-8b3): ترجیح‌های به‌یادماندهٔ «گزارش‌ها» (حالت، بازهٔ تاریخ، وضعیت گزارش ساده)؛ فقط `stored_values` پایگاه پیش‌نمایش. */
+    val reportsPreferencesWriteRepository: com.maymoney.app.domain.repository.ReportsPreferencesWriteRepository by lazy {
+        com.maymoney.app.data.repository.ReportsPreferencesWriteRepositoryImpl(database.storedValueDao())
+    }
+
+    val editReportsPreferences: com.maymoney.app.domain.usecase.reports.EditReportsPreferencesUseCase by lazy {
+        com.maymoney.app.domain.usecase.reports.EditReportsPreferencesUseCase(reportsPreferencesWriteRepository)
+    }
     val getPermissionsPage: GetPermissionsPageUseCase by lazy { GetPermissionsPageUseCase(settingsPageRepository, devicePermissionRepository) }
 
     // بند ۶: «سال مالی و دوره‌ها» (فقط-خواندنی؛ پیش‌نمایش بستن سال با مانده‌های SQL؛ دورهٔ پیش‌فرض هرگز ذخیره نمی‌شود).

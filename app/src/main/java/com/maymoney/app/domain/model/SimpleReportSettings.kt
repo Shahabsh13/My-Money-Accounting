@@ -2,7 +2,8 @@ package com.maymoney.app.domain.model
 
 /**
  * وضعیت انتخاب گزارش ساده (state‌های `rq`): نوع دوره، سال/ماه (`U`/`V`)، تاریخ جاری روزانه/هفتگی (`B`)،
- * بازهٔ دلخواه (`C`)، زبانه، حالت نمودار و نمای تفکیک. Native این وضعیت را فقط می‌خواند و هرگز ذخیره نمی‌کند.
+ * بازهٔ دلخواه (`C`)، زبانه، حالت نمودار و نمای تفکیک. از فاز C (C-8b3) مثل WebView در `hesabno:simpleReports_*` (فقط `stored_values`
+ * پیش‌نمایش) به‌یاد می‌ماند.
  */
 data class SimpleReportSettings(
     val periodType: ReportPeriodType,

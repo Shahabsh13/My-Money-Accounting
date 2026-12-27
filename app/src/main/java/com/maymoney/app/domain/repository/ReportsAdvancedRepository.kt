@@ -4,7 +4,7 @@ import com.maymoney.app.domain.model.ReportDocument
 import com.maymoney.app.domain.model.StatementDocument
 
 /**
- * خواندن فقط-خواندنی دادهٔ «ریز سرفصل»، انتخابگر بازه و گزارش‌های پیشرفته (بند ۹). هیچ متد نوشتنی ندارد (فاز A؛ WebView
+ * خواندن فقط-خواندنی دادهٔ «ریز سرفصل»، انتخابگر بازه و گزارش‌های پیشرفته (بند ۹). هیچ متد نوشتنی ندارد (نوشتن ترجیح‌ها از فاز C، C-8b3، در `ReportsPreferencesWriteRepository`؛ WebView
  * هنگام باز شدن `reports_dateFilter`، `simpleReports_*` و با جابه‌جایی `reportsMode` را می‌نویسد، B1). اسناد فقط در یک بازهٔ
  * محدود (`BETWEEN`) خوانده می‌شوند، هرگز کل جدول؛ `hesabno:currency` هرگز خوانده نمی‌شود.
  */
