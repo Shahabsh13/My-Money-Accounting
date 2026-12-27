@@ -22,13 +22,13 @@ its record shape, never the key itself).
 | addtransaction | «گزینه‌ها و امکانات بیشتر» (project, family member, save as shortcut; remembered open state) | `ne`/`Ee` fields, `onCreateShortcut`, `hesabno:always_show_more_tx_options` | `transactions.project/familyMember`, `shortcuts`, `stored_values` | C-2 |
 | account picker (`AccountPickerSheet`) | pin/unpin (max 15), «افزودن سرفصل», create detail account | `onTogglePin` (`_e`), `onSaveAccount` (`Oe`) | `hesabno:accounts_v5` → `accounts` | C-3 |
 | **home** | rows of «تراکنش‌های امروز»/«آخرین تراکنش‌ها» → edit form | `onEditTransaction` (+ 201 lock on `title="برای ویرایش سند کلیک کنید"`) | — | **C-1** |
-| home | eye toggle (hide amounts), theme toggle, widget «…» menus (remove widget), `onRemove` of today rows | `x`/`f(!x)` (memory), `hesabno:theme`, `hesabno:homeWidgets` | `stored_values` | theme + widget menus: **C-8b** ✅; eye: C-8b2 |
+| home | eye toggle (hide amounts), theme toggle, widget «…» menus (remove widget), `onRemove` of today rows | `x`/`f(!x)` (memory), `hesabno:theme`, `hesabno:homeWidgets` | `stored_values` | theme + widget menus: **C-8b** ✅; eye (memory only, shared with the transactions list): **C-8b2** ✅ |
 | home | navigation still to non-native targets (bank → statement, persons, hero details, calendar, notifications) | navigation only, no write | — | as pages exist (C-3/C-8b) |
 | **transactions** list | card tap → expanded card (details, «ویرایش», «اصلاحی / برگشت وجه», «حذف» + centre dialog), dependent-document «لغو اصلاحی/لغو برگشت وجه/لغو سند پیوست» (201 `cancelLinkedDocument`: parent refund recalculation, check restore) | `R9` expanded card, `P(A)` dialog, 201 | `transactions` | C-1b |
 | transactions | advanced filter panel (`W`, `yb`) | memory filter (no write) | — | C-1c (moved out of C-1b) |
 | **reports** (simple, drill-down, summary, pnl, balances, statement, trial) | document-row tap → edit form | `onEditTransaction` (item 9 PLAN decision 2) | — | **C-1** |
 | reports | Excel/PDF export buttons | build file + `hesabno:exported_files` | exported-files store | C-9 |
-| reports | remembered mode / simple-report settings | `hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter` | `stored_values` | C-8b2 |
+| reports | remembered mode / simple-report settings / date filter | `hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter` | `stored_values` | C-8b3 |
 | **accounts** («سرفصل حساب‌ها») | pin, «افزودن سرفصل/حساب», «افزودن تفضیلی», ⋮ edit / activate-deactivate / delete | `I9` + `Oe`/`_e`, delete guarded by `usedAccountNames` | `hesabno:accounts_v5` → `accounts` | C-3 |
 | **cheques** | «تایید وصول/پاس»، «برگشت چک» (134/144 flow), «تغییر وضعیت», «تسویه یا لغو مانده», «لغو ثبت پرداخت با حساب دیگر» | `De` (status), 111/134/135/142/143/144, `hesabno:checks`, `hesabno:check_settlement_dates` | `transactions` (check columns), `cheques`, `stored_values` | C-4 |
 | **payambank** | register document from SMS (prefilled form, `isRegistered`), income/expense toggle, status toggle, delete, clear inbox, load samples, fetch from phone, analyzer/patterns tabs | `Fe` marks `hesabno:payambank:inbox`; 119 routing; owner rule 10 (bankName first, tie → none) | `bank_sms`, `transactions`, `stored_values` (custom patterns) | C-4b (phone SMS reading = roadmap step 7) |
@@ -62,7 +62,8 @@ its record shape, never the key itself).
 | C-7b | Projects / family members (add / edit / delete only when unused; 077 `renderModal`, `catalog_items`/`catalog_meta`). Split off C-7. | ✅ code `ba89e43` (see §14); B109–B113 |
 | C-8 | «تنظیمات پایه» write dialogs: security PIN + biometric (biometric blocked without a valid PIN), notifications (reminder toggle/time, 075 tabs, 076 inline check-alert days), number format (`Oq` without currency). Split into C-8 / C-8b / C-8c on 2026-12-27 (too big for one slice). | ✅ code `f9dbbc1` (see §15); B114–B119 |
 | C-8b | Home widgets dialog (`jk` «تنظیمات صفحه اول», from «تنظیمات پایه» and from «مدیریت» of the widget menu), home widget «…» menus («مدیریت»/«حذف» `ce`), header theme toggle. Split off C-8; split again into C-8b / C-8b2 on 2026-12-27. | ✅ code `e6593bb` (see §16); B120–B121 |
-| C-8b2 | Eye (hidden amounts) state shared with the transactions list; `hesabno:numFormat` applied to every amount (incl. the legacy `hesabno:number_format` fallback and the hardcoded «٬» in the family/project report); remembered reports mode / simple-report settings / date filter. Split off C-8b. | planned (next) |
+| C-8b2 | Eye (hidden amounts, memory only like WebView) shared with the transactions list; `hesabno:numFormat` applied to every amount (incl. the legacy `hesabno:number_format` fallback and the hardcoded «٬» spots, B122). Split off C-8b; reports state moved to C-8b3. | ✅ code `fab3d8a`, test fix `a481217` (see §17); B122 |
+| C-8b3 | Remembered reports mode / simple-report settings / date filter (`hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter`). Split off C-8b2. | planned (next) |
 | C-8c | Permissions page (per-permission switch, reset defaults, grant all with Android runtime permission requests; notification-permission request of «ذخیره اعلان‌ها») + profile «ذخیره و تأیید» + one-time membership-date write (item 8 decision 7). Split off C-8. | planned |
 | C-9 | Fiscal years (new period, auto/manual close with closing document, reopen, auto-close bar) + report exports and the exported-files archive. | planned |
 | — | Backup/restore page | deferred to the owner review |
@@ -369,3 +370,23 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
 - **Visual check:** references `docs/references/phaseC/homewidgets-*` / `home-widget-*` (`tools/reference-capture/screens/home-widgets.cjs`);
   numbers in the audit «فاز C — C-8b» (≤ 1.1 dp; only the «سایر ویجت‌ها» count differs, by B120).
 - **Next:** C-8b2.
+
+## 17. C-8b2 — what was built
+- **Split (2026-12-27):** C-8b2 ⇒ C-8b2 (eye + `numFormat` on all amounts, this section) and C-8b3 (remembered reports mode / simple-report
+  settings / date filter). Recorded in GUIDE §7, HANDOFF and WORKER-RULES.
+- **Eye:** `ui/state/AmountsVisibility` (one in-memory instance from `AppContainer`, nothing written — WebView keeps `x` only in root state and
+  passes it to `i9`/`M9`/`R9`), used by `HomeViewModel` and `TransactionsViewModel`; `R9` hidden branches in `TransactionsFormatter` (day total
+  «+•••»/«−•••»/«•••», card amount «sign ••••», fee «•••», compound legs, delete dialog «••••»).
+- **Number format:** `core/format/NumberFormatPreference` (`resolve` = `numFormat || number_format`, empty `numFormat` falls back; `separator` = `uk()`;
+  `localeSeparator` for B122) reaching every amount through `HomeSettings.numberFormat` (home, transactions, add-transaction form + amount keypad,
+  accounts, budgets, cheques, loans, payambank, recurring, all reports incl. family/project). Never `kv_store`, never `hesabno:currency`.
+- **WebView bug fixed in Native only:** B122 (`toLocaleString("fa-IR")` / `Intl.NumberFormat("fa-IR")` spots — 101 day totals, 109 family/project,
+  `tq` trial balance, `U9` comparison axis, 132/133 refund, 140/144 cheques, 201 linked cancel, 214 keypad — ignore the stored separator; Native uses it,
+  and keeps «٬» only when no format is stored). Next B number: **B123**.
+- **Owner question:** with no format stored, keep «٬» in the B122 spots or switch them to the WebView default «،»?
+- **Tests:** `NumberFormatHiddenAmountsTest` (differential vs the real 067 `te`/`uk`/`F0`/`R9`: generator `tools/js/native-number-format-fixtures.cjs`,
+  fixture `app/src/test/resources/settings/js-number-format-fixtures.json`, freshness `tests/native-number-format-fixtures.test.cjs`),
+  `TransactionsHiddenScreenshotTest` (`tx-hidden-{list,expanded,delete}-{dark,light}`).
+- **Visual check:** references `docs/references/phaseC/tx-hidden-*` (`tools/reference-capture/screens/transactions-hidden.cjs`); numbers in the audit
+  «فاز C — C-8b2» (list ≤ 2.8 dp, expanded card ≤ 1.6 dp, delete dialog ≤ 0.5 dp).
+- **Next:** C-8b3.
