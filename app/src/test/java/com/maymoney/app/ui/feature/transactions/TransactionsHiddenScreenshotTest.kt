@@ -97,8 +97,16 @@ class TransactionsHiddenScreenshotTest {
         item(2, "ملی", RecentKind.Transfer, "📈"),
         day("1405/09/15", "دیروز، ۱۵ آذر ۱۴۰۵", -350_000),
         item(1, "ناهار", RecentKind.Expense, "🍔"),
+        day("1405/09/14", "شنبه، ۱۴ آذر ۱۴۰۵", 50_000_000),
+        item(0, "حقوق آذر", RecentKind.Income, "📈"),
         day("1405/09/12", "پنجشنبه، ۱۲ آذر ۱۴۰۵", -3_000_000),
         item(9, "چک اجاره", RecentKind.Expense, "🍔", check = "وضعیت چک: در جریان"),
+        day("1405/09/11", "چهارشنبه، ۱۱ آذر ۱۴۰۵", -90_000_000),
+        item(12, "بزرگ", RecentKind.Expense, "📉"),
+        day("1405/09/10", "سه\u200cشنبه، ۱۰ آذر ۱۴۰۵", 0),
+        item(8, "قرض به علی", RecentKind.Transfer, "📈"),
+        day("1405/08/01", "جمعه، ۱ آبان ۱۴۰۵", -90_000),
+        item(5, "خرید", RecentKind.Expense, "🍔"),
     )
     private val billRows = listOf(day("1405/09/17", "سه\u200cشنبه، ۱۷ آذر ۱۴۰۵", -1_210_000), item(6, "قبض برق", RecentKind.Expense, "🍔", fee = true))
 
@@ -132,9 +140,10 @@ class TransactionsHiddenScreenshotTest {
     @Test
     fun hiddenListMatchesTheReference() {
         both("tx-hidden-list", listRows, base)
-        compose.onNodeWithText("+•••").assertExists()
-        compose.onNodeWithText("−•••").assertExists()
-        compose.onNodeWithText("+ ••••").assertExists()
+        // روزها/کارت‌های هم‌علامت چند بار دیده می‌شوند (مرجع: «+•••» روز ۱۷ و ۱۴، «+ ••••» هدیه/فروش/حقوق آذر).
+        compose.onAllNodesWithText("+•••").assertCountEquals(2)
+        compose.onAllNodesWithText("−•••")[0].assertExists()
+        compose.onAllNodesWithText("+ ••••")[0].assertExists()
         compose.onNodeWithText("↺ ••••").assertExists()
         compose.onAllNodesWithText("ریال", substring = true).assertCountEquals(0)
     }
