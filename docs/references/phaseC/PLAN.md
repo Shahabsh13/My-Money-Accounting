@@ -27,7 +27,7 @@ its record shape, never the key itself).
 | **transactions** list | card tap → expanded card (details, «ویرایش», «اصلاحی / برگشت وجه», «حذف» + centre dialog), dependent-document «لغو اصلاحی/لغو برگشت وجه/لغو سند پیوست» (201 `cancelLinkedDocument`: parent refund recalculation, check restore) | `R9` expanded card, `P(A)` dialog, 201 | `transactions` | C-1b |
 | transactions | advanced filter panel (`W`, `yb`) | memory filter (no write) | — | C-1c (moved out of C-1b) |
 | **reports** (simple, drill-down, summary, pnl, balances, statement, trial) | document-row tap → edit form | `onEditTransaction` (item 9 PLAN decision 2) | — | **C-1** |
-| reports | Excel/PDF export buttons | build file + `hesabno:exported_files` | exported-files store | C-9 |
+| reports | Excel/PDF export buttons | build file + `hesabno:exported_files` | exported-files store | C-9b |
 | reports | remembered mode / simple-report settings / date filter | `hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter` | `stored_values` | C-8b3 |
 | **accounts** («سرفصل حساب‌ها») | pin, «افزودن سرفصل/حساب», «افزودن تفضیلی», ⋮ edit / activate-deactivate / delete | `I9` + `Oe`/`_e`, delete guarded by `usedAccountNames` | `hesabno:accounts_v5` → `accounts` | C-3 |
 | **cheques** | «تایید وصول/پاس»، «برگشت چک» (134/144 flow), «تغییر وضعیت», «تسویه یا لغو مانده», «لغو ثبت پرداخت با حساب دیگر» | `De` (status), 111/134/135/142/143/144, `hesabno:checks`, `hesabno:check_settlement_dates` | `transactions` (check columns), `cheques`, `stored_values` | C-4 |
@@ -40,7 +40,7 @@ its record shape, never the key itself).
 | **permissions** | per-permission switch, reset defaults, grant all (Android permission requests) | `hesabno:permissions` + `HnBridge` | `stored_values` + Android runtime permissions | C-8c |
 | **profile** | «ذخیره و تأیید» (valid form), one-time membership-date write (item 8 decision 7) | `Gq` save → `hesabno:user_profile` | `user_profile` | **C-8c** ✅ |
 | **fiscal years** | «+» new period, auto open/close bar, auto close, manual step-by-step close (closing document), reopen | `Lq`, `G4`, `Bq`, `hesabno:fiscal_years` | `fiscal_years`, `transactions` (closing documents) | C-9 |
-| **exported files** | «ذخیره» (save file), delete one, clear all | `hesabno:exported_files` | exported-files store + Android file save | C-9 |
+| **exported files** | «ذخیره» (save file), delete one, clear all | `hesabno:exported_files` | exported-files store + Android file save | C-9b |
 | **backup** | Drive connect/sync/change/disconnect, JSON/Excel download, Parmis tool, restore from Drive/device, backup + reset, reset without backup, safe repair | 078/108/203 | — | **deferred** (owner review after all phases) |
 | **nativemigration** (debug-only) | already writes Room on request (one-time migration) | no WebView counterpart | — | out of scope |
 
@@ -65,7 +65,8 @@ its record shape, never the key itself).
 | C-8b2 | Eye (hidden amounts, memory only like WebView) shared with the transactions list; `hesabno:numFormat` applied to every amount (incl. the legacy `hesabno:number_format` fallback and the hardcoded «٬» spots, B122). Split off C-8b; reports state moved to C-8b3. | ✅ code `fab3d8a`, test fix `a481217` (see §17); B122 |
 | C-8b3 | Remembered reports mode / simple-report settings / date filter (`hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter`). Split off C-8b2. | ✅ code `a413d43` (see §18); B123 |
 | C-8c | Permissions page (per-permission switch, reset defaults, grant all with Android runtime permission requests; notification-permission request of «ذخیره اعلان‌ها») + profile «ذخیره و تأیید» + one-time membership-date write (item 8 decision 7). Split off C-8. | ✅ code `aaddd0e` (see §19); B124–B127 |
-| C-9 | Fiscal years (new period, auto/manual close with closing document, reopen, auto-close bar) + report exports and the exported-files archive. | planned |
+| C-9 | Fiscal years: «+» new period, auto-close bar, auto close, manual step-by-step close (closing + opening documents), reopen. Split on 2026-12-28 (exports moved to C-9b). | in progress |
+| C-9b | Report Excel/PDF exports + the exported-files archive («ذخیره» save file, delete one, clear all). Split off C-9. | planned |
 | — | Backup/restore page | deferred to the owner review |
 
 ## 3. C-1 — what was built
