@@ -68,7 +68,8 @@ class PermissionsScreenScreenshotTest {
                 state = state,
                 onBack = { events += "back" },
                 onToggleDetails = { events += "details:$it" },
-                onUnwired = { events += "unwired:$it" },
+                onToggle = { events += "toggle:$it" },
+                onAction = { events += "action:$it" },
             )
         }
         compose.waitForIdle()
@@ -97,7 +98,7 @@ class PermissionsScreenScreenshotTest {
         compose.onNodeWithText("اعطای همه").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("تأیید و ذخیره").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithContentDescription("بازگشت از مدیریت دسترسی‌ها").performSemanticsAction(SemanticsActions.OnClick)
-        assertEquals(listOf("details:STORAGE", "unwired:RESET", "unwired:GRANT_ALL", "back", "back"), events)
+        assertEquals(listOf("details:STORAGE", "action:RESET", "action:GRANT_ALL", "back", "back"), events)
     }
 
     /**

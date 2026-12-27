@@ -3,22 +3,32 @@ package com.maymoney.app.ui.feature.permissions
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.maymoney.app.domain.model.PermissionKey
+import com.maymoney.app.domain.model.PermissionsOutcome
 import com.maymoney.app.domain.repository.StoredValueRepository
+import com.maymoney.app.domain.usecase.settings.EditPermissionsUseCase
 import com.maymoney.app.domain.usecase.settings.GetPermissionsPageUseCase
 import com.maymoney.app.domain.usecase.settings.PermissionsPageRules
 import com.maymoney.app.ui.feature.home.HomeSettings
+import com.maymoney.app.ui.feature.transactions.TransactionToastUi
+import com.maymoney.app.ui.state.DeviceRequestUi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
- * صفحهٔ فقط-خواندنی «مدیریت دسترسی‌ها» (بند ۵، `oq`). وضعیت هر دسترسی را با [GetPermissionsPageUseCase] (مقدارهای ذخیره‌شده +
- * `checkSelfPermission`) می‌خواند. هیچ چیز نمی‌نویسد و هیچ مجوز اندرویدی درخواست نمی‌کند؛ فقط باز/بسته شدن جعبهٔ توضیحات در حافظه است.
+ * صفحهٔ «مدیریت دسترسی‌ها» (بند ۵، `oq`). وضعیت هر دسترسی را با [GetPermissionsPageUseCase] (مقدارهای ذخیره‌شده +
+ * `checkSelfPermission`) می‌خواند. فاز C (C-8c): با [edit] کلید هر دسترسی، «بازنشانی پیش‌فرض» و «اعطای همه» فقط در
+ * `stored_values` پایگاه پیش‌نمایش می‌نویسند (هرگز `kv_store`/`hesabno:currency`)، پیام کوتاه سراسری می‌دهند و پنجرهٔ مجوز اندروید
+ * را با [PermissionsUiState.deviceRequest] به میزبان می‌سپارند؛ پاسخ با [deviceRequestDone]. بی [edit] (آزمون‌های بند ۵) صفحه
+ * فقط‌خواندنی است. کنش‌ها به ترتیب زیر یک قفل اجرا می‌شوند.
  */
 class PermissionsViewModel(
     private val getPermissionsPage: GetPermissionsPageUseCase,
     private val storedValues: StoredValueRepository,
+    private val edit: EditPermissionsUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(
         PermissionsUiState(
@@ -35,6 +45,9 @@ class PermissionsViewModel(
     )
     val state: StateFlow<PermissionsUiState> = _state.asStateFlow()
 
+    private val lock = Mutex()
+    private var requestSeq = 0L
+
     init {
         refresh()
     }
@@ -45,6 +58,7 @@ class PermissionsViewModel(
         refresh()
     }
 
+    /** خواندن دوباره (باز شدن، بازگشت به برنامه مثل `__hesabnoRefreshPermissionsState` در `onResume`). هیچ نوشتن. */
     fun refresh() {
         viewModelScope.launch {
             val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
@@ -56,5 +70,41 @@ class PermissionsViewModel(
     /** «توضیحات و دلیل نیاز به این دسترسی»: `c(y ? null : key)`؛ فقط یک کارت باز. */
     fun toggleDetails(key: PermissionKey) {
         _state.value = _state.value.copy(expanded = if (_state.value.expanded == key) null else key)
+    }
+
+    /** کلید یک دسترسی (`m`). */
+    fun toggle(key: PermissionKey) = act { it.toggle(key) }
+
+    fun onAction(action: PermissionsAction) = when (action) {
+        PermissionsAction.RESET -> act { it.reset() }
+        PermissionsAction.GRANT_ALL -> act { it.grantAll() }
+    }
+
+    /**
+     * میزبان پنجرهٔ مجوز را بست (یا تنظیمات را باز کرد): نتیجهٔ کلیدهای درخواست از وضعیت واقعی گوشی نوشته می‌شود و پیام رویداد
+     * (`hn-permissions-updated`) نشان داده می‌شود.
+     */
+    fun deviceRequestDone() {
+        val pending = _state.value.deviceRequest ?: return
+        _state.value = _state.value.copy(deviceRequest = null)
+        act { it.deviceResult(pending.request.keys) }
+    }
+
+    fun consumeToast() {
+        _state.value = _state.value.copy(toast = null)
+    }
+
+    private fun act(block: suspend (EditPermissionsUseCase) -> PermissionsOutcome) {
+        val e = edit ?: return
+        viewModelScope.launch {
+            lock.withLock {
+                val outcome = block(e)
+                val view = e.view()
+                var next = _state.value.copy(view = view)
+                outcome.toast?.let { next = next.copy(toast = TransactionToastUi(TransactionToastUi.nextId(), TransactionToastUi.clean(it))) }
+                outcome.request?.let { next = next.copy(deviceRequest = DeviceRequestUi(++requestSeq, it)) }
+                _state.value = next
+            }
+        }
     }
 }

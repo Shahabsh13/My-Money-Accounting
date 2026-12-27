@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.maymoney.app.domain.model.ProfileForm
 import com.maymoney.app.domain.model.ProfilePageView
+import com.maymoney.app.domain.model.ProfileSavePlan
+import com.maymoney.app.domain.usecase.profile.EditProfileUseCase
 import com.maymoney.app.domain.usecase.profile.ProfileAvatarColors
 import com.maymoney.app.domain.usecase.profile.ProfilePageRules
 import com.maymoney.app.domain.usecase.profile.ProfileSaveRules
@@ -21,17 +23,25 @@ import kotlinx.coroutines.launch
  * حلقهٔ صورتی روی همهٔ فیلدهای نامعتبر و پیام اولین خطا؛ معتبر ⇒ هیچ (بی پیام و بی نوشتن). کپی کد کاربر با [copyToClipboard]؛
  * پیام موفقیت و ✓ فقط وقتی کپی واقعاً موفق بود (B9، تصمیم ۴)، وگرنه «کد: …» (همان `catch` WebView). هیچ چیز نمی‌نویسد و
  * `hesabno:currency` را نمی‌خواند.
+ *
+ * فاز C (C-8c، قاعدهٔ مالک (د) بند ۸): با [edit] ذخیرهٔ معتبر فقط کلیدهای تغییرکرده را در `user_profile` پایگاه پیش‌نمایش می‌نویسد
+ * (`joinDate` خالی/قدیمی یک بار با همان تاریخ نمایش‌داده‌شده، تصمیم ۷) و [ProfileUiState.saved] را می‌دهد تا میزبان پیام
+ * «مشخصات حساب کاربری و آواتار با موفقیت ذخیره شد ✨» را سراسری نشان دهد و صفحه را ببندد. بی [edit] (آزمون‌های بند ۸) مثل فاز A.
  */
 class ProfileViewModel(
     private val getProfilePage: suspend (today: String) -> ProfilePageView,
     private val today: () -> String,
     private val copyToClipboard: (String) -> Boolean,
+    private val edit: EditProfileUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(ProfileUiState())
     val state: StateFlow<ProfileUiState> = _state.asStateFlow()
 
     private var view: ProfilePageView? = null
     private var form: ProfileForm? = null
+    private var openedToday: String = ""
+    private var savedSeq = 0L
+    private var saving = false
     private var toastSeq = 0L
     private var toastJob: Job? = null
     private var copiedJob: Job? = null
@@ -44,13 +54,15 @@ class ProfileViewModel(
     fun open() {
         toastJob?.cancel()
         copiedJob?.cancel()
-        _state.value = _state.value.copy(pickerOpen = false, copied = false, toast = null)
+        _state.value = _state.value.copy(pickerOpen = false, copied = false, toast = null, saved = null)
         refresh()
     }
 
     fun refresh() {
         viewModelScope.launch {
-            val loaded = getProfilePage(today())
+            val day = today()
+            val loaded = getProfilePage(day)
+            openedToday = day
             view = loaded
             form = loaded.form
             render(_state.value.copy(loaded = true, isLight = loaded.isLight))
@@ -73,12 +85,29 @@ class ProfileViewModel(
     fun setEmail(value: String) = edit { ProfilePageRules.withEmail(it, value) }
 
     /**
-     * «ذخیره و تأیید». true یعنی فرم معتبر است و ذخیره (فاز C) وصل نیست؛ false یعنی خطا نشان داده شد.
+     * «ذخیره و تأیید». true یعنی فرم معتبر است (با [edit] ذخیره و سپس [ProfileUiState.saved]؛ بی آن وصل نیست)؛ false یعنی خطا
+     * نشان داده شد.
      */
     fun save(): Boolean {
         val current = form ?: return false
         val errors = ProfileSaveRules.validate(current)
-        if (errors.isEmpty()) return true
+        if (errors.isEmpty()) {
+            val e = edit ?: return true
+            val initial = view?.form ?: return true
+            if (saving) return true
+            saving = true
+            viewModelScope.launch {
+                try {
+                    if (e.save(initial, current, openedToday) is ProfileSavePlan.Valid) {
+                        toastJob?.cancel()
+                        render(_state.value.copy(toast = null, pickerOpen = false, saved = ProfileSavedUi(++savedSeq, ProfileSaveRules.SAVED_TOAST)))
+                    }
+                } finally {
+                    saving = false
+                }
+            }
+            return true
+        }
         form = ProfileSaveRules.withErrors(current, errors)
         render(_state.value)
         showToast(errors.first().message)
@@ -99,6 +128,11 @@ class ProfileViewModel(
         } else {
             showToast("کد: $code")
         }
+    }
+
+    /** میزبان پیام ذخیره را نشان داد و صفحه را بست. */
+    fun consumeSaved() {
+        render(_state.value.copy(saved = null))
     }
 
     /** پایان زمان پیام (۳ ثانیه، مثل 078) یا کشیدن آن. */

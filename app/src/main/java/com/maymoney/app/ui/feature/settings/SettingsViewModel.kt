@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.maymoney.app.domain.model.NotificationDraft
 import com.maymoney.app.domain.model.SecurityDraft
 import com.maymoney.app.domain.repository.StoredValueRepository
+import com.maymoney.app.domain.usecase.settings.EditPermissionsUseCase
 import com.maymoney.app.domain.usecase.settings.EditSettingsUseCase
 import com.maymoney.app.domain.usecase.settings.GetSettingsPageUseCase
 import com.maymoney.app.domain.usecase.settings.NotificationSettingsRules
@@ -13,6 +14,7 @@ import com.maymoney.app.domain.usecase.settings.SecuritySettingsRules
 import com.maymoney.app.domain.usecase.settings.SettingsPageRules
 import com.maymoney.app.ui.feature.home.HomeSettings
 import com.maymoney.app.ui.feature.transactions.TransactionToastUi
+import com.maymoney.app.ui.state.DeviceRequestUi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,11 +25,14 @@ import kotlinx.coroutines.launch
  * قسط») و «جداسازی ارقام». نمای ردیف‌ها با [GetSettingsPageUseCase] و تم از `hesabno:theme`؛ نوشتن فقط با [edit] در `stored_values`
  * پایگاه پیش‌نمایش (هرگز `kv_store`، هرگز `hesabno:currency`). بی [edit] (آزمون‌های بند ۵) صفحه فقط‌خواندنی است و ردیف‌ها کاری
  * نمی‌کنند. پس از هر نوشتن ردیف‌ها از ذخیره دوباره خوانده می‌شوند (B114: نشان «قفل امنیتی» هرگز از وضعیت ذخیره‌نشده).
+ * فاز C (C-8c): با [permissions]، «ذخیره اعلان‌ها» با یادآوری روشن مجوز اعلان اندروید را می‌خواهد ([SettingsUiState.deviceRequest]؛
+ * نتیجه با [deviceRequestDone] در `hesabno:permissions` مثل `__hesabnoOnNativePermissionResult`).
  */
 class SettingsViewModel(
     private val getSettingsPage: GetSettingsPageUseCase,
     private val storedValues: StoredValueRepository,
     private val edit: EditSettingsUseCase? = null,
+    private val permissions: EditPermissionsUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(SettingsUiState(title = SettingsPageRules.PAGE_TITLE))
     val state: StateFlow<SettingsUiState> = _state.asStateFlow()
@@ -37,6 +42,7 @@ class SettingsViewModel(
     private var notifications: NotificationDraft? = null
     private var notificationsFullPage = false
     private var numberFormat: String? = null
+    private var requestSeq = 0L
 
     init {
         refresh()
@@ -218,12 +224,27 @@ class SettingsViewModel(
         publishNotifications()
     }
 
-    /** «ذخیره اعلان‌ها»: بستن و پیام (زمان‌بندی اعلان اندروید در این برش وصل نیست). */
+    /**
+     * «ذخیره اعلان‌ها»: با یادآوری روشن درخواست مجوز اعلان (`__hesabnoRequestNotificationPermission`، فاز C، C-8c)، سپس بستن و پیام.
+     * زمان‌بندی اعلان اندروید (`HnBridge.saveDailyReminderConfig`) وصل نیست (گام ۷ نقشهٔ راه / فاز D).
+     */
     fun saveNotifications() {
-        if (notifications == null) return
+        val d = notifications ?: return
         notifications = null
-        _state.value = _state.value.copy(notifications = null)
+        val request = if (d.reminderOn) permissions?.notificationRequest() else null
+        _state.value = _state.value.copy(
+            notifications = null,
+            deviceRequest = request?.let { DeviceRequestUi(++requestSeq, it) } ?: _state.value.deviceRequest,
+        )
         toast(NotificationSettingsRules.TOAST_SAVED)
+    }
+
+    /** میزبان پنجرهٔ مجوز اعلان را بست (یا تنظیمات را باز کرد): نتیجه از وضعیت واقعی گوشی نوشته می‌شود (پیام اندرویدی ندارد). */
+    fun deviceRequestDone() {
+        val pending = _state.value.deviceRequest ?: return
+        _state.value = _state.value.copy(deviceRequest = null)
+        val p = permissions ?: return
+        viewModelScope.launch { p.deviceResult(pending.request.keys) }
     }
 
     /** «تأیید» زبانهٔ «چک وام و قسط». */

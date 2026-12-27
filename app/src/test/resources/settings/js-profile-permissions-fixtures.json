@@ -1,0 +1,3508 @@
+{
+ "today": "1405/10/07",
+ "permissions": [
+  {
+   "name": "toggle-off-storage",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "storage"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": false
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۱ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «حافظه و ذخیره‌سازی فایل‌ها» غیرفعال شد."
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":false,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "toggle-off-network-keeps-extras",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true,\"clipboardGranted\":true,\"reminderTitle\":\"x\"}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true,\"clipboardGranted\":true,\"reminderTitle\":\"x\"}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "network"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": false
+       }
+      ],
+      "count": "(۱ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «شبکه و ارتباط اینترنتی» غیرفعال شد."
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":false,\"clipboardGranted\":true,\"reminderTitle\":\"x\"}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "reset",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":true,\"clipboard\":true,\"network\":true,\"clipboardGranted\":true}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "true",
+    "hesabno:lock": "true",
+    "hesabno:pin": "1234"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": true
+       },
+       {
+        "key": "clipboard",
+        "granted": true
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۴ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":true,\"clipboard\":true,\"network\":true,\"clipboardGranted\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "true",
+       "hesabno:lock": "true",
+       "hesabno:pin": "1234"
+      }
+     }
+    },
+    {
+     "step": [
+      "reset"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "مجوزهای دسترسی به حالت پیش‌فرض بازنشانی شدند."
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true,\"clipboardGranted\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false",
+       "hesabno:lock": "true",
+       "hesabno:pin": "1234"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "toggle-on-network",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":false}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": false
+       }
+      ],
+      "count": "(۱ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":false}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "network"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «شبکه و ارتباط اینترنتی» در گوشی تأیید و فعال شد ✓",
+       "دسترسی «شبکه و ارتباط اینترنتی» فعال شد ✓"
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "toggle-on-notifications-os-granted",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": true,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "notifications"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": true
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۳ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «اعلان‌ها و نوتیفیکیشن» در گوشی تأیید و فعال شد ✓",
+       "دسترسی «اعلان‌ها و نوتیفیکیشن» فعال شد ✓"
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":true,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "toggle-on-notifications-dialog-granted",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "notifications"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "درخواست مجوز «اعلان‌ها و نوتیفیکیشن» به گوشی ارسال شد؛ لطفاً آن را تأیید کنید."
+      ],
+      "log": [
+       "requestPermissions:notifications",
+       "dialog:notifications"
+      ],
+      "dialog": "notifications",
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "answer",
+      true
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": true
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۳ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «اعلان‌ها و نوتیفیکیشن» در گوشی تأیید و فعال شد ✓"
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":true,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "toggle-on-notifications-dialog-denied",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "notifications"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "درخواست مجوز «اعلان‌ها و نوتیفیکیشن» به گوشی ارسال شد؛ لطفاً آن را تأیید کنید."
+      ],
+      "log": [
+       "requestPermissions:notifications",
+       "dialog:notifications"
+      ],
+      "dialog": "notifications",
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "answer",
+      false
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "مجوز دسترسی «اعلان‌ها و نوتیفیکیشن» در گوشی تأیید نشد."
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "toggle-on-notifications-settings",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false"
+   },
+   "device": {
+    "sdk": 30,
+    "postNotifications": false,
+    "notificationsEnabled": false,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "notifications"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "درخواست مجوز «اعلان‌ها و نوتیفیکیشن» به گوشی ارسال شد؛ لطفاً آن را تأیید کنید."
+      ],
+      "log": [
+       "openAppNotificationSettings"
+      ],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "toggle-on-sms-dialog-granted",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "sms"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "درخواست مجوز «پیامک‌ها (پیامبانک بانکی)» به گوشی ارسال شد؛ لطفاً آن را تأیید کنید."
+      ],
+      "log": [
+       "requestPermissions:sms",
+       "dialog:sms"
+      ],
+      "dialog": "sms",
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "answer",
+      true
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": true
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۳ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «پیامک‌ها (پیامبانک بانکی)» در گوشی تأیید و فعال شد ✓"
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":true,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true,\"smsGranted\":true}",
+       "hesabno:sms": "true",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "toggle-off-sms",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":true,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true,\"smsGranted\":true}",
+    "hesabno:sms": "true",
+    "hesabno:biometric": "false"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": true,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": true
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۳ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":true,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true,\"smsGranted\":true}",
+       "hesabno:sms": "true",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "sms"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «پیامک‌ها (پیامبانک بانکی)» غیرفعال شد."
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true,\"smsGranted\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "toggle-on-camera-dialog-denied",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "camera"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "درخواست مجوز «دوربین و اسکن رسیدها» به گوشی ارسال شد؛ لطفاً آن را تأیید کنید."
+      ],
+      "log": [
+       "requestPermissions:camera",
+       "dialog:camera"
+      ],
+      "dialog": "camera",
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "answer",
+      false
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "مجوز دسترسی «دوربین و اسکن رسیدها» در گوشی تأیید نشد."
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true,\"cameraGranted\":false}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "toggle-on-camera-os-granted",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": true,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "camera"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": true
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۳ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «دوربین و اسکن رسیدها» در گوشی تأیید و فعال شد ✓",
+       "دسترسی «دوربین و اسکن رسیدها» فعال شد ✓"
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":true,\"biometrics\":false,\"clipboard\":false,\"network\":true,\"cameraGranted\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "toggle-on-storage-legacy",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":false,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false"
+   },
+   "device": {
+    "sdk": 28,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": false
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۱ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":false,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "storage"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": false
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۱ از ۷ فعال)",
+      "toasts": [
+       "درخواست مجوز «حافظه و ذخیره‌سازی فایل‌ها» به گوشی ارسال شد؛ لطفاً آن را تأیید کنید."
+      ],
+      "log": [
+       "requestPermissions:storage",
+       "dialog:storage"
+      ],
+      "dialog": "storage",
+      "storage": {
+       "hesabno:permissions": "{\"storage\":false,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "answer",
+      true
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «حافظه و ذخیره‌سازی فایل‌ها» در گوشی تأیید و فعال شد ✓"
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "toggle-on-biometric-valid-pin",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false",
+    "hesabno:lock": "true",
+    "hesabno:pin": "1234"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false",
+       "hesabno:lock": "true",
+       "hesabno:pin": "1234"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "biometrics"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": true
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۳ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «سنسور اثر انگشت و بیومتریک» در گوشی تأیید و فعال شد ✓",
+       "دسترسی «سنسور اثر انگشت و بیومتریک» فعال شد ✓"
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":true,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "true",
+       "hesabno:lock": "true",
+       "hesabno:pin": "1234"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "biometrics"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «سنسور اثر انگشت و بیومتریک» غیرفعال شد."
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false",
+       "hesabno:lock": "true",
+       "hesabno:pin": "1234"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "save-notifications-result",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "deviceResult",
+      "notifications",
+      true
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": true
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۳ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «اعلان‌ها و نوتیفیکیشن» در گوشی تأیید و فعال شد ✓"
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":true,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "save-notifications-result-denied",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    },
+    {
+     "step": [
+      "deviceResult",
+      "notifications",
+      false
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "مجوز دسترسی «اعلان‌ها و نوتیفیکیشن» در گوشی تأیید نشد."
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "permissionBugs": [
+  {
+   "name": "B124-biometric-without-pin",
+   "seed": {},
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {}
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "biometrics"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": true
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۳ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «سنسور اثر انگشت و بیومتریک» در گوشی تأیید و فعال شد ✓",
+       "دسترسی «سنسور اثر انگشت و بیومتریک» فعال شد ✓"
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":true,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "true"
+      }
+     }
+    }
+   ],
+   "note": "WebView: کلید «سنسور اثر انگشت» بی قفل و بی PIN معتبر hesabno:biometric را true می‌کند (قاعدهٔ مالک: بیومتریک بی PIN معتبر ممنوع)."
+  },
+  {
+   "name": "B125-first-write-turns-off-os-grants",
+   "seed": {},
+   "device": {
+    "sdk": 34,
+    "postNotifications": true,
+    "notificationsEnabled": true,
+    "sms": true,
+    "camera": true,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": true
+       },
+       {
+        "key": "notifications",
+        "granted": true
+       },
+       {
+        "key": "camera",
+        "granted": true
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۵ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {}
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "camera"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «دوربین و اسکن رسیدها» غیرفعال شد."
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ],
+   "note": "WebView: نخستین نوشتن {...vu,...saved,...patch} است؛ خاموش کردن دوربین پیامک و اعلانِ مجاز در گوشی را هم «غیرفعال» می‌کند."
+  },
+  {
+   "name": "B125-stale-biometric-resync",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":true,\"clipboard\":false,\"network\":true}",
+    "hesabno:biometric": "false",
+    "hesabno:lock": "false",
+    "hesabno:pin": "12"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":true,\"clipboard\":false,\"network\":true}",
+       "hesabno:biometric": "false",
+       "hesabno:lock": "false",
+       "hesabno:pin": "12"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "network"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": true
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": false
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «شبکه و ارتباط اینترنتی» غیرفعال شد."
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":true,\"clipboard\":false,\"network\":false}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "true",
+       "hesabno:lock": "false",
+       "hesabno:pin": "12"
+      }
+     }
+    }
+   ],
+   "note": "WebView: هر نوشتن hesabno:biometric را از permissions.biometrics دوباره می‌سازد؛ خاموش کردن «شبکه» اثر انگشتِ خاموش‌شده (قفل بی PIN معتبر) را دوباره روشن می‌کند."
+  },
+  {
+   "name": "B126-grant-all-concurrent-requests",
+   "seed": {},
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {}
+     }
+    },
+    {
+     "step": [
+      "grantAll"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": true
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۳ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «سنسور اثر انگشت و بیومتریک» در گوشی تأیید و فعال شد ✓",
+       "درخواست مجوزهای مورد نیاز به گوشی ارسال شد.",
+       "مجوز دسترسی «کلیپ‌بورد و حافظه موقت متن» در گوشی تأیید نشد.",
+       "مجوز دسترسی «پیامک‌ها (پیامبانک بانکی)» در گوشی تأیید نشد.",
+       "مجوز دسترسی «دوربین و اسکن رسیدها» در گوشی تأیید نشد."
+      ],
+      "log": [
+       "requestPermissions:notifications",
+       "requestPermissions:sms",
+       "requestPermissions:camera",
+       "clipboardReadText:rejected",
+       "dialog:notifications",
+       "requestIgnored:sms",
+       "requestIgnored:camera"
+      ],
+      "dialog": "notifications",
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":true,\"clipboard\":false,\"network\":true,\"clipboardGranted\":false,\"smsGranted\":false,\"cameraGranted\":false}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "true"
+      }
+     }
+    },
+    {
+     "step": [
+      "answer",
+      true
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": true
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": true
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۴ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «اعلان‌ها و نوتیفیکیشن» در گوشی تأیید و فعال شد ✓"
+      ],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":true,\"camera\":false,\"biometrics\":true,\"clipboard\":false,\"network\":true,\"clipboardGranted\":false,\"smsGranted\":false,\"cameraGranted\":false}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "true"
+      }
+     }
+    }
+   ],
+   "note": "WebView: «اعطای همه» سه requestPermissions جدا می‌فرستد؛ اندروید فقط اولی را نشان می‌دهد و بقیه بی‌درنگ با نتیجهٔ خالی «رد» ثبت می‌شوند."
+  },
+  {
+   "name": "B127-clipboard-never-granted",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": false,
+    "notificationsEnabled": true,
+    "sms": false,
+    "camera": false,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true}"
+      }
+     }
+    },
+    {
+     "step": [
+      "toggle",
+      "clipboard"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۲ از ۷ فعال)",
+      "toasts": [
+       "درخواست مجوز «کلیپ‌بورد و حافظه موقت متن» به گوشی ارسال شد؛ لطفاً آن را تأیید کنید.",
+       "مجوز دسترسی «کلیپ‌بورد و حافظه موقت متن» در گوشی تأیید نشد."
+      ],
+      "log": [
+       "clipboardReadText:rejected"
+      ],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":true,\"clipboardGranted\":false}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false"
+      }
+     }
+    }
+   ],
+   "note": "WebView (APK): navigator.clipboard.readText بی onPermissionRequest در MainActivity رد می‌شود؛ کلیپ‌بورد هرگز فعال نمی‌شود."
+  },
+  {
+   "name": "B127-grant-all-granted-os",
+   "seed": {
+    "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":false}",
+    "hesabno:sms": "false",
+    "hesabno:biometric": "false",
+    "hesabno:lock": "true",
+    "hesabno:pin": "1234"
+   },
+   "device": {
+    "sdk": 34,
+    "postNotifications": true,
+    "notificationsEnabled": true,
+    "sms": true,
+    "camera": true,
+    "storage": false
+   },
+   "steps": [
+    {
+     "step": [
+      "open"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": false
+       },
+       {
+        "key": "notifications",
+        "granted": false
+       },
+       {
+        "key": "camera",
+        "granted": false
+       },
+       {
+        "key": "biometrics",
+        "granted": false
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": false
+       }
+      ],
+      "count": "(۱ از ۷ فعال)",
+      "toasts": [],
+      "log": [],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":false,\"notifications\":false,\"camera\":false,\"biometrics\":false,\"clipboard\":false,\"network\":false}",
+       "hesabno:sms": "false",
+       "hesabno:biometric": "false",
+       "hesabno:lock": "true",
+       "hesabno:pin": "1234"
+      }
+     }
+    },
+    {
+     "step": [
+      "grantAll"
+     ],
+     "after": {
+      "cards": [
+       {
+        "key": "storage",
+        "granted": true
+       },
+       {
+        "key": "sms",
+        "granted": true
+       },
+       {
+        "key": "notifications",
+        "granted": true
+       },
+       {
+        "key": "camera",
+        "granted": true
+       },
+       {
+        "key": "biometrics",
+        "granted": true
+       },
+       {
+        "key": "clipboard",
+        "granted": false
+       },
+       {
+        "key": "network",
+        "granted": true
+       }
+      ],
+      "count": "(۶ از ۷ فعال)",
+      "toasts": [
+       "دسترسی «اعلان‌ها و نوتیفیکیشن» در گوشی تأیید و فعال شد ✓",
+       "دسترسی «پیامک‌ها (پیامبانک بانکی)» در گوشی تأیید و فعال شد ✓",
+       "دسترسی «دوربین و اسکن رسیدها» در گوشی تأیید و فعال شد ✓",
+       "دسترسی «سنسور اثر انگشت و بیومتریک» در گوشی تأیید و فعال شد ✓",
+       "دسترسی «شبکه و ارتباط اینترنتی» در گوشی تأیید و فعال شد ✓",
+       "درخواست مجوزهای مورد نیاز به گوشی ارسال شد.",
+       "مجوز دسترسی «کلیپ‌بورد و حافظه موقت متن» در گوشی تأیید نشد."
+      ],
+      "log": [
+       "syncDeviceBankSms",
+       "clipboardReadText:rejected"
+      ],
+      "dialog": null,
+      "storage": {
+       "hesabno:permissions": "{\"storage\":true,\"sms\":true,\"notifications\":true,\"camera\":true,\"biometrics\":true,\"clipboard\":false,\"network\":true,\"smsGranted\":true,\"cameraGranted\":true,\"clipboardGranted\":false}",
+       "hesabno:sms": "true",
+       "hesabno:biometric": "true",
+       "hesabno:lock": "true",
+       "hesabno:pin": "1234"
+      }
+     }
+    }
+   ],
+   "note": "WebView: «اعطای همه» با مجوزهای داده‌شدهٔ گوشی همه را فعال می‌کند جز کلیپ‌بورد (readText رد می‌شود)."
+  }
+ ],
+ "profile": [
+  {
+   "name": "first-save-no-profile",
+   "stored": null,
+   "loadWrite": null,
+   "membershipOnOpen": "1405/10/07",
+   "steps": [
+    {
+     "step": [
+      "firstName",
+      "سارا"
+     ],
+     "after": {
+      "stored": null,
+      "wrote": false,
+      "toasts": [],
+      "back": 0
+     }
+    },
+    {
+     "step": [
+      "lastName",
+      "رضایی"
+     ],
+     "after": {
+      "stored": null,
+      "wrote": false,
+      "toasts": [],
+      "back": 0
+     }
+    },
+    {
+     "step": [
+      "save"
+     ],
+     "after": {
+      "stored": {
+       "fullName": "سارا رضایی",
+       "firstName": "سارا",
+       "lastName": "رضایی",
+       "mobile": "",
+       "email": "",
+       "accountType": "personal",
+       "businessName": "",
+       "nationalId": "",
+       "businessPhone": "",
+       "jobTitle": "",
+       "avatarColor": "emerald",
+       "avatarEmoji": "👤",
+       "joinDate": "1405/10/07",
+       "userCode": "HN-84920",
+       "plan": "free",
+       "subscriptionTitle": "",
+       "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+       "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+       "subscriptionDaysLeft": 215,
+       "subscriptionOrderCode": "",
+       "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+       "syncStatus": "local",
+       "lastBackupDate": "امروز",
+       "__invalidFirstName": false
+      },
+      "wrote": true,
+      "toasts": [
+       "مشخصات حساب کاربری و آواتار با موفقیت ذخیره شد ✨"
+      ],
+      "back": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "edit-mobile-email-avatar",
+   "stored": {
+    "fullName": "علی حسینی",
+    "firstName": "علی",
+    "lastName": "حسینی",
+    "mobile": "09120001122",
+    "email": "ali.test@example.com",
+    "accountType": "personal",
+    "avatarColor": "violet",
+    "avatarEmoji": "💼",
+    "joinDate": "1404/03/15",
+    "userCode": "HN-55001"
+   },
+   "loadWrite": null,
+   "membershipOnOpen": "1404/03/15",
+   "steps": [
+    {
+     "step": [
+      "mobile",
+      "09351112233"
+     ],
+     "after": {
+      "stored": {
+       "fullName": "علی حسینی",
+       "firstName": "علی",
+       "lastName": "حسینی",
+       "mobile": "09120001122",
+       "email": "ali.test@example.com",
+       "accountType": "personal",
+       "avatarColor": "violet",
+       "avatarEmoji": "💼",
+       "joinDate": "1404/03/15",
+       "userCode": "HN-55001"
+      },
+      "wrote": false,
+      "toasts": [],
+      "back": 0
+     }
+    },
+    {
+     "step": [
+      "email",
+      "sara@example.org"
+     ],
+     "after": {
+      "stored": {
+       "fullName": "علی حسینی",
+       "firstName": "علی",
+       "lastName": "حسینی",
+       "mobile": "09120001122",
+       "email": "ali.test@example.com",
+       "accountType": "personal",
+       "avatarColor": "violet",
+       "avatarEmoji": "💼",
+       "joinDate": "1404/03/15",
+       "userCode": "HN-55001"
+      },
+      "wrote": false,
+      "toasts": [],
+      "back": 0
+     }
+    },
+    {
+     "step": [
+      "picker"
+     ],
+     "after": {
+      "stored": {
+       "fullName": "علی حسینی",
+       "firstName": "علی",
+       "lastName": "حسینی",
+       "mobile": "09120001122",
+       "email": "ali.test@example.com",
+       "accountType": "personal",
+       "avatarColor": "violet",
+       "avatarEmoji": "💼",
+       "joinDate": "1404/03/15",
+       "userCode": "HN-55001"
+      },
+      "wrote": false,
+      "toasts": [],
+      "back": 0
+     }
+    },
+    {
+     "step": [
+      "emoji",
+      "🦉"
+     ],
+     "after": {
+      "stored": {
+       "fullName": "علی حسینی",
+       "firstName": "علی",
+       "lastName": "حسینی",
+       "mobile": "09120001122",
+       "email": "ali.test@example.com",
+       "accountType": "personal",
+       "avatarColor": "violet",
+       "avatarEmoji": "💼",
+       "joinDate": "1404/03/15",
+       "userCode": "HN-55001"
+      },
+      "wrote": false,
+      "toasts": [],
+      "back": 0
+     }
+    },
+    {
+     "step": [
+      "color",
+      "teal"
+     ],
+     "after": {
+      "stored": {
+       "fullName": "علی حسینی",
+       "firstName": "علی",
+       "lastName": "حسینی",
+       "mobile": "09120001122",
+       "email": "ali.test@example.com",
+       "accountType": "personal",
+       "avatarColor": "violet",
+       "avatarEmoji": "💼",
+       "joinDate": "1404/03/15",
+       "userCode": "HN-55001"
+      },
+      "wrote": false,
+      "toasts": [],
+      "back": 0
+     }
+    },
+    {
+     "step": [
+      "save"
+     ],
+     "after": {
+      "stored": {
+       "fullName": "علی حسینی",
+       "firstName": "علی",
+       "lastName": "حسینی",
+       "mobile": "09351112233",
+       "email": "sara@example.org",
+       "accountType": "personal",
+       "businessName": "",
+       "nationalId": "",
+       "businessPhone": "",
+       "jobTitle": "",
+       "avatarColor": "teal",
+       "avatarEmoji": "🦉",
+       "joinDate": "1404/03/15",
+       "userCode": "HN-55001",
+       "plan": "free",
+       "subscriptionTitle": "",
+       "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+       "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+       "subscriptionDaysLeft": 215,
+       "subscriptionOrderCode": "",
+       "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+       "syncStatus": "local",
+       "lastBackupDate": "امروز",
+       "__invalidFirstName": false
+      },
+      "wrote": true,
+      "toasts": [
+       "مشخصات حساب کاربری و آواتار با موفقیت ذخیره شد ✨"
+      ],
+      "back": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "legacy-join-date",
+   "stored": {
+    "fullName": "علی حسینی",
+    "firstName": "علی",
+    "lastName": "حسینی",
+    "mobile": "09120001122",
+    "email": "ali.test@example.com",
+    "accountType": "personal",
+    "avatarColor": "violet",
+    "avatarEmoji": "💼",
+    "joinDate": "1402/01/15",
+    "userCode": "HN-55001"
+   },
+   "loadWrite": {
+    "fullName": "علی حسینی",
+    "firstName": "علی",
+    "lastName": "حسینی",
+    "mobile": "09120001122",
+    "email": "ali.test@example.com",
+    "accountType": "personal",
+    "businessName": "",
+    "nationalId": "",
+    "businessPhone": "",
+    "jobTitle": "",
+    "avatarColor": "violet",
+    "avatarEmoji": "💼",
+    "joinDate": "1405/10/07",
+    "userCode": "HN-55001",
+    "plan": "free",
+    "subscriptionTitle": "",
+    "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+    "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+    "subscriptionDaysLeft": 215,
+    "subscriptionOrderCode": "",
+    "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+    "syncStatus": "local",
+    "lastBackupDate": "امروز"
+   },
+   "membershipOnOpen": "1405/10/07",
+   "steps": [
+    {
+     "step": [
+      "lastName",
+      "حسینی‌پور"
+     ],
+     "after": {
+      "stored": {
+       "fullName": "علی حسینی",
+       "firstName": "علی",
+       "lastName": "حسینی",
+       "mobile": "09120001122",
+       "email": "ali.test@example.com",
+       "accountType": "personal",
+       "businessName": "",
+       "nationalId": "",
+       "businessPhone": "",
+       "jobTitle": "",
+       "avatarColor": "violet",
+       "avatarEmoji": "💼",
+       "joinDate": "1405/10/07",
+       "userCode": "HN-55001",
+       "plan": "free",
+       "subscriptionTitle": "",
+       "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+       "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+       "subscriptionDaysLeft": 215,
+       "subscriptionOrderCode": "",
+       "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+       "syncStatus": "local",
+       "lastBackupDate": "امروز"
+      },
+      "wrote": false,
+      "toasts": [],
+      "back": 0
+     }
+    },
+    {
+     "step": [
+      "save"
+     ],
+     "after": {
+      "stored": {
+       "fullName": "علی حسینی‌پور",
+       "firstName": "علی",
+       "lastName": "حسینی‌پور",
+       "mobile": "09120001122",
+       "email": "ali.test@example.com",
+       "accountType": "personal",
+       "businessName": "",
+       "nationalId": "",
+       "businessPhone": "",
+       "jobTitle": "",
+       "avatarColor": "violet",
+       "avatarEmoji": "💼",
+       "joinDate": "1405/10/07",
+       "userCode": "HN-55001",
+       "plan": "free",
+       "subscriptionTitle": "",
+       "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+       "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+       "subscriptionDaysLeft": 215,
+       "subscriptionOrderCode": "",
+       "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+       "syncStatus": "local",
+       "lastBackupDate": "امروز",
+       "__invalidFirstName": false
+      },
+      "wrote": true,
+      "toasts": [
+       "مشخصات حساب کاربری و آواتار با موفقیت ذخیره شد ✨"
+      ],
+      "back": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "missing-join-date",
+   "stored": {
+    "fullName": "علی حسینی",
+    "firstName": "علی",
+    "lastName": "حسینی",
+    "mobile": "09120001122",
+    "email": "ali.test@example.com",
+    "accountType": "personal",
+    "avatarColor": "violet",
+    "avatarEmoji": "💼",
+    "joinDate": "",
+    "userCode": "HN-55001"
+   },
+   "loadWrite": {
+    "fullName": "علی حسینی",
+    "firstName": "علی",
+    "lastName": "حسینی",
+    "mobile": "09120001122",
+    "email": "ali.test@example.com",
+    "accountType": "personal",
+    "businessName": "",
+    "nationalId": "",
+    "businessPhone": "",
+    "jobTitle": "",
+    "avatarColor": "violet",
+    "avatarEmoji": "💼",
+    "joinDate": "1405/10/07",
+    "userCode": "HN-55001",
+    "plan": "free",
+    "subscriptionTitle": "",
+    "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+    "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+    "subscriptionDaysLeft": 215,
+    "subscriptionOrderCode": "",
+    "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+    "syncStatus": "local",
+    "lastBackupDate": "امروز"
+   },
+   "membershipOnOpen": "1405/10/07",
+   "steps": [
+    {
+     "step": [
+      "save"
+     ],
+     "after": {
+      "stored": {
+       "fullName": "علی حسینی",
+       "firstName": "علی",
+       "lastName": "حسینی",
+       "mobile": "09120001122",
+       "email": "ali.test@example.com",
+       "accountType": "personal",
+       "businessName": "",
+       "nationalId": "",
+       "businessPhone": "",
+       "jobTitle": "",
+       "avatarColor": "violet",
+       "avatarEmoji": "💼",
+       "joinDate": "1405/10/07",
+       "userCode": "HN-55001",
+       "plan": "free",
+       "subscriptionTitle": "",
+       "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+       "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+       "subscriptionDaysLeft": 215,
+       "subscriptionOrderCode": "",
+       "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+       "syncStatus": "local",
+       "lastBackupDate": "امروز",
+       "__invalidFirstName": false
+      },
+      "wrote": true,
+      "toasts": [
+       "مشخصات حساب کاربری و آواتار با موفقیت ذخیره شد ✨"
+      ],
+      "back": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "invalid-first-name",
+   "stored": {
+    "fullName": "علی حسینی",
+    "firstName": "علی",
+    "lastName": "حسینی",
+    "mobile": "09120001122",
+    "email": "ali.test@example.com",
+    "accountType": "personal",
+    "avatarColor": "violet",
+    "avatarEmoji": "💼",
+    "joinDate": "1404/03/15",
+    "userCode": "HN-55001"
+   },
+   "loadWrite": null,
+   "membershipOnOpen": "1404/03/15",
+   "steps": [
+    {
+     "step": [
+      "firstName",
+      "   "
+     ],
+     "after": {
+      "stored": {
+       "fullName": "علی حسینی",
+       "firstName": "علی",
+       "lastName": "حسینی",
+       "mobile": "09120001122",
+       "email": "ali.test@example.com",
+       "accountType": "personal",
+       "avatarColor": "violet",
+       "avatarEmoji": "💼",
+       "joinDate": "1404/03/15",
+       "userCode": "HN-55001"
+      },
+      "wrote": false,
+      "toasts": [],
+      "back": 0
+     }
+    },
+    {
+     "step": [
+      "save"
+     ],
+     "after": {
+      "stored": {
+       "fullName": "علی حسینی",
+       "firstName": "علی",
+       "lastName": "حسینی",
+       "mobile": "09120001122",
+       "email": "ali.test@example.com",
+       "accountType": "personal",
+       "avatarColor": "violet",
+       "avatarEmoji": "💼",
+       "joinDate": "1404/03/15",
+       "userCode": "HN-55001"
+      },
+      "wrote": false,
+      "toasts": [
+       "⚠️ لطفاً نام خود را وارد کنید"
+      ],
+      "back": 0
+     }
+    },
+    {
+     "step": [
+      "firstName",
+      "رضا"
+     ],
+     "after": {
+      "stored": {
+       "fullName": "علی حسینی",
+       "firstName": "علی",
+       "lastName": "حسینی",
+       "mobile": "09120001122",
+       "email": "ali.test@example.com",
+       "accountType": "personal",
+       "avatarColor": "violet",
+       "avatarEmoji": "💼",
+       "joinDate": "1404/03/15",
+       "userCode": "HN-55001"
+      },
+      "wrote": false,
+      "toasts": [],
+      "back": 0
+     }
+    },
+    {
+     "step": [
+      "save"
+     ],
+     "after": {
+      "stored": {
+       "fullName": "رضا حسینی",
+       "firstName": "رضا",
+       "lastName": "حسینی",
+       "mobile": "09120001122",
+       "email": "ali.test@example.com",
+       "accountType": "personal",
+       "businessName": "",
+       "nationalId": "",
+       "businessPhone": "",
+       "jobTitle": "",
+       "avatarColor": "violet",
+       "avatarEmoji": "💼",
+       "joinDate": "1404/03/15",
+       "userCode": "HN-55001",
+       "plan": "free",
+       "subscriptionTitle": "",
+       "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+       "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+       "subscriptionDaysLeft": 215,
+       "subscriptionOrderCode": "",
+       "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+       "syncStatus": "local",
+       "lastBackupDate": "امروز",
+       "__invalidFirstName": false
+      },
+      "wrote": true,
+      "toasts": [
+       "مشخصات حساب کاربری و آواتار با موفقیت ذخیره شد ✨"
+      ],
+      "back": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "unchanged-save",
+   "stored": {
+    "fullName": "علی حسینی",
+    "firstName": "علی",
+    "lastName": "حسینی",
+    "mobile": "09120001122",
+    "email": "ali.test@example.com",
+    "accountType": "personal",
+    "avatarColor": "violet",
+    "avatarEmoji": "💼",
+    "joinDate": "1404/03/15",
+    "userCode": "HN-55001"
+   },
+   "loadWrite": null,
+   "membershipOnOpen": "1404/03/15",
+   "steps": [
+    {
+     "step": [
+      "save"
+     ],
+     "after": {
+      "stored": {
+       "fullName": "علی حسینی",
+       "firstName": "علی",
+       "lastName": "حسینی",
+       "mobile": "09120001122",
+       "email": "ali.test@example.com",
+       "accountType": "personal",
+       "businessName": "",
+       "nationalId": "",
+       "businessPhone": "",
+       "jobTitle": "",
+       "avatarColor": "violet",
+       "avatarEmoji": "💼",
+       "joinDate": "1404/03/15",
+       "userCode": "HN-55001",
+       "plan": "free",
+       "subscriptionTitle": "",
+       "subscriptionStartDate": "۱۴۰۳/۰۱/۱۵",
+       "subscriptionExpireDate": "۱۴۰۴/۰۱/۱۵",
+       "subscriptionDaysLeft": 215,
+       "subscriptionOrderCode": "",
+       "bio": "مدیریت هوشمند امور مالی، جریان نقدی و اسناد شخصی",
+       "syncStatus": "local",
+       "lastBackupDate": "امروز",
+       "__invalidFirstName": false
+      },
+      "wrote": true,
+      "toasts": [
+       "مشخصات حساب کاربری و آواتار با موفقیت ذخیره شد ✨"
+      ],
+      "back": 1
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -28,4 +28,6 @@ data class ProfileUiState(
     val toast: ProfileToastUi? = null,
     val colors: List<ProfileAvatarColor> = emptyList(),
     val emojiGroups: List<ProfileEmojiGroup> = emptyList(),
+    /** فاز C (C-8c): ذخیرهٔ معتبر انجام شد؛ میزبان پیام سراسری می‌دهد و صفحه را می‌بندد. */
+    val saved: ProfileSavedUi? = null,
 )

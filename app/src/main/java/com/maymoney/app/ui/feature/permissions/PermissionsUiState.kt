@@ -2,9 +2,11 @@ package com.maymoney.app.ui.feature.permissions
 
 import com.maymoney.app.domain.model.PermissionKey
 import com.maymoney.app.domain.model.PermissionsPageView
+import com.maymoney.app.ui.feature.transactions.TransactionToastUi
+import com.maymoney.app.ui.state.DeviceRequestUi
 
 /**
- * وضعیت صفحهٔ فقط-خواندنی «مدیریت دسترسی‌ها» (بند ۵). [expanded] کارتی است که جعبهٔ «توضیحات و دلیل نیاز به این دسترسی»
+ * وضعیت صفحهٔ «مدیریت دسترسی‌ها» (بند ۵؛ کنش‌های نوشتنی از فاز C، C-8c). [expanded] کارتی است که جعبهٔ «توضیحات و دلیل نیاز به این دسترسی»
  * آن باز است (مثل `l` در `oq` فقط یکی، فقط در حافظه).
  */
 data class PermissionsUiState(
@@ -21,4 +23,8 @@ data class PermissionsUiState(
     val resetLabel: String = "",
     val grantAllLabel: String = "",
     val confirmLabel: String = "",
+    /** فاز C (C-8c): پیام کوتاه سراسری `.hn-toast` (`onToast` → `xe`)؛ میزبان آن را مصرف می‌کند. */
+    val toast: TransactionToastUi? = null,
+    /** فاز C (C-8c): پنجرهٔ مجوز اندرویدی که میزبان باید باز کند. */
+    val deviceRequest: DeviceRequestUi? = null,
 )

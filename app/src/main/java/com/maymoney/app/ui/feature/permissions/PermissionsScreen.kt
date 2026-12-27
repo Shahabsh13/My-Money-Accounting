@@ -71,12 +71,12 @@ import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
- * صفحهٔ فقط-خواندنی «مدیریت دسترسی‌ها» (بند ۵، `oq` در 067 که روی ۳۹۳px تمام‌صفحه رسم می‌شود) در تم تیره و روشن: سربرگ با دکمهٔ
+ * صفحهٔ «مدیریت دسترسی‌ها» (بند ۵، `oq` در 067 که روی ۳۹۳px تمام‌صفحه رسم می‌شود) در تم تیره و روشن: سربرگ با دکمهٔ
  * برگشت (`ArrowRight`)، جعبهٔ سپر گرادیانی و عنوان؛ کارت «وضعیت کلی مجوزها» با «(N از ۷ فعال)»، درصد، نوار رنگی و جعبهٔ «امنیت و
  * حریم خصوصی»؛ فهرست اسکرول‌شوندهٔ هفت کارت (آیکون، عنوان، «✓ مجاز»/«غیرفعال»، «ضروری سیستم»، زیرنویس دوخطی، کلید و
  * «توضیحات و دلیل نیاز به این دسترسی» آکاردئونی)؛ پایین ثابت با «بازنشانی پیش‌فرض»، «اعطای همه» و «تأیید و ذخیره».
- * کلیدها، «بازنشانی» و «اعطای همه» فقط [onUnwired] را صدا می‌زنند (هیچ نوشتن و هیچ درخواست مجوزی)؛ «تأیید و ذخیره» مثل WebView
- * فقط می‌بندد ([onBack]).
+ * فاز C (C-8c): کلید هر کارت [onToggle] و «بازنشانی»/«اعطای همه» [onAction] را صدا می‌زنند (نوشتن و درخواست مجوز در ViewModel)؛
+ * «تأیید و ذخیره» مثل WebView فقط می‌بندد ([onBack]).
  */
 @Composable
 fun PermissionsScreen(
@@ -84,7 +84,8 @@ fun PermissionsScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     onToggleDetails: (PermissionKey) -> Unit = {},
-    onUnwired: (PermissionsUnwiredAction) -> Unit = {},
+    onToggle: (PermissionKey) -> Unit = {},
+    onAction: (PermissionsAction) -> Unit = {},
 ) {
     val density = LocalDensity.current
     val p = PermissionsPalette.forTheme(state.themeRaw)
@@ -115,7 +116,7 @@ fun PermissionsScreen(
                         WebFracColumn(Modifier.fillMaxWidth().padding(start = 1.875.dp)) {
                             view.cards.forEachIndexed { index, card ->
                                 if (index > 0) CssGap(9.375f)
-                                Card(card, state, p, onToggleDetails, onUnwired)
+                                Card(card, state, p, onToggleDetails, onToggle)
                             }
                         }
                     }
@@ -123,7 +124,7 @@ fun PermissionsScreen(
                 } else {
                     Spacer(Modifier.weight(1f))
                 }
-                Footer(state, p, onBack, onUnwired)
+                Footer(state, p, onBack, onAction)
             }
         }
     }
@@ -267,7 +268,7 @@ private fun Card(
     state: PermissionsUiState,
     p: PermissionsPalette,
     onToggleDetails: (PermissionKey) -> Unit,
-    onUnwired: (PermissionsUnwiredAction) -> Unit,
+    onToggle: (PermissionKey) -> Unit,
 ) {
     val on = card.granted
     // حاشیه ۱ + `p-3` ۱۱٫۲۵ = ۱۲٫۲۵ بالا و پایین؛ هر بخش با ارتفاع CSS خود (نشان‌ها ردیف‌های ۱۵٫۵ با `gap-1.5`، زیرنویس سطرهای
@@ -307,7 +308,7 @@ private fun Card(
                 Paragraph(AnnotatedString(WebText.blinkLineBreaks(card.subtitle)), 10.5f, p.Subtitle, p.BodyWeight, 13.125f, maxLines = 2, modifier = Modifier.cssLines(13.125f))
             }
             Spacer(Modifier.width(9.375.dp))
-            Switch(on, p, Modifier.padding(top = 1.875.dp)) { onUnwired(PermissionsUnwiredAction.TOGGLE) }
+            Switch(on, p, Modifier.padding(top = 1.875.dp)) { onToggle(card.key) }
         }
         CssGap(7.5f)
         Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line).cssHeight(1f))
@@ -355,7 +356,7 @@ private fun Badge(text: String, color: Color, bg: Color, border: Color) {
 
 /**
  * کلید `role=switch` (`h-6 w-11`): روشن فیروزه‌ای با دایرهٔ سفید ۱۵ در چپ (`-translate-x-6`)، خاموش با دایره در راست
- * (`-translate-x-1`). فقط نمایش وضعیت؛ لمس [onClick] = رویداد وصل‌نشده (بی‌نوشتن، بی‌درخواست مجوز).
+ * (`-translate-x-1`). لمس [onClick] = `m(g.key)` (فاز C، C-8c).
  */
 @Composable
 private fun Switch(on: Boolean, p: PermissionsPalette, modifier: Modifier, onClick: () -> Unit) {
@@ -375,13 +376,13 @@ private fun Switch(on: Boolean, p: PermissionsPalette, modifier: Modifier, onCli
 
 /** پایین ثابت (`pt-2 border-t`): «بازنشانی پیش‌فرض» راست؛ «اعطای همه» و «تأیید و ذخیره» چپ با فاصلهٔ ۷٫۵. */
 @Composable
-private fun Footer(state: PermissionsUiState, p: PermissionsPalette, onBack: () -> Unit, onUnwired: (PermissionsUnwiredAction) -> Unit) {
+private fun Footer(state: PermissionsUiState, p: PermissionsPalette, onBack: () -> Unit, onAction: (PermissionsAction) -> Unit) {
     Column(Modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line))
         Spacer(Modifier.height(7.5.dp))
         Row(Modifier.fillMaxWidth().height(32.dp), verticalAlignment = Alignment.CenterVertically) {
             Row(
-                Modifier.height(30.dp).box(p.ResetBg, null, RoundedCornerShape(11.25.dp)).tap { onUnwired(PermissionsUnwiredAction.RESET) }
+                Modifier.height(30.dp).box(p.ResetBg, null, RoundedCornerShape(11.25.dp)).tap { onAction(PermissionsAction.RESET) }
                     .padding(horizontal = 11.25.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -392,7 +393,7 @@ private fun Footer(state: PermissionsUiState, p: PermissionsPalette, onBack: () 
             Spacer(Modifier.weight(1f))
             Row(
                 Modifier.height(32.dp).box(PermissionsPalette.GrantBg, PermissionsPalette.GrantBorder, RoundedCornerShape(11.25.dp))
-                    .tap { onUnwired(PermissionsUnwiredAction.GRANT_ALL) }.padding(horizontal = 12.25.dp),
+                    .tap { onAction(PermissionsAction.GRANT_ALL) }.padding(horizontal = 12.25.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 LucideIcon(Lucide.Sparkles, 14.dp, PermissionsPalette.GrantIcon)

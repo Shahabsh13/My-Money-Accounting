@@ -70,9 +70,7 @@ import com.maymoney.app.ui.feature.exported.ExportedFilesViewModel
 import com.maymoney.app.ui.feature.fiscal.FiscalOverlay
 import com.maymoney.app.ui.feature.fiscal.FiscalYearsScreen
 import com.maymoney.app.ui.feature.fiscal.FiscalYearsViewModel
-import com.maymoney.app.ui.feature.permissions.PermissionsScreen
 import com.maymoney.app.ui.feature.profile.ProfileClipboard
-import com.maymoney.app.ui.feature.profile.ProfileScreen
 import com.maymoney.app.ui.feature.profile.ProfileViewModel
 import com.maymoney.app.ui.feature.permissions.PermissionsViewModel
 import com.maymoney.app.ui.feature.settings.NotificationsDialogActions
@@ -140,6 +138,14 @@ import com.maymoney.app.ui.theme.MayMoneyTheme
  * The production launcher remains MainActivity (WebView) until feature parity is proven.
  */
 class NativeMigrationPreviewActivity : ComponentActivity() {
+    /** فاز C (C-8c): بازگشت به برنامه (مثلاً از پنجره/تنظیمات مجوز) وضعیت «مدیریت دسترسی‌ها» را دوباره می‌خواند (`onResume` ⇒ `__hesabnoRefreshPermissionsState`). */
+    private var onResumeRefresh: (() -> Unit)? = null
+
+    override fun onResume() {
+        super.onResume()
+        onResumeRefresh?.invoke()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // مرحلهٔ ۵الف/۵ب: فقط این پیش‌نمایش debug ظرف وابستگی را می‌سازد (یک نمونه)؛ MainActivity (WebView) دست‌نخورده است.
@@ -335,12 +341,16 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     getSettingsPage = container.getSettingsPage,
                     storedValues = container.storedValueRepository,
                     edit = container.editSettings,
+                    // فاز C (C-8c): مجوز اعلان «ذخیره اعلان‌ها».
+                    permissions = container.editPermissions,
                 )
             }
             initializer {
                 PermissionsViewModel(
                     getPermissionsPage = container.getPermissionsPage,
                     storedValues = container.storedValueRepository,
+                    // فاز C (C-8c): کلیدها، «بازنشانی پیش‌فرض» و «اعطای همه» فقط در stored_values.
+                    edit = container.editPermissions,
                 )
             }
             // بند ۶-۲: «سال مالی و دوره‌ها» (فقط-خواندنی؛ جزئیات/تراز/آرشیو و جست‌وجو فقط در حافظه؛ هیچ نوشتن).
@@ -368,12 +378,13 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     today = PersianToday::current,
                 )
             }
-            // بند ۸-۲: «ویرایش پروفایل» (فاز A: ویرایش فقط در حافظه، ذخیرهٔ معتبر وصل نیست؛ هیچ نوشتن؛ کپی کد در کلیپ‌بورد).
+            // بند ۸-۲: «ویرایش پروفایل» (ویرایش در حافظه؛ کپی کد در کلیپ‌بورد). فاز C (C-8c): «ذخیره و تأیید» فقط در user_profile.
             initializer {
                 ProfileViewModel(
                     getProfilePage = { today -> container.getProfilePage(today) },
                     today = { PersianToday.current().toStorageString() },
                     copyToClipboard = { text -> ProfileClipboard.copy(applicationContext, text) },
+                    edit = container.editProfile,
                 )
             }
             // مرحلهٔ ۵ج: فهرست تراکنش‌ها؛ فاز C (C-1b): کارت بازشده، حذف با «برگرداندن» و لغو سند وابسته (فقط پایگاه دادهٔ Native).
@@ -414,6 +425,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val settingsViewModel = provider[SettingsViewModel::class.java]
         val homeWidgetsViewModel = provider[HomeWidgetsViewModel::class.java]
         val permissionsViewModel = provider[PermissionsViewModel::class.java]
+        onResumeRefresh = permissionsViewModel::refresh
         val fiscalYearsViewModel = provider[FiscalYearsViewModel::class.java]
         val backupViewModel = provider[BackupViewModel::class.java]
         val exportedFilesViewModel = provider[ExportedFilesViewModel::class.java]
@@ -787,15 +799,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 BackHandler { if (settingsViewModel.dialogOpen) settingsViewModel.closeDialog() else openMore() }
                 SettingsHost(settingsViewModel, settingsState, openMore, homeWidgetsViewModel)
             } else if (screen == SCREEN_PERMISSIONS) {
-                val permissionsState by permissionsViewModel.state.collectAsState()
-                // بند ۵: پنجرهٔ تمام‌صفحهٔ `oq` روی «بیشتر»؛ برگشت، «تأیید و ذخیره» (در WebView فقط بستن) و Back سیستم به «بیشتر».
-                // کلیدها، «بازنشانی پیش‌فرض» و «اعطای همه» وصل نیستند: هیچ نوشتن و هیچ درخواست مجوز اندرویدی (ممیزی بند ۵-۲).
-                BackHandler { openMore() }
-                PermissionsScreen(
-                    state = permissionsState,
-                    onBack = openMore,
-                    onToggleDetails = permissionsViewModel::toggleDetails,
-                )
+                // بند ۵: پنجرهٔ تمام‌صفحهٔ `oq` روی «بیشتر»؛ فاز C (C-8c): کنش‌های نوشتنی (میزبان بیرون از setContent، سقف اندازهٔ متد).
+                PermissionsHost(permissionsViewModel, openMore)
             } else if (screen == SCREEN_FISCAL_YEARS) {
                 val fiscalState by fiscalYearsViewModel.state.collectAsState()
                 // بند ۶-۲: مثل WebView (`fiscal-years` در فهرست صفحه‌های بی‌نوار) نوار پایین ندارد. «‹» و Back سیستم به «بیشتر»؛
@@ -863,25 +868,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onCloseClear = exportedFilesViewModel::closeClear,
                 )
             } else if (screen == SCREEN_PROFILE) {
-                val profileState by profileViewModel.state.collectAsState()
-                // بند ۸-۲: مثل WebView (`profile` در فهرست صفحه‌های بی‌نوار) نوار پایین ندارد؛ «‹» و Back سیستم (073) بی پرسش به صفحهٔ
-                // مبدأ و ویرایش‌های ذخیره‌نشده کنار گذاشته می‌شوند. «ذخیره و تأیید» با فرم معتبر وصل نیست (هیچ نوشتن؛ ممیزی بند ۸).
-                val closeProfile = { if (profileReturn == SCREEN_HOME) openHome() else openMore() }
-                BackHandler { closeProfile() }
-                ProfileScreen(
-                    state = profileState,
-                    onBack = closeProfile,
-                    onTogglePicker = profileViewModel::togglePicker,
-                    onEmoji = profileViewModel::selectEmoji,
-                    onColor = profileViewModel::selectColor,
-                    onFirstName = profileViewModel::setFirstName,
-                    onLastName = profileViewModel::setLastName,
-                    onMobile = profileViewModel::setMobile,
-                    onEmail = profileViewModel::setEmail,
-                    onCopy = profileViewModel::copyCode,
-                    onSave = { profileViewModel.save() },
-                    onDismissToast = profileViewModel::dismissToast,
-                )
+                // بند ۸-۲: بی نوار پایین؛ «‹» و Back به صفحهٔ مبدأ. فاز C (C-8c): «ذخیره و تأیید» (میزبان بیرون از setContent).
+                ProfileHost(profileViewModel) { if (profileReturn == SCREEN_HOME) openHome() else openMore() }
             } else if (screen == SCREEN_REPORTS && openAdvanced.advancedReport == "pnl") {
                 // بند ۹-۴: «گزارش هزینه و درآمد» از منوی پیشرفته؛ «‹» و Back به منو، Back اول برگهٔ ماه یا حباب ستون را می‌بندد.
                 val pnlState by expenseIncomeViewModel.state.collectAsState()
@@ -1304,6 +1292,10 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             }
             // فاز C (C-8b): پنجرهٔ «تنظیمات صفحه اول» و پیام کوتاه محلی خانه روی هر صفحه (میزبان در تابع جدا، سقف ۶۴KB متد).
             HomeWidgetsHost(homeWidgetsViewModel, homeViewModel, showHomeToast = screen == SCREEN_HOME) { toast = it }
+            // فاز C (C-8c): پیام‌ها و پنجرهٔ مجوز «مدیریت دسترسی‌ها»/«ذخیره اعلان‌ها» و بستن پروفایل پس از ذخیره.
+            PermissionsProfileEffects(permissionsViewModel, settingsViewModel, profileViewModel, onToast = { toast = it }) {
+                if (profileReturn == SCREEN_HOME) openHome() else openMore()
+            }
             notice?.let { LinkedDocumentNoticeDialog(it, noticeTheme) { notice = null } }
             toast?.let { t ->
                 TransactionToast(t, onUndo = undoDelete, onDone = { if (toast?.id == t.id) toast = null }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp))

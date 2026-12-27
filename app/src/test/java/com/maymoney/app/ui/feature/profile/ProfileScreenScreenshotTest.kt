@@ -94,7 +94,7 @@ class ProfileScreenScreenshotTest {
                 onMobile = f.vm::setMobile,
                 onEmail = f.vm::setEmail,
                 onCopy = { events += "copy"; f.vm.copyCode() },
-                onSave = { if (f.vm.save()) events += "unwired:${ProfileUnwiredAction.SAVE}" else events += "invalid" },
+                onSave = { if (f.vm.save()) events += "unwired:SAVE" else events += "invalid" },
                 onDismissToast = f.vm::dismissToast,
             )
         }

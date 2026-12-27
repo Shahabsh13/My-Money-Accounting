@@ -56,6 +56,9 @@ object PermissionsPageRules {
         Spec(PermissionKey.NETWORK, "شبکه و ارتباط اینترنتی", "پشتیبان‌گیری ابری و دریافت به‌روزرسانی‌های نرم‌افزار", "ابری و آنلاین", "جهت اتصال به سرویس‌های ذخیره‌سازی ابری، بک‌آپ دوره‌ای و دریافت نرخ‌های مرجع یا نسخه‌های جدید.", "برنامه به صورت کامل آفلاین عمل می‌کند و استفاده از اینترنت کاملاً اختیاری و تحت کنترل شماست.", false),
     )
 
+    /** عنوان کارت [key] (`ub[].title`؛ همان نامی که پیام‌های کوتاه C-8c در «…» می‌آورند). */
+    fun title(key: PermissionKey): String = specs.first { it.key == key }.title
+
     /** نتیجهٔ `B4` برای هر هفت دسترسی. */
     fun granted(source: PermissionsPageSource): Map<PermissionKey, Boolean> {
         val saved = source.stored.flags

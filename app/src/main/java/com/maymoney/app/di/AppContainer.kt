@@ -435,6 +435,15 @@ class AppContainer(context: Context) {
     }
     val getPermissionsPage: GetPermissionsPageUseCase by lazy { GetPermissionsPageUseCase(settingsPageRepository, devicePermissionRepository) }
 
+    /** فاز C (C-8c): «مدیریت دسترسی‌ها» و مجوز «ذخیره اعلان‌ها»؛ فقط `stored_values` پایگاه پیش‌نمایش. */
+    val permissionsWriteRepository: com.maymoney.app.domain.repository.PermissionsWriteRepository by lazy {
+        com.maymoney.app.data.repository.PermissionsWriteRepositoryImpl(database.storedValueDao())
+    }
+
+    val editPermissions: com.maymoney.app.domain.usecase.settings.EditPermissionsUseCase by lazy {
+        com.maymoney.app.domain.usecase.settings.EditPermissionsUseCase(settingsPageRepository, devicePermissionRepository, permissionsWriteRepository)
+    }
+
     // بند ۶: «سال مالی و دوره‌ها» (فقط-خواندنی؛ پیش‌نمایش بستن سال با مانده‌های SQL؛ دورهٔ پیش‌فرض هرگز ذخیره نمی‌شود).
     val fiscalYearPageRepository: FiscalYearPageRepository by lazy {
         FiscalYearPageRepositoryImpl(database.fiscalYearDao(), database.storedValueDao(), database.transactionDao())
@@ -459,6 +468,15 @@ class AppContainer(context: Context) {
         ProfilePageRepositoryImpl(database.userProfileDao(), database.storedValueDao())
     }
     val getProfilePage: GetProfilePageUseCase by lazy { GetProfilePageUseCase(profilePageRepository) }
+
+    /** فاز C (C-8c): «ذخیره و تأیید» پروفایل و تاریخ عضویت یک‌باره؛ فقط جدول `user_profile` پایگاه پیش‌نمایش. */
+    val profileWriteRepository: com.maymoney.app.domain.repository.ProfileWriteRepository by lazy {
+        com.maymoney.app.data.repository.ProfileWriteRepositoryImpl(database.userProfileDao())
+    }
+
+    val editProfile: com.maymoney.app.domain.usecase.profile.EditProfileUseCase by lazy {
+        com.maymoney.app.domain.usecase.profile.EditProfileUseCase(profileWriteRepository)
+    }
 
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
     val legacyDataMigrator: LegacyDataMigrator by lazy {
