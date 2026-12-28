@@ -155,8 +155,9 @@ private fun DialogFrame(p: FiscalDialogPalette, outer: Float, maxWidth: Float, c
             .windowInsetsPadding(WindowInsets.statusBars).padding(outer.dp),
         contentAlignment = Alignment.Center,
     ) {
-        // حاشیهٔ ۱ + `p-5` (۱۸٫۷۵) = ۱۹٫۷۵.
-        Column(Modifier.widthIn(max = maxWidth.dp).fillMaxWidth().box(p.CardBg, p.CardBorder, 22.5f).fiscalTap {}.padding(19.75.dp)) {
+        // حاشیهٔ ۱ + `p-5` (۱۸٫۷۵) = ۱۹٫۷۵. لمس جای خالی کارت به لایه می‌رسد و آن هم هیچ نمی‌کند (کارت گره لمس‌پذیر نیست تا متن دکمهٔ
+        // غیرفعال در آن ادغام نشود).
+        Column(Modifier.widthIn(max = maxWidth.dp).fillMaxWidth().box(p.CardBg, p.CardBorder, 22.5f).padding(19.75.dp)) {
             content()
         }
     }
