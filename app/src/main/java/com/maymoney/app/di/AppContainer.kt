@@ -454,6 +454,14 @@ class AppContainer(context: Context) {
         )
     }
 
+    // فاز C (C-9 بخش ۱): «ثبت دوره مالی» فقط در fiscal_years و hesabno:active_fiscal_year_id (stored_values) پایگاه پیش‌نمایش.
+    val fiscalYearWriteRepository: com.maymoney.app.domain.repository.FiscalYearWriteRepository by lazy {
+        com.maymoney.app.data.repository.FiscalYearWriteRepositoryImpl(database.fiscalYearDao(), database.storedValueDao(), transactionRunner)
+    }
+    val editFiscalYears: com.maymoney.app.domain.usecase.fiscal.EditFiscalYearsUseCase by lazy {
+        com.maymoney.app.domain.usecase.fiscal.EditFiscalYearsUseCase(fiscalYearWriteRepository)
+    }
+
     // بند ۷: «پشتیبان‌گیری و بازیابی» و «فایل‌های خروجی» (فقط-خواندنی؛ وضعیت درایو فقط getString روی hesabno_cloud_prefs؛
     // هیچ نوشتن در kv_store/Room/فایل، هیچ hesabno:currency).
     val backupPageRepository: BackupPageRepository by lazy { BackupPageRepositoryImpl(database.storedValueDao(), database.dataHealthDao()) }

@@ -2,10 +2,13 @@ package com.maymoney.app.ui.feature.fiscal
 
 import com.maymoney.app.domain.model.FiscalTrialTab
 import com.maymoney.app.domain.model.FiscalYearPageView
+import com.maymoney.app.ui.feature.reports.ReportRangePickerUi
+import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 
 /**
  * وضعیت صفحهٔ فقط-خواندنی «سال مالی و دوره‌ها» (بند ۶-۲). [selected] جای کارت باز در [cards] (پنجرهٔ جزئیات)، [overlay] لایهٔ
- * روی آن؛ زبانهٔ تراز ([trialTab]) مثل حالت React میان باز و بسته شدن پنجره می‌ماند.
+ * روی آن؛ زبانهٔ تراز ([trialTab]) مثل حالت React میان باز و بسته شدن پنجره می‌ماند. فاز C (C-9 بخش ۱): پنجره‌های نوشتنی
+ * [newPeriod] (با انتخابگر بازهٔ [picker])، [autoClose] و [reopen]، و پیام کوتاه سراسری [toast] (میزبان رسم می‌کند).
  */
 data class FiscalYearsUiState(
     val loaded: Boolean = false,
@@ -24,4 +27,9 @@ data class FiscalYearsUiState(
     val archiveQuery: String = "",
     val archiveRows: List<FiscalArchiveRowUi> = emptyList(),
     val archiveEmptyText: String = "",
+    val newPeriod: FiscalNewPeriodUi? = null,
+    val picker: ReportRangePickerUi? = null,
+    val autoClose: FiscalAutoCloseUi? = null,
+    val reopen: FiscalReopenUi? = null,
+    val toast: TransactionToastUi? = null,
 )

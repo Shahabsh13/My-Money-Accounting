@@ -1,0 +1,44 @@
+/* Phase C, slice C-9 (part 1) — «سال مالی و دوره‌ها» (Lq in 067) write dialogs. Names match FiscalActionsScreenshotTest.
+ * Same seed as the item-6 references (screens/fiscal.cjs). Every state is reached with real taps on the WebView controls; nothing
+ * writes storage directly (the «ثبت دوره مالی» job lets the real `L` write `hesabno:fiscal_years`). */
+const { BASE } = require('../seeds/base.cjs');
+const S = require('../seeds/fiscal.cjs');
+const { more, button, scrollTop, wait } = require('../lib/actions.cjs');
+
+const accounts = JSON.stringify(S.accounts);
+const seed = {
+  ...BASE,
+  'hesabno:accounts_v5': accounts,
+  'hesabno:accounts': accounts,
+  'hesabno:transactions': JSON.stringify(S.tx),
+  'hesabno:fiscal_years': JSON.stringify([S.fy1405, S.fy1404, S.fy1403, S.summer, S.noStart]),
+  'hesabno:active_fiscal_year_id': 'fy-1405',
+};
+const ROOT = "[...document.querySelectorAll('h1')].find(h=>h.textContent==='دوره‌های مالی').closest('div.min-h-screen')";
+const TOP = "[...document.querySelectorAll('div.fixed.inset-0')].pop()";
+const card = (i) => async (page) => { await page.evaluate((n) => document.querySelectorAll('main > div.space-y-3 > div')[n].click(), i); };
+const open = async (page) => { await more('سال مالی و دوره‌های مالی')(page); await scrollTop(page); };
+const plus = async (page) => { await page.evaluate(() => document.querySelector('button[title="تعریف دوره مالی جدید"]').click()); };
+const bar = button('باز کردن/بستن اتوماتیک سال های مالی');
+// پاک کردن عنوان مثل کاربر، سپس بیرون رفتن فوکوس (روی گوشی لمس «ثبت دوره مالی» فوکوس کادر را می‌برد؛ `click()` اسکریپتی نه).
+const clearTitle = async (page) => {
+  await page.fill('input[placeholder^="مثلاً سال مالی"]', '');
+  await page.evaluate(() => document.activeElement && document.activeElement.blur());
+};
+const check = async (page) => { await page.evaluate(() => document.querySelector('div.fixed.inset-0 input[type="checkbox"]').click()); };
+
+module.exports = {
+  jobs: () => ({
+    // «+»: پنجرهٔ «تعریف دوره مالی جدید» با «سال مالی 1406»، ۱۴۰۶/۰۱/۰۱ تا ۱۴۰۶/۱۲/۲۹.
+    'fiscal-new-period': { seed, open, steps: [plus], target: TOP },
+    // عنوان خالی + «ثبت دوره مالی»: حلقهٔ صورتی و پیام «لطفاً عنوان دوره مالی را وارد کنید».
+    'fiscal-new-period-error': { seed, open, steps: [plus, clearTitle, button('ثبت دوره مالی'), async () => wait(300)] },
+    // «ثبت دوره مالی»: فهرست با دورهٔ تازه در بالا و پیام «دوره مالی جدید «سال مالی 1406» ایجاد شد ✓».
+    'fiscal-new-created': { seed, open, steps: [plus, button('ثبت دوره مالی'), async () => wait(300)] },
+    // نوار پایین: «بستن اتوماتیک سال مالی» (تیک نخورده، دکمهٔ سبز کم‌رنگ).
+    'fiscal-auto-confirm': { seed, open, steps: [bar], target: TOP },
+    'fiscal-auto-confirm-checked': { seed, open, steps: [bar, check], target: TOP },
+    // دورهٔ بستهٔ ۱۴۰۴ ⇒ «بازگشایی مجدد سال مالی» ⇒ پنجرهٔ تأیید.
+    'fiscal-reopen-confirm': { seed, open, steps: [card(2), button('بازگشایی مجدد سال مالی')], target: TOP },
+  }),
+};

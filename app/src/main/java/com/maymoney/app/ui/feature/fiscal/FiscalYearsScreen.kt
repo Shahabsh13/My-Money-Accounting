@@ -47,13 +47,17 @@ import com.maymoney.app.ui.components.CssGap
 import com.maymoney.app.ui.components.WebFracColumn
 import com.maymoney.app.ui.components.cssHeight
 import com.maymoney.app.ui.components.webLineBox
+import com.maymoney.app.ui.feature.reports.ReportRangePickerSheet
+import com.maymoney.app.ui.feature.reports.ReportsExtrasPalette
 
 /**
  * صفحهٔ فقط-خواندنی «سال مالی و دوره‌ها» (بند ۶-۲، `Lq` روی مسیر `fiscal-years`) در تم تیره و روشن: سربرگ («‹»، «دوره‌های مالی»،
  * «N دوره ثبت‌شده»)، جعبهٔ راهنمای خالی (متن آن را 212 پنهان می‌کند و فقط آیکون می‌ماند)، کارت هر دوره (نوار رنگی، عنوان، وضعیت،
  * تاریخ‌ها با برچسب 105، سود/زیان جاری یا «سود قطعی»، «انتخاب و عملیات ›»)، دکمهٔ «+» و نوار پایین «باز کردن/بستن اتوماتیک سال
  * های مالی». لمس کارت پنجرهٔ جزئیات ([FiscalPeriodSheet]) و از آن تراز آزمایشی/تراز اختتامیه/آرشیو را باز می‌کند.
- * دکمه‌های نوشتنی فقط [onUnwired] را صدا می‌زنند (هیچ نوشتن در `kv_store` یا Room). [listScroll] جای اسکرول فهرست (برای آزمون).
+ * دکمه‌های نوشتنی نام خود را به [onUnwired] می‌دهند (آزمون‌های بند ۶). [listScroll] جای اسکرول فهرست (برای آزمون).
+ * فاز C (C-9 بخش ۱): «+»، نوار پایین، «بستن اتوماتیک» و «بازگشایی» پنجره‌های نوشتنی را با [dialogs] باز می‌کنند ([FiscalNewPeriodDialog]
+ * با انتخابگر بازهٔ `ul`، [FiscalAutoCloseDialog]، [FiscalReopenDialog])؛ پیام کوتاه سراسری را میزبان رسم می‌کند.
  */
 @Composable
 fun FiscalYearsScreen(
@@ -71,6 +75,7 @@ fun FiscalYearsScreen(
     onArchiveQuery: (String) -> Unit = {},
     onCloseOverlay: () -> Unit = {},
     onUnwired: (FiscalYearsUnwiredAction) -> Unit = {},
+    dialogs: FiscalDialogActions = FiscalDialogActions(),
 ) {
     val density = LocalDensity.current
     val p = FiscalYearsPalette.forTheme(state.themeRaw)
@@ -99,13 +104,13 @@ fun FiscalYearsScreen(
             // `fixed bottom-16 left-4 w-13 h-13`: ۱۵ از چپ و ۵۹٫۹ از پایین (بالای نوار ۴۶).
             Box(
                 Modifier.align(AbsoluteAlignment.BottomLeft).absolutePadding(left = 15.dp, bottom = 59.9.dp).size(48.8.dp)
-                    .fiscalBox(p.FabBg, null, CircleShape).fiscalTap { onUnwired(FiscalYearsUnwiredAction.NEW_PERIOD) }
+                    .fiscalBox(p.FabBg, null, CircleShape).fiscalTap { onUnwired(FiscalYearsUnwiredAction.NEW_PERIOD); dialogs.onNewPeriod() }
                     .semantics { contentDescription = "تعریف دوره مالی جدید" },
                 contentAlignment = Alignment.Center,
             ) {
                 LucideIcon(Lucide.Plus, 26.dp, p.FabIcon, strokeWidth = 2.5f)
             }
-            BottomBar(p) { onUnwired(FiscalYearsUnwiredAction.AUTO_BAR) }
+            BottomBar(p) { onUnwired(FiscalYearsUnwiredAction.AUTO_BAR); dialogs.onAutoClose() }
             val detail = state.detail
             if (detail != null) {
                 FiscalPeriodSheet(
@@ -115,7 +120,14 @@ fun FiscalYearsScreen(
                     onOpenTrial = onOpenTrial,
                     onOpenClosing = onOpenClosing,
                     onOpenArchive = onOpenArchive,
-                    onUnwired = onUnwired,
+                    onUnwired = { action ->
+                        onUnwired(action)
+                        when (action) {
+                            FiscalYearsUnwiredAction.AUTO_CLOSE -> dialogs.onAutoClose()
+                            FiscalYearsUnwiredAction.REOPEN -> dialogs.onReopen()
+                            else -> Unit
+                        }
+                    },
                 )
                 when (state.overlay) {
                     FiscalOverlay.TRIAL -> FiscalTrialSheet(state, p, onTrialTab, onTrialQuery, onCloseOverlay)
@@ -124,6 +136,18 @@ fun FiscalYearsScreen(
                     FiscalOverlay.NONE -> Unit
                 }
             }
+            val dp = FiscalDialogPalette.forTheme(state.themeRaw)
+            state.newPeriod?.let { FiscalNewPeriodDialog(it, dp, dialogs) }
+            state.picker?.let { picker ->
+                ReportRangePickerSheet(
+                    picker, ReportsExtrasPalette.forTheme(state.themeRaw), onStep = dialogs.onRangeStep,
+                    onPreviousMonth = dialogs.onRangePrevious, onNextMonth = dialogs.onRangeNext, onDay = dialogs.onRangeDay,
+                    onToday = dialogs.onRangeToday, onMonthStart = dialogs.onRangeMonthStart, onYearStart = dialogs.onRangeYearStart,
+                    onConfirm = dialogs.onRangeConfirm, onCancel = dialogs.onRangeCancel,
+                )
+            }
+            state.autoClose?.let { FiscalAutoCloseDialog(it, dp, dialogs) { onUnwired(FiscalYearsUnwiredAction.AUTO_CLOSE_CONFIRM) } }
+            state.reopen?.let { FiscalReopenDialog(it, dp, dialogs) { onUnwired(FiscalYearsUnwiredAction.REOPEN_CONFIRM) } }
         }
     }
 }

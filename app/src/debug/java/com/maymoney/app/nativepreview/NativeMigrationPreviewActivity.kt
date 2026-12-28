@@ -68,6 +68,7 @@ import com.maymoney.app.ui.feature.backup.BackupViewModel
 import com.maymoney.app.ui.feature.exported.ExportedFilesScreen
 import com.maymoney.app.ui.feature.exported.ExportedFilesViewModel
 import com.maymoney.app.ui.feature.fiscal.FiscalOverlay
+import com.maymoney.app.ui.feature.fiscal.FiscalDialogActions
 import com.maymoney.app.ui.feature.fiscal.FiscalYearsScreen
 import com.maymoney.app.ui.feature.fiscal.FiscalYearsViewModel
 import com.maymoney.app.ui.feature.profile.ProfileClipboard
@@ -359,6 +360,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     getFiscalYearPage = { today -> container.getFiscalYearPage(today) },
                     storedValues = container.storedValueRepository,
                     today = { PersianToday.current().toStorageString() },
+                    // فاز C (C-9 بخش ۱): «ثبت دوره مالی» فقط در fiscal_years و hesabno:active_fiscal_year_id پایگاه پیش‌نمایش.
+                    edit = container.editFiscalYears,
                 )
             }
             // بند ۷-۲: «پشتیبان‌گیری و بازیابی» و «فایل‌های خروجی» (فقط-خواندنی؛ «بررسی سلامت داده‌ها» فقط شمارش؛ هیچ نوشتن).
@@ -802,30 +805,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 // بند ۵: پنجرهٔ تمام‌صفحهٔ `oq` روی «بیشتر»؛ فاز C (C-8c): کنش‌های نوشتنی (میزبان بیرون از setContent، سقف اندازهٔ متد).
                 PermissionsHost(permissionsViewModel, openMore)
             } else if (screen == SCREEN_FISCAL_YEARS) {
-                val fiscalState by fiscalYearsViewModel.state.collectAsState()
-                // بند ۶-۲: مثل WebView (`fiscal-years` در فهرست صفحه‌های بی‌نوار) نوار پایین ندارد. «‹» و Back سیستم به «بیشتر»؛
-                // Back با پنجرهٔ باز اول لایهٔ تراز/اختتامیه/آرشیو و سپس جزئیات را می‌بندد. «+»، نوار پایین، بستن اتوماتیک/دستی و
-                // بازگشایی وصل‌نشده‌اند (هیچ نوشتن؛ ممیزی بند ۶-۲).
-                BackHandler {
-                    when {
-                        fiscalState.overlay != FiscalOverlay.NONE -> fiscalYearsViewModel.closeOverlay()
-                        fiscalState.selected != null -> fiscalYearsViewModel.closeDetail()
-                        else -> openMore()
-                    }
-                }
-                FiscalYearsScreen(
-                    state = fiscalState,
-                    onBack = openMore,
-                    onSelect = fiscalYearsViewModel::selectPeriod,
-                    onCloseDetail = fiscalYearsViewModel::closeDetail,
-                    onOpenTrial = fiscalYearsViewModel::openTrial,
-                    onTrialTab = fiscalYearsViewModel::selectTrialTab,
-                    onTrialQuery = fiscalYearsViewModel::setTrialQuery,
-                    onOpenClosing = fiscalYearsViewModel::openClosing,
-                    onOpenArchive = fiscalYearsViewModel::openArchive,
-                    onArchiveQuery = fiscalYearsViewModel::setArchiveQuery,
-                    onCloseOverlay = fiscalYearsViewModel::closeOverlay,
-                )
+                // بند ۶-۲: مثل WebView نوار پایین ندارد؛ فاز C (C-9 بخش ۱): پنجره‌های نوشتنی (میزبان بیرون از setContent، سقف اندازهٔ متد).
+                FiscalYearsHost(fiscalYearsViewModel, openMore)
             } else if (screen == SCREEN_BACKUP) {
                 val backupState by backupViewModel.state.collectAsState()
                 // بند ۷-۲: پنجرهٔ تمام‌صفحهٔ `vq`؛ Back اول لایهٔ ریست را می‌بندد. اتصال/همگام‌سازی درایو، دانلود JSON/اکسل، پارمیس،
@@ -1760,5 +1741,64 @@ private fun HomeWidgetsHost(vm: HomeWidgetsViewModel, home: HomeViewModel, showH
             home.consumeHomeToast(homeToast.id)
         }
         if (showHomeToast || state.dialog != null) HomeToast(homeToast, homeState.themeRaw)
+    }
+}
+
+/**
+ * «سال مالی و دوره‌ها» (بند ۶-۲ + فاز C، C-9 بخش ۱). «‹» و Back سیستم به «بیشتر»؛ Back اول انتخابگر بازه، پنجرهٔ دوره/تأیید، سپس لایهٔ
+ * تراز/اختتامیه/آرشیو و جزئیات را می‌بندد. «ثبت دوره مالی» فقط در پایگاه پیش‌نمایش؛ «بستن دستی» و دکمه‌های نهایی بستن اتوماتیک و
+ * بازگشایی تا تصمیم مالک (C-9 بخش ۲) وصل نیستند. پیام کوتاه سراسری ۸۸dp بالای لبهٔ پایین.
+ */
+@Composable
+private fun FiscalYearsHost(vm: FiscalYearsViewModel, onBack: () -> Unit) {
+    val state by vm.state.collectAsState()
+    BackHandler {
+        when {
+            state.picker != null -> vm.rangeCancel()
+            state.newPeriod != null -> vm.closeNewPeriod()
+            state.reopen != null -> vm.closeReopen()
+            state.autoClose != null -> vm.closeAutoClose()
+            state.overlay != FiscalOverlay.NONE -> vm.closeOverlay()
+            state.selected != null -> vm.closeDetail()
+            else -> onBack()
+        }
+    }
+    Box(Modifier.fillMaxSize()) {
+        FiscalYearsScreen(
+            state = state,
+            onBack = onBack,
+            onSelect = vm::selectPeriod,
+            onCloseDetail = vm::closeDetail,
+            onOpenTrial = vm::openTrial,
+            onTrialTab = vm::selectTrialTab,
+            onTrialQuery = vm::setTrialQuery,
+            onOpenClosing = vm::openClosing,
+            onOpenArchive = vm::openArchive,
+            onArchiveQuery = vm::setArchiveQuery,
+            onCloseOverlay = vm::closeOverlay,
+            dialogs = FiscalDialogActions(
+                onNewPeriod = vm::openNewPeriod,
+                onTitle = vm::setNewPeriodTitle,
+                onNotes = vm::setNewPeriodNotes,
+                onOpenRange = vm::openRange,
+                onSubmitNewPeriod = vm::submitNewPeriod,
+                onCloseNewPeriod = vm::closeNewPeriod,
+                onRangeStep = vm::rangeStep,
+                onRangePrevious = vm::rangePrevious,
+                onRangeNext = vm::rangeNext,
+                onRangeDay = vm::rangeDay,
+                onRangeToday = vm::rangeToday,
+                onRangeMonthStart = vm::rangeMonthStart,
+                onRangeYearStart = vm::rangeYearStart,
+                onRangeConfirm = vm::rangeConfirm,
+                onRangeCancel = vm::rangeCancel,
+                onAutoClose = vm::openAutoClose,
+                onAutoConfirmed = vm::setAutoConfirmed,
+                onCloseAutoClose = vm::closeAutoClose,
+                onReopen = vm::openReopen,
+                onCloseReopen = vm::closeReopen,
+            ),
+        )
+        state.toast?.let { TransactionToast(it, onUndo = {}, onDone = vm::consumeToast, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp)) }
     }
 }
