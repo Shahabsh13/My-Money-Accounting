@@ -65,7 +65,7 @@ its record shape, never the key itself).
 | C-8b2 | Eye (hidden amounts, memory only like WebView) shared with the transactions list; `hesabno:numFormat` applied to every amount (incl. the legacy `hesabno:number_format` fallback and the hardcoded «٬» spots, B122). Split off C-8b; reports state moved to C-8b3. | ✅ code `fab3d8a`, test fix `a481217` (see §17); B122 |
 | C-8b3 | Remembered reports mode / simple-report settings / date filter (`hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter`). Split off C-8b2. | ✅ code `a413d43` (see §18); B123 |
 | C-8c | Permissions page (per-permission switch, reset defaults, grant all with Android runtime permission requests; notification-permission request of «ذخیره اعلان‌ها») + profile «ذخیره و تأیید» + one-time membership-date write (item 8 decision 7). Split off C-8. | ✅ code `aaddd0e` (see §19); B124–B127 |
-| C-9 | Fiscal years: «+» new period, auto-close bar, auto close, manual step-by-step close (closing + opening documents), reopen. Split on 2026-12-28 (exports moved to C-9b). | in progress |
+| C-9 | Fiscal years: «+» new period, auto-close bar, auto close, manual step-by-step close (closing + opening documents), reopen. Split on 2026-12-28 (exports moved to C-9b). **Part 1** ✅ («+» new period write + auto-close/reopen confirm dialogs, §20). **Part 2** (auto close, manual 4-step close, reopen writes) waits for the owner's answers to the four questions in §20. | part 1 ✅ / part 2 blocked on owner |
 | C-9b | Report Excel/PDF exports + the exported-files archive («ذخیره» save file, delete one, clear all). Split off C-9. | planned |
 | — | Backup/restore page | deferred to the owner review |
 
@@ -446,4 +446,39 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
 - **Deferred:** reading phone SMS after an SMS grant (`__hesabnoSyncDeviceBankSms`, roadmap step 7); `MainActivity`'s own Android Toasts after a dialog;
   reminder scheduling and the start-up lock screen (step 7 / phase D).
 - **Next:** C-9.
+
+## 20. C-9 (part 1) — what was built
+- **Scope:** «+» «تعریف دوره مالی جدید» dialog with the `ul` range picker and «ثبت دوره مالی»; the auto-close confirm dialog (bottom bar «باز کردن/بستن
+  اتوماتیک سال های مالی» and the detail button «بستن اتوماتیک سال مالی») and the reopen confirm dialog. Their final buttons («بستن و ایجاد دوره جدید»,
+  «تایید بازگشایی») and «بستن دستی سال مالی (گام‌به‌گام)» stay unwired (name only to `onUnwired`) until the owner answers the questions below.
+- **Keys / tables:** `fiscal_years` (full replace in array order, like `Qh`) + `hesabno:active_fiscal_year_id` in `stored_values` (`B2`), one Room
+  transaction. Never `kv_store`, never `hesabno:currency`. No schema change.
+- **Exact port of `L`:** JS-`trim()` title or refuse (pink `ring-1 ring-rose-500/30`, toast «لطفاً عنوان دوره مالی را وارد کنید», no write); new period
+  `{id: "fy-" + Date.now(), title, startDate: trim || today, endDate: trim || "1406/12/29", isClosed: false, status: "active", closingNotes?}` first, every other
+  period `{...We, status: "closed"}` (`isClosed` untouched); base list = `vS()` (stored periods without the 059 sample, else the `H4` default); active id
+  = new id; toast «دوره مالی جدید «…» ایجاد شد ✓» (cleaned). Notes and the "submitted" flag survive cancel/✕ like the `Lq` `useState`s. Prefill = item-6
+  view defaults (title without digits ⇒ 1406, item-6 fix). Auto-close dialog = active year `f` + the item-6 `yS` preview (loss signed, item-6 fix).
+- **Code:** `FiscalPeriodWriteRules`, `EditFiscalYearsUseCase`, `FiscalYearWriteRepository(Impl)`, `FiscalYearWriteMapper`, `FiscalNewPeriodPlan`,
+  `FiscalWriteResult`; UI `FiscalDialogs.kt`, `FiscalDialogPalette`, `FiscalDialogActions`, `FiscalNewPeriodUi`/`FiscalAutoCloseUi`/`FiscalReopenUi`,
+  `FiscalYearsViewModel(edit)`, `FiscalYearsScreen(dialogs)`, `FiscalYearsUnwiredAction` (+ `AUTO_CLOSE_CONFIRM`, `REOPEN_CONFIRM`);
+  `AppContainer.editFiscalYears`; preview `FiscalYearsHost` outside `setContent`.
+- **WebView bugs fixed in Native only:** none new in part 1 (next B number stays **B128**).
+- **Tests:** `FiscalYearsWriteRulesTest` (differential vs the real full `Lq` component with the real ledger `gl`…`Nr`, no stubbed helper: generator
+  `tools/js/native-fiscal-write-fixtures.cjs`, fixture `app/src/test/resources/fiscal/js-fiscal-write-fixtures.json` (8 scenarios), freshness
+  `tests/native-fiscal-write-fixtures.test.cjs`; real ViewModel/use case/repository on in-memory DAOs via `FiscalYearsWriteTestStore`),
+  `FiscalActionsScreenshotTest` (`fiscal-{new-period,new-period-error,new-created,auto-confirm,auto-confirm-checked,reopen-confirm}-{dark,light}`).
+- **Visual check:** references `docs/references/phaseC/fiscal-*` (`tools/reference-capture/screens/fiscal-actions.cjs`); numbers in the audit «فاز C — C-9».
+- **Owner questions (block part 2; numbers from running the real `G4`/`Bq` on the item-6 `main` data):**
+  1. Opening document double-counts: `G4` sets every permanent account's `initialBalance` to its closing balance **and** posts a live transfer «سند افتتاحیه»
+     of the sum of positive balances (178,669,000) from the first bank to «سود (زیان) انباشته» ⇒ «ملت» 164,719,000 → −13,950,000. Proposal: carry balances
+     only through `initialBalance`; keep the opening document as a year record (`openingDocNumber`, summary) not a live ledger document.
+  2. Reopen replaces transactions/accounts with the archive: every document and account created after the close (incl. the opening document) is lost and
+     the new year stays «closed» without archive. Proposal: reopen only the latest closed year and only while its successor holds nothing but the opening
+     document (then remove that auto-created successor); otherwise a message and no write.
+  3. The archived closing document (`type: "income"` of the net profit on «سود (زیان) انباشته») becomes a live income after reopen (equity 0 → 155,023,000;
+     reports double the income). Proposal: reopen drops its own closing document.
+  4. `yS` sums `Math.abs(balance)` of temporary accounts: an income account whose refunds exceed it is counted as income. Proposal: signed balances.
+  - Planned fix without a question (part 2, B number then): with every period closed `Iq` returns a closed year and the bar offers to close it again; Native
+    will not open the dialog for a closed year.
+- **Next:** C-9 part 2 after the owner's answers (auto close `G4`, manual 4-step wizard `P` + `G4`, reopen `Bq`), then C-9b.
 
