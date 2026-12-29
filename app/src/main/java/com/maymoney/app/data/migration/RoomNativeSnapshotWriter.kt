@@ -1,5 +1,8 @@
 package com.maymoney.app.data.migration
 
+import com.maymoney.app.data.local.dao.LinkingTransactionDao
+import com.maymoney.app.data.local.dao.LinkingTransactionLegDao
+import com.maymoney.app.data.local.db.AccountLinker
 import com.maymoney.app.data.local.db.AppDatabase
 import com.maymoney.app.data.local.db.TransactionRunner
 import com.maymoney.app.data.local.entity.StoredValueEntity
@@ -11,7 +14,14 @@ class RoomNativeSnapshotWriter(
     private val database: AppDatabase,
     transactionRunner: TransactionRunner,
 ) : NativeSnapshotWriter {
-    private val transactions = TransactionRepositoryImpl(database.transactionDao(), database.transactionLegDao(), transactionRunner)
+    private val linker = AccountLinker(database.accountLinkDao())
+
+    /** B155: اسناد با پیوند شناسهٔ سرفصل نوشته می‌شوند (سرفصل‌ها پیش از اسناد در همان تراکنش نوشته می‌شوند). */
+    private val transactions = TransactionRepositoryImpl(
+        LinkingTransactionDao(database.transactionDao(), database.accountLinkDao(), linker),
+        LinkingTransactionLegDao(database.transactionLegDao(), linker),
+        transactionRunner,
+    )
 
     override suspend fun clearAll() {
         database.transactionLegDao().deleteAll()

@@ -41,6 +41,8 @@ class FiscalYearWriteRepositoryImpl(
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val closeDao: FiscalCloseDao? = null,
     private val accountsKey: String = LedgerAccountsSource.ACCOUNTS_KEY,
+    /** B155: پیوند اسناد بازگشایی‌شده به سرفصل با شناسه (null در آزمون‌های JVM). */
+    private val linker: com.maymoney.app.data.local.db.AccountLinker? = null,
 ) : FiscalYearWriteRepository {
     override suspend fun periods(): List<FiscalPeriodRecord> = withContext(ioDispatcher) {
         fiscalYearDao.getAll().map { FiscalYearPageMapper.record(it.toDomain()) }
@@ -102,6 +104,7 @@ class FiscalYearWriteRepositoryImpl(
                 val legs = t.toLegEntities(rowId)
                 if (legs.isNotEmpty()) dao.insertLegs(legs)
             }
+            linker?.relinkAll()
         }
     }
 

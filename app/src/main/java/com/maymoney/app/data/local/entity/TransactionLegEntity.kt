@@ -22,7 +22,7 @@ import androidx.room.PrimaryKey
             onDelete = ForeignKey.CASCADE,
         ),
     ],
-    indices = [Index("transactionId"), Index("account"), Index(value = ["transactionId", "side", "position"])],
+    indices = [Index("transactionId"), Index("account"), Index(value = ["transactionId", "side", "position"]), Index("accountId")],
 )
 data class TransactionLegEntity(
     @PrimaryKey(autoGenerate = true) val rowId: Long = 0,
@@ -35,6 +35,8 @@ data class TransactionLegEntity(
     val amount: Long?,
     val description: String?,
     val extraJson: String?,
+    /** B155 (نسخهٔ ۲ پایگاه): شناسهٔ پایدار سرفصل [account]؛ null = پیوند ندارد (رفتار با نام). */
+    val accountId: String? = null,
 ) {
     companion object {
         /** قلم آرایهٔ `compoundSources`. */

@@ -1,6 +1,7 @@
 package com.maymoney.app.data.repository
 
 import com.maymoney.app.data.local.dao.AccountWriteDao
+import com.maymoney.app.data.local.db.AccountLinker
 import com.maymoney.app.data.local.db.TransactionRunner
 import com.maymoney.app.data.mapper.AccountRecordMapper
 import com.maymoney.app.data.mapper.toDomain
@@ -24,6 +25,11 @@ class AccountWriteRepositoryImpl(
     /** آزمون‌های ViewModel همان dispatcher اصلی را می‌دهند تا نوشتن هم‌گام بماند (مثل [BudgetWriteRepositoryImpl]). */
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val sourceKey: String = LedgerAccountsSource.ACCOUNTS_KEY,
+    /**
+     * B155: با تغییر نام سرفصل، اسناد پیوندخورده با **شناسهٔ** آن نام تازه را می‌گیرند (null فقط در آزمون‌های JVM بی جدول اسناد؛ آن‌جا
+     * رفتار پیشین).
+     */
+    private val linker: AccountLinker? = null,
 ) : AccountWriteRepository {
     override suspend fun records(): List<AccountRecord> =
         withContext(ioDispatcher) { dao.getBySource(sourceKey).map { AccountRecordMapper.record(it.toDomain()) } }
@@ -41,7 +47,12 @@ class AccountWriteRepositoryImpl(
     private suspend fun replaceOne(position: Int, record: AccountRecord, keys: Collection<String> = AccountRecordMapper.FORM_KEYS): Boolean {
         val current = dao.getAt(sourceKey, position) ?: return false
         val account = AccountRecordMapper.account(record, position, sourceKey, current.toDomain(), keys)
-        dao.update(account.toEntity().copy(rowId = current.rowId))
+        val write: suspend () -> Unit = { dao.update(account.toEntity().copy(rowId = current.rowId)) }
+        if (linker != null && sourceKey == LedgerAccountsSource.ACCOUNTS_KEY && current.name != account.name) {
+            linker.rename(current.jsId, account.name, write)
+        } else {
+            write()
+        }
         return true
     }
 

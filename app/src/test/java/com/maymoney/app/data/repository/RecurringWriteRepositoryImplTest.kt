@@ -63,7 +63,7 @@ class RecurringWriteRepositoryImplTest {
 
         init {
             val schema = listOf("schemas", "app/schemas")
-                .map { File(it, "com.maymoney.app.data.local.db.AppDatabase/1.json") }.first { it.exists() }.readText()
+                .map { File(it, "com.maymoney.app.data.local.db.AppDatabase/2.json") }.first { it.exists() }.readText()
             val entity = LegacyJson.parseToJsonElement(schema).jsonObject["database"]!!.jsonObject["entities"]!!.jsonArray
                 .map { it.jsonObject }.first { it["tableName"]!!.jsonPrimitive.content == table }
             connection.createStatement().use { it.execute(entity["createSql"]!!.jsonPrimitive.content.replace("\${TABLE_NAME}", table)) }

@@ -20,6 +20,11 @@ import androidx.room.PrimaryKey
         Index("destinationAccount"),
         Index("type"),
         Index(value = ["type", "date"]),
+        Index("accountId"),
+        Index("destinationAccountId"),
+        Index("categoryId"),
+        Index("feeAccountId"),
+        Index("checkLinkedBankId"),
     ],
 )
 data class TransactionEntity(
@@ -71,4 +76,14 @@ data class TransactionEntity(
     val checkDebtCanceled: Boolean?,
     val checkExtraJson: String?,
     val extraJson: String?,
+    /**
+     * B155 (نسخهٔ ۲ پایگاه): شناسهٔ پایدار سرفصل (متن `id` آن در `hesabno:accounts_v5`) کنار هر نام. پیوند سند همین شناسه است؛ ستون
+     * نام کپی نمایشی/سازگاری با قالب WebView است که با تغییر نام سرفصل **از راه شناسه** به‌روز می‌شود. null = پیوند ندارد (نام مبهم،
+     * سرفصل ناموجود یا برچسب) و رفتار مثل پیش با نام است. هرگز در پشتیبان/خروجی JSON نوشته نمی‌شود.
+     */
+    val accountId: String? = null,
+    val destinationAccountId: String? = null,
+    val categoryId: String? = null,
+    val feeAccountId: String? = null,
+    val checkLinkedBankId: String? = null,
 )

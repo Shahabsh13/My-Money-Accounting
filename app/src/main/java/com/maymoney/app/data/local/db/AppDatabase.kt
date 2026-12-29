@@ -3,6 +3,7 @@ package com.maymoney.app.data.local.db
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import com.maymoney.app.data.local.dao.AccountDao
+import com.maymoney.app.data.local.dao.AccountLinkDao
 import com.maymoney.app.data.local.dao.AccountWriteDao
 import com.maymoney.app.data.local.dao.BankSmsDao
 import com.maymoney.app.data.local.dao.BudgetDao
@@ -45,9 +46,9 @@ import com.maymoney.app.data.local.entity.UserProfileEntity
  * جدول‌های kv_store/attachments_store) را باز یا تغییر نمی‌دهد. ساخت نمونه فقط در `di.AppContainer` است و
  * هنوز هیچ Activity آن را نمی‌سازد.
  *
- * نسخهٔ ۱ هنوز منتشر نشده است (هیچ نصبی این فایل را نساخته)، پس تغییرات مرحلهٔ ۳ (جدول `transaction_legs` و
- * ایندکس‌ها) در همان نسخهٔ ۱ مانده‌اند. از این پس شِما در `app/schemas` export می‌شود و هر تغییر بعدی باید
- * نسخه را بالا ببرد و `Migration` صریح داشته باشد.
+ * نسخهٔ ۱ = شِمای مرحلهٔ ۳ (جدول `transaction_legs` و ایندکس‌ها) که نسخهٔ نصبی `nativeApp` (`maymoney.db`) با آن ساخته شد. هر تغییر
+ * شِما نسخه را بالا می‌برد و `Migration` صریح در [AppDatabaseMigrations] دارد (هرگز مهاجرت ویرانگر). **نسخهٔ ۲ (B155):** شناسهٔ
+ * سرفصل کنار نام‌ها در `transactions`/`transaction_legs`، پرشده از نام‌ها با [AppDatabaseMigrations.MIGRATION_1_2].
  */
 @Database(
     entities = [
@@ -67,7 +68,7 @@ import com.maymoney.app.data.local.entity.UserProfileEntity
         UserProfileEntity::class,
         StoredValueEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -76,6 +77,9 @@ abstract class AppDatabase : RoomDatabase() {
     /** فاز C (C-3): نوشتن سرفصل‌ها و نام‌های به‌کاررفته در اسناد (بدون تغییر شِما). */
     abstract fun accountWriteDao(): AccountWriteDao
     abstract fun transactionDao(): TransactionDao
+
+    /** B155: پیوند اسناد به سرفصل با شناسه و هم‌گام کردن نام‌ها پس از تغییر نام سرفصل. */
+    abstract fun accountLinkDao(): AccountLinkDao
     abstract fun transactionLegDao(): TransactionLegDao
 
     /** کوئری‌های تجمیعی دفترکل (بدون تغییر شِما). */
