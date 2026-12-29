@@ -192,8 +192,10 @@ class ExportedFilesWriteViewModelTest {
         val html = pdf.bytes.decodeToString()
         // B144: جمع‌ها پر (WebView «» از فیلدهای ناموجود `_e`).
         assertFalse(html.contains("<div><strong>جمع بدهکار:</strong>  ریال</div>"))
-        assertTrue(Regex("<div><strong>جمع بدهکار:</strong> [۱-۹][۰-۹،]* ریال</div>").containsMatchIn(html))
-        assertTrue(Regex("<strong>مانده نهایی:</strong> <span style=\"font-weight: bold; color: #059669;\">-?[۱-۹][۰-۹،]* ریال</span>").containsMatchIn(html))
+        // B154: جداکنندهٔ هزارگان «,» (پیش‌تر «،» بی تنظیم).
+        assertTrue(Regex("<div><strong>جمع بدهکار:</strong> [۱-۹][۰-۹,]* ریال</div>").containsMatchIn(html))
+        assertTrue(Regex("<strong>مانده نهایی:</strong> <span style=\"font-weight: bold; color: #059669;\">-?[۱-۹][۰-۹,]* ریال</span>").containsMatchIn(html))
+        assertFalse(Regex("[۰-۹][،٬][۰-۹]{3}").containsMatchIn(html))
         val clip = vm.state.value.clipboard!!
         assertTrue(clip.startsWith("📊 صورتحساب: کل هزینه‌ها\n📅 تاریخ گزارش: ۱۴۰۵/۰۹/۱۹\n"))
         assertFalse(clip.contains("➕ جمع بدهکار/ورودی: ۰ ریال"))

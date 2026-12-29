@@ -30,7 +30,8 @@ class ExpenseIncomeViewModelTest {
 
     @After fun tearDown() = Dispatchers.resetMain()
 
-    private val fixture get() = ExpenseIncomeTestData.fixture
+    // B154 (تفاوت عمدی): متن مرجع WebView با «,» به‌جای «،»/«٬» میان ارقام (B154Comma)؛ بقیهٔ متن عیناً برابر.
+    private val fixture by lazy { com.maymoney.app.B154Comma.json(ExpenseIncomeTestData.fixture).jsonObject }
     private fun web(key: String) = fixture["months"]!!.jsonObject[key]!!.jsonObject
     private fun list(o: kotlinx.serialization.json.JsonObject, key: String) = o[key]!!.jsonArray.map { it.jsonObject }
     private fun s(o: kotlinx.serialization.json.JsonObject, key: String) = o[key]!!.jsonPrimitive.content

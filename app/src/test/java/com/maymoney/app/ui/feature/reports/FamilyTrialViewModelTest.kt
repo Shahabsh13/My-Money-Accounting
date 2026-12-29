@@ -91,7 +91,7 @@ class FamilyTrialViewModelTest {
     fun trialColumnsPeriodsAndFilters() {
         val setup = FamilyTrialUiTestData.setup()
         val vm = setup.trial
-        val web = FamilyTrialTestData.trial
+        val web = com.maymoney.app.B154Comma.json(FamilyTrialTestData.trial).jsonObject // B154: مرجع WebView با «,»
         var st = vm.state.value
         assertFalse(st.fourColumns)
         assertEquals("تمام اسناد مالی", st.periodLabel)
@@ -149,7 +149,7 @@ class FamilyTrialViewModelTest {
         group = vm.state.value.group!!
         assertEquals("ترازنامه هزینه‌ها", group.title)
         assertEquals("تمام اسناد مالی • ۷ سرفصل", group.subText)
-        val modal = FamilyTrialTestData.trial["modals"]!!.jsonObject["هزینه‌ها"]!!.jsonObject
+        val modal = com.maymoney.app.B154Comma.json(FamilyTrialTestData.trial).jsonObject["modals"]!!.jsonObject["هزینه‌ها"]!!.jsonObject
         assertEquals(modal["rows"]!!.jsonArray.map { r -> r.jsonArray.map { it.jsonPrimitive.content }.drop(1) }, group.lines.map { it.cells.map { c -> c.text } })
         assertEquals(listOf("مجموع هزینه‌ها:", "بدهکار: ۵۸,۸۶۸,۰۰۰", "بستانکار: ۰"), listOf(group.footTitle) + group.footParts)
         val food = group.lines.first { it.name == "خوراک" }

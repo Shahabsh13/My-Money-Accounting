@@ -102,9 +102,13 @@ object BackupExcelWriter {
         (BackupEnvelopeWriter.parsed(storage, key) as? JsonArray).orEmpty().map { it as? JsonObject ?: JsonObject(emptyMap()) }
 
     /** فایل و رکورد `Z$` از نگاشت localStorage. */
-    fun excel(storage: Map<String, String>, stamp: BackupStamp, rtl: Boolean = true): ExportFile {
-        // B154: اکسل پشتیبان همیشه با «,» (WebView: `numFormat || number_format`، بی تنظیم «،»).
-        val format = com.maymoney.app.core.format.NumberFormatPreference.STANDARD
+    fun excel(
+        storage: Map<String, String>,
+        stamp: BackupStamp,
+        rtl: Boolean = true,
+        // B154: اکسل پشتیبان همیشه با «,» (WebView: `numFormat || number_format`، بی تنظیم «،»)؛ پارامتر فقط برای آزمون تفاضلی با `Z$`.
+        format: String? = com.maymoney.app.core.format.NumberFormatPreference.STANDARD,
+    ): ExportFile {
         val accounts = objects(storage, "hesabno:accounts_v5")
         val transactions = objects(storage, "hesabno:transactions")
         val sheets = rows(accounts, transactions, objects(storage, "hesabno:checks"), objects(storage, "hesabno:loans"), format)

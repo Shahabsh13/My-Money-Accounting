@@ -28,7 +28,8 @@ class BalancesViewModelTest {
 
     @After fun tearDown() = Dispatchers.resetMain()
 
-    private val web get() = BalancesStatementTestData.fixture["balances"]!!.jsonObject
+    // B154 (تفاوت عمدی): متن مرجع WebView با «,» به‌جای «،»/«٬» میان ارقام (B154Comma)؛ بقیهٔ متن عیناً برابر.
+    private val web by lazy { com.maymoney.app.B154Comma.json(BalancesStatementTestData.fixture["balances"]!!).jsonObject }
     private fun s(o: JsonObject, k: String) = o[k]!!.jsonPrimitive.content
     private fun period(k: String) = web["periods"]!!.jsonObject[k]!!.jsonObject
 

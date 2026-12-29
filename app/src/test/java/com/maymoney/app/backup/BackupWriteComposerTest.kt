@@ -95,11 +95,24 @@ class BackupWriteComposerTest {
     fun excelWorkbookIsByteIdenticalToZWithB139OffAndRecordMatches() {
         for (name in listOf("excel", "excelMinimal")) {
             val s = scenario(name)
-            val file = BackupExcelWriter.excel(storage(s, "storage"), stamp, rtl = false)
+            val st = storage(s, "storage")
+            // بایت‌به‌بایت با `Z$` وقتی قالب ارقام WebView (`numFormat || number_format`) داده شود…
+            val webFormat = com.maymoney.app.core.format.NumberFormatPreference.resolve(st["hesabno:numFormat"], st["hesabno:number_format"])
+            val file = BackupExcelWriter.excel(st, stamp, rtl = false, format = webFormat)
             assertEquals(name, s.getValue("filename").jsonPrimitive.content, file.filename)
             assertEquals(name, s.getValue("bytes").jsonPrimitive.content, java.util.Base64.getEncoder().encodeToString(file.bytes))
             assertEquals(name, canon(s.getValue("record")), canon(LegacyJson.parseToJsonElement(ExportedFilesWriteMapper.toJson(file.record).toString())))
-            val rtl = BackupExcelWriter.excel(storage(s, "storage"), stamp)
+            // …و B154 (تفاوت عمدی، تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۷:۱۴): پیش‌فرض Native همه‌جا «,» است و فقط جداکننده فرق می‌کند.
+            val native = BackupExcelWriter.excel(st, stamp, rtl = false)
+            val grouped = Regex("(?<=[۰-۹0-9])[،٬/ ](?=[۰-۹0-9]{3})")
+            val webText = String(file.bytes, Charsets.UTF_8)
+            val nativeText = String(native.bytes, Charsets.UTF_8)
+            assertFalse(name, Regex("(?<=[۰-۹0-9])[،٬](?=[۰-۹0-9]{3})").containsMatchIn(nativeText))
+            Regex("[۰-۹0-9]+(?:[،٬][۰-۹0-9]{3})+").findAll(webText).map { it.value }.toSet().forEach { w ->
+                assertTrue("$name $w", nativeText.contains(grouped.replace(w, ",")))
+            }
+            assertEquals(name, file.filename, native.filename)
+            val rtl = BackupExcelWriter.excel(st, stamp)
             assertTrue(String(rtl.bytes, Charsets.UTF_8).contains("rightToLeft=\"1\""))
         }
     }
