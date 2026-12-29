@@ -31,7 +31,11 @@ object BalancesUiTestData {
         override suspend fun getForLoan(loanId: LegacyId) = items.filter { it.loanId == loanId }
     }
 
-    fun setup(theme: String? = null): Setup {
+    fun setup(
+        theme: String? = null,
+        edit: com.maymoney.app.domain.usecase.exports.EditExportedFilesUseCase? = null,
+        clock: () -> com.maymoney.app.ui.feature.exported.ExportMoment = { com.maymoney.app.ui.feature.exported.ExportMoment(1767000000000L, 1404, 10, 8, 12, 50) },
+    ): Setup {
         val values = mutableMapOf<String, String>()
         if (theme != null) values["hesabno:theme"] = theme
         val stored = ReportsTestData.Stored(values)
@@ -41,7 +45,7 @@ object BalancesUiTestData {
             advanced, accounts, Loans(BalancesStatementTestData.loans), Installments(BalancesStatementTestData.installments), ReportsAdvancedUiTestData.logos,
             AccountExtraFields::text,
         )
-        val balances = BalancesViewModel(use, stored, { ReportsAdvancedUiTestData.today }, { ReportsAdvancedUiTestData.today })
+        val balances = BalancesViewModel(use, stored, { ReportsAdvancedUiTestData.today }, { ReportsAdvancedUiTestData.today }, edit, clock)
         val statement = StatementViewModel(use, stored) { ReportsAdvancedUiTestData.today }
         balances.open()
         statement.open()

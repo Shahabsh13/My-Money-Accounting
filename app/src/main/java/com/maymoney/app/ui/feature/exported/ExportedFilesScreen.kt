@@ -58,7 +58,8 @@ import com.maymoney.app.ui.feature.fiscal.fiscalTap
 /**
  * صفحهٔ فقط-خواندنی «فایل‌های خروجی و بایگانی گزارش‌ها» (بند ۷-۲، `yq`) در تم تیره و روشن: سربرگ (بازگشت، عنوان، «پشتیبان‌گیری
  * و بازیابی» و «پاکسازی تمام فایل‌ها»)، زبانه‌های همه/اکسل/PDF با شمار واقعی، جست‌وجو، جعبهٔ «N فایل ذخیره‌شده»، کارت هر فایل یا
- * حالت خالی، نمایشگر ([ExportedFileViewer]) و لایهٔ تأیید پاک‌سازی. «ذخیره»، حذف و «حذف همه» فقط [onUnwired] را صدا می‌زنند.
+ * حالت خالی، نمایشگر ([ExportedFileViewer]) و لایهٔ تأیید پاک‌سازی. فاز C (C-9b): «ذخیره»/«ذخیره فایل» [onSave]، حذف یک قلم [onDelete]
+ * و «حذف همه» [onClearAll] (پیش‌فرض‌ها همان [onUnwired] پیشین).
  */
 @Composable
 fun ExportedFilesScreen(
@@ -74,6 +75,9 @@ fun ExportedFilesScreen(
     onOpenClear: () -> Unit = {},
     onCloseClear: () -> Unit = {},
     onUnwired: (ExportedFilesUnwiredAction) -> Unit = {},
+    onSave: (Int) -> Unit = { onUnwired(ExportedFilesUnwiredAction.SAVE) },
+    onDelete: (Int) -> Unit = { onUnwired(ExportedFilesUnwiredAction.DELETE) },
+    onClearAll: () -> Unit = { onUnwired(ExportedFilesUnwiredAction.CLEAR_ALL) },
 ) {
     val density = LocalDensity.current
     val p = ExportedFilesPalette.forTheme(state.themeRaw)
@@ -96,14 +100,14 @@ fun ExportedFilesScreen(
                     } else {
                         state.items.forEachIndexed { i, item ->
                             if (i > 0) CssGap(9.375f)
-                            FileCard(item, p, onOpenViewer, onUnwired, Modifier.cssHeight(145.875f))
+                            FileCard(item, p, onOpenViewer, onSave, onDelete, Modifier.cssHeight(145.875f))
                         }
                     }
                 }
               }
             }
-            state.viewer?.let { ExportedFileViewer(it, p, onCloseViewer) { onUnwired(ExportedFilesUnwiredAction.SAVE) } }
-            if (state.clearOpen) ClearDialog(p, onCloseClear) { onUnwired(ExportedFilesUnwiredAction.CLEAR_ALL) }
+            state.viewer?.let { v -> ExportedFileViewer(v, p, onCloseViewer) { onSave(v.index) } }
+            if (state.clearOpen) ClearDialog(p, onCloseClear, onClearAll)
         }
     }
 }
@@ -249,7 +253,8 @@ private fun FileCard(
     item: ExportedFileUi,
     p: ExportedFilesPalette,
     onOpen: (Int) -> Unit,
-    onUnwired: (ExportedFilesUnwiredAction) -> Unit,
+    onSave: (Int) -> Unit,
+    onDelete: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -302,10 +307,10 @@ private fun FileCard(
             horizontalArrangement = Arrangement.spacedBy(5.625.dp, Alignment.End),
         ) {
             ActionButton("مشاهده", Lucide.Eye, p.ViewBg, p.ViewBorder, p.ViewText, 28.25f) { onOpen(item.index) }
-            ActionButton("ذخیره", Lucide.Download, p.SaveBg, null, p.SaveText, 26.25f) { onUnwired(ExportedFilesUnwiredAction.SAVE) }
+            ActionButton("ذخیره", Lucide.Download, p.SaveBg, null, p.SaveText, 26.25f) { onSave(item.index) }
             Box(
                 Modifier.size(30.dp).fiscalBox(p.TrashBg, p.TrashBorder, RoundedCornerShape(11.25.dp))
-                    .semantics { contentDescription = "حذف از بایگانی" }.fiscalTap { onUnwired(ExportedFilesUnwiredAction.DELETE) },
+                    .semantics { contentDescription = "حذف از بایگانی" }.fiscalTap { onDelete(item.index) },
                 Alignment.Center,
             ) { LucideIcon(Lucide.Trash2, 14.dp, p.TrashIcon) }
         }

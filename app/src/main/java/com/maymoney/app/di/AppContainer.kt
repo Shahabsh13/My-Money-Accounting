@@ -474,6 +474,15 @@ class AppContainer(context: Context) {
     }
     val getBackupPage: GetBackupPageUseCase by lazy { GetBackupPageUseCase(backupPageRepository, cloudDriveStatusRepository, bankLogos) }
 
+    // فاز C (C-9b): خروجی‌های اکسل/PDF گزارش‌ها و «ذخیره»/حذف/«حذف همه»ی بایگانی، فقط hesabno:exported_files در stored_values
+    // پایگاه پیش‌نمایش (هرگز kv_store، هرگز hesabno:currency).
+    val exportedFilesWriteRepository: com.maymoney.app.domain.repository.ExportedFilesWriteRepository by lazy {
+        com.maymoney.app.data.repository.ExportedFilesWriteRepositoryImpl(database.storedValueDao())
+    }
+    val editExportedFiles: com.maymoney.app.domain.usecase.exports.EditExportedFilesUseCase by lazy {
+        com.maymoney.app.domain.usecase.exports.EditExportedFilesUseCase(exportedFilesWriteRepository)
+    }
+
     // بند ۸: «ویرایش پروفایل» (فقط-خواندنی؛ فقط user_profile و hesabno:theme؛ ذخیره در فاز A وصل نیست، هیچ hesabno:currency).
     val profilePageRepository: ProfilePageRepository by lazy {
         ProfilePageRepositoryImpl(database.userProfileDao(), database.storedValueDao())

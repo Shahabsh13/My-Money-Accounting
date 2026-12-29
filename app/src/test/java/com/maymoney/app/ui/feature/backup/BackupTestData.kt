@@ -70,7 +70,7 @@ object BackupTestData {
         ).jsonObject.getValue("exportedFiles").jsonPrimitive.content
     }
 
-    private val logoTable: Map<String, String> by lazy {
+    internal val logoTable: Map<String, String> by lazy {
         listOf("src/main/assets/${BankLogoRepositoryImpl.ASSET_PATH}", "app/src/main/assets/${BankLogoRepositoryImpl.ASSET_PATH}")
             .map { File(it) }.firstOrNull { it.exists() }?.let { BankLogoRepositoryImpl.parse(it.readText()) } ?: emptyMap()
     }

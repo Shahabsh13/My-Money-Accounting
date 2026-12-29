@@ -250,6 +250,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     storedValues = container.storedValueRepository,
                     today = PersianToday::current,
                     localToday = PersianToday::currentLocal,
+                    // فاز C (C-9b): خروجی اکسل/PDF فقط در hesabno:exported_files پایگاه پیش‌نمایش (+ فایل در Downloads).
+                    edit = container.editExportedFiles,
                 )
             }
             initializer {
@@ -272,7 +274,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     getReport = container.getBalancesReport,
                     storedValues = container.storedValueRepository,
                     today = PersianToday::current,
-                    localToday = PersianToday::currentLocal,
+                    localToday = PersianToday::currentLocal,                    // فاز C (C-9b): خروجی اکسل/PDF فقط در hesabno:exported_files پایگاه پیش‌نمایش (+ فایل در Downloads).
+                    edit = container.editExportedFiles,
                 )
             }
             // مرحلهٔ ۵i: «مدیریت چک‌ها»؛ فاز C (C-4): کنش‌های وضعیت چک (وصول/پاس با تاریخ 142، برگشت 144، قفل 143؛ فقط پایگاه Native).
@@ -378,7 +381,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     getFiles = { container.getBackupPage.exportedFiles() },
                     getLogos = { files -> container.getBackupPage.summaryLogos(files) },
                     storedValues = container.storedValueRepository,
-                    today = PersianToday::current,
+                    today = PersianToday::current,                    // فاز C (C-9b): «ذخیره» (SAF)، حذف یک قلم و «حذف همه» فقط در hesabno:exported_files پایگاه پیش‌نمایش.
+                    edit = container.editExportedFiles,
                 )
             }
             // بند ۸-۲: «ویرایش پروفایل» (ویرایش در حافظه؛ کپی کد در کلیپ‌بورد). فاز C (C-8c): «ذخیره و تأیید» فقط در user_profile.
@@ -847,6 +851,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     onCloseViewer = exportedFilesViewModel::closeViewer,
                     onOpenClear = exportedFilesViewModel::openClear,
                     onCloseClear = exportedFilesViewModel::closeClear,
+                    onSave = exportedFilesViewModel::save,
+                    onDelete = exportedFilesViewModel::delete,
+                    onClearAll = exportedFilesViewModel::clearAll,
                 )
             } else if (screen == SCREEN_PROFILE) {
                 // بند ۸-۲: بی نوار پایین؛ «‹» و Back به صفحهٔ مبدأ. فاز C (C-8c): «ذخیره و تأیید» (میزبان بیرون از setContent).
@@ -895,7 +902,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 BalancesScreen(
                     state = balState,
                     onBack = reportsViewModel::closeAdvancedReport,
-                    onExport = balancesViewModel::export,
+                    onExport = balancesViewModel::exportExcel,
+                    onExportPdf = balancesViewModel::exportPdf,
                     onOpenPeriodSheet = balancesViewModel::openPeriodSheet,
                     onClosePeriodSheet = balancesViewModel::closePeriodSheet,
                     onPeriod = balancesViewModel::selectPeriod,
@@ -965,7 +973,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     actions = TrialBalanceActions(
                         onBack = reportsViewModel::closeAdvancedReport,
                         onColumns = trialBalanceViewModel::setFourColumns,
-                        onExport = trialBalanceViewModel::export,
+                        onExport = trialBalanceViewModel::exportExcel,
+                        onExportPdf = trialBalanceViewModel::exportPdf,
                         onSearch = trialBalanceViewModel::setSearch,
                         onNoZero = trialBalanceViewModel::toggleNoZero,
                         onOpenPeriodSheet = trialBalanceViewModel::openPeriodSheet,
@@ -1277,6 +1286,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             PermissionsProfileEffects(permissionsViewModel, settingsViewModel, profileViewModel, onToast = { toast = it }) {
                 if (profileReturn == SCREEN_HOME) openHome() else openMore()
             }
+            // فاز C (C-9b): فایل خروجی گزارش‌ها در Downloads، «ذخیره»ی بایگانی با SAF و پیام‌های بایگانی.
+            ExportEffects(balancesViewModel, trialBalanceViewModel, exportedFilesViewModel) { toast = it }
             notice?.let { LinkedDocumentNoticeDialog(it, noticeTheme) { notice = null } }
             toast?.let { t ->
                 TransactionToast(t, onUndo = undoDelete, onDone = { if (toast?.id == t.id) toast = null }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp))

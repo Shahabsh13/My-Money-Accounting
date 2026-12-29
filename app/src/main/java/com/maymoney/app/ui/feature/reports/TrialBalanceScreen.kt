@@ -75,6 +75,8 @@ class TrialBalanceActions(
     val onBack: () -> Unit = {},
     val onColumns: (Boolean) -> Unit = {},
     val onExport: () -> Unit = {},
+    /** «خروجی PDF» (فاز C، C-9b)؛ پیش‌فرض همان [onExport] برای سازگاری. */
+    val onExportPdf: () -> Unit = onExport,
     val onSearch: (String) -> Unit = {},
     val onNoZero: () -> Unit = {},
     val onOpenPeriodSheet: () -> Unit = {},
@@ -257,7 +259,7 @@ private fun HeaderCard(state: TrialBalanceUiState, p: TrialPalette, actions: Tri
                 }
             }
             SquareButton(Lucide.FileSpreadsheet, 14.dp, p.Emerald, 26.3.dp, "خروجی اکسل", p, true, actions.onExport)
-            SquareButton(Lucide.FileText, 14.dp, p.Rose, 26.3.dp, "خروجی PDF", p, true, actions.onExport)
+            SquareButton(Lucide.FileText, 14.dp, p.Rose, 26.3.dp, "خروجی PDF", p, true, actions.onExportPdf)
         }
         Spacer(Modifier.height(7.5.dp))
         Row(

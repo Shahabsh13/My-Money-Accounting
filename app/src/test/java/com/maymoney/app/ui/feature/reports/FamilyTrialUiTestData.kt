@@ -53,6 +53,8 @@ object FamilyTrialUiTestData {
         theme: String? = null,
         names: Names = Names(FamilyTrialTestData.projects, FamilyTrialTestData.familyMembers),
         transactions: List<com.maymoney.app.domain.model.Transaction> = AdvancedReportsTestData.transactions,
+        edit: com.maymoney.app.domain.usecase.exports.EditExportedFilesUseCase? = null,
+        clock: () -> com.maymoney.app.ui.feature.exported.ExportMoment = { com.maymoney.app.ui.feature.exported.ExportMoment(1767000000000L, 1404, 10, 8, 12, 50) },
     ): Setup {
         val values = mutableMapOf<String, String>()
         if (theme != null) values["hesabno:theme"] = theme
@@ -64,7 +66,7 @@ object FamilyTrialUiTestData {
             AccountExtraFields::text,
         )
         val family = FamilyProjectViewModel(GetFamilyProjectReportUseCase(advanced, accounts, names), stored) { ReportsAdvancedUiTestData.today }
-        val trial = TrialBalanceViewModel(balances, stored, { ReportsAdvancedUiTestData.today }, { ReportsAdvancedUiTestData.today })
+        val trial = TrialBalanceViewModel(balances, stored, { ReportsAdvancedUiTestData.today }, { ReportsAdvancedUiTestData.today }, edit, clock)
         family.open()
         trial.open()
         return Setup(stored, advanced, family, trial, names)

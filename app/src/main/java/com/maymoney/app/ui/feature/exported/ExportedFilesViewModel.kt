@@ -5,11 +5,14 @@ import androidx.lifecycle.viewModelScope
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.ExportedFileRecord
+import com.maymoney.app.domain.model.ExportedFileSavePlan
 import com.maymoney.app.domain.model.ExportedFileTab
 import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.usecase.backup.ExportedFilesRules
+import com.maymoney.app.domain.usecase.exports.EditExportedFilesUseCase
 import com.maymoney.app.ui.feature.home.HomeSettings
 import com.maymoney.app.ui.feature.home.RelativeDateLabel
+import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,13 +21,16 @@ import kotlinx.coroutines.launch
 /**
  * صفحهٔ فقط-خواندنی «فایل‌های خروجی و بایگانی گزارش‌ها» (بند ۷-۲، `yq`). قلم‌های `hesabno:exported_files` را با [getFiles]
  * می‌خواند (لوگوهای 069 مقدارهای «بانک X» با [getLogos]) و زبانه/جست‌وجو/نمایشگر را با [ExportedFilesRules] در حافظه می‌سازد.
- * هیچ چیز نمی‌نویسد: «ذخیره»، حذف یک قلم و «حذف همه» فقط ظاهرند. [today] امروز تهران برای برچسب تاریخ سلول‌های جدول.
+ * [today] امروز تهران برای برچسب تاریخ سلول‌های جدول. فاز C (C-9b، با [edit]): حذف یک قلم ([delete]، فقط همان قلم B141)، «حذف همه»
+ * ([clearAll]) فقط در `hesabno:exported_files` پایگاه پیش‌نمایش با پیام‌های `yq`، و «ذخیره» ([save]): طرح `j` در
+ * [ExportedFilesUiState.saveRequest] برای میزبان (ذخیرهٔ دستگاه) و پیام فقط پس از ذخیرهٔ موفق ([saveDone]، B138).
  */
 class ExportedFilesViewModel(
     private val getFiles: suspend () -> List<ExportedFileRecord>,
     private val getLogos: suspend (List<ExportedFileRecord>) -> Map<String, ByteArray>,
     private val storedValues: StoredValueRepository,
     private val today: () -> JalaliDate,
+    private val edit: EditExportedFilesUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(ExportedFilesUiState())
     val state: StateFlow<ExportedFilesUiState> = _state.asStateFlow()
@@ -72,6 +78,55 @@ class ExportedFilesViewModel(
     fun closeClear() {
         _state.value = _state.value.copy(clearOpen = false)
     }
+
+    private fun position(index: Int): Int? = files.getOrNull(index)?.position?.takeIf { it >= 0 }
+
+    /** «ذخیره»/«ذخیره فایل» (`j`): بی محتوا ⇒ فقط پیام WebView؛ وگرنه درخواست ذخیره برای میزبان. */
+    fun save(index: Int) {
+        val use = edit ?: return
+        val pos = position(index) ?: return
+        viewModelScope.launch {
+            val plan = use.savePlan(pos) ?: return@launch
+            _state.value = if (plan.bytes == null) _state.value.copy(toast = toast(plan.toast)) else _state.value.copy(saveRequest = plan)
+        }
+    }
+
+    /** میزبان درخواست ذخیره را تمام کرد: [saved] ⇒ پیام `j`؛ لغو/شکست ⇒ بی پیام. */
+    fun saveDone(saved: Boolean) {
+        val plan: ExportedFileSavePlan = _state.value.saveRequest ?: return
+        _state.value = _state.value.copy(saveRequest = null, toast = if (saved) toast(plan.toast) else _state.value.toast)
+    }
+
+    /** حذف یک قلم (`N`): بستن نمایشگر همان قلم، خواندن دوباره و پیام. */
+    fun delete(index: Int) {
+        val use = edit ?: return
+        val pos = position(index) ?: return
+        val title = files.getOrNull(index)?.title
+        viewModelScope.launch {
+            val message = use.delete(pos, title) ?: return@launch
+            val viewer = _state.value.viewer?.takeUnless { it.index == index }
+            files = getFiles()
+            logos = getLogos(files)
+            render(_state.value.copy(viewer = viewer, toast = toast(message)))
+        }
+    }
+
+    /** «حذف همه» (`y`). */
+    fun clearAll() {
+        val use = edit ?: return
+        viewModelScope.launch {
+            val message = use.clear()
+            files = getFiles()
+            logos = getLogos(files)
+            render(_state.value.copy(clearOpen = false, viewer = null, toast = toast(message)))
+        }
+    }
+
+    fun consumeToast() {
+        _state.value = _state.value.copy(toast = null)
+    }
+
+    private fun toast(label: String) = TransactionToastUi(TransactionToastUi.nextId(), label)
 
     private fun render(base: ExportedFilesUiState) {
         val view = ExportedFilesRules.view(files, base.tab, base.query)

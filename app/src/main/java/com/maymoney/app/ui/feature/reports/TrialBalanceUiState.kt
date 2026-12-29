@@ -22,6 +22,8 @@ data class TrialBalanceUiState(
     val chips: List<Pair<String, String>> = emptyList(),
     val group: TrialGroupUi? = null,
     val statement: TrialStatementUi? = null,
+    /** فاز C (C-9b): فایل خروجی تازه برای ذخیرهٔ میزبان. */
+    val download: com.maymoney.app.domain.model.ExportFile? = null,
 )
 
 /**

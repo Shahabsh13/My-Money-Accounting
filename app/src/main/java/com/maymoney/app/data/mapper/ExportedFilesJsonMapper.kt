@@ -37,6 +37,7 @@ object ExportedFilesJsonMapper {
             tableRows = table.map { row -> row.values.map(::jsString) },
             hasContentHtml = !html.isNullOrEmpty(),
             report = ExportedHtmlReportMapper.parse(html),
+            position = index,
         )
     }
 

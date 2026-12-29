@@ -25,4 +25,8 @@ interface StoredValueDao {
 
     @Query("DELETE FROM stored_values")
     suspend fun deleteAll()
+
+    /** حذف یک کلید (فاز C، C-9b: «حذف همه»ی فایل‌های خروجی = `__safeRemove("hesabno:exported_files")`). */
+    @Query("DELETE FROM stored_values WHERE storageKey = :storageKey")
+    suspend fun delete(storageKey: String)
 }

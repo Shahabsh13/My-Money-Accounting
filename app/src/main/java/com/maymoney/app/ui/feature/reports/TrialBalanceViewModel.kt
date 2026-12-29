@@ -5,6 +5,10 @@ import androidx.lifecycle.viewModelScope
 import com.maymoney.app.core.format.NumberFormatPreference
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.Account
+import com.maymoney.app.domain.model.ExportFile
+import com.maymoney.app.domain.model.ExportStamp
+import com.maymoney.app.domain.model.TrialExportRow
+import com.maymoney.app.domain.model.TrialExportTotals
 import com.maymoney.app.domain.model.Installment
 import com.maymoney.app.domain.model.Loan
 import com.maymoney.app.domain.model.StatementDocument
@@ -13,6 +17,11 @@ import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.usecase.reports.ReportCalendar
 import com.maymoney.app.domain.usecase.reports.advanced.GetBalancesReportUseCase
 import com.maymoney.app.domain.usecase.reports.advanced.TrialBalanceRules
+import com.maymoney.app.domain.usecase.exports.EditExportedFilesUseCase
+import com.maymoney.app.domain.usecase.exports.ExportFileRules
+import com.maymoney.app.domain.usecase.exports.TrialBalanceExportRules
+import com.maymoney.app.ui.feature.exported.ExportClock
+import com.maymoney.app.ui.feature.exported.ExportMoment
 import com.maymoney.app.ui.feature.home.HomeFormatter
 import com.maymoney.app.ui.feature.home.HomeSettings
 import com.maymoney.app.ui.feature.home.RelativeDateLabel
@@ -25,7 +34,8 @@ import kotlinx.coroutines.launch
 /**
  * «ترازنامه آزمایشی استاندارد» (`tq`، بند 9-6)، فقط-خواندنی. هر ورود مثل WebView از نو است (۲ ستونه، «تمام اسناد»)؛ ستون‌ها، بازه،
  * جست‌وجو، «بدون صفر»، پنجرهٔ سرفصل (ردیف باز، جست‌وجو و «بدون صفر» خودش که از جدول اصلی می‌آید) و ریز صورتحساب فقط در حافظه‌اند.
- * «بازه دستی» (تقویم)، خروجی اکسل/PDF و لمس سند در فاز A فقط ثبت می‌شوند. اصلاح‌های Native: هفته B7، برچسب سال B6، اشخاص با
+ * «بازه دستی» (تقویم) و لمس سند فقط ثبت می‌شوند. فاز C (C-9b): خروجی اکسل/PDF (`q$`/`Y$`) روی برگ‌های کل درخت همان بازه (`F`) و
+ * جمع‌های Native: رکورد در `hesabno:exported_files` پایگاه پیش‌نمایش ([edit]) و فایل در [TrialBalanceUiState.download]؛ بی [edit] فقط ثبت. اصلاح‌های Native: هفته B7، برچسب سال B6، اشخاص با
  * زیرحساب B36، وام‌ها تا پایان بازه B37 (تأیید مالک).
  */
 class TrialBalanceViewModel(
@@ -33,6 +43,8 @@ class TrialBalanceViewModel(
     private val storedValues: StoredValueRepository,
     private val today: () -> JalaliDate,
     private val localToday: () -> JalaliDate = today,
+    private val edit: EditExportedFilesUseCase? = null,
+    private val clock: () -> ExportMoment = ExportClock::now,
 ) : ViewModel() {
     private val _state = MutableStateFlow(TrialBalanceUiState())
     val state: StateFlow<TrialBalanceUiState> = _state.asStateFlow()
@@ -120,7 +132,30 @@ class TrialBalanceViewModel(
 
     fun closeStatement() { view.statement = null; render() }
 
-    fun export() { unwired += ReportsUnwiredAction.EXPORT }
+    fun export() = exportExcel()
+
+    /** «خروجی اکسل (Excel)» (`H` ⇒ `q$`). */
+    fun exportExcel() = exportFile { rows, totals, stamp -> TrialBalanceExportRules.excel(rows, totals, stamp) }
+
+    /** «خروجی PDF» (`ke` ⇒ `Y$`). */
+    fun exportPdf() = exportFile { rows, totals, stamp -> TrialBalanceExportRules.pdf(rows, totals, stamp) }
+
+    /** میزبان فایل را ذخیره کرد (یا نتوانست). */
+    fun consumeDownload() { _state.value = _state.value.copy(download = null) }
+
+    private fun exportFile(build: (List<TrialExportRow>, TrialExportTotals, ExportStamp) -> ExportFile) {
+        val use = edit ?: run { unwired += ReportsUnwiredAction.EXPORT; return }
+        viewModelScope.launch {
+            val d = data ?: Data(getReport.accounts(), getReport.documents(), getReport.loans(), getReport.installments()).also { data = it }
+            val r = report(d)
+            val totals = TrialExportTotals(r.totalDebits, r.totalCredits, r.debitBalance, r.creditBalance)
+            val m = clock()
+            val stamp = ExportStamp(m.timestamp, ExportFileRules.createdAt(m.year, m.month, m.day, m.hour, m.minute), today().toStorageString(), display.numberFormatRaw)
+            val file = build(TrialBalanceExportRules.flatten(r.groups), totals, stamp)
+            use.record(file)
+            _state.value = _state.value.copy(download = file)
+        }
+    }
 
     fun tapDocument(@Suppress("UNUSED_PARAMETER") position: Int) { unwired += ReportsUnwiredAction.DOCUMENT_ROW }
 
@@ -134,7 +169,7 @@ class TrialBalanceViewModel(
                 display = HomeSettings(numberFormatRaw = numFormat, themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue)
             }
             val d = data ?: Data(getReport.accounts(), getReport.documents(), getReport.loans(), getReport.installments()).also { data = it }
-            _state.value = state(d, view, display, today().toStorageString(), localToday())
+            _state.value = state(d, view, display, today().toStorageString(), localToday()).copy(download = _state.value.download)
         }
     }
 

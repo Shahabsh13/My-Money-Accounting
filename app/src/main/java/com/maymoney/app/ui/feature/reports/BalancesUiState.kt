@@ -2,7 +2,7 @@ package com.maymoney.app.ui.feature.reports
 
 /**
  * وضعیت «گزارش مانده ها» (`tU`، بند 9-5): کارت‌های سرفصل، برچسب بازه و برگهٔ بازه، فهرست حساب‌های یک سرفصل ([drill]) و ریز اسناد
- * یک حساب ([overlay]). همه در حافظه؛ هیچ نوشتنی.
+ * یک حساب ([overlay]). همه در حافظه. فاز C (C-9b): [download] فایل خروجی تازه برای ذخیرهٔ میزبان.
  */
 data class BalancesUiState(
     val loaded: Boolean = false,
@@ -13,6 +13,7 @@ data class BalancesUiState(
     val cards: List<BalanceCardUi> = emptyList(),
     val drill: BalanceDrillUi? = null,
     val overlay: BalanceOverlayUi? = null,
+    val download: com.maymoney.app.domain.model.ExportFile? = null,
 )
 
 /** کارت سرفصل: [tone] رنگ مبلغ (`rose` | `emerald` | `sky` | `plain` | `zero` | `purple` | `orange` | `teal`). */

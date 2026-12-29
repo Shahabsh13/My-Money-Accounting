@@ -6,6 +6,9 @@ import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.AccountBalance
 import com.maymoney.app.domain.model.BalanceAccountRow
+import com.maymoney.app.domain.model.BalanceExportAccount
+import com.maymoney.app.domain.model.ExportFile
+import com.maymoney.app.domain.model.ExportStamp
 import com.maymoney.app.domain.model.Installment
 import com.maymoney.app.domain.model.Loan
 import com.maymoney.app.domain.model.StatementDocument
@@ -14,6 +17,11 @@ import com.maymoney.app.domain.usecase.reports.ReportCalendar
 import com.maymoney.app.domain.usecase.reports.advanced.BalancesRules
 import com.maymoney.app.domain.usecase.reports.advanced.ExpenseIncomeRules
 import com.maymoney.app.domain.usecase.reports.advanced.GetBalancesReportUseCase
+import com.maymoney.app.domain.usecase.exports.BalancesExportRules
+import com.maymoney.app.domain.usecase.exports.EditExportedFilesUseCase
+import com.maymoney.app.domain.usecase.exports.ExportFileRules
+import com.maymoney.app.ui.feature.exported.ExportClock
+import com.maymoney.app.ui.feature.exported.ExportMoment
 import com.maymoney.app.ui.feature.home.HomeFormatter
 import com.maymoney.app.ui.feature.home.HomeSettings
 import com.maymoney.app.ui.feature.home.RelativeDateLabel
@@ -25,7 +33,9 @@ import kotlinx.coroutines.launch
 
 /**
  * صفحهٔ فقط-خواندنی «گزارش مانده ها» (`tU`، بند 9-5). هر ورود مثل WebView از نو است (بازهٔ «تمام تراکنش‌ها»، کارت‌ها)؛ بازه، سرفصل
- * باز، جست‌وجو، «بدون صفر»، زیرحساب باز و ریز اسناد فقط در حافظه‌اند. خروجی اکسل/PDF و «انتخاب تاریخ» در فاز A فقط ثبت می‌شوند.
+ * باز، جست‌وجو، «بدون صفر»، زیرحساب باز و ریز اسناد فقط در حافظه‌اند. «انتخاب تاریخ» فقط ثبت می‌شود. فاز C (C-9b): خروجی اکسل/PDF
+ * (`X$`/`K$`) با ماندهٔ همان بازهٔ Native روی همهٔ سرفصل‌ها: رکورد در `hesabno:exported_files` پایگاه پیش‌نمایش ([edit]) و فایل در
+ * [BalancesUiState.download] برای میزبان (ذخیره در دستگاه)؛ بی [edit] فقط ثبت می‌شود.
  * اصلاح‌های Native: هفته B7، ماندهٔ پایان بازه B33، فهرست حساب‌های بی `parentId` B32.
  */
 class BalancesViewModel(
@@ -33,6 +43,8 @@ class BalancesViewModel(
     private val storedValues: StoredValueRepository,
     private val today: () -> JalaliDate,
     private val localToday: () -> JalaliDate = today,
+    private val edit: EditExportedFilesUseCase? = null,
+    private val clock: () -> ExportMoment = ExportClock::now,
 ) : ViewModel() {
     private val _state = MutableStateFlow(BalancesUiState())
     val state: StateFlow<BalancesUiState> = _state.asStateFlow()
@@ -103,7 +115,34 @@ class BalancesViewModel(
 
     fun closeOverlay() { overlayId = null; render() }
 
-    fun export() { unwired += ReportsUnwiredAction.EXPORT }
+    fun export() = exportExcel()
+
+    /** «خروجی فایل اکسل …» (`re` ⇒ `X$`). */
+    fun exportExcel() = exportFile { accounts, stamp -> BalancesExportRules.excel(accounts, stamp) }
+
+    /** «خروجی PDF» (`K` ⇒ `K$`). */
+    fun exportPdf() = exportFile { accounts, stamp -> BalancesExportRules.pdf(accounts, stamp) }
+
+    /** میزبان فایل را ذخیره کرد (یا نتوانست). */
+    fun consumeDownload() { _state.value = _state.value.copy(download = null) }
+
+    private fun exportFile(build: (List<BalanceExportAccount>, ExportStamp) -> ExportFile) {
+        val use = edit ?: run { unwired += ReportsUnwiredAction.EXPORT; return }
+        viewModelScope.launch {
+            val d = data ?: Data(getReport.accounts(), getReport.documents(), getReport.loans(), getReport.installments(), getReport.logoKeys()).also { data = it }
+            val range = BalancesRules.period(kind, today().toStorageString())
+            val balances = BalancesRules.balances(d.accounts, d.docs.map { it.report.document }, range)
+            val accounts = d.accounts.mapIndexed { i, a ->
+                val b = balances.getOrNull(i)
+                BalanceExportAccount(a.code, a.name, a.group, getReport.extra(a, "groupName"), a.nature, if (b == null || b.invalidAmount) 0L else b.balance)
+            }
+            val m = clock()
+            val stamp = ExportStamp(m.timestamp, ExportFileRules.createdAt(m.year, m.month, m.day, m.hour, m.minute), today().toStorageString(), display.numberFormatRaw)
+            val file = build(accounts, stamp)
+            use.record(file)
+            _state.value = _state.value.copy(download = file)
+        }
+    }
 
     fun tapDocument(@Suppress("UNUSED_PARAMETER") position: Int) { unwired += ReportsUnwiredAction.DOCUMENT_ROW }
 
@@ -125,7 +164,7 @@ class BalancesViewModel(
             _state.value = state(
                 d.accounts, balances, ledger, d.docs, d.loans, d.installments, range.label, kind, sheet, group, search, noZero, expanded, overlayId,
                 display, localToday(), extra, d.logoKeys, logos,
-            )
+            ).copy(download = _state.value.download)
         }
     }
 

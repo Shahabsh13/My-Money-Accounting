@@ -19,4 +19,8 @@ data class ExportedFilesUiState(
     val hasAny: Boolean = false,
     val viewer: ExportedFileUi? = null,
     val clearOpen: Boolean = false,
+    /** فاز C (C-9b): پیام سراسری پس از حذف/«حذف همه»/«ذخیره». */
+    val toast: com.maymoney.app.ui.feature.transactions.TransactionToastUi? = null,
+    /** فاز C (C-9b): فایلی که میزبان باید در دستگاه ذخیره کند (پیام پس از [ExportedFilesViewModel.saveDone]). */
+    val saveRequest: com.maymoney.app.domain.model.ExportedFileSavePlan? = null,
 )

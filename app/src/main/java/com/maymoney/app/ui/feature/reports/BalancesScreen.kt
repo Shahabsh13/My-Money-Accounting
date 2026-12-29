@@ -70,6 +70,7 @@ fun BalancesScreen(
     modifier: Modifier = Modifier,
     onBack: () -> Unit = {},
     onExport: () -> Unit = {},
+    onExportPdf: () -> Unit = onExport,
     onOpenPeriodSheet: () -> Unit = {},
     onClosePeriodSheet: () -> Unit = {},
     onPeriod: (String) -> Unit = {},
@@ -99,13 +100,13 @@ fun BalancesScreen(
                 if (state.loaded) {
                     val drill = state.drill
                     if (drill == null) {
-                        BalHeader(p, "گزارش مانده ها", null, "بازگشت به منوی گزارش‌ها", onBack, onExport)
+                        BalHeader(p, "گزارش مانده ها", null, "بازگشت به منوی گزارش‌ها", onBack, onExport, onExportPdf)
                         Spacer(Modifier.height(11.25.dp))
                         Column(Modifier.padding(horizontal = 15.dp), verticalArrangement = Arrangement.spacedBy(9.375.dp)) {
                             state.cards.forEach { GroupCard(it, p) { onGroup(it.key) } }
                         }
                     } else {
-                        DrillPage(drill, p, onBackToGroups, onExport, onSearch, onNoZero, onRow, onAccount)
+                        DrillPage(drill, p, onBackToGroups, onExport, onExportPdf, onSearch, onNoZero, onRow, onAccount)
                     }
                 }
             }
@@ -119,7 +120,7 @@ fun BalancesScreen(
 private val HEADER_SHAPE = RoundedCornerShape(bottomStart = 22.5.dp, bottomEnd = 22.5.dp)
 
 @Composable
-private fun BalHeader(p: LedgerReportsPalette, title: String, extra: (@Composable () -> Unit)?, backLabel: String, onBack: () -> Unit, onExport: () -> Unit, sub: String? = null, crumb: String? = null) {
+private fun BalHeader(p: LedgerReportsPalette, title: String, extra: (@Composable () -> Unit)?, backLabel: String, onBack: () -> Unit, onExport: () -> Unit, onExportPdf: () -> Unit, sub: String? = null, crumb: String? = null) {
     Column(
         Modifier.fillMaxWidth().clip(HEADER_SHAPE)
             .background(Brush.horizontalGradient(listOf(p.HeaderStart, p.HeaderMid, p.HeaderEnd)))
@@ -142,8 +143,8 @@ private fun BalHeader(p: LedgerReportsPalette, title: String, extra: (@Composabl
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
-                listOf(Lucide.FileSpreadsheet to "خروجی فایل اکسل کل مانده‌ها", Lucide.FileText to "خروجی PDF").forEach { (icon, label) ->
-                    Box(Modifier.size(33.8.dp).box(p.HeaderButton, null, 15.dp).tap(onExport).semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
+                listOf(Triple(Lucide.FileSpreadsheet, "خروجی فایل اکسل کل مانده‌ها", onExport), Triple(Lucide.FileText, "خروجی PDF", onExportPdf)).forEach { (icon, label, action) ->
+                    Box(Modifier.size(33.8.dp).box(p.HeaderButton, null, 15.dp).tap(action).semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
                         LucideIcon(icon, 18.dp, p.White)
                     }
                 }
@@ -314,6 +315,7 @@ private fun DrillPage(
     p: LedgerReportsPalette,
     onBack: () -> Unit,
     onExport: () -> Unit,
+    onExportPdf: () -> Unit,
     onSearch: (String) -> Unit,
     onNoZero: () -> Unit,
     onRow: (String) -> Unit,
@@ -333,7 +335,7 @@ private fun DrillPage(
                 WebText(d.countText, 10f, p.SkyLight, lineHeight = 15f, mono = true)
             }
         }
-    }, "بازگشت به سرفصل‌های اصلی", onBack, onExport, sub = d.codeText, crumb = d.title)
+    }, "بازگشت به سرفصل‌های اصلی", onBack, onExport, onExportPdf, sub = d.codeText, crumb = d.title)
     Spacer(Modifier.height(11.25.dp))
     Row(Modifier.padding(horizontal = 15.dp), horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
         Row(Modifier.weight(1f).height(33.dp).box(p.Box850, p.Line, 15.dp).padding(horizontal = 13.dp), verticalAlignment = Alignment.CenterVertically) {
