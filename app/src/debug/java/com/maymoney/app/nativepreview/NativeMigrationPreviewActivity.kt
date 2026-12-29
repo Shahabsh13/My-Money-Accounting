@@ -63,7 +63,6 @@ import com.maymoney.app.ui.feature.payambank.PayambankViewModel
 import com.maymoney.app.ui.feature.projects.ProjectFamilyScreen
 import com.maymoney.app.ui.feature.projects.ProjectFamilyUiState
 import com.maymoney.app.ui.feature.projects.ProjectFamilyViewModel
-import com.maymoney.app.ui.feature.backup.BackupScreen
 import com.maymoney.app.ui.feature.backup.BackupViewModel
 import com.maymoney.app.ui.feature.exported.ExportedFilesScreen
 import com.maymoney.app.ui.feature.exported.ExportedFilesViewModel
@@ -393,6 +392,18 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     storedValues = container.storedValueRepository,
                     today = { PersianToday.current().toStorageString() },
                     permissions = container.editPermissions,
+                    // برش پشتیبان‌گیری: بازیابی JSON اجرای اول (B147 جایگزین شد).
+                    restoreBackup = { text -> container.backupWriteRepository.onboardingRestore(text) },
+                    restoredProfile = {
+                        container.profilePageRepository.profile()?.let { pr ->
+                            val parts = pr.fullName.orEmpty().trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+                            Triple(
+                                pr.firstName?.trim()?.takeIf { it.isNotEmpty() } ?: parts.firstOrNull().orEmpty(),
+                                pr.lastName?.trim()?.takeIf { it.isNotEmpty() } ?: parts.drop(1).joinToString(" "),
+                                pr.mobile?.trim().orEmpty(),
+                            )
+                        }
+                    },
                 )
             }
             initializer {
@@ -420,6 +431,9 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     checkHealth = { container.getBackupPage.checkHealth() },
                     storedValues = container.storedValueRepository,
                     today = PersianToday::current,
+                    // برش پشتیبان‌گیری (نسخهٔ نصبی): همهٔ نوشتن‌ها روی همین پایگاه (هرگز kv_store، هرگز hesabno:currency).
+                    writes = container.backupWriteRepository,
+                    bankLogo = container::bankLogo,
                 )
             }
             initializer {
@@ -870,21 +884,13 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 // بند ۶-۲: مثل WebView نوار پایین ندارد؛ فاز C (C-9 بخش ۱): پنجره‌های نوشتنی (میزبان بیرون از setContent، سقف اندازهٔ متد).
                 FiscalYearsHost(fiscalYearsViewModel, openMore)
             } else if (screen == SCREEN_BACKUP) {
-                val backupState by backupViewModel.state.collectAsState()
-                // بند ۷-۲: پنجرهٔ تمام‌صفحهٔ `vq`؛ Back اول لایهٔ ریست را می‌بندد. اتصال/همگام‌سازی درایو، دانلود JSON/اکسل، پارمیس،
-                // انتخاب فایل، ریست‌ها و «تعمیر ایمن» وصل نیستند (هیچ نوشتن؛ ممیزی بند ۷).
-                val closeBackup = {
-                    if (backupReturn == SCREEN_EXPORTED) openExported(SCREEN_MORE) else openMore()
-                }
-                BackHandler { if (backupState.resetOpen) backupViewModel.closeReset() else closeBackup() }
-                BackupScreen(
-                    state = backupState,
-                    onClose = closeBackup,
-                    onOpenExportedFiles = { openExported(SCREEN_BACKUP) },
-                    onTab = backupViewModel::selectTab,
-                    onHealthCheck = backupViewModel::runHealthCheck,
-                    onOpenReset = backupViewModel::openReset,
-                    onCloseReset = backupViewModel::closeReset,
+                // بند ۷-۲ + برش پشتیبان‌گیری: پنجرهٔ تمام‌صفحهٔ `vq` با همهٔ دکمه‌ها وصل (میزبان در BackupEffects.kt، سقف اندازهٔ متد)؛
+                // Back اول پنجرهٔ PIN، سپس لایهٔ ریست را می‌بندد.
+                BackupHost(
+                    backupViewModel,
+                    onClose = { if (backupReturn == SCREEN_EXPORTED) openExported(SCREEN_MORE) else openMore() },
+                    onOpenExported = { openExported(SCREEN_BACKUP) },
+                    onToast = { toast = it },
                 )
             } else if (screen == SCREEN_EXPORTED) {
                 val exportedState by exportedFilesViewModel.state.collectAsState()
@@ -1354,6 +1360,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             // فاز C (C-9b): فایل خروجی گزارش‌ها در Downloads، «ذخیره»ی بایگانی با SAF و پیام‌های بایگانی.
             ExportEffects(balancesViewModel, trialBalanceViewModel, exportedFilesViewModel, statementViewModel) { toast = it }
             // اجرای اول روی همهٔ صفحه‌ها (پس از بقیه تا Back آن مقدم باشد). پایان ⇒ خانه دوباره خوانده می‌شود.
+            OnboardingRestoreEffects(onboardingViewModel)
             OnboardingHost(onboardingViewModel, onExit = { if (installedAppEntry) finish() else onboardingViewModel.closePreview() }) {
                 if (installedAppEntry) openHome() else homeViewModel.refresh()
             }

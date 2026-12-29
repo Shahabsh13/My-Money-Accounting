@@ -27,7 +27,10 @@ import kotlinx.coroutines.sync.withLock
  * - [previewStart]: پیش‌نمایش debug (مثل `?firstRun=1`): همیشه باز می‌شود.
  * - گام دسترسی‌ها همان قاعده و همان مسیر درخواست «مدیریت دسترسی‌ها» را دارد ([permissions]، C-8c): کلید روشن ⇒ خاموش در
  *   `hesabno:permissions`، خاموش ⇒ پنجرهٔ مجوز اندروید با [OnboardingUiState.deviceRequest] در میزبان و پاسخ با [deviceRequestDone].
- * - **B147:** دکمه‌های بازیابی پیام راست [OnboardingRules.RESTORE_UNAVAILABLE] می‌دهند (بازیابی Native هنوز وصل نیست).
+ * - بازیابی (برش پشتیبان‌گیری؛ **B147 جایگزین شد**): «بازیابی از گوگل درایو» / «انتخاب فایل پشتیبان» مثل 217 فایل را با انتخابگر
+ *   اندروید می‌گیرند ([OnboardingUiState.restoreRequest] در میزبان) و [restoreText] همان `applyBackupJsonString` را با [restoreBackup]
+ *   (`BackupWriteRepository.onboardingRestore`، همه‌چیز یا هیچ، بی `hesabno:currency`) اجرا می‌کند؛ موفقیت ⇒ نام/موبایل از پروفایل
+ *   بازیابی‌شده ([restoredProfile]) و برچسب «بعدی» بی پیکان.
  *
  * کنش‌ها زیر یک قفل به ترتیب اجرا می‌شوند (مثل قفل ۲۱۰ms جابه‌جایی گام‌های 217 که دو لمس پیاپی را یکی نمی‌کند).
  */
@@ -36,6 +39,10 @@ class OnboardingViewModel(
     private val storedValues: StoredValueRepository,
     private val today: () -> String,
     private val permissions: EditPermissionsUseCase? = null,
+    /** بازیابی JSON اجرای اول (`applyBackupJsonString`)؛ null = بی نوشتن (آزمون‌ها). */
+    private val restoreBackup: (suspend (String) -> com.maymoney.app.domain.model.BackupWriteResult)? = null,
+    /** پروفایل پس از بازیابی: نام، نام خانوادگی، موبایل (`firstName || fullName` …). */
+    private val restoredProfile: suspend () -> Triple<String, String, String>? = { null },
 ) : ViewModel() {
     private val _state = MutableStateFlow(OnboardingUiState())
     val state: StateFlow<OnboardingUiState> = _state.asStateFlow()
@@ -91,9 +98,38 @@ class OnboardingViewModel(
         _state.value = _state.value.copy(step = OnboardingStep.RESTORE)
     }
 
-    /** «بازیابی از گوگل درایو» / «انتخاب فایل پشتیبان» (B147). */
+    /** «بازیابی از گوگل درایو»: متن وضعیت پاک و انتخابگر درایو در میزبان (`readFromCloudDrive` ⇒ `pickCloudBackupToRestore`). */
     fun restore() {
-        _state.value = _state.value.copy(restoreStatus = OnboardingRules.RESTORE_UNAVAILABLE)
+        _state.value = _state.value.copy(restoreStatus = "", restoreRequest = OnboardingRestoreRequest.DRIVE)
+    }
+
+    /** «انتخاب فایل پشتیبان»: متن وضعیت پاک و انتخابگر فایل اندروید (`fileInput.click()`). */
+    fun restoreFile() {
+        _state.value = _state.value.copy(restoreStatus = "", restoreRequest = OnboardingRestoreRequest.FILE)
+    }
+
+    fun consumeRestoreRequest() { _state.value = _state.value.copy(restoreRequest = null) }
+
+    /** متن فایل انتخاب‌شده (null = لغو؛ [message] متن وضعیت بی بازیابی، مثل درایو ناموجود). */
+    fun restoreText(text: String?, message: String? = null) = act {
+        if (text == null) {
+            if (message != null) _state.value = _state.value.copy(restoreStatus = message)
+            return@act
+        }
+        val run = restoreBackup ?: return@act
+        val result = runCatching { run(text) }.getOrElse { com.maymoney.app.domain.model.BackupWriteResult(false, OnboardingRules.RESTORE_ERROR) }
+        if (!result.ok) {
+            _state.value = _state.value.copy(restoreStatus = result.message ?: OnboardingRules.RESTORE_ERROR)
+            return@act
+        }
+        val profile = restoredProfile()
+        _state.value = _state.value.copy(
+            restoreStatus = result.message.orEmpty(),
+            restored = true,
+            first = profile?.first ?: _state.value.first,
+            last = profile?.second ?: _state.value.last,
+            mobile = profile?.third ?: _state.value.mobile,
+        )
     }
 
     fun goProfile() = show(OnboardingStep.PROFILE)

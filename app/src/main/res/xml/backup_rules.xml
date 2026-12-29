@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
     <include domain="database" path="hesabno_native_store.db" />
+    <!-- Owner build nativeApp (backup slice 2026-12-29): the permanent Room file and its WAL (the -shm index is rebuilt by SQLite). -->
+    <include domain="database" path="maymoney.db" />
+    <include domain="database" path="maymoney.db-wal" />
     <include domain="file" path="hesabno_auto_backup.json" />
     <include domain="file" path="hesabno_auto_backup.bak.json" />
     <include domain="file" path="hesabno_attachments" />

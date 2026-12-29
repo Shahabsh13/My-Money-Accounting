@@ -70,9 +70,11 @@ fun BackupScreen(
     onOpenReset: () -> Unit = {},
     onCloseReset: () -> Unit = {},
     onUnwired: (BackupUnwiredAction) -> Unit = {},
+    actions: BackupActionCallbacks = BackupActionCallbacks(),
 ) {
     val density = LocalDensity.current
     val p = BackupPalette.forTheme(state.themeRaw)
+    val a = BackupActionsPalette.forTheme(state.themeRaw)
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
@@ -84,12 +86,17 @@ fun BackupScreen(
                 Column(
                     Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(18.75.dp),
                 ) {
-                    if (state.tab == BackupTab.BACKUP) BackupTabContent(state, p, onOpenReset, onUnwired) else RestoreTabContent(p, onUnwired)
+                    if (state.tab == BackupTab.BACKUP) {
+                        BackupTabContent(state, p, onOpenReset, onUnwired, a, actions)
+                    } else {
+                        RestoreTabContent(state, p, onUnwired, a, actions)
+                    }
                 }
                 Spacer(Modifier.height(12.dp))
-                HealthCard(state, p, onHealthCheck, onUnwired)
+                HealthCard(state, p, onHealthCheck, onUnwired, actions)
             }
             if (state.resetOpen) ResetDialog(p, onCloseReset, onUnwired)
+            state.pin?.let { BackupPinDialog(it, a, actions) }
         }
     }
 }
@@ -189,7 +196,14 @@ private fun CardTexts(title: String, desc: @Composable () -> Unit, p: BackupPale
 }
 
 @Composable
-private fun BackupTabContent(state: BackupUiState, p: BackupPalette, onOpenReset: () -> Unit, onUnwired: (BackupUnwiredAction) -> Unit) {
+private fun BackupTabContent(
+    state: BackupUiState,
+    p: BackupPalette,
+    onOpenReset: () -> Unit,
+    onUnwired: (BackupUnwiredAction) -> Unit,
+    a: BackupActionsPalette,
+    actions: BackupActionCallbacks,
+) {
     // آخرین پشتیبان‌گیری کامل + «N سند فعال».
     Card(p.CardBg, p.CardBorderSoft, 13.125f) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -275,8 +289,9 @@ private fun BackupTabContent(state: BackupUiState, p: BackupPalette, onOpenReset
     Spacer(Modifier.height(15.dp))
     // ریست برنامه (078: نشان «غیرقابل‌بازگشت»، عنوان «ریست برنامه»، بی‌توضیح).
     Column(Modifier.fillMaxWidth().topLine(p.Line).padding(top = 8.5.dp)) {
+      Column(Modifier.fillMaxWidth().fiscalBox(p.ResetBg, p.ResetBorder, RoundedCornerShape(15.dp)).padding(14.125.dp)) {
         Row(
-            Modifier.fillMaxWidth().fiscalBox(p.ResetBg, p.ResetBorder, RoundedCornerShape(15.dp)).padding(14.125.dp),
+            Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconBox(Lucide.Trash2, 30f, 16f, p.RoseBoxBg, null, p.RoseIcon)
@@ -300,6 +315,9 @@ private fun BackupTabContent(state: BackupUiState, p: BackupPalette, onOpenReset
                 FT("ریست برنامه", 11.25f, Color.White, p.ResetButtonWeight, 15f)
             }
         }
+        // B152: دکمهٔ 205 (WebView هرگز نشانش نمی‌دهد: 205 عنوان‌های قدیمی را می‌جوید و 078 عنوان را «ریست برنامه» کرده است).
+        if (state.safetyAvailable) BackupSafetyButton(a, actions.onRestoreSafety)
+      }
     }
 }
 
@@ -329,7 +347,13 @@ private fun ExportCard(
 }
 
 @Composable
-private fun RestoreTabContent(p: BackupPalette, onUnwired: (BackupUnwiredAction) -> Unit) {
+private fun RestoreTabContent(
+    state: BackupUiState,
+    p: BackupPalette,
+    onUnwired: (BackupUnwiredAction) -> Unit,
+    a: BackupActionsPalette,
+    actions: BackupActionCallbacks,
+) {
     Spacer(Modifier.height(12.dp))
     // کارت ابزار پارمیس (`hn-parmis-card`).
     Column(Modifier.fillMaxWidth().fiscalBox(p.ParmisBg, p.ParmisBorder, RoundedCornerShape(16.dp)).padding(15.dp)) {
@@ -368,15 +392,32 @@ private fun RestoreTabContent(p: BackupPalette, onUnwired: (BackupUnwiredAction)
             11f, p.Desc, p.Normal, 17.875f, maxLines = 4,
         )
         Spacer(Modifier.height(11.25.dp))
-        WideButton("انتخاب فایل پشتیبان از دستگاه", Lucide.Upload, p.PurpleButton, Modifier.fillMaxWidth()) {
-            onUnwired(BackupUnwiredAction.RESTORE_FROM_DEVICE)
+        WideButton(
+            if (state.analyzing) BackupStrings.ANALYZING else "انتخاب فایل پشتیبان از دستگاه", Lucide.Upload, p.PurpleButton,
+            Modifier.fillMaxWidth().analyzingAlpha(state.analyzing),
+        ) {
+            if (!state.analyzing) onUnwired(BackupUnwiredAction.RESTORE_FROM_DEVICE)
         }
+    }
+    state.rejected?.let {
+        Spacer(Modifier.height(15.dp))
+        BackupRejectedAlert(it, a)
+    }
+    state.preview?.let {
+        Spacer(Modifier.height(15.dp))
+        BackupAnalysisPanel(it, a, actions)
     }
 }
 
 /** کارت ثابت پایین 078 (`hesabno-health-card`): عنوان، دکمهٔ بررسی، نتیجه و بخش‌های خراب با «تعمیر ایمن» (فقط ظاهر). */
 @Composable
-private fun HealthCard(state: BackupUiState, p: BackupPalette, onCheck: () -> Unit, onUnwired: (BackupUnwiredAction) -> Unit) {
+private fun HealthCard(
+    state: BackupUiState,
+    p: BackupPalette,
+    onCheck: () -> Unit,
+    onUnwired: (BackupUnwiredAction) -> Unit,
+    actions: BackupActionCallbacks = BackupActionCallbacks(),
+) {
     val health = state.health
     Column(Modifier.fillMaxWidth().fiscalBox(p.HealthBg, p.HealthBorder, RoundedCornerShape(16.dp)).padding(13.dp)) {
         FT("بررسی سلامت داده‌ها", 12f, p.HealthTitle, FontWeight.Bold, 18f, modifier = Modifier.fillMaxWidth())
@@ -395,7 +436,12 @@ private fun HealthCard(state: BackupUiState, p: BackupPalette, onCheck: () -> Un
             Column(Modifier.padding(top = 10.dp)) {
                 FT(issue.name, 15f, p.HealthTitle, FontWeight.Bold, 27f)
                 FT("کلید ذخیره‌سازی داخلی برنامه: " + issue.key, 15f, p.HealthTitle, p.Normal, 27f, maxLines = 3)
-                Box(Modifier.fiscalTap { onUnwired(BackupUnwiredAction.SAFE_REPAIR) }) { FT("تعمیر ایمن", 13.33f, p.HealthBtnText, p.Normal, 20f) }
+                Box(
+                    Modifier.fiscalTap {
+                        actions.onSafeRepair?.invoke(issue.key, issue.name) ?: onUnwired(BackupUnwiredAction.SAFE_REPAIR)
+                    },
+                ) { FT("تعمیر ایمن", 13.33f, p.HealthBtnText, p.Normal, 20f) }
+                state.repairMessages[issue.key]?.let { FT(it, 13.33f, p.HealthBad, p.Normal, 20f, maxLines = 3) }
             }
         }
     }

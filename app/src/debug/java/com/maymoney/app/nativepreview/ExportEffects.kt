@@ -82,21 +82,27 @@ internal fun ExportEffects(
 /** ذخیرهٔ خودکار فایل خروجی گزارش در «Downloads» (همتای دانلود `Ua` در WebView). */
 internal object ExportDownloads {
     fun save(context: Context, file: ExportFile) {
-        val ok = runCatching {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                val values = ContentValues().apply {
-                    put(MediaStore.Downloads.DISPLAY_NAME, file.filename)
-                    put(MediaStore.Downloads.MIME_TYPE, file.mime.substringBefore(';'))
-                    put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
-                }
-                val uri = context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: error("no uri")
-                context.contentResolver.openOutputStream(uri)?.use { it.write(file.bytes) } ?: error("no stream")
-            } else {
-                val dir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: error("no dir")
-                File(dir, file.filename).writeBytes(file.bytes)
+        toast(context, file.filename, write(context, file))
+    }
+
+    /** نوشتن در «Downloads» (MediaStore؛ اندروید ۹ و پایین‌تر پوشهٔ Downloads خود برنامه)؛ true = نوشته شد. */
+    fun write(context: Context, file: ExportFile): Boolean = runCatching {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val values = ContentValues().apply {
+                put(MediaStore.Downloads.DISPLAY_NAME, file.filename)
+                put(MediaStore.Downloads.MIME_TYPE, file.mime.substringBefore(';'))
+                put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
             }
-        }.isSuccess
-        // متن Native (بازبینی مالک): WebView «پشتیبان در Downloads ذخیره شد:\n<نام>» حتی برای گزارش.
-        Toast.makeText(context, if (ok) "فایل در Downloads ذخیره شد:\n${file.filename}" else "ذخیرهٔ فایل ناموفق بود", Toast.LENGTH_SHORT).show()
+            val uri = context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: error("no uri")
+            context.contentResolver.openOutputStream(uri)?.use { it.write(file.bytes) } ?: error("no stream")
+        } else {
+            val dir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: error("no dir")
+            File(dir, file.filename).writeBytes(file.bytes)
+        }
+    }.isSuccess
+
+    // متن Native (بازبینی مالک): WebView «پشتیبان در Downloads ذخیره شد:\n<نام>» حتی برای گزارش.
+    fun toast(context: Context, filename: String, ok: Boolean) {
+        Toast.makeText(context, if (ok) "فایل در Downloads ذخیره شد:\n$filename" else "ذخیرهٔ فایل ناموفق بود", Toast.LENGTH_SHORT).show()
     }
 }

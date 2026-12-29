@@ -59,6 +59,8 @@ import com.maymoney.app.ui.feature.onboarding.OnboardingDraw.radialGlow
 /** کنش‌های فرم شروع کار؛ هر کدام همان دکمهٔ 217. */
 data class OnboardingWizardActions(
     val onRestore: () -> Unit = {},
+    /** «انتخاب فایل پشتیبان» (null = همان [onRestore]، آزمون‌های قدیمی). */
+    val onRestoreFile: (() -> Unit)? = null,
     val onGoProfile: () -> Unit = {},
     val onBackToRestore: () -> Unit = {},
     val onFirst: (String) -> Unit = {},
@@ -229,7 +231,7 @@ private fun RestoreStep(state: OnboardingUiState, t: OnboardingTexts, p: Onboard
         Row(
             Modifier.fillMaxWidth().height(42.dp).clip(fileShape).background(p.FileBg).border(1.dp, p.FileBorder, fileShape)
                 .semantics(mergeDescendants = true) { role = Role.Button }
-                .fiscalTap(a.onRestore),
+                .fiscalTap(a.onRestoreFile ?: a.onRestore),
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -244,7 +246,8 @@ private fun RestoreStep(state: OnboardingUiState, t: OnboardingTexts, p: Onboard
         }
     }
     Spacer(Modifier.height(16.dp))
-    SubmitButton(t.nextPlain, p, arrow = true, textColor = p.SubmitText, fontSize = 14f, modifier = Modifier.fillMaxWidth(), onClick = a.onGoProfile)
+    // 217: پس از بازیابی موفق `goProfileBtn.textContent = "بعدی"` (بی پیکان).
+    SubmitButton(t.nextPlain, p, arrow = !state.restored, textColor = p.SubmitText, fontSize = 14f, modifier = Modifier.fillMaxWidth(), onClick = a.onGoProfile)
 }
 
 /** بخش بیرونی حلقهٔ فوکوس Chromium: ۱px بیرون لبهٔ دکمه (بخش درونی ۲px روی خود دکمه کشیده می‌شود). */

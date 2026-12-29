@@ -483,6 +483,25 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
         com.maymoney.app.domain.usecase.exports.EditExportedFilesUseCase(exportedFilesWriteRepository)
     }
 
+    /**
+     * برش پشتیبان‌گیری (نسخهٔ نصبی، تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۸): JSON/اکسل، بازیابی جایگزینی/ادغام، ریست، نقطهٔ بازگشت 205 و
+     * «تعمیر ایمن» روی همین پایگاه (پیش‌نمایش debug: `maymoney_native.db`؛ نسخهٔ نصبی: `maymoney.db`). هر بازنویسی کامل در یک تراکنش با
+     * بازخوانی و تطبیق؛ هرگز `kv_store`، هرگز `hesabno:currency`؛ بی تغییر شِما.
+     */
+    val backupWriteRepository: com.maymoney.app.domain.repository.BackupWriteRepository by lazy {
+        com.maymoney.app.data.backup.BackupWriteRepositoryFactory.create(database, transactionRunner, exportedFilesWriteRepository) { resetDefaults }
+    }
+
+    /** مقدارهای ریست (`native/reset-defaults.json`، ساختهٔ `tools/js/native-backup-write-fixtures.cjs` از کد واقعی 108 و پیش‌فرض‌های React). */
+    private val resetDefaults: Map<String, String> by lazy {
+        val text = AppContainer::class.java.getResourceAsStream("/native/reset-defaults.json")!!.bufferedReader(Charsets.UTF_8).use { it.readText() }
+        com.maymoney.app.data.mapper.json.LegacyJson.parseToJsonElement(text).let { it as kotlinx.serialization.json.JsonObject }
+            .mapValues { (it.value as kotlinx.serialization.json.JsonPrimitive).content }
+    }
+
+    /** لوگوی رسمی بانک با نام کوتاه (برای ردیف‌های معادل‌سازی پنجرهٔ بازیابی). */
+    suspend fun bankLogo(shortName: String): ByteArray? = bankLogos.logo(shortName)
+
     // بند ۸: «ویرایش پروفایل» (فقط-خواندنی؛ فقط user_profile و hesabno:theme؛ ذخیره در فاز A وصل نیست، هیچ hesabno:currency).
     val profilePageRepository: ProfilePageRepository by lazy {
         ProfilePageRepositoryImpl(database.userProfileDao(), database.storedValueDao())

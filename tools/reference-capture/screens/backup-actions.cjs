@@ -42,6 +42,9 @@ const scrollTo = (text) => async (page) => page.evaluate((t) => {
 }, text);
 const press = (t) => async (page) => { await page.evaluate((x) => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === x).click(), t); await page.waitForTimeout(300); };
 const LOCKED = { 'hesabno:lock': 'true', 'hesabno:pin': '1234' };
+/* A seeded lock opens the 067 start-up lock above everything (the page underneath is inert), so the lock is written only
+ * after the backup window is open: 108 `requestResetPin` reads hesabno:lock/hesabno:pin at the moment of the reset. */
+const lockNow = async (page) => page.evaluate((kv) => { for (const [k, v] of Object.entries(kv)) localStorage.setItem(k, v); }, LOCKED);
 
 module.exports = {
   files: FILES,
@@ -55,12 +58,32 @@ module.exports = {
       target: BOX,
     },
     'backup-rejected': { seed: seed(), open: openBackup, steps: [button('بازیابی و معادل‌سازی'), analyze('invalid')], target: BOX },
-    'backup-pin': { seed: seed({ extra: LOCKED }), open: openBackup, steps: [button('ریست برنامه'), press('ریست بدون پشتیبان')], target: PIN },
+    'backup-pin': { seed: seed(), open: openBackup, steps: [lockNow, button('ریست برنامه'), press('ریست بدون پشتیبان')], target: PIN },
     'backup-pin-error': {
-      seed: seed({ extra: LOCKED }), open: openBackup,
-      steps: [button('ریست برنامه'), press('ریست بدون پشتیبان'), async (page) => { await page.fill('#hesabno-reset-pin-input', '9999'); await page.click('[data-hesabno-reset-pin-submit]'); }],
+      seed: seed(), open: openBackup,
+      steps: [lockNow, button('ریست برنامه'), press('ریست بدون پشتیبان'), async (page) => { await page.fill('#hesabno-reset-pin-input', '9999'); await page.click('[data-hesabno-reset-pin-submit]'); }],
       target: PIN,
     },
-    'backup-safety': { seed: seed({ extra: { 'hesabno:reset_safety_backup': JSON.stringify(storageData) } }), open: openBackup, target: BOX },
+    // B152: 205 looks for the old reset titles («صفر کردن داده‌ها» …) but 078 titles the card «ریست برنامه» (and rewrites it back on
+    // every DOM change), so WebView never shows the button. To photograph 205's own styling this step appends exactly the button 205
+    // builds (same element, class and text) to the row 205 picks (`title.parentElement.parentElement.parentElement`).
+    'backup-safety': {
+      seed: seed({ extra: { 'hesabno:reset_safety_backup': JSON.stringify(storageData) } }), open: openBackup,
+      steps: [async (page) => {
+        await page.evaluate(() => {
+          const title = [...document.querySelectorAll('h4')].find((n) => n.textContent.trim() === 'ریست برنامه');
+          const row = title && title.parentElement && title.parentElement.parentElement && title.parentElement.parentElement.parentElement;
+          if (!row || document.querySelector('[data-reset-safety-restore]')) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.resetSafetyRestore = 'true';
+          btn.className = 'mt-2 w-full rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-600';
+          btn.textContent = 'بازگرداندن داده‌های قبل از آخرین ریست';
+          row.appendChild(btn);
+        });
+        await page.waitForTimeout(300);
+      }],
+      target: BOX,
+    },
   }),
 };

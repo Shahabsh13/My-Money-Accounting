@@ -22,6 +22,10 @@ data class OnboardingUiState(
     val lastInvalid: Boolean = false,
     val mobileInvalid: Boolean = false,
     val restoreStatus: String = "",
+    /** انتخابگری که میزبان باز می‌کند (بازیابی اجرای اول). */
+    val restoreRequest: OnboardingRestoreRequest? = null,
+    /** `restoredFromBackup`: بازیابی موفق شد (دکمهٔ «بعدی» بی پیکان). */
+    val restored: Boolean = false,
     val permissions: List<OnboardingPermissionUi> = emptyList(),
     val dailyReminder: Boolean = true,
     val time: String = "21:00",
@@ -31,3 +35,6 @@ data class OnboardingUiState(
     val finishedSeq: Long = 0,
     val texts: OnboardingTexts = OnboardingViewModel.TEXTS,
 )
+
+/** انتخابگر بازیابی اجرای اول: درایو (`HnBridge.readFromCloudDrive`/`pickCloudBackupToRestore`) یا فایل دستگاه. */
+enum class OnboardingRestoreRequest { DRIVE, FILE }

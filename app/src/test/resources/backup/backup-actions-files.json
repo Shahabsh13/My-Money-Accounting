@@ -1,0 +1,219 @@
+{
+ "generatedBy": "tools/reference-capture/screens/backup-actions.cjs (files) + seeds/backup.cjs (S.accounts)",
+ "currentAccounts": [
+  {
+   "id": 1,
+   "name": "ملت",
+   "group": "bank",
+   "code": "101",
+   "parentId": null,
+   "active": true,
+   "initialBalance": 20000000
+  },
+  {
+   "id": 2,
+   "name": "بانک ملی",
+   "group": "bank",
+   "code": "102",
+   "parentId": null,
+   "active": true
+  },
+  {
+   "id": 4,
+   "name": "جاری ملت",
+   "group": "bank",
+   "code": "1011",
+   "parentId": 1,
+   "active": true
+  },
+  {
+   "id": 3,
+   "name": "صندوق",
+   "group": "cash",
+   "active": true
+  },
+  {
+   "id": 10,
+   "name": "خوراک",
+   "group": "expense",
+   "active": true,
+   "parentId": null,
+   "picture": "🍔"
+  },
+  {
+   "id": 11,
+   "name": "نان و لبنیات",
+   "group": "expense",
+   "active": true,
+   "parentId": 10
+  },
+  {
+   "id": 12,
+   "name": "حمل و نقل",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 13,
+   "name": "اجاره خانه",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 14,
+   "name": "پزشکی و دارو",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 15,
+   "name": "کارمزد بانکی",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 16,
+   "name": "لوازم التحریر",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 17,
+   "name": "قبض برق",
+   "group": "expense",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 20,
+   "name": "حقوق",
+   "group": "income",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 21,
+   "name": "فروش",
+   "group": "income",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 22,
+   "name": "سود سپرده",
+   "group": "income",
+   "active": true,
+   "parentId": null
+  },
+  {
+   "id": 30,
+   "name": "علی",
+   "group": "person",
+   "active": true
+  },
+  {
+   "id": 31,
+   "group": "asset",
+   "code": "106",
+   "name": "اسناد دریافتنی",
+   "picture": "📄",
+   "parentId": null,
+   "active": true,
+   "pinned": false,
+   "system": true
+  },
+  {
+   "id": 32,
+   "group": "liability",
+   "code": "206",
+   "name": "اسناد پرداختنی",
+   "picture": "🧾",
+   "parentId": null,
+   "active": true,
+   "pinned": false,
+   "system": true
+  },
+  {
+   "id": 40,
+   "name": "وام مسکن",
+   "group": "liability",
+   "code": "207",
+   "parentId": null,
+   "active": true,
+   "initialBalance": -50000000
+  },
+  {
+   "id": 41,
+   "name": "سود (زیان) انباشته",
+   "group": "equity",
+   "code": "301",
+   "parentId": null,
+   "active": true,
+   "initialBalance": 0
+  },
+  {
+   "id": 42,
+   "name": "سرمایه اولیه",
+   "group": "equity",
+   "code": "302",
+   "parentId": null,
+   "active": true,
+   "initialBalance": -20000000
+  },
+  {
+   "id": 43,
+   "name": "کتاب و کلاس زبان",
+   "group": "expense",
+   "parentId": null,
+   "active": true
+  },
+  {
+   "id": 44,
+   "name": "تاکسی اینترنتی",
+   "group": "expense",
+   "code": "512",
+   "parentId": 12,
+   "active": true
+  },
+  {
+   "id": 45,
+   "name": "سرگرمی قدیمی",
+   "group": "expense",
+   "code": "599",
+   "parentId": null,
+   "active": false,
+   "initialBalance": 700000
+  },
+  {
+   "id": 46,
+   "name": "رضا",
+   "group": "person",
+   "code": "303"
+  },
+  {
+   "id": 47,
+   "name": "مریم",
+   "group": "person",
+   "code": "304",
+   "parentId": null,
+   "active": true
+  },
+  {
+   "id": 48,
+   "name": "حسن",
+   "group": "person",
+   "code": "305",
+   "active": true
+  }
+ ],
+ "files": {
+  "replace": "{\"version\":\"5.1\",\"currency\":\"rial\",\"accounts\":[{\"id\":1,\"name\":\"ملت\",\"group\":\"bank\",\"code\":\"101\",\"parentId\":null,\"active\":true,\"initialBalance\":20000000},{\"id\":2,\"name\":\"بانک ملی\",\"group\":\"bank\",\"code\":\"102\",\"parentId\":null,\"active\":true},{\"id\":4,\"name\":\"جاری ملت\",\"group\":\"bank\",\"code\":\"1011\",\"parentId\":1,\"active\":true},{\"id\":3,\"name\":\"صندوق\",\"group\":\"cash\",\"active\":true},{\"id\":10,\"name\":\"خوراک\",\"group\":\"expense\",\"active\":true,\"parentId\":null,\"picture\":\"🍔\"},{\"id\":11,\"name\":\"نان و لبنیات\",\"group\":\"expense\",\"active\":true,\"parentId\":10},{\"id\":12,\"name\":\"حمل و نقل\",\"group\":\"expense\",\"active\":true,\"parentId\":null},{\"id\":13,\"name\":\"اجاره خانه\",\"group\":\"expense\",\"active\":true,\"parentId\":null},{\"id\":14,\"name\":\"پزشکی و دارو\",\"group\":\"expense\",\"active\":true,\"parentId\":null},{\"id\":15,\"name\":\"کارمزد بانکی\",\"group\":\"expense\",\"active\":true,\"parentId\":null},{\"id\":16,\"name\":\"لوازم التحریر\",\"group\":\"expense\",\"active\":true,\"parentId\":null},{\"id\":17,\"name\":\"قبض برق\",\"group\":\"expense\",\"active\":true,\"parentId\":null},{\"id\":20,\"name\":\"حقوق\",\"group\":\"income\",\"active\":true,\"parentId\":null},{\"id\":21,\"name\":\"فروش\",\"group\":\"income\",\"active\":true,\"parentId\":null},{\"id\":22,\"name\":\"سود سپرده\",\"group\":\"income\",\"active\":true,\"parentId\":null},{\"id\":30,\"name\":\"علی\",\"group\":\"person\",\"active\":true},{\"id\":31,\"group\":\"asset\",\"code\":\"106\",\"name\":\"اسناد دریافتنی\",\"picture\":\"📄\",\"parentId\":null,\"active\":true,\"pinned\":false,\"system\":true},{\"id\":32,\"group\":\"liability\",\"code\":\"206\",\"name\":\"اسناد پرداختنی\",\"picture\":\"🧾\",\"parentId\":null,\"active\":true,\"pinned\":false,\"system\":true},{\"id\":40,\"name\":\"وام مسکن\",\"group\":\"liability\",\"code\":\"207\",\"parentId\":null,\"active\":true,\"initialBalance\":-50000000},{\"id\":41,\"name\":\"سود (زیان) انباشته\",\"group\":\"equity\",\"code\":\"301\",\"parentId\":null,\"active\":true,\"initialBalance\":0},{\"id\":42,\"name\":\"سرمایه اولیه\",\"group\":\"equity\",\"code\":\"302\",\"parentId\":null,\"active\":true,\"initialBalance\":-20000000},{\"id\":43,\"name\":\"کتاب و کلاس زبان\",\"group\":\"expense\",\"parentId\":null,\"active\":true},{\"id\":44,\"name\":\"تاکسی اینترنتی\",\"group\":\"expense\",\"code\":\"512\",\"parentId\":12,\"active\":true},{\"id\":45,\"name\":\"سرگرمی قدیمی\",\"group\":\"expense\",\"code\":\"599\",\"parentId\":null,\"active\":false,\"initialBalance\":700000},{\"id\":46,\"name\":\"رضا\",\"group\":\"person\",\"code\":\"303\"},{\"id\":47,\"name\":\"مریم\",\"group\":\"person\",\"code\":\"304\",\"parentId\":null,\"active\":true},{\"id\":48,\"name\":\"حسن\",\"group\":\"person\",\"code\":\"305\",\"active\":true},{\"id\":901,\"group\":\"bank\",\"code\":\"1099\",\"name\":\"بانک سامان\",\"parentId\":null,\"active\":true},{\"id\":902,\"group\":\"expense\",\"code\":\"599\",\"name\":\"تعمیرات منزل\",\"parentId\":null,\"active\":true}],\"transactions\":[{\"id\":11,\"documentNumber\":1,\"title\":\"تعمیر یخچال\",\"amount\":3000000,\"date\":\"1405/08/15\",\"type\":\"expense\",\"account\":\"بانک سامان\",\"category\":\"تعمیرات منزل\"},{\"id\":12,\"documentNumber\":2,\"title\":\"حقوق آبان\",\"amount\":46000000,\"date\":\"1405/08/01\",\"type\":\"income\",\"account\":\"ملت\",\"category\":\"حقوق\"}],\"storageData\":{\"hesabno:accounts_v5\":\"[{\\\"id\\\":1,\\\"name\\\":\\\"ملت\\\",\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"101\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":20000000},{\\\"id\\\":2,\\\"name\\\":\\\"بانک ملی\\\",\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"102\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":4,\\\"name\\\":\\\"جاری ملت\\\",\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"1011\\\",\\\"parentId\\\":1,\\\"active\\\":true},{\\\"id\\\":3,\\\"name\\\":\\\"صندوق\\\",\\\"group\\\":\\\"cash\\\",\\\"active\\\":true},{\\\"id\\\":10,\\\"name\\\":\\\"خوراک\\\",\\\"group\\\":\\\"expense\\\",\\\"active\\\":true,\\\"parentId\\\":null,\\\"picture\\\":\\\"🍔\\\"},{\\\"id\\\":11,\\\"name\\\":\\\"نان و لبنیات\\\",\\\"group\\\":\\\"expense\\\",\\\"active\\\":true,\\\"parentId\\\":10},{\\\"id\\\":12,\\\"name\\\":\\\"حمل و نقل\\\",\\\"group\\\":\\\"expense\\\",\\\"active\\\":true,\\\"parentId\\\":null},{\\\"id\\\":13,\\\"name\\\":\\\"اجاره خانه\\\",\\\"group\\\":\\\"expense\\\",\\\"active\\\":true,\\\"parentId\\\":null},{\\\"id\\\":14,\\\"name\\\":\\\"پزشکی و دارو\\\",\\\"group\\\":\\\"expense\\\",\\\"active\\\":true,\\\"parentId\\\":null},{\\\"id\\\":15,\\\"name\\\":\\\"کارمزد بانکی\\\",\\\"group\\\":\\\"expense\\\",\\\"active\\\":true,\\\"parentId\\\":null},{\\\"id\\\":16,\\\"name\\\":\\\"لوازم التحریر\\\",\\\"group\\\":\\\"expense\\\",\\\"active\\\":true,\\\"parentId\\\":null},{\\\"id\\\":17,\\\"name\\\":\\\"قبض برق\\\",\\\"group\\\":\\\"expense\\\",\\\"active\\\":true,\\\"parentId\\\":null},{\\\"id\\\":20,\\\"name\\\":\\\"حقوق\\\",\\\"group\\\":\\\"income\\\",\\\"active\\\":true,\\\"parentId\\\":null},{\\\"id\\\":21,\\\"name\\\":\\\"فروش\\\",\\\"group\\\":\\\"income\\\",\\\"active\\\":true,\\\"parentId\\\":null},{\\\"id\\\":22,\\\"name\\\":\\\"سود سپرده\\\",\\\"group\\\":\\\"income\\\",\\\"active\\\":true,\\\"parentId\\\":null},{\\\"id\\\":30,\\\"name\\\":\\\"علی\\\",\\\"group\\\":\\\"person\\\",\\\"active\\\":true},{\\\"id\\\":31,\\\"group\\\":\\\"asset\\\",\\\"code\\\":\\\"106\\\",\\\"name\\\":\\\"اسناد دریافتنی\\\",\\\"picture\\\":\\\"📄\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"pinned\\\":false,\\\"system\\\":true},{\\\"id\\\":32,\\\"group\\\":\\\"liability\\\",\\\"code\\\":\\\"206\\\",\\\"name\\\":\\\"اسناد پرداختنی\\\",\\\"picture\\\":\\\"🧾\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"pinned\\\":false,\\\"system\\\":true},{\\\"id\\\":40,\\\"name\\\":\\\"وام مسکن\\\",\\\"group\\\":\\\"liability\\\",\\\"code\\\":\\\"207\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":-50000000},{\\\"id\\\":41,\\\"name\\\":\\\"سود (زیان) انباشته\\\",\\\"group\\\":\\\"equity\\\",\\\"code\\\":\\\"301\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":0},{\\\"id\\\":42,\\\"name\\\":\\\"سرمایه اولیه\\\",\\\"group\\\":\\\"equity\\\",\\\"code\\\":\\\"302\\\",\\\"parentId\\\":null,\\\"active\\\":true,\\\"initialBalance\\\":-20000000},{\\\"id\\\":43,\\\"name\\\":\\\"کتاب و کلاس زبان\\\",\\\"group\\\":\\\"expense\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":44,\\\"name\\\":\\\"تاکسی اینترنتی\\\",\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"512\\\",\\\"parentId\\\":12,\\\"active\\\":true},{\\\"id\\\":45,\\\"name\\\":\\\"سرگرمی قدیمی\\\",\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"599\\\",\\\"parentId\\\":null,\\\"active\\\":false,\\\"initialBalance\\\":700000},{\\\"id\\\":46,\\\"name\\\":\\\"رضا\\\",\\\"group\\\":\\\"person\\\",\\\"code\\\":\\\"303\\\"},{\\\"id\\\":47,\\\"name\\\":\\\"مریم\\\",\\\"group\\\":\\\"person\\\",\\\"code\\\":\\\"304\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":48,\\\"name\\\":\\\"حسن\\\",\\\"group\\\":\\\"person\\\",\\\"code\\\":\\\"305\\\",\\\"active\\\":true},{\\\"id\\\":901,\\\"group\\\":\\\"bank\\\",\\\"code\\\":\\\"1099\\\",\\\"name\\\":\\\"بانک سامان\\\",\\\"parentId\\\":null,\\\"active\\\":true},{\\\"id\\\":902,\\\"group\\\":\\\"expense\\\",\\\"code\\\":\\\"599\\\",\\\"name\\\":\\\"تعمیرات منزل\\\",\\\"parentId\\\":null,\\\"active\\\":true}]\",\"hesabno:accounts\":null,\"hesabno:transactions\":\"[{\\\"id\\\":11,\\\"documentNumber\\\":1,\\\"title\\\":\\\"تعمیر یخچال\\\",\\\"amount\\\":3000000,\\\"date\\\":\\\"1405/08/15\\\",\\\"type\\\":\\\"expense\\\",\\\"account\\\":\\\"بانک سامان\\\",\\\"category\\\":\\\"تعمیرات منزل\\\"},{\\\"id\\\":12,\\\"documentNumber\\\":2,\\\"title\\\":\\\"حقوق آبان\\\",\\\"amount\\\":46000000,\\\"date\\\":\\\"1405/08/01\\\",\\\"type\\\":\\\"income\\\",\\\"account\\\":\\\"ملت\\\",\\\"category\\\":\\\"حقوق\\\"}]\",\"hesabno:checks\":null,\"hesabno:loans\":null,\"hesabno:installments\":null,\"hesabno:recurring_rules\":null,\"hesabno:budgets\":null,\"hesabno:fiscal_years\":null,\"hesabno:active_fiscal_year_id\":null,\"hesabno:shortcuts\":null,\"hesabno:familyMembers\":null,\"hesabno:family_members\":null,\"hesabno:projects\":null,\"hesabno:homeWidgets\":null,\"hesabno:projectMeta\":null,\"hesabno:familyMemberMeta\":null,\"hesabno:payambank:inbox\":null,\"hesabno:payambank:custom_patterns\":null,\"hesabno:user_profile\":null,\"hesabno:local_snapshots\":null,\"hesabno:last_backup_date\":null,\"hesabno:exported_files\":null,\"hesabno:check_settlement_dates\":null}}",
+  "merge": "{\"version\":\"5.1\",\"accounts\":[{\"id\":1,\"name\":\"ملت\",\"group\":\"bank\",\"code\":\"101\",\"parentId\":null,\"active\":true,\"initialBalance\":20000000},{\"id\":2,\"name\":\"بانک ملی\",\"group\":\"bank\",\"code\":\"102\",\"parentId\":null,\"active\":true},{\"id\":4,\"name\":\"جاری ملت\",\"group\":\"bank\",\"code\":\"1011\",\"parentId\":1,\"active\":true},{\"id\":3,\"name\":\"صندوق\",\"group\":\"cash\",\"active\":true},{\"id\":10,\"name\":\"خوراک\",\"group\":\"expense\",\"active\":true,\"parentId\":null,\"picture\":\"🍔\"},{\"id\":11,\"name\":\"نان و لبنیات\",\"group\":\"expense\",\"active\":true,\"parentId\":10},{\"id\":12,\"name\":\"حمل و نقل\",\"group\":\"expense\",\"active\":true,\"parentId\":null},{\"id\":13,\"name\":\"اجاره خانه\",\"group\":\"expense\",\"active\":true,\"parentId\":null},{\"id\":14,\"name\":\"پزشکی و دارو\",\"group\":\"expense\",\"active\":true,\"parentId\":null},{\"id\":15,\"name\":\"کارمزد بانکی\",\"group\":\"expense\",\"active\":true,\"parentId\":null},{\"id\":16,\"name\":\"لوازم التحریر\",\"group\":\"expense\",\"active\":true,\"parentId\":null},{\"id\":17,\"name\":\"قبض برق\",\"group\":\"expense\",\"active\":true,\"parentId\":null},{\"id\":20,\"name\":\"حقوق\",\"group\":\"income\",\"active\":true,\"parentId\":null},{\"id\":21,\"name\":\"فروش\",\"group\":\"income\",\"active\":true,\"parentId\":null},{\"id\":22,\"name\":\"سود سپرده\",\"group\":\"income\",\"active\":true,\"parentId\":null},{\"id\":30,\"name\":\"علی\",\"group\":\"person\",\"active\":true},{\"id\":31,\"group\":\"asset\",\"code\":\"106\",\"name\":\"اسناد دریافتنی\",\"picture\":\"📄\",\"parentId\":null,\"active\":true,\"pinned\":false,\"system\":true},{\"id\":32,\"group\":\"liability\",\"code\":\"206\",\"name\":\"اسناد پرداختنی\",\"picture\":\"🧾\",\"parentId\":null,\"active\":true,\"pinned\":false,\"system\":true},{\"id\":40,\"name\":\"وام مسکن\",\"group\":\"liability\",\"code\":\"207\",\"parentId\":null,\"active\":true,\"initialBalance\":-50000000},{\"id\":41,\"name\":\"سود (زیان) انباشته\",\"group\":\"equity\",\"code\":\"301\",\"parentId\":null,\"active\":true,\"initialBalance\":0},{\"id\":42,\"name\":\"سرمایه اولیه\",\"group\":\"equity\",\"code\":\"302\",\"parentId\":null,\"active\":true,\"initialBalance\":-20000000},{\"id\":43,\"name\":\"کتاب و کلاس زبان\",\"group\":\"expense\",\"parentId\":null,\"active\":true},{\"id\":44,\"name\":\"تاکسی اینترنتی\",\"group\":\"expense\",\"code\":\"512\",\"parentId\":12,\"active\":true},{\"id\":45,\"name\":\"سرگرمی قدیمی\",\"group\":\"expense\",\"code\":\"599\",\"parentId\":null,\"active\":false,\"initialBalance\":700000},{\"id\":46,\"name\":\"رضا\",\"group\":\"person\",\"code\":\"303\"},{\"id\":47,\"name\":\"مریم\",\"group\":\"person\",\"code\":\"304\",\"parentId\":null,\"active\":true},{\"id\":48,\"name\":\"حسن\",\"group\":\"person\",\"code\":\"305\",\"active\":true},{\"id\":901,\"group\":\"bank\",\"code\":\"1099\",\"name\":\"بانک سامان\",\"parentId\":null,\"active\":true},{\"id\":902,\"group\":\"expense\",\"code\":\"599\",\"name\":\"تعمیرات منزل\",\"parentId\":null,\"active\":true}],\"transactions\":[{\"id\":11,\"documentNumber\":1,\"title\":\"تعمیر یخچال\",\"amount\":3000000,\"date\":\"1405/08/15\",\"type\":\"expense\",\"account\":\"بانک سامان\",\"category\":\"تعمیرات منزل\"},{\"id\":12,\"documentNumber\":2,\"title\":\"حقوق آبان\",\"amount\":46000000,\"date\":\"1405/08/01\",\"type\":\"income\",\"account\":\"ملت\",\"category\":\"حقوق\"}]}",
+  "invalid": "{\"version\":\"9.0\",\"accounts\":[],\"transactions\":[]}"
+ }
+}

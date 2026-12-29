@@ -35,6 +35,8 @@ class BackupViewModel(
     /** برش پشتیبان‌گیری (نسخهٔ نصبی): نوشتن‌ها؛ null = پنجرهٔ فقط‌خواندنی بند ۷ (آزمون‌های قدیمی). */
     private val writes: BackupWriteRepository? = null,
     private val clock: () -> BackupStamp = { stampAt(System.currentTimeMillis()) },
+    /** لوگوی رسمی بانک با نام کوتاه (`hesabno-bank-mark` ردیف‌های معادل‌سازی). */
+    private val bankLogo: suspend (String) -> ByteArray? = { null },
 ) : ViewModel() {
     private val _state = MutableStateFlow(BackupUiState())
     val state: StateFlow<BackupUiState> = _state.asStateFlow()
@@ -186,9 +188,13 @@ class BackupViewModel(
                 analyzing = false, rejected = preview.analysis.errorMessage ?: BackupWriteRules.TOAST_NO_DOCUMENTS,
             )
             else -> {
+                val logos = preview.newAccounts.mapNotNull { acc ->
+                    val name = acc.name.trim()
+                    com.maymoney.app.domain.usecase.cheques.ChequePageRules.bankLogoKey(name)?.let { key -> bankLogo(key)?.let { name to it } }
+                }.toMap()
                 _state.value = _state.value.copy(
                     analyzing = false,
-                    preview = BackupPreviewUi(preview, text, preview.analysis.restoreMode, preview.newAccounts.map { it.name }.toSet()),
+                    preview = BackupPreviewUi(preview, text, preview.analysis.restoreMode, preview.newAccounts.map { it.name }.toSet(), logos = logos),
                 )
                 if (fromDrive) post(toastText = BackupWriteRules.TOAST_DRIVE_RECEIVED)
             }

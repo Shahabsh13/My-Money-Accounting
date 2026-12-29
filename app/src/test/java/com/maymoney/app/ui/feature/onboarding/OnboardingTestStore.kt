@@ -49,7 +49,7 @@ class OnboardingTestStore(seed: Map<String, String> = emptyMap(), theme: String?
         }
     }
 
-    private val stored = object : StoredValueRepository {
+    val stored = object : StoredValueRepository {
         override suspend fun get(storageKey: String): StoredValue? {
             check(storageKey != CURRENCY) { "Native must never read hesabno:currency" }
             return if (storageKey == "hesabno:theme" && theme != null) StoredValue(storageKey, theme) else null

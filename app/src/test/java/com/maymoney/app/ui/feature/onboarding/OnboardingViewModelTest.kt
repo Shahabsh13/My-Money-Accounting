@@ -15,7 +15,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
-/** مسیر کامل اجرای اول با ViewModel واقعی (217): تور، بازیابی B147، مشخصات، دسترسی‌ها (کنش‌های C-8c)، یادآورها و پایان بی ارز (B146). */
+/** مسیر کامل اجرای اول با ViewModel واقعی (217): تور، بازیابی (انتخابگر میزبان؛ B147 جایگزین شد)، مشخصات، دسترسی‌ها (کنش‌های C-8c)، یادآورها و پایان بی ارز (B146). */
 @OptIn(ExperimentalCoroutinesApi::class)
 class OnboardingViewModelTest {
     @Before fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -35,10 +35,18 @@ class OnboardingViewModelTest {
         vm.nextSlide()
         assertEquals(OnboardingStep.RESTORE, vm.state.value.step)
         assertEquals("1", f.values[OnboardingRules.KEY_INTRO_DONE])
-        // B147: بازیابی هنوز وصل نیست؛ پیام راست و هیچ نوشتن.
+        // برش پشتیبان‌گیری (B147 جایگزین شد، تفاوت عمدی): «بازیابی از گوگل درایو» انتخابگر میزبان را می‌خواهد؛ پیش از انتخاب فایل
+        // هیچ متن وضعیت و هیچ نوشتنی نیست، و لغو انتخاب (متن null) هم چیزی نمی‌نویسد.
         val before = f.values.toMap()
         vm.restore()
-        assertEquals(OnboardingRules.RESTORE_UNAVAILABLE, vm.state.value.restoreStatus)
+        assertEquals(OnboardingRestoreRequest.DRIVE, vm.state.value.restoreRequest)
+        assertEquals("", vm.state.value.restoreStatus)
+        vm.consumeRestoreRequest()
+        vm.restoreFile()
+        assertEquals(OnboardingRestoreRequest.FILE, vm.state.value.restoreRequest)
+        vm.consumeRestoreRequest()
+        vm.restoreText(null)
+        assertEquals("", vm.state.value.restoreStatus)
         assertEquals(before, f.values.toMap())
         vm.goProfile()
         assertEquals(OnboardingStep.PROFILE, vm.state.value.step)
@@ -122,5 +130,34 @@ class OnboardingViewModelTest {
         assertEquals("12:05 AM", OnboardingRules.timeLabel("00:05"))
         assertEquals("12:00 PM", OnboardingRules.timeLabel("12:00"))
         assertEquals("bad", OnboardingRules.timeLabel("bad"))
+    }
+
+    /** 217 `applyBackupJsonString`: موفقیت ⇒ پیام سبز، نام/موبایل از پروفایل بازیابی‌شده و «بعدی» بی پیکان؛ شکست ⇒ پیام خطا. */
+    @Test
+    fun onboardingRestoreAppliesTheBackupAndPrefillsTheProfile() {
+        val calls = mutableListOf<String>()
+        var ok = false
+        val f = OnboardingTestStore()
+        val vm = OnboardingViewModel(
+            com.maymoney.app.domain.usecase.onboarding.EditOnboardingUseCase(f.repository), f.stored, { "1405/10/08" },
+            restoreBackup = { text ->
+                calls += text
+                if (ok) com.maymoney.app.domain.model.BackupWriteResult(true, com.maymoney.app.data.backup.BackupRestoreComposer.ONBOARDING_OK)
+                else com.maymoney.app.domain.model.BackupWriteResult(false, com.maymoney.app.data.backup.BackupRestoreComposer.ONBOARDING_EMPTY)
+            },
+            restoredProfile = { Triple("سارا", "محمدی", "09121112233") },
+        )
+        vm.previewStart()
+        vm.restoreText("{}")
+        assertEquals(com.maymoney.app.data.backup.BackupRestoreComposer.ONBOARDING_EMPTY, vm.state.value.restoreStatus)
+        assertFalse(vm.state.value.restored)
+        ok = true
+        vm.restoreText("{\"storageData\":{}}")
+        assertEquals(com.maymoney.app.data.backup.BackupRestoreComposer.ONBOARDING_OK, vm.state.value.restoreStatus)
+        assertTrue(vm.state.value.restored)
+        assertEquals("سارا", vm.state.value.first)
+        assertEquals("محمدی", vm.state.value.last)
+        assertEquals("09121112233", vm.state.value.mobile)
+        assertEquals(2, calls.size)
     }
 }
