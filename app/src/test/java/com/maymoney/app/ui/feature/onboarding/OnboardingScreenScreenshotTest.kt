@@ -163,10 +163,18 @@ class OnboardingScreenScreenshotTest {
     /** B147: دکمه‌های بازیابی پیام راست می‌دهند (بی مرجع WebView؛ متن Native). */
     @Test
     fun restoreButtonsShowTheHonestMessage() {
+        // تفاوت عمدی (B147 جایگزین شد، برش پشتیبان‌گیری): دکمه دیگر پیام موقت «… هنوز فعال نیست» نمی‌دهد؛ انتخابگر میزبان را
+        // می‌خواهد و فایل انتخاب‌شده بازیابی واقعی JSON می‌شود (پیام سبز 217).
         val f = show("dark")
         toRestore(f)
         tap("انتخاب فایل پشتیبان")
-        compose.onNodeWithText("بازیابی پشتیبان در این نسخه هنوز فعال نیست؛ برای ادامه «بعدی» را بزنید.").assertExists()
+        compose.onNodeWithText("بازیابی پشتیبان در این نسخه هنوز فعال نیست؛ برای ادامه «بعدی» را بزنید.").assertDoesNotExist()
+        assertEquals(OnboardingRestoreRequest.DRIVE, f.vm.state.value.restoreRequest)
+        assertEquals("", f.vm.state.value.restoreStatus)
+        f.vm.consumeRestoreRequest()
+        f.vm.restoreText(null, com.maymoney.app.domain.usecase.onboarding.OnboardingRules.RESTORE_DRIVE_WEBSITE)
+        compose.waitForIdle()
+        assertEquals(com.maymoney.app.domain.usecase.onboarding.OnboardingRules.RESTORE_DRIVE_WEBSITE, f.vm.state.value.restoreStatus)
         capture("onboarding-restore-unavailable-dark")
     }
 }
