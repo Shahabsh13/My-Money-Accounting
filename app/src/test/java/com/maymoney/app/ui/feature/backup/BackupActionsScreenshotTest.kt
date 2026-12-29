@@ -169,6 +169,9 @@ class BackupActionsScreenshotTest {
         assertEquals(if (kind == "replace") BackupRestoreMode.REPLACE else BackupRestoreMode.MERGE, preview!!.mode)
         assertEquals(listOf("بانک سامان", "تعمیرات منزل"), preview.preview.newAccounts.map { it.name.trim() })
         compose.onNodeWithText("سپر سلامت فایل: ساختار فایل سالم و معتبر است ✓").assertExists()
+        // «بازه زمانی اسناد» با برچسب تاریخ لایهٔ 105 مثل مرجع (جمعه، ۱ آبان ۱۴۰۵ تا جمعه، ۱۵ آبان ۱۴۰۵).
+        assertEquals("جمعه، ۱ آبان ۱۴۰۵", preview.dateFromLabel)
+        assertEquals("جمعه، ۱۵ آبان ۱۴۰۵", preview.dateToLabel)
         if (samples) {
             compose.onNodeWithText("مشاهده نمونه اسناد استخراج‌شده (۲ نمونه)").performSemanticsAction(SemanticsActions.OnClick)
             assertTrue(vm.state.value.preview!!.samplesOpen)

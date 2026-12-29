@@ -53,6 +53,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.model.BackupRestoreMode
+import com.maymoney.app.ui.components.CssGap
+import com.maymoney.app.ui.components.WebFracColumn
+import com.maymoney.app.ui.components.WebText
+import com.maymoney.app.ui.components.cssHeight
 import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.fiscal.FT
 import com.maymoney.app.ui.feature.fiscal.fiscalBox
@@ -208,9 +212,10 @@ internal fun BackupAnalysisPanel(ui: BackupPreviewUi, a: BackupActionsPalette, c
             StatBox("بازه زمانی اسناد:", Modifier.weight(1f), a) {
                 Text(
                     buildAnnotatedString {
-                        withStyle(SpanStyle(color = a.StatMono)) { append(Numbers.toPersianDigits(an.dateFrom.ifEmpty { "—" })) }
+                        // برچسب تاریخ لایهٔ 105 («جمعه، ۱ آبان ۱۴۰۵») که در WebView یک span نشکن است (مرجع backup-analysis-*).
+                        withStyle(SpanStyle(color = a.StatMono)) { append(WebText.nowrapDateLabel(ui.dateFromLabel.ifEmpty { Numbers.toPersianDigits(an.dateFrom.ifEmpty { "—" }) })) }
                         append(" تا ")
-                        withStyle(SpanStyle(color = a.StatMono)) { append(Numbers.toPersianDigits(an.dateTo.ifEmpty { "—" })) }
+                        withStyle(SpanStyle(color = a.StatMono)) { append(WebText.nowrapDateLabel(ui.dateToLabel.ifEmpty { Numbers.toPersianDigits(an.dateTo.ifEmpty { "—" }) })) }
                     },
                     modifier = Modifier.webLineBox(11f, 16.5f),
                     maxLines = 3,
@@ -291,21 +296,31 @@ private fun MappingBox(ui: BackupPreviewUi, a: BackupActionsPalette, cb: BackupA
             ) { FT("ساخت همه", 10f, a.AllText, FontWeight.Bold, 15f) }
         }
         Spacer(Modifier.height(9.375.dp))
-        Column(Modifier.fillMaxWidth().heightIn(max = 180.dp).verticalScroll(rememberScrollState()).padding(start = 1.875.dp)) {
+        // پشتهٔ کسری (درس ۳ A-1): ارتفاع CSS هر ردیف (۷۷٫۶۲۵ / ۴۸٫۵) و `space-y-2` ۷٫۵، وگرنه گرد کردن px هر جزء در ۳x
+        // هر ردیف را ~۰٫۹dp بلندتر می‌کرد.
+        WebFracColumn(Modifier.fillMaxWidth().heightIn(max = 180.dp).verticalScroll(rememberScrollState()).padding(start = 1.875.dp)) {
             ui.preview.newAccounts.forEachIndexed { i, acc ->
-                if (i > 0) Spacer(Modifier.height(7.5.dp))
-                MapRow(ui, acc.name.trim(), acc.group, a, cb)
+                if (i > 0) CssGap(7.5f)
+                val name = acc.name.trim()
+                MapRow(ui, name, acc.group, a, cb, Modifier.cssHeight(mapRowHeight(ui.map[name].orEmpty().isEmpty())))
             }
         }
     }
 }
 
 @Composable
-private fun MapRow(ui: BackupPreviewUi, name: String, fileGroup: String?, a: BackupActionsPalette, cb: BackupActionCallbacks) {
+private fun mapRowHeight(withTypes: Boolean): Float = 8.5f + 31.5f + (if (withTypes) 5.625f + 23.5f else 0f) + 8.5f
+
+@Composable
+private fun MapRow(ui: BackupPreviewUi, name: String, fileGroup: String?, a: BackupActionsPalette, cb: BackupActionCallbacks, modifier: Modifier = Modifier) {
     val target = ui.map[name].orEmpty()
     val group = ui.groups[name] ?: fileGroup?.takeIf { it.isNotEmpty() } ?: "expense"
-    Column(Modifier.fillMaxWidth().fiscalBox(a.RowBg, a.RowBorder, RoundedCornerShape(11.25.dp)).padding(8.5.dp)) {
-        Row(Modifier.fillMaxWidth().height(31.5.dp), verticalAlignment = Alignment.CenterVertically) {
+    WebFracColumn(
+        modifier.fillMaxWidth().height(mapRowHeight(target.isEmpty()).dp).fiscalBox(a.RowBg, a.RowBorder, RoundedCornerShape(11.25.dp))
+            .padding(horizontal = 8.5.dp),
+    ) {
+        CssGap(8.5f)
+        Row(Modifier.fillMaxWidth().height(31.5.dp).cssHeight(31.5f), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
                 FT(name, 11f, a.RowName, FontWeight.Bold, 16.5f, modifier = Modifier.weight(1f, fill = false))
                 ui.logos[name]?.let { logo ->
@@ -317,8 +332,8 @@ private fun MapRow(ui: BackupPreviewUi, name: String, fileGroup: String?, a: Bac
             AccountSelect(name, target, ui.preview.existingNames, a, cb, Modifier.width(168.1.dp))
         }
         if (target.isEmpty()) {
-            Spacer(Modifier.height(5.625.dp))
-            Row(Modifier.fillMaxWidth().height(23.5.dp).topRule(a.RowLine).padding(top = 4.75.dp), verticalAlignment = Alignment.CenterVertically) {
+            CssGap(5.625f)
+            Row(Modifier.fillMaxWidth().height(23.5.dp).cssHeight(23.5f).topRule(a.RowLine).padding(top = 4.75.dp), verticalAlignment = Alignment.CenterVertically) {
                 FT("نوع حساب جدید:", 10f, a.TypeLabel, a.Normal, 15f, modifier = Modifier.weight(1f))
                 GROUPS.forEachIndexed { i, (id, label) ->
                     if (i > 0) Spacer(Modifier.width(3.75.dp))
@@ -374,16 +389,18 @@ private fun BankMark(logo: ByteArray, label: String, a: BackupActionsPalette) {
 
 @Composable
 private fun Samples(ui: BackupPreviewUi, a: BackupActionsPalette) {
-    Column(
+    // مرجع: هر ردیف (حتی آخری؛ `last:border-0 last:pb-0` در CSS ساخته نشده) ۱۵٫۷۵ + pb ۳٫۷۵ + خط ۱ = ۲۰٫۵ و `space-y-1.5`؛
+    // پشتهٔ کسری تا گرد کردن px جمع نشود.
+    WebFracColumn(
         Modifier.fillMaxWidth().fiscalBox(a.SamplesBg, a.SamplesBorder, RoundedCornerShape(11.25.dp)).heightIn(max = 150.dp)
-            .verticalScroll(rememberScrollState()).padding(10.375.dp),
+            .verticalScroll(rememberScrollState()).padding(horizontal = 10.375.dp),
     ) {
         val rows = ui.preview.samples
+        CssGap(10.375f)
         rows.forEachIndexed { i, s ->
-            val last = i == rows.lastIndex
-            if (i > 0) Spacer(Modifier.height(5.625.dp))
+            if (i > 0) CssGap(5.625f)
             Row(
-                Modifier.fillMaxWidth().then(if (last) Modifier else Modifier.bottomRule(a.SamplesLine).padding(bottom = 4.75.dp)),
+                Modifier.fillMaxWidth().height(20.5.dp).cssHeight(20.5f).bottomRule(a.SamplesLine).padding(bottom = 4.75.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -401,6 +418,7 @@ private fun Samples(ui: BackupPreviewUi, a: BackupActionsPalette) {
                 FT(BackupPreviewUi.sampleAmount(s), 10.5f, a.SampleAmount, FontWeight.Bold, 15.75f, mono = true)
             }
         }
+        CssGap(10.375f)
     }
 }
 

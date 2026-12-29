@@ -194,12 +194,19 @@ class BackupViewModel(
                 }.toMap()
                 _state.value = _state.value.copy(
                     analyzing = false,
-                    preview = BackupPreviewUi(preview, text, preview.analysis.restoreMode, preview.newAccounts.map { it.name }.toSet(), logos = logos),
+                    preview = BackupPreviewUi(
+                        preview, text, preview.analysis.restoreMode, preview.newAccounts.map { it.name }.toSet(), logos = logos,
+                        dateFromLabel = rangeLabel(preview.analysis.dateFrom), dateToLabel = rangeLabel(preview.analysis.dateTo),
+                    ),
                 )
                 if (fromDrive) post(toastText = BackupWriteRules.TOAST_DRIVE_RECEIVED)
             }
         }
     }
+
+    /** `te(from || "—")` + لایهٔ 105 (برچسب تاریخ «روز هفته، روز ماه سال»؛ امروز/دیروز نسبی). */
+    private fun rangeLabel(raw: String): String =
+        if (raw.isEmpty()) "—" else com.maymoney.app.domain.usecase.loans.LoanPageRules.dateLabel(raw, today().toStorageString())
 
     private fun editPreview(f: (BackupPreviewUi) -> BackupPreviewUi) {
         val p = _state.value.preview ?: return

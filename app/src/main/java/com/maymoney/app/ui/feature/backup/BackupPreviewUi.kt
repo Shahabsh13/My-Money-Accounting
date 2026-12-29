@@ -17,6 +17,9 @@ data class BackupPreviewUi(
     val samplesOpen: Boolean = false,
     /** لوگوی بانک هر حساب تازهٔ «بانک …» (`hesabno-bank-mark` 069). */
     val logos: Map<String, ByteArray> = emptyMap(),
+    /** «بازه زمانی اسناد»: برچسب تاریخ لایهٔ 105 («جمعه، ۱ آبان ۱۴۰۵»؛ خالی ⇒ «—»). */
+    val dateFromLabel: String = "",
+    val dateToLabel: String = "",
 ) {
     companion object {
         /**
