@@ -142,7 +142,7 @@ private fun Title(text: String, p: OnboardingPalette) {
 
 /** دکمهٔ تمام‌عرض «بعدی ←» / «ورود به برنامه ←» (`.hesabno-fr-submit`، ۴۴ بلند، گرادیان ۱۰۰deg سه‌رنگ، سایهٔ ۰/۱۰/۲۵). */
 @Composable
-private fun SubmitButton(label: String, p: OnboardingPalette, arrow: Boolean, textColor: Color, size: Float, modifier: Modifier, onClick: () -> Unit) {
+private fun SubmitButton(label: String, p: OnboardingPalette, arrow: Boolean, textColor: Color, fontSize: Float, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     Row(
         modifier.height(44.dp)
@@ -158,7 +158,7 @@ private fun SubmitButton(label: String, p: OnboardingPalette, arrow: Boolean, te
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        FT(label, size, textColor, FontWeight.Bold, size * 1.5f)
+        FT(label, fontSize, textColor, FontWeight.Bold, fontSize * 1.5f)
         if (arrow) FT("←", 20f, textColor, FontWeight.Bold, 20f)
     }
 }
@@ -185,7 +185,7 @@ private fun PairNav(t: OnboardingTexts, p: OnboardingPalette, onBack: () -> Unit
     Spacer(Modifier.height(12.dp))
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         BackButton(t.previous, p, Modifier.weight(1f), 12.dp, 13f, arrow = false, onClick = onBack)
-        SubmitButton(t.nextPlain, p, arrow = false, textColor = p.PairSubmitText, size = 13f, modifier = Modifier.weight(1f), onClick = onNext)
+        SubmitButton(t.nextPlain, p, arrow = false, textColor = p.PairSubmitText, fontSize = 13f, modifier = Modifier.weight(1f), onClick = onNext)
     }
 }
 
@@ -244,7 +244,7 @@ private fun RestoreStep(state: OnboardingUiState, t: OnboardingTexts, p: Onboard
         }
     }
     Spacer(Modifier.height(16.dp))
-    SubmitButton(t.nextPlain, p, arrow = true, textColor = p.SubmitText, size = 14f, modifier = Modifier.fillMaxWidth(), onClick = a.onGoProfile)
+    SubmitButton(t.nextPlain, p, arrow = true, textColor = p.SubmitText, fontSize = 14f, modifier = Modifier.fillMaxWidth(), onClick = a.onGoProfile)
 }
 
 /** بخش بیرونی حلقهٔ فوکوس Chromium: ۱px بیرون لبهٔ دکمه (بخش درونی ۲px روی خود دکمه کشیده می‌شود). */
@@ -384,7 +384,7 @@ private fun PreferencesStep(state: OnboardingUiState, t: OnboardingTexts, p: Onb
         }
     }
     Spacer(Modifier.height(14.dp))
-    SubmitButton(t.finish, p, arrow = true, textColor = p.SubmitText, size = 14f, modifier = Modifier.fillMaxWidth(), onClick = a.onFinish)
+    SubmitButton(t.finish, p, arrow = true, textColor = p.SubmitText, fontSize = 14f, modifier = Modifier.fillMaxWidth(), onClick = a.onFinish)
     Spacer(Modifier.height(10.dp))
     BackButton(t.backToPermissions, p, Modifier.fillMaxWidth(), 14.dp, 12f, arrow = true, onClick = a.onBackToPermissions)
 }
