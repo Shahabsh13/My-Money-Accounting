@@ -134,6 +134,7 @@ import com.maymoney.app.ui.datepicker.JalaliDatePickerSheet
 import com.maymoney.app.ui.datepicker.PersianToday
 import com.maymoney.app.ui.theme.MayMoneyTheme
 import com.maymoney.app.ui.feature.onboarding.OnboardingViewModel
+import com.maymoney.app.ui.feature.lock.LaunchLockViewModel
 
 /**
  * Debug-only Compose host for validating the Native UI foundation.
@@ -383,6 +384,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     permissions = container.editPermissions,
                 )
             }
+            // قفل شروع (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۸؛ `hnLockOpen` در 067): PIN و اثر انگشت هنگام باز شدن برنامه.
+            initializer { LaunchLockViewModel(container.launchLock, container.storedValueRepository) }
             // اجرای اول (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۸؛ 217): تور معرفی و فرم شروع کار؛ گام دسترسی‌ها با همان کنش‌های C-8c.
             initializer {
                 OnboardingViewModel(
@@ -484,6 +487,9 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         // نسخهٔ نصبی: پس از دادهٔ اجرای اول، تور معرفی/فرم شروع کار اگر `hesabno:first_run_profile_done` نباشد (همان کلید و قاعدهٔ
         // `startFirstRun` WebView). فقط در ساخت تازهٔ Activity (ViewModel پس از بازسازی وضعیت گام را نگه می‌دارد).
         if (installedAppEntry && savedInstanceState == null) onboardingViewModel.launch()
+        // نسخهٔ نصبی: قفل شروع یک بار در عمر ViewModel (چرخش قفل نمی‌کند؛ شروع تازهٔ فرایند دوباره قفل می‌کند، مثل بارگذاری WebView).
+        val launchLockViewModel = provider[LaunchLockViewModel::class.java]
+        if (installedAppEntry) launchLockViewModel.launchOnce()
         val fiscalYearsViewModel = provider[FiscalYearsViewModel::class.java]
         val backupViewModel = provider[BackupViewModel::class.java]
         val exportedFilesViewModel = provider[ExportedFilesViewModel::class.java]
@@ -1335,6 +1341,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     migrationViewModel = migrationViewModel,
                     onOpenHome = openHome,
                     onOpenOnboarding = onboardingViewModel::previewStart,
+                    onOpenLaunchLock = launchLockViewModel::previewLaunch,
                     onClose = ::finish,
                 )
             }
@@ -1350,6 +1357,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             OnboardingHost(onboardingViewModel, onExit = { if (installedAppEntry) finish() else onboardingViewModel.closePreview() }) {
                 if (installedAppEntry) openHome() else homeViewModel.refresh()
             }
+            // قفل شروع بالای همه‌چیز (حتی اجرای اول)؛ Back با قفل باز برنامه را می‌بندد.
+            LaunchLockHost(launchLockViewModel, onExit = ::finish)
             notice?.let { LinkedDocumentNoticeDialog(it, noticeTheme) { notice = null } }
             toast?.let { t ->
                 TransactionToast(t, onUndo = undoDelete, onDone = { if (toast?.id == t.id) toast = null }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp))
@@ -1512,6 +1521,7 @@ private fun NativeMigrationPreviewScreen(
     migrationViewModel: NativeMigrationViewModel,
     onOpenHome: () -> Unit,
     onOpenOnboarding: () -> Unit,
+    onOpenLaunchLock: () -> Unit,
     onClose: () -> Unit,
 ) {
     val migrationState by migrationViewModel.state.collectAsState()
@@ -1576,6 +1586,14 @@ private fun NativeMigrationPreviewScreen(
                         shape = RoundedCornerShape(14.dp),
                     ) {
                         Text(text = "اجرای اول: تور معرفی و فرم شروع کار")
+                    }
+                    // قفل شروع (067): فقط اگر «قفل امنیتی برنامه» در تنظیمات پایه با PIN معتبر روشن باشد.
+                    Button(
+                        onClick = onOpenLaunchLock,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp),
+                    ) {
+                        Text(text = "قفل شروع (اگر در تنظیمات روشن است)")
                     }
 
                     Spacer(modifier = Modifier.height(8.dp))

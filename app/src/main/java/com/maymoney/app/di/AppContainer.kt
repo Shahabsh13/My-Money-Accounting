@@ -505,6 +505,11 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
         )
     }
 
+    /** قفل شروع (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۸؛ `hnLockOpen` در 067 WebView) روی همین پایگاه. */
+    val launchLock: com.maymoney.app.domain.usecase.lock.LaunchLockUseCase by lazy {
+        com.maymoney.app.domain.usecase.lock.LaunchLockUseCase(com.maymoney.app.data.repository.LaunchLockRepositoryImpl(database.storedValueDao()))
+    }
+
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
     val legacyDataMigrator: LegacyDataMigrator by lazy {
         LegacyDataMigratorFactory.create(appContext, database, transactionRunner)

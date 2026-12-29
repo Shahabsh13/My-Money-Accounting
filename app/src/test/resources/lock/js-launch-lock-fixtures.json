@@ -1,0 +1,393 @@
+{
+ "start": [
+  {
+   "name": "locked",
+   "storage": {
+    "hesabno:lock": "true",
+    "hesabno:pin": "1234"
+   },
+   "locked": true,
+   "biometricButton": false,
+   "writes": []
+  },
+  {
+   "name": "locked-biometric",
+   "storage": {
+    "hesabno:lock": "true",
+    "hesabno:pin": "1234",
+    "hesabno:biometric": "true"
+   },
+   "locked": true,
+   "biometricButton": true,
+   "writes": []
+  },
+  {
+   "name": "off",
+   "storage": {
+    "hesabno:lock": "false",
+    "hesabno:pin": "1234",
+    "hesabno:biometric": "true"
+   },
+   "locked": false,
+   "biometricButton": false,
+   "writes": []
+  },
+  {
+   "name": "missing",
+   "storage": {},
+   "locked": false,
+   "biometricButton": false,
+   "writes": []
+  },
+  {
+   "name": "lock-not-true",
+   "storage": {
+    "hesabno:lock": "TRUE",
+    "hesabno:pin": "1234"
+   },
+   "locked": false,
+   "biometricButton": false,
+   "writes": []
+  },
+  {
+   "name": "no-pin",
+   "storage": {
+    "hesabno:lock": "true",
+    "hesabno:biometric": "true"
+   },
+   "locked": false,
+   "biometricButton": false,
+   "writes": [
+    [
+     "hesabno:lock",
+     "false"
+    ],
+    [
+     "hesabno:biometric",
+     "false"
+    ]
+   ]
+  },
+  {
+   "name": "short-pin",
+   "storage": {
+    "hesabno:lock": "true",
+    "hesabno:pin": "123"
+   },
+   "locked": false,
+   "biometricButton": false,
+   "writes": [
+    [
+     "hesabno:lock",
+     "false"
+    ],
+    [
+     "hesabno:biometric",
+     "false"
+    ]
+   ]
+  },
+  {
+   "name": "persian-digits-pin",
+   "storage": {
+    "hesabno:lock": "true",
+    "hesabno:pin": "۱۲۳۴"
+   },
+   "locked": false,
+   "biometricButton": false,
+   "writes": [
+    [
+     "hesabno:lock",
+     "false"
+    ],
+    [
+     "hesabno:biometric",
+     "false"
+    ]
+   ]
+  },
+  {
+   "name": "five-digit-pin",
+   "storage": {
+    "hesabno:lock": "true",
+    "hesabno:pin": "12345"
+   },
+   "locked": false,
+   "biometricButton": false,
+   "writes": [
+    [
+     "hesabno:lock",
+     "false"
+    ],
+    [
+     "hesabno:biometric",
+     "false"
+    ]
+   ]
+  },
+  {
+   "name": "letters-pin",
+   "storage": {
+    "hesabno:lock": "true",
+    "hesabno:pin": "12a4"
+   },
+   "locked": false,
+   "biometricButton": false,
+   "writes": [
+    [
+     "hesabno:lock",
+     "false"
+    ],
+    [
+     "hesabno:biometric",
+     "false"
+    ]
+   ]
+  }
+ ],
+ "keys": [
+  {
+   "name": "correct",
+   "pin": "1234",
+   "steps": [
+    {
+     "key": "1",
+     "entered": "1",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "2",
+     "entered": "12",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "3",
+     "entered": "123",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "4",
+     "entered": "",
+     "error": false,
+     "locked": false
+    }
+   ],
+   "writes": []
+  },
+  {
+   "name": "wrong-then-correct",
+   "pin": "1234",
+   "steps": [
+    {
+     "key": "9",
+     "entered": "9",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "9",
+     "entered": "99",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "9",
+     "entered": "999",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "9",
+     "entered": "",
+     "error": true,
+     "locked": true
+    },
+    {
+     "key": "1",
+     "entered": "1",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "2",
+     "entered": "12",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "3",
+     "entered": "123",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "4",
+     "entered": "",
+     "error": false,
+     "locked": false
+    }
+   ],
+   "writes": []
+  },
+  {
+   "name": "back-clears-error",
+   "pin": "1234",
+   "steps": [
+    {
+     "key": "1",
+     "entered": "1",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "1",
+     "entered": "11",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "1",
+     "entered": "111",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "1",
+     "entered": "",
+     "error": true,
+     "locked": true
+    },
+    {
+     "key": "back",
+     "entered": "",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "1",
+     "entered": "1",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "2",
+     "entered": "12",
+     "error": false,
+     "locked": true
+    }
+   ],
+   "writes": []
+  },
+  {
+   "name": "back-on-empty",
+   "pin": "1234",
+   "steps": [
+    {
+     "key": "back",
+     "entered": "",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "back",
+     "entered": "",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "1",
+     "entered": "1",
+     "error": false,
+     "locked": true
+    }
+   ],
+   "writes": []
+  },
+  {
+   "name": "back-mid",
+   "pin": "1234",
+   "steps": [
+    {
+     "key": "1",
+     "entered": "1",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "2",
+     "entered": "12",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "back",
+     "entered": "1",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "2",
+     "entered": "12",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "3",
+     "entered": "123",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "4",
+     "entered": "",
+     "error": false,
+     "locked": false
+    }
+   ],
+   "writes": []
+  },
+  {
+   "name": "zero-pin",
+   "pin": "0000",
+   "steps": [
+    {
+     "key": "0",
+     "entered": "0",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "0",
+     "entered": "00",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "0",
+     "entered": "000",
+     "error": false,
+     "locked": true
+    },
+    {
+     "key": "0",
+     "entered": "",
+     "error": false,
+     "locked": false
+    }
+   ],
+   "writes": []
+  }
+ ],
+ "biometric": [
+  {
+   "name": "failed-or-cancelled",
+   "before": "1",
+   "entered": "1",
+   "error": true,
+   "locked": true
+  }
+ ]
+}
