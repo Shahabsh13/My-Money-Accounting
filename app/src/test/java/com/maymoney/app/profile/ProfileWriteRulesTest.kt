@@ -73,6 +73,7 @@ class ProfileWriteRulesTest {
         override suspend fun getAll(): List<StoredValueEntity> = error("unused")
         override suspend fun count(): Int = 0
         override suspend fun deleteAll() = error("unused")
+        override suspend fun delete(storageKey: String) = error("unused")
     }
 
     private class Run(val vm: ProfileViewModel, val dao: Dao)

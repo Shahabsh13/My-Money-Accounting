@@ -96,6 +96,7 @@ class FiscalCloseTestStore(
         override suspend fun getAll(): List<StoredValueEntity> = values.map { StoredValueEntity(it.key, it.value) }
         override suspend fun count(): Int = values.size
         override suspend fun deleteAll() = error("never")
+        override suspend fun delete(storageKey: String) = error("never")
     }
 
     private val closeDao = object : FiscalCloseDao {

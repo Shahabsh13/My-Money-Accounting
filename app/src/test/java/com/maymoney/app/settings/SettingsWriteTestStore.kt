@@ -45,6 +45,7 @@ class SettingsWriteTestStore(seed: Map<String, String>, theme: String? = null) {
         override suspend fun getAll(): List<StoredValueEntity> = error("getAll must not be used")
         override suspend fun count(): Int = values.size
         override suspend fun deleteAll() = error("deleteAll must not be used")
+        override suspend fun delete(storageKey: String) = error("delete must not be used")
     }
 
     private val page = object : SettingsPageRepository {

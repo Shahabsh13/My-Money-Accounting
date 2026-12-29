@@ -64,5 +64,6 @@ object ProfileTestData {
         override suspend fun getAll(): List<StoredValueEntity> = error("getAll must not be used")
         override suspend fun count(): Int = values.size
         override suspend fun deleteAll() { writes++ }
+        override suspend fun delete(storageKey: String) { writes++ }
     }
 }

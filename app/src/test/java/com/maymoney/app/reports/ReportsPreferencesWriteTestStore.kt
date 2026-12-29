@@ -37,6 +37,7 @@ class ReportsPreferencesWriteTestStore(seed: Map<String, String>) {
         override suspend fun getAll(): List<StoredValueEntity> = error("getAll must not be used")
         override suspend fun count(): Int = values.size
         override suspend fun deleteAll() = error("deleteAll must not be used")
+        override suspend fun delete(storageKey: String) = error("delete must not be used")
     }
 
     /** خواندن صفحه (تم، قالب ارقام، وضعیت اولیه)؛ `save` فقط شمرده می‌شود و باید صفر بماند. */

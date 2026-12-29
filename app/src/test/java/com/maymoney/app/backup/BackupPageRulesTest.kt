@@ -51,6 +51,7 @@ class BackupPageRulesTest {
         override suspend fun getAll(): List<StoredValueEntity> = throw AssertionError("getAll")
         override suspend fun count(): Int = values.size
         override suspend fun deleteAll() = throw AssertionError("delete")
+        override suspend fun delete(storageKey: String) = throw AssertionError("delete $storageKey")
     }
 
     private class Counts(private val tables: Map<String, Int>) : DataHealthDao {
