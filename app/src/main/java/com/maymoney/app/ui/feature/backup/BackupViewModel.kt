@@ -6,7 +6,13 @@ import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.BackupPageSource
 import com.maymoney.app.domain.model.DataHealthReport
+import com.maymoney.app.domain.model.BackupRestoreChoice
+import com.maymoney.app.domain.model.BackupRestoreMode
+import com.maymoney.app.domain.model.BackupStamp
+import com.maymoney.app.domain.repository.BackupWriteRepository
 import com.maymoney.app.domain.repository.StoredValueRepository
+import com.maymoney.app.domain.usecase.backup.BackupWriteRules
+import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 import com.maymoney.app.domain.usecase.backup.BackupPageRules
 import com.maymoney.app.ui.feature.home.HomeSettings
 import com.maymoney.app.ui.feature.home.RelativeDateLabel
@@ -26,6 +32,9 @@ class BackupViewModel(
     private val checkHealth: suspend () -> DataHealthReport,
     private val storedValues: StoredValueRepository,
     private val today: () -> JalaliDate,
+    /** برش پشتیبان‌گیری (نسخهٔ نصبی): نوشتن‌ها؛ null = پنجرهٔ فقط‌خواندنی بند ۷ (آزمون‌های قدیمی). */
+    private val writes: BackupWriteRepository? = null,
+    private val clock: () -> BackupStamp = { stampAt(System.currentTimeMillis()) },
 ) : ViewModel() {
     private val _state = MutableStateFlow(BackupUiState())
     val state: StateFlow<BackupUiState> = _state.asStateFlow()
@@ -36,7 +45,9 @@ class BackupViewModel(
 
     /** باز شدن پنجره (از «بیشتر» یا «فایل‌های خروجی»): زبانهٔ پشتیبان‌گیری، بی‌نتیجهٔ سلامت و بی‌لایهٔ ریست. */
     fun open() {
-        _state.value = _state.value.copy(tab = BackupTab.BACKUP, health = null, resetOpen = false)
+        _state.value = _state.value.copy(
+            tab = BackupTab.BACKUP, health = null, resetOpen = false, preview = null, rejected = null, pin = null, repairMessages = emptyMap(),
+        )
         refresh()
     }
 
@@ -60,12 +71,14 @@ class BackupViewModel(
                 },
                 driveSyncDate = if (view.driveConnected && sync.isNotEmpty()) RelativeDateLabel.label(datePart, today()) else "",
                 driveSyncTime = if (view.driveConnected && sync.isNotEmpty()) Numbers.toPersianDigits(timePart) else "",
+                safetyAvailable = writes?.hasResetSafety() == true,
             )
         }
     }
 
     fun selectTab(tab: BackupTab) {
-        _state.value = _state.value.copy(tab = tab)
+        // `j("backup"), V(null), C(null)` / `j("restore"), C(null)`.
+        _state.value = if (tab == BackupTab.BACKUP) _state.value.copy(tab = tab, preview = null, rejected = null) else _state.value.copy(tab = tab, rejected = null)
     }
 
     /** «بررسی سلامت داده‌ها» (078): فقط خواندن و شمارش. */
@@ -81,7 +94,262 @@ class BackupViewModel(
         _state.value = _state.value.copy(resetOpen = false)
     }
 
+    // ———————————————— برش پشتیبان‌گیری (نوشتن‌ها) ————————————————
+
+    private fun toast(text: String) = TransactionToastUi(TransactionToastUi.nextId(), text)
+
+    private fun post(request: BackupRequest? = null, toastText: String? = null) {
+        _state.value = _state.value.copy(
+            request = request ?: _state.value.request,
+            toast = toastText?.let(::toast) ?: _state.value.toast,
+        )
+    }
+
+    fun consumeRequest() { _state.value = _state.value.copy(request = null) }
+
+    fun consumeToast() { _state.value = _state.value.copy(toast = null) }
+
+    private fun launchWrite(block: suspend (BackupWriteRepository) -> Unit) {
+        val repo = writes ?: return
+        viewModelScope.launch { block(repo) }
+    }
+
+    private var pendingJson: Pair<BackupStamp, com.maymoney.app.domain.model.BackupJsonExport>? = null
+
+    /** «دانلود فایل پشتیبان (JSON)» (`Ae` + `Q$`). */
+    fun downloadJson() = launchWrite { repo ->
+        val stamp = clock()
+        val export = repo.manualBackup(stamp)
+        pendingJson = stamp to export
+        post(BackupRequest.SaveJson(export.filename, export.text))
+    }
+
+    /** نتیجهٔ پنجرهٔ ذخیره: [savedName] null = لغو؛ [ok] false = خطا. */
+    fun jsonSaved(ok: Boolean, savedName: String?) = launchWrite { repo ->
+        val (stamp, export) = pendingJson ?: return@launchWrite
+        pendingJson = null
+        if (savedName == null && ok) return@launchWrite
+        if (!ok) { post(toastText = BackupWriteRules.TOAST_JSON_FAILED); return@launchWrite }
+        val name = savedName?.takeIf { it.isNotBlank() } ?: export.filename
+        repo.recordManualBackup(stamp, name, export.text.encodeToByteArray().size, export.accounts, export.documents)
+        post(toastText = BackupWriteRules.TOAST_JSON_SAVED)
+        refresh()
+    }
+
+    /** «دریافت فایل اکسل» (`le` + `Z$`). */
+    fun downloadExcel() = launchWrite { repo ->
+        val file = runCatching { repo.excelBackup(clock()) }.getOrNull()
+        if (file == null) post(toastText = BackupWriteRules.TOAST_EXCEL_FAILED)
+        else post(BackupRequest.Download(file), BackupWriteRules.TOAST_EXCEL)
+    }
+
+    /** «اتصال و ذخیره» / «همگام‌سازی فوری» (`handleCloudSync`). */
+    fun driveSync() = launchWrite { repo ->
+        val text = repo.manualBackup(clock()).text
+        post(if (_state.value.driveConnected) BackupRequest.DriveSync(text) else BackupRequest.DriveConnect(text))
+    }
+
+    /** «تغییر مسیر» (`handleCloudChange`). */
+    fun driveChange() = launchWrite { repo -> post(BackupRequest.DriveConnect(repo.manualBackup(clock()).text)) }
+
+    fun driveDisconnect() { if (writes != null) post(BackupRequest.DriveDisconnect, BackupWriteRules.TOAST_DRIVE_DISCONNECTED) }
+
+    /** میزبان پس از نوشتن موفق در فایل درایو: `hesabno:last_backup_date` و پیام. [connected] = اتصال تازه. */
+    fun driveWritten(ok: Boolean, connected: Boolean) = launchWrite { repo ->
+        if (!ok) { post(toastText = BackupWriteRules.TOAST_DRIVE_ERROR); refresh(); return@launchWrite }
+        repo.markBackupDate(clock().createdAt)
+        post(toastText = if (connected) "به گوگل درایو متصل و نسخه پشتیبان ابری ذخیره شد ✓" else BackupWriteRules.TOAST_DRIVE_SYNCED)
+        refresh()
+    }
+
+    fun restoreFromDrive() { if (writes != null) post(BackupRequest.DrivePick) }
+
+    fun restoreFromDevice() { if (writes != null) post(BackupRequest.PickFile) }
+
+    /** B149: ابزار پارمیس بومی نیست. */
+    fun parmisTool() { if (writes != null) post(toastText = BackupWriteRules.NATIVE_JSON_ONLY) }
+
+    /** `A`: تحلیل فایل انتخاب‌شده (دستگاه یا درایو). */
+    fun analyze(text: String?, fromDrive: Boolean = false) = launchWrite { repo ->
+        _state.value = _state.value.copy(tab = BackupTab.RESTORE, rejected = null, preview = null, analyzing = true)
+        if (text == null) {
+            _state.value = _state.value.copy(analyzing = false, rejected = if (fromDrive) BackupWriteRules.DRIVE_READ_ERROR else BackupWriteRules.TOAST_ANALYZE_ERROR)
+            return@launchWrite
+        }
+        val preview = runCatching { repo.preview(text, today().toStorageString()) }.getOrElse {
+            _state.value = _state.value.copy(analyzing = false, rejected = BackupWriteRules.TOAST_ANALYZE_ERROR)
+            return@launchWrite
+        }
+        when {
+            preview == null -> _state.value = _state.value.copy(analyzing = false, rejected = BackupWriteRules.NATIVE_JSON_ONLY)
+            !preview.analysis.success -> _state.value = _state.value.copy(
+                analyzing = false, rejected = preview.analysis.errorMessage ?: BackupWriteRules.TOAST_NO_DOCUMENTS,
+            )
+            else -> {
+                _state.value = _state.value.copy(
+                    analyzing = false,
+                    preview = BackupPreviewUi(preview, text, preview.analysis.restoreMode, preview.newAccounts.map { it.name }.toSet()),
+                )
+                if (fromDrive) post(toastText = BackupWriteRules.TOAST_DRIVE_RECEIVED)
+            }
+        }
+    }
+
+    private fun editPreview(f: (BackupPreviewUi) -> BackupPreviewUi) {
+        val p = _state.value.preview ?: return
+        _state.value = _state.value.copy(preview = f(p))
+    }
+
+    fun setMode(mode: BackupRestoreMode) = editPreview { it.copy(mode = mode) }
+
+    fun toggleSamples() = editPreview { it.copy(samplesOpen = !it.samplesOpen) }
+
+    /** انتخاب «+ ایجاد به‌عنوان حساب جدید» ([target] null) یا «معادل با: …». */
+    fun mapAccount(name: String, target: String?) = editPreview {
+        if (target == null) it.copy(map = it.map - name, create = it.create + name) else it.copy(map = it.map + (name to target), create = it.create - name)
+    }
+
+    fun setGroup(name: String, group: String) = editPreview { it.copy(groups = it.groups + (name to group)) }
+
+    /** «ساخت همه» (`R`). */
+    fun createAll() = editPreview { it.copy(create = it.preview.newAccounts.map { a -> a.name }.toSet(), map = emptyMap()) }
+
+    /** «معادل‌سازی هوشمند حساب‌های مشابه» (`J`). */
+    fun smartMap() = editPreview { p ->
+        val map = p.map.toMutableMap()
+        val create = p.create.toMutableSet()
+        p.preview.newAccounts.forEach { acc ->
+            val pe = acc.name.trim().lowercase()
+            p.preview.existingNames.firstOrNull { BackupWriteRules.similarAccount(pe, it.trim().lowercase()) }?.let { found ->
+                map[acc.name.trim()] = found
+                create -= acc.name.trim()
+            }
+        }
+        post(toastText = "معادل‌سازی هوشمند حساب‌های مشابه انجام شد.")
+        p.copy(map = map, create = create)
+    }
+
+    /** «کپی گزارش آنالیز» (`oe`). */
+    fun copyReport() {
+        val p = _state.value.preview ?: return
+        post(BackupRequest.Clipboard(p.preview.report), "مشخصات ساختار دیتابیس در کلیپ‌بورد کپی شد.")
+    }
+
+    /** دکمهٔ «تأیید و …» (`Te`): همیشه پرسش صریح (جایگزینی: متن WebView؛ ادغام: B151). */
+    fun apply() = launchWrite { repo ->
+        val p = _state.value.preview ?: return@launchWrite
+        val message = if (p.mode == BackupRestoreMode.REPLACE) {
+            val (accounts, documents) = repo.counts()
+            BackupWriteRules.replacePrompt(accounts, documents)
+        } else BackupWriteRules.mergePrompt(p.preview.analysis.transactionsCount)
+        post(BackupRequest.Confirm(message, BackupConfirmAction.APPLY_RESTORE))
+    }
+
+    fun confirmed(action: BackupConfirmAction) = launchWrite { repo ->
+        when (action) {
+            BackupConfirmAction.APPLY_RESTORE -> {
+                val p = _state.value.preview ?: return@launchWrite
+                val choice = BackupRestoreChoice(p.mode, p.create, p.map, p.groups)
+                val result = repo.restore(p.text, choice, clock())
+                if (result.ok) {
+                    _state.value = _state.value.copy(preview = null)
+                    post(BackupRequest.Restart, result.message)
+                } else _state.value = _state.value.copy(rejected = result.message)
+            }
+            BackupConfirmAction.RESET_AFTER_BACKUP -> finishReset(repo)
+        }
+    }
+
+    private suspend fun finishReset(repo: BackupWriteRepository) {
+        val r = repo.reset()
+        if (r.ok) post(BackupRequest.Restart) else post(BackupRequest.Alert(r.message ?: "ریست انجام نشد."))
+    }
+
+    /** «ریست بدون پشتیبان» / «پشتیبان‌گیری و ریست برنامه» (108 `requestResetPin`). */
+    fun requestReset(withBackup: Boolean) = launchWrite { repo ->
+        val (lock, pin) = repo.lockState()
+        if (BackupWriteRules.pinRequired(lock, pin)) _state.value = _state.value.copy(pin = BackupPinState(withBackup = withBackup))
+        else authorizedReset(repo, withBackup)
+    }
+
+    fun pinInput(value: String) {
+        val pin = _state.value.pin ?: return
+        _state.value = _state.value.copy(pin = pin.copy(entered = BackupWriteRules.normalizePin(value)))
+    }
+
+    fun pinCancel() { _state.value = _state.value.copy(pin = null) }
+
+    fun pinSubmit() = launchWrite { repo ->
+        val pin = _state.value.pin ?: return@launchWrite
+        val stored = repo.lockState().second.orEmpty()
+        val error = BackupWriteRules.pinError(pin.entered, stored)
+        if (error != null) { _state.value = _state.value.copy(pin = pin.copy(entered = "", error = error)); return@launchWrite }
+        _state.value = _state.value.copy(pin = null)
+        authorizedReset(repo, pin.withBackup)
+    }
+
+    private var resetBackupPending = false
+
+    private suspend fun authorizedReset(repo: BackupWriteRepository, withBackup: Boolean) {
+        if (!withBackup) { finishReset(repo); return }
+        val stamp = clock()
+        val (name, text) = runCatching { repo.beforeResetBackup(stamp.timestamp, iso(stamp.timestamp)) }.getOrNull()
+            ?: run { post(BackupRequest.Alert(BackupWriteRules.RESET_BACKUP_FAILED)); return }
+        resetBackupPending = true
+        val record = com.maymoney.app.domain.model.ExportedFileDraft("", "", name, "json", "backup", "", stamp.timestamp, "", null, null, emptyList(), 0)
+        post(BackupRequest.Download(com.maymoney.app.domain.model.ExportFile(name, BackupWriteRules.JSON_MIME, text.encodeToByteArray(), record), report = true))
+    }
+
+    /** نتیجهٔ ذخیرهٔ پشتیبان پیش از ریست در Downloads. */
+    fun resetBackupSaved(ok: Boolean) {
+        if (!resetBackupPending) return
+        resetBackupPending = false
+        post(if (ok) BackupRequest.Confirm(BackupWriteRules.RESET_BACKUP_CONFIRM, BackupConfirmAction.RESET_AFTER_BACKUP) else BackupRequest.Alert(BackupWriteRules.RESET_BACKUP_FAILED))
+    }
+
+    /** دکمهٔ 205. */
+    fun restoreSafety() = launchWrite { repo ->
+        val r = repo.restoreResetSafety()
+        post(if (r.ok) BackupRequest.Restart else BackupRequest.Alert(r.message ?: ""))
+    }
+
+    /** «تعمیر ایمن» کلید [key] (078). */
+    fun safeRepair(key: String, name: String) = launchWrite { repo ->
+        val message = repo.safeRepair(key)
+        if (message != null) {
+            _state.value = _state.value.copy(repairMessages = _state.value.repairMessages + (key to message))
+            return@launchWrite
+        }
+        val report = checkHealth()
+        _state.value = _state.value.copy(health = report.copy(resultText = report.resultText + " — نشانگر اضافی ابتدای «$name» حذف شد."))
+    }
+
     companion object {
+        /**
+         * لحظهٔ نوشتن: `Zn()` با منطقهٔ زمانی دستگاه (مثل C-9b)، `Rt()` و نام فایل `Q$` با تقویم شمسی تهران (ثانیه‌دار، رقم لاتین).
+         */
+        fun stampAt(millis: Long): BackupStamp {
+            val fa = android.icu.util.ULocale.forLanguageTag("fa-IR-u-ca-persian")
+            val device = android.icu.util.Calendar.getInstance(android.icu.util.TimeZone.getDefault(), fa).apply { timeInMillis = millis }
+            val tehran = android.icu.util.Calendar.getInstance(android.icu.util.TimeZone.getTimeZone("Asia/Tehran"), fa).apply { timeInMillis = millis }
+            fun two(v: Int) = v.toString().padStart(2, '0')
+            val c = android.icu.util.Calendar.YEAR
+            val y = tehran.get(c)
+            val m = two(tehran.get(android.icu.util.Calendar.MONTH) + 1)
+            val d = two(tehran.get(android.icu.util.Calendar.DAY_OF_MONTH))
+            val created = com.maymoney.app.domain.usecase.exports.ExportFileRules.createdAt(
+                device.get(c), device.get(android.icu.util.Calendar.MONTH) + 1, device.get(android.icu.util.Calendar.DAY_OF_MONTH),
+                device.get(android.icu.util.Calendar.HOUR_OF_DAY), device.get(android.icu.util.Calendar.MINUTE),
+            )
+            val h = two(tehran.get(android.icu.util.Calendar.HOUR_OF_DAY))
+            val file = "$y-$m-${d}_$h-${two(tehran.get(android.icu.util.Calendar.MINUTE))}-${two(tehran.get(android.icu.util.Calendar.SECOND))}"
+            return BackupStamp(millis, created, "$y/$m/$d", file)
+        }
+
+        /** `new Date().toISOString()`. */
+        fun iso(millis: Long): String = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.US)
+            .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.format(java.util.Date(millis))
+
         const val DRIVE_DESCRIPTION =
             "ذخیره مستقیم در حساب جیمیل (گوگل درایو)؛ با تعویض گوشی یا نصب مجدد، تمام اطلاعات از فضای ابری برمی‌گردد."
     }

@@ -51,6 +51,26 @@ object ExportFileRules {
         return te(sb.toString())
     }
 
+    /** `Ot(String(x))` برای مقدار خام (رشته/عدد JS): `St` (رقم فارسی ⇒ لاتین، حذف «٬» و «,»)، هر «-»/«−» ⇒ «»، فقط رقم‌ها، گروه‌بندی. */
+    fun otText(raw: String?, format: String?): String {
+        if (raw == null) return ""
+        val r = buildString { for (c in raw) when (c) { in '۰'..'۹' -> append('0' + (c - '۰')); '٬', ',' -> {} ; else -> append(c) } }
+        if ('-' in r || '−' in r) return ""
+        val digits = r.filter { it in '0'..'9' }
+        if (digits.isEmpty()) return ""
+        val sep = separator(format)
+        val first = digits.length % 3
+        val sb = StringBuilder()
+        if (first > 0) sb.append(digits, 0, first)
+        var i = first
+        while (i < digits.length) {
+            if (sb.isNotEmpty()) sb.append(sep)
+            sb.append(digits, i, i + 3)
+            i += 3
+        }
+        return te(sb.toString())
+    }
+
     /** `Ho`: «N بایت»، «N.N کیلوبایت»، «N.N مگابایت» (`toFixed(1)`؛ ممیز «.»). */
     fun sizeLabel(bytes: Long): String = when {
         bytes < 1024 -> "${te(bytes.toString())} بایت"

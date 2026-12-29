@@ -1,0 +1,66 @@
+/* Backup slice (installed build, owner decision 2026-12-29 15:48): the restore analysis panel of vq after choosing a file
+ * (`window.__hesabnoAnalyzeParmisFile(File)` = the same `A` the device picker runs), the rejected-file alert, the PIN dialog
+ * of a reset with an active lock (108 `requestResetPin`) and the 205 «بازگرداندن داده‌های قبل از آخرین ریست» button.
+ * Synthetic data only. Names match BackupActionsScreenshotTest. */
+const { seed, S } = require('../seeds/backup.cjs');
+const { more, button } = require('../lib/actions.cjs');
+
+const BOX = "[...document.querySelectorAll('h2')].find(h=>h.textContent==='پشتیبان‌گیری و بازیابی داده‌ها').closest('div.fixed')";
+const PIN = "document.getElementById('hesabno-reset-pin-dialog')";
+const openBackup = more('پشتیبان‌گیری و بازیابی داده‌ها');
+
+const KEYS = [
+  'hesabno:accounts_v5', 'hesabno:accounts', 'hesabno:transactions', 'hesabno:checks', 'hesabno:loans', 'hesabno:installments',
+  'hesabno:recurring_rules', 'hesabno:budgets', 'hesabno:fiscal_years', 'hesabno:active_fiscal_year_id', 'hesabno:shortcuts',
+  'hesabno:familyMembers', 'hesabno:family_members', 'hesabno:projects', 'hesabno:homeWidgets', 'hesabno:projectMeta',
+  'hesabno:familyMemberMeta', 'hesabno:payambank:inbox', 'hesabno:payambank:custom_patterns', 'hesabno:user_profile',
+  'hesabno:local_snapshots', 'hesabno:last_backup_date', 'hesabno:exported_files', 'hesabno:check_settlement_dates',
+];
+const accounts = S.accounts.concat([
+  { id: 901, group: 'bank', code: '1099', name: 'بانک سامان', parentId: null, active: true },
+  { id: 902, group: 'expense', code: '599', name: 'تعمیرات منزل', parentId: null, active: true },
+]);
+const transactions = [
+  { id: 11, documentNumber: 1, title: 'تعمیر یخچال', amount: 3000000, date: '1405/08/15', type: 'expense', account: 'بانک سامان', category: 'تعمیرات منزل' },
+  { id: 12, documentNumber: 2, title: 'حقوق آبان', amount: 46000000, date: '1405/08/01', type: 'income', account: 'ملت', category: 'حقوق' },
+];
+const storageData = Object.fromEntries(KEYS.map((k) => [k, null]));
+storageData['hesabno:accounts_v5'] = JSON.stringify(accounts);
+storageData['hesabno:transactions'] = JSON.stringify(transactions);
+const FILES = {
+  replace: JSON.stringify({ version: '5.1', currency: 'rial', accounts, transactions, storageData }),
+  merge: JSON.stringify({ version: '5.1', accounts, transactions }),
+  invalid: JSON.stringify({ version: '9.0', accounts: [], transactions: [] }),
+};
+const analyze = (kind) => async (page) => {
+  await page.evaluate((text) => window.__hesabnoAnalyzeParmisFile(new File([text], 'My-Money-Backup.json', { type: 'application/json' })), FILES[kind]);
+  await page.waitForTimeout(400);
+};
+const scrollTo = (text) => async (page) => page.evaluate((t) => {
+  const el = [...document.querySelectorAll('button,h4,span,p')].find((e) => e.textContent.trim() === t);
+  if (el) el.scrollIntoView({ block: 'start' });
+}, text);
+const press = (t) => async (page) => { await page.evaluate((x) => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === x).click(), t); await page.waitForTimeout(300); };
+const LOCKED = { 'hesabno:lock': 'true', 'hesabno:pin': '1234' };
+
+module.exports = {
+  files: FILES,
+  clock: 'Sun 2026-12-13 11:00 AM (UTC+03:30)',
+  jobs: () => ({
+    'backup-analysis-replace': { seed: seed(), open: openBackup, steps: [button('بازیابی و معادل‌سازی'), analyze('replace'), scrollTo('سپر سلامت فایل: ساختار فایل سالم و معتبر است ✓')], target: BOX },
+    'backup-analysis-merge': { seed: seed(), open: openBackup, steps: [button('بازیابی و معادل‌سازی'), analyze('merge'), scrollTo('سپر سلامت فایل: ساختار فایل سالم و معتبر است ✓')], target: BOX },
+    'backup-analysis-bottom': {
+      seed: seed(), open: openBackup,
+      steps: [button('بازیابی و معادل‌سازی'), analyze('merge'), button('مشاهده نمونه اسناد استخراج‌شده (۲ نمونه)'), scrollTo('تأیید و ادغام اسناد در برنامه')],
+      target: BOX,
+    },
+    'backup-rejected': { seed: seed(), open: openBackup, steps: [button('بازیابی و معادل‌سازی'), analyze('invalid')], target: BOX },
+    'backup-pin': { seed: seed({ extra: LOCKED }), open: openBackup, steps: [button('ریست برنامه'), press('ریست بدون پشتیبان')], target: PIN },
+    'backup-pin-error': {
+      seed: seed({ extra: LOCKED }), open: openBackup,
+      steps: [button('ریست برنامه'), press('ریست بدون پشتیبان'), async (page) => { await page.fill('#hesabno-reset-pin-input', '9999'); await page.click('[data-hesabno-reset-pin-submit]'); }],
+      target: PIN,
+    },
+    'backup-safety': { seed: seed({ extra: { 'hesabno:reset_safety_backup': JSON.stringify(storageData) } }), open: openBackup, target: BOX },
+  }),
+};

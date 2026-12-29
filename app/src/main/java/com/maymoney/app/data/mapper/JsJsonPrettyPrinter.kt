@@ -14,6 +14,32 @@ import java.math.BigDecimal
 object JsJsonPrettyPrinter {
     fun print(value: JsonElement): String = StringBuilder().also { write(it, value, "") }.toString()
 
+    /** `JSON.stringify(value)` فشرده (بی فاصله) با همان گریز رشته و قالب عدد. */
+    fun compact(value: JsonElement): String = StringBuilder().also { writeCompact(it, value) }.toString()
+
+    private fun writeCompact(sb: StringBuilder, v: JsonElement) {
+        when (v) {
+            is JsonNull -> sb.append("null")
+            is JsonPrimitive -> if (v.isString) string(sb, v.content) else sb.append(primitive(v.content))
+            is JsonArray -> {
+                sb.append('[')
+                v.forEachIndexed { i, e -> if (i > 0) sb.append(','); writeCompact(sb, e) }
+                sb.append(']')
+            }
+            is JsonObject -> {
+                sb.append('{')
+                var i = 0
+                for ((k, e) in v) {
+                    if (i++ > 0) sb.append(',')
+                    string(sb, k)
+                    sb.append(':')
+                    writeCompact(sb, e)
+                }
+                sb.append('}')
+            }
+        }
+    }
+
     private fun write(sb: StringBuilder, v: JsonElement, indent: String) {
         when (v) {
             is JsonNull -> sb.append("null")

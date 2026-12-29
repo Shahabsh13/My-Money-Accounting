@@ -20,4 +20,17 @@ data class BackupUiState(
     val driveSyncTime: String = "",
     val health: DataHealthReport? = null,
     val resetOpen: Boolean = false,
+    /** برش پشتیبان‌گیری: «در حال آنالیز و بررسی ساختار فایل...». */
+    val analyzing: Boolean = false,
+    /** متن هشدار «سپر سلامت فایل: فایل انتخابی رد شد» (`ee`). */
+    val rejected: String? = null,
+    val preview: BackupPreviewUi? = null,
+    /** پنجرهٔ PIN ریست (null = بسته). */
+    val pin: BackupPinState? = null,
+    /** دکمهٔ 205 «بازگرداندن داده‌های قبل از آخرین ریست». */
+    val safetyAvailable: Boolean = false,
+    /** پیام «تعمیر ایمن» هر کلید خراب (078). */
+    val repairMessages: Map<String, String> = emptyMap(),
+    val request: BackupRequest? = null,
+    val toast: com.maymoney.app.ui.feature.transactions.TransactionToastUi? = null,
 )

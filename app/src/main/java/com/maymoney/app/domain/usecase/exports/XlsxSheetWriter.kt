@@ -35,6 +35,52 @@ object XlsxSheetWriter {
         return ZipStoreWriter.write(parts.map { (n, s) -> n to s.encodeToByteArray() })
     }
 
+    /**
+     * کتاب کار چندبرگه (`Z$` «خروجی اکسل چندبرگی»): هر برگه (نام، ردیف‌ها) مثل [workbook] و بسته همان ساخت SheetJS برای چند
+     * `book_append_sheet` (`sheetN.xml`، شناسه‌های rId برگه‌ها پیش از theme/styles/metadata، `TitlesOfParts` به ترتیب). [rtl] برای همهٔ
+     * برگه‌ها (B139).
+     */
+    fun workbook(sheets: List<Pair<String, List<List<Pair<String, String?>>>>>, rtl: Boolean): ByteArray {
+        if (sheets.size == 1) return workbook(sheets[0].first, sheets[0].second, rtl)
+        val n = sheets.size
+        val rels = DECL + "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">" +
+            (1..n).joinToString("") { "<Relationship Id=\"rId$it\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet$it.xml\"/>" } +
+            "<Relationship Id=\"rId${n + 1}\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme\" Target=\"theme/theme1.xml\"/>" +
+            "<Relationship Id=\"rId${n + 2}\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/>" +
+            "<Relationship Id=\"rId${n + 3}\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/sheetMetadata\" Target=\"metadata.xml\"/></Relationships>"
+        val sheetOverride = "<Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/>"
+        val types = XlsxPackageParts.CONTENT_TYPES.replace(
+            sheetOverride,
+            (1..n).joinToString("") { sheetOverride.replace("sheet1.xml", "sheet$it.xml") },
+        )
+        val book = DECL +
+            "<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\">" +
+            "<workbookPr codeName=\"ThisWorkbook\"/><sheets>" +
+            sheets.mapIndexed { i, (name, _) -> "<sheet name=\"${escape(name)}\" sheetId=\"${i + 1}\" r:id=\"rId${i + 1}\"/>" }.joinToString("") +
+            "</sheets></workbook>"
+        val app = DECL +
+            "<Properties xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/extended-properties\" xmlns:vt=\"http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes\">" +
+            "<Application>SheetJS</Application><HeadingPairs><vt:vector size=\"2\" baseType=\"variant\"><vt:variant><vt:lpstr>Worksheets</vt:lpstr></vt:variant>" +
+            "<vt:variant><vt:i4>$n</vt:i4></vt:variant></vt:vector></HeadingPairs><TitlesOfParts><vt:vector size=\"$n\" baseType=\"lpstr\">" +
+            sheets.joinToString("") { "<vt:lpstr>${escape(it.first)}</vt:lpstr>" } + "</vt:vector></TitlesOfParts></Properties>"
+        val parts = ArrayList<Pair<String, String>>()
+        parts += "xl/_rels/workbook.xml.rels" to rels
+        parts += "xl/theme/theme1.xml" to XlsxPackageParts.THEME
+        parts += "xl/styles.xml" to XlsxPackageParts.STYLES
+        sheets.forEachIndexed { i, (_, rows) ->
+            val header = ArrayList<String>()
+            rows.forEach { row -> row.forEach { (k, _) -> if (k !in header) header += k } }
+            parts += "xl/worksheets/sheet${i + 1}.xml" to sheetXml(header, rows, rtl)
+        }
+        parts += "xl/metadata.xml" to XlsxPackageParts.METADATA
+        parts += "xl/workbook.xml" to book
+        parts += "_rels/.rels" to XlsxPackageParts.ROOT_RELS
+        parts += "docProps/app.xml" to app
+        parts += "docProps/core.xml" to XlsxPackageParts.CORE
+        parts += "[Content_Types].xml" to types
+        return ZipStoreWriter.write(parts.map { (name, text) -> name to text.encodeToByteArray() })
+    }
+
     private fun sheetXml(header: List<String>, rows: List<List<Pair<String, String?>>>, rtl: Boolean): String {
         val ref = if (header.isEmpty() && rows.isEmpty()) "A1" else "A1:${column(maxOf(header.size, 1) - 1)}${rows.size + 1}"
         val data = StringBuilder()
