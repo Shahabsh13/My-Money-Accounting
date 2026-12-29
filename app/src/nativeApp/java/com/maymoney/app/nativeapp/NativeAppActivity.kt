@@ -14,8 +14,11 @@ import com.maymoney.app.nativepreview.NativeMigrationPreviewActivity
 class NativeAppActivity : NativeMigrationPreviewActivity() {
     override val installedAppEntry: Boolean get() = true
 
+    /** فایل seed همراه APK (CI وجودش را بررسی می‌کند)؛ نبودنش بی‌صدا بلعیده نمی‌شود و در Logcat ثبت می‌شود. */
     override fun firstRunSeedJson(): String? =
-        runCatching { assets.open(FIRST_RUN_SEED_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() } }.getOrNull()
+        runCatching { assets.open(FIRST_RUN_SEED_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() } }
+            .onFailure { android.util.Log.e("MyMoneyFirstRun", "first-run seed asset $FIRST_RUN_SEED_ASSET is unreadable", it) }
+            .getOrNull()
 
     private companion object {
         const val FIRST_RUN_SEED_ASSET = "native/first-run-seed.json"

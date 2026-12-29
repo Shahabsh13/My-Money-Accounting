@@ -116,7 +116,7 @@ class NativeFirstRunStartupOrderTest {
         val writer = SharedStoreWriter(values, mapOf(NativeTableNames.ACCOUNTS to 5))
         assertFalse(NativeFirstRunSeeder(writer, Runner()).seedIfEmpty(seed))
         assertEquals(0, writer.writes)
-        assertEquals("skipped-user-data", values[marker])
+        assertEquals(NativeFirstRunSeeder.MARKER_USER_DATA, values[marker])
         // کاربر بعداً همهٔ سرفصل‌ها را حذف کرد: سرفصل‌های پیش‌فرض برنمی‌گردند.
         writer.setAccounts(0)
         assertFalse(NativeFirstRunSeeder(writer, Runner()).seedIfEmpty(seed))

@@ -91,7 +91,7 @@ class NativeFirstRunSeederTest {
         val writer = CountingWriter(mapOf(NativeTableNames.TRANSACTIONS to 3))
         assertFalse(NativeFirstRunSeeder(writer, Runner()).seedIfEmpty(seed))
         assertEquals(0, writer.writes)
-        assertEquals(NativeFirstRunSeeder.MARKER_EXISTING_DATA, writer.values[LegacyStorageKeys.FIRST_RUN_SEED_MARKER])
+        assertEquals(NativeFirstRunSeeder.MARKER_USER_DATA, writer.values[LegacyStorageKeys.FIRST_RUN_SEED_MARKER])
     }
 
     private companion object {

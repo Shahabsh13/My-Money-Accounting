@@ -14,30 +14,45 @@ import kotlinx.serialization.json.JsonPrimitive
  * شیء JSON «کلید ← رشتهٔ خام» (فایل `src/nativeApp/assets/native/first-run-seed.json`، ساخته و بررسی‌شده با
  * `tools/js/native-first-run-seed.cjs`). بدون دورهٔ مالی (WebView هم نمی‌سازد) و بدون `hesabno:currency`.
  *
- * فقط یک بار و فقط روی پایگاه کاملاً خالی، با همان [LegacySnapshotParser] و [NativeSnapshotWriter] آزموده‌شدهٔ مهاجرت و
+ * فقط یک بار و فقط روی پایگاه بی دادهٔ حسابداری کاربر (پایین: [seedIfEmpty])، با همان [LegacySnapshotParser] و [NativeSnapshotWriter] آزموده‌شدهٔ مهاجرت و
  * در یک تراکنش نوشته می‌شود؛ پس از نوشتن شمارش‌ها تطبیق داده و [LegacyStorageKeys.FIRST_RUN_SEED_MARKER] ثبت می‌شود. اگر
- * پایگاه از قبل داده داشته باشد هیچ چیز نوشته نمی‌شود (فقط نشانگر)، تا دادهٔ کاربر هرگز بازنویسی نشود. هیچ `kv_store` خوانده
+ * پایگاه از قبل سرفصل یا سند داشته باشد هیچ چیز نوشته نمی‌شود (فقط نشانگر)، تا دادهٔ کاربر هرگز بازنویسی نشود. هیچ `kv_store` خوانده
  * یا نوشته نمی‌شود.
  */
 class NativeFirstRunSeeder(
     private val writer: NativeSnapshotWriter,
     private val transactionRunner: TransactionRunner,
 ) {
-    /** true فقط وقتی همین فراخوانی داده را نوشت. */
+    /**
+     * true فقط وقتی همین فراخوانی داده را نوشت.
+     *
+     * «خالی» یعنی **بی دادهٔ حسابداری کاربر** (هیچ سرفصل، سند یا ردیف سند)، نه «همهٔ جدول‌ها صفر»: کلیدهای جانبی `stored_values`
+     * (مثلاً `hesabno:reports_dateFilter` که ساخته شدن `ReportsViewModel` هنگام شروع می‌نویسد) یا پروفایل، پایگاه را «دارای داده»
+     * نمی‌کنند (اشکال اجرای اول نسخهٔ نصبی ۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۳). کلید `stored_values` موجود هرگز بازنویسی نمی‌شود و جدولی که
+     * از قبل سطر دارد و seed هم برایش سطر دارد مانع نوشتن است (هرگز تکرار یا بازنویسی دادهٔ کاربر).
+     *
+     * بازیابی نصب خراب: نشانگر قدیمی [MARKER_EXISTING_DATA] (نسخهٔ v1، که با همان کلید جانبی ثبت می‌شد) دوباره سنجیده می‌شود:
+     * اگر هنوز هیچ سرفصل و سندی نیست، seed نوشته می‌شود؛ وگرنه [MARKER_USER_DATA] (نهایی).
+     */
     suspend fun seedIfEmpty(seedJson: String): Boolean {
         val values = parseSeed(seedJson)
         var seeded = false
         transactionRunner.inTransaction {
-            if (writer.readValue(LegacyStorageKeys.FIRST_RUN_SEED_MARKER) != null) return@inTransaction
-            if (writer.countAll().values.any { it > 0 }) {
-                writer.writeValue(LegacyStorageKeys.FIRST_RUN_SEED_MARKER, MARKER_EXISTING_DATA)
+            val marker = writer.readValue(LegacyStorageKeys.FIRST_RUN_SEED_MARKER)
+            if (marker == MARKER_SEEDED || marker == MARKER_USER_DATA) return@inTransaction
+            val snapshot = LegacySnapshotParser.parse(values)
+            val before = writer.countAll()
+            if (hasUserData(before, snapshot)) {
+                writer.writeValue(LegacyStorageKeys.FIRST_RUN_SEED_MARKER, MARKER_USER_DATA)
                 return@inTransaction
             }
-            val snapshot = LegacySnapshotParser.parse(values)
-            writer.writeAll(snapshot)
-            val expected = snapshot.expectedCounts()
+            val missing = snapshot.storedValues.filter { writer.readValue(it.storageKey) == null }
+            val toWrite = snapshot.copy(storedValues = missing)
+            writer.writeAll(toWrite)
+            val expected = toWrite.expectedCounts()
             val actual = writer.countAll()
-            check(actual == expected) { "row count mismatch after first-run seed: expected $expected, found $actual" }
+            val added = expected.keys.associateWith { (actual[it] ?: 0) - (before[it] ?: 0) }
+            check(added == expected) { "row count mismatch after first-run seed: expected +$expected, found +$added" }
             writer.writeValue(LegacyStorageKeys.FIRST_RUN_SEED_MARKER, MARKER_SEEDED)
             seeded = true
         }
@@ -46,7 +61,23 @@ class NativeFirstRunSeeder(
 
     companion object {
         const val MARKER_SEEDED = "seeded"
+        /** نشانگر نسخهٔ v1 (پیش از ۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۸): نهایی نیست و در اجرای بعد دوباره سنجیده می‌شود. */
         const val MARKER_EXISTING_DATA = "skipped-existing-data"
+
+        /** پایگاه هنگام اجرای اول سرفصل یا سند کاربر داشت؛ نهایی (حتی اگر کاربر بعداً همهٔ سرفصل‌ها را حذف کند، seed برنمی‌گردد). */
+        const val MARKER_USER_DATA = "skipped-user-data"
+
+        /**
+         * دادهٔ حسابداری کاربر: هر سرفصل، سند یا ردیف سند؛ یا جدولی که هم سطر دارد و هم seed برایش سطر می‌آورد. کلیدهای
+         * `stored_values` و پروفایل داده نیستند (seed کلید موجود را بازنویسی نمی‌کند و پروفایل ندارد).
+         */
+        fun hasUserData(counts: Map<String, Int>, seed: LegacySnapshot): Boolean {
+            if (USER_DATA_TABLES.any { (counts[it] ?: 0) > 0 }) return true
+            val seedRows = seed.expectedCounts()
+            return seedRows.any { (table, rows) -> table != NativeTableNames.STORED_VALUES && rows > 0 && (counts[table] ?: 0) > 0 }
+        }
+
+        private val USER_DATA_TABLES = listOf(NativeTableNames.ACCOUNTS, NativeTableNames.TRANSACTIONS, NativeTableNames.TRANSACTION_LEGS)
 
         /** نمونهٔ Room روی [database] (فقط پایگاه دائمی نسخهٔ نصبی؛ ظرف وابستگی این را تضمین می‌کند). */
         fun forRoom(database: AppDatabase, transactionRunner: TransactionRunner): NativeFirstRunSeeder =

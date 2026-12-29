@@ -163,11 +163,25 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         onResumeRefresh?.invoke()
     }
 
+    /**
+     * نسخهٔ نصبی: دادهٔ اجرای اول را هم‌زمان (main منتظر می‌ماند؛ نوشتن روی IO) پیش از هر ViewModel می‌نویسد. شکست ثبت و
+     * بلعیده نمی‌شود بی‌صدا: در Logcat ثبت می‌شود و چون نشانگری نوشته نشده، اجرای بعد دوباره تلاش می‌کند (تراکنش یک‌جا برمی‌گردد).
+     */
+    private fun seedFirstRunBeforeUi(container: AppContainer) {
+        val seed = firstRunSeedJson() ?: return
+        runCatching { kotlinx.coroutines.runBlocking(kotlinx.coroutines.Dispatchers.IO) { container.seedInstalledAppFirstRun(seed) } }
+            .onFailure { android.util.Log.e(FIRST_RUN_LOG_TAG, "first-run seed failed; it is retried on the next launch", it) }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // مرحلهٔ ۵الف/۵ب: فقط این پیش‌نمایش debug ظرف وابستگی را می‌سازد (یک نمونه)؛ MainActivity (WebView) دست‌نخورده است.
         // نسخهٔ نصبی مالک: پایگاه دادهٔ دائمی جدا (`AppContainer.forInstalledApp`)؛ پیش‌نمایش debug همان پایگاه پیش‌نمایش.
         val container = if (installedAppEntry) AppContainer.forInstalledApp(applicationContext) else AppContainer(applicationContext)
+        // نسخهٔ نصبی: دادهٔ اجرای اول **پیش از** ساختن هر ViewModel (هم‌زمان، روی IO). ساخته شدن ViewModelها خودش می‌نویسد
+        // (مثلاً `ReportsViewModel.open()` ⇒ `hesabno:reports_dateFilter`) و seed قبلی در LaunchedEffect پس از آن‌ها اجرا می‌شد و
+        // پایگاه را «دارای داده» می‌دید (اشکال نصب ۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۳). همهٔ صفحه‌ها پس از این از پایگاه seedشده می‌خوانند.
+        if (installedAppEntry) seedFirstRunBeforeUi(container)
         val factory = viewModelFactory {
             initializer { NativeMigrationViewModel(container.legacyDataMigrator) }
             initializer {
@@ -461,15 +475,6 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             // نسخهٔ نصبی مالک مستقیم با خانهٔ Native باز می‌شود (منوی آزمایشی ندارد).
             var screen by remember { mutableStateOf(if (installedAppEntry) SCREEN_HOME else SCREEN_MENU) }
-            if (installedAppEntry) {
-                LaunchedEffect(Unit) {
-                    // اجرای اول: دادهٔ پیش‌فرض WebView یک بار روی پایگاه خالی (روی IO)، سپس خانه تازه می‌شود.
-                    firstRunSeedJson()?.let { seed ->
-                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { container.seedInstalledAppFirstRun(seed) }
-                    }
-                    homeViewModel.refresh()
-                }
-            }
             // بند ۹-۳: گزارش پیشرفتهٔ باز در «گزارش‌ها» (`ReportsUiState.advancedReport`).
             val openAdvanced by reportsViewModel.state.collectAsState()
             val openTransactions = {
@@ -1333,6 +1338,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
     }
 
     private companion object {
+        const val FIRST_RUN_LOG_TAG = "MyMoneyFirstRun"
         const val SCREEN_MENU = 0
         const val SCREEN_HOME = 1
         const val SCREEN_TRANSACTIONS = 2
