@@ -169,8 +169,10 @@ private fun ColumnScope.StepTwo(ui: FiscalManualCloseUi, p: FiscalManualPalette,
 private fun ColumnScope.StepThree(ui: FiscalManualCloseUi, p: FiscalManualPalette, yp: FiscalYearsPalette) {
     FT("مانده‌های حساب‌های دائم که به سال مالی بعد منتقل می‌شوند:", 11.25f, p.Label, FontWeight.Normal, 15f)
     Spacer(Modifier.height(11.25.dp))
-    Column(Modifier.fillMaxWidth().heightIn(max = 225.dp).box(p.BoxBg, p.Border, 15f).padding(8.5.dp)) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+    // `max-h-60 overflow-y-auto p-2` روی همان جعبه: padding درون ناحیهٔ اسکرول است، پس ردیف‌ها تا لبهٔ جعبه دیده می‌شوند (نه تا لبهٔ padding؛
+    // مقایسهٔ `fiscal-manual-step3` در run 52473604792: ردیف آخر ۸٫۵dp زودتر بریده می‌شد).
+    Column(Modifier.fillMaxWidth().heightIn(max = 225.dp).box(p.BoxBg, p.Border, 15f)) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(8.5.dp)) {
             ui.permanentRows.forEachIndexed { i, row ->
                 if (p.dividerOnTop && i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(p.ListDivider))
                 val logo = row.logo
