@@ -4,7 +4,7 @@ Authorised by the owner on 2026-12-21. Every Native write goes **only** to the N
 (`maymoney_native.db`); `kv_store`/WebView storage is never written and `hesabno:currency` is never read or written (Native is
 rial only). WebView (`app/src/main/assets`, branch `main`) is the read-only behaviour reference; a WebView bug is fixed only in
 Native and logged in the audit with the next B number. A slice is done only when both CI jobs are green on its final head.
-The backup page («پشتیبان‌گیری و بازیابی») stays display-only until the owner review after all phases.
+~~The backup page («پشتیبان‌گیری و بازیابی») stays display-only until the owner review after all phases.~~ **Superseded (owner decisions 2026-12-29 15:48 / 17:14):** the backup page is wired for the installed build (see «Installed build — backup» at the end).
 
 Below, "Room table" is where Native writes; the WebView key is what the WebView code writes for the same action (Native mirrors
 its record shape, never the key itself).
@@ -538,4 +538,9 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
   clipped/one line (8.3dp) and viewer footer 8dp high ⇒ `be17399` run 52492476638 both ✅. Max deviation 0.77dp outside the intended table-body difference (table in audit).
 - **Owner decisions 2026-12-29 13:11:** viewer horizontal scroll (no wrapping) applies to balances/trial-balance PDF records too (decision #5); B143–B145 choices approved.
 - **Phase C is complete** except the recorded deferrals (backup page after all phases, roadmap step 7). **Phase D starts only on the owner's explicit go-ahead.**
+
+## Installed build — backup and B154 (2026-12-29; after phase C, before phase D)
+- **Backup («پشتیبان‌گیری و بازیابی»)**: JSON envelope (`ge()`/`Q$` byte-exact), Excel (`Z$`), restore replace/merge (`Te`) with the analysis panel, onboarding restore (217), reset (108) with PIN + 205 safety restore, Drive through the Android pickers only (no OAuth/secrets), `maymoney.db` (+WAL) in the Auto Backup rules. Code `dee873c`, `d69d36e`, `09ba34c` (test), `520ece2` (panel parity). Fixes B147 (superseded), B148–B153. References `docs/references/backup/`.
+- **B154 (owner 2026-12-29 17:14):** «جداسازی ارقام» row removed from Settings; everything uses «,»; preference never read or saved; backup JSON `numberFormat` stays a raw copy. Code `44a6af6` (+ test follow-ups).
+- **Owner decisions 17:14:** B146 confirmed, reminders step title «یادآورها», membership date = first-run day, B147 superseded, B154. **Open owner review:** B149 (Parmis/Excel import not ported), reset-after-backup keeps WebView behaviour. **Next B: B155. Phase D not started.**
 
