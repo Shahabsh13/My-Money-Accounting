@@ -49,12 +49,21 @@ object FamilyTrialUiTestData {
         override suspend fun getDocumentFamilyMembers(): List<String> = emptyList()
     }
 
+    /**
+     * ساعت آزمون: هر خروجی یک میلی‌ثانیه پس از قبلی (`Date.now()` واقعی هرگز در دو کلیک پیاپی برابر نیست). شناسهٔ رکورد `exp-<now>` است و
+     * `Vo` قلم هم‌شناسه را جایگزین می‌کند، پس ساعت ثابت دو خروجی پیاپی را یکی می‌کرد (run 52488829428). تاریخ/ساعت نمایشی ثابت می‌ماند.
+     */
+    fun advancingClock(): () -> com.maymoney.app.ui.feature.exported.ExportMoment {
+        var next = 1767000000000L
+        return { com.maymoney.app.ui.feature.exported.ExportMoment(next++, 1404, 10, 8, 12, 50) }
+    }
+
     fun setup(
         theme: String? = null,
         names: Names = Names(FamilyTrialTestData.projects, FamilyTrialTestData.familyMembers),
         transactions: List<com.maymoney.app.domain.model.Transaction> = AdvancedReportsTestData.transactions,
         edit: com.maymoney.app.domain.usecase.exports.EditExportedFilesUseCase? = null,
-        clock: () -> com.maymoney.app.ui.feature.exported.ExportMoment = { com.maymoney.app.ui.feature.exported.ExportMoment(1767000000000L, 1404, 10, 8, 12, 50) },
+        clock: () -> com.maymoney.app.ui.feature.exported.ExportMoment = advancingClock(),
     ): Setup {
         val values = mutableMapOf<String, String>()
         if (theme != null) values["hesabno:theme"] = theme

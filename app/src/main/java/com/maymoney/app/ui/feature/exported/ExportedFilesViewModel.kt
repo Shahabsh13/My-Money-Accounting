@@ -157,9 +157,20 @@ class ExportedFilesViewModel(
         tableRows = f.tableRows.map { row -> row.map { cell(it, todayDate) } },
         hasHtml = f.hasContentHtml,
         report = f.report?.let { r ->
-            r.copy(meta = r.meta.map { (k, v) -> k to cell(v, todayDate) }, rows = r.rows.map { row -> row.map { cell(it, todayDate) } })
+            r.copy(
+                subtitle = inlineDates(r.subtitle, todayDate),
+                meta = r.meta.map { it.copy(value = cell(it.value, todayDate)) },
+                rows = r.rows.map { row -> row.map { it.copy(text = cell(it.text, todayDate)) } },
+            )
         },
+        reportDates = f.report?.let { r ->
+            (DATE_IN.findAll(r.subtitle).map { it.value } + r.meta.map { it.value }.filter { DATE.matches(Numbers.normalizeDigits(it).trim()) })
+                .map { RelativeDateLabel.label(it, todayDate) }.toSet()
+        } ?: emptySet(),
     )
+
+    /** تاریخ‌های درون متن (زیرعنوان `K$`/`Y$`: «تاریخ: ۱۴۰۵/۰۹/۲۲ · …») با برچسب 105، مثل لایهٔ تاریخ WebView. */
+    private fun inlineDates(value: String, todayDate: JalaliDate): String = DATE_IN.replace(value) { RelativeDateLabel.label(it.value, todayDate) }
 
     /** سلول جدول: تاریخ کامل با برچسب 105 («یکشنبه، ۱ آذر ۱۴۰۵»)، بقیه همان متن (مثل WebView). */
     private fun cell(value: String, todayDate: JalaliDate): String =
@@ -169,5 +180,6 @@ class ExportedFilesViewModel(
 
     private companion object {
         val DATE = Regex("^\\d{4}[/-]\\d{1,2}[/-]\\d{1,2}$")
+        val DATE_IN = Regex("[0-9۰-۹]{4}/[0-9۰-۹]{1,2}/[0-9۰-۹]{1,2}")
     }
 }

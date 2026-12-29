@@ -23,4 +23,6 @@ data class ExportedFileUi(
     val tableRows: List<List<String>>,
     val hasHtml: Boolean,
     val report: ExportedHtmlReport?,
+    /** برچسب‌های تاریخ 105 جایگزین‌شده در زیرعنوان/کادر گزارش HTML (برای رنگ لایهٔ ارقام). */
+    val reportDates: Set<String> = emptySet(),
 )

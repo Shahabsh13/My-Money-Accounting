@@ -188,4 +188,40 @@ class ExportedFilesActionsScreenshotTest {
     @Test fun freshTableDark() = freshTable(true)
 
     @Test fun freshTableLight() = freshTable(false)
+
+    /** C-9b بخش ۲: نمایشگر رکورد PDF کد واقعی `Y$` (مرجع `exported-new-trial-html`). */
+    private fun freshTrialHtml(dark: Boolean) {
+        val vm = ExportedFilesWriteTestStore(initial = freshRaw(), theme = theme(dark)).viewModel()
+        show(vm)
+        compose.onNodeWithContentDescription("فایل خروجی ترازنامه آزمایشی چهارستونی (PDF)").performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        compose.onNodeWithText("ترازنامه آزمایشی چهارستونی (گردش و مانده)").assertExists()
+        compose.onNodeWithText("گردش عملیات دوره").assertExists()
+        compose.onNodeWithText("جمع کل").assertExists()
+        capture("exported-new-trial-html-${suffix(dark)}")
+    }
+
+    @Test fun freshTrialHtmlDark() = freshTrialHtml(true)
+
+    @Test fun freshTrialHtmlLight() = freshTrialHtml(false)
+
+    /** C-9b بخش ۲: نمایشگر رکورد PDF کد واقعی `K$` (مرجع `exported-new-balances-html`). */
+    private fun freshBalancesHtml(dark: Boolean) {
+        val fx = LegacyJson.parseToJsonElement(
+            ExportedFilesActionsScreenshotTest::class.java.getResourceAsStream("/exports/js-export-fixtures.json")!!.bufferedReader(Charsets.UTF_8).readText(),
+        ).jsonObject
+        val pdf = fx["scenarios"]!!.jsonArray.map { it.jsonObject }.first { it["name"]!!.jsonPrimitive.content == "balances-pdf" }["record"]!!
+        val raw = JsonArray(listOf(pdf) + LegacyJson.parseToJsonElement(BackupTestData.exportedRaw).jsonArray).toString()
+        val vm = ExportedFilesWriteTestStore(initial = raw, theme = theme(dark)).viewModel()
+        show(vm)
+        compose.onNodeWithContentDescription("فایل خروجی گزارش مانده حساب‌ها (PDF)").performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        compose.onNodeWithText("گزارش مانده تفکیکی سرفصل حساب‌ها").assertExists()
+        compose.onNodeWithText("حقوق & مزایا <ماهانه>").assertExists()
+        capture("exported-new-balances-html-${suffix(dark)}")
+    }
+
+    @Test fun freshBalancesHtmlDark() = freshBalancesHtml(true)
+
+    @Test fun freshBalancesHtmlLight() = freshBalancesHtml(false)
 }

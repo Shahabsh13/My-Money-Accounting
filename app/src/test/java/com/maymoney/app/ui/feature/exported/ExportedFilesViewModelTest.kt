@@ -65,7 +65,8 @@ class ExportedFilesViewModelTest {
         f.vm.openViewer(0)
         val report = f.vm.state.value.viewer?.report
         assertNotNull(report)
-        assertEquals("امروز، ۲۲ آذر ۱۴۰۵", report!!.meta[1].second.let { it })
+        assertEquals("امروز، ۲۲ آذر ۱۴۰۵", report!!.meta[1].value)
+        assertTrue("امروز، ۲۲ آذر ۱۴۰۵" in f.vm.state.value.viewer!!.reportDates)
         f.vm.openClear()
         assertTrue(f.vm.state.value.clearOpen)
         f.vm.closeClear()

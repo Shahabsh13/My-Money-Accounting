@@ -7,6 +7,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -26,19 +28,24 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import com.maymoney.app.domain.model.ExportedHtmlCell
+import com.maymoney.app.domain.model.ExportedHtmlMeta
 import com.maymoney.app.domain.model.ExportedHtmlReport
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
@@ -96,7 +103,7 @@ internal fun ExportedFileViewer(item: ExportedFileUi, p: ExportedFilesPalette, o
             }
             val report = item.report
             when {
-                report != null -> HtmlReport(report, p)
+                report != null -> HtmlReport(report, item.reportDates, p)
                 item.headers.isNotEmpty() && item.tableRows.isNotEmpty() -> DataTable(item, p)
                 else -> FT(
                     "اطلاعات خام این فایل برای دانلود آماده است. روی دکمه «ذخیره فایل» کلیک کنید.",
@@ -171,56 +178,43 @@ private fun DataTable(item: ExportedFileUi, p: ExportedFilesPalette) {
 }
 
 /**
- * گزارش HTML ساده‌شدهٔ بومی (کارت سفید با رنگ‌های CSS خود گزارش `W$`): عنوان سبز، زیرعنوان، کادر اطلاعات، جدول با اسکرول افقی،
- * کادر جمع‌ها و پانویس. HTML اجرا نمی‌شود؛ فقط متن‌ها از [ExportedHtmlReport] می‌آیند.
+ * گزارش HTML بومی (کارت سفید با رنگ‌های CSS خود گزارش؛ `W$` صورتحساب، `K$` مانده‌ها، `Y$` ترازنامهٔ آزمایشی): عنوان به رنگ `.title`،
+ * زیرعنوان (تاریخ با برچسب 105 به رنگ لایهٔ ارقام [ExportedFilesPalette.HtmlDate])، خط `.header`، کادر اطلاعات اگر هست، جدول با
+ * اسکرول افقی (تصمیم مالک ۲۰۲۶-۱۲-۱۵ شمارهٔ ۵: بریده نمی‌شود؛ ستون‌ها بی شکست سطر، پهنای هر ستون = بلندترین خانه، کمتر از کادر ⇒
+ * کشیده تا پهنای کادر مثل `min-width: 100%`)، کادر جمع‌ها و پانویس. HTML اجرا نمی‌شود؛ فقط متن و سبک از [ExportedHtmlReport].
  */
 @Composable
-private fun HtmlReport(r: ExportedHtmlReport, p: ExportedFilesPalette) {
-    // جعبه‌های سطر از computed style مرجع `exported-html-*.txt`: h1 ۱۸/۲۴، زیرعنوان ۱۲/۱۶، meta-box ۱۱/۱۴٫۶۷، پانویس ۱۰/۱۳٫۳۳.
+private fun HtmlReport(r: ExportedHtmlReport, dates: Set<String>, p: ExportedFilesPalette) {
+    // جعبه‌های سطر از computed style مرجع `exported-{html,new-trial-html,new-balances-html}-*.txt`: h1 ۱۸/۲۴، زیرعنوان ۱۲/۱۶،
+    // meta-box ۱۱/۱۴٫۶۷، پانویس ۱۰/۱۳٫۳۳.
+    val accent = r.accentColor?.let { Color(it) } ?: ExportedFilesPalette.ReportGreen
     Column(Modifier.fillMaxWidth().fiscalBox(Color.White, p.HtmlBorder, RoundedCornerShape(15.dp)).padding(16.dp)) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            FT(r.title, 18f, ExportedFilesPalette.ReportGreen, FontWeight.Bold, 24f, align = TextAlign.Center)
+            FT(r.title, 18f, r.titleColor?.let { Color(it) } ?: ExportedFilesPalette.ReportGreen, FontWeight.Bold, 24f, align = TextAlign.Center)
             Spacer(Modifier.height(4.dp))
             Text(
                 text = buildAnnotatedString {
-                    append(r.subtitle + " ")
-                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(r.subtitleStrong) }
+                    appendDated(r.subtitle, dates, p.HtmlDate)
+                    if (r.subtitleStrong.isNotEmpty()) {
+                        append(" ")
+                        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(r.subtitleStrong) }
+                    }
                 },
                 modifier = Modifier.webLineBox(12f, 16f),
                 style = fiscalStyle(12f, ExportedFilesPalette.ReportSub, FontWeight.Normal, 16f, align = TextAlign.Center),
             )
             Spacer(Modifier.height(12.dp))
-            Box(Modifier.fillMaxWidth().height(2.dp).background(ExportedFilesPalette.ReportGreen))
+            Box(Modifier.fillMaxWidth().height(2.dp).background(accent))
         }
         Spacer(Modifier.height(16.dp))
-        MetaBox(r.meta, ExportedFilesPalette.ReportMeta, null)
-        Spacer(Modifier.height(16.dp))
-        Row(Modifier.horizontalScroll(rememberScrollState())) {
-            r.headers.indices.forEach { c ->
-                Column(Modifier.width(IntrinsicSize.Max)) {
-                    Box(
-                        Modifier.fillMaxWidth().height(32.dp).background(ExportedFilesPalette.ReportTh).border(0.5.dp, ExportedFilesPalette.ReportThBorder)
-                            .padding(horizontal = 6.dp),
-                        Alignment.Center,
-                    ) { FT(r.headers[c], 11f, ExportedFilesPalette.ReportText, FontWeight.Bold, 16.5f) }
-                    r.rows.forEachIndexed { i, row ->
-                        val color = when (c) {
-                            5 -> ExportedFilesPalette.ReportGreen
-                            6 -> ExportedFilesPalette.ReportRose
-                            else -> ExportedFilesPalette.ReportText
-                        }
-                        Box(
-                            Modifier.fillMaxWidth().height(30.dp).background(if (i % 2 == 1) ExportedFilesPalette.ReportEven else Color.White)
-                                .border(0.5.dp, ExportedFilesPalette.ReportTdBorder).padding(horizontal = 8.dp),
-                            if (c >= 5) Alignment.CenterEnd else if (c <= 2) Alignment.Center else Alignment.CenterStart,
-                        ) { FT(row.getOrElse(c) { "" }, 11f, color, if (c == 7) FontWeight.Bold else FontWeight.Normal, 16.5f, mono = c != 3 && c != 4) }
-                    }
-                }
-            }
+        if (r.meta.isNotEmpty()) {
+            MetaBox(r.meta, dates, p, ExportedFilesPalette.ReportMeta, null)
+            Spacer(Modifier.height(16.dp))
         }
+        HtmlTable(r, accent)
         Spacer(Modifier.height(16.dp))
         if (r.totals.isNotEmpty()) {
-            MetaBox(r.totals, ExportedFilesPalette.ReportTotalsBg, ExportedFilesPalette.ReportTotalsBorder, highlightLast = true)
+            MetaBox(r.totals, dates, p, ExportedFilesPalette.ReportTotalsBg, ExportedFilesPalette.ReportTotalsBorder, highlightLast = true)
             Spacer(Modifier.height(24.dp))
         }
         Box(Modifier.fillMaxWidth().background(Color.White).padding(top = 0.dp)) {
@@ -231,19 +225,114 @@ private fun HtmlReport(r: ExportedHtmlReport, p: ExportedFilesPalette) {
     }
 }
 
+/** متن با برچسب‌های تاریخ 105 ([dates]) به رنگ [dateColor] (لایهٔ ارقام WebView روی تاریخ‌ها). */
+private fun androidx.compose.ui.text.AnnotatedString.Builder.appendDated(text: String, dates: Set<String>, dateColor: Color) {
+    var rest = text
+    while (rest.isNotEmpty()) {
+        val hit = dates.mapNotNull { d -> rest.indexOf(d).takeIf { it >= 0 }?.let { it to d } }.minByOrNull { it.first }
+        if (hit == null) { append(rest); return }
+        append(rest.substring(0, hit.first))
+        withStyle(SpanStyle(color = dateColor)) { append(hit.second) }
+        rest = rest.substring(hit.first + hit.second.length)
+    }
+}
+
+private const val TH_H = 32f
+private const val TD_H = 30f
+
+/** جدول گزارش: سرستون‌ها روی شبکه، ردیف‌ها با `colspan`، پهنای ستون‌ها از اندازهٔ متن (`whitespace-nowrap` بومی) با اسکرول افقی. */
+@Composable
+private fun HtmlTable(r: ExportedHtmlReport, accent: Color) {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val grid = remember(r) { ExportedHtmlHeaderGrid(r.headerRows) }
+    val columns = maxOf(grid.columns, r.rows.maxOfOrNull { row -> row.sumOf { it.colspan } } ?: 0)
+    if (columns == 0) return
+    fun style(cell: ExportedHtmlCell, header: Boolean) = fiscalStyle(
+        11f, cell.color?.let { Color(it) } ?: ExportedFilesPalette.ReportText, if (cell.bold || header) FontWeight.Bold else FontWeight.Normal, 16.5f, mono = cell.mono,
+    )
+    fun need(cell: ExportedHtmlCell, header: Boolean): Float = with(density) {
+        measurer.measure(cell.text, style(cell, header), softWrap = false, maxLines = 1).size.width.toDp().value
+    } + (if (header) 12f else 16f) + 1f
+    val base = FloatArray(columns)
+    val spans = ArrayList<Triple<Int, Int, Float>>()
+    for ((cell, _, c) in grid.placed) if (cell.colspan == 1) base[c] = maxOf(base[c], need(cell, true)) else spans += Triple(c, cell.colspan, need(cell, true))
+    for (row in r.rows) {
+        var c = 0
+        for (cell in row) {
+            if (c >= columns) break
+            if (cell.colspan == 1) base[c] = maxOf(base[c], need(cell, false)) else spans += Triple(c, cell.colspan, need(cell, false))
+            c += cell.colspan
+        }
+    }
+    for ((c, span, w) in spans) {
+        val end = minOf(columns, c + span)
+        val have = (c until end).sumOf { base[it].toDouble() }.toFloat()
+        if (have < w) base[end - 1] += w - have
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val available = maxWidth.value
+        val total = base.sum()
+        val widths = if (total >= available || total <= 0f) base else FloatArray(columns) { base[it] + (available - total) * base[it] / total }
+        fun span(c: Int, n: Int) = (c until minOf(columns, c + n)).sumOf { widths[it].toDouble() }.toFloat()
+        Row(Modifier.horizontalScroll(rememberScrollState())) {
+            Column {
+                if (grid.placed.isNotEmpty()) {
+                    val headerRows = grid.placed.maxOf { it.second + it.first.rowspan }
+                    Box(Modifier.size(width = widths.sum().dp, height = (TH_H * headerRows).dp)) {
+                        for ((cell, row, c) in grid.placed) {
+                            Box(
+                                Modifier.offset(x = span(0, c).dp, y = (TH_H * row).dp).size(width = span(c, cell.colspan).dp, height = (TH_H * cell.rowspan).dp)
+                                    .background(ExportedFilesPalette.ReportTh).border(0.5.dp, ExportedFilesPalette.ReportThBorder).padding(horizontal = 6.dp),
+                                Alignment.Center,
+                            ) { FT(cell.text, 11f, ExportedFilesPalette.ReportText, FontWeight.Bold, 16.5f) }
+                        }
+                    }
+                }
+                r.rows.forEachIndexed { i, row ->
+                    val totalRow = row.any { it.total }
+                    Row {
+                        var c = 0
+                        for (cell in row) {
+                            if (c >= columns) break
+                            val bg = when {
+                                cell.total -> ExportedFilesPalette.ReportTotalRow
+                                i % 2 == 1 -> ExportedFilesPalette.ReportEven
+                                else -> Color.White
+                            }
+                            Box(
+                                Modifier.size(width = span(c, cell.colspan).dp, height = TD_H.dp).background(bg).border(0.5.dp, ExportedFilesPalette.ReportTdBorder)
+                                    .then(if (totalRow) Modifier.drawTopLine(accent) else Modifier).padding(horizontal = 8.dp),
+                                when (cell.align) { "center" -> Alignment.Center; "left" -> Alignment.CenterEnd; else -> Alignment.CenterStart },
+                            ) { FT(cell.text, 11f, cell.color?.let { Color(it) } ?: ExportedFilesPalette.ReportText, if (cell.bold) FontWeight.Bold else FontWeight.Normal, 16.5f, mono = cell.mono) }
+                            c += cell.colspan
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** `.total-row td { border-top: 2px solid … }`. */
+private fun Modifier.drawTopLine(color: Color): Modifier = drawBehind { drawRect(color, size = androidx.compose.ui.geometry.Size(size.width, 2.dp.toPx())) }
+
 /**
- * `.meta-box` (flex، justify-between): «کلید:» پررنگ و مقدار با ۱۱/۱۴٫۶۷. وقتی پهنای max-content قلم‌ها از جعبه بیشتر است، CSS
- * هر قلم را به نسبت پهنای خودش کوچک می‌کند (flex-shrink: 1)؛ همان تقسیم این‌جا با [MetaRow] انجام می‌شود (مرجع: ۵۹٫۶/۱۱۷٫۳/۸۳٫۳/۵۰٫۸).
+ * `.meta-box` (flex، justify-between): «کلید:» پررنگ و مقدار با ۱۱/۱۴٫۶۷ (رنگ `span` قلم، تاریخ‌های 105 به رنگ لایهٔ ارقام). وقتی پهنای
+ * max-content قلم‌ها از جعبه بیشتر است، CSS هر قلم را به نسبت پهنای خودش کوچک می‌کند (flex-shrink: 1)؛ همان تقسیم این‌جا با [MetaRow]
+ * انجام می‌شود (مرجع: ۵۹٫۶/۱۱۷٫۳/۸۳٫۳/۵۰٫۸).
  */
 @Composable
-private fun MetaBox(items: List<Pair<String, String>>, bg: Color, border: Color?, highlightLast: Boolean = false) {
+private fun MetaBox(items: List<ExportedHtmlMeta>, dates: Set<String>, p: ExportedFilesPalette, bg: Color, border: Color?, highlightLast: Boolean = false) {
     MetaRow(Modifier.fillMaxWidth().fiscalBox(bg, border, RoundedCornerShape(8.dp)).padding(10.dp)) {
-        items.forEachIndexed { i, (k, v) ->
-            val valueStyle = if (highlightLast && i == items.size - 1) SpanStyle(color = ExportedFilesPalette.ReportGreen, fontWeight = FontWeight.Bold) else SpanStyle()
+        items.forEachIndexed { i, m ->
+            val last = highlightLast && i == items.size - 1
+            val color = m.color?.let { Color(it) } ?: if (m.value in dates) p.HtmlDate else null
+            val valueStyle = SpanStyle(color = color ?: Color.Unspecified, fontWeight = if (last) FontWeight.Bold else null)
             Text(
                 text = buildAnnotatedString {
-                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("$k: ") }
-                    withStyle(valueStyle) { append(WebText.nowrapDateLabel(v)) }
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("${m.key}: ") }
+                    withStyle(valueStyle) { append(WebText.nowrapDateLabel(m.value)) }
                 },
                 modifier = Modifier.webLineBox(11f, 14.667f),
                 maxLines = 3,

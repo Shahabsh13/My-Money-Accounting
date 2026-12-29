@@ -88,6 +88,8 @@ class ExportedFilesPalette(
     val BankMarkBg: Color,
     val BankMarkBorder: Color,
     val HtmlBorder: Color,
+    /** رنگ تاریخ‌های برچسب 105 در گزارش HTML (لایهٔ ارقام WebView: تیره #B9CBD4، روشن #526875). */
+    val HtmlDate: Color,
     val Scrim: Color,
     val DialogBg: Color,
     val DialogBorder: Color,
@@ -107,6 +109,8 @@ class ExportedFilesPalette(
         val ReportTotalsBorder = Color(0xFFBBF7D0)
         val ReportFooter = Color(0xFF78716C)
         val ReportRose = Color(0xFFE11D48)
+        /** `.total-row td` (`Y$`). */
+        val ReportTotalRow = Color(0xFFF0FDFA)
         val Rose = Color(0xFFEC003F)
 
         val Dark = ExportedFilesPalette(
@@ -135,7 +139,7 @@ class ExportedFilesPalette(
             SummaryBg = Color(0xFF252A32), SummaryBorder = Color(0xFF3F4A57), SummaryLabel = Color(0xFF94A3B8), SummaryValue = Color(0xFFE5E7EB),
             TableBg = Color(0xFF252A32), TableBorder = Color(0xFF46515F), TheadBg = Color(0xFF181B20), TheadLine = Color(0xFF39414D),
             Th = Color(0xFFCBD5E1), Td = Color(0xFFCBD5E1), RowLine = Color(0x8044403B), Footer = Color(0xFF94A3B8),
-            BankMarkBg = Color(0xFFD9EEF7), BankMarkBorder = Color(0x7394A3B8), HtmlBorder = Color(0xFF39414D),
+            BankMarkBg = Color(0xFFD9EEF7), BankMarkBorder = Color(0x7394A3B8), HtmlBorder = Color(0xFF39414D), HtmlDate = Color(0xFFB9CBD4),
             Scrim = Color(0x73020817), DialogBg = Color(0xFF181B20), DialogBorder = Color(0xFF39414D),
             CancelBg = Color(0xFF252A32), CancelText = Color(0xFFCBD5E1),
         )
@@ -166,7 +170,7 @@ class ExportedFilesPalette(
             SummaryBg = Color(0xFFE1E8ED), SummaryBorder = Color(0xFFC8D5DE), SummaryLabel = Color(0xFF475569), SummaryValue = Color(0xFF475569),
             TableBg = Color(0xFFE1E8ED), TableBorder = Color(0xFFC8D5DE), TheadBg = Color(0xFFE1E8ED), TheadLine = Color(0xFFC8D5DE),
             Th = Color(0xFF3F4C60), Td = Color(0xFF475569), RowLine = Color(0x8044403B), Footer = Color(0xFF445266),
-            BankMarkBg = Color(0xFFE1F5FE), BankMarkBorder = Color(0x5994A3B8), HtmlBorder = Color(0xFFC8D5DE),
+            BankMarkBg = Color(0xFFE1F5FE), BankMarkBorder = Color(0x5994A3B8), HtmlBorder = Color(0xFFC8D5DE), HtmlDate = Color(0xFF526875),
             Scrim = Color(0x990F172A), DialogBg = Color(0xFFEEF3F6), DialogBorder = Color(0xFFC8D5DE),
             CancelBg = Color(0xFFE1E8ED), CancelText = Color(0xFF475569),
         )

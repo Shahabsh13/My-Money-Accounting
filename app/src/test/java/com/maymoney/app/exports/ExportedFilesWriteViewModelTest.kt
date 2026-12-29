@@ -205,4 +205,16 @@ class ExportedFilesWriteViewModelTest {
         assertEquals("toman", store.values["hesabno:currency"])
         assertEquals(0, setup.stored.writes)
     }
+
+    /** `Vo`: رکورد تازه قلم هم‌شناسه (`exp-<Date.now()>`) را جایگزین می‌کند؛ با ساعت ثابت دو خروجی پیاپی یک قلم می‌مانند. */
+    @Test
+    fun aSecondExportWithTheSameTimestampReplacesTheRecordLikeVo() {
+        val store = ExportedFilesWriteTestStore(initial = null)
+        val moment = com.maymoney.app.ui.feature.exported.ExportMoment(1767000000000L, 1404, 10, 8, 12, 50)
+        val vm = BalancesUiTestData.setup(edit = store.edit, clock = { moment }).balances
+        vm.exportExcel()
+        vm.exportPdf()
+        assertEquals(listOf("exp-1767000000000"), records(store).map { it["id"]!!.jsonPrimitive.content })
+        assertEquals("گزارش مانده حساب‌ها (PDF)", records(store).single()["title"]!!.jsonPrimitive.content)
+    }
 }
