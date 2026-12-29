@@ -2324,4 +2324,65 @@ commit `1e0f433` / run 51866760759. سربرگ (آیکون و عنوان) ۰٫۴
 ### commitها و CI
 - `dfd7526` (variant، launcher، `maymoney.db`، CI، آزمون‌ها) — **run 52499500903: «Build debug APK» ✅، «Build native app APK» ✅، «Accounting and UI regression tests» ✅** (lintVital سبز؛ badging: `com.maymoney.app`، `NativeAppActivity`، «My Money»؛ امضا `CN=Android Debug`).
 - `a208db9` (دادهٔ اجرای اول، `NativeFirstRunSeeder`، ابزار و آزمون‌ها) — **run 52501232381: هر سه job ✅** (head کد نهایی؛ هیچ تلاش اصلاحی لازم نشد).
-- commit مستندات (این بخش، HANDOFF، GUIDE §۵/§۷/§۸، WORKER-RULES): APK تحویلی مالک از artifact `my-money-native-apk` همین commit برداشته می‌شود؛ شمارهٔ run آن در کار بعدی اینجا ثبت می‌شود.
+- commit مستندات (این بخش، HANDOFF، GUIDE §۵/§۷/§۸، WORKER-RULES): APK تحویلی مالک از artifact `my-money-native-apk` همین commit برداشته شد. نصب آن روی گوشی مالک (گزارش ۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۳) اشکال seed را نشان داد ⇒ بخش‌های پایین.
+
+
+## نسخهٔ نصبی — اصلاح seed اجرای اول (۲۰۲۶-۱۲-۲۹)
+
+### تصمیم مالک (۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۸ +۰۳:۳۰، پس از گزارش نصب ۱۵:۴۳)
+گزارش مالک: نصب تازهٔ `188c3e7`/`a208db9` هیچ سرفصلی نداشت. دستور: **اصلاح seed، تکمیل اجرای اول (onboarding)، قفل شروع و پشتیبان‌گیری** برای نسخهٔ نصبی؛ فاز D همچنان شروع نشده.
+
+### علت ریشه‌ای
+`NativeFirstRunSeeder` در یک `LaunchedEffect` میزبان اجرا می‌شد، یعنی **پس از** نخستین ترکیب. ولی `ReportsViewModel` در `init` (ساخته‌شده هنگام ترکیب) کلید `hesabno:reports_dateFilter` (C-8b3) را در `stored_values` می‌نوشت. وقتی seed اجرا می‌شد، پایگاه «خالی» نبود ⇒ نشانگر `skipped-existing-data` و هیچ سرفصلی. آزمون بازتولید (`ffc1044`، `NativeFirstRunStartupOrderTest`، عمداً قرمز در run 52520291995) همین ترتیب را ثابت کرد.
+
+### اصلاح (`49d99f1`)
+- seed **هم‌زمان** در `onCreate` میزبان، پیش از ساخت هر ViewModel و پیش از `setContent`.
+- «خالی» یعنی نبود ردیف حساب/سند؛ `stored_values`/پروفایل تصادفی جلوی seed را نمی‌گیرد، مقدار ذخیره‌شدهٔ موجود هرگز بازنویسی نمی‌شود و جدولی که seed پر می‌کند باید خالی باشد.
+- **بازیابی:** نشانگر v1 `skipped-existing-data` بی هیچ حساب و سندی دوباره seed می‌شود؛ نشانگر تازهٔ `skipped-user-data` نهایی است. خطای seed/asset ثبت و در اجرای بعد دوباره تلاش می‌شود.
+- آزمون‌ها: `NativeFirstRunStartupOrderTest` (اکنون سبز)، `tests/native-app-variant.test.cjs` (ساختاری). هیچ آزمونی حذف/سست نشد.
+
+### CI
+- `ffc1044` run 52520291995 ❌ (عمدی: بازتولید). `49d99f1` run 52520346523: تلاش اول فقط شکست گذرای Robolectric `MavenArtifactFetcher` ⇒ rerun **هر سه job ✅**.
+
+## نسخهٔ نصبی — اجرای اول (onboarding 217) (۲۰۲۶-۱۲-۲۹)
+
+### چه ساخته شد (`2804491`، `8ccb3e8`)
+- تور معرفی ۴ اسلایدی و فرم «شروع کار» 217 (بازیابی ← مشخصات ← دسترسی‌ها ← یادآورها/ترجیح‌ها): `OnboardingRules`، `EditOnboardingUseCase`، `OnboardingRepositoryImpl`، `OnboardingViewModel`، `OnboardingScreen`/`IntroTourScreen`/`OnboardingWizardScreen`، میزبان `OnboardingHost`.
+- نسخهٔ نصبی پس از seed هم‌زمان، با همان کلید WebView `hesabno:first_run_profile_done`؛ پیش‌نمایش debug از منوی آزمایشی. گام دسترسی‌ها همان `EditPermissionsUseCase` + `DeviceRequestEffect` مشترک C-8c. تاریخ عضویت = روز ورود پروفایل در اجرای اول.
+- نوشتن فقط در `stored_values`/`user_profile` (هرگز `kv_store`، هرگز `hesabno:currency`).
+- `8ccb3e8`: اصلاح کامپایل (پارامتر `size` دکمه `DrawScope.size` را درون `drawWithCache` می‌پوشاند؛ run 52526025736 ❌).
+
+### اصلاح‌های فقط Native (**موقت تا تأیید مالک**)
+- **B146** — WebView در گام یادآورها بخش «انتخاب واحد پول برنامه» دارد و در پایان `hesabno:currency` می‌نویسد؛ Native کاملاً ریالی است ⇒ بخش حذف و کلید هرگز نوشته/خوانده نمی‌شود. اثر دیدنی: محتوای کارت گام یادآورها بالاتر می‌نشیند (جابه‌جایی عمدی). عنوان «یادآورها و واحد پول» فعلاً بی تغییر.
+- **B147** — WebView در APK درایو/فایل را برای بازیابی باز می‌کند؛ تا برش پشتیبان‌گیری، Native پیام راست «فعال نیست» می‌داد (بی ادعای دروغ). **برش پشتیبان‌گیری این را با بازیابی واقعی از فایل جایگزین می‌کند** (بخش پایین).
+
+### آزمون‌ها
+`OnboardingJsDifferentialTest` در برابر اسکریپت واقعی 217 در jsdom (`app/src/test/resources/onboarding/js-onboarding-fixtures.json`)؛ `OnboardingViewModelTest` (مسیر کامل)؛ `OnboardingScreenScreenshotTest` (۱۰ حالت × تیره/روشن)؛ مرجع‌ها `docs/references/onboarding/`.
+
+### مقایسهٔ تصویری (artifact `native-screenshots` run 52527589524)
+| نما | بیشینه |ΔCy| |
+|---|---|
+| تور معرفی ۱…۴ (تیره/روشن) | ≤ ۱٫۱dp |
+| بازیابی | ۰٫۴dp |
+| مشخصات (عادی، خطاها، خطای موبایل) | ≤ ۰٫۸dp |
+| دسترسی‌ها | ۰٫۴dp |
+| یادآورها/ترجیح‌ها (درون کارت) | ≤ ۱٫۱dp؛ جابه‌جایی عمدی B146 |
+
+### CI
+`eb9d393` (head کد onboarding + قفل) **run 52527589524: «Build debug APK» ✅، «Build native app APK» ✅، «Accounting and UI regression tests» ✅.**
+
+## نسخهٔ نصبی — قفل شروع (067) (۲۰۲۶-۱۲-۲۹)
+
+### چه ساخته شد (`eb9d393`)
+- برگردان `hnLockOpen`/`hnHandlePinDigit`/`__hesabnoOnBiometricAuthResult`: `LaunchLockRules`، `LaunchLockUseCase`، `LaunchLockRepositoryImpl`، `LaunchLockViewModel`، `LaunchLockScreen`؛ میزبان `LaunchLockHost` با BiometricPrompt سیستم و همان متن‌های `MainActivity.authenticateBiometric`؛ فقط `onAuthenticationSucceeded` باز می‌کند.
+- نسخهٔ نصبی `hesabno:lock`/`hesabno:pin`/`hesabno:biometric` را یک بار در عمر ViewModel می‌خواند و قفل بالای همه‌چیز (حتی اجرای اول) است؛ PIN نامعتبر با قفل روشن ⇒ `lock`/`biometric` = "false" مثل 067. پیش‌نمایش debug از منو.
+
+### موارد بازبینی مالک
+- **Back در حالت قفل برنامه را می‌بندد** (WebView: Back به WebView می‌رسید و قفل را دور نمی‌زد؛ Native به‌جای هر رفتار مبهم برنامه را می‌بندد).
+- padding صفحهٔ قفل WebView کم است (حاشیهٔ بالا/پایین ندارد)؛ Native **همان** را تطبیق داده است (نه اصلاح)؛ اگر مالک حاشیه می‌خواهد، تصمیم او.
+
+### آزمون‌ها
+`LaunchLockJsDifferentialTest` (کد واقعی 067 با stub حالت React، `tools/js/native-launch-lock-fixtures.cjs` ⇒ `lock/js-launch-lock-fixtures.json`)، `LaunchLockViewModelTest`، `LaunchLockScreenshotTest` (۵ حالت × تیره/روشن)، `tests/native-launch-lock.test.cjs`؛ مرجع‌ها `docs/references/lock/` (`tools/reference-capture/screens/launch-lock.cjs`).
+
+### مقایسهٔ تصویری و CI
+همهٔ ۵ حالت × ۲ تم ≤ ۰٫۵dp. run 52527589524 هر سه job ✅. اشکال تازهٔ WebView نبود؛ شمارهٔ بعدی B: **B148**.
