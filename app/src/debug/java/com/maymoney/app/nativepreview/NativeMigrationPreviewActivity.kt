@@ -149,6 +149,12 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
      */
     protected open val installedAppEntry: Boolean get() = false
 
+    /**
+     * نسخهٔ نصبی مالک: دادهٔ اجرای اول WebView (شیء JSON «کلید ← رشتهٔ خام») که یک بار روی پایگاه دائمی خالی نوشته می‌شود
+     * (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۵۵). پیش‌نمایش debug: null (هیچ نوشتن).
+     */
+    protected open fun firstRunSeedJson(): String? = null
+
     /** فاز C (C-8c): بازگشت به برنامه (مثلاً از پنجره/تنظیمات مجوز) وضعیت «مدیریت دسترسی‌ها» را دوباره می‌خواند (`onResume` ⇒ `__hesabnoRefreshPermissionsState`). */
     private var onResumeRefresh: (() -> Unit)? = null
 
@@ -455,7 +461,15 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             // نسخهٔ نصبی مالک مستقیم با خانهٔ Native باز می‌شود (منوی آزمایشی ندارد).
             var screen by remember { mutableStateOf(if (installedAppEntry) SCREEN_HOME else SCREEN_MENU) }
-            if (installedAppEntry) LaunchedEffect(Unit) { homeViewModel.refresh() }
+            if (installedAppEntry) {
+                LaunchedEffect(Unit) {
+                    // اجرای اول: دادهٔ پیش‌فرض WebView یک بار روی پایگاه خالی (روی IO)، سپس خانه تازه می‌شود.
+                    firstRunSeedJson()?.let { seed ->
+                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { container.seedInstalledAppFirstRun(seed) }
+                    }
+                    homeViewModel.refresh()
+                }
+            }
             // بند ۹-۳: گزارش پیشرفتهٔ باز در «گزارش‌ها» (`ReportsUiState.advancedReport`).
             val openAdvanced by reportsViewModel.state.collectAsState()
             val openTransactions = {

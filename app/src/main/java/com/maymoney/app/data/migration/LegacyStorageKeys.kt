@@ -23,6 +23,15 @@ object LegacyStorageKeys {
     /** نشانگر و گزارش مهاجرت در `stored_values`؛ با کلیدهای `hesabno:` تداخل ندارد. */
     const val MIGRATION_MARKER = "native:legacy_migration:v1"
 
+    /**
+     * نسخهٔ نصبی مالک (variant `nativeApp`، تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۵۵): نشانگر یک‌بارهٔ «دادهٔ اجرای اول WebView» در
+     * `stored_values` پایگاه دائمی؛ با نشانگر مهاجرت [MIGRATION_MARKER] فرق دارد (هیچ دادهٔ WebView خوانده نشده است).
+     */
+    const val FIRST_RUN_SEED_MARKER = "native:first_run_seed:v1"
+
+    /** کلید ارز WebView؛ Native کاملاً ریالی است و این کلید هرگز در پایگاه Native نوشته نمی‌شود (دادهٔ اجرای اول آن را ندارد). */
+    const val CURRENCY = "hesabno:currency"
+
     /** پیشوند نسخهٔ خام کلیدی که فقط بخشی از آن تفکیک شد (مثلاً آرایه‌ای با قلم غیرشیء). */
     const val RAW_COPY_PREFIX = "native:legacy_raw:"
 }

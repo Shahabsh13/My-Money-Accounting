@@ -61,3 +61,20 @@ test('CI builds and uploads the nativeApp APK in its own job, keeping the two ex
   assert.match(workflow, /name: my-money-native-apk/);
   assert.match(workflow, /name: my-money-debug-apk/);
 });
+
+test('first-run seed (owner decision 2026-12-29 13:55, option A) = the WebView fresh-install output, no currency, no fiscal year', () => {
+  const { build, OUT, EXCLUDED } = require('../tools/js/native-first-run-seed.cjs');
+  const committed = fs.readFileSync(OUT, 'utf8');
+  assert.equal(committed, build(), 'run node tools/js/native-first-run-seed.cjs');
+  const seed = JSON.parse(committed);
+  for (const key of EXCLUDED) assert.ok(!(key in seed), `${key} must not be in the seed`);
+  assert.ok(!('hesabno:fiscal_years' in seed) && !('hesabno:active_fiscal_year_id' in seed));
+  assert.equal(JSON.parse(seed['hesabno:accounts_v5']).length, 198);
+  const seeder = read('app/src/main/java/com/maymoney/app/data/migration/NativeFirstRunSeeder.kt');
+  assert.match(seeder, /LegacySnapshotParser\.parse\(values\)/, 'the seed goes through the tested WebView-JSON mapper');
+  assert.doesNotMatch(seeder.replace(/\/\*[\s\S]*?\*\//g, ''), /clearAll\(\)/, 'the seed never clears data');
+  const container = read('app/src/main/java/com/maymoney/app/di/AppContainer.kt');
+  assert.match(container, /check\(databaseName == AppDatabase\.APP_DATABASE_NAME\)/, 'only the installed app database is seeded');
+  assert.match(read('app/src/nativeApp/java/com/maymoney/app/nativeapp/NativeAppActivity.kt'), /"native\/first-run-seed\.json"/);
+  assert.match(read('.github/workflows/build-debug-apk.yml'), /assets\/native\/first-run-seed\.json/);
+});

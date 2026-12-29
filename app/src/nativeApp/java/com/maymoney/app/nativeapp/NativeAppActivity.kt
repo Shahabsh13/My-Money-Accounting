@@ -7,9 +7,17 @@ import com.maymoney.app.nativepreview.NativeMigrationPreviewActivity
  *
  * همان میزبان Native پیش‌نمایش debug (همهٔ صفحه‌ها و نوشتن‌های فاز C) را اجرا می‌کند، با این تفاوت‌ها: مستقیم با خانهٔ Native
  * باز می‌شود، داده را دائمی در `maymoney.db` (`AppContainer.forInstalledApp`) نگه می‌دارد و هرگز منوی آزمایشی (مهاجرت از
- * WebView / پاک کردن دادهٔ Native) را نشان نمی‌دهد. هیچ `kv_store` و هیچ `hesabno:currency` (همیشه ریال). کد WebView
- * (MainActivity) دست‌نخورده در برنامه می‌ماند اما launcher نیست. این فاز D نیست: مهاجرت و حذف WebView شروع نشده‌اند.
+ * WebView / پاک کردن دادهٔ Native) را نشان نمی‌دهد. اجرای اول: دادهٔ پیش‌فرض نصب تازهٔ WebView (`assets/native/first-run-seed.json`،
+ * تصمیم مالک ۱۳:۵۵) یک بار روی پایگاه خالی. هیچ دادهٔ WebView خوانده نمی‌شود و همیشه ریال. کد WebView (MainActivity)
+ * دست‌نخورده در برنامه می‌ماند اما launcher نیست. این فاز D نیست: مهاجرت و حذف WebView شروع نشده‌اند.
  */
 class NativeAppActivity : NativeMigrationPreviewActivity() {
     override val installedAppEntry: Boolean get() = true
+
+    override fun firstRunSeedJson(): String? =
+        runCatching { assets.open(FIRST_RUN_SEED_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() } }.getOrNull()
+
+    private companion object {
+        const val FIRST_RUN_SEED_ASSET = "native/first-run-seed.json"
+    }
 }

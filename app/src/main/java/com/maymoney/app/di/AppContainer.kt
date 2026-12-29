@@ -503,6 +503,16 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
         LegacyDataMigratorFactory.create(appContext, database, transactionRunner)
     }
 
+    /**
+     * نسخهٔ نصبی مالک (variant `nativeApp`، تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۵۵): دادهٔ اجرای اول WebView (۱۹۸ سرفصل پیش‌فرض،
+     * پیش‌فرض ویجت‌ها؛ بی دورهٔ مالی و بی ارز) فقط یک بار و فقط روی پایگاه خالی. فقط برای پایگاه دائمی
+     * [AppDatabase.APP_DATABASE_NAME]؛ پیش‌نمایش debug هرگز آن را اجرا نمی‌کند.
+     */
+    suspend fun seedInstalledAppFirstRun(seedJson: String): Boolean {
+        check(databaseName == AppDatabase.APP_DATABASE_NAME) { "the first-run seed is only for the installed app database" }
+        return com.maymoney.app.data.migration.NativeFirstRunSeeder.forRoom(database, transactionRunner).seedIfEmpty(seedJson)
+    }
+
     companion object {
         /**
          * نسخهٔ نصبی مالک (variant `nativeApp`، تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۴۰): همان ظرف با پایگاه دادهٔ دائمی

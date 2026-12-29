@@ -285,6 +285,8 @@ jobs:
           grep -Fq "launchable-activity: name='com.maymoney.app.nativeapp.NativeAppActivity'" badging.txt
           grep -Fq "application-label:'My Money'" badging.txt
           if grep -Fq "application-debuggable" badging.txt; then echo "::error::nativeApp APK must not be debuggable"; exit 1; fi
+          unzip -p "$APK" assets/native/first-run-seed.json | grep -Fq '"hesabno:accounts_v5"'
+          if unzip -p "$APK" assets/native/first-run-seed.json | grep -Fq 'hesabno:currency'; then echo "::error::the first-run seed must not carry hesabno:currency"; exit 1; fi
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK"
 
       - name: Upload native app APK
