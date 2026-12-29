@@ -41,7 +41,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
@@ -52,6 +54,8 @@ import com.maymoney.app.ui.components.LocalWebTabularDigits
 import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.WebText as WebMetrics
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.home.HomeAction
 import com.maymoney.app.ui.feature.home.HomeBottomNav
 import com.maymoney.app.ui.feature.home.HomePalette
@@ -162,7 +166,7 @@ private fun TopBar(p: LedgerReportsPalette, onBack: () -> Unit, onSettings: () -
 /**
  * پیام بالای صفحه پس از خروجی (`S` در `mS`: `fixed top-4 … bg-stone-900 border border-emerald-500/50 text-emerald-300 px-4 py-2
  * rounded-2xl text-xs font-bold`، «✓» + متن). مرجع `statement-export-{excel,pdf}-*`: جعبه [16, 16, 361] (بی جابه‌جایی translate)، متن
- * دوسطری ۱۱٫۲۵/۱۵؛ در روشن متن‌ها وزن ۵۰۰ و رنگ #055D39 روی #EEF3F6.
+ * دوسطری ۱۱٫۲۵/۱۵ (عرض ۳۱۲٫۱)؛ در روشن متن‌ها وزن ۵۰۰ و رنگ #055D39 روی #EEF3F6. padding = CSS + ۱ (حاشیهٔ Compose درون جعبه).
  */
 @Composable
 private fun ExportToast(text: String, p: LedgerReportsPalette, light: Boolean) {
@@ -170,12 +174,24 @@ private fun ExportToast(text: String, p: LedgerReportsPalette, light: Boolean) {
     val weight = if (light) FontWeight.Medium else FontWeight.Bold
     Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).padding(start = 16.dp, end = 16.dp, top = 16.dp)) {
         Row(
-            Modifier.fillMaxWidth().box(p.Box900, Color(0x8000BC7D), 15.dp).padding(horizontal = 15.dp, vertical = 7.5.dp)
+            Modifier.fillMaxWidth().box(p.Box900, Color(0x8000BC7D), 15.dp).padding(horizontal = 16.dp, vertical = 8.5.dp)
                 .semantics { contentDescription = "پیام خروجی صورتحساب" },
             horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically,
         ) {
             WebText("✓", 11.25f, color, weight, lineHeight = 15f)
-            WebText(text, 11.25f, color, weight, lineHeight = 15f, modifier = Modifier.weight(1f))
+            // متن می‌شکند (مرجع: دو سطر در ۳۱۲dp)؛ `WebText` تک‌سطری است و متن را از ابتدا می‌برید.
+            val metrics = LocalWebTextMetrics.current
+            Text(
+                text = text,
+                modifier = Modifier.weight(1f).webLineBox(11.25f, 15f, metrics),
+                style = TextStyle(
+                    fontFamily = Vazirmatn, fontWeight = weight, fontSize = 11.25.sp, lineHeight = 15.sp, color = color,
+                    textDirection = TextDirection.Rtl,
+                    lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+                    textMotion = if (metrics) WebMetrics.Motion else null,
+                    fontFeatureSettings = if (LocalWebTabularDigits.current) "tnum" else null,
+                ),
+            )
         }
     }
 }

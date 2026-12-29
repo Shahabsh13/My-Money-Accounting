@@ -212,11 +212,13 @@ private fun HtmlReport(r: ExportedHtmlReport, dates: Set<String>, p: ExportedFil
             Spacer(Modifier.height(16.dp))
         }
         HtmlTable(r, accent)
-        Spacer(Modifier.height(16.dp))
         if (r.totals.isNotEmpty()) {
+            Spacer(Modifier.height(16.dp))
             MetaBox(r.totals, dates, p, ExportedFilesPalette.ReportTotalsBg, ExportedFilesPalette.ReportTotalsBorder, highlightLast = true)
-            Spacer(Modifier.height(24.dp))
         }
+        // `table { margin-bottom: 16px }` و `.footer { margin-top: 24px }` بی کادر جمع روی هم می‌افتند (۲۴، نه ۱۶)؛ مرجع
+        // `exported-new-{balances,trial}-html`: پایین جدول ← مرکز پانویس ۳۹٫۷ (پیش از این ۸dp کمتر).
+        Spacer(Modifier.height(24.dp))
         Box(Modifier.fillMaxWidth().background(Color.White).padding(top = 0.dp)) {
             Box(Modifier.fillMaxWidth().height(1.dp).background(ExportedFilesPalette.ReportTdBorder))
         }
