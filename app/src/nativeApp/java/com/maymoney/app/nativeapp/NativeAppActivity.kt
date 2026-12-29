@@ -1,0 +1,15 @@
+package com.maymoney.app.nativeapp
+
+import com.maymoney.app.nativepreview.NativeMigrationPreviewActivity
+
+/**
+ * نسخهٔ نصبی مالک (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۴۰؛ build type `nativeApp`، شناسهٔ `com.maymoney.app`): launcher برنامه.
+ *
+ * همان میزبان Native پیش‌نمایش debug (همهٔ صفحه‌ها و نوشتن‌های فاز C) را اجرا می‌کند، با این تفاوت‌ها: مستقیم با خانهٔ Native
+ * باز می‌شود، داده را دائمی در `maymoney.db` (`AppContainer.forInstalledApp`) نگه می‌دارد و هرگز منوی آزمایشی (مهاجرت از
+ * WebView / پاک کردن دادهٔ Native) را نشان نمی‌دهد. هیچ `kv_store` و هیچ `hesabno:currency` (همیشه ریال). کد WebView
+ * (MainActivity) دست‌نخورده در برنامه می‌ماند اما launcher نیست. این فاز D نیست: مهاجرت و حذف WebView شروع نشده‌اند.
+ */
+class NativeAppActivity : NativeMigrationPreviewActivity() {
+    override val installedAppEntry: Boolean get() = true
+}

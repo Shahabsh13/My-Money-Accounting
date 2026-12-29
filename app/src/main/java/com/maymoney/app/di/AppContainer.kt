@@ -126,11 +126,11 @@ import com.maymoney.app.domain.usecase.transactions.GetTransactionListUseCase
  *
  * launcher تولیدی (MainActivity) از آن استفاده نمی‌کند؛ فعلاً فقط پیش‌نمایش debug آن را می‌سازد (مرحلهٔ ۵الف).
  */
-class AppContainer(context: Context) {
+class AppContainer(context: Context, private val databaseName: String = AppDatabase.DATABASE_NAME) {
     private val appContext: Context = context.applicationContext
 
     private val database: AppDatabase by lazy {
-        Room.databaseBuilder(appContext, AppDatabase::class.java, AppDatabase.DATABASE_NAME).build()
+        Room.databaseBuilder(appContext, AppDatabase::class.java, databaseName).build()
     }
 
     private val transactionRunner: TransactionRunner by lazy { RoomTransactionRunner(database) }
@@ -501,5 +501,13 @@ class AppContainer(context: Context) {
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
     val legacyDataMigrator: LegacyDataMigrator by lazy {
         LegacyDataMigratorFactory.create(appContext, database, transactionRunner)
+    }
+
+    companion object {
+        /**
+         * نسخهٔ نصبی مالک (variant `nativeApp`، تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۴۰): همان ظرف با پایگاه دادهٔ دائمی
+         * [AppDatabase.APP_DATABASE_NAME] به‌جای پایگاه پیش‌نمایش [AppDatabase.DATABASE_NAME].
+         */
+        fun forInstalledApp(context: Context): AppContainer = AppContainer(context, AppDatabase.APP_DATABASE_NAME)
     }
 }

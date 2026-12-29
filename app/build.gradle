@@ -65,6 +65,22 @@ android {
                 signingConfig signingConfigs.release
             }
         }
+        // نسخهٔ نصبی مالک (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۴۰): شناسهٔ اصلی com.maymoney.app، نام و آیکون عادی برنامه،
+        // launcher = میزبان Native (NativeAppActivity، src/nativeApp) با پایگاه دادهٔ دائمی maymoney.db. کد WebView می‌ماند
+        // ولی launcher نیست. این فاز D نیست (نه مهاجرت kv_store، نه حذف WebView). debuggable نیست (از release).
+        // امضا: کلید release مالک اگر keystore.properties باشد (در CI از secretهای اختیاری MYMONEY_KEYSTORE_*)، وگرنه کلید debug.
+        nativeApp {
+            initWith release
+            matchingFallbacks = ['release']
+            signingConfig(hasReleaseKey ? signingConfigs.release : signingConfigs.debug)
+        }
+    }
+
+    // nativeApp همان میزبان Native پیش‌نمایش debug (src/debug/java) را به کار می‌برد؛ manifest و منابع debug را نمی‌گیرد.
+    sourceSets {
+        nativeApp {
+            java.srcDirs += 'src/debug/java'
+        }
     }
 
     compileOptions {

@@ -107,6 +107,12 @@ abstract class AppDatabase : RoomDatabase() {
         /** نام فایل جدید؛ با دیتابیس نسخهٔ WebView هیچ اشتراکی ندارد. */
         const val DATABASE_NAME = "maymoney_native.db"
 
+        /**
+         * نسخهٔ نصبی مالک (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۴۰، variant `nativeApp` با شناسهٔ `com.maymoney.app`): پایگاه دادهٔ
+         * دائمی Native، جدا از [DATABASE_NAME] پیش‌نمایش debug. فاز D باید همین فایل را ادامه دهد (دادهٔ واقعی مالک در آن است).
+         */
+        const val APP_DATABASE_NAME = "maymoney.db"
+
         /** نام دیتابیس فعلی WebView؛ فقط برای سند/آزمونِ «تداخل نداشتن». */
         const val LEGACY_WEBVIEW_DATABASE_NAME = "hesabno_native_store.db"
     }

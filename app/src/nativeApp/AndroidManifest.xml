@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!--
+      نسخهٔ نصبی مالک (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۴۰، build type nativeApp، شناسهٔ com.maymoney.app):
+      launcher = میزبان Native (NativeAppActivity) با نام و آیکون عادی برنامه. MainActivity (WebView) در برنامه می‌ماند ولی
+      launcher نیست؛ گیرنده‌های یادآوری WebView (که MainActivity را باز می‌کنند و kv_store را می‌خوانند) در این نسخه حذف‌اند.
+    -->
+    <application>
+        <activity
+            android:name=".nativeapp.NativeAppActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/AppTheme"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            tools:replace="android:exported">
+            <intent-filter tools:node="remove">
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver android:name=".MainActivity$DailyReminderReceiver" tools:node="remove" />
+        <receiver android:name=".MainActivity$InactivityReminderReceiver" tools:node="remove" />
+    </application>
+</manifest>

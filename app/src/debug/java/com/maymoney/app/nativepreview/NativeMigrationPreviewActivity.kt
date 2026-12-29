@@ -137,8 +137,18 @@ import com.maymoney.app.ui.theme.MayMoneyTheme
 /**
  * Debug-only Compose host for validating the Native UI foundation.
  * The production launcher remains MainActivity (WebView) until feature parity is proven.
+ *
+ * Owner build (decision 2026-12-29 13:40): the separate `nativeApp` build type reuses this host through its subclass
+ * `NativeAppActivity` ([installedAppEntry] = true): it opens straight on the Native home, writes to the permanent database
+ * of `AppContainer.forInstalledApp`, and never reaches the debug menu (WebView data migration / clear Native data).
  */
-class NativeMigrationPreviewActivity : ComponentActivity() {
+open class NativeMigrationPreviewActivity : ComponentActivity() {
+    /**
+     * نسخهٔ نصبی مالک (variant `nativeApp`): فقط `NativeAppActivity` آن را true می‌کند. در debug همیشه false است و پیش‌نمایش
+     * دقیقاً مثل قبل رفتار می‌کند (منوی آزمایشی، پایگاه پیش‌نمایش `maymoney_native.db`).
+     */
+    protected open val installedAppEntry: Boolean get() = false
+
     /** فاز C (C-8c): بازگشت به برنامه (مثلاً از پنجره/تنظیمات مجوز) وضعیت «مدیریت دسترسی‌ها» را دوباره می‌خواند (`onResume` ⇒ `__hesabnoRefreshPermissionsState`). */
     private var onResumeRefresh: (() -> Unit)? = null
 
@@ -150,7 +160,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // مرحلهٔ ۵الف/۵ب: فقط این پیش‌نمایش debug ظرف وابستگی را می‌سازد (یک نمونه)؛ MainActivity (WebView) دست‌نخورده است.
-        val container = AppContainer(applicationContext)
+        // نسخهٔ نصبی مالک: پایگاه دادهٔ دائمی جدا (`AppContainer.forInstalledApp`)؛ پیش‌نمایش debug همان پایگاه پیش‌نمایش.
+        val container = if (installedAppEntry) AppContainer.forInstalledApp(applicationContext) else AppContainer(applicationContext)
         val factory = viewModelFactory {
             initializer { NativeMigrationViewModel(container.legacyDataMigrator) }
             initializer {
@@ -412,7 +423,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
             }
         }
         val provider = ViewModelProvider(this, factory)
-        val migrationViewModel = provider[NativeMigrationViewModel::class.java]
+        // فقط منوی پیش‌نمایش debug آن را می‌خواهد؛ نسخهٔ نصبی هرگز آن را نمی‌سازد (هیچ خواندن دادهٔ WebView).
+        val migrationViewModel by lazy { provider[NativeMigrationViewModel::class.java] }
         val homeViewModel = provider[HomeViewModel::class.java]
         val transactionsViewModel = provider[TransactionsViewModel::class.java]
         val addViewModel = provider[AddTransactionViewModel::class.java]
@@ -441,7 +453,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
         val profileViewModel = provider[ProfileViewModel::class.java]
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
-            var screen by remember { mutableStateOf(SCREEN_MENU) }
+            // نسخهٔ نصبی مالک مستقیم با خانهٔ Native باز می‌شود (منوی آزمایشی ندارد).
+            var screen by remember { mutableStateOf(if (installedAppEntry) SCREEN_HOME else SCREEN_MENU) }
+            if (installedAppEntry) LaunchedEffect(Unit) { homeViewModel.refresh() }
             // بند ۹-۳: گزارش پیشرفتهٔ باز در «گزارش‌ها» (`ReportsUiState.advancedReport`).
             val openAdvanced by reportsViewModel.state.collectAsState()
             val openTransactions = {
@@ -1226,7 +1240,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 ChequeTransactionOverlayHost(chequesViewModel, transactionsViewModel::refresh)
             } else if (screen == SCREEN_HOME) {
                 val homeState by homeViewModel.state.collectAsState()
-                BackHandler { screen = SCREEN_MENU }
+                // نسخهٔ نصبی: Back از خانه برنامه را می‌بندد (مثل خروج از صفحهٔ اصلی)؛ پیش‌نمایش: برگشت به منوی آزمایشی.
+                BackHandler { if (installedAppEntry) finish() else { screen = SCREEN_MENU } }
                 // فاز C (C-8b): Back اول منوی «…» باز را می‌بندد.
                 BackHandler(enabled = homeState.widgetMenu != null) { homeViewModel.widgetMenu(null) }
                 HomeScreen(
@@ -1276,6 +1291,9 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                         }
                     },
                 )
+            } else if (installedAppEntry) {
+                // نسخهٔ نصبی هرگز به منوی آزمایشی نمی‌رسد؛ اگر صفحه‌ای ناشناخته باشد به خانه برمی‌گردد.
+                LaunchedEffect(Unit) { openHome() }
             } else {
                 NativeMigrationPreviewScreen(
                     migrationViewModel = migrationViewModel,
