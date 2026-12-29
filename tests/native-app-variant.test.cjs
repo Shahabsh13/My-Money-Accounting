@@ -78,3 +78,21 @@ test('first-run seed (owner decision 2026-12-29 13:55, option A) = the WebView f
   assert.match(read('app/src/nativeApp/java/com/maymoney/app/nativeapp/NativeAppActivity.kt'), /"native\/first-run-seed\.json"/);
   assert.match(read('.github/workflows/build-debug-apk.yml'), /assets\/native\/first-run-seed\.json/);
 });
+
+// Owner report 2026-12-29 15:43: a fresh install of APK 188c3e7 had no account heads. The seed ran in a LaunchedEffect after
+// onCreate had built every ViewModel; ReportsViewModel's init already wrote hesabno:reports_dateFilter, so the seeder saw a
+// "non-empty" database. The seed must run before any ViewModel/factory exists and never inside the Compose content.
+test('installed app seeds the first-run data in onCreate before any ViewModel is created', () => {
+  const host = read('app/src/debug/java/com/maymoney/app/nativepreview/NativeMigrationPreviewActivity.kt')
+    .replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  const onCreate = host.slice(host.indexOf('override fun onCreate('));
+  const seedAt = onCreate.indexOf('if (installedAppEntry) seedFirstRunBeforeUi(container)');
+  assert.ok(seedAt > 0, 'onCreate seeds the installed app before building its UI');
+  assert.ok(seedAt < onCreate.indexOf('viewModelFactory {'), 'the seed runs before the ViewModel factory');
+  assert.ok(seedAt < onCreate.indexOf('ViewModelProvider('), 'the seed runs before any ViewModel is created');
+  const content = onCreate.slice(onCreate.indexOf('setContent {'));
+  assert.doesNotMatch(content, /seedInstalledAppFirstRun|firstRunSeedJson/, 'no seeding inside the Compose content');
+  assert.match(host, /private fun seedFirstRunBeforeUi\(container: AppContainer\)[\s\S]*?runBlocking\(kotlinx\.coroutines\.Dispatchers\.IO\)[\s\S]*?seedInstalledAppFirstRun/);
+  const seeder = read('app/src/main/java/com/maymoney/app/data/migration/NativeFirstRunSeeder.kt').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(seeder, /countAll\(\)\.values\.any/, '"empty" means no user accounting data, not "every table is zero"');
+});
