@@ -133,6 +133,7 @@ import com.maymoney.app.ui.feature.transactions.TransactionsViewModel
 import com.maymoney.app.ui.datepicker.JalaliDatePickerSheet
 import com.maymoney.app.ui.datepicker.PersianToday
 import com.maymoney.app.ui.theme.MayMoneyTheme
+import com.maymoney.app.ui.feature.onboarding.OnboardingViewModel
 
 /**
  * Debug-only Compose host for validating the Native UI foundation.
@@ -382,6 +383,15 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     permissions = container.editPermissions,
                 )
             }
+            // اجرای اول (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۸؛ 217): تور معرفی و فرم شروع کار؛ گام دسترسی‌ها با همان کنش‌های C-8c.
+            initializer {
+                OnboardingViewModel(
+                    edit = container.editOnboarding,
+                    storedValues = container.storedValueRepository,
+                    today = { PersianToday.current().toStorageString() },
+                    permissions = container.editPermissions,
+                )
+            }
             initializer {
                 PermissionsViewModel(
                     getPermissionsPage = container.getPermissionsPage,
@@ -466,7 +476,14 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         val settingsViewModel = provider[SettingsViewModel::class.java]
         val homeWidgetsViewModel = provider[HomeWidgetsViewModel::class.java]
         val permissionsViewModel = provider[PermissionsViewModel::class.java]
-        onResumeRefresh = permissionsViewModel::refresh
+        val onboardingViewModel = provider[OnboardingViewModel::class.java]
+        onResumeRefresh = {
+            permissionsViewModel.refresh()
+            onboardingViewModel.refreshPermissions()
+        }
+        // نسخهٔ نصبی: پس از دادهٔ اجرای اول، تور معرفی/فرم شروع کار اگر `hesabno:first_run_profile_done` نباشد (همان کلید و قاعدهٔ
+        // `startFirstRun` WebView). فقط در ساخت تازهٔ Activity (ViewModel پس از بازسازی وضعیت گام را نگه می‌دارد).
+        if (installedAppEntry && savedInstanceState == null) onboardingViewModel.launch()
         val fiscalYearsViewModel = provider[FiscalYearsViewModel::class.java]
         val backupViewModel = provider[BackupViewModel::class.java]
         val exportedFilesViewModel = provider[ExportedFilesViewModel::class.java]
@@ -1317,6 +1334,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 NativeMigrationPreviewScreen(
                     migrationViewModel = migrationViewModel,
                     onOpenHome = openHome,
+                    onOpenOnboarding = onboardingViewModel::previewStart,
                     onClose = ::finish,
                 )
             }
@@ -1328,6 +1346,10 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             }
             // فاز C (C-9b): فایل خروجی گزارش‌ها در Downloads، «ذخیره»ی بایگانی با SAF و پیام‌های بایگانی.
             ExportEffects(balancesViewModel, trialBalanceViewModel, exportedFilesViewModel, statementViewModel) { toast = it }
+            // اجرای اول روی همهٔ صفحه‌ها (پس از بقیه تا Back آن مقدم باشد). پایان ⇒ خانه دوباره خوانده می‌شود.
+            OnboardingHost(onboardingViewModel, onExit = { if (installedAppEntry) finish() else onboardingViewModel.closePreview() }) {
+                if (installedAppEntry) openHome() else homeViewModel.refresh()
+            }
             notice?.let { LinkedDocumentNoticeDialog(it, noticeTheme) { notice = null } }
             toast?.let { t ->
                 TransactionToast(t, onUndo = undoDelete, onDone = { if (toast?.id == t.id) toast = null }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp))
@@ -1486,7 +1508,12 @@ private fun PickerAccountFormHost(viewModel: AccountsViewModel) {
 }
 
 @Composable
-private fun NativeMigrationPreviewScreen(migrationViewModel: NativeMigrationViewModel, onOpenHome: () -> Unit, onClose: () -> Unit) {
+private fun NativeMigrationPreviewScreen(
+    migrationViewModel: NativeMigrationViewModel,
+    onOpenHome: () -> Unit,
+    onOpenOnboarding: () -> Unit,
+    onClose: () -> Unit,
+) {
     val migrationState by migrationViewModel.state.collectAsState()
     val today = remember { PersianToday.current() }
     var selectedDate by remember { mutableStateOf(today) }
@@ -1541,6 +1568,14 @@ private fun NativeMigrationPreviewScreen(migrationViewModel: NativeMigrationView
                         shape = RoundedCornerShape(14.dp),
                     ) {
                         Text(text = "صفحهٔ خانهٔ Native (۵ب)")
+                    }
+                    // اجرای اول نسخهٔ نصبی (217): تور معرفی و فرم شروع کار روی پایگاه پیش‌نمایش (مثل `?firstRun=1`).
+                    Button(
+                        onClick = onOpenOnboarding,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp),
+                    ) {
+                        Text(text = "اجرای اول: تور معرفی و فرم شروع کار")
                     }
 
                     Spacer(modifier = Modifier.height(8.dp))

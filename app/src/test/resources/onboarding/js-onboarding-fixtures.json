@@ -1,0 +1,614 @@
+{
+ "gating": [
+  {
+   "name": "fresh-install",
+   "before": {},
+   "screen": "intro",
+   "after": {
+    "hesabno:first_run_profile_in_progress": "onboarding"
+   }
+  },
+  {
+   "name": "intro-done",
+   "before": {
+    "hesabno:first_run_intro_done": "1"
+   },
+   "screen": "restore",
+   "after": {
+    "hesabno:first_run_intro_done": "1",
+    "hesabno:first_run_profile_in_progress": "onboarding"
+   }
+  },
+  {
+   "name": "done",
+   "before": {
+    "hesabno:first_run_profile_done": "1"
+   },
+   "screen": "none",
+   "after": {
+    "hesabno:first_run_profile_done": "1"
+   }
+  },
+  {
+   "name": "done-in-progress",
+   "before": {
+    "hesabno:first_run_profile_done": "1",
+    "hesabno:first_run_profile_in_progress": "onboarding"
+   },
+   "screen": "none",
+   "after": {
+    "hesabno:first_run_profile_done": "1",
+    "hesabno:first_run_profile_in_progress": "onboarding"
+   }
+  },
+  {
+   "name": "profile-named",
+   "before": {
+    "hesabno:user_profile": "{\"firstName\":\"سارا\"}"
+   },
+   "screen": "none",
+   "after": {
+    "hesabno:user_profile": "{\"firstName\":\"سارا\"}"
+   }
+  },
+  {
+   "name": "profile-named-in-progress",
+   "before": {
+    "hesabno:user_profile": "{\"firstName\":\"سارا\"}",
+    "hesabno:first_run_profile_in_progress": "onboarding"
+   },
+   "screen": "intro",
+   "after": {
+    "hesabno:first_run_profile_in_progress": "onboarding",
+    "hesabno:user_profile": "{\"firstName\":\"سارا\"}"
+   }
+  },
+  {
+   "name": "profile-blank-name",
+   "before": {
+    "hesabno:user_profile": "{\"firstName\":\"   \",\"fullName\":\"سارا احمدی\"}"
+   },
+   "screen": "intro",
+   "after": {
+    "hesabno:first_run_profile_in_progress": "onboarding",
+    "hesabno:user_profile": "{\"firstName\":\"   \",\"fullName\":\"سارا احمدی\"}"
+   }
+  },
+  {
+   "name": "profile-broken-json",
+   "before": {
+    "hesabno:user_profile": "{oops"
+   },
+   "screen": "intro",
+   "after": {
+    "hesabno:first_run_profile_in_progress": "onboarding",
+    "hesabno:user_profile": "{oops"
+   }
+  },
+  {
+   "name": "in-progress-other-value",
+   "before": {
+    "hesabno:user_profile": "{\"firstName\":\"سارا\"}",
+    "hesabno:first_run_profile_in_progress": "yes"
+   },
+   "screen": "none",
+   "after": {
+    "hesabno:first_run_profile_in_progress": "yes",
+    "hesabno:user_profile": "{\"firstName\":\"سارا\"}"
+   }
+  },
+  {
+   "name": "intro-flag-not-1",
+   "before": {
+    "hesabno:first_run_intro_done": "true"
+   },
+   "screen": "intro",
+   "after": {
+    "hesabno:first_run_intro_done": "true",
+    "hesabno:first_run_profile_in_progress": "onboarding"
+   }
+  }
+ ],
+ "intro": [
+  {
+   "name": "next",
+   "slides": [
+    {
+     "kicker": "۱ از ۴",
+     "title": "دسترسی راحت",
+     "body": "موجودی کل، درآمد و هزینهٔ ماهانه، نمودار سرفصل‌ها و میانبرهای سریع را در یک نگاه ببین.",
+     "dots": 4,
+     "next": "بعدی ←",
+     "skip": "رد کردن"
+    },
+    {
+     "kicker": "۲ از ۴",
+     "title": "ثبت تراکنش به راحتی",
+     "body": "دریافت، پرداخت و انتقال وجه را با مبلغ، سرفصل، حساب و شرح ثبت کن؛ سندها را دنبال کن.",
+     "dots": 4,
+     "next": "بعدی ←",
+     "skip": "رد کردن"
+    },
+    {
+     "kicker": "۳ از ۴",
+     "title": "تحلیل راحت",
+     "body": "مقایسهٔ ماهانه، توزیع هزینه‌ها و درآمدها و میانگین روزانه را ببین.",
+     "dots": 4,
+     "next": "بعدی ←",
+     "skip": "رد کردن"
+    },
+    {
+     "kicker": "۴ از ۴",
+     "title": "مدیریت آسان",
+     "body": "سرفصل‌ها، بانک‌ها، چک‌ها، وام، اقساط و بودجه را یک‌جا کنترل کن.",
+     "dots": 4,
+     "next": "بعدی ←",
+     "skip": "رد کردن"
+    }
+   ],
+   "screen": "restore",
+   "after": {
+    "hesabno:first_run_intro_done": "1",
+    "hesabno:first_run_profile_in_progress": "onboarding"
+   }
+  },
+  {
+   "name": "skip",
+   "slides": [],
+   "screen": "restore",
+   "after": {
+    "hesabno:first_run_intro_done": "1",
+    "hesabno:first_run_profile_in_progress": "onboarding"
+   }
+  }
+ ],
+ "profile": [
+  {
+   "name": "all-empty",
+   "input": {
+    "first": "",
+    "last": "",
+    "mobile": ""
+   },
+   "before": {},
+   "errors": [
+    "نام را وارد کنید",
+    "نام خانوادگی را وارد کنید",
+    ""
+   ],
+   "invalid": [
+    true,
+    true,
+    false
+   ],
+   "screen": "profile",
+   "profile": null
+  },
+  {
+   "name": "last-missing",
+   "input": {
+    "first": "علی",
+    "last": "  ",
+    "mobile": ""
+   },
+   "before": {},
+   "errors": [
+    "",
+    "نام خانوادگی را وارد کنید",
+    ""
+   ],
+   "invalid": [
+    false,
+    true,
+    false
+   ],
+   "screen": "profile",
+   "profile": null
+  },
+  {
+   "name": "spaces-collapsed",
+   "input": {
+    "first": "  علی   محمد ",
+    "last": " رضایی\tنژاد ",
+    "mobile": ""
+   },
+   "before": {},
+   "errors": [
+    "",
+    "",
+    ""
+   ],
+   "invalid": [
+    false,
+    false,
+    false
+   ],
+   "screen": "permissions",
+   "profile": "{\"firstName\":\"علی محمد\",\"lastName\":\"رضایی نژاد\",\"fullName\":\"علی محمد رضایی نژاد\",\"mobile\":\"\"}"
+  },
+  {
+   "name": "persian-digits-dashes-spaces",
+   "input": {
+    "first": "علی",
+    "last": "رضایی",
+    "mobile": "۰۹۱۲ ۳۴۵-۶۷۸۹"
+   },
+   "before": {},
+   "errors": [
+    "",
+    "",
+    ""
+   ],
+   "invalid": [
+    false,
+    false,
+    false
+   ],
+   "screen": "permissions",
+   "profile": "{\"firstName\":\"علی\",\"lastName\":\"رضایی\",\"fullName\":\"علی رضایی\",\"mobile\":\"09123456789\"}"
+  },
+  {
+   "name": "arabic-digits",
+   "input": {
+    "first": "علی",
+    "last": "رضایی",
+    "mobile": "٠٩١٢٣٤٥٦٧٨٩"
+   },
+   "before": {},
+   "errors": [
+    "",
+    "",
+    ""
+   ],
+   "invalid": [
+    false,
+    false,
+    false
+   ],
+   "screen": "permissions",
+   "profile": "{\"firstName\":\"علی\",\"lastName\":\"رضایی\",\"fullName\":\"علی رضایی\",\"mobile\":\"09123456789\"}"
+  },
+  {
+   "name": "plus-prefix",
+   "input": {
+    "first": "علی",
+    "last": "رضایی",
+    "mobile": "+989123456789"
+   },
+   "before": {},
+   "errors": [
+    "",
+    "",
+    ""
+   ],
+   "invalid": [
+    false,
+    false,
+    false
+   ],
+   "screen": "permissions",
+   "profile": "{\"firstName\":\"علی\",\"lastName\":\"رضایی\",\"fullName\":\"علی رضایی\",\"mobile\":\"+989123456789\"}"
+  },
+  {
+   "name": "too-short",
+   "input": {
+    "first": "علی",
+    "last": "رضایی",
+    "mobile": "12"
+   },
+   "before": {},
+   "errors": [
+    "",
+    "",
+    "شماره موبایل معتبر نیست"
+   ],
+   "invalid": [
+    false,
+    false,
+    true
+   ],
+   "screen": "profile",
+   "profile": null
+  },
+  {
+   "name": "seven-digits",
+   "input": {
+    "first": "علی",
+    "last": "رضایی",
+    "mobile": "1234567"
+   },
+   "before": {},
+   "errors": [
+    "",
+    "",
+    ""
+   ],
+   "invalid": [
+    false,
+    false,
+    false
+   ],
+   "screen": "permissions",
+   "profile": "{\"firstName\":\"علی\",\"lastName\":\"رضایی\",\"fullName\":\"علی رضایی\",\"mobile\":\"1234567\"}"
+  },
+  {
+   "name": "sixteen-digits",
+   "input": {
+    "first": "علی",
+    "last": "رضایی",
+    "mobile": "1234567890123456"
+   },
+   "before": {},
+   "errors": [
+    "",
+    "",
+    "شماره موبایل معتبر نیست"
+   ],
+   "invalid": [
+    false,
+    false,
+    true
+   ],
+   "screen": "profile",
+   "profile": null
+  },
+  {
+   "name": "letters",
+   "input": {
+    "first": "علی",
+    "last": "رضایی",
+    "mobile": "0912abc"
+   },
+   "before": {},
+   "errors": [
+    "",
+    "",
+    "شماره موبایل معتبر نیست"
+   ],
+   "invalid": [
+    false,
+    false,
+    true
+   ],
+   "screen": "profile",
+   "profile": null
+  },
+  {
+   "name": "plus-only",
+   "input": {
+    "first": "علی",
+    "last": "رضایی",
+    "mobile": "+"
+   },
+   "before": {},
+   "errors": [
+    "",
+    "",
+    "شماره موبایل معتبر نیست"
+   ],
+   "invalid": [
+    false,
+    false,
+    true
+   ],
+   "screen": "profile",
+   "profile": null
+  },
+  {
+   "name": "first-missing-mobile-bad",
+   "input": {
+    "first": "",
+    "last": "رضایی",
+    "mobile": "12"
+   },
+   "before": {},
+   "errors": [
+    "نام را وارد کنید",
+    "",
+    "شماره موبایل معتبر نیست"
+   ],
+   "invalid": [
+    true,
+    false,
+    true
+   ],
+   "screen": "profile",
+   "profile": null
+  },
+  {
+   "name": "merge-over-stored",
+   "input": {
+    "first": "علی",
+    "last": "رضایی",
+    "mobile": ""
+   },
+   "before": {
+    "hesabno:user_profile": "{\"firstName\":\"قدیمی\",\"email\":\"a@b.c\",\"avatarEmoji\":\"🦊\",\"mobile\":\"0935\"}",
+    "hesabno:first_run_profile_in_progress": "onboarding"
+   },
+   "errors": [
+    "",
+    "",
+    ""
+   ],
+   "invalid": [
+    false,
+    false,
+    false
+   ],
+   "screen": "permissions",
+   "profile": "{\"firstName\":\"علی\",\"email\":\"a@b.c\",\"avatarEmoji\":\"🦊\",\"mobile\":\"\",\"lastName\":\"رضایی\",\"fullName\":\"علی رضایی\"}"
+  }
+ ],
+ "preferences": [
+  {
+   "name": "defaults",
+   "before": {},
+   "actions": [],
+   "initial": {
+    "daily": true,
+    "time": "21:00",
+    "days": [
+     "3"
+    ],
+    "dayLabels": [
+     "۱ روز قبل",
+     "۲ روز قبل",
+     "۳ روز قبل",
+     "۵ روز قبل",
+     "۷ روز قبل"
+    ]
+   },
+   "written": {
+    "hesabno:checkAlertDays": "3",
+    "hesabno:currency": "rial",
+    "hesabno:first_run_profile_done": "1",
+    "hesabno:reminder": "true",
+    "hesabno:reminderTime": "21:00"
+   },
+   "removed": [
+    "hesabno:first_run_profile_in_progress"
+   ],
+   "screen": "none"
+  },
+  {
+   "name": "stored-values",
+   "before": {
+    "hesabno:reminder": "false",
+    "hesabno:reminderTime": " 07:15 ",
+    "hesabno:checkAlertDays": "5"
+   },
+   "actions": [],
+   "initial": {
+    "daily": false,
+    "time": "07:15",
+    "days": [
+     "5"
+    ],
+    "dayLabels": [
+     "۱ روز قبل",
+     "۲ روز قبل",
+     "۳ روز قبل",
+     "۵ روز قبل",
+     "۷ روز قبل"
+    ]
+   },
+   "written": {
+    "hesabno:currency": "rial",
+    "hesabno:first_run_profile_done": "1",
+    "hesabno:reminderTime": "07:15"
+   },
+   "removed": [
+    "hesabno:first_run_profile_in_progress"
+   ],
+   "screen": "none"
+  },
+  {
+   "name": "stored-unknown-days",
+   "before": {
+    "hesabno:reminderTime": "   ",
+    "hesabno:checkAlertDays": "11"
+   },
+   "actions": [],
+   "initial": {
+    "daily": true,
+    "time": "21:00",
+    "days": [],
+    "dayLabels": [
+     "۱ روز قبل",
+     "۲ روز قبل",
+     "۳ روز قبل",
+     "۵ روز قبل",
+     "۷ روز قبل"
+    ]
+   },
+   "written": {
+    "hesabno:currency": "rial",
+    "hesabno:first_run_profile_done": "1",
+    "hesabno:reminder": "true",
+    "hesabno:reminderTime": "21:00"
+   },
+   "removed": [
+    "hesabno:first_run_profile_in_progress"
+   ],
+   "screen": "none"
+  },
+  {
+   "name": "toggle-off-choose-7-time",
+   "before": {},
+   "actions": [
+    [
+     "daily"
+    ],
+    [
+     "days",
+     "7"
+    ],
+    [
+     "time",
+     "08:30"
+    ]
+   ],
+   "initial": {
+    "daily": true,
+    "time": "21:00",
+    "days": [
+     "3"
+    ],
+    "dayLabels": [
+     "۱ روز قبل",
+     "۲ روز قبل",
+     "۳ روز قبل",
+     "۵ روز قبل",
+     "۷ روز قبل"
+    ]
+   },
+   "written": {
+    "hesabno:checkAlertDays": "7",
+    "hesabno:currency": "rial",
+    "hesabno:first_run_profile_done": "1",
+    "hesabno:reminder": "false",
+    "hesabno:reminderTime": "08:30"
+   },
+   "removed": [
+    "hesabno:first_run_profile_in_progress"
+   ],
+   "screen": "none"
+  },
+  {
+   "name": "time-cleared",
+   "before": {},
+   "actions": [
+    [
+     "time",
+     ""
+    ]
+   ],
+   "initial": {
+    "daily": true,
+    "time": "21:00",
+    "days": [
+     "3"
+    ],
+    "dayLabels": [
+     "۱ روز قبل",
+     "۲ روز قبل",
+     "۳ روز قبل",
+     "۵ روز قبل",
+     "۷ روز قبل"
+    ]
+   },
+   "written": {
+    "hesabno:checkAlertDays": "3",
+    "hesabno:currency": "rial",
+    "hesabno:first_run_profile_done": "1",
+    "hesabno:reminder": "true",
+    "hesabno:reminderTime": "21:00"
+   },
+   "removed": [
+    "hesabno:first_run_profile_in_progress"
+   ],
+   "screen": "none"
+  }
+ ]
+}

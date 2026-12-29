@@ -498,6 +498,13 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
         com.maymoney.app.domain.usecase.profile.EditProfileUseCase(profileWriteRepository)
     }
 
+    /** اجرای اول (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۸؛ 217 WebView): تور معرفی و فرم شروع کار روی همین پایگاه. */
+    val editOnboarding: com.maymoney.app.domain.usecase.onboarding.EditOnboardingUseCase by lazy {
+        com.maymoney.app.domain.usecase.onboarding.EditOnboardingUseCase(
+            com.maymoney.app.data.repository.OnboardingRepositoryImpl(database.storedValueDao(), database.userProfileDao()),
+        )
+    }
+
     // مهاجرت یک‌باره (مرحلهٔ ۳، وصل‌شده در ۵الف): منبع WebView فقط-خواندنی؛ فقط با دکمهٔ پیش‌نمایش debug اجرا می‌شود.
     val legacyDataMigrator: LegacyDataMigrator by lazy {
         LegacyDataMigratorFactory.create(appContext, database, transactionRunner)

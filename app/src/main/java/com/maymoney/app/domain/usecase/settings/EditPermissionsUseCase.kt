@@ -25,6 +25,12 @@ class EditPermissionsUseCase(
 
     private suspend fun source() = PermissionsPageSource(page.getStoredPermissions(), device.current())
 
+    /**
+     * وضعیت فعلی هر دسترسی (`B4`، [PermissionsPageRules.granted]) بی هیچ نوشتن. گام «دسترسی‌های برنامه» اجرای اول (217،
+     * `readCurrentPermsState` ⇒ `__hesabnoRefreshPermissionsState`) همین را می‌خواند تا هر دو صفحه یک قاعده داشته باشند.
+     */
+    suspend fun granted(): Map<PermissionKey, Boolean> = PermissionsPageRules.granted(source())
+
     /** کلید یک دسترسی (`m`): روشن ⇒ `db({[g]: false})`، خاموش ⇒ درخواست مجوز. */
     suspend fun toggle(key: PermissionKey): PermissionsOutcome {
         if (PermissionsPageRules.granted(source()).getValue(key)) {

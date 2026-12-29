@@ -94,10 +94,11 @@ internal fun ProfileHost(vm: ProfileViewModel, onClose: () -> Unit) {
 /**
  * یک درخواست مجوز: همهٔ مجوزهای manifest کلیدها در **یک** `RequestMultiplePermissions` (B126)، سپس در صورت نیاز صفحهٔ اعلان‌های
  * برنامه در تنظیمات اندروید (`ACTION_APP_NOTIFICATION_SETTINGS`، همان `requestNotificationPermission` در `MainActivity`). [onDone]
- * پس از پاسخ پنجره (یا بی‌درنگ وقتی پنجره‌ای لازم نیست) صدا زده می‌شود.
+ * پس از پاسخ پنجره (یا بی‌درنگ وقتی پنجره‌ای لازم نیست) صدا زده می‌شود. مشترک میان «مدیریت دسترسی‌ها»، «ذخیره اعلان‌ها» و گام
+ * «دسترسی‌های برنامه» اجرای اول ([OnboardingHost]) تا هر سه یک مسیر درخواست داشته باشند.
  */
 @Composable
-private fun DeviceRequestEffect(request: DeviceRequestUi?, onDone: () -> Unit) {
+internal fun DeviceRequestEffect(request: DeviceRequestUi?, onDone: () -> Unit) {
     val context = LocalContext.current
     val pending = remember { mutableStateOf<DeviceRequestUi?>(null) }
     val openSettings = {
