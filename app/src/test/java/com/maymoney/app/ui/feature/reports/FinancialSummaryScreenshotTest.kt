@@ -167,14 +167,14 @@ class FinancialSummaryScreenshotTest {
         show(setup.viewModel, events)
         compose.onNodeWithText("مانده حساب").assertExists()
         // تصمیم ۶: جمع با کارمزد (۲۵٬۸۲۵٬۰۰۰): «مانده حساب»، «مقایسه کلی» و «این ماه» در مقایسه
-        assertEquals(3, compose.onAllNodesWithText("۲۵،۸۲۵،۰۰۰ ریال").fetchSemanticsNodes().size)
+        assertEquals(3, compose.onAllNodesWithText("۲۵,۸۲۵,۰۰۰ ریال").fetchSemanticsNodes().size)
         compose.onNodeWithText("۲۱ قلم سند ثبت‌شده").assertExists()
         compose.onNodeWithText("سند 29 - خوراک").assertExists()
         compose.onNodeWithText("مشاهده بیشتر اسناد ↓").assertExists()
         compose.onNodeWithText("به‌دلیل تعدیلات اصلاحی، نمودار دایره‌ای نمایش داده نمی‌شود؛ فهرست مبالغ خالص را ببینید.").assertExists()
         compose.onNodeWithText("مقایسه با ماه قبل").assertExists()
-        compose.onNodeWithText("↑ +۹،۵۷۳،۰۰۰ ریال").assertExists()
-        compose.onNodeWithText("۸۶۰،۸۳۳ ریال").assertExists()
+        compose.onNodeWithText("↑ +۹,۵۷۳,۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("۸۶۰,۸۳۳ ریال").assertExists()
         // B22: برچسب‌های محور ستونی از بالا به پایین
         val axis = (0..4).map { compose.onNodeWithTag("summary-axis-$it").fetchSemanticsNode().positionInRoot.y }
         assertEquals(axis.sorted(), axis)
@@ -225,7 +225,7 @@ class FinancialSummaryScreenshotTest {
         bank.viewModel.pickerSelect(bank.viewModel.state.value.picker!!.rows.first { it.name == "ملت" }.key, parent = false)
         bank.viewModel.pickerConfirm()
         show(bank.viewModel)
-        assertEquals(3, compose.onAllNodesWithText("۲۲،۳۷۵،۰۰۰ ریال").fetchSemanticsNodes().size)
+        assertEquals(3, compose.onAllNodesWithText("۲۲,۳۷۵,۰۰۰ ریال").fetchSemanticsNodes().size)
         capture("reports-summary-bank-dark")
     }
 

@@ -67,7 +67,7 @@ class HomeWidgetMenuScreenshotTest {
             12_000_000, 3_000_000, 0,
         ),
         com.maymoney.app.domain.model.ReceivablesPayables(12_000_000, 3_000_000),
-        HomeSettings(),
+        HomeSettings(numberFormatRaw = "standard"),
         hidden = false,
     )
 

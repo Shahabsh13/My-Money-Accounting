@@ -55,7 +55,7 @@ class RecurringActionsViewModelTest {
         vm.openKeypad(false)
         vm.keypadDigits("5")
         vm.keypadDigits("000")
-        assertEquals("۵٬۰۰۰", vm.state.value.keypad!!.display)
+        assertEquals("۵,۰۰۰", vm.state.value.keypad!!.display)
         vm.keypadConfirm()
         assertNull(vm.state.value.keypad)
         assertEquals("5000", vm.state.value.form!!.draft.amountDigits)
@@ -100,7 +100,7 @@ class RecurringActionsViewModelTest {
         val form = vm.state.value.form!!
         assertTrue(form.editing)
         assertEquals("15000000", form.draft.amountDigits)
-        assertEquals("۱۵،۰۰۰،۰۰۰", form.amountText)
+        assertEquals("۱۵,۰۰۰,۰۰۰", form.amountText)
         // B108: «درآمد» ⇒ سرفصل درآمد.
         vm.setType("income")
         assertEquals("حقوق", vm.state.value.form!!.draft.category)

@@ -72,10 +72,8 @@ class SettingsViewModel(
                     notificationsFullPage = false
                     publishNotifications()
                 }
-                SettingsAction.NUMBER_FORMAT -> {
-                    numberFormat = e.openNumberFormat()
-                    publishNumberFormat()
-                }
+                // B154: ردیف «جداسازی ارقام» حذف شد؛ پنجره هرگز باز نمی‌شود.
+                SettingsAction.NUMBER_FORMAT -> Unit
                 SettingsAction.HOME_WIDGETS -> Unit
             }
         }
@@ -292,16 +290,10 @@ class SettingsViewModel(
         publishNumberFormat()
     }
 
+    /** B154: قالب ارقام دیگر ذخیره نمی‌شود؛ فقط پنجره (اگر باز بود) بی نوشتن بسته می‌شود. */
     fun saveNumberFormat() {
-        val id = numberFormat ?: return
-        val e = edit ?: return
-        viewModelScope.launch {
-            e.saveNumberFormat(id)
-            numberFormat = null
-            _state.value = _state.value.copy(numberFormat = null)
-            toast(NumberFormatRules.TOAST)
-            reloadRows()
-        }
+        if (numberFormat == null) return
+        closeDialog()
     }
 
     private fun publishNumberFormat() {

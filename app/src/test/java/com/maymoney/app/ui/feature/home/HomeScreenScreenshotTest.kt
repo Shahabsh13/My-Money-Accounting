@@ -39,7 +39,7 @@ class HomeScreenScreenshotTest {
                 monthIncome = 25_000_000, monthExpense = 2_050_000, todayIncome = 0, todayExpense = 1_200_000,
                 bankBalance = 0, cashBalance = 0,
             ),
-            HomeSettings(),
+            HomeSettings(numberFormatRaw = "standard"),
             hidden = false,
         ),
         // همان سناریوی seed2 که در WebView «۱/۱/۱»، «۳/۲/۱» و طلب ۱۲ و بدهی ۳ میلیون نشان داد.
@@ -50,7 +50,7 @@ class HomeScreenScreenshotTest {
                 12_000_000, 3_000_000, 0,
             ),
             com.maymoney.app.domain.model.ReceivablesPayables(12_000_000, 3_000_000),
-            HomeSettings(),
+            HomeSettings(numberFormatRaw = "standard"),
             hidden = false,
         ),
         widgets = HomeWidgetConfig.parse(null).visibleWidgets(),
@@ -65,7 +65,7 @@ class HomeScreenScreenshotTest {
                 ),
                 incomes = listOf(todayItem(105, "حقوق آذر", 30_000_000, picture = "💰", corrected = true)),
             ),
-            showExpenses = true, showIncomes = true, HomeSettings(), hidden = false,
+            showExpenses = true, showIncomes = true, HomeSettings(numberFormatRaw = "standard"), hidden = false,
         ),
         categoryBars = HomeFormatter.categoryBars(
             com.maymoney.app.domain.model.CategoryBars(
@@ -82,18 +82,18 @@ class HomeScreenScreenshotTest {
                 ),
                 income = com.maymoney.app.domain.model.CategoryBarsSide(0, emptyList(), 0, emptyList()),
             ),
-            expense = true, HomeSettings(), hidden = false,
+            expense = true, HomeSettings(numberFormatRaw = "standard"), hidden = false,
         ),
-        shortcuts = listOf(ShortcutUi("قهوه", ShortcutKind.Expense, "۴۵،۰۰۰ ریال", true), ShortcutUi("حقوق ماهانه", ShortcutKind.Income, "۳۰۰ ریال", true, com.maymoney.app.domain.model.TransactionTemplate("income", "300", "حقوق", "ملت", null, "حقوق ماهانه"))),
+        shortcuts = listOf(ShortcutUi("قهوه", ShortcutKind.Expense, "۴۵,۰۰۰ ریال", true), ShortcutUi("حقوق ماهانه", ShortcutKind.Income, "۳۰۰ ریال", true, com.maymoney.app.domain.model.TransactionTemplate("income", "300", "حقوق", "ملت", null, "حقوق ماهانه"))),
         recent = listOf(
             RecentRowUi(
-                501, "برگشت تاکسی", com.maymoney.app.domain.model.RecentKind.Reversal, "صندوق", "↺ ۱۲۰،۰۰۰ ریال",
+                501, "برگشت تاکسی", com.maymoney.app.domain.model.RecentKind.Reversal, "صندوق", "↺ ۱۲۰,۰۰۰ ریال",
                 "امروز، ۱۶ آذر ۱۴۰۵", "۴", false, com.maymoney.app.domain.model.RecentIcon.Glyph("📄"),
             ),
         ),
-        loans = LoansUi(true, "۱ وام فعال", "۱ تسهیلات بانکی جاری", "۱۰،۰۰۰،۰۰۰ ریال"),
-        banks = listOf(BankRowUi("بانک ملی", "-۲،۵۰۰،۰۰۰ ریال", true, 0xFFFEF9E7, null)),
-        recurring = listOf(RecurringCardUi("ماهانه", "سررسید: ۱۴۰۵/۱۰/۰۱", "اجاره خانه", "۱۵،۰۰۰،۰۰۰ ریال")),
+        loans = LoansUi(true, "۱ وام فعال", "۱ تسهیلات بانکی جاری", "۱۰,۰۰۰,۰۰۰ ریال"),
+        banks = listOf(BankRowUi("بانک ملی", "-۲,۵۰۰,۰۰۰ ریال", true, 0xFFFEF9E7, null)),
+        recurring = listOf(RecurringCardUi("ماهانه", "سررسید: ۱۴۰۵/۱۰/۰۱", "اجاره خانه", "۱۵,۰۰۰,۰۰۰ ریال")),
         categoryDonut = HomeFormatter.categoryDonut(
             com.maymoney.app.domain.model.CategoryDonut(
                 com.maymoney.app.domain.model.CategoryPeriod.Days30,
@@ -107,7 +107,7 @@ class HomeScreenScreenshotTest {
                 ),
                 income = com.maymoney.app.domain.model.DonutSide(0, emptyList()),
             ),
-            expense = true, selected = null, HomeSettings(), hidden = false,
+            expense = true, selected = null, HomeSettings(numberFormatRaw = "standard"), hidden = false,
         ),
     )
 
@@ -140,15 +140,15 @@ class HomeScreenScreenshotTest {
             )
         }
         compose.onNodeWithText("درآمد این ماه").assertExists()
-        compose.onNodeWithText("۲۵،۰۰۰،۰۰۰").assertExists()
+        compose.onNodeWithText("۲۵,۰۰۰,۰۰۰").assertExists()
         compose.onNodeWithText("یکشنبه ۱۵ آذر ۱۴۰۵").assertExists()
         compose.onNodeWithText("چک سررسید نزدیک").assertExists()
         compose.onNodeWithText("نیازمند ثبت").assertExists()
         compose.onNodeWithText("طلب و بدهی اشخاص").assertExists()
-        compose.onNodeWithText("۱۲،۰۰۰،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("۱۲,۰۰۰,۰۰۰ ریال").assertExists()
         compose.onNodeWithText("هزینه‌های امروز").assertExists()
         compose.onNodeWithText("۳ سند").assertExists()
-        compose.onNodeWithText("+ ۵،۰۰۰ ریال کارمزد").assertExists()
+        compose.onNodeWithText("+ ۵,۰۰۰ ریال کارمزد").assertExists()
         compose.onNodeWithText("اصلاح‌شده").assertExists()
         compose.onNodeWithText("چک برگشتی").assertDoesNotExist()
         compose.onNodeWithText("نمودار افقی سرفصل‌ها").assertExists()
@@ -193,8 +193,8 @@ class HomeScreenScreenshotTest {
         assertTrue(opened == HomeAction.Loans)
         compose.onNodeWithText("بانک ملی").performSemanticsAction(SemanticsActions.OnClick)
         assertTrue(opened == HomeAction.BankStatement)
-        compose.onNodeWithText("-۲،۵۰۰،۰۰۰ ریال").assertExists()
-        compose.onNodeWithText("↺ ۱۲۰،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("-۲,۵۰۰,۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("↺ ۱۲۰,۰۰۰ ریال").assertExists()
         compose.onNodeWithText("مشاهده همه").performSemanticsAction(SemanticsActions.OnClick)
         assertTrue(opened == HomeAction.AllTransactions)
         compose.onNodeWithText("برگشت تاکسی").performSemanticsAction(SemanticsActions.OnClick)

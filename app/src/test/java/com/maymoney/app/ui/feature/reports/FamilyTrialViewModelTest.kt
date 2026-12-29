@@ -46,7 +46,7 @@ class FamilyTrialViewModelTest {
         assertEquals("۲", st.listCount)
         assertEquals("۱", st.badgeCount)
         // تصمیم ۴ (B4/B9): هزینهٔ «بازسازی» ۴٬۰۰۱٬۰۰۰ (WebView ۵٬۵۰۱٬۰۰۰، چک لغوشده کامل).
-        assertEquals(listOf("۶٬۰۰۰٬۰۰۰", "۴٬۰۰۱٬۰۰۰", "۱٬۹۹۹٬۰۰۰", "۳"), st.kpis.map { it.digits })
+        assertEquals(listOf("۶,۰۰۰,۰۰۰", "۴,۰۰۱,۰۰۰", "۱,۹۹۹,۰۰۰", "۳"), st.kpis.map { it.digits })
         assertNull(st.detail)
         vm.select("بازسازی")
         st = vm.state.value
@@ -55,7 +55,7 @@ class FamilyTrialViewModelTest {
         assertEquals("۳", detail.count)
         assertEquals(listOf("چهارشنبه، ۴ آذر ۱۴۰۵", "پنجشنبه، ۵ آذر ۱۴۰۵", "یکشنبه، ۸ آذر ۱۴۰۵"), detail.rows.map { it.date })
         assertEquals(listOf("مصالح", "پیش‌پرداخت", "چک لغوشده"), detail.rows.map { it.title })
-        assertEquals(listOf("−" to "۴٬۰۰۰٬۰۰۰", "+" to "۶٬۰۰۰٬۰۰۰", "−" to "۱٬۰۰۰"), detail.rows.map { it.sign to it.digits })
+        assertEquals(listOf("−" to "۴,۰۰۰,۰۰۰", "+" to "۶,۰۰۰,۰۰۰", "−" to "۱,۰۰۰"), detail.rows.map { it.sign to it.digits })
         // زبانه پاک می‌کند (`state.selected = ""`).
         vm.selectTab("family")
         st = vm.state.value
@@ -64,12 +64,12 @@ class FamilyTrialViewModelTest {
         assertEquals("گزارش اعضای خانواده", st.title)
         assertEquals(listOf("مشترک / کل خانواده", "سارا", "پدر"), st.items.map { it.name })
         // B4/B9: جمع هزینهٔ خانواده ۴٬۳۰۱٬۰۰۰ (WebView ۶٬۶۰۱٬۰۰۰) و خالص منفی با «‎−».
-        assertEquals(listOf("۰", "۴٬۳۰۱٬۰۰۰", "\u200e−۴٬۳۰۱٬۰۰۰", "۴"), st.kpis.map { it.digits })
+        assertEquals(listOf("۰", "۴,۳۰۱,۰۰۰", "\u200e−۴,۳۰۱,۰۰۰", "۴"), st.kpis.map { it.digits })
         assertTrue(st.kpis[2].negative)
         assertEquals(listOf("سارا", "پدر"), st.chart.map { it.name })
         assertEquals(7.5f, st.chart[1].totalShare, 0f)
         vm.select("سارا")
-        assertEquals(listOf("−" to "۴٬۰۰۰٬۰۰۰", "−" to "۱٬۰۰۰"), vm.state.value.detail!!.rows.map { it.sign to it.digits })
+        assertEquals(listOf("−" to "۴,۰۰۰,۰۰۰", "−" to "۱,۰۰۰"), vm.state.value.detail!!.rows.map { it.sign to it.digits })
         vm.select("مشترک / کل خانواده")
         assertEquals("برای این مورد سندی ثبت نشده است.", vm.state.value.detail!!.emptyText)
         // فقط خواندن: نام‌ها خوانده و هیچ چیز نوشته نمی‌شود (WebView `familyMembers` را می‌نویسد، B1).
@@ -99,8 +99,8 @@ class FamilyTrialViewModelTest {
         assertEquals(two["rows"]!!.jsonArray.map { r -> r.jsonArray.map { it.jsonPrimitive.content } }, st.rows.map { listOf(it.name) + it.cells.map { c -> c.text } })
         assertEquals(two["foot"]!!.jsonArray.drop(1).map { it.jsonPrimitive.content }, st.footer.map { it.text })
         assertFalse(st.balanced)
-        assertEquals("۱۳۷،۰۱۴،۰۰۰ ریال", st.differenceText)
-        assertEquals("۲۷۵،۱۳۶،۰۰۰ ریال", st.totalText)
+        assertEquals("۱۳۷,۰۱۴,۰۰۰ ریال", st.differenceText)
+        assertEquals("۲۷۵,۱۳۶,۰۰۰ ریال", st.totalText)
         vm.setFourColumns(true)
         st = vm.state.value
         val four = web["periods"]!!.jsonObject["all|4"]!!.jsonObject
@@ -114,7 +114,7 @@ class FamilyTrialViewModelTest {
         st = vm.state.value
         assertFalse(st.periodSheet)
         assertEquals("امروز (۱۴۰۵/۰۹/۱۹)", st.periodLabel)
-        assertEquals(listOf("۰", "۰", "۰", "۱۳۸٬۰۰۰٬۰۰۰"), st.rows.first { it.name == "بدهی‌ها" }.cells.map { it.text })
+        assertEquals(listOf("۰", "۰", "۰", "۱۳۸,۰۰۰,۰۰۰"), st.rows.first { it.name == "بدهی‌ها" }.cells.map { it.text })
         vm.selectPeriod("custom")
         assertEquals("today", vm.state.value.periodKind)
         assertEquals(listOf(ReportsUnwiredAction.ADVANCED_REPORT), vm.unwired)
@@ -151,7 +151,7 @@ class FamilyTrialViewModelTest {
         assertEquals("تمام اسناد مالی • ۷ سرفصل", group.subText)
         val modal = FamilyTrialTestData.trial["modals"]!!.jsonObject["هزینه‌ها"]!!.jsonObject
         assertEquals(modal["rows"]!!.jsonArray.map { r -> r.jsonArray.map { it.jsonPrimitive.content }.drop(1) }, group.lines.map { it.cells.map { c -> c.text } })
-        assertEquals(listOf("مجموع هزینه‌ها:", "بدهکار: ۵۸٬۸۶۸٬۰۰۰", "بستانکار: ۰"), listOf(group.footTitle) + group.footParts)
+        assertEquals(listOf("مجموع هزینه‌ها:", "بدهکار: ۵۸,۸۶۸,۰۰۰", "بستانکار: ۰"), listOf(group.footTitle) + group.footParts)
         val food = group.lines.first { it.name == "خوراک" }
         assertEquals("۱", food.count)
         assertNull(food.code)

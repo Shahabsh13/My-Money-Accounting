@@ -51,11 +51,11 @@ class BalancesViewModelTest {
         assertEquals(period("month")["period"]!!.jsonArray[1].jsonPrimitive.content, st.periodLabel)
         assertEquals(period("month")["cards"]!!.jsonArray.take(2).map { s(it.jsonObject, "amount") }, st.cards.take(2).map { it.amountText })
         // B33: «بانک‌ها» ماندهٔ پایان بازه (WebView ۸۸،۳۲۵،۰۰۰).
-        assertEquals("۸۸،۳۲۵،۰۰۰ ریال", s(period("month")["cards"]!!.jsonArray[2].jsonObject, "amount"))
-        assertEquals("۱۷۰،۷۶۸،۰۰۰ ریال", st.cards[2].amountText)
+        assertEquals("۸۸,۳۲۵,۰۰۰ ریال", s(period("month")["cards"]!!.jsonArray[2].jsonObject, "amount"))
+        assertEquals("۱۷۰,۷۶۸,۰۰۰ ریال", st.cards[2].amountText)
         vm.selectPeriod("today")
         assertEquals("امروز (۱۴۰۵/۰۹/۱۹)", vm.state.value.periodLabel)
-        assertEquals(listOf("۰", "۰", "۱۷۰،۷۶۸،۰۰۰ ریال"), vm.state.value.cards.take(3).map { it.amountText })
+        assertEquals(listOf("۰", "۰", "۱۷۰,۷۶۸,۰۰۰ ریال"), vm.state.value.cards.take(3).map { it.amountText })
         vm.selectPeriod("custom")
         assertEquals(listOf(ReportsUnwiredAction.ADVANCED_REPORT), vm.unwired)
         vm.export()
@@ -78,7 +78,7 @@ class BalancesViewModelTest {
         vm.tapRow(d.rows[0].id)
         d = vm.state.value.drill!!
         assertTrue(d.rows[0].expanded)
-        assertEquals(listOf("نان و لبنیات" to "۱،۳۲۰،۰۰۰ ریال"), d.rows[0].children.map { it.name to it.amountText })
+        assertEquals(listOf("نان و لبنیات" to "۱,۳۲۰,۰۰۰ ریال"), d.rows[0].children.map { it.name to it.amountText })
         vm.setSearch("اجاره")
         assertEquals(listOf("اجاره خانه"), vm.state.value.drill!!.rows.map { it.name })
         vm.setSearch("")

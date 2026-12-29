@@ -29,14 +29,14 @@ class RecurringViewModelTest {
         val s = f.vm.state.value
         assertTrue(s.loaded)
         assertEquals(RecurringTab.RECURRING, s.tab)
-        assertEquals("۲۷،۱۰۰،۰۰۰ ریال", s.expenseText)
-        assertEquals("۴۸،۱۶۶،۶۶۹ ریال", s.incomeText)
+        assertEquals("۲۷,۱۰۰,۰۰۰ ریال", s.expenseText)
+        assertEquals("۴۸,۱۶۶,۶۶۹ ریال", s.incomeText)
         assertEquals("۳", s.dueText)
         // اصلاح ۴: «هزینه‌ها» ۶ (WebView ۷).
         assertEquals(listOf("۱۲", "۶", "۳", "۲", "۱"), s.filterCounts)
         assertEquals(12, s.cards.size)
-        assertEquals("− ۱۵،۰۰۰،۰۰۰ ریال", s.cards[0].amountText)
-        assertEquals("⇄ ۵،۰۰۰،۰۰۰ ریال", s.cards[3].amountText)
+        assertEquals("− ۱۵,۰۰۰,۰۰۰ ریال", s.cards[0].amountText)
+        assertEquals("⇄ ۵,۰۰۰,۰۰۰ ریال", s.cards[3].amountText)
         assertNotNull(s.cards[0].bankLogo) // «بانک ملت» با لوگوی رسمی 069
         assertNull(s.cards[4].bankLogo) // «صندوق»
         f.vm.selectFilter(RecurringFilter.PAUSED)
@@ -47,7 +47,7 @@ class RecurringViewModelTest {
         assertEquals(RecurringFilter.ALL, sc.filter)
         val rows = sc.shortcuts!!.rows
         assertEquals(6, rows.size)
-        assertEquals("۱۵۰،۰۰۰ ریال · سرفصل: نان و لبنیات · حساب: بانک ملت", rows[0].subtitle)
+        assertEquals("۱۵۰,۰۰۰ ریال · سرفصل: نان و لبنیات · حساب: بانک ملت", rows[0].subtitle)
         assertEquals(ShortcutRowKind.TRANSFER, rows[3].kind) // اصلاح ۸
         assertEquals(ShortcutRowKind.OTHER, rows[4].kind) // میانبر بی‌نوع: «میانبر» کهربایی مثل خانه (تصمیم صاحب پروژه)
         assertEquals("میانبر", rows[4].badge)

@@ -52,7 +52,7 @@ class StatementViewModelTest {
         // B35: فقط انتقال میان دو بانک («+ ۱۰،۰۰۰،۰۰۰» ⇒ «۰ ریال») متفاوت است.
         val diff = cards.indices.filter { s(cards[it], "amount") != st.rows[it].amountText || s(cards[it], "running") != st.rows[it].runningText }
         assertEquals(listOf("۰ ریال"), diff.map { st.rows[it].amountText })
-        assertEquals("+ ۱۳۷،۴۴۳،۰۰۰ ریال", st.opening!!.amountText)
+        assertEquals("+ ۱۳۷,۴۴۳,۰۰۰ ریال", st.opening!!.amountText)
         assertEquals(false, st.opening!!.onTop)
         assertEquals(listOf("پروژه: بازسازی", "عضو خانواده: سارا", "چک ۱۱۳"), st.rows.first { it.key == "105-fee" }.chips.map { it.text })
         vm.toggleSort()
@@ -70,12 +70,12 @@ class StatementViewModelTest {
         vm.selectGroup("group:expense")
         var st = vm.state.value
         // B34: «مانده کل فعلی» ۵۸،۸۶۸،۰۰۰ (WebView ۶۰،۱۸۸،۰۰۰).
-        assertEquals("۶۰،۱۸۸،۰۰۰ ریال", group("کل هزینه‌ها|month")["head"]!!.jsonArray[4].jsonPrimitive.content)
-        assertEquals("۵۸،۸۶۸،۰۰۰ ریال", st.head!!.balanceText)
+        assertEquals("۶۰,۱۸۸,۰۰۰ ریال", group("کل هزینه‌ها|month")["head"]!!.jsonArray[4].jsonPrimitive.content)
+        assertEquals("۵۸,۸۶۸,۰۰۰ ریال", st.head!!.balanceText)
         assertEquals("بد", st.head!!.natureText)
         assertEquals(15, st.rows.size)
-        assertEquals("+ ۳۳،۴۵۷،۰۰۰ ریال", st.opening!!.amountText)
-        assertEquals("۵۸،۲۷۸،۰۰۰ ریال", st.rows.first().runningText)
+        assertEquals("+ ۳۳,۴۵۷,۰۰۰ ریال", st.opening!!.amountText)
+        assertEquals("۵۸,۲۷۸,۰۰۰ ریال", st.rows.first().runningText)
         assertEquals("برای سارا", group("کل هزینه‌ها|month")["cards"]!!.jsonArray.map { it.jsonObject }.first { s(it, "doc") == "103" }["notes"]!!.jsonPrimitive.content)
         vm.selectPeriod("today")
         assertEquals("تراکنشی برای این حساب در بازه انتخابی یافت نشد.", vm.state.value.emptyText)

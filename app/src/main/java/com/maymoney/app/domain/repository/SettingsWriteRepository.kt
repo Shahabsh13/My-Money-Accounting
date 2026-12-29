@@ -25,6 +25,5 @@ interface SettingsWriteRepository {
     /** `hesabno:checkAlertDays`. */
     suspend fun saveCheckAlertDays(days: String)
 
-    /** `hesabno:numFormat` (comma/standard/space/slash). */
-    suspend fun saveNumberFormat(id: String)
+    // B154: `hesabno:numFormat` دیگر نوشته نمی‌شود (ردیف «جداسازی ارقام» حذف شد).
 }

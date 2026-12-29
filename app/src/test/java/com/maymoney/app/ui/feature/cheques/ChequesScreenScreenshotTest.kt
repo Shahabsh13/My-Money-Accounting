@@ -94,7 +94,7 @@ class ChequesScreenScreenshotTest {
         compose.onNodeWithText("در جریان وصول (۴)").assertExists()
         compose.onNodeWithText("چک فروش به علی").assertExists()
         compose.onNodeWithText("شناسه صیاد: ۱۲۳۴۵۶۷۸۹۰۱۲۳۴۵۶").assertExists()
-        compose.onNodeWithText("+ ۲۵،۰۰۰،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("+ ۲۵,۰۰۰,۰۰۰ ریال").assertExists()
         compose.onAllNodesWithText("اسناد دریافتنی", useUnmergedTree = true)[0].assertExists()
         val bitmap = capture("cheques-dark.png")
         // زمینهٔ `main` (#0B111A) و زمینهٔ کارت «در جریان» (#342F22) در padding کارت اول.

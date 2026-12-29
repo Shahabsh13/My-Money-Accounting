@@ -160,7 +160,7 @@ class FiscalYearsWriteRulesTest {
         assertEquals("سال مالی 1405", ui.yearTitle)
         // C-9 بخش ۲ (B131/B133/B134): پیش‌نمایش Native همان ارقامی است که بسته می‌شود؛ WebView «+۱۵۵،۰۲۳،۰۰۰ ریال» و «۱۲ حساب»
         // (`FiscalYearPageRulesTest.c9NativeClosingPreviewUsesOwnSignedBalancesOfEveryTemporaryAccount`، `FiscalCloseRulesTest`).
-        assertEquals("+۱۵۵،۶۴۳،۰۰۰ ریال", ui.netText)
+        assertEquals("+۱۵۵,۶۴۳,۰۰۰ ریال", ui.netText)
         assertEquals("۱۳ حساب", ui.temporaryText)
         assertEquals("۸ حساب", ui.permanentText)
         assertEquals("سال مالی 1406", ui.newYearTitle)

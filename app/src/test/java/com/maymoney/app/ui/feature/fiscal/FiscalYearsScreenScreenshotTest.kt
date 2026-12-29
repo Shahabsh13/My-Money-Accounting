@@ -141,7 +141,7 @@ class FiscalYearsScreenScreenshotTest {
         val f = FiscalYearsTestData.viewModel(theme(dark))
         show(f, events = events)
         compose.onAllNodesWithText("انتخاب و عملیات")[1].performSemanticsAction(SemanticsActions.OnClick)
-        compose.onNodeWithText("+۱۵۵،۶۴۳،۰۰۰ ریال").assertExists() // C-9 بخش ۲، B131/B133/B134 (WebView «+۱۵۵،۰۲۳،۰۰۰»)
+        compose.onNodeWithText("+۱۵۵,۶۴۳,۰۰۰ ریال").assertExists() // C-9 بخش ۲، B131/B133/B134 (WebView «+۱۵۵،۰۲۳،۰۰۰»)
         compose.onNodeWithText("۳۹ سند مالی").assertExists()
         capture("fiscal-detail-open-${suffix(dark)}")
         compose.onNodeWithText("بستن اتوماتیک سال مالی").performSemanticsAction(SemanticsActions.OnClick)
@@ -203,7 +203,7 @@ class FiscalYearsScreenScreenshotTest {
         f.vm.openClosing()
         show(f)
         compose.onNodeWithText("شماره ۳۴").assertExists()
-        compose.onNodeWithText("-۵۰،۰۰۰،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("-۵۰,۰۰۰,۰۰۰ ریال").assertExists()
         capture("fiscal-closing-${suffix(dark)}")
     }
 

@@ -115,7 +115,7 @@ class ReportsAdvancedScreenshotTest {
         show(vm.state.value, events)
         compose.onNodeWithText("تراکنش‌های «خوراک»").assertExists()
         compose.onNodeWithText("هزینه آذر ۱۴۰۵").assertExists()
-        assertEquals(2, compose.onAllNodesWithText("۱،۳۷۰،۰۰۰ ریال").fetchSemanticsNodes().size)
+        assertEquals(2, compose.onAllNodesWithText("۱,۳۷۰,۰۰۰ ریال").fetchSemanticsNodes().size)
         // سرگروه تاریخ واژه به واژه (فاصلهٔ flex ۶px مثل 235).
         compose.onNodeWithText("دوشنبه،").assertExists()
         compose.onNodeWithText("سند 29").assertExists()
@@ -154,7 +154,7 @@ class ReportsAdvancedScreenshotTest {
         vm.drillChartMode(ReportChartMode.DAILY)
         show(vm.state.value)
         compose.onNodeWithText("میانگین روزانه ", substring = true).assertExists()
-        compose.onNodeWithText("۴۵۶،۶۶۷ ریال").assertExists()
+        compose.onNodeWithText("۴۵۶,۶۶۷ ریال").assertExists()
         capture("reports-drill-daily-${if (dark) "dark" else "light"}")
     }
 
@@ -167,7 +167,7 @@ class ReportsAdvancedScreenshotTest {
         vm.openDrill("حقوق")
         show(vm.state.value)
         compose.onNodeWithText("تراکنش‌های «حقوق»").assertExists()
-        compose.onNodeWithText("-۱۳۰،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("-۱۳۰,۰۰۰ ریال").assertExists()
         compose.onNodeWithText("اصلاح حقوق").assertExists()
         capture("reports-drill-income-${if (dark) "dark" else "light"}")
     }
@@ -216,7 +216,7 @@ class ReportsAdvancedScreenshotTest {
         show(vm.state.value)
         assertEquals("۰۹/۰۵ تا ۰۹/۱۵", vm.state.value.periodLabel)
         // جمع و اختلاف با دورهٔ قبل (صفر) یک متن‌اند.
-        assertEquals(2, compose.onAllNodesWithText("۵،۴۷۲،۰۰۰ ریال").fetchSemanticsNodes().size)
+        assertEquals(2, compose.onAllNodesWithText("۵,۴۷۲,۰۰۰ ریال").fetchSemanticsNodes().size)
         capture("reports-custom-${if (dark) "dark" else "light"}")
     }
 
@@ -234,7 +234,7 @@ class ReportsAdvancedScreenshotTest {
         return capture("$name-${if (dark) "dark" else "light"}")
     }
 
-    @Test fun tooltipDark() { tooltip("reports-tooltip", emptyMap(), "1405/09/03", "۳ آذر", "۱،۲۰۰،۰۰۰ ریال", true) }
+    @Test fun tooltipDark() { tooltip("reports-tooltip", emptyMap(), "1405/09/03", "۳ آذر", "۱,۲۰۰,۰۰۰ ریال", true) }
 
     /** لمس ستون سوم نمودار (dir=ltr: روز اول در چپ) همان روز را می‌دهد. */
     @Test
@@ -245,7 +245,7 @@ class ReportsAdvancedScreenshotTest {
         assertEquals(listOf("day:1405/09/03"), events)
     }
 
-    @Test fun tooltipLight() { tooltip("reports-tooltip", emptyMap(), "1405/09/03", "۳ آذر", "۱،۲۰۰،۰۰۰ ریال", false) }
+    @Test fun tooltipLight() { tooltip("reports-tooltip", emptyMap(), "1405/09/03", "۳ آذر", "۱,۲۰۰,۰۰۰ ریال", false) }
 
     @Test fun tooltipFirstDark() { tooltip("reports-tooltip-first", emptyMap(), "1405/09/01", "۱ آذر", "۰", true) }
 
@@ -294,7 +294,7 @@ class ReportsAdvancedScreenshotTest {
         show(vm.state.value)
         compose.onNodeWithContentDescription(INVALID_AMOUNT_LABEL).assertExists()
         compose.onNodeWithText("مبلغ خراب").assertExists()
-        assertTrue(compose.onAllNodesWithText("۱،۳۷۰،۰۰۰ ریال").fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodesWithText("۱,۳۷۰,۰۰۰ ریال").fetchSemanticsNodes().isNotEmpty())
         capture("reports-drill-invalid-dark")
     }
 }

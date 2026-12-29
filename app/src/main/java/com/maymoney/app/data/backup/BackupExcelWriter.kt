@@ -103,7 +103,8 @@ object BackupExcelWriter {
 
     /** فایل و رکورد `Z$` از نگاشت localStorage. */
     fun excel(storage: Map<String, String>, stamp: BackupStamp, rtl: Boolean = true): ExportFile {
-        val format = storage["hesabno:numFormat"]?.takeIf { it.isNotEmpty() } ?: storage["hesabno:number_format"]
+        // B154: اکسل پشتیبان همیشه با «,» (WebView: `numFormat || number_format`، بی تنظیم «،»).
+        val format = com.maymoney.app.core.format.NumberFormatPreference.STANDARD
         val accounts = objects(storage, "hesabno:accounts_v5")
         val transactions = objects(storage, "hesabno:transactions")
         val sheets = rows(accounts, transactions, objects(storage, "hesabno:checks"), objects(storage, "hesabno:loans"), format)

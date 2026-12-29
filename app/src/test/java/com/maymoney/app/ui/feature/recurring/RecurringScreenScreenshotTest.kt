@@ -83,9 +83,9 @@ class RecurringScreenScreenshotTest {
         val events = mutableListOf<String>()
         show(state(null, RecurringTab.RECURRING), events)
         compose.onNodeWithText("تراکنش‌های دوره‌ای").assertExists()
-        compose.onNodeWithText("۲۷،۱۰۰،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("۲۷,۱۰۰,۰۰۰ ریال").assertExists()
         compose.onNodeWithText("همه (۱۲)").assertExists()
-        compose.onNodeWithText("− ۱۵،۰۰۰،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("− ۱۵,۰۰۰,۰۰۰ ریال").assertExists()
         compose.onNodeWithText("اجرا شده: ۳ از ۱۲").assertExists()
         val bitmap = capture("recurring-dark.png")
         assertPixel(bitmap, 5, 5, 0xFF0B111A)
@@ -103,7 +103,7 @@ class RecurringScreenScreenshotTest {
     fun recurringLightRenders() {
         val events = mutableListOf<String>()
         show(state("light", RecurringTab.RECURRING), events)
-        compose.onNodeWithText("۴۸،۱۶۶،۶۶۹ ریال").assertExists()
+        compose.onNodeWithText("۴۸,۱۶۶,۶۶۹ ریال").assertExists()
         val bitmap = capture("recurring-light.png")
         assertPixel(bitmap, 5, 5, 0xFFDFE8EE)
     }
@@ -113,7 +113,7 @@ class RecurringScreenScreenshotTest {
         val events = mutableListOf<String>()
         show(state(null, RecurringTab.SHORTCUTS), events)
         compose.onNodeWithText("مدیریت میانبرها").assertExists()
-        compose.onNodeWithText("۱۵۰،۰۰۰ ریال · سرفصل: نان و لبنیات · حساب: بانک ملت").assertExists()
+        compose.onNodeWithText("۱۵۰,۰۰۰ ریال · سرفصل: نان و لبنیات · حساب: بانک ملت").assertExists()
         compose.onNodeWithText("انتقال").assertExists()
         // میانبر بی‌نوع: نشان «میانبر» کهربایی مثل ویجت خانه (تصمیم صاحب پروژه)، نه «هزینه».
         compose.onNodeWithText("میانبر").assertExists()

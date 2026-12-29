@@ -45,7 +45,7 @@ class TransactionEditScreenshotTest {
             documentBadge = "سند #۱۴",
             dateRaw = "1405/09/17",
             dateLabel = "(امروز) سه\u200cشنبه ۱۷ آذر ۱۴۰۵",
-            amountText = "۲۵۰،۰۰۰",
+            amountText = "۲۵۰,۰۰۰",
             partyName = "خوراک",
             walletName = "ملت",
             submitLabel = "ذخیره تغییرات سند #۱۴ ✓",

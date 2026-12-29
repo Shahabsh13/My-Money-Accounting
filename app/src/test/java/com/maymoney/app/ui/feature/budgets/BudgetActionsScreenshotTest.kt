@@ -140,7 +140,7 @@ class BudgetActionsScreenshotTest {
             f.vm.openEdit(1)
             show(f.vm.state.value)
             compose.onNodeWithText("🍔").assertExists()
-            compose.onNodeWithText("۱،۵۰۰،۰۰۰").assertExists()
+            compose.onNodeWithText("۱,۵۰۰,۰۰۰").assertExists()
             capture("budget-form-edit-account-$suffix.png")
             f.vm.openEdit(4)
             show(f.vm.state.value)

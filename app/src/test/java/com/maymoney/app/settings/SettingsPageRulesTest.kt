@@ -39,7 +39,9 @@ class SettingsPageRulesTest {
         val v = nativeView(name)
         assertEquals(SettingsTestData.settings(name).s("title"), v.title)
         assertEquals(SettingsRowKind.values().map { it.webId }, ref.map { it.s("id") })
-        assertEquals(SettingsRowKind.values().toList(), v.rows.map { it.kind })
+        // B154 (تفاوت عمدی): Native سه ردیف دارد؛ ردیف چهارم WebView («واحد پول و جداسازی ارقام») حذف شد.
+        assertEquals(listOf(SettingsRowKind.HOME_WIDGETS, SettingsRowKind.SECURITY, SettingsRowKind.NOTIFICATIONS), v.rows.map { it.kind })
+        assertEquals(4, ref.size)
         for (i in 0..2) {
             assertEquals("$name ${ref[i].s("id")}", ref[i].s("title"), v.rows[i].title)
             assertEquals(ref[i].s("subtitle"), v.rows[i].subtitle)
@@ -58,8 +60,10 @@ class SettingsPageRulesTest {
         assertEquals(ref[3].s("title"), webView.title)
         assertEquals(ref[3].s("subtitle"), webView.subtitle)
         assertEquals(ref[3].s("badge"), webView.badge)
-        // …و Native فقط قالب ارقام را نشان می‌دهد (بی‌هیچ ریال/تومان یا «واحد پول»).
-        val row = v.rows[3]
+        // …ردیف C-8 Native (تصمیم ۳) فقط قالب ارقام را نشان می‌داد (بی‌هیچ ریال/تومان یا «واحد پول»)؛ از B154 دیگر در صفحه ساخته
+        // نمی‌شود و [SettingsPageRules.numberFormatRow] فقط سند است.
+        val row = SettingsPageRules.numberFormatRow(format)
+        assertFalse(v.rows.any { it.kind == SettingsRowKind.NUMBER_FORMAT })
         assertEquals(SettingsPageRules.NUMBER_FORMAT_TITLE, row.title)
         assertEquals(SettingsPageRules.NUMBER_FORMAT_SUBTITLE, row.subtitle)
         assertEquals(ref[3].s("badge").substringAfter(" · "), row.badge)
@@ -78,7 +82,8 @@ class SettingsPageRulesTest {
         check("standardToman")
         // WebView با `hesabno:currency = toman` «تومان · …» نشان می‌دهد؛ Native همان نشان قالب ارقام را بی‌واحد پول.
         assertEquals("تومان · کاما انگلیسی", rows("standardToman")[3].s("badge"))
-        assertEquals("کاما انگلیسی", nativeView("standardToman").rows[3].badge)
+        assertEquals("کاما انگلیسی", SettingsPageRules.numberFormatRow(SettingsPageRules.numberFormat("standard", null)).badge)
+        assertEquals(3, nativeView("standardToman").rows.size) // B154
     }
 
     @Test fun invalidFormatFallsBackToPersianComma() = check("invalidFormat")

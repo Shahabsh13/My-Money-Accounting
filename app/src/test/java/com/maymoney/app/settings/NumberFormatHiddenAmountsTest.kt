@@ -113,13 +113,16 @@ class NumberFormatHiddenAmountsTest {
     fun everyKeyCombinationReadsAndFormatsLikeUkAndF0() {
         assertEquals(49, rows.size)
         for (r in rows) {
-            val raw = runBlocking { HomeSettings.numberFormat(stored(r.numFormat, r.numberFormat)) }
-            assertEquals("resolve ${r.numFormat}/${r.numberFormat}", raw, NumberFormatPreference.resolve(r.numFormat, r.numberFormat))
+            // سند WebView (`uk`): `numFormat || number_format`. B154: Native دیگر قالب ذخیره‌شده را نمی‌خواند و همیشه «standard» است.
+            val raw = NumberFormatPreference.resolve(r.numFormat, r.numberFormat)
+            assertEquals("B154 ${r.numFormat}/${r.numberFormat}", NumberFormatPreference.STANDARD, runBlocking { HomeSettings.numberFormat(stored(r.numFormat, r.numberFormat)) })
             assertEquals("uk ${r.numFormat}/${r.numberFormat}", r.separator, NumberFormatPreference.separator(raw))
             values.forEachIndexed { i, v -> assertEquals("F0($v) ${r.numFormat}/${r.numberFormat}", r.amounts[i], Numbers.formatAmount(v, raw)) }
         }
-        // `uk` با `||`: رشتهٔ خالی numFormat به کلید قدیمی می‌رسد (پیش از C-8b2 فقط null می‌رسید).
-        assertEquals("slash", runBlocking { HomeSettings.numberFormat(stored("", "slash")) })
+        // `uk` با `||`: رشتهٔ خالی numFormat به کلید قدیمی می‌رسد (پیش از C-8b2 فقط null می‌رسید) — سند WebView؛ Native B154 «standard».
+        assertEquals("slash", NumberFormatPreference.resolve("", "slash"))
+        assertEquals(NumberFormatPreference.STANDARD, runBlocking { HomeSettings.numberFormat(stored("", "slash")) })
+        assertEquals(",", NumberFormatPreference.separator(runBlocking { HomeSettings.numberFormat(stored(null, null)) }))
     }
 
     private val faLocale: List<Pair<Long, String>> by lazy {
@@ -250,8 +253,8 @@ class NumberFormatHiddenAmountsTest {
             GetTransactionListUseCase(FakeList(docs), FakeTransactions(docs), LedgerAccountsSource(NoAccounts()), noLogos),
             store, { JalaliDate(1405, 9, 16) }, visibility = visibility,
         )
-        // کلید خالی numFormat ⇒ number_format «space» (`uk`)؛ گردش روز 101 بی «+».
-        assertEquals(listOf("−۱ ۲۵۰ ۰۰۰ ریال", "− ۱ ۲۵۰ ۰۰۰ ریال", "۵۰ ۰۰۰ ۰۰۰ ریال", "+ ۵۰ ۰۰۰ ۰۰۰ ریال"), amounts(vm.rows.asSnapshot()))
+        // WebView: کلید خالی numFormat ⇒ number_format «space» (`uk`). B154 (تفاوت عمدی): Native همیشه «,»؛ گردش روز 101 بی «+».
+        assertEquals(listOf("−۱,۲۵۰,۰۰۰ ریال", "− ۱,۲۵۰,۰۰۰ ریال", "۵۰,۰۰۰,۰۰۰ ریال", "+ ۵۰,۰۰۰,۰۰۰ ریال"), amounts(vm.rows.asSnapshot()))
         visibility.toggle() // دکمهٔ چشم خانه
         assertEquals(listOf("−•••", "− ••••", "+•••", "+ ••••"), amounts(vm.rows.asSnapshot()))
         visibility.toggle()

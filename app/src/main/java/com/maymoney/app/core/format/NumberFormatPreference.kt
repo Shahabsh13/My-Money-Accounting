@@ -11,6 +11,12 @@ package com.maymoney.app.core.format
  *   و فقط وقتی هیچ قالبی ذخیره نشده «٬» همان WebView می‌ماند (کاربر بی تنظیم همان صفحهٔ WebView را می‌بیند).
  */
 object NumberFormatPreference {
+    /**
+     * B154 (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۷:۱۴): ردیف «جداسازی ارقام» از تنظیمات حذف شد و برنامه همه‌جا جداکنندهٔ استاندارد «,» را
+     * می‌کشد؛ قالب ذخیره‌شده دیگر خوانده یا نوشته نمی‌شود. [resolve]/[localeSeparator] فقط سند رفتار WebView (`uk`، B122) می‌مانند.
+     */
+    const val STANDARD = "standard"
+
     const val KEY_NUM_FORMAT = "hesabno:numFormat"
     const val KEY_NUMBER_FORMAT = "hesabno:number_format"
 

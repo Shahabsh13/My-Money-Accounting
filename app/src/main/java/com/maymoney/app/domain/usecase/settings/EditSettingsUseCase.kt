@@ -35,13 +35,6 @@ class EditSettingsUseCase(
         write.saveCheckAlertDays(days)
     }
 
-    suspend fun openNumberFormat(): String {
-        val s = page.getSettingsSource()
-        return SettingsPageRules.numberFormat(s.numFormatRaw, s.numberFormatRaw)
-    }
-
-    suspend fun saveNumberFormat(id: String) {
-        require(NumberFormatRules.OPTIONS.any { it.id == id }) { "unknown format $id" }
-        write.saveNumberFormat(id)
-    }
+    // B154 (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۷:۱۴): پنجرهٔ «جداسازی ارقام» حذف شد و قالب ارقام دیگر ذخیره نمی‌شود
+    // (`openNumberFormat`/`saveNumberFormat` C-8 برداشته شدند؛ برنامه همیشه «,»).
 }

@@ -36,7 +36,7 @@ class FiscalYearsViewModelTest {
         assertEquals(listOf(false, true, false, false, false), s.cards.map { it.card.open })
         assertEquals(
             // C-9 بخش ۲ (B131/B133/B134): سود جاری Native ۱۵۵،۶۴۳،۰۰۰ (WebView ۱۵۵،۰۲۳،۰۰۰؛ `FiscalYearPageRulesTest` با `webViewClosing`).
-            listOf("سود قطعی: ۰ ریال", "سود جاری: ۱۵۵،۶۴۳،۰۰۰ ریال", "سود قطعی: ۲۹،۴۳۰،۰۰۰ ریال", "سود قطعی: -۲،۵۰۰،۰۰۰ ریال", "سود قطعی: ۰ ریال"),
+            listOf("سود قطعی: ۰ ریال", "سود جاری: ۱۵۵,۶۴۳,۰۰۰ ریال", "سود قطعی: ۲۹,۴۳۰,۰۰۰ ریال", "سود قطعی: -۲,۵۰۰,۰۰۰ ریال", "سود قطعی: ۰ ریال"),
             s.cards.map { it.card.footerLabel + " " + it.footerAmountText },
         )
         assertEquals("—", s.cards[4].card.startText)
@@ -53,10 +53,10 @@ class FiscalYearsViewModelTest {
         assertTrue(d.detail.open)
         assertEquals("سال مالی 1405", d.detail.title)
         assertEquals("۱۴۰۵/۰۱/۰۱ تا ۱۴۰۵/۱۲/۲۹", d.detail.rangeText)
-        assertEquals("+۲۱۱،۴۷۰،۰۰۰ ریال", d.incomeText)
+        assertEquals("+۲۱۱,۴۷۰,۰۰۰ ریال", d.incomeText)
         // C-9 بخش ۲ (B133/B134): هزینه از ماندهٔ خودِ هر سرفصل و با سرفصل غیرفعال (WebView «-۵۶،۴۴۷،۰۰۰» و «+۱۵۵،۰۲۳،۰۰۰»).
-        assertEquals("-۵۵،۸۲۷،۰۰۰ ریال", d.expenseText)
-        assertEquals("+۱۵۵،۶۴۳،۰۰۰ ریال", d.netText)
+        assertEquals("-۵۵,۸۲۷,۰۰۰ ریال", d.expenseText)
+        assertEquals("+۱۵۵,۶۴۳,۰۰۰ ریال", d.netText)
         assertEquals("۳۹ سند مالی", d.documentText)
     }
 
@@ -67,9 +67,9 @@ class FiscalYearsViewModelTest {
         val s = f.vm.state.value
         val d = s.detail!!
         assertFalse(d.detail.open)
-        assertEquals("+۳۰،۰۰۰،۰۰۰ ریال", d.incomeText)
-        assertEquals("-۵۷۰،۰۰۰ ریال", d.expenseText)
-        assertEquals("+۲۹،۴۳۰،۰۰۰ ریال", d.netText)
+        assertEquals("+۳۰,۰۰۰,۰۰۰ ریال", d.incomeText)
+        assertEquals("-۵۷۰,۰۰۰ ریال", d.expenseText)
+        assertEquals("+۲۹,۴۳۰,۰۰۰ ریال", d.netText)
         assertEquals("۱۴۰۴/۱۲/۲۹ ۲۳:۵۹", d.detail.closedAtText)
         assertEquals("آرشیو تراکنش‌های ثبت‌شده در دوره مالی سال مالی 1404", d.archiveYearText)
         f.vm.openClosing()
@@ -79,14 +79,14 @@ class FiscalYearsViewModelTest {
         assertEquals("شماره ۱", c.openingDocText)
         assertEquals("سود (زیان) انباشته", c.destination)
         // اصلاح ۱: ماندهٔ منفی «وام مسکن» علامت‌دار (WebView فقط «ریال»).
-        assertEquals(listOf("ملت" to "۴۹،۴۳۰،۰۰۰ ریال", "وام مسکن" to "-۵۰،۰۰۰،۰۰۰ ریال", "صندوق" to "۰ ریال"), c.accounts)
+        assertEquals(listOf("ملت" to "۴۹,۴۳۰,۰۰۰ ریال", "وام مسکن" to "-۵۰,۰۰۰,۰۰۰ ریال", "صندوق" to "۰ ریال"), c.accounts)
         f.vm.closeOverlay()
         f.vm.openArchive()
         val rows = f.vm.state.value.archiveRows
         assertEquals("حقوق اسفند", rows[0].title)
         assertEquals(listOf("سند #۱", "ملت", "۱۴۰۴/۱۲/۰۱"), rows[0].metaParts)
-        assertEquals("+۳۰،۰۰۰،۰۰۰ ریال", rows[0].amountText)
-        assertEquals("-۴۵۰،۰۰۰ ریال", rows[1].amountText)
+        assertEquals("+۳۰,۰۰۰,۰۰۰ ریال", rows[0].amountText)
+        assertEquals("-۴۵۰,۰۰۰ ریال", rows[1].amountText)
         f.vm.setArchiveQuery("نان")
         assertEquals(listOf("خرید نان"), f.vm.state.value.archiveRows.map { it.title })
         assertEquals(0, f.stored.writes)
@@ -110,16 +110,16 @@ class FiscalYearsViewModelTest {
         val temporary = f.vm.state.value.trialRows
         // C-9 بخش ۲ (B134): سرفصل غیرفعال «سرگرمی قدیمی» (۷۰۰،۰۰۰) هم بسته می‌شود (WebView ۱۲ ردیف).
         assertEquals(13, temporary.size)
-        assertEquals("۷۰۰،۰۰۰ ریال", temporary.first { it.name == "سرگرمی قدیمی" }.amountText)
+        assertEquals("۷۰۰,۰۰۰ ریال", temporary.first { it.name == "سرگرمی قدیمی" }.amountText)
         assertEquals("خوراک", temporary[0].name)
         assertEquals("هزینه", temporary[0].groupText)
-        assertEquals("۵،۸۹۰،۰۰۰ ریال", temporary[0].amountText)
+        assertEquals("۵,۸۹۰,۰۰۰ ریال", temporary[0].amountText)
         assertEquals("مانده پس از بستن: ۰", temporary[0].subText)
         f.vm.selectTrialTab(FiscalTrialTab.PERMANENT)
         val permanent = f.vm.state.value.trialRows
         assertEquals(listOf("ملت", "بانک ملی", "جاری ملت", "صندوق", "علی", "وام مسکن", "سرمایه اولیه", "حسن"), permanent.map { it.name })
         assertEquals("انتقال به سال جدید (بستانکار)", permanent[5].subText)
-        assertEquals("۵۰،۰۰۰،۰۰۰ ریال", permanent[5].amountText)
+        assertEquals("۵۰,۰۰۰,۰۰۰ ریال", permanent[5].amountText)
         // اصلاح ۶: زیرحساب کددار «جاری ملت» هم برچسب گروه دارد.
         assertEquals("بانک", permanent[2].groupText)
         assertNotNull(permanent[1].logo)

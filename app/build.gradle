@@ -98,6 +98,13 @@ android {
     testOptions {
         unitTests {
             includeAndroidResources = true
+            // پیام کامل assertion شکست‌خورده (expected/actual) در لاگ CI؛ فقط گزارش، رفتار آزمون‌ها عوض نمی‌شود.
+            all {
+                testLogging {
+                    events 'failed'
+                    exceptionFormat 'full'
+                }
+            }
         }
     }
 }

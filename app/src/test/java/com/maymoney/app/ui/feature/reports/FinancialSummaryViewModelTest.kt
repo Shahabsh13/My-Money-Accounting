@@ -86,12 +86,12 @@ class FinancialSummaryViewModelTest {
         assertNull(s.picker)
         assertEquals("کل هزینه‌ها", s.selectionName)
         // تصمیم ۶: ۲۵٬۸۲۵٬۰۰۰ (WebView ۲۵٬۸۰۰٬۰۰۰، بی ۲۵٬۰۰۰ کارمزد)
-        assertEquals("۲۵،۸۲۵،۰۰۰ ریال", s.balanceText)
+        assertEquals("۲۵,۸۲۵,۰۰۰ ریال", s.balanceText)
         assertEquals("۲۱ قلم سند ثبت‌شده", s.countText)
         assertEquals(listOf("سند 29 - خوراک", "سند 27 - کتاب و کلاس زبان", "سند 23", "سند 22", "خوراک"), s.rows.map { it.title })
         assertEquals(listOf("🍔", "📄", "📄", "📄", "🍔"), s.rows.map { it.mark })
         assertEquals("دوشنبه، ۳۰ آذر ۱۴۰۵", s.rows[0].dateText)
-        assertEquals("۹۰،۰۰۰ ریال", s.rows[0].amountText)
+        assertEquals("۹۰,۰۰۰ ریال", s.rows[0].amountText)
         assertEquals("مشاهده بیشتر اسناد ↓", s.moreText)
         assertEquals("top", s.hintKind)
         assertEquals(FinancialSummaryChart.ADJUSTMENTS, s.chart)
@@ -103,14 +103,14 @@ class FinancialSummaryViewModelTest {
         )
         assertEquals(listOf(100f, 31f, 19f, 12f, 5f, 5f, 4f, 4f), s.bars.map { it.heightPercent })
         // B22: پنج برچسب محور (ستونی در Native)
-        assertEquals(listOf("۱۵٬۰۰۰٬۰۰۰", "۱۱٬۲۵۰٬۰۰۰", "۷٬۵۰۰٬۰۰۰", "۳٬۷۵۰٬۰۰۰", "۰"), s.axis)
+        assertEquals(listOf("۱۵,۰۰۰,۰۰۰", "۱۱,۲۵۰,۰۰۰", "۷,۵۰۰,۰۰۰", "۳,۷۵۰,۰۰۰", "۰"), s.axis)
         assertEquals("مقایسه با ماه قبل", s.compareTitle)
-        assertEquals("۱۶،۲۵۲،۰۰۰ ریال", s.previousText)
-        assertEquals("↑ +۹،۵۷۳،۰۰۰ ریال", s.changeText)
+        assertEquals("۱۶,۲۵۲,۰۰۰ ریال", s.previousText)
+        assertEquals("↑ +۹,۵۷۳,۰۰۰ ریال", s.changeText)
         assertEquals("rose", s.changeRole)
         assertEquals("(۵۹٪)", s.changePercentText)
         assertEquals("متوسط مصرف روزانه", s.averageTitle)
-        assertEquals("۸۶۰،۸۳۳ ریال", s.averageText)
+        assertEquals("۸۶۰,۸۳۳ ریال", s.averageText)
         assertEquals("میانگین در ۳۰ روز", s.averageDaysText)
         // «مشاهده بیشتر»: همهٔ ۲۱ ردیف؛ برگشتی و برگشت‌خورده
         vm.toggleStatement()
@@ -120,7 +120,7 @@ class FinancialSummaryViewModelTest {
         val reversal = all.rows.single { it.title == "برگشت حمل - حمل و نقل" }
         assertEquals("اصلاحیه #۱۴", reversal.reversalBadge)
         assertEquals("amber", reversal.tone)
-        assertEquals("- ۶۰۰،۰۰۰ ریال", reversal.amountText)
+        assertEquals("- ۶۰۰,۰۰۰ ریال", reversal.amountText)
         assertTrue(all.rows.single { it.title == "سند 14 - حمل و نقل" }.reversed)
         // لمس ردیف: فقط ثبت (فاز C)
         vm.tapDocument(all.rows[0].position)
@@ -139,7 +139,7 @@ class FinancialSummaryViewModelTest {
         assertEquals("خوراک", s.selectionName)
         assertEquals("parent", s.hintKind)
         assertEquals("بازگشت به کل هزینه", s.backText)
-        assertEquals("۱،۷۹۰،۰۰۰ ریال", s.balanceText)
+        assertEquals("۱,۷۹۰,۰۰۰ ریال", s.balanceText)
         assertEquals(FinancialSummaryChart.DRAWN, s.chart)
         assertEquals(s.slices.size, s.legend.size)
         assertEquals(1f, s.slices.sumOf { it.sweep.toDouble() }.toFloat(), 0.001f)
@@ -149,7 +149,7 @@ class FinancialSummaryViewModelTest {
         vm.backToTop()
         s = vm.state.value
         assertEquals("کل هزینه", s.selectionName)
-        assertEquals("۲۵،۸۲۵،۰۰۰ ریال", s.balanceText)
+        assertEquals("۲۵,۸۲۵,۰۰۰ ریال", s.balanceText)
         // بازه‌ها: برگه، «این هفته» از شنبه (تصمیم ۵)، امروز
         vm.openPeriodSheet()
         assertTrue(vm.state.value.periodSheetOpen)
@@ -201,7 +201,7 @@ class FinancialSummaryViewModelTest {
         vm.pickerSelect(mellat.key, parent = false)
         vm.pickerConfirm()
         val s = vm.state.value
-        assertEquals("۲۲،۳۷۵،۰۰۰ ریال", s.balanceText)
+        assertEquals("۲۲,۳۷۵,۰۰۰ ریال", s.balanceText)
         assertEquals(null, s.hintKind)
         assertTrue(s.rows.any { it.amountText.startsWith("- ") && it.tone == "amber" })
         assertTrue(s.rows.any { it.amountText.startsWith("+ ") && it.tone == "emerald" })
@@ -212,6 +212,6 @@ class FinancialSummaryViewModelTest {
         val row = bad.state.value.rows.single { it.invalidAmount }
         assertEquals("مبلغ خراب - خوراک", row.title)
         assertEquals("۰ ریال", row.amountText)
-        assertEquals("۲۵،۸۲۵،۰۰۰ ریال", bad.state.value.balanceText)
+        assertEquals("۲۵,۸۲۵,۰۰۰ ریال", bad.state.value.balanceText)
     }
 }

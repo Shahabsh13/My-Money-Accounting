@@ -163,7 +163,7 @@ class DocumentFormScreenshotTest {
             reversalBadge = "عطف به سند #۴",
             noticeText = "این سند به عنوان سند اصلاحی برای سند شماره #۴ صادر می‌شود. مبالغ و گردش‌های مالی به صورت خودکار خنثی و در دفاتر تعدیل خواهند شد.",
             showTabs = true, correctionEnabled = true, refundEnabled = true, refundMode = refund, locked = !refund,
-            referenceText = "مرتبط با سند پرداختی #4", amountText = if (refund) "۱۰۰٬۰۰۰" else "", remainingText = "۲۵۰٬۰۰۰ ریال",
+            referenceText = "مرتبط با سند پرداختی #4", amountText = if (refund) "۱۰۰,۰۰۰" else "", remainingText = "۲۵۰,۰۰۰ ریال",
             accountName = "ملت", description = "",
         ),
     )
@@ -192,7 +192,7 @@ class DocumentFormScreenshotTest {
         }
         compose.waitForIdle()
         compose.onNodeWithText("مرتبط با سند پرداختی #4").assertExists()
-        compose.onNodeWithText("۲۵۰٬۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("۲۵۰,۰۰۰ ریال").assertExists()
         compose.onNodeWithText("ثبت نهایی سند اصلاحیه #۴ ✓").assertDoesNotExist()
         save("doc-refund-amount-light")
         compose.onNodeWithContentDescription("مبلغ برگشتی").performSemanticsAction(SemanticsActions.OnClick)
@@ -203,7 +203,7 @@ class DocumentFormScreenshotTest {
     @Test
     fun refundReceiptDialog() {
         val events = mutableListOf<String>()
-        val ui = RefundReceiptDialogUi("ویرایش مبلغ برگشت وجه", "مرتبط با سند پرداختی #4", "ملت", "۱۵۰٬۰۰۰ ریال", "100000")
+        val ui = RefundReceiptDialogUi("ویرایش مبلغ برگشت وجه", "مرتبط با سند پرداختی #4", "ملت", "۱۵۰,۰۰۰ ریال", "100000")
         compose.setContent { RefundReceiptDialog(ui, null, { events += "amount" }, { events += "save" }, { events += "close" }) }
         compose.waitForIdle()
         compose.onNodeWithText("ویرایش مبلغ برگشت وجه").assertExists()
@@ -300,7 +300,7 @@ class DocumentFormScreenshotTest {
             reversalBadge = "عطف به سند #۷",
             noticeText = "این سند به عنوان سند اصلاحی برای سند شماره #۷ صادر می‌شود. مبالغ و گردش‌های مالی به صورت خودکار خنثی و در دفاتر تعدیل خواهند شد.",
             showTabs = true, correctionEnabled = true, refundEnabled = true, refundMode = refund, locked = !refund,
-            referenceText = "مرتبط با سند پرداختی #7", amountText = "", remainingText = "۱٬۲۰۰٬۰۰۰ ریال", accountName = "صندوق", description = "",
+            referenceText = "مرتبط با سند پرداختی #7", amountText = "", remainingText = "۱,۲۰۰,۰۰۰ ریال", accountName = "صندوق", description = "",
         ),
     )
 

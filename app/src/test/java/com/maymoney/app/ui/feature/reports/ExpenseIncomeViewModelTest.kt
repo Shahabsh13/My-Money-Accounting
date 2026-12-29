@@ -70,10 +70,10 @@ class ExpenseIncomeViewModelTest {
         // B26: دو چک لغوشدهٔ بی‌کارمزد؛ B30: «ملت» +۵٬۰۰۰٬۰۰۰ و انتقال بی علامت.
         val diff = webRows.indices.filter { s(webRows[it], "amount") != rows[it].amountText }
         assertEquals(
-            listOf("قرض به رضا" to "۳،۰۰۰،۰۰۰ ریال", "ملت" to "+۵،۰۰۰،۰۰۰ ریال", "چک مسترد" to "-۰ ریال", "سند 18" to "-۰ ریال"),
+            listOf("قرض به رضا" to "۳,۰۰۰,۰۰۰ ریال", "ملت" to "+۵,۰۰۰,۰۰۰ ریال", "چک مسترد" to "-۰ ریال", "سند 18" to "-۰ ریال"),
             diff.map { rows[it].title to rows[it].amountText },
         )
-        assertEquals(listOf("+۳،۰۰۰،۰۰۰ ریال", "-۵،۰۰۰،۰۰۰ ریال"), diff.take(2).map { s(webRows[it], "amount") })
+        assertEquals(listOf("+۳,۰۰۰,۰۰۰ ریال", "-۵,۰۰۰,۰۰۰ ریال"), diff.take(2).map { s(webRows[it], "amount") })
         assertEquals(0, setup.stored.writes)
     }
 
@@ -95,8 +95,8 @@ class ExpenseIncomeViewModelTest {
         vm.previousMonth()
         var st = vm.state.value
         assertEquals("آبان ۱۴۰۵", st.monthText)
-        assertEquals(listOf("۲۸،۷۴۸،۰۰۰ ریال", "۱۶،۲۵۲،۰۰۰ ریال", "۴۵،۰۰۰،۰۰۰ ریال"), st.kpis.map { it.value })
-        assertEquals(listOf("مازاد دوره", "روزانه: ۵۴۱،۷۳۳ ریال", "روزانه: ۱،۵۰۰،۰۰۰ ریال"), st.kpis.map { it.caption })
+        assertEquals(listOf("۲۸,۷۴۸,۰۰۰ ریال", "۱۶,۲۵۲,۰۰۰ ریال", "۴۵,۰۰۰,۰۰۰ ریال"), st.kpis.map { it.value })
+        assertEquals(listOf("مازاد دوره", "روزانه: ۵۴۱,۷۳۳ ریال", "روزانه: ۱,۵۰۰,۰۰۰ ریال"), st.kpis.map { it.caption })
         assertEquals(list(web("1405/08")["stats"]!!.jsonObject, "days").map { s(it, "date") }, st.days.map { it.dateText })
         vm.currentMonth()
         assertEquals("آذر ۱۴۰۵", vm.state.value.monthText)
@@ -142,7 +142,7 @@ class ExpenseIncomeViewModelTest {
         assertEquals(s(ref, "listTitle"), st.listTitle)
         // B25: «حمل و نقل» (برگشت‌خورده) نیست، «کارمزد بانکی» هست؛ درصدهای برابر مثل WebView.
         assertEquals(listOf("اجاره خانه", "لوازم التحریر", "پزشکی و دارو", "خوراک", "کتاب و کلاس زبان", "قبض برق", "سایر هزینه‌ها", "کارمزد بانکی", "فروش"), st.categories.map { it.name })
-        assertEquals("-۱۰۰،۰۰۰ ریال" to 0f, st.categories.last().let { it.amountText to it.width })
+        assertEquals("-۱۰۰,۰۰۰ ریال" to 0f, st.categories.last().let { it.amountText to it.width })
         assertEquals(8, st.slices.size)
         assertEquals("(۱۰/۸٪)", st.categories[2].percentText)
         assertEquals(s(list(ref, "list")[2], "percent"), st.categories[2].percentText)
@@ -166,7 +166,7 @@ class ExpenseIncomeViewModelTest {
         // B29: «برگشت وجه» −۲۰۰٬۰۰۰ ردیف منفی «لوازم التحریر»؛ درصدها از جمع خالص ۴٬۶۰۰٬۰۰۰ (جمع ۱۰۰٪)، دونات فقط سهم مثبت.
         vm.drill("لوازم التحریر")
         st = vm.state.value
-        assertEquals(listOf("مستقیم (لوازم التحریر)" to "۴،۸۰۰،۰۰۰ ریال", "برگشت وجه" to "-۲۰۰،۰۰۰ ریال"), st.categories.map { it.name to it.amountText })
+        assertEquals(listOf("مستقیم (لوازم التحریر)" to "۴,۸۰۰,۰۰۰ ریال", "برگشت وجه" to "-۲۰۰,۰۰۰ ریال"), st.categories.map { it.name to it.amountText })
         assertEquals(listOf("(۱۰۴/۳٪)", "(-۴/۳٪)"), st.categories.map { it.percentText })
         assertEquals(listOf(100f, 0f), st.categories.map { it.width })
         assertEquals(1, st.legend.size)
@@ -201,7 +201,7 @@ class ExpenseIncomeViewModelTest {
         vm.selectSources(false)
         st = vm.state.value
         // B23: WebView «۳۳،۳۲۵،۰۰۰ ریال / -۳۸،۱۷۵،۰۰۰ / +۷۱،۵۰۰،۰۰۰» (اعداد بانک‌ها)؛ Native صندوق‌ها.
-        assertEquals(listOf("-۲،۱۸۰،۰۰۰ ریال", "-۲،۱۸۰،۰۰۰ ریال", "+۰ ریال"), st.summary.map { it.value })
+        assertEquals(listOf("-۲,۱۸۰,۰۰۰ ریال", "-۲,۱۸۰,۰۰۰ ریال", "+۰ ریال"), st.summary.map { it.value })
         assertEquals(listOf("rose", "rose", "emerald"), st.summary.map { it.valueTone })
         val cash = web("1405/09")["cash"]!!.jsonObject
         assertEquals(list(cash, "cards").map { s(it, "balance") }, st.sources.map { it.balanceText })
@@ -215,7 +215,7 @@ class ExpenseIncomeViewModelTest {
     fun invalidAmountIsFlagged() {
         val vm = ExpenseIncomeUiTestData.viewModel(items = AdvancedReportsTestData.transactionsWithInvalid).viewModel
         val st = vm.state.value
-        assertEquals(listOf("۳۳،۶۴۵،۰۰۰ ریال", "۲۵،۸۲۵،۰۰۰ ریال", "۵۹،۴۷۰،۰۰۰ ریال"), st.kpis.map { it.value })
+        assertEquals(listOf("۳۳,۶۴۵,۰۰۰ ریال", "۲۵,۸۲۵,۰۰۰ ریال", "۵۹,۴۷۰,۰۰۰ ریال"), st.kpis.map { it.value })
         assertTrue(st.kpis[1].invalidAmount)
         val row = st.days.flatMap { it.rows }.single { it.title == "مبلغ خراب" }
         assertTrue(row.invalidAmount)

@@ -38,7 +38,7 @@ class LoanActionsViewModelTest {
         val pay = vm.state.value.pay!!
         assertEquals("وام مسکن", pay.loanName)
         assertEquals("قسط ۶ از ۱۲", pay.numberText)
-        assertEquals("۱۰،۰۰۰،۰۰۰ ریال", pay.amountText)
+        assertEquals("۱۰,۰۰۰,۰۰۰ ریال", pay.amountText)
         assertTrue(pay.dateLabel.startsWith("(امروز) "))
         assertEquals(false, pay.canNext)
         assertEquals("بانک ملی", pay.account.name)
@@ -124,7 +124,7 @@ class LoanActionsViewModelTest {
         val card = vm.state.value.cards.first { it.card.name == "صندوق فامیلی" }
         vm.openLottery(card.card.position)
         val l = vm.state.value.lottery!!
-        assertEquals("۶۰،۰۰۰،۰۰۰ ریال", l.amountText)
+        assertEquals("۶۰,۰۰۰,۰۰۰ ریال", l.amountText)
         assertEquals(LoansTestData.today, l.dateText)
         assertEquals("بانک ملی", l.account.name)
         vm.openLotteryPicker()

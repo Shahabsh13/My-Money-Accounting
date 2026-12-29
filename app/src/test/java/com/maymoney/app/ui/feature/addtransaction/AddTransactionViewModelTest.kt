@@ -147,7 +147,7 @@ class AddTransactionViewModelTest {
         vm.keypadClose()
 
         vm.setAmount("۲۵۰۰۰۰")
-        assertEquals("۲۵۰،۰۰۰", vm.state.value.amountText)
+        assertEquals("۲۵۰,۰۰۰", vm.state.value.amountText)
         vm.openPicker(1)
         // سرگروه کلی انتخاب نمی‌شود؛ لمس آن فقط بازش می‌کند.
         val root = vm.state.value.pickerState!!.parents.single().item
@@ -191,7 +191,7 @@ class AddTransactionViewModelTest {
         val s = vm.state.value
         assertEquals("income", s.type)
         assertEquals("ثبت دریافت", s.title)
-        assertEquals("۱،۲۰۰،۰۰۰", s.amountText)
+        assertEquals("۱,۲۰۰,۰۰۰", s.amountText)
         assertEquals("حقوق", s.partyName)
         assertEquals("صندوق", s.walletName)
         assertEquals("حقوق آذر", s.description)
@@ -207,10 +207,10 @@ class AddTransactionViewModelTest {
         vm.open("expense")
         assertEquals(AmountKeypadUiState(1, "۰", "ریال"), vm.state.value.keypad)
         listOf("1", "2", "000").forEach(vm::keypadDigits)
-        assertEquals("۱۲٬۰۰۰", vm.state.value.keypad!!.display)
+        assertEquals("۱۲,۰۰۰", vm.state.value.keypad!!.display)
         assertEquals("", vm.state.value.amountText)
         vm.keypadBackspace()
-        assertEquals("۱٬۲۰۰", vm.state.value.keypad!!.display)
+        assertEquals("۱,۲۰۰", vm.state.value.keypad!!.display)
         // بستن پیش‌نویس را دور می‌ریزد.
         vm.keypadClose()
         assertEquals(null, vm.state.value.keypad)
@@ -219,13 +219,13 @@ class AddTransactionViewModelTest {
         listOf("2", "5", "0", "000").forEach(vm::keypadDigits)
         vm.keypadConfirm()
         assertEquals(null, vm.state.value.keypad)
-        assertEquals("۲۵۰،۰۰۰", vm.state.value.amountText)
+        assertEquals("۲۵۰,۰۰۰", vm.state.value.amountText)
         // باز کردن دوباره از مقدار فیلد شروع می‌کند؛ C پاک می‌کند ولی فیلد تا تأیید عوض نمی‌شود.
         vm.openKeypad(1)
-        assertEquals("۲۵۰٬۰۰۰", vm.state.value.keypad!!.display)
+        assertEquals("۲۵۰,۰۰۰", vm.state.value.keypad!!.display)
         vm.keypadClear()
         assertEquals("۰", vm.state.value.keypad!!.display)
-        assertEquals("۲۵۰،۰۰۰", vm.state.value.amountText)
+        assertEquals("۲۵۰,۰۰۰", vm.state.value.amountText)
         // کارمزد: همان صفحه‌کلید برای فیلد دوم.
         vm.toggleFee()
         // روشن کردن کارمزد صفحه‌کلید را برای «مبلغ کارمزد» باز می‌کند (فوکوس خودکار WebView).
@@ -236,7 +236,7 @@ class AddTransactionViewModelTest {
         vm.keypadDigits("5")
         vm.keypadConfirm()
         assertEquals("۵", vm.state.value.feeText)
-        assertEquals("۲۵۰،۰۰۰", vm.state.value.amountText)
+        assertEquals("۲۵۰,۰۰۰", vm.state.value.amountText)
         // باز شدن انتخابگر حساب صفحه‌کلید را می‌بندد.
         vm.openKeypad(1)
         vm.openPicker(1)

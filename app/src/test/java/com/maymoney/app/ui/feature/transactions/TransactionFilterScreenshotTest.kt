@@ -53,16 +53,16 @@ class TransactionFilterScreenshotTest {
     /** seed9 با «انتقال» خاموش و بازهٔ ۱۴۰۵/۰۹/۱۰ تا ۱۴۰۵/۰۹/۱۶. */
     private val filteredRows = listOf(
         TransactionListRowUi.Day("1405/09/16", "امروز، ۱۶ آذر ۱۴۰۵", "۰ ریال"),
-        item(4, "برگشت تاکسی", RecentKind.Reversal, "↺ ۱۲۰،۰۰۰ ریال", "📈", reversal = "عطف به #۴"),
-        item(3, "تاکسی", RecentKind.Expense, "− ۱۲۰،۰۰۰ ریال", "📉", struck = true, corrected = "۵"),
-        TransactionListRowUi.Day("1405/09/15", "دیروز، ۱۵ آذر ۱۴۰۵", "−۳۵۰٬۰۰۰ ریال"),
-        item(1, "ناهار", RecentKind.Expense, "− ۳۵۰،۰۰۰ ریال", "🍔"),
-        TransactionListRowUi.Day("1405/09/14", "شنبه، ۱۴ آذر ۱۴۰۵", "۵۰٬۰۰۰٬۰۰۰ ریال"),
-        item(0, "حقوق آذر", RecentKind.Income, "+ ۵۰،۰۰۰،۰۰۰ ریال", "📈"),
-        TransactionListRowUi.Day("1405/09/12", "پنجشنبه، ۱۲ آذر ۱۴۰۵", "−۳٬۰۰۰٬۰۰۰ ریال"),
-        item(9, "چک اجاره", RecentKind.Expense, "− ۳،۰۰۰،۰۰۰ ریال", "🍔", check = "وضعیت چک: در جریان"),
-        TransactionListRowUi.Day("1405/09/11", "چهارشنبه، ۱۱ آذر ۱۴۰۵", "−۹۰٬۰۰۰٬۰۰۰ ریال"),
-        item(12, "بزرگ", RecentKind.Expense, "− ۹۰،۰۰۰،۰۰۰ ریال", "📉"),
+        item(4, "برگشت تاکسی", RecentKind.Reversal, "↺ ۱۲۰,۰۰۰ ریال", "📈", reversal = "عطف به #۴"),
+        item(3, "تاکسی", RecentKind.Expense, "− ۱۲۰,۰۰۰ ریال", "📉", struck = true, corrected = "۵"),
+        TransactionListRowUi.Day("1405/09/15", "دیروز، ۱۵ آذر ۱۴۰۵", "−۳۵۰,۰۰۰ ریال"),
+        item(1, "ناهار", RecentKind.Expense, "− ۳۵۰,۰۰۰ ریال", "🍔"),
+        TransactionListRowUi.Day("1405/09/14", "شنبه، ۱۴ آذر ۱۴۰۵", "۵۰,۰۰۰,۰۰۰ ریال"),
+        item(0, "حقوق آذر", RecentKind.Income, "+ ۵۰,۰۰۰,۰۰۰ ریال", "📈"),
+        TransactionListRowUi.Day("1405/09/12", "پنجشنبه، ۱۲ آذر ۱۴۰۵", "−۳,۰۰۰,۰۰۰ ریال"),
+        item(9, "چک اجاره", RecentKind.Expense, "− ۳,۰۰۰,۰۰۰ ریال", "🍔", check = "وضعیت چک: در جریان"),
+        TransactionListRowUi.Day("1405/09/11", "چهارشنبه، ۱۱ آذر ۱۴۰۵", "−۹۰,۰۰۰,۰۰۰ ریال"),
+        item(12, "بزرگ", RecentKind.Expense, "− ۹۰,۰۰۰,۰۰۰ ریال", "📉"),
     )
 
     private val base = TransactionsUiState(countText = "۱۳ سند مالی ثبت‌شده در سیستم", reversalCount = "۱")

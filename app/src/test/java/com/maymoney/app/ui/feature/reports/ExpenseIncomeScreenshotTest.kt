@@ -112,18 +112,18 @@ class ExpenseIncomeScreenshotTest {
         // کارت ماه و برچسب ستون میانی نمودار
         assertEquals(2, compose.onAllNodesWithText("آذر ۱۴۰۵").fetchSemanticsNodes().size)
         compose.onNodeWithText("۳۰ روز").assertExists()
-        compose.onNodeWithText("۳۳،۶۴۵،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("۳۳,۶۴۵,۰۰۰ ریال").assertExists()
         compose.onNodeWithText("مازاد دوره").assertExists()
-        compose.onNodeWithText("روزانه: ۸۶۰،۸۳۳ ریال").assertExists()
+        compose.onNodeWithText("روزانه: ۸۶۰,۸۳۳ ریال").assertExists()
         compose.onNodeWithText("نمودار مقایسه درآمد و هزینه ۳ ماهه").assertExists()
         compose.onNodeWithText("تراکنش‌ها به تفکیک روز").assertExists()
         compose.onNodeWithText("۳۰ سند").assertExists()
         compose.onNodeWithText("سند 29").assertExists()
         // B30 (تصمیم مالک ۲۰۲۶-۱۲-۱۸): قلم «ملت» سند درآمد مرکب سبز «+۵،۰۰۰،۰۰۰» (کنار «جمع روز» ۱۳ آذر)، انتقال «قرض به رضا» بی علامت.
-        assertTrue(compose.onAllNodesWithText("+۵،۰۰۰،۰۰۰ ریال").fetchSemanticsNodes().size >= 2)
-        compose.onNodeWithText("۳،۰۰۰،۰۰۰ ریال").assertExists()
-        assertEquals(0, compose.onAllNodesWithText("-۵،۰۰۰،۰۰۰ ریال").fetchSemanticsNodes().size)
-        assertEquals(0, compose.onAllNodesWithText("+۳،۰۰۰،۰۰۰ ریال").fetchSemanticsNodes().size)
+        assertTrue(compose.onAllNodesWithText("+۵,۰۰۰,۰۰۰ ریال").fetchSemanticsNodes().size >= 2)
+        compose.onNodeWithText("۳,۰۰۰,۰۰۰ ریال").assertExists()
+        assertEquals(0, compose.onAllNodesWithText("-۵,۰۰۰,۰۰۰ ریال").fetchSemanticsNodes().size)
+        assertEquals(0, compose.onAllNodesWithText("+۳,۰۰۰,۰۰۰ ریال").fetchSemanticsNodes().size)
         val bitmap = capture("$name-${suffix(dark)}")
         assertPixel(bitmap, 5f, 5f, if (dark) 0xFF0B111A else 0xFFDFE8EE)
         if (dark && name == "reports-pnl") {
@@ -157,12 +157,12 @@ class ExpenseIncomeScreenshotTest {
         setup.viewModel.selectTab("categories")
         val events = mutableListOf<String>()
         show(setup.viewModel, events)
-        compose.onNodeWithText("هزینه‌ها (۲۵،۸۲۵،۰۰۰ ریال)").assertExists()
-        compose.onNodeWithText("درآمدها (۵۹،۴۷۰،۰۰۰ ریال)").assertExists()
+        compose.onNodeWithText("هزینه‌ها (۲۵,۸۲۵,۰۰۰ ریال)").assertExists()
+        compose.onNodeWithText("درآمدها (۵۹,۴۷۰,۰۰۰ ریال)").assertExists()
         compose.onNodeWithText("سهم سرفصل‌ها از کل").assertExists()
         // B29: ردیف منفی «فروش» (−۱۰۰،۰۰۰) آخر فهرست: ۹ سرفصل.
         compose.onNodeWithText("۹ سرفصل").assertExists()
-        compose.onNodeWithText("-۱۰۰،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("-۱۰۰,۰۰۰ ریال").assertExists()
         compose.onNodeWithText("تفکیک کامل سرفصل‌ها به ترتیب بیشترین مبلغ").assertExists()
         compose.onNodeWithTag("expense-income-donut").assertExists()
         // B25: «کارمزد بانکی» در فهرست، «حمل و نقل» (برگشت‌خورده) نه
@@ -173,7 +173,7 @@ class ExpenseIncomeScreenshotTest {
         val bitmap = capture("reports-pnl-categories-${suffix(dark)}")
         assertPixel(bitmap, 5f, 5f, if (dark) 0xFF0B111A else 0xFFDFE8EE)
         if (dark) {
-            compose.onNodeWithText("درآمدها (۵۹،۴۷۰،۰۰۰ ریال)").performSemanticsAction(SemanticsActions.OnClick)
+            compose.onNodeWithText("درآمدها (۵۹,۴۷۰,۰۰۰ ریال)").performSemanticsAction(SemanticsActions.OnClick)
             compose.onNodeWithText("کارمزد بانکی").performSemanticsAction(SemanticsActions.OnClick)
             assertEquals(listOf("side:false", "drill:کارمزد بانکی"), events)
         }
@@ -195,13 +195,13 @@ class ExpenseIncomeScreenshotTest {
         show(setup.viewModel, events)
         compose.onNodeWithText("حساب‌های بانکی (۲)").assertExists()
         compose.onNodeWithText("صندوق‌های نقدی (۱)").assertExists()
-        compose.onNodeWithText("+۳۳،۳۲۵،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("+۳۳,۳۲۵,۰۰۰ ریال").assertExists()
         // «برداشتی» و «خروجی» ملت
-        assertEquals(2, compose.onAllNodesWithText("-۳۸،۱۷۵،۰۰۰ ریال").fetchSemanticsNodes().size)
-        compose.onNodeWithText("+۷۱،۵۰۰،۰۰۰ ریال").assertExists()
+        assertEquals(2, compose.onAllNodesWithText("-۳۸,۱۷۵,۰۰۰ ریال").fetchSemanticsNodes().size)
+        compose.onNodeWithText("+۷۱,۵۰۰,۰۰۰ ریال").assertExists()
         compose.onNodeWithText("ملت").assertExists()
         compose.onNodeWithText("بانک ملی").assertExists()
-        compose.onNodeWithText("+۲۲،۳۷۵،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("+۲۲,۳۷۵,۰۰۰ ریال").assertExists()
         val bitmap = capture("reports-pnl-resources-${suffix(dark)}")
         assertPixel(bitmap, 5f, 5f, if (dark) 0xFF0B111A else 0xFFDFE8EE)
         if (dark) {
@@ -268,7 +268,7 @@ class ExpenseIncomeScreenshotTest {
         setup.viewModel.drill("لوازم التحریر")
         show(setup.viewModel)
         compose.onNodeWithText("برگشت وجه").assertExists()
-        compose.onNodeWithText("-۲۰۰،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("-۲۰۰,۰۰۰ ریال").assertExists()
         compose.onNodeWithText("(-۴/۳٪)").assertExists()
         // «مستقیم (لوازم التحریر)» در راهنما و فهرست؛ «برگشت وجه» فقط در فهرست.
         assertEquals(2, compose.onAllNodesWithText("مستقیم (لوازم التحریر)").fetchSemanticsNodes().size)
@@ -285,7 +285,7 @@ class ExpenseIncomeScreenshotTest {
         setup.viewModel.selectSources(false)
         show(setup.viewModel)
         // B23: خلاصهٔ صندوق‌ها از خود صندوق‌ها (WebView همان اعداد بانک‌ها)
-        assertTrue(compose.onAllNodesWithText("-۲،۱۸۰،۰۰۰ ریال").fetchSemanticsNodes().size >= 2)
+        assertTrue(compose.onAllNodesWithText("-۲,۱۸۰,۰۰۰ ریال").fetchSemanticsNodes().size >= 2)
         // «واریزی» خلاصه و «ورودی» کارت صندوق
         assertEquals(2, compose.onAllNodesWithText("+۰ ریال").fetchSemanticsNodes().size)
         capture("reports-pnl-cash-dark")
@@ -296,7 +296,7 @@ class ExpenseIncomeScreenshotTest {
         val setup = ExpenseIncomeUiTestData.viewModel(items = AdvancedReportsTestData.transactionsWithInvalid)
         show(setup.viewModel)
         // B3 / تصمیم ۴: جمع‌ها بی‌تغییر، ⚠ کهربایی با «مبلغ نامعتبر»
-        compose.onNodeWithText("۲۵،۸۲۵،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("۲۵,۸۲۵,۰۰۰ ریال").assertExists()
         assertTrue(compose.onAllNodesWithContentDescription(INVALID_AMOUNT_LABEL).fetchSemanticsNodes().isNotEmpty())
         capture("reports-pnl-invalid-dark")
     }

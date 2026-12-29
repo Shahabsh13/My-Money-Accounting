@@ -188,11 +188,20 @@ class SettingsActionsScreenshotTest {
         }
     }
 
+    /**
+     * B154 (تفاوت عمدی، تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۷:۱۴): ردیف و برگهٔ «جداسازی ارقام» (C-8) حذف شدند؛ لمس ردیف وجود ندارد، کنش
+     * پنجره‌ای باز نمی‌کند و هیچ چیز ذخیره نمی‌شود. تصویر همان صفحهٔ سه‌ردیفه است (مرجع‌های `settings-numformat-*` منسوخ).
+     */
     @Test
     fun numberFormat() {
         for ((suffix, theme) in themes) {
-            show(theme); tap("جداسازی ارقام")
-            compose.onNodeWithText("۲۵،۰۰۰،۰۰۰ ریال").assertExists()
+            val store = show(theme)
+            compose.onNodeWithText("جداسازی ارقام").assertDoesNotExist()
+            store.vm.onAction(SettingsAction.NUMBER_FORMAT)
+            compose.waitForIdle()
+            assertNull(store.vm.state.value.numberFormat)
+            compose.onNodeWithText("۲۵،۰۰۰،۰۰۰ ریال").assertDoesNotExist()
+            assertEquals(3, store.vm.state.value.view!!.rows.size)
             capture("settings-numformat-$suffix.png")
         }
     }
@@ -200,8 +209,15 @@ class SettingsActionsScreenshotTest {
     @Test
     fun numberFormatSlash() {
         for ((suffix, theme) in themes) {
-            show(theme); tap("جداسازی ارقام"); tap("خط مورب اسلش (/)")
-            compose.onNodeWithText("۲۵/۰۰۰/۰۰۰ ریال").assertExists()
+            val store = show(theme)
+            store.vm.onAction(SettingsAction.NUMBER_FORMAT)
+            store.vm.pickNumberFormat("slash")
+            store.vm.saveNumberFormat()
+            compose.waitForIdle()
+            assertNull(store.vm.state.value.numberFormat)
+            assertNull(store.values["hesabno:numFormat"])
+            assertNull(store.vm.state.value.toast)
+            compose.onNodeWithText("۲۵/۰۰۰/۰۰۰ ریال").assertDoesNotExist()
             capture("settings-numformat-slash-$suffix.png")
         }
     }

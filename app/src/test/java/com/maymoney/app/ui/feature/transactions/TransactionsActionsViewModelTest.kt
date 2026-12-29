@@ -217,7 +217,7 @@ class TransactionsActionsViewModelTest {
         val dialog = vm.state.value.cancelDialog!!
         assertEquals("لغو اصلاحی؟", dialog.title)
         assertEquals("تأیید لغو اصلاحی", dialog.confirm)
-        assertEquals("سند #4 · مبلغ ۵۰٬۰۰۰ ریال · پیوست به #2", dialog.reference)
+        assertEquals("سند #4 · مبلغ ۵۰,۰۰۰ ریال · پیوست به #2", dialog.reference)
         vm.closeCancel()
         assertNull(vm.state.value.cancelDialog)
         vm.requestCancel(3)

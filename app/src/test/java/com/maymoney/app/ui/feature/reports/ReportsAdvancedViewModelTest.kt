@@ -100,7 +100,7 @@ class ReportsAdvancedViewModelTest {
         // مرجع `reports-tooltip`: ستون سوم، «۳ آذر»، «۱،۲۰۰،۰۰۰ ریال»، ثلث اول ⇒ از چپ ستون.
         assertEquals(2, tip.index)
         assertEquals("۳ آذر", tip.label)
-        assertEquals("۱،۲۰۰،۰۰۰ ریال", tip.amountText)
+        assertEquals("۱,۲۰۰,۰۰۰ ریال", tip.amountText)
         assertEquals(ReportTooltipAnchor.LEFT, tip.anchor)
         assertEquals(73f, tip.bubbleBottomPercent)
         vm.selectDay("1405/09/03")
@@ -157,7 +157,7 @@ class ReportsAdvancedViewModelTest {
         assertNull(vm.state.value.picker)
         assertEquals(ReportPeriodType.CUSTOM, vm.state.value.periodType)
         assertEquals("۰۹/۰۵ تا ۰۹/۱۵", vm.state.value.periodLabel)
-        assertEquals("۵،۴۷۲،۰۰۰ ریال", vm.state.value.valueText)
+        assertEquals("۵,۴۷۲,۰۰۰ ریال", vm.state.value.valueText)
         // انصراف هیچ چیز را عوض نمی‌کند.
         vm.selectPeriodType(ReportPeriodType.CUSTOM)
         vm.pickerToday()
@@ -179,22 +179,22 @@ class ReportsAdvancedViewModelTest {
         assertEquals("۳ مورد", d.countText)
         assertEquals("آذر ۱۴۰۵", d.chart.periodLabel)
         assertEquals("هزینه آذر ۱۴۰۵", d.chart.caption)
-        assertEquals("۱،۳۷۰،۰۰۰ ریال", d.chart.valueText)
+        assertEquals("۱,۳۷۰,۰۰۰ ریال", d.chart.valueText)
         assertEquals("اختلاف با ماه قبل", d.chart.summaryText)
-        assertEquals("۱،۳۷۰،۰۰۰ ریال", d.chart.summaryAmount)
+        assertEquals("۱,۳۷۰,۰۰۰ ریال", d.chart.summaryAmount)
         assertEquals("amber", d.chart.diffAmountRole)
         assertEquals(listOf("دوشنبه، ۳۰ آذر ۱۴۰۵", "پنجشنبه، ۱۲ آذر ۱۴۰۵", "سه\u200cشنبه، ۳ آذر ۱۴۰۵"), d.rows.map { it.dateHeading })
         assertEquals(listOf("صندوق", "بدون حساب", "صندوق"), d.rows.map { it.bank })
         assertEquals(listOf("💵", "💵", "💵"), d.rows.map { it.glyph })
-        assertEquals(listOf("۹۰،۰۰۰ ریال", "۵۰۰،۰۰۰ ریال", "۷۸۰،۰۰۰ ریال"), d.rows.map { it.amountText })
+        assertEquals(listOf("۹۰,۰۰۰ ریال", "۵۰۰,۰۰۰ ریال", "۷۸۰,۰۰۰ ریال"), d.rows.map { it.amountText })
         // B16: کل عنوان (WebView «29»).
         assertEquals(listOf("سند 29", "سند 20", "سند 11"), d.rows.map { it.description })
         // `reports-drill-daily`.
         vm.drillChartMode(ReportChartMode.DAILY)
         assertEquals("میانگین روزانه ", vm.state.value.drill!!.chart.summaryText)
-        assertEquals("۴۵۶،۶۶۷ ریال", vm.state.value.drill!!.chart.summaryAmount)
+        assertEquals("۴۵۶,۶۶۷ ریال", vm.state.value.drill!!.chart.summaryAmount)
         vm.selectDay("1405/09/03")
-        assertEquals("۷۸۰،۰۰۰ ریال", vm.state.value.drill!!.chart.tooltip!!.amountText)
+        assertEquals("۷۸۰,۰۰۰ ریال", vm.state.value.drill!!.chart.tooltip!!.amountText)
         assertNull("the simple report keeps its own bubble state", vm.state.value.tooltip)
         // B13: عنوان دورهٔ جاری (WebView «هزینه آذر ۱۴۰۵» می‌ماند).
         vm.drillPrevious()
@@ -226,8 +226,8 @@ class ReportsAdvancedViewModelTest {
         vm.openDrill("حقوق")
         val d = vm.state.value.drill!!
         assertEquals("درآمد آذر ۱۴۰۵", d.chart.caption)
-        assertEquals("۴۴،۸۷۰،۰۰۰ ریال", d.chart.valueText)
-        assertEquals(listOf("-۱۳۰،۰۰۰ ریال", "۴۵،۰۰۰،۰۰۰ ریال"), d.rows.map { it.amountText })
+        assertEquals("۴۴,۸۷۰,۰۰۰ ریال", d.chart.valueText)
+        assertEquals(listOf("-۱۳۰,۰۰۰ ریال", "۴۵,۰۰۰,۰۰۰ ریال"), d.rows.map { it.amountText })
         assertEquals(listOf("اصلاح حقوق", "سند 9"), d.rows.map { it.description })
         assertTrue(d.rows.all { it.bank == "ملت" && it.logo != null })
         assertEquals(null, d.emoji)
@@ -243,7 +243,7 @@ class ReportsAdvancedViewModelTest {
         val invalid = d.rows.single { it.invalidAmount }
         assertEquals("۰ ریال", invalid.amountText)
         assertEquals("مبلغ خراب", invalid.description)
-        assertEquals("۱،۳۷۰،۰۰۰ ریال", d.chart.valueText)
+        assertEquals("۱,۳۷۰,۰۰۰ ریال", d.chart.valueText)
         // سند ۱۰۹ و سند ۲۰ هم‌روزند: سرگروه فقط یک بار.
         assertEquals(3, d.rows.count { it.dateHeading != null })
     }

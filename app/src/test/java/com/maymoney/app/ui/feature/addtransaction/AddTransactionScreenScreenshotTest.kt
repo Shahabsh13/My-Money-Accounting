@@ -93,7 +93,7 @@ class AddTransactionScreenScreenshotTest {
             documentBadge = "سند #۱",
             dateRaw = "1405/09/18",
             dateLabel = "(امروز) چهارشنبه ۱۸ آذر ۱۴۰۵",
-            keypad = AmountKeypadUiState(1, "۱٬۲۳۴٬۵۶۷", "ریال"),
+            keypad = AmountKeypadUiState(1, "۱,۲۳۴,۵۶۷", "ریال"),
         )
         compose.setContent {
             AddTransactionScreen(
@@ -107,7 +107,7 @@ class AddTransactionScreenScreenshotTest {
             )
         }
         compose.waitForIdle()
-        compose.onNodeWithText("۱٬۲۳۴٬۵۶۷").assertExists()
+        compose.onNodeWithText("۱,۲۳۴,۵۶۷").assertExists()
         val root = compose.activity.window.decorView.rootView
         val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
         compose.runOnUiThread { root.draw(Canvas(bitmap)) }
@@ -131,7 +131,7 @@ class AddTransactionScreenScreenshotTest {
             documentBadge = "سند #۱",
             dateRaw = "1405/09/18",
             dateLabel = "(امروز) چهارشنبه ۱۸ آذر ۱۴۰۵",
-            amountText = "۱،۲۳۴،۵۶۷",
+            amountText = "۱,۲۳۴,۵۶۷",
             feeEnabled = true,
             themeRaw = "light",
         )

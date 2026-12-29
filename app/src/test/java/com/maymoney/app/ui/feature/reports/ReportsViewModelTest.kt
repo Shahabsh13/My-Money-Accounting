@@ -48,7 +48,7 @@ class ReportsViewModelTest {
         val s = vm.state.value
         assertEquals(ReportBreakdownView.CHART, s.breakdownView)
         assertEquals(listOf("حقوق"), s.rows.map { it.name })
-        assertEquals("-۱۳۰،۰۰۰ ریال", s.rows[0].totalText)
+        assertEquals("-۱۳۰,۰۰۰ ریال", s.rows[0].totalText)
         assertEquals(null, s.rows[0].percentText)
         assertEquals(null, s.rows[0].widthPercent)
         assertTrue(s.slices.isEmpty())
@@ -74,10 +74,10 @@ class ReportsViewModelTest {
         assertEquals("light", s.themeRaw)
         assertEquals("آذر ۱۴۰۵", s.periodLabel)
         assertEquals("هزینه آذر ۱۴۰۵", s.caption)
-        assertEquals("۲۰،۹۲۴،۰۰۰ ریال", s.valueText)
+        assertEquals("۲۰,۹۲۴,۰۰۰ ریال", s.valueText)
         assertEquals("diff", s.summaryKind)
         assertEquals("اختلاف با ماه قبل", s.summaryText)
-        assertEquals("۴،۶۷۲،۰۰۰ ریال", s.summaryAmount)
+        assertEquals("۴,۶۷۲,۰۰۰ ریال", s.summaryAmount)
         assertEquals(Lucide.ArrowUpRight, s.diffIcon)
         assertEquals("amber", s.diffAmountRole)
         assertEquals("آبان", s.compareAxisLabel)
@@ -91,7 +91,7 @@ class ReportsViewModelTest {
             s.rows.map { it.name },
         )
         assertEquals("%۷۱.۷", s.rows[0].percentText)
-        assertEquals("۱۵،۰۰۰،۰۰۰ ریال", s.rows[0].totalText)
+        assertEquals("۱۵,۰۰۰,۰۰۰ ریال", s.rows[0].totalText)
         assertEquals(Lucide.House, s.rows[0].icon)
         assertEquals("🍔", s.rows[2].emoji)
         assertEquals("%۰.۱", s.rows.last().percentText)
@@ -99,13 +99,13 @@ class ReportsViewModelTest {
         vm.previous()
         s = vm.state.value
         assertEquals("آبان ۱۴۰۵", s.periodLabel)
-        assertEquals("۱۶،۲۵۲،۰۰۰ ریال", s.valueText)
+        assertEquals("۱۶,۲۵۲,۰۰۰ ریال", s.valueText)
         assertEquals("مهر", s.compareAxisLabel)
         vm.next()
         vm.selectSide(ReportSide.INCOME)
         s = vm.state.value
         assertEquals("درآمد آذر ۱۴۰۵", s.caption)
-        assertEquals("۵۰،۹۷۰،۰۰۰ ریال", s.valueText)
+        assertEquals("۵۰,۹۷۰,۰۰۰ ریال", s.valueText)
         assertEquals("emerald", s.diffAmountRole)
         assertEquals("پولم از کجا اومده؟", s.breakdownTitle)
 
@@ -114,7 +114,7 @@ class ReportsViewModelTest {
         s = vm.state.value
         assertEquals("average", s.summaryKind)
         assertEquals("میانگین هزینه روزانه ", s.summaryText)
-        assertEquals("۶۹۷،۴۶۷ ریال", s.summaryAmount)
+        assertEquals("۶۹۷,۴۶۷ ریال", s.summaryAmount)
         assertEquals(30, s.days.size)
         assertEquals(11, s.days.count { it.heightPercent > 0f })
         assertEquals(listOf("۳۰ آذر", "۱ آذر"), s.dailyAxis)

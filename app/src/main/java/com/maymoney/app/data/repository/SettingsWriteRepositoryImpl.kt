@@ -42,8 +42,6 @@ class SettingsWriteRepositoryImpl(
 
     override suspend fun saveCheckAlertDays(days: String) = put(SettingsPageRepositoryImpl.KEY_CHECK_ALERT_DAYS, days)
 
-    override suspend fun saveNumberFormat(id: String) = put(SettingsPageRepositoryImpl.KEY_NUM_FORMAT, id)
-
     private suspend fun put(key: String, value: String) = withContext(io) { dao.upsert(StoredValueEntity(key, value)) }
 
     private suspend fun raw(key: String): String? = dao.get(key)?.rawValue

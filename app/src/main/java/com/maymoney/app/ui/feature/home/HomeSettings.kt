@@ -32,12 +32,11 @@ data class HomeSettings(
         const val KEY_THEME = "hesabno:theme"
 
         /**
-         * فاز C (C-8b2): قالب ارقام همهٔ صفحه‌ها از یک جا، دقیقاً مثل `uk`: `numFormat || number_format` (رشتهٔ خالی هم به کلید
-         * قدیمی می‌رسد).
+         * قالب ارقام همهٔ صفحه‌ها از یک جا. **B154 (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۷:۱۴):** همیشه «standard» (جداکنندهٔ «,»)، بی
+         * خواندن `hesabno:numFormat`/`hesabno:number_format`؛ ردیف «جداسازی ارقام» تنظیمات حذف شد. پیش‌تر (C-8b2) دقیقاً `uk`
+         * بود: `numFormat || number_format` ([NumberFormatPreference.resolve]، اکنون فقط سند WebView).
          */
-        suspend fun numberFormat(storedValues: StoredValueRepository): String? = NumberFormatPreference.resolve(
-            storedValues.get(KEY_NUM_FORMAT)?.rawValue,
-            storedValues.get(KEY_NUMBER_FORMAT)?.rawValue,
-        )
+        @Suppress("UNUSED_PARAMETER", "RedundantSuspendModifier")
+        suspend fun numberFormat(storedValues: StoredValueRepository): String = NumberFormatPreference.STANDARD
     }
 }

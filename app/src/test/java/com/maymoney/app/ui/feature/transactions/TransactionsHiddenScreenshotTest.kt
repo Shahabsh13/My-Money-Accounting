@@ -73,7 +73,7 @@ class TransactionsHiddenScreenshotTest {
             TransactionExtraFields::references,
             { json -> LedgerDocumentMapper.legsFromJson(json).map { TransactionCardLeg(it.account, it.amount) } },
         )(position)!!
-        TransactionsFormatter.card(details, HomeSettings(), hidden = true)
+        TransactionsFormatter.card(details, HomeSettings(numberFormatRaw = "standard"), hidden = true)
     }
 
     private fun item(position: Int, title: String, kind: RecentKind, emoji: String, fee: Boolean = false, struck: Boolean = false, reversal: String? = null, corrected: String? = null, check: String? = null) =
@@ -83,7 +83,7 @@ class TransactionsHiddenScreenshotTest {
         )
 
     private fun day(date: String, label: String, net: Long) =
-        TransactionListRowUi.Day(date, label, TransactionsFormatter.dayBalance(net, HomeSettings(), hidden = true))
+        TransactionListRowUi.Day(date, label, TransactionsFormatter.dayBalance(net, HomeSettings(numberFormatRaw = "standard"), hidden = true))
 
     private val listRows = listOf(
         day("1405/09/17", "سه\u200cشنبه، ۱۷ آذر ۱۴۰۵", 71_745_000),

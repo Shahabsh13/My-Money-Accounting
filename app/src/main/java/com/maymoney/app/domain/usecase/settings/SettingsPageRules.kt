@@ -15,7 +15,8 @@ import java.math.BigDecimal
  *   دروازهٔ قفل هنگام شروع WebView (`hnLockOpen`) که قفل بی‌PIN معتبر را خاموش می‌کند (اصلاح ۱ ممیزی بند ۵).
  * - «اعلان‌ها»: `reminder !== "false"` ⇒ ساعت (`reminderTime || "21:00"`) وگرنه «خاموش»؛ سپس « · چک وام و قسط N روز» با
  *   `Number(checkAlertDays) || 3`؛ ارقام با `te` فارسی.
- * - جداسازی ارقام: `numFormat || number_format`، فقط slash/space/standard/comma وگرنه comma.
+ * - جداسازی ارقام: `numFormat || number_format`، فقط slash/space/standard/comma وگرنه comma — **B154:** ردیف دیگر ساخته نمی‌شود
+ *   (سه ردیف؛ جداکننده همیشه «,»)؛ [numberFormat]/[numberFormatRow] فقط سند.
  * - **تصمیم الزام‌آور صاحب پروژه (۱۴۰۵/۰۹/۲۱):** ردیف «واحد پول و جداسازی ارقام» WebView در Native بی‌گزینهٔ ریال/تومان است:
  *   عنوان «جداسازی ارقام»، زیرنویس «تفکیک ارقام» و نشان فقط قالب ارقام ([numberFormatRow]). متن WebView با
  *   [webViewCurrencyFormatRow] فقط به‌عنوان سند در آزمون می‌ماند؛ `hesabno:currency` خوانده نمی‌شود.
@@ -56,7 +57,8 @@ object SettingsPageRules {
                 if (lockEnabled(source.lockRaw, source.pinRaw)) ACTIVE else INACTIVE,
             ),
             SettingsRow(SettingsRowKind.NOTIFICATIONS, NOTIFICATIONS_TITLE, NOTIFICATIONS_SUBTITLE, notificationsBadge(source)),
-            numberFormatRow(numberFormat(source.numFormatRaw, source.numberFormatRaw)),
+            // B154 (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۷:۱۴): ردیف «جداسازی ارقام» حذف شد؛ برنامه همه‌جا «,» را می‌کشد.
+            // [numberFormatRow] فقط سند ردیف C-8 و WebView می‌ماند.
         ),
     )
 

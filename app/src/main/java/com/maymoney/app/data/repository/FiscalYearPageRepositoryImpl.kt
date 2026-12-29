@@ -26,9 +26,8 @@ class FiscalYearPageRepositoryImpl(
 
     override suspend fun getActiveFiscalYearId(): String? = withContext(Dispatchers.IO) { storedValueDao.get(KEY_ACTIVE)?.rawValue }
 
-    override suspend fun getNumberFormat(): String? = withContext(Dispatchers.IO) {
-        storedValueDao.get(KEY_NUM_FORMAT)?.rawValue?.takeIf { it.isNotEmpty() } ?: storedValueDao.get(KEY_NUMBER_FORMAT)?.rawValue
-    }
+    /** B154: همیشه «standard» («,»)، بی خواندن قالب ذخیره‌شده (WebView: `numFormat || number_format`). */
+    override suspend fun getNumberFormat(): String? = com.maymoney.app.core.format.NumberFormatPreference.STANDARD
 
     override suspend fun getDocumentCount(): Int = withContext(Dispatchers.IO) { transactionDao.count() }
 

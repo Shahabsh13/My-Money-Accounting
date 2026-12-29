@@ -44,7 +44,7 @@ class ReportsScreenScreenshotTest {
         val stored = ReportsTestData.Stored(mutableMapOf("hesabno:simpleReports_year" to "1405", "hesabno:simpleReports_month" to "9"))
         val useCase = ReportsTestData.useCase(ReportsTestData.Transactions(ReportsTestData.transactions), stored)
         val settings = useCase.settings(today.toStorageString()).copy(chartMode = chart, breakdownView = view)
-        ReportsViewModel.state(useCase(settings, today.toStorageString()), HomeSettings(themeRaw = theme), today)
+        ReportsViewModel.state(useCase(settings, today.toStorageString()), HomeSettings(numberFormatRaw = "standard", themeRaw = theme), today)
     }
 
     private fun capture(name: String): Bitmap {
@@ -87,7 +87,7 @@ class ReportsScreenScreenshotTest {
         val events = mutableListOf<String>()
         show(state(null, ReportChartMode.COMPARE, ReportBreakdownView.LIST), events)
         compose.onNodeWithText("آذر ۱۴۰۵").assertExists()
-        compose.onNodeWithText("۲۰،۹۲۴،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("۲۰,۹۲۴,۰۰۰ ریال").assertExists()
         compose.onNodeWithText("اختلاف با ماه قبل").assertExists()
         compose.onNodeWithText("پولم کجا خرج شده؟").assertExists()
         compose.onNodeWithText("اجاره خانه").assertExists()
@@ -135,11 +135,11 @@ class ReportsScreenScreenshotTest {
         )
         val ui = runBlocking {
             val useCase = ReportsTestData.useCase(ReportsTestData.Transactions(ReportsTestData.transactions), stored)
-            ReportsViewModel.state(useCase(useCase.settings(today.toStorageString()), today.toStorageString()), HomeSettings(), today)
+            ReportsViewModel.state(useCase(useCase.settings(today.toStorageString()), today.toStorageString()), HomeSettings(numberFormatRaw = "standard"), today)
         }
         show(ui, mutableListOf())
         assertTrue(compose.onAllNodesWithText("حقوق").fetchSemanticsNodes().isNotEmpty())
-        assertTrue(compose.onAllNodesWithText("-۱۳۰،۰۰۰ ریال").fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodesWithText("-۱۳۰,۰۰۰ ریال").fetchSemanticsNodes().isNotEmpty())
         compose.onNodeWithText("%۱۰۰.۰").assertDoesNotExist()
         capture("reports-negative-dark.png")
     }
@@ -147,7 +147,7 @@ class ReportsScreenScreenshotTest {
     @Test
     fun reportsLightMatchesTheWebViewReference() {
         show(state("light", ReportChartMode.COMPARE, ReportBreakdownView.LIST), mutableListOf())
-        compose.onNodeWithText("۲۰،۹۲۴،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("۲۰,۹۲۴,۰۰۰ ریال").assertExists()
         val bitmap = capture("reports-light.png")
         assertPixel(bitmap, 5, 5, 0xFFDFE8EE)
         assertPixel(bitmap, 365, 300, 0xFFE6EDF1)
@@ -157,7 +157,7 @@ class ReportsScreenScreenshotTest {
     fun dailyChartAndDonutDark() {
         show(state(null, ReportChartMode.DAILY, ReportBreakdownView.CHART), mutableListOf())
         compose.onNodeWithText("میانگین هزینه روزانه", substring = true).assertExists()
-        compose.onNodeWithText("۶۹۷،۴۶۷ ریال").assertExists()
+        compose.onNodeWithText("۶۹۷,۴۶۷ ریال").assertExists()
         compose.onNodeWithText("۳۰ آذر").assertExists()
         capture("reports-daily-chart-dark.png")
     }

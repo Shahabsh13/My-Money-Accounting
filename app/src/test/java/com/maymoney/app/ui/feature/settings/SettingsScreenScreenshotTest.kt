@@ -76,19 +76,21 @@ class SettingsScreenScreenshotTest {
         show(state(null), events)
         compose.onNodeWithText("تنظیمات پایه").assertExists()
         compose.onNodeWithText("۲۱:۰۰ · چک وام و قسط ۳ روز").assertExists()
-        compose.onNodeWithText("جداسازی ارقام").assertExists()
-        compose.onNodeWithText("ویرگول فارسی").assertExists()
+        // B154 (تفاوت عمدی، تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۷:۱۴): ردیف «جداسازی ارقام» حذف شد (WebView: «واحد پول و جداسازی ارقام»).
+        compose.onNodeWithText("جداسازی ارقام").assertDoesNotExist()
+        compose.onNodeWithText("ویرگول فارسی").assertDoesNotExist()
         compose.onNodeWithText("واحد پول و جداسازی ارقام").assertDoesNotExist()
+        assertEquals(3, state(null).view!!.rows.size)
         val bitmap = capture("settings-dark.png")
         assertPixel(bitmap, 100, 30, 0xFF181B20) // سربرگ
         assertPixel(bitmap, 150, 75, 0xFF252A32) // ردیف اول
         assertPixel(bitmap, 100, 600, 0xFF181B20) // زیر ردیف‌ها
-        for (title in listOf("تنظیمات صفحه اول", "قفل امنیتی", "اعلان‌ها", "جداسازی ارقام")) {
+        for (title in listOf("تنظیمات صفحه اول", "قفل امنیتی", "اعلان‌ها")) {
             compose.onNodeWithText(title).performSemanticsAction(SemanticsActions.OnClick)
         }
         compose.onNodeWithContentDescription("بازگشت").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(
-            listOf("action:HOME_WIDGETS", "action:SECURITY", "action:NOTIFICATIONS", "action:NUMBER_FORMAT", "back"),
+            listOf("action:HOME_WIDGETS", "action:SECURITY", "action:NOTIFICATIONS", "back"),
             events,
         )
     }
@@ -106,7 +108,7 @@ class SettingsScreenScreenshotTest {
         show(state(null, "values"), mutableListOf())
         compose.onNodeWithText("فعال").assertExists()
         compose.onNodeWithText("خاموش · چک وام و قسط ۷ روز").assertExists()
-        compose.onNodeWithText("اسلش (/)").assertExists()
+        compose.onNodeWithText("اسلش (/)").assertDoesNotExist() // B154: ردیف قالب ارقام حذف شد
         capture("settings-values-dark.png")
     }
 

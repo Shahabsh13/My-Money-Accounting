@@ -28,8 +28,8 @@ class PayambankViewModelTest {
         assertEquals("ریال", s.currencyLabel)
         val cards = s.view!!.cards
         assertEquals(listOf("بانک ملت", "بانک ملی", "بانک شتاب", "بلوبانک", "بانک سامان"), cards.map { it.bankName })
-        assertEquals("-۱،۴۵۰،۰۰۰", cards[0].amountText)
-        assertEquals("مانده: ۲۵،۸۰۰،۰۰۰", cards[0].balanceText)
+        assertEquals("-۱,۴۵۰,۰۰۰", cards[0].amountText)
+        assertEquals("مانده: ۲۵,۸۰۰,۰۰۰", cards[0].balanceText)
         assertEquals("سه‌شنبه، ۱۷ آذر ۱۴۰۵", cards[3].receivedLabel)
         assertEquals("بانک ملی", cards[1].accountName)
         f.vm.selectFilter(BankSmsFilter.UNREGISTERED)

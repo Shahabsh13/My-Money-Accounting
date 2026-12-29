@@ -96,8 +96,8 @@ class PayambankWriteViewModelTest {
         f.vm.setAnalyzerText("بانک صادرات ایران\nخرید پایانه فروشگاهی\nمبلغ: ۴۵۰,۰۰۰ ریال\nمانده: ۵,۲۰۰,۰۰۰ ریال")
         val r = f.vm.state.value.analyzer.result!!
         assertEquals("بانک صادرات ایران", r.bankName)
-        assertEquals("۴۵۰،۰۰۰", r.amountText)
-        assertEquals("۵،۲۰۰،۰۰۰", r.balanceText)
+        assertEquals("۴۵۰,۰۰۰", r.amountText)
+        assertEquals("۵,۲۰۰,۰۰۰", r.balanceText)
         assertEquals("صادرات", r.accountName)
         assertTrue(r.expenseSelected)
         f.vm.setAnalysisType("income")

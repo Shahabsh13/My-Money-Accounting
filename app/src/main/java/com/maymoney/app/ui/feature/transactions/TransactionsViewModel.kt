@@ -74,7 +74,7 @@ class TransactionsViewModel(
     private var receiptPosition = -1
     /** ردیف‌های تخت آخرین نمایه (برای نمایان کردن کارت با `H`). */
     private var entries: List<TransactionListEntry> = emptyList()
-    private var settings = HomeSettings(numberFormatRaw = null, themeRaw = null)
+    private var settings = HomeSettings(numberFormatRaw = com.maymoney.app.core.format.NumberFormatPreference.STANDARD, themeRaw = null)
     private val _state = MutableStateFlow(TransactionsUiState())
     /** فاز C (C-1c): فیلتر اعمال‌شده (`W`) و انتخابگر بازهٔ باز (`ul`)؛ فقط در حافظه. */
     private var applied = TransactionAdvancedFilter.DEFAULT

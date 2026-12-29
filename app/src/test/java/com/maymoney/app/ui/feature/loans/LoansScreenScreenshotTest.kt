@@ -94,7 +94,7 @@ class LoansScreenScreenshotTest {
         compose.onNodeWithText("وام مسکن").assertExists()
         compose.onNodeWithText("قسط معوقه دارد").assertExists()
         compose.onNodeWithText("تاریخ دریافت: دوشنبه، ۱۰ فروردین ۱۴۰۵ • ۱۲ قسط").assertExists()
-        compose.onNodeWithText("۵۰،۰۰۰،۰۰۰ ریال (۵ قسط)").assertExists()
+        compose.onNodeWithText("۵۰,۰۰۰,۰۰۰ ریال (۵ قسط)").assertExists()
         val bitmap = capture("loans-dark.png")
         assertPixel(bitmap, 5, 5, 0xFF0B111A)
         compose.onNodeWithText("ثبت وام جدید").performSemanticsAction(SemanticsActions.OnClick)
@@ -123,7 +123,7 @@ class LoansScreenScreenshotTest {
         compose.onNodeWithText("وجه قرعه‌کشی دریافت شده است").assertExists()
         // پرسش ۱۴ (A-3): خانهٔ دوم کارت قرعه‌کشی «مبلغ کل سهم:» با مبلغ کل (صندوق فامیلی ۶۰ میلیون).
         compose.onAllNodesWithText("مبلغ کل سهم:")[0].assertExists()
-        compose.onAllNodesWithText("۶۰،۰۰۰،۰۰۰ ریال")[0].assertExists()
+        compose.onAllNodesWithText("۶۰,۰۰۰,۰۰۰ ریال")[0].assertExists()
         capture("purchases-dark.png")
         compose.onNodeWithText("ثبت دریافت وجه قرعه").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(listOf("unwired:LOTTERY_RECEIVED"), events)

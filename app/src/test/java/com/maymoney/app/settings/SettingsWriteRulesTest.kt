@@ -170,20 +170,36 @@ class SettingsWriteRulesTest {
 
     private fun jsStorage(after: JsonObject) = after["storage"]!!.jsonObject.mapValues { it.value.jsonPrimitive.content }
 
-    /** نشان ردیف‌های WebView با تفاوت‌های ثبت‌شده: قفل از ذخیره (اصلاح ۱ + B114)، قالب ارقام بی «ریال · » (تصمیم ۳). */
+    /**
+     * نشان ردیف‌های WebView با تفاوت‌های ثبت‌شده: قفل از ذخیره (اصلاح ۱ + B114)؛ **B154** (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۷:۱۴): ردیف
+     * چهارم «واحد پول و جداسازی ارقام» در Native حذف شد (WebView همیشه چهار ردیف دارد — همین‌جا assert می‌شود).
+     */
     private fun expectedRows(after: JsonObject): List<String> {
         val rows = after["rows"]!!.jsonArray.map { it.jsonObject["badge"]!!.jsonPrimitive.content }
+        assertEquals(4, rows.size)
         val st = jsStorage(after)
         val lock = if (SettingsPageRules.lockEnabled(st["hesabno:lock"], st["hesabno:pin"])) SettingsPageRules.ACTIVE else SettingsPageRules.INACTIVE
-        return listOf(rows[0], lock, rows[2], rows[3].removePrefix("ریال · "))
+        return listOf(rows[0], lock, rows[2])
+    }
+
+    /** B154: پنجرهٔ «جداسازی ارقام» هرگز باز نمی‌شود ⇒ نمای مورد انتظار Native در جای پنجرهٔ قالب ارقام WebView «هیچ» است. */
+    private fun expectedDialog(after: JsonObject): JsonElement {
+        val d = after["dialog"]!!
+        return if (d is JsonObject && d["kind"]?.jsonPrimitive?.content == "numberFormat") JsonNull else d
+    }
+
+    /** B154: Native هرگز `hesabno:numFormat` نمی‌نویسد ⇒ کلیدهای قالب ارقام همان مقدار seed می‌مانند. */
+    private fun expectedStorage(s: JsonObject, after: JsonObject): Map<String, String> {
+        val seed = seed(s)
+        val formatKeys = setOf("hesabno:numFormat", "hesabno:number_format")
+        return jsStorage(after).filterKeys { it !in formatKeys } + seed.filterKeys { it in formatKeys }
     }
 
     private fun nativeRows(r: Run) = r.state.view!!.rows.map { it.badge }
 
-    /** WebView پیام «واحد پول و فرمت…» دارد؛ Native به تصمیم ۳ پیام بی «واحد پول». */
-    private fun expectedToasts(after: JsonObject) = after["toasts"]!!.jsonArray.map {
-        it.jsonPrimitive.content.let { t -> if (t == NumberFormatRules.WEBVIEW_TOAST) NumberFormatRules.TOAST else t }
-    }
+    /** WebView پیام «واحد پول و فرمت…» دارد؛ Native (B154) هیچ پیامی چون ذخیرهٔ قالب ارقام وجود ندارد. */
+    private fun expectedToasts(after: JsonObject) = after["toasts"]!!.jsonArray.map { it.jsonPrimitive.content }
+        .filter { it != NumberFormatRules.WEBVIEW_TOAST }
 
     private fun replay(s: JsonObject, check: (index: Int, after: JsonObject, r: Run) -> Unit = { _, _, _ -> }): Run {
         val r = run(s)
@@ -202,13 +218,39 @@ class SettingsWriteRulesTest {
             val name = s["name"]!!.jsonPrimitive.content
             replay(s) { i, after, r ->
                 val where = "$name step $i"
-                assertEquals("$where dialog", after["dialog"], dialog(r.state))
-                assertEquals("$where storage", jsStorage(after), storage(r))
+                assertEquals("$where dialog", expectedDialog(after), dialog(r.state))
+                assertEquals("$where storage", expectedStorage(s, after), storage(r))
                 assertEquals("$where toasts", expectedToasts(after), r.takeToasts())
                 // قفل در WebView تا «ذخیره» از state صفحه است؛ مقایسهٔ ردیف‌ها فقط وقتی هیچ پنجره‌ای باز نیست (B114).
                 if (after["dialog"] is JsonNull) assertEquals("$where rows", expectedRows(after), nativeRows(r))
             }
         }
+    }
+
+    @Test
+    fun b154NumberFormatRowIsGoneAndNothingIsSaved() {
+        // WebView (سند): «ذخیره» قالب را در `hesabno:numFormat` می‌نویسد، پیام می‌دهد و نشان ردیف چهارم عوض می‌شود.
+        val s = scenario("scenarios", "number-format")
+        val web = s["steps"]!!.jsonArray.map { it.jsonObject["after"]!!.jsonObject }
+        assertEquals("numberFormat", web[0]["dialog"]!!.jsonObject["kind"]!!.jsonPrimitive.content)
+        assertEquals(mapOf("hesabno:numFormat" to "slash"), jsStorage(web[2]))
+        assertEquals(listOf(NumberFormatRules.WEBVIEW_TOAST), web[2]["toasts"]!!.jsonArray.map { it.jsonPrimitive.content })
+        assertEquals("ریال · اسلش (/)", web[2]["rows"]!!.jsonArray[3].jsonObject["badge"]!!.jsonPrimitive.content)
+        assertEquals(mapOf("hesabno:numFormat" to "standard"), jsStorage(web.last()))
+        // Native (B154): سه ردیف، هیچ پنجره، هیچ نوشتن و هیچ پیامی در هر گام.
+        for (name in listOf("number-format", "number-format-legacy-key", "number-format-unknown")) {
+            val sc = scenario("scenarios", name)
+            val r = replay(sc) { i, _, r ->
+                assertNull("$name step $i", r.state.numberFormat)
+                assertEquals("$name step $i", 3, r.state.view!!.rows.size)
+                assertTrue("$name step $i", r.takeToasts().isEmpty())
+            }
+            assertEquals(name, seed(sc), r.store.values.toMap())
+            assertEquals(name, 0, r.store.upserts)
+        }
+        assertFalse(SettingsPageRules.view(com.maymoney.app.domain.model.SettingsPageSource()).rows.any {
+            it.kind == com.maymoney.app.domain.model.SettingsRowKind.NUMBER_FORMAT
+        })
     }
 
     @Test

@@ -57,7 +57,8 @@ object FiscalYearsTestData {
             explicitRootPositions = accounts.indices.filter { AccountExtraFields.isExplicitRoot(accounts[it]) }.toSet(),
             documentCount = transactions.size,
             today = s["today"]!!.jsonPrimitive.content,
-            numberFormat = opt("numFormat"),
+            // B154: مخزن صفحه همیشه «standard» می‌دهد (قالب ذخیره‌شدهٔ fixture `opt("numFormat")` دیگر خوانده نمی‌شود).
+            numberFormat = com.maymoney.app.core.format.NumberFormatPreference.STANDARD,
             bankLogos = keys.mapNotNull { k -> logos[k]?.let(BankLogoRepositoryImpl::decode)?.let { k to it } }.toMap(),
         )
     }

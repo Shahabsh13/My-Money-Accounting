@@ -38,8 +38,8 @@ class ChequesViewModelTest {
         assertNull(s.themeRaw)
         assertEquals("۴", s.pendingCountText)
         assertEquals(titles("all"), s.cards.map { it.card.title })
-        assertEquals("+ ۲۵،۰۰۰،۰۰۰ ریال", s.cards[0].amountText)
-        assertEquals("۱۲،۰۰۰،۰۰۰ ریال", s.cards[1].amountText)
+        assertEquals("+ ۲۵,۰۰۰,۰۰۰ ریال", s.cards[0].amountText)
+        assertEquals("۱۲,۰۰۰,۰۰۰ ریال", s.cards[1].amountText)
         assertEquals("تایید وصول به حساب", s.cards[0].card.pendingConfirmLabel)
         val bankHold = s.cards.single { it.card.metaChip != null }
         assertEquals(ChequeStatusKey.BANK_HOLD, bankHold.card.cardKey)
@@ -74,9 +74,9 @@ class ChequesViewModelTest {
         val s = vm.state.value
         assertEquals("light", s.themeRaw)
         // تصمیم صاحب پروژه (۱۴۰۵/۰۹/۲۱): «toman» ذخیره‌شده نادیده گرفته می‌شود؛ همیشه ریال، بدون ضریب.
-        assertEquals("+ ۲۵،۰۰۰،۰۰۰ ریال", s.cards[0].amountText)
+        assertEquals("+ ۲۵,۰۰۰,۰۰۰ ریال", s.cards[0].amountText)
         val partial = s.cards.single { it.card.title == "چک تسویه جزئی" }
-        assertEquals("پرداخت جایگزین: ۴٬۰۰۰٬۰۰۰ از ۱۰٬۰۰۰٬۰۰۰ ریال · مانده: ۶٬۰۰۰٬۰۰۰", partial.card.resolutionText)
+        assertEquals("پرداخت جایگزین: ۴,۰۰۰,۰۰۰ از ۱۰,۰۰۰,۰۰۰ ریال · مانده: ۶,۰۰۰,۰۰۰", partial.card.resolutionText)
         val melli = s.cards.single { it.card.accountValue == "بانک ملی" }
         assertEquals("ملی", melli.card.bankLogoKey)
         assertEquals(0, stored.writes)

@@ -153,7 +153,7 @@ class FamilyTrialScreenshotTest {
         val bitmap = capture("reports-trial" + (if (view == "main") "" else "-$view") + "-" + suffix(dark))
         if (view == "main") {
             assertPixel(bitmap, 5f, 300f, if (dark) 0xFF0B111A else 0xFFDFE8EE)
-            compose.onNodeWithText("اختلاف تراز: ۱۳۷،۰۱۴،۰۰۰ ریال").assertExists()
+            compose.onNodeWithText("اختلاف تراز: ۱۳۷,۰۱۴,۰۰۰ ریال").assertExists()
             if (dark) {
                 compose.onNodeWithTag("trial-group-group:expense").performSemanticsAction(SemanticsActions.OnClick)
                 compose.onNodeWithContentDescription("انتخاب بازه زمانی گزارش").performSemanticsAction(SemanticsActions.OnClick)

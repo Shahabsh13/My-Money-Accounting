@@ -186,7 +186,7 @@ class TransactionsFilterViewModelTest {
         vm.filterMode(true)
         vm.filterText(TransactionFilterActions.MIN_AMOUNT, "100000")
         vm.filterText(TransactionFilterActions.MAX_AMOUNT, "-5")
-        assertEquals("۱۰۰،۰۰۰", vm.state.value.filterPanel!!.draft.minAmount)
+        assertEquals("۱۰۰,۰۰۰", vm.state.value.filterPanel!!.draft.minAmount)
         assertEquals("", vm.state.value.filterPanel!!.draft.maxAmount)
         vm.filterProject("بازسازی")
         vm.filterText(TransactionFilterActions.RECEIVED_FROM, "ملت")
