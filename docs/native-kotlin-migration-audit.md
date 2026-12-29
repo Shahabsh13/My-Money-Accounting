@@ -2235,5 +2235,61 @@ commit `1e0f433` / run 51866760759. سربرگ (آیکون و عنوان) ۰٫۴
 - کد `b12531d` — run 52470769880: «Build debug APK» ❌ واقعی (۱۰۸۸ آزمون، ۴ شکست در `FiscalActionsScreenshotTest`): `manual*` سطر ۳۱۶ — مبلغ‌های گام ۲ («+۲۱۱،۴۷۰،۰۰۰ ریال»، «-۵۵،۸۲۷،۰۰۰ ریال») دو گره داشتند چون جزئیات دوره زیر پنجرهٔ تمام‌صفحهٔ «بستن دستی» در درخت معنایی می‌ماند؛ `reopenBlocked*` سطر ۲۸۸ — متن «بازگشایی مجدد سال مالی» غیرفعال در لایهٔ لمس‌گیر ریشهٔ جزئیات (`fiscalTap {}`) ادغام می‌شد و `OnClick` داشت (همان الگوی `8f07e4c`). «Accounting and UI regression tests» ✅.
 - اصلاح (همراه مستندات در انتظار): جزئیات زیر پنجرهٔ «بستن دستی» با `clearAndSetSemantics` از درخت معنایی بیرون می‌رود (کاملاً پوشیده است) و دکمهٔ عملیات غیرفعال گرهٔ معنایی خودش است (`semantics(mergeDescendants = true)` بی لمس)؛ بی تغییر ظاهر، هیچ آزمونی تغییر نکرد — `e7e0490` run 52472147728: «Build debug APK» ✅ (همهٔ آزمون‌های Android)، «Accounting and UI regression tests» ✅.
 - مقایسهٔ artifact `native-screenshots` همان run: همهٔ نماها ≤ ۰٫۸dp جز `fiscal-manual-step3` (ردیف‌های حساب‌های دائم هر کدام ۰٫۳۳dp پایین‌تر، تا ۲٫۹dp در ردیف هشتم: `padding(vertical = 7.5.dp)` در ۳x هر سو ۲۲٫۵px ⇒ ۲۳px گرد می‌شد) ⇒ اصلاح: ارتفاع صریح ردیف ۳۰ (با لوگوی بانک ۳۳) — `48180e2` run 52473604792 هر دو job ✅ (گام ۳ ≤ ۰٫۷dp)؛ گام ۳ ≤ ۰٫۷dp، ولی بازبینی چشمی side-by-side: ردیف آخرِ پیدا ۸٫۵dp زودتر بریده می‌شد (padding `p-2` بیرون ناحیهٔ اسکرول بود؛ در WebView `max-h-60 overflow-y-auto p-2` یک جعبه است) ⇒ padding درون ناحیهٔ اسکرول — **`9477cf8` run 52475045746: «Build debug APK» ✅ و «Accounting and UI regression tests» ✅ (head کد نهایی؛ جدول بالا از artifact همین run).**
-- `e7e0490` run 52472147728: «Accounting and UI regression tests» هم ✅ (هر دو job سبز). commit مستندات پایانی (✅ بخش ۲): شمارهٔ run آن در آغاز C-9b اینجا ثبت می‌شود.
+- `e7e0490` run 52472147728: «Accounting and UI regression tests» هم ✅ (هر دو job سبز). commit مستندات پایانی (✅ بخش ۲) `76f3113`: **run 52476406548 هر دو job ✅** (ثبت در آغاز C-9b).
 - **C-9 بخش ۲ ✅.** هیچ آزمونی حذف، Skip یا سست نشد؛ هیچ APK ساخته یا دانلود نشد.
+- **تأیید مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۱:۵۲:** B133/B134 پذیرفته شد (از موارد باز حذف شد). ساعت ۱۲:۲۹: سند افتتاحیهٔ C-9 چاپ نمی‌شود (فقط در «تراز اختتامیه» دیده می‌شود). متن پیام‌های B129/B132/B136 هنوز در بازبینی مالک است.
+
+## فاز C — C-9b: خروجی Excel/PDF گزارش‌ها و بایگانی «فایل‌های خروجی» (۲۰۲۶-۱۲-۲۹)
+
+> **وضعیت:** C-9b ✅ (head کد نهایی `be17399`، run 52492476638 هر دو job سبز؛ مقایسهٔ تصویری بیشینه ۰٫۷۷dp در سربرگ‌ها/کادرها/پانویس‌ها). شماره‌های B: **B138–B145** (شمارهٔ بعدی **B146**). همهٔ نوشتن‌ها فقط کلید `hesabno:exported_files` در `stored_values` پایگاه پیش‌نمایش `maymoney_native.db`؛ هرگز `kv_store`، هرگز `hesabno:currency` (همیشه «ریال»). **فاز D شروع نشد** (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۱:۵۲: فقط با اجازهٔ صریح).
+
+### تصمیم‌های مالک (۲۰۲۶-۱۲-۲۹ ساعت ۱۲:۲۹ +۰۳:۳۰)
+- (الف) سند افتتاحیهٔ C-9 **چاپ نمی‌شود** (هیچ خروجی برایش ساخته نشد).
+- (ب) **B142** — پیام راست برای «ذخیره»ی قلمی که محتوایش در بایگانی نیست.
+- (ج) متن پیام کوتاه اندروید پس از خروجی در میزبان پیش‌نمایش debug «فایل در Downloads ذخیره شد:\n<نام فایل>» تأیید شد.
+- **ساعت ۱۳:۱۱:** (۱) اسکرول افقی بدنهٔ جدول نمایشگر (بی شکستن) برای رکوردهای PDF مانده‌ها و ترازنامه هم (تصمیم شمارهٔ ۵)؛ (۲) انتخاب‌های B143–B145 پذیرفته شد.
+
+### چه ساخته شد
+- **بخش ۱ — «گزارش مانده ها» و «ترازنامه آزمایشی»:** «خروجی اکسل» (`X$`، `q$`) و «خروجی PDF» (`K$`، `Y$`) با برگردان بایت‌به‌بایت SheetJS 0.18.5 (`XlsxSheetWriter`، `XlsxPackageParts`، `ZipStoreWriter`) و همان متن HTML؛ رکورد در ابتدای `hesabno:exported_files` با `Vo` (`ExportedFilesWriteMapper.prepend`: برش `tableData` به ۲۵ ردیف، `contentHtml` فقط تا ۲۵۰۰۰ نویسه، قلم هم‌شناسه جایگزین، حداکثر ۲۵ قلم، کلیدهای ناشناخته بی‌اتلاف)؛ فایل برای میزبان debug (`ExportEffects`: Downloads با MediaStore). بایگانی: «ذخیره»/«ذخیره فایل» (SAF `CreateDocument`؛ پیام `yq` فقط پس از نوشتن موفق)، حذف یک قلم (`N`/`V$`) و «حذف همه» (`y`/`H$`). کد: `BalancesExportRules`، `TrialBalanceExportRules`، `ExportFileRules`، `EditExportedFilesUseCase`، `ExportedFilesWriteRepository(Impl)` (با `io` تزریقی)، `StoredValueDao.delete(storageKey)`، `JsJsonPrettyPrinter`، `ExportClock`/`ExportMoment`.
+- **بخش ۲ — «گزارش صورتحساب»:** «خروجی اکسل (Excel)» (`G$`) و «خروجی PDF و اشتراک‌گذاری» (`W$` + `window.__hesabnoShareOrExportStatement`) روی ردیف‌های دیده‌شدهٔ صفحه: فایل، رکورد، متن خلاصه در کلیپ‌بورد میزبان (`navigator.share` در WebView اندروید نیست) و پیام بالای صفحه «خروجی … صورتحساب «…» در فایل‌های خروجی ذخیره و دانلود شد ✓»؛ بی انتخاب حساب هیچ (`if (!f) return`). کد: `StatementExportRules`، مدل‌های `StatementExportItem`، `StatementExportTotals`، `StatementShareExport`، `StatementViewModel.exportExcel/exportPdf`.
+- **نمایشگر بایگانی:** رکوردهای PDF مانده‌ها (`K$`)، ترازنامه (`Y$`) و صورتحساب (`W$`) بومی نشان داده می‌شوند (HTML اجرا نمی‌شود): رنگ `.title` و خط `.header`، زیرعنوان با تاریخ 105، کادر اطلاعات (`ExportedHtmlMeta`)، سرستون‌های چندسطری با `rowspan`/`colspan` (`ExportedHtmlHeaderGrid`)، سبک هر خانه (`ExportedHtmlCell`: رنگ، پررنگ، `font-mono`، چینش)، ردیف جمع (`tr.total-row`، خط بالای ۲px)، کادر جمع‌ها و پانویس. **بدنهٔ جدول اسکرول افقی دارد** و ستون‌ها نمی‌شکنند (تصمیم مالک ۲۰۲۶-۱۲-۱۵ شمارهٔ ۵؛ برای مانده‌ها/ترازنامه تأیید مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۱۱).
+
+### اصلاح‌های فقط Native (WebView چه می‌کند / چرا اشکال است / Native چه می‌کند)
+- **B138 — «ذخیره»/خروجی در APK.** WebView در APK فایل را با `HnBridge.saveBackup` می‌نویسد: نام فارسی «_» می‌شود، نوع `application/octet-stream` و پیام «پشتیبان … ذخیره شد»؛ «ذخیره»ی بایگانی پیام را پیش از هر نوشتنی می‌دهد. چرا اشکال: فایل بی‌نام/بی‌نوع و پیام نادرست. Native: نام و نوع درست (Downloads/SAF) و پیام فقط پس از ذخیرهٔ موفق (`ExportedFilesViewModel.saveDone`).
+- **B139 — برگهٔ اکسل چپ‌به‌راست.** `X$`/`q$`/`G$` فقط `sheet["!views"]` را می‌گذارند که SheetJS 0.18.5 نمی‌خواند، پس فایل چپ‌به‌راست باز می‌شود. Native: `Workbook.Views[0].RTL` ⇒ `rightToLeft="1"` (همان خروجی SheetJS با گزینهٔ درست).
+- **B140 — HTML خام.** نام/کد/گروه سرفصل، شرح و طرف حساب بی گریز در HTML خروجی PDF؛ «R&D» یا «<» HTML نامعتبر می‌سازد. Native: گریز HTML (`ExportFileRules.html`).
+- **B141 — حذف و آرایهٔ نامعتبر.** `filter(a => a.id !== id)` همهٔ قلم‌های هم‌شناسه یا بی‌شناسه را پاک می‌کند؛ مقدار غیرآرایه `.map` را می‌شکند و هیچ نمی‌نویسد. Native: حذف فقط قلم همان جایگاه؛ مقدار نامعتبر ⇒ فهرست خالی پیش از افزودن.
+- **B142 — «ذخیره»ی قلم بی محتوا (تصمیم مالک ۱۲:۲۹).** HTML بلندتر از ۲۵۰۰۰ نویسه با `Vo` دور ریخته می‌شود (یا رکورد قدیمی محتوا ندارد)؛ WebView پیام «… در حافظه دستگاه شما ذخیره شد.» می‌دهد ولی هیچ فایلی نمی‌سازد. Native: هیچ درخواست ذخیره‌ای و پیام راست «محتوای فایل «…» در بایگانی موجود نیست؛ هیچ فایلی ذخیره نشد.».
+- **B143 — ماندهٔ منفی خالی.** `Ot` هر رشتهٔ دارای «-» را «» می‌کند، پس ماندهٔ منفی صورتحساب خالی چاپ می‌شد. Native: «-» پیش از ارقام.
+- **B144 — جمع‌های خالی.** `W$`/متن خلاصه `_e.totalDebits/totalCredits/balance` را می‌خوانند که وجود ندارند («جمع بدهکار:  ریال»، «۰ ریال»). Native: جمع گردش بدهکار/بستانکار بازه و ماندهٔ پایان بازه (همان رقم‌های صفحه).
+- **B145 — ستون‌های ناموجود.** WebView `amount`/`to`/`from` ناموجود ردیف را می‌خواند: بدهکار/بستانکار سند درآمد/هزینه «» و انتقال «۰»، طرف حساب خالی. Native: بدهکار/بستانکار از گردش واقعی ردیف، طرف حساب از کارت ردیف، مبلغ خلاصه = max(بدهکار، بستانکار)، تاریخ‌های یک‌دست.
+- **تأیید مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۱۱:** انتخاب‌های B143–B145 (علامت منفی، جمع‌های PDF = جمع گردش بدهکار/بستانکار بازه + ماندهٔ پایان بازه، طرف حساب از کارت، مبلغ خلاصه = max(بدهکار، بستانکار)، تاریخ‌های یک‌دست) پذیرفته شد؛ اسکرول افقی بدنهٔ جدول نمایشگر برای رکوردهای PDF مانده‌ها/ترازنامه هم صادق است (تصمیم شمارهٔ ۵).
+
+### آزمون‌ها
+- `ExportFileRulesTest` (۱۰؛ تفاضلی بایت‌به‌بایت با کد واقعی `067` از `tools/js/native-export-fixtures.cjs` ⇒ `app/src/test/resources/exports/js-export-fixtures.json`، پرچم‌های اصلاح خاموش)، `StatementExportRulesTest` (۳، همان روش برای `G$`/`W$`/اشتراک‌گذاری)، `ExportedHtmlReportMapperTest` (۳)، `ExportedFilesWriteViewModelTest` (۸؛ مخزن و use case واقعی روی `stored_values` درون‌حافظه)، `ExportedFilesActionsScreenshotTest` (۱۴)، `StatementExportScreenshotTest` (۴)، node `tests/native-export-fixtures.test.cjs`. `BackupPageRulesTest` و `ExportedFilesViewModelTest` فقط به مدل تازهٔ `ExportedHtmlReport` (کلید/مقدار، `headerRows`) سازگار شدند؛ هیچ assertion حذف یا سست نشد.
+- مرجع‌های WebView (تیره/روشن، `tools/reference-capture/screens/exported-actions.cjs`): `docs/references/phaseC/exported-{new,new-balances-table,new-balances-html,new-trial-html,delete-done,clear-done,save-done}-*`، `statement-export-{excel,pdf}-*`.
+
+### مقایسهٔ تصویری
+جدول (artifact `native-screenshots` run 52492476638 روی `be17399`؛ `/workspace/work/c9cmp/cmp.py` = منطق `text-delta.py --loose` + بازبینی چشمی side-by-side؛ dp = px CSS؛ تیره و روشن هر نما برابر):
+
+| نما (تیره و روشن، هر دو برابر) | جفت متن | بیشینهٔ ΔCy | میانگین | یادداشت |
+|---|---|---|---|---|
+| `exported-new` | ۵۳ | ۰٫۷۴dp | ۰٫۲۷ | ΔCx بزرگ فقط جعبهٔ `button`/بلوک مرجع در برابر جعبهٔ متن (مثلاً ردیف زمان با آیکن ساعت درون span مرجع؛ لبهٔ راست متن ≤ ۰٫۱) |
+| `exported-new-balances-table` | ۶۸ (+ ۷ کاذب) | ۰٫۷۷dp | ۰٫۱۶ | جدول `tableData` بی تغییر از A-4 |
+| `exported-new-balances-html` | ۷ سربرگ/کادر + عنوان، زیرعنوان، پانویس | ۰٫۷۷dp | ۰٫۲۵ | عنوان/زیرعنوان گزارش ۰٫۰۳؛ پانویس نسبت به پایین جدول ۳۹٫۶۷ در برابر ۳۹٫۷ (پیش از `be17399` ۸dp)؛ **بدنهٔ جدول عمدی** (اسکرول افقی بی شکستن، تصمیم ۵، تأیید ۱۳:۱۱؛ WebView سرستون‌ها را دوسطری و جدول را از لبه می‌برد ⇒ ارتفاع جدول و جای مطلق پانویس متفاوت) |
+| `exported-new-trial-html` | ۸ | ۱٫۰۳dp | ۰٫۳۵ | ۱٫۰۳ = «تعداد حساب‌ها:» در برابر جعبهٔ ۱۷px `<strong>` (در برابر جعبهٔ سطر ۱۴٫۶۷ قلم ۰٫۱۸)؛ عنوان/زیرعنوان ۰٫۰۳، فاصلهٔ کادر ← جدول ۰٫۱، پانویس ۰٫۰۳ (پیش ۸dp)؛ بدنهٔ جدول عمدی |
+| `exported-delete-done` | ۲۹ | ۰٫۷۴dp | ۰٫۲۹ | پیام حذف |
+| `exported-clear-done` | ۸ | ۰٫۶۴dp | ۰٫۳۵ | ΔCx ۲۵٫۷ فقط جعبهٔ عنوان سربرگ (مرجع بلوک) |
+| `exported-save-done` | ۳۷ | ۰٫۶۱dp | ۰٫۲۷ | پیام «ذخیره» |
+| `statement-export-excel` | ۲۱ (y < ۲۵۰) | ۰٫۴۴dp | ۰٫۲۴ | پیام بالای صفحه دوسطری (پیش از `be17399` ۸٫۳dp و بریده)؛ ردیف‌های زیر داده‌های متفاوت seed دارند (مرجع دادهٔ `main`، Native دادهٔ آزمون) و فقط چشمی دیده شدند |
+| `statement-export-pdf` | ۲۱ (y < ۲۵۰) | ۰٫۴۴dp | ۰٫۲۴ | همان |
+
+**بیشینهٔ کل بیرون از تفاوت عمدی بدنهٔ جدول: ۰٫۷۷dp بین جعبه‌های متن (۱٫۰۳ فقط در برابر جعبهٔ `<strong>`)؛ هیچ ناهمخوانی ناخواستهٔ بالای ~۱dp نماند.** تفاوت عمدی دیگر: «نام فایل» پانویس نمایشگر نام واقعی را نشان می‌دهد (WebView تاریخ آن را با 105 به «امروز، …» تبدیل می‌کند؛ از A-4).
+
+### commitها و CI
+- کد بخش ۱ `315f6ff` — run 52484855903: «Build debug APK» ❌ واقعی (کامپایل آزمون‌ها: ۹ جعل درون‌حافظهٔ `StoredValueDao` متد تازهٔ `delete(storageKey)` را نداشتند) ⇒ `915f6dc` (هر جعل همان رفتار `deleteAll` خود؛ هیچ assertion عوض نشد) — run 52486091386: آزمون‌ها ✅، APK ❌ واقعی (۹ آزمون نوشتن نتیجه را بی‌درنگ می‌خواندند ولی مخزن با `Dispatchers.IO` ناهمزمان می‌نوشت).
+- `1cc0e97` (مخزن با `io` تزریقی + بخش ۲ صورتحساب + B142–B145) — run 52488829428: «Accounting and UI regression tests» ✅، «Build debug APK» ❌ واقعی: ۳ آزمون `ExportedFilesWriteViewModelTest` (سطرهای ۶۱/۸۴/۲۰۳) دو خروجی پیاپی انتظار داشتند ولی ساعت ثابت آزمون به هر دو شناسهٔ `exp-1767000000000` می‌داد و `Vo` (مثل WebView) قلم هم‌شناسه را جایگزین می‌کند. پیام commit `1cc0e97` مرجع‌های `statement-export-*` و `exported-new-balances-html` را نام می‌برد که در آن commit نبودند (در `fa70576` آمدند).
+- `fa70576` (نمایشگر بومی رکوردهای PDF، `ExportedHtmlReportMapperTest`، آزمون‌های تصویری `exported-new-{trial,balances}-html`، مرجع‌ها؛ ساعت آزمون پیش‌رونده `advancingClock()` + آزمون `aSecondExportWithTheSameTimestampReplacesTheRecordLikeVo`) — **run 52490238476 هر دو job ✅**. مقایسهٔ artifact آن: پیام بالای صفحهٔ صورتحساب ۸٫۳dp بالاتر و ابتدای متن بریده (`WebText` تک‌سطری؛ WebView دو سطر در ۳۱۲٫۱dp) و پانویس نمایشگر رکوردهای بی کادر جمع ۸dp بالاتر (`table { margin-bottom: 16px }` و `.footer { margin-top: 24px }` روی هم می‌افتند ⇒ ۲۴).
+- `be17399` (پیام دوسطری با padding = CSS + ۱؛ فاصلهٔ ۲۴ پیش از پانویس) — **run 52492476638: «Build debug APK» ✅ و «Accounting and UI regression tests» ✅** (head کد نهایی؛ جدول بالا از artifact همین run).
+- commit مستندات پایانی (✅ C-9b، با تصمیم‌های مالک ۱۲:۲۹ و ۱۳:۱۱): شمارهٔ run آن در آغاز کار بعدی اینجا ثبت می‌شود.
+- **C-9b ✅.** هیچ آزمونی حذف، Skip یا سست نشد؛ هیچ APK ساخته یا دانلود نشد (فقط artifact `native-screenshots`)؛ فاز D شروع نشد.

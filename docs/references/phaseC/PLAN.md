@@ -65,8 +65,8 @@ its record shape, never the key itself).
 | C-8b2 | Eye (hidden amounts, memory only like WebView) shared with the transactions list; `hesabno:numFormat` applied to every amount (incl. the legacy `hesabno:number_format` fallback and the hardcoded «٬» spots, B122). Split off C-8b; reports state moved to C-8b3. | ✅ code `fab3d8a`, test fix `a481217` (see §17); B122 |
 | C-8b3 | Remembered reports mode / simple-report settings / date filter (`hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter`). Split off C-8b2. | ✅ code `a413d43` (see §18); B123 |
 | C-8c | Permissions page (per-permission switch, reset defaults, grant all with Android runtime permission requests; notification-permission request of «ذخیره اعلان‌ها») + profile «ذخیره و تأیید» + one-time membership-date write (item 8 decision 7). Split off C-8. | ✅ code `aaddd0e` (see §19); B124–B127 |
-| C-9 | Fiscal years: «+» new period, auto-close bar, auto close, manual step-by-step close (closing + opening documents), reopen. Split on 2026-12-28 (exports moved to C-9b). **Part 1** ✅ («+» new period write + auto-close/reopen confirm dialogs, §20). **Part 2** (auto close, manual 4-step close, reopen writes): owner approved all four proposals on 2026-12-29 10:01 (B128–B131, + B132). | ✅ part 1 + part 2 (`9477cf8`, run 52475045746 both green; §21); C-9b next |
-| C-9b | Report Excel/PDF exports + the exported-files archive («ذخیره» save file, delete one, clear all). Split off C-9. | planned |
+| C-9 | Fiscal years: «+» new period, auto-close bar, auto close, manual step-by-step close (closing + opening documents), reopen. Split on 2026-12-28 (exports moved to C-9b). **Part 1** ✅ («+» new period write + auto-close/reopen confirm dialogs, §20). **Part 2** (auto close, manual 4-step close, reopen writes): owner approved all four proposals on 2026-12-29 10:01 (B128–B131, + B132). | ✅ part 1 + part 2 (`9477cf8`, run 52475045746 both green; docs `76f3113` run 52476406548 both green; §21); B133/B134 confirmed by the owner 2026-12-29 11:52 |
+| C-9b | Report Excel/PDF exports + the exported-files archive («ذخیره» save file, delete one, clear all). Split off C-9. Part 1 balances/trial-balance exports + archive actions; part 2 statement exports + native archive viewer for PDF records. | ✅ code `315f6ff`, `915f6dc`, `1cc0e97`, `fa70576`, `be17399` (run 52492476638 both green; §22); B138–B145 |
 | — | Backup/restore page | deferred to the owner review |
 
 ## 3. C-1 — what was built
@@ -514,5 +514,28 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
   showed step-3 row drift up to 2.9dp (padding rounding) ⇒ `48180e2` (explicit row heights) run 52473604792 both ✅, and the last row clipped 8.5dp early ⇒
   `9477cf8` (padding inside the scroll area) run 52475045746 both ✅. Comparison (artifact of 52475045746): all new views ≤ 0.8dp (table in audit);
   intended differences: B131/B133/B134 numbers, B137 header/period count, list after reopen without the 1406 card (B130).
-- **Owner review:** B133/B134 (beyond the four approved proposals) await owner confirmation; Native wording of B129/B132/B136 messages awaits review.
-- **Next:** C-9b (report exports + exported-files archive) — not started.
+- **Owner review:** B133/B134 **confirmed by the owner 2026-12-29 11:52**; Native wording of B129/B132/B136 messages still awaits review. Owner 2026-12-29 12:29: the opening document is not printed.
+- **Next:** C-9b ✅ (§22). Docs commit `76f3113`: run 52476406548 both jobs green.
+
+## 22. C-9b ✅ — what was built (code `315f6ff`, `915f6dc`, `1cc0e97`, `fa70576`, `be17399`; run 52492476638 both jobs green)
+- **Scope:** only `hesabno:exported_files` in `stored_values` of the preview DB (never `kv_store`, never `hesabno:currency`; always rial).
+  Part 1: «گزارش مانده ها» Excel/PDF (`X$`/`K$`) and «ترازنامه آزمایشی» Excel/PDF (`q$`/`Y$`) as a byte-exact port of SheetJS 0.18.5
+  (`XlsxSheetWriter`, `XlsxPackageParts`, `ZipStoreWriter`) + the HTML builders; record prepended with `Vo`; archive «ذخیره» (SAF in the debug host,
+  toast only after success), delete one, clear all. Part 2: «گزارش صورتحساب» Excel / «PDF و اشتراک‌گذاری» (`G$`/`W$`/`__hesabnoShareOrExportStatement`:
+  file, record, clipboard summary, page toast); native archive viewer for `K$`/`Y$`/`W$` PDF records (title/accent colour, meta box, rowspan/colspan
+  header grid, per-cell style, total rows, totals box; table body scrolls horizontally per owner decision 2026-12-15 #5).
+- **Fixes (audit «فاز C — C-9b»):** B138 correct file name/type + toast only after a successful save; B139 RTL sheet (`Workbook.Views[0].RTL`); B140 HTML
+  escaping of user text; B141 delete only that record / invalid array ⇒ empty list; B142 truthful message when a record's content was dropped (owner
+  2026-12-29 12:29); B143 negative balance keeps «-»; B144 statement PDF/summary totals = period debit/credit movement + end balance; B145 debit/credit
+  from the real row movement, counterparty from the card, summary amount = max(debit, credit), normalised dates. Next B number: **B146**.
+- **Tests:** `ExportFileRulesTest` (10) and `StatementExportRulesTest` (3) differential vs the real `067` (`tools/js/native-export-fixtures.cjs` ⇒
+  `js-export-fixtures.json`), `ExportedHtmlReportMapperTest` (3), `ExportedFilesWriteViewModelTest` (8), `ExportedFilesActionsScreenshotTest` (14),
+  `StatementExportScreenshotTest` (4), node `tests/native-export-fixtures.test.cjs`.
+- **References:** `docs/references/phaseC/exported-{new,new-balances-table,new-balances-html,new-trial-html,delete-done,clear-done,save-done}-*`,
+  `statement-export-{excel,pdf}-*` (`tools/reference-capture/screens/exported-actions.cjs`).
+- **CI / comparison:** `315f6ff` run 52484855903 ❌ (9 test DAO fakes lacked `delete`) ⇒ `915f6dc` run 52486091386 ❌ (async IO writes) ⇒ `1cc0e97`
+  run 52488829428 APK ❌ (fixed test clock merged two exports via `Vo` same-id replacement) ⇒ `fa70576` run 52490238476 both ✅; side-by-side: statement toast
+  clipped/one line (8.3dp) and viewer footer 8dp high ⇒ `be17399` run 52492476638 both ✅. Max deviation 0.77dp outside the intended table-body difference (table in audit).
+- **Owner decisions 2026-12-29 13:11:** viewer horizontal scroll (no wrapping) applies to balances/trial-balance PDF records too (decision #5); B143–B145 choices approved.
+- **Phase C is complete** except the recorded deferrals (backup page after all phases, roadmap step 7). **Phase D starts only on the owner's explicit go-ahead.**
+
