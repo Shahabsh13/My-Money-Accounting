@@ -65,7 +65,7 @@ its record shape, never the key itself).
 | C-8b2 | Eye (hidden amounts, memory only like WebView) shared with the transactions list; `hesabno:numFormat` applied to every amount (incl. the legacy `hesabno:number_format` fallback and the hardcoded «٬» spots, B122). Split off C-8b; reports state moved to C-8b3. | ✅ code `fab3d8a`, test fix `a481217` (see §17); B122 |
 | C-8b3 | Remembered reports mode / simple-report settings / date filter (`hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter`). Split off C-8b2. | ✅ code `a413d43` (see §18); B123 |
 | C-8c | Permissions page (per-permission switch, reset defaults, grant all with Android runtime permission requests; notification-permission request of «ذخیره اعلان‌ها») + profile «ذخیره و تأیید» + one-time membership-date write (item 8 decision 7). Split off C-8. | ✅ code `aaddd0e` (see §19); B124–B127 |
-| C-9 | Fiscal years: «+» new period, auto-close bar, auto close, manual step-by-step close (closing + opening documents), reopen. Split on 2026-12-28 (exports moved to C-9b). **Part 1** ✅ («+» new period write + auto-close/reopen confirm dialogs, §20). **Part 2** (auto close, manual 4-step close, reopen writes) waits for the owner's answers to the four questions in §20. | part 1 ✅ / part 2 blocked on owner |
+| C-9 | Fiscal years: «+» new period, auto-close bar, auto close, manual step-by-step close (closing + opening documents), reopen. Split on 2026-12-28 (exports moved to C-9b). **Part 1** ✅ («+» new period write + auto-close/reopen confirm dialogs, §20). **Part 2** (auto close, manual 4-step close, reopen writes): owner approved all four proposals on 2026-12-29 10:01 (B128–B131, + B132). | part 1 ✅ / part 2 in progress |
 | C-9b | Report Excel/PDF exports + the exported-files archive («ذخیره» save file, delete one, clear all). Split off C-9. | planned |
 | — | Backup/restore page | deferred to the owner review |
 
@@ -480,5 +480,11 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
   4. `yS` sums `Math.abs(balance)` of temporary accounts: an income account whose refunds exceed it is counted as income. Proposal: signed balances.
   - Planned fix without a question (part 2, B number then): with every period closed `Iq` returns a closed year and the bar offers to close it again; Native
     will not open the dialog for a closed year.
-- **Next:** C-9 part 2 after the owner's answers (auto close `G4`, manual 4-step wizard `P` + `G4`, reopen `Bq`), then C-9b.
+- **CI:** code `a216fee` + test fixes `17ada05`, `8f07e4c`; **`8f07e4c` run 52389628292 both jobs ✅**. Visual comparison (12 pairs incl. both auto-confirm views):
+  max |ΔCy| 0.5dp (table in the audit). Part 1 ✅.
+- **Owner decisions 2026-12-29 10:01 — all four proposals approved:** (1) B128 balances carry only through `initialBalance`; the opening document is a year
+  record (viewable/printable), not a live ledger document; (2) B129 reopen only the latest closed year and only while its successor holds nothing but the
+  opening document, else the button is disabled with a Persian explanation; no data lost; (3) B130 reopen removes its own closing document and the
+  successor's opening record/year state; (4) B131 signed temporary balances (no `Math.abs`); plus the planned B132 (no close offer for a closed year).
+- **Next:** C-9 part 2 (in progress: auto close `G4`, manual 4-step wizard `P` + `G4`, reopen `Bq`, with B128–B132), then C-9b.
 
