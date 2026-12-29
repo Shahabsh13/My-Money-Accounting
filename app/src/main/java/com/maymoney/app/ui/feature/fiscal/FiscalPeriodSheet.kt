@@ -203,7 +203,8 @@ private fun Action(
 ) {
     Row(
         Modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.4f).fiscalBox(bg, border, RoundedCornerShape(15.dp))
-            .then(if (enabled) Modifier.fiscalTap(onClick) else Modifier)
+            // غیرفعال ⇒ گرهٔ معنایی خودش (بی لمس) تا متنش در لایهٔ لمس‌گیر پنجره (`fiscalTap {}` ریشه) ادغام نشود (B129؛ run 52470769880).
+            .then(if (enabled) Modifier.fiscalTap(onClick) else Modifier.semantics(mergeDescendants = true) {})
             .padding(if (border != null) 14.125.dp else 13.125.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

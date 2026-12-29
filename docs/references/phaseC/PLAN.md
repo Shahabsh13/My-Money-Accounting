@@ -65,7 +65,7 @@ its record shape, never the key itself).
 | C-8b2 | Eye (hidden amounts, memory only like WebView) shared with the transactions list; `hesabno:numFormat` applied to every amount (incl. the legacy `hesabno:number_format` fallback and the hardcoded «٬» spots, B122). Split off C-8b; reports state moved to C-8b3. | ✅ code `fab3d8a`, test fix `a481217` (see §17); B122 |
 | C-8b3 | Remembered reports mode / simple-report settings / date filter (`hesabno:reportsMode`, `hesabno:simpleReports_*`, `hesabno:reports_dateFilter`). Split off C-8b2. | ✅ code `a413d43` (see §18); B123 |
 | C-8c | Permissions page (per-permission switch, reset defaults, grant all with Android runtime permission requests; notification-permission request of «ذخیره اعلان‌ها») + profile «ذخیره و تأیید» + one-time membership-date write (item 8 decision 7). Split off C-8. | ✅ code `aaddd0e` (see §19); B124–B127 |
-| C-9 | Fiscal years: «+» new period, auto-close bar, auto close, manual step-by-step close (closing + opening documents), reopen. Split on 2026-12-28 (exports moved to C-9b). **Part 1** ✅ («+» new period write + auto-close/reopen confirm dialogs, §20). **Part 2** (auto close, manual 4-step close, reopen writes): owner approved all four proposals on 2026-12-29 10:01 (B128–B131, + B132). | part 1 ✅ / part 2 in progress |
+| C-9 | Fiscal years: «+» new period, auto-close bar, auto close, manual step-by-step close (closing + opening documents), reopen. Split on 2026-12-28 (exports moved to C-9b). **Part 1** ✅ («+» new period write + auto-close/reopen confirm dialogs, §20). **Part 2** (auto close, manual 4-step close, reopen writes): owner approved all four proposals on 2026-12-29 10:01 (B128–B131, + B132). | part 1 ✅ / part 2 code `b12531d` in CI (§21) |
 | C-9b | Report Excel/PDF exports + the exported-files archive («ذخیره» save file, delete one, clear all). Split off C-9. | planned |
 | — | Backup/restore page | deferred to the owner review |
 
@@ -488,3 +488,25 @@ None for C-1: every behaviour follows WebView except B39/B40, which are clear da
   successor's opening record/year state; (4) B131 signed temporary balances (no `Math.abs`); plus the planned B132 (no close offer for a closed year).
 - **Next:** C-9 part 2 (in progress: auto close `G4`, manual 4-step wizard `P` + `G4`, reopen `Bq`, with B128–B132), then C-9b.
 
+## 21. C-9 (part 2) — what was built (code `b12531d`, CI pending)
+- **Scope:** auto close («بستن و ایجاد دوره جدید», `Oe` ⇒ `G4` auto), the full-screen 4-step manual close wizard (exact port of `P`; «تایید و صدور
+  اسناد» ⇒ `G4` manual) and reopen («تایید بازگشایی», `pe` ⇒ `Bq`), each write in one Room transaction on `fiscal_years`,
+  `hesabno:active_fiscal_year_id`, `hesabno:accounts_v5` (`accounts`) and `transactions`/`transaction_legs` of the preview DB. Never `kv_store`/`hesabno:currency`.
+- **Fixes (audit «فاز C — C-9: … بخش ۲»):** B128 opening document = record `openingDocument` on the new year; balances only via `initialBalance`
+  = own balance (tree balance minus direct children) of every non-temporary account, destination + net, temporaries 0, verified with the
+  ledger engine (mismatch ⇒ refuse); B129 reopen guard (latest closed year only; next year holds only opening docs; accounts unchanged) with
+  disabled button + Persian message; B130 reopen drops its closing document, the auto-created next year and the closing keys (close ⇒ reopen
+  restores the exact data); B131 signed temporary balances; B132 no close for a closed active year (toast); B133 P/L from own balances (WebView
+  counts parent + child twice); B134 inactive accounts closed/carried too; B135 an existing `fy-<year>` period is kept (unique id), non-numeric doc
+  keys skipped; B136 missing profit destination ⇒ refuse; B137 real wizard step / period count (WebView's digit layer leaves them stale).
+  Next B number: **B138**.
+- **Code:** `FiscalCloseRules`, `FiscalReopenRules`, `EditFiscalYearsUseCase.close/reopenChecks/reopen`, models `FiscalCloseRequest`,
+  `FiscalCloseSnapshot`, `FiscalYearArchive`, `FiscalCarriedBalance`, `FiscalCloseLine`, `FiscalCloseSummary`, `FiscalOpeningDocument`, `FiscalYearWrite`,
+  `FiscalClosePlan`, `FiscalReopenPlan`, `FiscalReopenCheck`, `FiscalCloseDecision`; `FiscalCloseDao` (new DAO, no schema change), `FiscalCloseMapper`,
+  `FiscalYearWriteRepositoryImpl.closeSnapshot/applyClose/applyReopen`; UI `FiscalManualCloseDialog`, `FiscalManualPalette`, `FiscalManualCloseUi`,
+  `FiscalManualRowUi`, `FiscalDetailUi.reopenBlocked`, wired final buttons; `FiscalYearPageRules.preview` now Native (B131/B133/B134), `webViewPreview` kept.
+- **Tests:** `FiscalCloseRulesTest` (11, differential vs the real `G4`/`Bq`: `js-fiscal-close-fixtures.json`, 7 scenarios), `FiscalYearPageRulesTest`
+  (+1 Native preview test; reference test uses `webViewClosing = true`), `FiscalYearsWriteRulesTest` (B129 divergence recorded), `FiscalActionsScreenshotTest`
+  (`fiscal-{auto-done,reopen-done,reopen-blocked,manual-step1..4,all-closed}`), node `tests/native-fiscal-write-fixtures.test.cjs` (+2).
+- **References:** `docs/references/phaseC/fiscal-{manual-step1..4,auto-done,reopen-done}-{dark,light}` new, `fiscal-reopen-confirm` recaptured after closing 1405.
+- **Next:** C-9b (report exports + exported-files archive).

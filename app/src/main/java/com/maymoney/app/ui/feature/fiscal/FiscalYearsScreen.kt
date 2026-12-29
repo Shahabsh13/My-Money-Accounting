@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -112,7 +113,8 @@ fun FiscalYearsScreen(
             }
             BottomBar(p) { onUnwired(FiscalYearsUnwiredAction.AUTO_BAR); dialogs.onAutoClose() }
             val detail = state.detail
-            if (detail != null) {
+            // پنجرهٔ تمام‌صفحهٔ «بستن دستی» جزئیات زیرش را کاملاً می‌پوشاند ⇒ جزئیات از درخت معنایی بیرون (متن‌های تکراری مبلغ؛ run 52470769880).
+            if (detail != null) Box(if (state.manual != null) Modifier.clearAndSetSemantics {} else Modifier) {
                 FiscalPeriodSheet(
                     detail = detail,
                     p = p,
