@@ -103,7 +103,8 @@ class FiscalYearPageRulesTest {
 
     private fun checkScenario(name: String, checkTrial: Boolean = true) {
         val s = scenario(name)
-        val view = FiscalYearPageRules.view(source(name))
+        // پیش‌نمایش بستن WebView (`yS`) تا برابری با کد واقعی بماند؛ ارقام Native (B131/B133/B134) در آزمون C-9 پایین.
+        val view = FiscalYearPageRules.view(source(name), webViewClosing = true)
         val list = s["list"]!!.jsonObject
         assertEquals("$name count", list.s("count"), view.countText)
         val refCards = list["cards"]!!.jsonArray.map { it.jsonObject }
@@ -276,7 +277,7 @@ class FiscalYearPageRulesTest {
         assertEquals("+۲۵۰،۰۰۰", FiscalYearPageRules.prefixed('-', negativeExpense.amount!!, "،"))
         val loan = FiscalYearPageRules.closingAccounts(closed).first { it.accountName == "وام مسکن" }
         assertEquals("-۵۰،۰۰۰،۰۰۰", FiscalYearPageRules.amount(loan.endingBalance!!, "،"))
-        val lossPreview = FiscalYearPageRules.view(source("loss")).preview
+        val lossPreview = FiscalYearPageRules.view(source("loss"), webViewClosing = true).preview
         assertEquals("-۲۴۴/۹۷۷/۰۰۰", FiscalYearPageRules.prefixed('+', lossPreview.netProfitLoss, "/"))
     }
 
@@ -402,5 +403,31 @@ class FiscalYearPageRulesTest {
         assertEquals(-3L, odd.summary!!.netProfitLoss)
         assertEquals(1, odd.archivedDocuments!!.size)
         assertTrue(odd.archivedDocuments!![0].invalidAmount)
+    }
+
+    /**
+     * C-9 بخش ۲ (B131/B133/B134، ممیزی «فاز C — C-9»): پیش‌نمایش بستن Native همان ارقامی است که بسته می‌شود. WebView (`yS`) درآمد/هزینه را
+     * با `Math.abs` و ماندهٔ درختی والد و فرزند هر دو جمع می‌زد و سرفصل غیرفعال را کنار می‌گذاشت.
+     */
+    @Test
+    fun c9NativeClosingPreviewUsesOwnSignedBalancesOfEveryTemporaryAccount() {
+        val web = FiscalYearPageRules.view(source("main"), webViewClosing = true).preview
+        val native = FiscalYearPageRules.view(source("main")).preview
+        // WebView: «خوراک» ۵٬۸۹۰٬۰۰۰ (با «نان و لبنیات») + «نان و لبنیات» ۱٬۳۲۰٬۰۰۰ دوباره؛ «سرگرمی قدیمی» غیرفعال (۷۰۰٬۰۰۰) بیرون.
+        assertEquals(211_470_000L, web.totalIncome)
+        assertEquals(56_447_000L, web.totalExpense)
+        assertEquals(155_023_000L, web.netProfitLoss)
+        assertEquals(12, web.temporaryAccounts.size)
+        // Native: هزینه = ۵۶٬۴۴۷٬۰۰۰ − ۱٬۳۲۰٬۰۰۰ (B133) + ۷۰۰٬۰۰۰ (B134).
+        assertEquals(211_470_000L, native.totalIncome)
+        assertEquals(55_827_000L, native.totalExpense)
+        assertEquals(155_643_000L, native.netProfitLoss)
+        assertEquals(13, native.temporaryAccounts.size)
+        assertTrue(native.temporaryAccounts.any { it.name == "سرگرمی قدیمی" && it.endingBalance == 700_000L })
+        assertEquals(web.permanentAccounts, native.permanentAccounts)
+        assertEquals(web.newFiscalYearTitle, native.newFiscalYearTitle)
+        val loss = FiscalYearPageRules.view(source("loss")).preview
+        assertEquals(-244_357_000L, loss.netProfitLoss)
+        assertEquals(-244_977_000L, FiscalYearPageRules.view(source("loss"), webViewClosing = true).preview.netProfitLoss)
     }
 }

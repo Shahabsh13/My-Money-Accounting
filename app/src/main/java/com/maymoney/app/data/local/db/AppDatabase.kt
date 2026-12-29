@@ -10,6 +10,7 @@ import com.maymoney.app.data.local.dao.CatalogItemDao
 import com.maymoney.app.data.local.dao.CatalogMetaDao
 import com.maymoney.app.data.local.dao.ChequeDao
 import com.maymoney.app.data.local.dao.DataHealthDao
+import com.maymoney.app.data.local.dao.FiscalCloseDao
 import com.maymoney.app.data.local.dao.FiscalYearDao
 import com.maymoney.app.data.local.dao.InstallmentDao
 import com.maymoney.app.data.local.dao.LedgerDao
@@ -84,6 +85,9 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun installmentDao(): InstallmentDao
     abstract fun budgetDao(): BudgetDao
     abstract fun fiscalYearDao(): FiscalYearDao
+
+    /** فاز C (C-9 بخش ۲): بستن/بازگشایی سال مالی (بدون تغییر شِما). */
+    abstract fun fiscalCloseDao(): FiscalCloseDao
     abstract fun shortcutDao(): ShortcutDao
     abstract fun catalogItemDao(): CatalogItemDao
     abstract fun catalogMetaDao(): CatalogMetaDao

@@ -6,6 +6,7 @@ import com.maymoney.app.data.mapper.json.LegacyJson
 import com.maymoney.app.domain.model.FiscalYear
 import com.maymoney.app.domain.model.LegacyId
 import com.maymoney.app.domain.usecase.fiscal.FiscalPeriodWriteRules
+import com.maymoney.app.domain.usecase.fiscal.FiscalReopenRules
 import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -67,6 +68,12 @@ class FiscalYearsWriteRulesTest {
         }
     }
 
+    /**
+     * B129 (C-9 بخش ۲، تصمیم مالک ۲۰۲۶-۱۲-۲۹): در دادهٔ `main` سال ۱۴۰۴ بسته است ولی سال بعدش ۳۹ سند زنده دارد؛ WebView پنجرهٔ بازگشایی را
+     * باز می‌کند (و `Bq` آن ۳۹ سند را پاک می‌کرد)، Native دکمه را غیرفعال و پیام نگهبان را نشان می‌دهد. این واگرایی ثبت‌شده صریح سنجیده می‌شود.
+     */
+    private val reopenBlocked = mutableSetOf<FiscalYearsWriteTestStore>()
+
     private fun perform(st: FiscalYearsWriteTestStore, action: String, arg: JsonElement) {
         val vm = st.vm
         val s = vm.state.value
@@ -85,12 +92,20 @@ class FiscalYearsWriteRulesTest {
                 s.newPeriod != null -> vm.closeNewPeriod()
                 s.reopen != null -> vm.closeReopen()
                 s.autoClose != null -> vm.closeAutoClose()
+                st in reopenBlocked -> reopenBlocked.remove(st) // WebView «انصراف» پنجره‌ای را می‌بندد که Native باز نکرد.
                 else -> error("no dialog to close")
             }
             "bar", "detailAutoClose" -> vm.openAutoClose()
             "check" -> vm.setAutoConfirmed(arg.jsonPrimitive.booleanOrNull == true)
             "card" -> vm.selectPeriod(arg.jsonPrimitive.int)
-            "reopen" -> vm.openReopen()
+            "reopen" -> {
+                val blocked = s.detail?.reopenBlocked
+                if (blocked != null) {
+                    assertEquals(FiscalReopenRules.successorHasDocuments("سال مالی 1405", 39), blocked)
+                    reopenBlocked += st
+                }
+                vm.openReopen()
+            }
             else -> error("unknown action $action")
         }
     }
@@ -126,8 +141,15 @@ class FiscalYearsWriteRulesTest {
         }
         assertEquals(label, after["autoCloseOpen"]!!.jsonPrimitive.content.toBoolean(), s.autoClose != null)
         after["autoCloseConfirmEnabled"].textOrNull()?.let { assertEquals(label, it.toBoolean(), s.autoClose!!.confirmed) }
-        assertEquals(label, after["reopenOpen"]!!.jsonPrimitive.content.toBoolean(), s.reopen != null)
-        assertEquals(label, after["reopenTitle"].textOrNull(), s.reopen?.title)
+        if (st in reopenBlocked) {
+            // WebView: پنجرهٔ «بازگشایی سال مالی بسته‌شده» باز است؛ Native (B129): بی پنجره.
+            assertEquals(label, true, after["reopenOpen"]!!.jsonPrimitive.content.toBoolean())
+            assertEquals(label, "سال مالی 1404", after["reopenTitle"].textOrNull())
+            assertNull(label, s.reopen)
+        } else {
+            assertEquals(label, after["reopenOpen"]!!.jsonPrimitive.content.toBoolean(), s.reopen != null)
+            assertEquals(label, after["reopenTitle"].textOrNull(), s.reopen?.title)
+        }
     }
 
     @Test
@@ -136,11 +158,14 @@ class FiscalYearsWriteRulesTest {
         st.vm.openAutoClose()
         val ui = st.vm.state.value.autoClose!!
         assertEquals("سال مالی 1405", ui.yearTitle)
-        assertEquals("+۱۵۵،۰۲۳،۰۰۰ ریال", ui.netText)
-        assertEquals("۱۲ حساب", ui.temporaryText)
+        // C-9 بخش ۲ (B131/B133/B134): پیش‌نمایش Native همان ارقامی است که بسته می‌شود؛ WebView «+۱۵۵،۰۲۳،۰۰۰ ریال» و «۱۲ حساب»
+        // (`FiscalYearPageRulesTest.c9NativeClosingPreviewUsesOwnSignedBalancesOfEveryTemporaryAccount`، `FiscalCloseRulesTest`).
+        assertEquals("+۱۵۵،۶۴۳،۰۰۰ ریال", ui.netText)
+        assertEquals("۱۳ حساب", ui.temporaryText)
         assertEquals("۸ حساب", ui.permanentText)
         assertEquals("سال مالی 1406", ui.newYearTitle)
-        // دکمهٔ نهایی تا تصمیم مالک (بخش ۲) چیزی نمی‌نویسد.
+        // باز کردن پنجره هیچ نمی‌نویسد (بی تیک دکمهٔ نهایی کاری نمی‌کند).
+        st.vm.confirmAutoClose()
         assertEquals(0, st.writes)
     }
 

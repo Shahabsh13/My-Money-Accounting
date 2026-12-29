@@ -1745,9 +1745,9 @@ private fun HomeWidgetsHost(vm: HomeWidgetsViewModel, home: HomeViewModel, showH
 }
 
 /**
- * «سال مالی و دوره‌ها» (بند ۶-۲ + فاز C، C-9 بخش ۱). «‹» و Back سیستم به «بیشتر»؛ Back اول انتخابگر بازه، پنجرهٔ دوره/تأیید، سپس لایهٔ
- * تراز/اختتامیه/آرشیو و جزئیات را می‌بندد. «ثبت دوره مالی» فقط در پایگاه پیش‌نمایش؛ «بستن دستی» و دکمه‌های نهایی بستن اتوماتیک و
- * بازگشایی تا تصمیم مالک (C-9 بخش ۲) وصل نیستند. پیام کوتاه سراسری ۸۸dp بالای لبهٔ پایین.
+ * «سال مالی و دوره‌ها» (بند ۶-۲ + فاز C، C-9). «‹» و Back سیستم به «بیشتر»؛ Back اول انتخابگر بازه، پنجرهٔ دوره/تأیید/بستن دستی، سپس
+ * لایهٔ تراز/اختتامیه/آرشیو و جزئیات را می‌بندد. «ثبت دوره مالی»، بستن اتوماتیک/دستی و بازگشایی (بخش ۲، تصمیم مالک ۲۰۲۶-۱۲-۲۹) فقط در
+ * پایگاه پیش‌نمایش. پیام کوتاه سراسری ۸۸dp بالای لبهٔ پایین.
  */
 @Composable
 private fun FiscalYearsHost(vm: FiscalYearsViewModel, onBack: () -> Unit) {
@@ -1757,6 +1757,7 @@ private fun FiscalYearsHost(vm: FiscalYearsViewModel, onBack: () -> Unit) {
             state.picker != null -> vm.rangeCancel()
             state.newPeriod != null -> vm.closeNewPeriod()
             state.reopen != null -> vm.closeReopen()
+            state.manual != null -> vm.closeManual()
             state.autoClose != null -> vm.closeAutoClose()
             state.overlay != FiscalOverlay.NONE -> vm.closeOverlay()
             state.selected != null -> vm.closeDetail()
@@ -1797,6 +1798,18 @@ private fun FiscalYearsHost(vm: FiscalYearsViewModel, onBack: () -> Unit) {
                 onCloseAutoClose = vm::closeAutoClose,
                 onReopen = vm::openReopen,
                 onCloseReopen = vm::closeReopen,
+                onAutoConfirm = vm::confirmAutoClose,
+                onReopenConfirm = vm::confirmReopen,
+                onManual = vm::openManual,
+                onCloseManual = vm::closeManual,
+                onManualPrevious = vm::manualPrevious,
+                onManualNext = vm::manualNext,
+                onManualClosingDate = vm::setManualClosingDate,
+                onManualNotes = vm::setManualNotes,
+                onManualDestination = vm::setManualDestination,
+                onManualTitle = vm::setManualTitle,
+                onManualRange = vm::openManualRange,
+                onManualSubmit = vm::submitManual,
             ),
         )
         state.toast?.let { TransactionToast(it, onUndo = {}, onDone = vm::consumeToast, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp)) }

@@ -5,8 +5,8 @@ package com.maymoney.app.ui.feature.fiscal
  * جدید، `L`)، نوار پایین «باز کردن/بستن اتوماتیک سال های مالی» و «بستن اتوماتیک سال مالی» (`G4`)، «بستن دستی سال مالی
  * (گام‌به‌گام)» (`Bq`) و «بازگشایی مجدد سال مالی».
  *
- * فاز C (C-9 بخش ۱): «+»، نوار پایین، «بستن اتوماتیک» و «بازگشایی» پنجره‌های خود را باز می‌کنند (`FiscalDialogActions`) و نامشان هنوز
- * به [FiscalYearsUnwiredAction] هم می‌رسد (آزمون‌های بند ۶). تا تصمیم مالک دربارهٔ اسناد اختتامیه/افتتاحیه و بازگشایی (بخش ۲) فقط
- * «بستن دستی» و دکمه‌های نهایی [AUTO_CLOSE_CONFIRM] («بستن و ایجاد دوره جدید») و [REOPEN_CONFIRM] («تایید بازگشایی») وصل نیستند.
+ * فاز C (C-9): «+»، نوار پایین، «بستن اتوماتیک»، «بستن دستی» و «بازگشایی» پنجره‌های خود را باز می‌کنند (`FiscalDialogActions`) و
+ * دکمه‌های نهایی [AUTO_CLOSE_CONFIRM] («بستن و ایجاد دوره جدید») و [REOPEN_CONFIRM] («تایید بازگشایی») از بخش ۲ (تصمیم مالک ۲۰۲۶-۱۲-۲۹)
+ * می‌نویسند؛ نام همه هنوز به [FiscalYearsUnwiredAction] هم می‌رسد (آزمون‌های بند ۶).
  */
 enum class FiscalYearsUnwiredAction { NEW_PERIOD, AUTO_BAR, AUTO_CLOSE, MANUAL_CLOSE, REOPEN, AUTO_CLOSE_CONFIRM, REOPEN_CONFIRM }

@@ -454,9 +454,12 @@ class AppContainer(context: Context) {
         )
     }
 
-    // فاز C (C-9 بخش ۱): «ثبت دوره مالی» فقط در fiscal_years و hesabno:active_fiscal_year_id (stored_values) پایگاه پیش‌نمایش.
+    // فاز C (C-9 بخش ۱): «ثبت دوره مالی» فقط در fiscal_years و hesabno:active_fiscal_year_id (stored_values) پایگاه پیش‌نمایش؛ بخش ۲:
+    // بستن/بازگشایی سال مالی (سرفصل‌های hesabno:accounts_v5 و transactions/transaction_legs همان پایگاه، یک تراکنش).
     val fiscalYearWriteRepository: com.maymoney.app.domain.repository.FiscalYearWriteRepository by lazy {
-        com.maymoney.app.data.repository.FiscalYearWriteRepositoryImpl(database.fiscalYearDao(), database.storedValueDao(), transactionRunner)
+        com.maymoney.app.data.repository.FiscalYearWriteRepositoryImpl(
+            database.fiscalYearDao(), database.storedValueDao(), transactionRunner, closeDao = database.fiscalCloseDao(),
+        )
     }
     val editFiscalYears: com.maymoney.app.domain.usecase.fiscal.EditFiscalYearsUseCase by lazy {
         com.maymoney.app.domain.usecase.fiscal.EditFiscalYearsUseCase(fiscalYearWriteRepository)

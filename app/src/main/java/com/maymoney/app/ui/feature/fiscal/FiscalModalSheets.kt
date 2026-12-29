@@ -137,7 +137,7 @@ private fun listRowCss(nameLine: Float, hasSubLine: Boolean): Float =
 
 /** نشان لوگوی بانک 069 (۱۸dp، گوشهٔ ۶، حاشیهٔ ۱dp، تصویر ۱۶ با padding ۲). */
 @Composable
-private fun BankMark(logo: ByteArray, label: String, p: FiscalYearsPalette) {
+internal fun BankMark(logo: ByteArray, label: String, p: FiscalYearsPalette) {
     val bitmap = remember(logo) { BitmapFactory.decodeByteArray(logo, 0, logo.size)?.asImageBitmap() }
     val shape = RoundedCornerShape(6.dp)
     Box(Modifier.size(18.dp).clip(shape).background(p.BankMarkBg).border(1.dp, p.BankMarkBorder, shape).padding(3.dp)) {

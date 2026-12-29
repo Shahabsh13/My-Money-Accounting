@@ -43,10 +43,11 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * پنجره‌های نوشتنی «سال مالی و دوره‌ها» (فاز C، C-9 بخش ۱) روی JVM (Robolectric، ۳۹۳×۸۷۳dp) با ViewModel/use case/مخزن واقعی روی
+ * پنجره‌های نوشتنی «سال مالی و دوره‌ها» (فاز C، C-9 بخش‌های ۱ و ۲) روی JVM (Robolectric، ۳۹۳×۸۷۳dp) با ViewModel/use case/مخزن واقعی روی
  * جدول‌های درون‌حافظه ([FiscalYearsWriteTestStore]، دادهٔ مرجع بند ۶)؛ پیام کوتاه سراسری همان [TransactionToast] میزبان پیش‌نمایش
  * (۸۸dp بالای لبهٔ پایین). مرجع‌ها: `docs/references/phaseC/fiscal-{new-period,new-period-error,new-created,auto-confirm,
- * auto-confirm-checked,reopen-confirm}-{dark,light}` (`tools/reference-capture/screens/fiscal-actions.cjs`)؛ تصویرها در
+ * auto-confirm-checked,auto-done,reopen-confirm,reopen-done,manual-step1…4}-{dark,light}` (`tools/reference-capture/screens/fiscal-actions.cjs`)؛
+ * حالت‌های فقط Native بی مرجع: `fiscal-reopen-blocked` (B129) و `fiscal-all-closed` (B132). تصویرها در
  * `app/build/home-screenshots` (artifact `native-screenshots`).
  */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -103,6 +104,18 @@ class FiscalActionsScreenshotTest {
                         onCloseAutoClose = vm::closeAutoClose,
                         onReopen = vm::openReopen,
                         onCloseReopen = vm::closeReopen,
+                        onAutoConfirm = vm::confirmAutoClose,
+                        onReopenConfirm = vm::confirmReopen,
+                        onManual = vm::openManual,
+                        onCloseManual = vm::closeManual,
+                        onManualPrevious = vm::manualPrevious,
+                        onManualNext = vm::manualNext,
+                        onManualClosingDate = vm::setManualClosingDate,
+                        onManualNotes = vm::setManualNotes,
+                        onManualDestination = vm::setManualDestination,
+                        onManualTitle = vm::setManualTitle,
+                        onManualRange = vm::openManualRange,
+                        onManualSubmit = vm::submitManual,
                     ),
                 )
                 // نوار پیام در مرجع (۳۰۰ms پس از لمس، با زمان گرفتن عکس) حدود ۰٫۴۲ مانده است.
@@ -191,7 +204,8 @@ class FiscalActionsScreenshotTest {
         show(st, events)
         click("باز کردن/بستن اتوماتیک سال های مالی")
         compose.onNodeWithText("بستن اتوماتیک سال مالی").assertExists()
-        compose.onNodeWithText("+۱۵۵،۰۲۳،۰۰۰ ریال").assertExists()
+        // C-9 بخش ۲ (B131/B133/B134): سود Native (WebView «+۱۵۵،۰۲۳،۰۰۰ ریال»).
+        compose.onNodeWithText("+۱۵۵،۶۴۳،۰۰۰ ریال").assertExists()
         // بی تیک دکمهٔ نهایی کم‌رنگ است و لمس نمی‌شود.
         compose.onNodeWithText("بستن و ایجاد دوره جدید").assert(SemanticsMatcher.keyNotDefined(SemanticsActions.OnClick))
         assertEquals(listOf("AUTO_BAR"), events)
@@ -199,9 +213,6 @@ class FiscalActionsScreenshotTest {
         click("صحت مانده‌ها و صدور اسناد را تایید می‌کنم.")
         assertTrue(st.vm.state.value.autoClose!!.confirmed)
         save("fiscal-auto-confirm-checked-$name")
-        // دکمهٔ نهایی تا تصمیم مالک (C-9 بخش ۲) فقط نامش را می‌دهد و هیچ نمی‌نویسد.
-        click("بستن و ایجاد دوره جدید")
-        assertEquals(listOf("AUTO_BAR", "AUTO_CLOSE_CONFIRM"), events)
         click("انصراف")
         assertNull(st.vm.state.value.autoClose)
         assertEquals(0, st.writes)
@@ -211,25 +222,137 @@ class FiscalActionsScreenshotTest {
 
     @Test fun autoConfirmLight() = autoConfirm("light")
 
+    /** C-9 بخش ۲: «بستن و ایجاد دوره جدید» ⇒ سال تازه بالای فهرست، پیام سراسری؛ اسناد زنده بایگانی، مانده‌ها فقط با `initialBalance` (B128). */
+    private fun autoDone(name: String) {
+        val st = store(name)
+        val events = mutableListOf<String>()
+        show(st, events)
+        click("باز کردن/بستن اتوماتیک سال های مالی")
+        click("صحت مانده‌ها و صدور اسناد را تایید می‌کنم.")
+        click("بستن و ایجاد دوره جدید")
+        assertEquals(listOf("AUTO_BAR", "AUTO_CLOSE_CONFIRM"), events)
+        assertNull(st.vm.state.value.autoClose)
+        assertEquals("fy-1406", st.values["hesabno:active_fiscal_year_id"])
+        assertEquals(0, st.tables.transactions.size)
+        assertEquals(164_719_000L, st.tables.balancesByName()["ملت"])
+        compose.onNodeWithText("سال مالی با موفقیت بسته شد و «سال مالی 1406» ایجاد گردید").assertExists()
+        compose.onNodeWithText("۶ دوره ثبت‌شده").assertExists()
+        save("fiscal-auto-done-$name")
+    }
+
+    @Test fun autoDoneDark() = autoDone("dark")
+
+    @Test fun autoDoneLight() = autoDone("light")
+
+    /** C-9 بخش ۲: پس از بستن ۱۴۰۵، «بازگشایی مجدد سال مالی» همان سال (آخرین سال بسته، سال بعد بی سند) ⇒ پنجرهٔ تأیید ⇒ «تایید بازگشایی». */
     private fun reopen(name: String) {
         val st = store(name)
         val events = mutableListOf<String>()
         show(st, events)
+        st.vm.openAutoClose()
+        st.vm.setAutoConfirmed(true)
+        st.vm.confirmAutoClose()
+        compose.waitForIdle()
         st.vm.selectPeriod(2)
         compose.waitForIdle()
+        assertNull(st.vm.state.value.detail!!.reopenBlocked)
         click("بازگشایی مجدد سال مالی")
-        assertEquals("سال مالی 1404", st.vm.state.value.reopen!!.title)
+        assertEquals("سال مالی 1405", st.vm.state.value.reopen!!.title)
         compose.onNodeWithText("بازگشایی سال مالی بسته‌شده").assertExists()
         save("fiscal-reopen-confirm-$name")
         click("تایید بازگشایی")
         assertEquals(listOf("REOPEN", "REOPEN_CONFIRM"), events)
-        click("انصراف")
         assertNull(st.vm.state.value.reopen)
-        assertNotNull(st.vm.state.value.detail)
-        assertEquals(0, st.writes)
+        assertNull(st.vm.state.value.detail)
+        assertEquals("fy-1405", st.values["hesabno:active_fiscal_year_id"])
+        assertEquals(39, st.tables.transactions.size)
+        compose.onNodeWithText("«سال مالی 1405» مجدداً بازگشایی و به عنوان سال جاری تنظیم شد").assertExists()
+        compose.onNodeWithText("۵ دوره ثبت‌شده").assertExists()
+        save("fiscal-reopen-done-$name")
     }
 
     @Test fun reopenDark() = reopen("dark")
 
     @Test fun reopenLight() = reopen("light")
+
+    /** B129 (حالت فقط Native): ۱۴۰۴ بسته است ولی سال بعدش ۳۹ سند دارد ⇒ دکمهٔ کم‌رنگ بی لمس و پیام نگهبان. */
+    private fun reopenBlocked(name: String) {
+        val st = store(name)
+        val events = mutableListOf<String>()
+        show(st, events)
+        st.vm.selectPeriod(2)
+        compose.waitForIdle()
+        val message = "در «سال مالی 1405» ۳۹ سند ثبت شده است؛ برای حفظ اطلاعات، بازگشایی فقط وقتی ممکن است که سال بعد جز سند افتتاحیه سندی نداشته باشد."
+        assertEquals(message, st.vm.state.value.detail!!.reopenBlocked)
+        compose.onNodeWithText(message).assertExists()
+        compose.onNodeWithText("بازگشایی مجدد سال مالی").assert(SemanticsMatcher.keyNotDefined(SemanticsActions.OnClick))
+        save("fiscal-reopen-blocked-$name")
+        st.vm.openReopen()
+        assertNull(st.vm.state.value.reopen)
+        assertEquals(0, st.writes)
+    }
+
+    @Test fun reopenBlockedDark() = reopenBlocked("dark")
+
+    @Test fun reopenBlockedLight() = reopenBlocked("light")
+
+    /** «بستن دستی سال مالی (گام‌به‌گام)»: چهار گام (B137: سربرگ گام واقعی)، سپس «تایید و صدور اسناد». */
+    private fun manual(name: String) {
+        val st = store(name)
+        val events = mutableListOf<String>()
+        show(st, events)
+        st.vm.selectPeriod(1)
+        compose.waitForIdle()
+        click("بستن دستی سال مالی (گام‌به‌گام)")
+        assertEquals(listOf("MANUAL_CLOSE"), events)
+        val m = st.vm.state.value.manual!!
+        assertEquals("1405/12/29", m.closingDate)
+        assertEquals("بستن دستی سال مالی سال مالی 1405 و صدور اسناد اختتامیه و افتتاحیه", m.notes)
+        compose.onNodeWithText("بستن دستی سال مالی · مرحله ۱ از ۴").assertExists()
+        compose.onNodeWithText("مرحله قبل").assert(SemanticsMatcher.keyNotDefined(SemanticsActions.OnClick))
+        save("fiscal-manual-step1-$name")
+        click("مرحله بعد")
+        compose.onNodeWithText("بستن دستی سال مالی · مرحله ۲ از ۴").assertExists()
+        compose.onNodeWithText("+۲۱۱،۴۷۰،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("-۵۵،۸۲۷،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("۱۵۵،۶۴۳،۰۰۰ ریال").assertExists()
+        compose.onNodeWithText("سود (زیان) انباشته (استاندارد)").assertExists()
+        save("fiscal-manual-step2-$name")
+        click("مرحله بعد")
+        compose.onNodeWithText("۱۶۴،۷۱۹،۰۰۰ ریال").assertExists()
+        save("fiscal-manual-step3-$name")
+        click("مرحله بعد")
+        compose.onNodeWithText("تایید و صدور اسناد").assertExists()
+        assertEquals("سال مالی 1406", st.vm.state.value.manual!!.title)
+        save("fiscal-manual-step4-$name")
+        click("مرحله قبل")
+        assertEquals(3, st.vm.state.value.manual!!.step)
+        click("مرحله بعد")
+        st.vm.setManualDestination("سرمایه اولیه")
+        click("تایید و صدور اسناد")
+        assertNull(st.vm.state.value.manual)
+        assertEquals("fy-1406", st.values["hesabno:active_fiscal_year_id"])
+        assertEquals(-20_000_000L + 155_643_000L, st.tables.balancesByName()["سرمایه اولیه"])
+        compose.onNodeWithText("عملیات بستن دستی به پایان رسید و «سال مالی 1406» فعال شد").assertExists()
+    }
+
+    @Test fun manualDark() = manual("dark")
+
+    @Test fun manualLight() = manual("light")
+
+    /** B132 (حالت فقط Native): همهٔ دوره‌ها بسته ⇒ نوار پایین پنجرهٔ بستن را باز نمی‌کند، فقط پیام. */
+    private fun allClosed(name: String) {
+        val years = mainYears.replace("\"isClosed\":false", "\"isClosed\":true").replace("\"status\":\"active\"", "\"status\":\"closed\"")
+        val st = FiscalYearsWriteTestStore(years, "fy-1405", theme = if (name == "light") "light" else null)
+        show(st)
+        click("باز کردن/بستن اتوماتیک سال های مالی")
+        assertNull(st.vm.state.value.autoClose)
+        compose.onNodeWithText("همهٔ دوره‌های مالی بسته شده‌اند؛ برای ادامه، یک دوره مالی جدید تعریف کنید.").assertExists()
+        save("fiscal-all-closed-$name")
+        assertEquals(0, st.writes)
+    }
+
+    @Test fun allClosedDark() = allClosed("dark")
+
+    @Test fun allClosedLight() = allClosed("light")
 }

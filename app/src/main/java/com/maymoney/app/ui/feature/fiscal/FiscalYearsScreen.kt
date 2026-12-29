@@ -124,6 +124,7 @@ fun FiscalYearsScreen(
                         onUnwired(action)
                         when (action) {
                             FiscalYearsUnwiredAction.AUTO_CLOSE -> dialogs.onAutoClose()
+                            FiscalYearsUnwiredAction.MANUAL_CLOSE -> dialogs.onManual()
                             FiscalYearsUnwiredAction.REOPEN -> dialogs.onReopen()
                             else -> Unit
                         }
@@ -138,7 +139,7 @@ fun FiscalYearsScreen(
             }
             val dp = FiscalDialogPalette.forTheme(state.themeRaw)
             state.newPeriod?.let { FiscalNewPeriodDialog(it, dp, dialogs) }
-            state.picker?.let { picker ->
+            if (state.manual == null) state.picker?.let { picker ->
                 ReportRangePickerSheet(
                     picker, ReportsExtrasPalette.forTheme(state.themeRaw), onStep = dialogs.onRangeStep,
                     onPreviousMonth = dialogs.onRangePrevious, onNextMonth = dialogs.onRangeNext, onDay = dialogs.onRangeDay,
@@ -146,8 +147,20 @@ fun FiscalYearsScreen(
                     onConfirm = dialogs.onRangeConfirm, onCancel = dialogs.onRangeCancel,
                 )
             }
-            state.autoClose?.let { FiscalAutoCloseDialog(it, dp, dialogs) { onUnwired(FiscalYearsUnwiredAction.AUTO_CLOSE_CONFIRM) } }
-            state.reopen?.let { FiscalReopenDialog(it, dp, dialogs) { onUnwired(FiscalYearsUnwiredAction.REOPEN_CONFIRM) } }
+            state.manual?.let { FiscalManualCloseDialog(it, FiscalManualPalette.forTheme(state.themeRaw), p, dialogs) }
+            // انتخابگر بازهٔ گام ۴ «بستن دستی» روی پنجرهٔ چهارمرحله‌ای (`fiscalPicker` پیش از `P` رسم می‌شود ولی `ul` لایهٔ z بالاتر دارد).
+            if (state.manual != null) state.picker?.let { picker ->
+                ReportRangePickerSheet(
+                    picker, ReportsExtrasPalette.forTheme(state.themeRaw), onStep = dialogs.onRangeStep,
+                    onPreviousMonth = dialogs.onRangePrevious, onNextMonth = dialogs.onRangeNext, onDay = dialogs.onRangeDay,
+                    onToday = dialogs.onRangeToday, onMonthStart = dialogs.onRangeMonthStart, onYearStart = dialogs.onRangeYearStart,
+                    onConfirm = dialogs.onRangeConfirm, onCancel = dialogs.onRangeCancel,
+                )
+            }
+            state.autoClose?.let {
+                FiscalAutoCloseDialog(it, dp, dialogs) { onUnwired(FiscalYearsUnwiredAction.AUTO_CLOSE_CONFIRM); dialogs.onAutoConfirm() }
+            }
+            state.reopen?.let { FiscalReopenDialog(it, dp, dialogs) { onUnwired(FiscalYearsUnwiredAction.REOPEN_CONFIRM); dialogs.onReopenConfirm() } }
         }
     }
 }

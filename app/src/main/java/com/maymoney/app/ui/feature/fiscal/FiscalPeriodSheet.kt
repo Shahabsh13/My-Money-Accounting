@@ -20,6 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -35,7 +36,8 @@ import com.maymoney.app.ui.components.cssHeight
  * پنجرهٔ جزئیات دوره (`fixed inset-0 z-50` که روی ۳۹۳px تمام‌صفحه است): سربرگ ثابت (جعبهٔ `CalendarRange` زمردی/بنفش، عنوان،
  * «شروع تا پایان · وضعیت»، دکمهٔ بستن)، «اطلاعات و شاخص‌های مالی دوره» (دو جعبهٔ درآمد/هزینه و جعبهٔ خالص با «N سند مالی» یا
  * «تاریخ بسته شدن») و «عملیات حسابداری». دورهٔ باز: تراز آزمایشی (وصل)، «بستن اتوماتیک» و «بستن دستی» (وصل‌نشده)؛ دورهٔ بسته:
- * تراز اختتامیه و آرشیو (وصل) و «بازگشایی مجدد» (وصل‌نشده). باز/بسته بودن همان وضعیت کارت است (انتخاب موقت بند ۶).
+ * تراز اختتامیه و آرشیو (وصل) و «بازگشایی مجدد». باز/بسته بودن همان وضعیت کارت است (انتخاب موقت بند ۶). از C-9 بخش ۲ «بستن اتوماتیک»،
+ * «بستن دستی» و «بازگشایی» پنجره‌های نوشتنی را باز می‌کنند؛ بازگشایی ناممکن (B129) کم‌رنگ و بی لمس با پیام زیر دکمه.
  */
 @Composable
 internal fun FiscalPeriodSheet(
@@ -148,10 +150,16 @@ internal fun FiscalPeriodSheet(
                         "مشاهده ریز مانده‌های منتقل شده و حساب‌های موقت صفر شده", p, onClick = onOpenClosing,
                     )
                     Action(Lucide.FileText, p.SkyBoxBg, p.Sky, "مشاهده اسناد و تراکنش‌های این سال", detail.archiveYearText, p, onClick = onOpenArchive)
+                    // C-9 بخش ۲ (B129): نگهبان بازگشایی ⇒ دکمهٔ کم‌رنگ بی لمس و پیام فارسی زیر آن (حالت فقط Native، بی همتای WebView).
+                    val blocked = detail.reopenBlocked
                     Action(
                         Lucide.RotateCcw, p.AmberBoxBg, p.AmberIcon, "بازگشایی مجدد سال مالی", "باز کردن دوره جهت اصلاح فاکتورها و اسناد", p,
                         bg = p.AmberBg, border = p.AmberBorder, title = p.AmberTitle, sub = p.AmberSub, chevron = p.AmberChevron,
+                        enabled = blocked == null,
                     ) { onUnwired(FiscalYearsUnwiredAction.REOPEN) }
+                    if (blocked != null) {
+                        FT(blocked, 10f, p.AmberTitle, FontWeight.Normal, 15f, maxLines = 4, modifier = Modifier.padding(horizontal = 3.75.dp))
+                    }
                 }
             }
             CssGap(18.75f)
@@ -190,10 +198,12 @@ private fun Action(
     titleWeight: FontWeight = FontWeight.Bold,
     sub: Color = p.ActionSub,
     chevron: Color = p.Muted,
+    enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
     Row(
-        Modifier.fillMaxWidth().fiscalBox(bg, border, RoundedCornerShape(15.dp)).fiscalTap(onClick)
+        Modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.4f).fiscalBox(bg, border, RoundedCornerShape(15.dp))
+            .then(if (enabled) Modifier.fiscalTap(onClick) else Modifier)
             .padding(if (border != null) 14.125.dp else 13.125.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

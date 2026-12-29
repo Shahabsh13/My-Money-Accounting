@@ -35,7 +35,8 @@ class FiscalYearsViewModelTest {
         assertEquals(listOf("دوره مالی تابستان", "۱۴۰۵", "۱۴۰۴", "۱۴۰۳", "۱۴۰۲"), s.cards.map { it.card.titleText })
         assertEquals(listOf(false, true, false, false, false), s.cards.map { it.card.open })
         assertEquals(
-            listOf("سود قطعی: ۰ ریال", "سود جاری: ۱۵۵،۰۲۳،۰۰۰ ریال", "سود قطعی: ۲۹،۴۳۰،۰۰۰ ریال", "سود قطعی: -۲،۵۰۰،۰۰۰ ریال", "سود قطعی: ۰ ریال"),
+            // C-9 بخش ۲ (B131/B133/B134): سود جاری Native ۱۵۵،۶۴۳،۰۰۰ (WebView ۱۵۵،۰۲۳،۰۰۰؛ `FiscalYearPageRulesTest` با `webViewClosing`).
+            listOf("سود قطعی: ۰ ریال", "سود جاری: ۱۵۵،۶۴۳،۰۰۰ ریال", "سود قطعی: ۲۹،۴۳۰،۰۰۰ ریال", "سود قطعی: -۲،۵۰۰،۰۰۰ ریال", "سود قطعی: ۰ ریال"),
             s.cards.map { it.card.footerLabel + " " + it.footerAmountText },
         )
         assertEquals("—", s.cards[4].card.startText)
@@ -53,8 +54,9 @@ class FiscalYearsViewModelTest {
         assertEquals("سال مالی 1405", d.detail.title)
         assertEquals("۱۴۰۵/۰۱/۰۱ تا ۱۴۰۵/۱۲/۲۹", d.detail.rangeText)
         assertEquals("+۲۱۱،۴۷۰،۰۰۰ ریال", d.incomeText)
-        assertEquals("-۵۶،۴۴۷،۰۰۰ ریال", d.expenseText)
-        assertEquals("+۱۵۵،۰۲۳،۰۰۰ ریال", d.netText)
+        // C-9 بخش ۲ (B133/B134): هزینه از ماندهٔ خودِ هر سرفصل و با سرفصل غیرفعال (WebView «-۵۶،۴۴۷،۰۰۰» و «+۱۵۵،۰۲۳،۰۰۰»).
+        assertEquals("-۵۵،۸۲۷،۰۰۰ ریال", d.expenseText)
+        assertEquals("+۱۵۵،۶۴۳،۰۰۰ ریال", d.netText)
         assertEquals("۳۹ سند مالی", d.documentText)
     }
 
@@ -106,7 +108,9 @@ class FiscalYearsViewModelTest {
         f.vm.selectPeriod(1)
         f.vm.openTrial()
         val temporary = f.vm.state.value.trialRows
-        assertEquals(12, temporary.size)
+        // C-9 بخش ۲ (B134): سرفصل غیرفعال «سرگرمی قدیمی» (۷۰۰،۰۰۰) هم بسته می‌شود (WebView ۱۲ ردیف).
+        assertEquals(13, temporary.size)
+        assertEquals("۷۰۰،۰۰۰ ریال", temporary.first { it.name == "سرگرمی قدیمی" }.amountText)
         assertEquals("خوراک", temporary[0].name)
         assertEquals("هزینه", temporary[0].groupText)
         assertEquals("۵،۸۹۰،۰۰۰ ریال", temporary[0].amountText)

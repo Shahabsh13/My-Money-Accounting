@@ -2,7 +2,8 @@ package com.maymoney.app.ui.feature.fiscal
 
 /**
  * کنش‌های پنجره‌های نوشتنی «سال مالی و دوره‌ها» (فاز C، C-9): فرم «تعریف دوره مالی جدید» (عنوان، بازه، یادداشت، «ثبت دوره مالی»،
- * «انصراف»/✕)، انتخابگر بازهٔ `ul` و پنجره‌های تأیید «بستن اتوماتیک» و «بازگشایی». پیش‌فرض‌ها هیچ کاری نمی‌کنند (آزمون‌های فاز A).
+ * «انصراف»/✕)، انتخابگر بازهٔ `ul` و پنجره‌های تأیید «بستن اتوماتیک» و «بازگشایی» با دکمه‌های نهایی‌شان و پنجرهٔ چهارمرحله‌ای «بستن دستی» (بخش
+ * ۲). پیش‌فرض‌ها هیچ کاری نمی‌کنند (آزمون‌های فاز A).
  */
 data class FiscalDialogActions(
     val onNewPeriod: () -> Unit = {},
@@ -25,4 +26,17 @@ data class FiscalDialogActions(
     val onCloseAutoClose: () -> Unit = {},
     val onReopen: () -> Unit = {},
     val onCloseReopen: () -> Unit = {},
+    // C-9 بخش ۲: دکمه‌های نهایی و پنجرهٔ «بستن دستی».
+    val onAutoConfirm: () -> Unit = {},
+    val onReopenConfirm: () -> Unit = {},
+    val onManual: () -> Unit = {},
+    val onCloseManual: () -> Unit = {},
+    val onManualPrevious: () -> Unit = {},
+    val onManualNext: () -> Unit = {},
+    val onManualClosingDate: (String) -> Unit = {},
+    val onManualNotes: (String) -> Unit = {},
+    val onManualDestination: (String) -> Unit = {},
+    val onManualTitle: (String) -> Unit = {},
+    val onManualRange: () -> Unit = {},
+    val onManualSubmit: () -> Unit = {},
 )

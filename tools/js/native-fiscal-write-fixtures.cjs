@@ -22,6 +22,7 @@ const root = path.resolve(__dirname, "..", "..");
 const SCRIPT = path.join(root, "app/src/main/assets/src/scripts/067-inline.js");
 const REFERENCE = path.join(root, "app/src/test/resources/fiscal/fiscal-reference.json");
 const OUTPUT = path.join(root, "app/src/test/resources/fiscal/js-fiscal-write-fixtures.json");
+const CLOSE_OUTPUT = path.join(root, "app/src/test/resources/fiscal/js-fiscal-close-fixtures.json");
 
 const KEY_YEARS = "hesabno:fiscal_years";
 const KEY_ACTIVE = "hesabno:active_fiscal_year_id";
@@ -140,13 +141,15 @@ function compile(src, store, M) {
     get: (t, key) => (key in provided ? provided[key] : stub(key)),
   });
   // eslint-disable-next-line no-new-func
-  return new Function("scope", `with (scope) { let ${src.fiscal}; return Lq; }`)(scope);
+  const Lq = new Function("scope", `with (scope) { let ${src.fiscal}; return Lq; }`)(scope);
+  Lq.ledger = ledger;
+  return Lq;
 }
 
 const reference = JSON.parse(fs.readFileSync(REFERENCE, "utf8")).scenarios;
 
 /** صفحهٔ «دوره‌های مالی» روی سناریوی [base] با کلیدهای [seed]؛ [act] گام‌ها را اجرا و پس از هر گام وضعیت را برمی‌گرداند. */
-function session(base, seed) {
+function session(base, seed, options = {}) {
   const src = load(base.today);
   const store = new Map(Object.entries(seed));
   const toasts = [];
@@ -155,8 +158,14 @@ function session(base, seed) {
     currency: "rial",
     accounts: base.accounts,
     transactions: base.transactions,
-    onUpdateAccounts: () => { throw new Error("C-9 part 1 never updates accounts"); },
-    onUpdateTransactions: () => { throw new Error("C-9 part 1 never updates transactions"); },
+    onUpdateAccounts: (a) => {
+      if (!options.writes) throw new Error("C-9 part 1 never updates accounts");
+      props.accounts = a;
+    },
+    onUpdateTransactions: (t) => {
+      if (!options.writes) throw new Error("C-9 part 1 never updates transactions");
+      props.transactions = t;
+    },
     onToast: (t) => toasts.push(t),
   };
   const env = runtime();
@@ -166,6 +175,8 @@ function session(base, seed) {
   const all = (pred) => { const out = []; walk(tree, (n) => { if (pred(n)) out.push(n); }); return out; };
   const one = (pred, what) => { const n = all(pred)[0]; if (!n) throw new Error(`not found: ${what}`); return n; };
   const button = (text) => one((n) => n.type === "button" && n.props.onClick && textOf(n).trim() === text, text);
+  const buttonStarts = (text) => one((n) => n.type === "button" && n.props.onClick && textOf(n).trim().startsWith(text), text);
+  const wizardTitle = () => all((n) => n.type === "input" && n.props.type === "text" && n.props.placeholder === undefined)[0] || null;
   const dialog = (title) => all((n) => n.type === "h3" && textOf(n) === title).length > 0;
   const titleInput = () => all((n) => n.type === "input" && String(n.props.placeholder || "").startsWith("مثلاً سال مالی"))[0] || null;
   const notesInput = () => all((n) => n.type === "textarea" && n.props.placeholder === "توضیحات اختیاری...")[0] || null;
@@ -198,10 +209,77 @@ function session(base, seed) {
       cards[i].props.onClick();
       render();
     },
+    confirmAuto: () => { button("بستن و ایجاد دوره جدید").props.onClick(); render(); },
+    manual: () => { buttonStarts("بستن دستی سال مالی (گام‌به‌گام)").props.onClick(); render(); },
+    next: () => { button("مرحله بعد").props.onClick(); render(); },
+    prev: () => { button("مرحله قبل").props.onClick(); render(); },
+    closeManual: () => {
+      const header = one((n) => n.type === "div" && String(n.props.className || "").includes("p-4 border-b border-stone-800"), "wizard header");
+      let x = null;
+      walk(header, (n) => { if (n.type === "button") x = n; });
+      x.props.onClick();
+      render();
+    },
+    closingDate: (v) => { one((n) => n.type === "input" && n.props.placeholder === "1405/12/29", "closing date").props.onChange({ target: { value: v } }); render(); },
+    manualNotes: (v) => { one((n) => n.type === "textarea" && n.props.rows === 3, "closing notes").props.onChange({ target: { value: v } }); render(); },
+    destination: (v) => { one((n) => n.type === "select", "destination").props.onChange({ target: { value: v } }); render(); },
+    manualTitle: (v) => { wizardTitle().props.onChange({ target: { value: v } }); render(); },
+    wizardRange: (arg) => {
+      one((n) => n.type === "button" && n.props["data-fiscal-date-range"] === "wizard", "wizard range").props.onClick();
+      render();
+      one((n) => typeName(n) === "ul", "ul").props.onConfirm(arg.start, arg.end);
+      render();
+    },
+    submitManual: () => { button("تایید و صدور اسناد").props.onClick(); render(); },
+    confirmReopen: () => { button("تایید بازگشایی").props.onClick(); render(); },
+    // سندی که کاربر پس از بستن در سال تازه ثبت می‌کند (مثل `onUpdateTransactions` فرم سند).
+    addTransaction: (t) => { props.transactions = [...props.transactions, t]; render(); },
     detailAutoClose: () => { button("بستن اتوماتیک سال مالیصفر شدن حساب‌های موقت، انتقال مانده‌های دائم و صدور اسناد").props.onClick(); render(); },
     reopen: () => { button("بازگشایی مجدد سال مالیباز کردن دوره جهت اصلاح فاکتورها و اسناد").props.onClick(); render(); },
   };
-  const snapshot = () => {
+  const ledgerOf = () => {
+    const accts = props.accounts;
+    const txs = props.transactions;
+    return accts.filter(Boolean).map((a) => [a.name, component.ledger.Nr(a, accts, txs).balance]);
+  };
+  const wizard = () => {
+    const h = all((n) => n.type === "h3" && textOf(n).startsWith("بستن دستی سال مالی · مرحله"))[0];
+    if (!h) return null;
+    const select = all((n) => n.type === "select")[0];
+    const range = all((n) => n.type === "button" && n.props["data-fiscal-date-range"] === "wizard")[0];
+    const spans = [];
+    if (range) walk(range, (n) => { if (n.type === "span" && String(n.props.className || "").includes("font-mono")) spans.push(textOf(n)); });
+    const closing = all((n) => n.type === "input" && n.props.placeholder === "1405/12/29")[0];
+    const notes = all((n) => n.type === "textarea" && n.props.rows === 3)[0];
+    const title = wizardTitle();
+    const rows = [];
+    const step3 = all((n) => n.type === "div" && String(n.props.className || "").startsWith("max-h-60 overflow-y-auto divide-y"))[0];
+    if (step3) walk(step3, (n) => { if (n.type === "div" && String(n.props.className || "") === "py-2 flex items-center justify-between") rows.push(n.props.children.map(textOf)); });
+    const summary = all((n) => n.type === "div" && String(n.props.className || "").startsWith("p-3 rounded-2xl bg-stone-950"))[0];
+    const summaryTexts = [];
+    if (summary) walk(summary, (n) => { if (n.type === "span") summaryTexts.push(textOf(n)); });
+    return {
+      header: textOf(h),
+      previousDisabled: button("مرحله قبل").props.disabled === true,
+      closingDate: closing ? closing.props.value : null,
+      notes: notes ? notes.props.value : null,
+      destination: select ? select.props.value : null,
+      destinationOptions: select ? select.props.children.map((o) => [o.props.value, textOf(o)]) : null,
+      summary: summary ? summaryTexts : null,
+      permanentRows: step3 ? rows : null,
+      title: title ? title.props.value : null,
+      range: range ? spans : null,
+    };
+  };
+  let lastAction = null;
+  const FULL = new Set(["open", "confirmAuto", "submitManual", "confirmReopen", "addTransaction"]);
+  const writes = (action) => (!options.writes ? {} : !FULL.has(action) ? { wizard: wizard() } : {
+    accounts: props.accounts.map((a) => (a ? [a.id, a.name, a.initialBalance === undefined ? null : a.initialBalance] : null)),
+    transactions: props.transactions,
+    balances: ledgerOf(),
+    wizard: wizard(),
+  });
+  const snapshot = (action) => {
     const raw = store.get(KEY_YEARS);
     const input = titleInput();
     const notes = notesInput();
@@ -213,7 +291,7 @@ function session(base, seed) {
       rangeText = spans;
     }
     return {
-      fiscalYears: raw == null ? null : JSON.parse(raw),
+      fiscalYears: raw == null || (options.writes && !FULL.has(action)) ? null : JSON.parse(raw),
       activeId: store.has(KEY_ACTIVE) ? store.get(KEY_ACTIVE) : null,
       toasts: toasts.splice(0),
       newPeriodOpen: dialog("تعریف دوره مالی جدید"),
@@ -226,6 +304,7 @@ function session(base, seed) {
       autoCloseOpen: dialog("بستن اتوماتیک سال مالی"),
       autoCloseConfirmEnabled: dialog("بستن اتوماتیک سال مالی") ? !button("بستن و ایجاد دوره جدید").props.disabled : null,
       reopenOpen: dialog("بازگشایی سال مالی بسته‌شده"),
+      ...writes(lastAction),
       reopenTitle: dialog("بازگشایی سال مالی بسته‌شده")
         ? textOf(one((n) => n.type === "strong" && String(n.props.className || "").includes("text-amber-300"), "reopen title"))
         : null,
@@ -235,7 +314,8 @@ function session(base, seed) {
     act(name, arg) {
       if (!actions[name]) throw new Error(`unknown action ${name}`);
       actions[name](arg);
-      return snapshot();
+      lastAction = name;
+      return snapshot(name);
     },
   };
 }
@@ -292,8 +372,57 @@ function build() {
   return { now: NOW, keys: [KEY_YEARS, KEY_ACTIVE], scenarios, stubs: [...stubsUsed].filter((n) => /^[a-z]/i.test(n)).sort() };
 }
 
+function closeScenario(name, baseName, seed, steps) {
+  const base = reference[baseName];
+  const s = session(base, seed, { writes: true });
+  return {
+    name,
+    base: baseName,
+    today: base.today,
+    seed,
+    before: { balances: base.accounts.filter(Boolean).map((a) => [a.name, null]) },
+    steps: steps.map(([action, arg]) => ({ action, arg: arg === undefined ? null : arg, after: s.act(action, arg) })),
+  };
+}
+
+function buildClose() {
+  const later = { id: 6001, documentNumber: 2, title: "هزینهٔ پس از بستن", category: "خوراک", account: "ملت", amount: 450000, type: "expense", date: "1406/01/05", time: "10:00" };
+  const allClosed = reference.main.fiscalYears.map((y) => ({ ...y, isClosed: true, status: "closed" }));
+  const scenarios = [
+    // نوار پایین ⇒ تیک ⇒ «بستن و ایجاد دوره جدید» (`Oe` ⇒ `G4` اتوماتیک).
+    closeScenario("auto-close", "main", mainSeed(), [["open"], ["bar"], ["check", true], ["confirmAuto"]]),
+    // بستن اتوماتیک سپس بازگشایی همان سال (`pe` ⇒ `Bq`): کارت سال بسته ۱۴۰۵ (اکنون کارت ۱ پس از سال تازه و «تابستان»).
+    closeScenario("auto-close-reopen", "main", mainSeed(), [["open"], ["bar"], ["check", true], ["confirmAuto"], ["card", 2], ["reopen"], ["confirmReopen"]]),
+    // بستن اتوماتیک، یک سند در سال تازه، سپس بازگشایی: WebView سند را پاک می‌کند (B129: Native دکمه را غیرفعال می‌کند).
+    closeScenario("reopen-after-new-document", "main", mainSeed(), [
+      ["open"], ["bar"], ["check", true], ["confirmAuto"], ["addTransaction", later], ["card", 2], ["reopen"], ["confirmReopen"],
+    ]),
+    // پنجرهٔ چهارمرحله‌ای با پیش‌فرض‌ها، رفت‌وبرگشت و ✕، سپس دوباره با مقادیر دلخواه ⇒ «تایید و صدور اسناد» (`$e` ⇒ `G4` دستی).
+    closeScenario("manual-close", "main", mainSeed(), [
+      ["open"], ["card", 1], ["manual"], ["next"], ["next"], ["prev"], ["closeManual"], ["manual"],
+      ["closingDate", "1405/12/28"], ["manualNotes", "بستن آزمایشی"], ["next"], ["destination", "سرمایه اولیه"], ["next"], ["next"],
+      ["manualTitle", "سال مالی ۱۴۰۶ آزمایشی"], ["wizardRange", { start: "1406/01/01", end: "1406/06/31" }], ["submitManual"],
+    ]),
+    // مقصد «آورده نقدی» که سرفصلش نیست: WebView سود را روی حساب ناموجود می‌گذارد (B136: Native هیچ نمی‌نویسد).
+    closeScenario("manual-missing-destination", "main", mainSeed(), [
+      ["open"], ["card", 1], ["manual"], ["next"], ["destination", "آورده نقدی"], ["next"], ["next"], ["submitManual"],
+    ]),
+    // زیان: سند اختتامیهٔ «expense»، مقصد منفی.
+    closeScenario("auto-close-loss", "loss", { [KEY_YEARS]: JSON.stringify(reference.loss.fiscalYears), [KEY_ACTIVE]: reference.loss.activeId }, [
+      ["open"], ["bar"], ["check", true], ["confirmAuto"],
+    ]),
+    // همهٔ دوره‌ها بسته: `Iq` سال بستهٔ نخست را می‌دهد و نوار پایین بستن دوبارهٔ آن را پیشنهاد می‌کند (B132).
+    closeScenario("all-closed-bar", "main", mainSeed({ [KEY_YEARS]: JSON.stringify(allClosed) }), [["open"], ["bar"]]),
+  ];
+  return { now: NOW, nextId: 5000, scenarios, stubs: [...stubsUsed].filter((n) => /^[a-z]/i.test(n)).sort() };
+}
+
 function output() {
   return `${JSON.stringify(build(), null, 2)}\n`;
+}
+
+function closeOutput() {
+  return `${JSON.stringify(buildClose(), null, 2)}\n`;
 }
 
 if (require.main === module) {
@@ -301,9 +430,11 @@ if (require.main === module) {
     fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
     fs.writeFileSync(OUTPUT, output());
     console.log(`wrote ${path.relative(root, OUTPUT)}`);
+    fs.writeFileSync(CLOSE_OUTPUT, closeOutput());
+    console.log(`wrote ${path.relative(root, CLOSE_OUTPUT)}`);
   } else {
     process.stdout.write(output());
   }
 }
 
-module.exports = { OUTPUT, output, build };
+module.exports = { OUTPUT, output, build, CLOSE_OUTPUT, closeOutput, buildClose };

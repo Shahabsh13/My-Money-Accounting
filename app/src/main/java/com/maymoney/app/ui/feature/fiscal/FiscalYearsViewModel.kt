@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.JalaliCalendar
+import com.maymoney.app.domain.model.FiscalCloseRequest
 import com.maymoney.app.domain.model.FiscalPeriodRecord
+import com.maymoney.app.domain.model.FiscalReopenCheck
 import com.maymoney.app.domain.model.FiscalWriteResult
 import com.maymoney.app.domain.model.FiscalTrialTab
 import com.maymoney.app.domain.model.FiscalYearPageSource
@@ -14,6 +16,7 @@ import com.maymoney.app.domain.model.ReportRangeStep
 import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.usecase.cheques.ChequePageRules
 import com.maymoney.app.domain.usecase.fiscal.EditFiscalYearsUseCase
+import com.maymoney.app.domain.usecase.fiscal.FiscalCloseRules
 import com.maymoney.app.domain.usecase.fiscal.FiscalPeriodWriteRules
 import com.maymoney.app.domain.usecase.fiscal.FiscalYearPageRules
 import com.maymoney.app.domain.usecase.reports.ReportRangePickerRules
@@ -38,6 +41,11 @@ import kotlinx.coroutines.sync.withLock
  * `hesabno:active_fiscal_year_id` پایگاه پیش‌نمایش)، و پنجره‌های تأیید «بستن اتوماتیک» و «بازگشایی» (دکمهٔ نهایی‌شان تا تصمیم مالک —
  * بخش ۲ — چیزی نمی‌نویسد). بی [edit] (آزمون‌های بند ۶) «ثبت» هیچ نمی‌نویسد. حالت فرم مثل `useState` های `Lq`: یادداشت (`ge`) و
  * «ارسال‌شده» (`_fs`) تا ثبت موفق می‌مانند؛ عنوان و بازه با هر «+» دوباره پیش‌پر می‌شوند.
+ *
+ * بخش ۲ (تصمیم مالک ۲۰۲۶-۱۲-۲۹): «بستن و ایجاد دوره جدید» (`Oe`)، پنجرهٔ چهارمرحله‌ای «بستن دستی» (`P`، «تایید و صدور اسناد» `$e`) و
+ * «تایید بازگشایی» (`pe`) از راه [edit] (`FiscalCloseRules`/`FiscalReopenRules`، B128–B137)؛ نگهبان بازگشایی (B129) با هر خواندن تازه
+ * سنجیده و در جزئیات دورهٔ بسته نشان داده می‌شود؛ سال فعال بسته (همهٔ دوره‌ها بسته) پنجرهٔ بستن را باز نمی‌کند و پیام می‌دهد (B132).
+ * مقصد سود/زیان (`C`) مثل `useState` میان باز شدن‌های پنجره می‌ماند.
  */
 class FiscalYearsViewModel(
     private val getFiscalYearPage: suspend (today: String) -> FiscalYearPageSource,
@@ -55,6 +63,11 @@ class FiscalYearsViewModel(
     private var notesDraft = ""
     private var submitted = false
     private var picker: ReportRangePickerState? = null
+    /** `fiscalPicker`: انتخابگر برای فرم دورهٔ تازه یا گام ۴ «بستن دستی». */
+    private var pickerForManual = false
+    /** `C` در `Lq` (پیش‌فرض «سود (زیان) انباشته»). */
+    private var destinationDraft = FiscalYearPageRules.DEFAULT_PROFIT_DESTINATION
+    private var reopenChecks: Map<Int, FiscalReopenCheck> = emptyMap()
 
     init {
         refresh()
@@ -66,9 +79,10 @@ class FiscalYearsViewModel(
         notesDraft = ""
         submitted = false
         picker = null
+        destinationDraft = FiscalYearPageRules.DEFAULT_PROFIT_DESTINATION
         _state.value = _state.value.copy(
             selected = null, overlay = FiscalOverlay.NONE, trialQuery = "", archiveQuery = "",
-            newPeriod = null, picker = null, autoClose = null, reopen = null,
+            newPeriod = null, picker = null, autoClose = null, reopen = null, manual = null,
         )
         refresh()
     }
@@ -76,7 +90,7 @@ class FiscalYearsViewModel(
     fun refresh() {
         viewModelScope.launch {
             val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
-            source = getFiscalYearPage(today())
+            reload(today())
             render(_state.value.copy(loaded = true, themeRaw = theme))
         }
     }
@@ -156,13 +170,19 @@ class FiscalYearsViewModel(
                 when (val result = use.addPeriod(form.title, form.startDate, form.endDate, form.notes, day)) {
                     is FiscalWriteResult.Saved -> {
                         notesDraft = ""
-                        source = getFiscalYearPage(day)
+                        reload(day)
                         render(_state.value.copy(newPeriod = null, picker = null, toast = toast(result.toast)))
                     }
                     is FiscalWriteResult.Refused -> render(_state.value.copy(toast = toast(result.toast)))
                 }
             }
         }
+    }
+
+    /** خواندن دوبارهٔ صفحه و نگهبان‌های بازگشایی (بی [edit]: هیچ نگهبانی، دکمه مثل بند ۶). */
+    private suspend fun reload(day: String) {
+        source = getFiscalYearPage(day)
+        reopenChecks = edit?.reopenChecks(day) ?: emptyMap()
     }
 
     /** پیام کوتاه نمایش داده شد. */
@@ -181,6 +201,7 @@ class FiscalYearsViewModel(
 
     fun openRange() {
         val form = _state.value.newPeriod ?: return
+        pickerForManual = false
         picker = ReportRangePickerRules.open(form.startDate, form.endDate, today())
         renderPicker()
     }
@@ -223,6 +244,11 @@ class FiscalYearsViewModel(
     /** `onConfirm(fe, qe)` ⇒ `Ee(fe), Ce(qe)`، بستن انتخابگر. */
     fun applyRange(start: String, end: String) {
         picker = null
+        if (pickerForManual) {
+            val manual = _state.value.manual
+            render(_state.value.copy(manual = manual?.copy(startDate = start, endDate = end), picker = null))
+            return
+        }
         val form = _state.value.newPeriod
         render(_state.value.copy(newPeriod = form?.copy(startDate = start, endDate = end), picker = null))
     }
@@ -236,10 +262,143 @@ class FiscalYearsViewModel(
 
     // ---- پنجره‌های تأیید «بستن اتوماتیک» و «بازگشایی» ---------------------------------------------------------------
 
-    /** نوار پایین یا «بستن اتوماتیک سال مالی» جزئیات (`_(!0)`): همیشه سال فعال `f`، تیک خالی. */
+    /**
+     * نوار پایین یا «بستن اتوماتیک سال مالی» جزئیات (`_(!0)`): همیشه سال فعال `f`، تیک خالی. B132: سال فعال بسته (همهٔ دوره‌ها بسته) ⇒
+     * بی پنجره، فقط پیام.
+     */
     fun openAutoClose() {
         val view = _state.value.view ?: return
+        if (view.active.isClosed) {
+            render(_state.value.copy(toast = toast(FiscalCloseRules.ALL_CLOSED)))
+            return
+        }
         render(_state.value.copy(autoClose = autoClose(view, confirmed = false)))
+    }
+
+    /** «بستن و ایجاد دوره جدید» (`Oe`): فقط با تیک؛ موفق ⇒ بستن پنجره‌ها، خواندن دوباره و پیام؛ رد ⇒ فقط پیام. */
+    fun confirmAutoClose() {
+        val ui = _state.value.autoClose ?: return
+        if (!ui.confirmed) return
+        close(FiscalCloseRequest(FiscalCloseRequest.AUTO))
+    }
+
+    private fun close(request: FiscalCloseRequest) {
+        val use = edit ?: return
+        viewModelScope.launch {
+            writeMutex.withLock {
+                val day = today()
+                when (val result = use.close(request, day)) {
+                    is FiscalWriteResult.Saved -> {
+                        reload(day)
+                        render(
+                            _state.value.copy(
+                                autoClose = null, manual = null, picker = null, selected = null, overlay = FiscalOverlay.NONE,
+                                toast = toast(result.toast),
+                            ),
+                        )
+                    }
+                    is FiscalWriteResult.Refused -> render(_state.value.copy(toast = toast(result.toast)))
+                }
+            }
+        }
+    }
+
+    // ---- «بستن دستی سال مالی (گام‌به‌گام)» (`P`، بخش ۲) ---------------------------------------------------------------
+
+    /** `_e`: گام ۱، تاریخ و یادداشت و عنوان/بازهٔ سال تازه از پیش‌نمایش؛ مقصد همان `C` قبلی. B132 مثل [openAutoClose]. */
+    fun openManual() {
+        val view = _state.value.view ?: return
+        if (view.active.isClosed) {
+            render(_state.value.copy(toast = toast(FiscalCloseRules.ALL_CLOSED)))
+            return
+        }
+        val preview = view.preview
+        render(
+            _state.value.copy(
+                manual = manualUi(
+                    view, step = 1, closingDate = preview.closingDate, notes = FiscalYearPageRules.manualClosingNote(view.active),
+                    title = preview.newFiscalYearTitle, start = preview.newFiscalYearStartDate, end = preview.newFiscalYearEndDate,
+                ),
+            ),
+        )
+    }
+
+    /** ✕ یا Back (`I(!1)`). */
+    fun closeManual() {
+        if (pickerForManual) picker = null
+        render(_state.value.copy(manual = null, picker = if (pickerForManual) null else _state.value.picker))
+    }
+
+    fun manualPrevious() = updateManual { m -> if (m.step > 1) step(m, m.step - 1) else m }
+
+    fun manualNext() = updateManual { m -> if (m.step < 4) step(m, m.step + 1) else m }
+
+    fun setManualClosingDate(value: String) = updateManual { it.copy(closingDate = value) }
+
+    fun setManualNotes(value: String) = updateManual { it.copy(notes = value) }
+
+    fun setManualTitle(value: String) = updateManual { it.copy(title = value) }
+
+    fun setManualDestination(value: String) {
+        destinationDraft = value
+        updateManual { it.copy(destination = value, destinationLabel = destinationLabel(value)) }
+    }
+
+    /** «بازهٔ سال مالی جدید» ⇒ انتخابگر `ul` با `K`/`he`. */
+    fun openManualRange() {
+        val m = _state.value.manual ?: return
+        pickerForManual = true
+        picker = ReportRangePickerRules.open(m.startDate, m.endDate, today())
+        renderPicker()
+    }
+
+    /** «تایید و صدور اسناد» (`$e`). */
+    fun submitManual() {
+        val m = _state.value.manual ?: return
+        close(
+            FiscalCloseRequest(
+                mode = FiscalCloseRequest.MANUAL, closingDate = m.closingDate, closingNotes = m.notes, profitDestinationAccount = m.destination,
+                newYearTitle = m.title, newYearStartDate = m.startDate, newYearEndDate = m.endDate,
+            ),
+        )
+    }
+
+    private fun updateManual(change: (FiscalManualCloseUi) -> FiscalManualCloseUi) {
+        val m = _state.value.manual ?: return
+        render(_state.value.copy(manual = change(m)))
+    }
+
+    /** B137: سربرگ همیشه گام واقعی را نشان می‌دهد. */
+    private fun step(m: FiscalManualCloseUi, step: Int) = m.copy(step = step, headerText = header(step))
+
+    private fun header(step: Int) = "بستن دستی سال مالی · مرحله " + FiscalYearPageRules.te(step.toString()) + " از ۴"
+
+    private fun destinationLabel(value: String): String =
+        FiscalManualCloseUi.DESTINATIONS.firstOrNull { it.first == value }?.second ?: FiscalManualCloseUi.DESTINATIONS.first().second
+
+    private fun manualUi(view: FiscalYearPageView, step: Int, closingDate: String, notes: String, title: String, start: String, end: String): FiscalManualCloseUi {
+        val preview = view.preview
+        val sep = view.separator
+        val src = source
+        return FiscalManualCloseUi(
+            step = step,
+            headerText = header(step),
+            closingDate = closingDate,
+            notes = notes,
+            destination = destinationDraft,
+            destinationLabel = destinationLabel(destinationDraft),
+            incomeText = rial(FiscalYearPageRules.prefixed('+', preview.totalIncome, sep)),
+            expenseText = rial(FiscalYearPageRules.prefixed('-', preview.totalExpense, sep)),
+            netText = rial(FiscalYearPageRules.amount(preview.netProfitLoss, sep)),
+            netPositive = preview.netProfitLoss >= 0,
+            permanentRows = preview.permanentAccounts.map { line ->
+                val name = line.name.orEmpty()
+                FiscalManualRowUi(name, rial(FiscalYearPageRules.amount(abs(line.endingBalance), sep)), ChequePageRules.bankLogoKey(name)?.let { src?.bankLogos?.get(it) })
+            },
+            title = title,
+            startDate = start,
+            endDate = end,
+        )
     }
 
     fun setAutoConfirmed(confirmed: Boolean) {
@@ -250,11 +409,30 @@ class FiscalYearsViewModel(
     /** ✕ یا «انصراف» (`_(!1), T(!1)`). */
     fun closeAutoClose() = render(_state.value.copy(autoClose = null))
 
-    /** «بازگشایی مجدد سال مالی» دورهٔ بستهٔ انتخاب‌شده (`oe(m)`). */
+    /** «بازگشایی مجدد سال مالی» دورهٔ بستهٔ انتخاب‌شده (`oe(m)`)؛ نگهبان B129 مانع ⇒ هیچ (دکمه کم‌رنگ است). */
     fun openReopen() {
         val selected = _state.value.selected ?: return
         val period = _state.value.view?.cards?.getOrNull(selected)?.period ?: return
-        render(_state.value.copy(reopen = FiscalReopenUi(period.year.title.orEmpty())))
+        if (reopenChecks[period.year.position]?.allowed == false) return
+        render(_state.value.copy(reopen = FiscalReopenUi(period.year.title.orEmpty(), period.year.position)))
+    }
+
+    /** «تایید بازگشایی» (`pe`): موفق ⇒ بستن پنجره‌ها و جزئیات، خواندن دوباره و پیام؛ رد ⇒ بستن پنجره و پیام. */
+    fun confirmReopen() {
+        val ui = _state.value.reopen ?: return
+        val use = edit ?: return
+        viewModelScope.launch {
+            writeMutex.withLock {
+                val day = today()
+                when (val result = use.reopen(ui.position, day)) {
+                    is FiscalWriteResult.Saved -> {
+                        reload(day)
+                        render(_state.value.copy(reopen = null, selected = null, overlay = FiscalOverlay.NONE, toast = toast(result.toast)))
+                    }
+                    is FiscalWriteResult.Refused -> render(_state.value.copy(reopen = null, toast = toast(result.toast)))
+                }
+            }
+        }
     }
 
     fun closeReopen() = render(_state.value.copy(reopen = null))
@@ -322,6 +500,7 @@ class FiscalYearsViewModel(
             netPositive = !d.open || d.net >= 0,
             documentText = d.documentCount?.let { FiscalYearPageRules.te(it.toString()) + " سند مالی" },
             archiveYearText = "آرشیو تراکنش‌های ثبت‌شده در دوره مالی " + (period.year.title ?: ""),
+            reopenBlocked = if (d.open) null else reopenChecks[period.year.position]?.message,
         )
     }
 

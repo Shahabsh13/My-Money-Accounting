@@ -8,7 +8,8 @@ import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 /**
  * وضعیت صفحهٔ فقط-خواندنی «سال مالی و دوره‌ها» (بند ۶-۲). [selected] جای کارت باز در [cards] (پنجرهٔ جزئیات)، [overlay] لایهٔ
  * روی آن؛ زبانهٔ تراز ([trialTab]) مثل حالت React میان باز و بسته شدن پنجره می‌ماند. فاز C (C-9 بخش ۱): پنجره‌های نوشتنی
- * [newPeriod] (با انتخابگر بازهٔ [picker])، [autoClose] و [reopen]، و پیام کوتاه سراسری [toast] (میزبان رسم می‌کند).
+ * [newPeriod] (با انتخابگر بازهٔ [picker])، [autoClose] و [reopen]، و پیام کوتاه سراسری [toast] (میزبان رسم می‌کند). بخش ۲: پنجرهٔ
+ * چهارمرحله‌ای [manual] «بستن دستی سال مالی».
  */
 data class FiscalYearsUiState(
     val loaded: Boolean = false,
@@ -31,5 +32,6 @@ data class FiscalYearsUiState(
     val picker: ReportRangePickerUi? = null,
     val autoClose: FiscalAutoCloseUi? = null,
     val reopen: FiscalReopenUi? = null,
+    val manual: FiscalManualCloseUi? = null,
     val toast: TransactionToastUi? = null,
 )

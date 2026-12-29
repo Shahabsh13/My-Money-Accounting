@@ -45,11 +45,14 @@ object FiscalYearPageRules {
     private val LEADING_INT = Regex("^\\s*([+-]?\\d+)")
     private val PERMANENT_GROUPS = setOf("bank", "cash", "asset", "person", "liability", "equity")
 
-    /** نما با دادهٔ خام؛ [source] را هیچ‌وقت تغییر نمی‌دهد. */
-    fun view(source: FiscalYearPageSource): FiscalYearPageView {
+    /**
+     * نما با دادهٔ خام؛ [source] را هیچ‌وقت تغییر نمی‌دهد. پیش‌نمایش بستن Native است ([preview]: B131/B133/B134)؛ [webViewClosing] = true
+     * همان `yS` WebView را می‌دهد ([webViewPreview]) تا آزمون مرجع بند ۶ با کد واقعی برابر بماند.
+     */
+    fun view(source: FiscalYearPageSource, webViewClosing: Boolean = false): FiscalYearPageView {
         val periods = displayPeriods(source.periods, source.today)
         val active = active(periods, source.activeIdRaw)
-        val preview = preview(active, source)
+        val preview = if (webViewClosing) webViewPreview(active, source) else preview(active, source)
         val sorted = sorted(periods)
         val next = newPeriodYear(active.year.title)
         return FiscalYearPageView(
@@ -159,11 +162,35 @@ object FiscalYearPageRules {
     // ---- پیش‌نمایش بستن سال (yS) ------------------------------------------------------------------------------------
 
     /**
-     * `yS(active, accounts, transactions, { profitDestinationAccount })`: فقط سرفصل‌های فعال؛ درآمد/هزینه با مانده‌ی مطلق
+     * پیش‌نمایش بستن Native (فاز C، C-9 بخش ۲؛ همان ارقامی که `FiscalCloseRules.plan` می‌بندد): ردیف‌ها و جمع‌ها از
+     * [FiscalCloseRules.lines]/[FiscalCloseRules.totals] — موقت علامت‌دار (B131)، جمع از ماندهٔ خودِ هر سرفصل (B133)، سرفصل‌های غیرفعال هم
+     * (B134). عنوان/تاریخ‌ها/مقصد مثل `yS` ([webViewPreview]).
+     */
+    fun preview(
+        active: FiscalPeriodRecord,
+        source: FiscalYearPageSource,
+        profitDestinationAccount: String? = DEFAULT_PROFIT_DESTINATION,
+        closingDate: String? = null,
+    ): FiscalYearPreview {
+        val web = webViewPreview(active, source, profitDestinationAccount, closingDate)
+        val (income, expense) = FiscalCloseRules.totals(source.accounts, source.balances)
+        val (temporary, permanent) = FiscalCloseRules.lines(source.accounts, source.balances, source.explicitRootPositions)
+        return web.copy(
+            totalIncome = income,
+            totalExpense = expense,
+            netProfitLoss = income - expense,
+            temporaryAccounts = temporary,
+            permanentAccounts = permanent,
+            invalidAmount = (temporary + permanent).any { it.invalidAmount },
+        )
+    }
+
+    /**
+     * رفتار WebView (`yS(active, accounts, transactions, { profitDestinationAccount })`؛ سند برای آزمون مرجع بند ۶): فقط سرفصل‌های فعال؛ درآمد/هزینه با مانده‌ی مطلق
      * ناصفر حساب موقت‌اند؛ بانک/صندوق/دارایی/شخص/بدهی/سرمایه با مانده‌ی ناصفر یا (`parentId !== null` و گردش) حساب دائم.
      * ماهیت دائم: بدهی/سرمایه «بستانکار»، بقیه با مانده‌ی ≥ ۰ «بدهکار». مانده‌ها از [FiscalYearPageSource.balances] (`Nr`).
      */
-    fun preview(
+    fun webViewPreview(
         active: FiscalPeriodRecord,
         source: FiscalYearPageSource,
         profitDestinationAccount: String? = DEFAULT_PROFIT_DESTINATION,
