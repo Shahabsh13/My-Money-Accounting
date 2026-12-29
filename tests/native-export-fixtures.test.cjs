@@ -29,3 +29,18 @@ test('export fixtures record the WebView behaviour Native diverges from (B139, B
   assert.deepEqual(archive('save-bare').toasts, ['فایل «bare.xlsx» در حافظه دستگاه شما ذخیره شد.']);
   assert.equal(archive('save-bare').filename, null, 'a record without content saves nothing but still says it was saved');
 });
+
+test('statement export fixtures record the WebView bugs Native fixes (B142–B145)', async () => {
+  const data = JSON.parse(await fixtures.output());
+  const scenario = (name) => data.scenarios.find((s) => s.name === name);
+  const excel = scenario('statement-excel').record.tableData;
+  assert.equal(excel[1]['بستانکار (کاهش)'], '', 'B145: expense row credit reads the missing amount field');
+  assert.equal(excel[1]['مانده پس از تراکنش'], '', 'B143: a negative running balance prints empty');
+  const share = scenario('statement-share');
+  assert.ok(share.text.includes('<div><strong>جمع بدهکار:</strong>  ریال</div>'), 'B144: totals come from missing _e fields');
+  assert.ok(share.summary.includes('➕ جمع بدهکار/ورودی: ۰ ریال'), 'B144: summary totals are always zero');
+  assert.ok(share.summary.endsWith('واریز حقوق · ۰ ریال'), 'B145: summary rows read the missing amount field');
+  assert.deepEqual(share.clipboard, [share.summary], 'the summary text is written to the clipboard');
+  const archive = data.archive.find((s) => s.name === 'save-bare');
+  assert.equal(archive.toasts[0], 'فایل «bare.xlsx» در حافظه دستگاه شما ذخیره شد.', 'B142: no content, nothing saved, success claimed');
+});

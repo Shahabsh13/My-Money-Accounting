@@ -4,6 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.Account
+import com.maymoney.app.domain.model.ExportStamp
+import com.maymoney.app.domain.model.StatementExportItem
+import com.maymoney.app.domain.model.StatementExportTotals
 import com.maymoney.app.domain.model.StatementDocument
 import com.maymoney.app.domain.model.StatementSelection
 import com.maymoney.app.domain.repository.StoredValueRepository
@@ -11,9 +14,15 @@ import com.maymoney.app.domain.usecase.reports.ReportCalendar
 import com.maymoney.app.domain.usecase.reports.advanced.ExpenseIncomeRules
 import com.maymoney.app.domain.usecase.reports.advanced.GetBalancesReportUseCase
 import com.maymoney.app.domain.usecase.reports.advanced.StatementRules
+import com.maymoney.app.domain.usecase.exports.EditExportedFilesUseCase
+import com.maymoney.app.domain.usecase.exports.ExportFileRules
+import com.maymoney.app.domain.usecase.exports.StatementExportRules
+import com.maymoney.app.ui.feature.exported.ExportClock
+import com.maymoney.app.ui.feature.exported.ExportMoment
 import com.maymoney.app.ui.feature.home.HomeFormatter
 import com.maymoney.app.ui.feature.home.HomeSettings
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,13 +30,19 @@ import kotlinx.coroutines.launch
 
 /**
  * صفحهٔ فقط-خواندنی «گزارش صورتحساب» (`mS`، بند 9-5). هر ورود از نو: بی انتخاب، «ماه جاری»، «جدید به قدیم». انتخاب گروه/حساب،
- * بازه، جست‌وجو، چیدمان، فیلتر عضو/پروژه و نمایش توضیحات/برچسب‌ها/مانده از قبل فقط در حافظه‌اند. خروجی‌ها، «تنظیم دستی تاریخ» و
- * لمس ردیف (فرم ویرایش) در فاز A فقط ثبت می‌شوند. گردش با گام دفترکل (B5/B35) و «مانده کل فعلی» بی شمارش دوبارهٔ زیرحساب (B34).
+ * بازه، جست‌وجو، چیدمان، فیلتر عضو/پروژه و نمایش توضیحات/برچسب‌ها/مانده از قبل فقط در حافظه‌اند. «تنظیم دستی تاریخ» و لمس ردیف
+ * (فرم ویرایش) فقط ثبت می‌شوند. گردش با گام دفترکل (B5/B35) و «مانده کل فعلی» بی شمارش دوبارهٔ زیرحساب (B34).
+ * فاز C (C-9b بخش ۲، با [edit]): «خروجی اکسل (Excel)» (`se` ⇒ `G$`) و «خروجی PDF و اشتراک‌گذاری» (`Le` ⇒ `W$` + متن خلاصه) روی
+ * ردیف‌های دیده‌شده (جست‌وجو و چیدمان، مثل `$e`): رکورد در `hesabno:exported_files` پایگاه پیش‌نمایش، فایل در
+ * [StatementUiState.download] و متن خلاصه در [StatementUiState.clipboard] برای میزبان، پیام بالای صفحه ([StatementUiState.toast]، ۳٫۵ ثانیه).
+ * اصلاح‌های Native: B139/B140 و B143–B145 (`StatementExportRules`).
  */
 class StatementViewModel(
     private val getReport: GetBalancesReportUseCase,
     private val storedValues: StoredValueRepository,
     private val today: () -> JalaliDate,
+    private val edit: EditExportedFilesUseCase? = null,
+    private val clock: () -> ExportMoment = ExportClock::now,
 ) : ViewModel() {
     private val _state = MutableStateFlow(StatementUiState())
     val state: StateFlow<StatementUiState> = _state.asStateFlow()
@@ -113,7 +128,50 @@ class StatementViewModel(
 
     fun toggleOpening() { showOpening = !showOpening; render() }
 
-    fun export() { unwired += ReportsUnwiredAction.EXPORT }
+    fun export() = exportExcel()
+
+    /** «خروجی اکسل (Excel)» (`se`). */
+    fun exportExcel() = exportFile(pdf = false)
+
+    /** «خروجی PDF و اشتراک‌گذاری» (`Le`). */
+    fun exportPdf() = exportFile(pdf = true)
+
+    /** میزبان فایل را ذخیره کرد (یا نتوانست). */
+    fun consumeDownload() { _state.value = _state.value.copy(download = null) }
+
+    /** میزبان متن خلاصه را در کلیپ‌بورد گذاشت. */
+    fun consumeClipboard() { _state.value = _state.value.copy(clipboard = null) }
+
+    private var toastJob: Job? = null
+
+    private fun exportFile(pdf: Boolean) {
+        val use = edit ?: run { unwired += ReportsUnwiredAction.EXPORT; return }
+        val sel = selection ?: return
+        viewModelScope.launch {
+            val list = accounts ?: getReport.accounts().also { accounts = it }
+            val all = docs ?: getReport.documents().also { docs = it }
+            val range = StatementRules.period(kind, today().toStorageString())
+            val r = StatementRules.report(sel, all, list, range, family, project)
+            val items = exportItems(StatementRules.visible(r.rows, search, desc))
+            // B144: جمع گردش بدهکار/بستانکار بازه و ماندهٔ پایان بازه (WebView فیلدهای ناموجود `_e` را می‌دهد).
+            val totals = StatementExportTotals(r.totalDebits, r.totalCredits, r.closing)
+            val m = clock()
+            val stamp = ExportStamp(m.timestamp, ExportFileRules.createdAt(m.year, m.month, m.day, m.hour, m.minute), today().toStorageString(), display.numberFormatRaw)
+            var clipboard: String? = null
+            val file = if (pdf) {
+                StatementExportRules.share(sel.name, items, totals, stamp).also { clipboard = it.summary }.file
+            } else {
+                StatementExportRules.excel(sel.name, items, stamp)
+            }
+            use.record(file)
+            _state.value = _state.value.copy(download = file, clipboard = clipboard, toast = StatementExportRules.toast(sel.name, pdf))
+            toastJob?.cancel()
+            toastJob = viewModelScope.launch {
+                delay(3500)
+                _state.value = _state.value.copy(toast = null)
+            }
+        }
+    }
 
     fun tapDocument(@Suppress("UNUSED_PARAMETER") position: Int) { unwired += ReportsUnwiredAction.DOCUMENT_ROW }
 
@@ -134,14 +192,26 @@ class StatementViewModel(
                 val key = ExpenseIncomeRules.logoKey(extra.text(a, "bankName") ?: a.name ?: "", logoKeys) ?: continue
                 if (!logos.containsKey(key)) logos[key] = getReport.logo(key)
             }
+            val prev = _state.value
             _state.value = state(
                 list, all, sel, kind, today().toStorageString(), search, desc, picker, settings, family, project, showNotes, showMeta, showOpening,
                 display, extra, logoKeys, logos,
-            )
+            ).copy(download = prev.download, clipboard = prev.clipboard, toast = prev.toast)
         }
     }
 
     companion object {
+        /**
+         * ردیف‌های دیده‌شده ⇒ اقلام خروجی (`$e`): شماره و تاریخ سند، شرح، طرف حساب کارت (به‌جای `category`/`to`/`from`)، گردش
+         * بدهکار/بستانکار، `amount` = گردش ردیف (B145؛ WebView این کلید را ندارد)، ماندهٔ پس از ردیف و توضیحات.
+         */
+        fun exportItems(rows: List<com.maymoney.app.domain.model.StatementRow>): List<StatementExportItem> = rows.map { r ->
+            StatementExportItem(
+                id = r.key, documentNumber = r.documentNumber, date = r.date, title = r.title, category = r.party, type = r.type,
+                amount = maxOf(r.debit, r.credit), debit = r.debit, credit = r.credit, runningBalance = r.running, notes = r.notes,
+            )
+        }
+
         private fun natureText(n: String) = when (n) { "bed" -> "بد"; "bes" -> "بس"; else -> "تسویه" }
 
         /** وضعیت صفحه. */

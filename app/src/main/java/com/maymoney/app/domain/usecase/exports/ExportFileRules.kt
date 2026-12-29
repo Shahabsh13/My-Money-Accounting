@@ -11,7 +11,7 @@ import java.math.RoundingMode
  *
  * اصلاح‌های فقط Native: **B140** متن کاربر (نام/کد/گروه سرفصل) در HTML خروجی PDF با [html] گریز داده می‌شود (WebView خام می‌گذارد؛
  * «R&D» یا «<» HTML نامعتبر می‌سازد)؛ **B138** «ذخیره» فایل را با نام و نوع درست ذخیره می‌کند و پیام فقط پس از ذخیرهٔ موفق می‌آید
- * (رابط/میزبان)؛ **B141** حذف فقط همان قلم (داده).
+ * (رابط/میزبان)؛ **B141** حذف فقط همان قلم (داده)؛ **B142** «ذخیره»ی قلم بی محتوا ادعای ذخیره نمی‌کند ([savePlan]).
  */
 object ExportFileRules {
     const val HTML_MIME = "text/html;charset=utf-8"
@@ -88,13 +88,19 @@ object ExportFileRules {
 
     /**
      * «ذخیره» (`j`): HTML ⇒ همان متن با نام فایل و پیام «… مجدداً دانلود شد.»؛ جدول ⇒ JSON با نام `.xlsx` ⇒ `.json` (نخستین رخداد) و پیام
-     * «… آماده ذخیره‌سازی شد.»؛ وگرنه بی فایل و پیام «… در حافظه دستگاه شما ذخیره شد.» (رفتار WebView؛ پرسش باز مالک).
+     * «… آماده ذخیره‌سازی شد.»؛ وگرنه (محتوا با سقف `Vo` — HTML بلندتر از ۲۵۰۰۰ نویسه — یا در رکورد قدیمی نیست) بی فایل:
+     * WebView ([webView]) پیام دروغ «… در حافظه دستگاه شما ذخیره شد.» می‌دهد؛ Native پیام راست [unavailable] (B142، تصمیم مالک
+     * ۲۰۲۶-۱۲-۲۹ ساعت ۱۲:۲۹).
      */
-    fun savePlan(source: ExportedFileSaveSource): ExportedFileSavePlan = when {
+    fun savePlan(source: ExportedFileSaveSource, webView: Boolean = false): ExportedFileSavePlan = when {
         !source.contentHtml.isNullOrEmpty() ->
             ExportedFileSavePlan(source.filename, HTML_MIME, source.contentHtml.encodeToByteArray(), "فایل «${source.filename}» مجدداً دانلود شد.")
         source.tableJson != null ->
             ExportedFileSavePlan(source.filename.replaceFirst(".xlsx", ".json"), JSON_MIME, source.tableJson.encodeToByteArray(), "فایل «${source.filename}» آماده ذخیره‌سازی شد.")
-        else -> ExportedFileSavePlan(null, null, null, "فایل «${source.filename}» در حافظه دستگاه شما ذخیره شد.")
+        webView -> ExportedFileSavePlan(null, null, null, "فایل «${source.filename}» در حافظه دستگاه شما ذخیره شد.")
+        else -> ExportedFileSavePlan(null, null, null, unavailable(source.filename))
     }
+
+    /** B142: پیام Native وقتی محتوای فایل در بایگانی نیست (هیچ فایلی ذخیره نمی‌شود). */
+    fun unavailable(filename: String): String = "محتوای فایل «$filename» در بایگانی موجود نیست؛ هیچ فایلی ذخیره نشد."
 }

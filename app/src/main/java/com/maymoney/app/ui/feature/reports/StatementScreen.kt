@@ -70,6 +70,7 @@ fun StatementScreen(
     modifier: Modifier = Modifier,
     onBack: () -> Unit = {},
     onExport: () -> Unit = {},
+    onExportPdf: () -> Unit = onExport,
     onOpenSettings: () -> Unit = {},
     onCloseSettings: () -> Unit = {},
     onFamily: (String) -> Unit = {},
@@ -108,7 +109,7 @@ fun StatementScreen(
                 if (state.loaded) {
                     val empty = state.head == null
                     EiStack(0.dp, heights = listOf(46.dp, 7.5.dp, 58.3.dp, 7.5.dp, PERIOD_HEIGHT.dp, if (empty) 22.5.dp else 7.5.dp, null)) {
-                        TopBar(p, onBack, onOpenSettings, onExport)
+                        TopBar(p, onBack, onOpenSettings, onExport, onExportPdf)
                         Spacer(Modifier.height(7.5.dp))
                         SelectionCard(state, p, onOpenPicker)
                         Spacer(Modifier.height(7.5.dp))
@@ -121,6 +122,7 @@ fun StatementScreen(
             HomeBottomNav(modifier = Modifier.align(Alignment.BottomCenter), onAction = onAction, activeIndex = 2, onHome = onHome)
             state.picker?.let { Picker(it, p, onClosePicker, onPickerGroup, onPickAccount, onGroup) }
             state.settings?.let { Settings(it, p, onCloseSettings, onFamily, onProject, onToggleNotes, onToggleMeta, onToggleOpening) }
+            state.toast?.let { ExportToast(it, p, state.themeRaw == "light") }
         }
     }
 }
@@ -133,7 +135,7 @@ private fun IconButton(icon: Lucide, color: Color, label: String, p: LedgerRepor
 }
 
 @Composable
-private fun TopBarRow(p: LedgerReportsPalette, onBack: () -> Unit, onSettings: () -> Unit, onExport: () -> Unit) {
+private fun TopBarRow(p: LedgerReportsPalette, onBack: () -> Unit, onSettings: () -> Unit, onExport: () -> Unit, onExportPdf: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().height(45.dp).background(p.Box900).padding(horizontal = 11.25.dp),
         horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
@@ -145,16 +147,37 @@ private fun TopBarRow(p: LedgerReportsPalette, onBack: () -> Unit, onSettings: (
         Row(horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
             IconButton(Lucide.SlidersHorizontal, p.EmeraldIcon, "فیلترهای پیشرفته", p, onSettings)
             IconButton(Lucide.FileSpreadsheet, p.EmeraldIcon, "خروجی اکسل (Excel)", p, onExport)
-            IconButton(Lucide.FileText, p.RoseIcon, "خروجی PDF و اشتراک‌گذاری", p, onExport)
+            IconButton(Lucide.FileText, p.RoseIcon, "خروجی PDF و اشتراک‌گذاری", p, onExportPdf)
         }
     }
     Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line))
 }
 
 @Composable
-private fun TopBar(p: LedgerReportsPalette, onBack: () -> Unit, onSettings: () -> Unit, onExport: () -> Unit) {
+private fun TopBar(p: LedgerReportsPalette, onBack: () -> Unit, onSettings: () -> Unit, onExport: () -> Unit, onExportPdf: () -> Unit) {
     // `header`: py-2 + ردیف ۳۰ + border-b ۱ = ۴۶.
-    Column(Modifier.fillMaxWidth().height(46.dp)) { TopBarRow(p, onBack, onSettings, onExport) }
+    Column(Modifier.fillMaxWidth().height(46.dp)) { TopBarRow(p, onBack, onSettings, onExport, onExportPdf) }
+}
+
+/**
+ * پیام بالای صفحه پس از خروجی (`S` در `mS`: `fixed top-4 … bg-stone-900 border border-emerald-500/50 text-emerald-300 px-4 py-2
+ * rounded-2xl text-xs font-bold`، «✓» + متن). مرجع `statement-export-{excel,pdf}-*`: جعبه [16, 16, 361] (بی جابه‌جایی translate)، متن
+ * دوسطری ۱۱٫۲۵/۱۵؛ در روشن متن‌ها وزن ۵۰۰ و رنگ #055D39 روی #EEF3F6.
+ */
+@Composable
+private fun ExportToast(text: String, p: LedgerReportsPalette, light: Boolean) {
+    val color = if (light) Color(0xFF055D39) else Color(0xFF5EE9B5)
+    val weight = if (light) FontWeight.Medium else FontWeight.Bold
+    Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).padding(start = 16.dp, end = 16.dp, top = 16.dp)) {
+        Row(
+            Modifier.fillMaxWidth().box(p.Box900, Color(0x8000BC7D), 15.dp).padding(horizontal = 15.dp, vertical = 7.5.dp)
+                .semantics { contentDescription = "پیام خروجی صورتحساب" },
+            horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically,
+        ) {
+            WebText("✓", 11.25f, color, weight, lineHeight = 15f)
+            WebText(text, 11.25f, color, weight, lineHeight = 15f, modifier = Modifier.weight(1f))
+        }
+    }
 }
 
 @Composable

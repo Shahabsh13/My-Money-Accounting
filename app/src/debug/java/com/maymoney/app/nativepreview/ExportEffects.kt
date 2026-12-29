@@ -1,5 +1,7 @@
 package com.maymoney.app.nativepreview
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
@@ -17,6 +19,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.maymoney.app.domain.model.ExportFile
 import com.maymoney.app.ui.feature.exported.ExportedFilesViewModel
 import com.maymoney.app.ui.feature.reports.BalancesViewModel
+import com.maymoney.app.ui.feature.reports.StatementViewModel
 import com.maymoney.app.ui.feature.reports.TrialBalanceViewModel
 import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 import java.io.File
@@ -28,6 +31,8 @@ import java.io.File
  *   `application/octet-stream` و پیام را «پشتیبان … ذخیره شد» می‌نویسد).
  * - «ذخیره»/«ذخیره فایل» بایگانی: پنجرهٔ ذخیرهٔ اندروید (SAF، `CreateDocument`) با نام پیشنهادی؛ پیام `yq` فقط پس از نوشتن موفق.
  * - پیام‌های سراسری بایگانی ([onToast]).
+ * - C-9b بخش ۲، «گزارش صورتحساب»: فایل اکسل/PDF در Downloads (همان پیام) و متن خلاصهٔ «خروجی PDF و اشتراک‌گذاری» در کلیپ‌بورد
+ *   (`navigator.clipboard.writeText` در WebView؛ `navigator.share` در WebView اندروید نیست).
  * `MainActivity` دست نمی‌خورد.
  */
 @Composable
@@ -35,12 +40,23 @@ internal fun ExportEffects(
     balances: BalancesViewModel,
     trial: TrialBalanceViewModel,
     exported: ExportedFilesViewModel,
+    statement: StatementViewModel,
     onToast: (TransactionToastUi) -> Unit,
 ) {
     val context = LocalContext.current
     val balState by balances.state.collectAsState()
     val trialState by trial.state.collectAsState()
     val exportedState by exported.state.collectAsState()
+    val statementState by statement.state.collectAsState()
+    LaunchedEffect(statementState.download) {
+        statementState.download?.let { ExportDownloads.save(context, it); statement.consumeDownload() }
+    }
+    LaunchedEffect(statementState.clipboard) {
+        statementState.clipboard?.let { text ->
+            runCatching { (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("صورتحساب", text)) }
+            statement.consumeClipboard()
+        }
+    }
     LaunchedEffect(balState.download) {
         balState.download?.let { ExportDownloads.save(context, it); balances.consumeDownload() }
     }

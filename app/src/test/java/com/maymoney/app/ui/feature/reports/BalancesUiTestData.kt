@@ -46,7 +46,7 @@ object BalancesUiTestData {
             AccountExtraFields::text,
         )
         val balances = BalancesViewModel(use, stored, { ReportsAdvancedUiTestData.today }, { ReportsAdvancedUiTestData.today }, edit, clock)
-        val statement = StatementViewModel(use, stored) { ReportsAdvancedUiTestData.today }
+        val statement = StatementViewModel(use, stored, { ReportsAdvancedUiTestData.today }, edit, clock)
         balances.open()
         statement.open()
         return Setup(stored, advanced, balances, statement)

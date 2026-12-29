@@ -138,4 +138,71 @@ class ExportedFilesWriteViewModelTest {
         assertEquals("فایل «${table.filename}» آماده ذخیره‌سازی شد.", vm.state.value.toast!!.text)
         assertTrue(store.writtenKeys.isEmpty())
     }
+
+    /**
+     * B142 (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۲:۲۹): HTML بلندتر از ۲۵۰۰۰ نویسه با `Vo` دور ریخته می‌شود؛ «ذخیره»ی چنین قلمی در WebView پیام
+     * «… در حافظه دستگاه شما ذخیره شد.» می‌دهد ولی هیچ فایلی نمی‌سازد. Native هیچ درخواست ذخیره‌ای نمی‌دهد و پیام راست نشان می‌دهد.
+     */
+    @Test
+    fun saveOfARecordWhoseContentWasDroppedSaysNothingWasSaved() {
+        val store = ExportedFilesWriteTestStore(initial = null)
+        val big = com.maymoney.app.domain.model.ExportedFileDraft(
+            "exp-big", "گزارش بزرگ (PDF)", "big.pdf.html", "pdf", "statement", "۸ دی ۱۴۰۴، ۱۲:۵۰", 1L, "۳۰ کیلوبایت", null,
+            "<p>" + "ا".repeat(25001) + "</p>", listOf("حساب" to "ملت"), 1,
+        )
+        kotlinx.coroutines.runBlocking { store.edit.record(com.maymoney.app.domain.model.ExportFile("big.pdf.html", "text/html", ByteArray(0), big)) }
+        // سقف `Vo`: محتوا در بایگانی نوشته نشد.
+        assertFalse(records(store).single().containsKey("contentHtml"))
+        val vm = store.viewModel()
+        val item = vm.state.value.items.single()
+        assertFalse(item.hasHtml)
+        vm.save(item.index)
+        assertNull(vm.state.value.saveRequest)
+        assertEquals("محتوای فایل «big.pdf.html» در بایگانی موجود نیست؛ هیچ فایلی ذخیره نشد.", vm.state.value.toast!!.text)
+        assertEquals(listOf(ExportedFilesWriteTestStore.KEY), store.writtenKeys)
+    }
+
+    /**
+     * C-9b بخش ۲: «خروجی اکسل (Excel)» و «خروجی PDF و اشتراک‌گذاری» صورتحساب «کل هزینه‌ها» روی ردیف‌های دیده‌شده: رکورد در ابتدای
+     * `hesabno:exported_files`، فایل و متن خلاصه برای میزبان، پیام بالای صفحه؛ جمع‌ها و ستون‌ها با اصلاح B143–B145.
+     */
+    @Test
+    fun statementExportsRecordFileClipboardAndToast() {
+        val store = ExportedFilesWriteTestStore(initial = null)
+        val setup = BalancesUiTestData.setup(edit = store.edit)
+        val vm = setup.statement
+        vm.exportExcel()
+        assertNull("no selection ⇒ nothing (`if (!f) return`)", vm.state.value.download)
+        assertNull(store.raw)
+        vm.selectGroup("group:expense")
+        vm.exportExcel()
+        val excel = vm.state.value.download!!
+        assertEquals("صورتحساب_کل هزینه‌ها_1405-09-19.xlsx", excel.filename)
+        assertEquals("خروجی اکسل صورتحساب «کل هزینه‌ها» در فایل‌های خروجی ذخیره و دانلود شد ✓", vm.state.value.toast)
+        assertNull(vm.state.value.clipboard)
+        assertEquals(15, excel.record.itemCount)
+        val first = excel.record.tableData!!.first().toMap()
+        // ردیف‌ها مثل صفحه «جدید به قدیم»؛ B145: ستون بدهکار از گردش واقعی.
+        assertTrue(first["بدهکار (افزایش)"]!!.isNotEmpty() && first["بدهکار (افزایش)"] != "۰")
+        assertTrue(excel.bytes.decodeToString().contains("rightToLeft=\"1\""))
+        vm.consumeDownload()
+        vm.exportPdf()
+        val pdf = vm.state.value.download!!
+        assertEquals("صورتحساب_کل هزینه‌ها_1405-09-19.pdf.html", pdf.filename)
+        val html = pdf.bytes.decodeToString()
+        // B144: جمع‌ها پر (WebView «» از فیلدهای ناموجود `_e`).
+        assertFalse(html.contains("<div><strong>جمع بدهکار:</strong>  ریال</div>"))
+        assertTrue(Regex("<div><strong>جمع بدهکار:</strong> [۱-۹][۰-۹،]* ریال</div>").containsMatchIn(html))
+        assertTrue(Regex("<strong>مانده نهایی:</strong> <span style=\"font-weight: bold; color: #059669;\">-?[۱-۹][۰-۹،]* ریال</span>").containsMatchIn(html))
+        val clip = vm.state.value.clipboard!!
+        assertTrue(clip.startsWith("📊 صورتحساب: کل هزینه‌ها\n📅 تاریخ گزارش: ۱۴۰۵/۰۹/۱۹\n"))
+        assertFalse(clip.contains("➕ جمع بدهکار/ورودی: ۰ ریال"))
+        assertEquals("خروجی PDF صورتحساب «کل هزینه‌ها» در فایل‌های خروجی ذخیره و دانلود شد ✓", vm.state.value.toast)
+        vm.consumeClipboard()
+        assertNull(vm.state.value.clipboard)
+        assertEquals(listOf("صورتحساب کل هزینه‌ها (PDF)", "صورتحساب کل هزینه‌ها"), records(store).map { it["title"]!!.jsonPrimitive.content })
+        assertEquals(listOf(ExportedFilesWriteTestStore.KEY, ExportedFilesWriteTestStore.KEY), store.writtenKeys)
+        assertEquals("toman", store.values["hesabno:currency"])
+        assertEquals(0, setup.stored.writes)
+    }
 }

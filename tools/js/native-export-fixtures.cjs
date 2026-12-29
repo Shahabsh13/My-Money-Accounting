@@ -8,6 +8,10 @@
  * آزمون JVM (`ExportFileRulesTest`) همان ورودی‌ها را به سازنده‌های Kotlin می‌دهد و بایت‌ها، نام فایل، رکورد ذخیره‌شده و پیام‌ها را
  * برابر می‌سنجد. فقط دادهٔ ساختگی؛ WebView دست نمی‌خورد.
  *
+ * بخش ۲: خروجی‌های «گزارش صورتحساب» (`G$`، `W$`، `window.__hesabnoShareOrExportStatement` با کلیپ‌بورد ساختگی) روی اقلام هم‌شکل `$e`
+ * صفحهٔ `mS` (آزمون JVM `StatementExportRulesTest`): اشکال‌های B143 (ماندهٔ منفی خالی)، B144 (جمع‌ها از فیلدهای ناموجود `_e`) و B145
+ * (ستون‌ها و مبلغ خلاصه از `amount` ناموجود) همین‌جا ثبت می‌شوند.
+ *
  *   node tools/js/native-export-fixtures.cjs --write   ← بازتولید فایل
  *   tests/native-export-fixtures.test.cjs              ← CI: فایل commit‌شده نباید با خروجی تازه فرق کند
  */
@@ -57,7 +61,7 @@ function load() {
 const src = load();
 
 function environment(seed, extra = {}) {
-  const store = new Map([...(seed === undefined ? [] : [[KEY, seed]]), ...Object.entries(extra)]);
+  const store = new Map([...(seed === undefined ? [] : [[KEY, seed]]), ...Object.entries(extra).filter(([k]) => !k.startsWith("__"))]);
   const downloads = [];
   const get = (k) => (store.has(k) ? store.get(k) : null);
   const set = (k, v) => { store.set(k, String(v)); };
@@ -69,14 +73,15 @@ function environment(seed, extra = {}) {
   const doc = { createElement: () => ({ click() {} }), body: { appendChild() {}, removeChild() {} } };
   const URLStub = { createObjectURL: (b) => { downloads.push({ blob: b }); return `blob:${downloads.length}`; }, revokeObjectURL() {} };
   const window = {};
-  const navigator = undefined;
+  const clipboard = [];
+  const navigator = extra.__clipboard ? { clipboard: { writeText: (t) => { clipboard.push(t); return Promise.resolve(); } } } : undefined;
   const names = [];
   const exporters = new Function(
     "__safeGet", "__safeSet", "__safeRemove", "Date", "vn", "td", "te", "St", "uk", "Ot", "Zn", "Rt", "document", "URL", "window", "navigator", "setTimeout", "console", "UaHook",
     `${src.exporters.replace(/const tU=$/, "")
-      .replace("function Ua(t,s){", "function Ua(t,s){UaHook(s);")};return {o2,Vo,V$,H$,Ho,q$,Y$,X$,K$};`,
+      .replace("function Ua(t,s){", "function Ua(t,s){UaHook(s);")};return {o2,Vo,V$,H$,Ho,q$,Y$,X$,K$,G$,W$,share:window.__hesabnoShareOrExportStatement};`,
   )(get, set, remove, FakeDate, vn, td, helpers.te, helpers.St, helpers.uk, helpers.Ot, helpers.Zn, helpers.Rt, doc, URLStub, window, navigator, () => {}, { error() {}, log() {} }, (n) => names.push(n));
-  return { store, downloads, names, helpers, vn, td, exp: exporters };
+  return { store, downloads, names, helpers, vn, td, exp: exporters, clipboard };
 }
 
 async function bytes(blob) { return Buffer.from(await blob.arrayBuffer()); }
@@ -109,6 +114,22 @@ const TRIAL_TREE = [
   { id: "income", name: "درآمدها", level: 1, children: [
     { id: "parent-5", code: "4001", name: "حقوق & مزایا", level: 2, totalDebits: 0, totalCredits: 211470000, debitBalance: 0, creditBalance: 211470000, children: [] },
   ] },
+];
+
+// اقلام `$e` صفحهٔ `mS` (همان کلیدهای `_e.items`: بی `amount`/`to`/`from`، با `debit`/`credit`/`runningBalance`)، به ترتیب «جدید به قدیم».
+const STATEMENT_ITEMS = [
+  { id: "77-fee", documentNumber: 77, date: "1405/09/20", rawDate: "14050920", title: "کارمزد بانکی (خرید <لوازم> & ابزار)", category: "کارمزد بانکی", fromText: "ملت", toText: "هزینه کارمزد بانکی", type: "expense", debit: 0, credit: 7200, netChange: -7200, runningBalance: -2507200, balanceNature: "bes", notes: undefined },
+  { id: 77, documentNumber: 77, date: "1405/09/20", rawDate: "14050920", title: "خرید <لوازم> & ابزار", category: "لوازم", fromText: "ملت", toText: "لوازم", type: "expense", debit: 0, credit: 3500000, netChange: -3500000, runningBalance: -2500000, balanceNature: "bes", notes: "قسطی \"دوم\"" },
+  { id: 76, documentNumber: "", date: "1405/09/12", rawDate: "14050912", title: "", category: "", fromText: "صندوق اصلی", toText: "ملت", type: "transfer", debit: 1000000, credit: 0, netChange: 1000000, runningBalance: 1000000, balanceNature: "bed", notes: "" },
+  { id: "75-dest-0", documentNumber: 75, date: "1405/09/02", rawDate: "14050902", title: "حقوق آذر", category: "ملت", fromText: "حقوق", toText: "ملت", type: "income", debit: 0, credit: 0, netChange: 0, runningBalance: 0, balanceNature: "zero" },
+  { id: 74, documentNumber: 74, date: "1405/09/01", rawDate: "14050901", title: "واریز حقوق", category: "حقوق", fromText: "حقوق", toText: "ملت", type: "income", debit: 45000000, credit: 0, netChange: 45000000, runningBalance: 45000000, balanceNature: "bed" },
+  { id: 73, documentNumber: 73, date: "1405/08/30", rawDate: "14050830", title: "تراکنش", category: "", fromText: "ملت", toText: "علی", type: "transfer", debit: 0, credit: 250, netChange: -250, runningBalance: 1200, balanceNature: "bed" },
+];
+// قلم‌های فراخوان دیگر (صورتحساب تمام‌صفحه): `amount`/`type`/`runningBalance` واقعی.
+const STATEMENT_AMOUNT_ITEMS = [
+  { id: 12, documentNumber: 12, date: "1405/09/01", title: "واریز حقوق", category: "ملت", type: "income", amount: 45000000, runningBalance: 43750000 },
+  { id: 13, documentNumber: 13, date: "1405/09/03", title: "", description: "خرید سوپرمارکت", category: "", to: "سوپرمارکت", type: "expense", amount: 1250000, runningBalance: -1250000 },
+  { id: 14, date: "1405/09/04", type: "transfer", isDebit: true, amount: 0 },
 ];
 
 function trialRows(tree) {
@@ -162,6 +183,36 @@ async function build() {
   scenarios.push(await exportScenario("trial-excel-slash", (env) => env.exp.q$(rows, balanced, "ریال"), undefined, { "hesabno:number_format": "slash" }));
   scenarios.push(await exportScenario("balances-pdf-space", (env) => env.exp.K$(BALANCE_ACCOUNTS, "ریال"), undefined, { "hesabno:numFormat": "space", "hesabno:number_format": "slash" }));
   scenarios.push(await exportScenario("trial-pdf-balanced", (env) => env.exp.Y$(rows, balanced, "ریال")));
+  // صورتحساب (`mS`): `se` ⇒ `G$(name, $e, cur)`؛ `Le` ⇒ `__hesabnoShareOrExportStatement(name, $e, cur, {totalDebit: _e.totalDebits, …})` با
+  // فیلدهای ناموجود `_e` (undefined)؛ و فراخوان تمام‌صفحه با جمع‌های واقعی (مانده منفی).
+  const missing = { totalDebit: undefined, totalCredit: undefined, finalBalance: undefined };
+  const real = { totalDebit: 46000000, totalCredit: 3507450, finalBalance: -2507200 };
+  scenarios.push(await exportScenario("statement-excel", (env) => env.exp.G$("بانک ملت", STATEMENT_ITEMS, "ریال")));
+  scenarios.push(await exportScenario("statement-excel-slash", (env) => env.exp.G$("بانک/ملت:*?", STATEMENT_AMOUNT_ITEMS, "ریال"), undefined, { "hesabno:number_format": "slash" }));
+  for (const [name, account, items, totals] of [
+    ["statement-share", "بانک ملت", STATEMENT_ITEMS, missing],
+    ["statement-share-real", "صندوق <اصلی> & فرعی", STATEMENT_AMOUNT_ITEMS, real],
+  ]) {
+    const toasts = [];
+    const scenario = await exportScenario(name, (env) => {
+      const out = env.exp.share(account, items, "ریال", totals);
+      env.lastShare = out;
+      return out.file;
+    }, undefined, { __clipboard: true });
+    scenarios.push({ ...scenario, account, totals, summary: undefined });
+  }
+  for (const s of scenarios.filter((x) => x.name.startsWith("statement-share"))) {
+    const env = environment(undefined, { __clipboard: true });
+    const toasts = [];
+    // `Le` در `mS` آرگومان پنجم (`o`، پیام) را نمی‌دهد.
+    const out = env.exp.share(s.account, s.name === "statement-share" ? STATEMENT_ITEMS : STATEMENT_AMOUNT_ITEMS, "ریال", s.totals);
+    await Promise.resolve();
+    s.summary = out.summaryText;
+    s.clipboard = env.clipboard;
+    s.toasts = toasts;
+  }
+  scenarios.push(await exportScenario("statement-pdf-no-totals", (env) => env.exp.W$("بانک ملت", STATEMENT_AMOUNT_ITEMS, "ریال")));
+
   // نوشتن Vo روی بایگانی پر: ۲۶ قلم قدیمی (یکی با جدول ۳۰ ردیفی، یکی با HTML بلندتر از ۲۵۰۰۰، یکی هم‌شناسه با قلم تازه، یکی tableData غیرآرایه).
   const seed = [];
   for (let i = 0; i < 26; i += 1) seed.push(bigRecord(i));
@@ -221,6 +272,8 @@ async function build() {
     today: TODAY,
     balanceAccounts: BALANCE_ACCOUNTS,
     trialTree: TRIAL_TREE,
+    statementItems: STATEMENT_ITEMS,
+    statementAmountItems: STATEMENT_AMOUNT_ITEMS,
     trialRows: rows,
     totals: { balanced, unbalanced },
     scenarios,

@@ -33,7 +33,7 @@ class ExportedFilesWriteTestStore(initial: String? = BackupTestData.exportedRaw,
 
     val raw: String? get() = values[KEY]
 
-    val edit = EditExportedFilesUseCase(ExportedFilesWriteRepositoryImpl(this))
+    val edit = EditExportedFilesUseCase(ExportedFilesWriteRepositoryImpl(this, kotlinx.coroutines.Dispatchers.Unconfined))
 
     val stored = BackupTestData.Stored(values)
 

@@ -259,6 +259,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                     getReport = container.getBalancesReport,
                     storedValues = container.storedValueRepository,
                     today = PersianToday::current,
+                    // فاز C (C-9b بخش ۲): خروجی اکسل/PDF صورتحساب فقط در hesabno:exported_files پایگاه پیش‌نمایش (+ فایل و کلیپ‌بورد).
+                    edit = container.editExportedFiles,
                 )
             }
             // بند ۹-۶: «اعضای خانواده و پروژه‌ها» و «ترازنامه آزمایشی» (فقط-خواندنی؛ زبانه، بازه، ستون‌ها و فیلترها فقط در حافظه).
@@ -925,7 +927,8 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 StatementScreen(
                     state = stState,
                     onBack = reportsViewModel::closeAdvancedReport,
-                    onExport = statementViewModel::export,
+                    onExport = statementViewModel::exportExcel,
+                    onExportPdf = statementViewModel::exportPdf,
                     onOpenSettings = statementViewModel::openSettings,
                     onCloseSettings = statementViewModel::closeSettings,
                     onFamily = statementViewModel::setFamily,
@@ -1287,7 +1290,7 @@ class NativeMigrationPreviewActivity : ComponentActivity() {
                 if (profileReturn == SCREEN_HOME) openHome() else openMore()
             }
             // فاز C (C-9b): فایل خروجی گزارش‌ها در Downloads، «ذخیره»ی بایگانی با SAF و پیام‌های بایگانی.
-            ExportEffects(balancesViewModel, trialBalanceViewModel, exportedFilesViewModel) { toast = it }
+            ExportEffects(balancesViewModel, trialBalanceViewModel, exportedFilesViewModel, statementViewModel) { toast = it }
             notice?.let { LinkedDocumentNoticeDialog(it, noticeTheme) { notice = null } }
             toast?.let { t ->
                 TransactionToast(t, onUndo = undoDelete, onDone = { if (toast?.id == t.id) toast = null }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp))

@@ -31,3 +31,27 @@ module.exports = {
     'exported-new-balances-table': { seed: seed({ extra: { 'hesabno:exported_files': fresh() } }), open: openExported, steps: [viewer('گزارش مانده حساب‌ها')], target: TOP_FIXED },
   }),
 };
+
+// Part 2: «گزارش صورتحساب» (mS) export buttons — the page toast `_` after «خروجی اکسل (Excel)» (`se` ⇒ G$) and «خروجی PDF و
+// اشتراک‌گذاری» (`Le` ⇒ __hesabnoShareOrExportStatement ⇒ W$), names match StatementExportScreenshotTest; and the archive viewer of
+// the balances PDF record (K$).
+const adv = require('./reports-advanced.cjs');
+const { seedFor } = require('../seeds/reports-advanced.cjs');
+const advJobs = adv.jobs();
+const statementJob = (button) => ({
+  ...advJobs['reports-statement'],
+  full: false,
+  clock: adv.clock,
+  steps: [...advJobs['reports-statement'].steps, async (page) => { await page.evaluate((t) => document.querySelector(`button[title="${t}"]`).click(), button); await wait(500); }],
+});
+const baseJobs = module.exports.jobs;
+module.exports.jobs = () => ({
+  ...baseJobs(),
+  'statement-export-excel': statementJob('خروجی اکسل (Excel)'),
+  'statement-export-pdf': statementJob('خروجی PDF و اشتراک‌گذاری'),
+  'exported-new-balances-html': {
+    seed: seed({ extra: { 'hesabno:exported_files': JSON.stringify([rec('balances-pdf'), ...JSON.parse(exported)]) } }),
+    open: openExported, steps: [viewer('گزارش مانده حساب‌ها (PDF)')], target: TOP_FIXED,
+  },
+});
+void seedFor;

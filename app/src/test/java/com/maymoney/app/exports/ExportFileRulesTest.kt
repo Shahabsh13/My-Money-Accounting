@@ -193,11 +193,21 @@ class ExportFileRulesTest {
         for (name in listOf("save-html", "save-table", "save-bare", "save-table-types")) {
             val a = archive(name)
             val index = a["index"]!!.jsonPrimitive.longOrNull!!.toInt()
-            val plan = ExportFileRules.savePlan(ExportedFilesWriteMapper.saveSource(archiveSeed, index)!!)
-            assertEquals(name, str(a, "filename"), plan.filename)
-            assertEquals(name, str(a, "mime"), plan.mime)
-            assertEquals(name, str(a, "text"), plan.bytes?.decodeToString())
-            assertEquals(name, a["toasts"]!!.jsonArray.single().jsonPrimitive.content, plan.toast)
+            val source = ExportedFilesWriteMapper.saveSource(archiveSeed, index)!!
+            for (plan in listOf(ExportFileRules.savePlan(source, webView = true), ExportFileRules.savePlan(source))) {
+                assertEquals(name, str(a, "filename"), plan.filename)
+                assertEquals(name, str(a, "mime"), plan.mime)
+                assertEquals(name, str(a, "text"), plan.bytes?.decodeToString())
+            }
+            assertEquals(name, a["toasts"]!!.jsonArray.single().jsonPrimitive.content, ExportFileRules.savePlan(source, webView = true).toast)
+            // B142: بی محتوا Native ادعای ذخیره نمی‌کند؛ با محتوا پیام همان WebView است.
+            val native = ExportFileRules.savePlan(source).toast
+            if (name == "save-bare") {
+                assertEquals("محتوای فایل «bare.xlsx» در بایگانی موجود نیست؛ هیچ فایلی ذخیره نشد.", native)
+                assertNull(ExportFileRules.savePlan(source).bytes)
+            } else {
+                assertEquals(name, a["toasts"]!!.jsonArray.single().jsonPrimitive.content, native)
+            }
         }
     }
 
