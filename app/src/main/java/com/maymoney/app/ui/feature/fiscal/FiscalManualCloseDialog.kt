@@ -173,8 +173,10 @@ private fun ColumnScope.StepThree(ui: FiscalManualCloseUi, p: FiscalManualPalett
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
             ui.permanentRows.forEachIndexed { i, row ->
                 if (p.dividerOnTop && i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(p.ListDivider))
-                Row(Modifier.fillMaxWidth().background(p.ListRowBg).padding(vertical = 7.5.dp), verticalAlignment = Alignment.CenterVertically) {
-                    val logo = row.logo
+                val logo = row.logo
+                // `py-2` (۷٫۵) + سطر ۱۵ = ۳۰، با لوگوی ۱۸ = ۳۳: ارتفاع صریح، چون padding ۷٫۵ در ۳x (۲۲٫۵px) هر سو گرد می‌شود و هر ردیف
+                // ۰٫۳۳dp پایین‌تر می‌رفت (مقایسهٔ `fiscal-manual-step3` در run 52472147728: تا ۲٫۹dp در ردیف هشتم).
+                Row(Modifier.fillMaxWidth().background(p.ListRowBg).height(if (logo != null) 33.dp else 30.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (logo != null) {
                         BankMark(logo, row.name, yp)
                         Spacer(Modifier.width(4.dp))
