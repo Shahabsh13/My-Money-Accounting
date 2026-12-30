@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -110,11 +111,11 @@ class HomeHeaderScreenshotTest {
             state = base(raw); capture("home-header-read-$theme")
         }
 
-        // نقطهٔ «خوانده‌نشده» فقط با اعلان خوانده‌نشده.
-        assertTrue(compose.onAllNodesWithTag("home-unread-dot").fetchSemanticsNodes().isEmpty())
+        // نقطهٔ «خوانده‌نشده» فقط با اعلان خوانده‌نشده (درون دکمهٔ زنگ ادغام می‌شود ⇒ درخت ادغام‌نشده).
+        assertTrue(compose.onAllNodesWithTag("home-unread-dot", useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
         state = base(null).copy(notificationsUnread = true)
         settle()
-        assertEquals(1, compose.onAllNodesWithTag("home-unread-dot").fetchSemanticsNodes().size)
+        assertEquals(1, compose.onAllNodesWithTag("home-unread-dot", useUnmergedTree = true).fetchSemanticsNodes().size)
 
         // لمس تاریخ و زنگ سربرگ.
         compose.onNode(hasContentDescription("مشاهده تقویم و تاریخ امروز")).performSemanticsAction(SemanticsActions.OnClick)
@@ -151,8 +152,6 @@ class HomeHeaderScreenshotTest {
         state = base(null).copy(notificationPanel = NotificationPanelUi(emptyList(), false, null))
         settle()
         compose.onNodeWithText("هنوز اعلانی دریافت نکرده‌اید.").fetchSemanticsNode()
-        runCatching { compose.onNodeWithText("خواندن همه").performSemanticsAction(SemanticsActions.OnClick) }
-        settle()
-        assertEquals(1, readAll)
+        compose.onNodeWithText("خواندن همه").assertIsNotEnabled()
     }
 }
