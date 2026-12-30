@@ -337,7 +337,7 @@ private fun SearchBar(
 private const val MONO_TRACKING = -0.28125f
 
 /** پهنای ستون‌ها: [first] ستون چسبان و [numbers] ستون‌های عددی (dp). */
-private class Columns(val first: Float, val numbers: List<Float>) {
+internal class TrialColumns(val first: Float, val numbers: List<Float>) {
     val numbersTotal: Float get() = numbers.sum()
 }
 
@@ -346,12 +346,23 @@ private class Columns(val first: Float, val numbers: List<Float>) {
  * ستون اول دست‌کم [firstShare] پهنا (توزیع مرورگر در مرجع جدول اصلی: ۰٫۴؛ پنجرهٔ سرفصل جدول ثابت دارد) و ستون‌های عددی بقیه را برابر
  * می‌گیرند (عدد بلندتر از خانه از راست بیرون می‌زند، مثل وب)؛ بیشتر از جعبه ⇒ همه پهنای محتوا و اسکرول افقی.
  */
-private fun columns(available: Float, firstContent: Float, numberContent: List<Float>, firstShare: Float): Columns {
+internal fun trialColumns(available: Float, firstContent: Float, numberContent: List<Float>, firstShare: Float): TrialColumns {
     val sum = firstContent + numberContent.sum()
-    if (sum > available) return Columns(firstContent, numberContent)
-    val first = max(firstContent, available * firstShare)
-    val each = (available - first) / numberContent.size
-    return Columns(first, numberContent.map { each })
+    if (sum > available) return TrialColumns(firstContent, numberContent)
+    // B161 (تغییر ظاهری تأییدشدهٔ مالک ۲۰۲۶-۱۲-۳۰): هیچ ستون مبلغی از پهنای عدد/عنوان خودش باریک‌تر نمی‌شود (پیش‌تر سهم ۴۰٪ ستون اول
+    // ستون‌های برابر را از عدد بلند باریک‌تر می‌کرد و رقم‌ها روی هم می‌افتادند و بریده می‌شدند)؛ باقی‌مانده برابر روی همه پخش می‌شود.
+    val first = max(firstContent, minOf(available * firstShare, available - numberContent.sum()))
+    val extra = (available - first - numberContent.sum()) / numberContent.size
+    return TrialColumns(first, numberContent.map { it + extra })
+}
+
+/**
+ * B161: ستون‌های پنجرهٔ سرفصل («سرفصل / حساب» ثابت با همان سهم CSS 085) و ستون‌های مبلغ پشت آن در اسکرول افقی مشترک (سربرگ هم‌گام):
+ * هر ستون مبلغ دست‌کم پهنای عدد/عنوان خودش؛ اگر جا هست، سهم برابر CSS.
+ */
+internal fun trialFixedFirstColumns(table: Float, first: Float, numberContent: List<Float>): TrialColumns {
+    val each = (table - first) / numberContent.size
+    return TrialColumns(first, numberContent.map { max(it, each) })
 }
 
 @Composable
@@ -400,7 +411,7 @@ private fun MainTable(state: TrialBalanceUiState, p: TrialPalette, actions: Tria
                 textWidth("سرفصل‌ها", 10f, FontWeight.Bold) + 30f,
                 (state.rows.maxOfOrNull { textWidth(it.name, 11.25f, FontWeight.Bold) } ?: 0f) + 65.5f,
             )
-            val cols = columns(maxWidth.value, firstContent, numberContent(four, state.rows.map { it.cells }, state.footer), 0.4f)
+            val cols = trialColumns(maxWidth.value, firstContent, numberContent(four, state.rows.map { it.cells }, state.footer), 0.4f)
             Column {
                 TableRow(cols, 34.3.dp, p.Head, p.HeadFirst, scroll, p, bottomLine = p.Line, sticky = {
                     WebText("سرفصل‌ها", 10f, p.Text200, FontWeight.Bold, lineHeight = 15f, modifier = Modifier.padding(start = 15.dp))
@@ -432,7 +443,7 @@ private fun MainTable(state: TrialBalanceUiState, p: TrialPalette, actions: Tria
 /** سطر جدول با ستون اول چسبان (راست) و خانه‌های عددی در اسکرول افقی مشترک [scroll]؛ سایهٔ `-4px 0 10px` کنار ستون چسبان. */
 @Composable
 private fun TableRow(
-    cols: Columns,
+    cols: TrialColumns,
     height: Dp,
     bg: Color,
     stickyBg: Color,
@@ -466,7 +477,7 @@ private fun TableRow(
 }
 
 @Composable
-private fun HeaderCells(four: Boolean, cols: Columns, p: TrialPalette) {
+private fun HeaderCells(four: Boolean, cols: TrialColumns, p: TrialPalette) {
     headers(four).forEachIndexed { i, h ->
         Box(
             Modifier.width(cols.numbers[i].dp).fillMaxHeight().then(if (i < cols.numbers.lastIndex) Modifier.leftLine(p.Line) else Modifier),
@@ -484,7 +495,7 @@ private fun cellWeight(cell: TrialCellUi, foot: Boolean): FontWeight = when {
 
 /** خانهٔ عددی: متن وسط‌چین؛ بلندتر از جای خود (پهنا − ۳۰) از راست چیده می‌شود و به چپ بیرون می‌زند (مثل وب). */
 @Composable
-private fun NumberCells(cells: List<TrialCellUi>, cols: Columns, p: TrialPalette, foot: Boolean = false, pad: Float = 15f) {
+private fun NumberCells(cells: List<TrialCellUi>, cols: TrialColumns, p: TrialPalette, foot: Boolean = false, pad: Float = 15f) {
     cells.forEachIndexed { i, cell ->
         val color = when {
             foot -> if (cell.strong) p.Title else p.Text300
@@ -594,7 +605,8 @@ private fun GroupModal(group: TrialGroupUi, four: Boolean, p: TrialPalette, acti
                 // بقیه برابر؛ پهنا از محتوا نمی‌آید (عدد بلند از خانه بیرون می‌زند، مثل وب).
                 val table = maxWidth.value - 2f
                 val first = table * (if (four) 0.38f else 0.58f)
-                val cols = Columns(first, List(headers(four).size) { (table - first) / headers(four).size })
+                // B161: پیش‌تر `table-layout: fixed` با ستون‌های برابر (عدد بلند بیرون می‌زد و روی ستون کناری می‌افتاد/بریده می‌شد).
+                val cols = trialFixedFirstColumns(table, first, numberContent(four, group.lines.map { it.cells }, emptyList()))
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 2.dp)) {
                     TableRow(cols, 34.3.dp, p.ModalHead, p.ModalHead, scroll, p, bottomLine = p.Line, sticky = {
                         WebText("سرفصل / حساب", 10f, p.Text200, FontWeight.Bold, lineHeight = 15f, modifier = Modifier.padding(start = 15.dp))
@@ -618,7 +630,7 @@ private fun GroupModal(group: TrialGroupUi, four: Boolean, p: TrialPalette, acti
 }
 
 @Composable
-private fun GroupLine(line: TrialLineUi, cols: Columns, scroll: ScrollState, p: TrialPalette, actions: TrialBalanceActions) {
+private fun GroupLine(line: TrialLineUi, cols: TrialColumns, scroll: ScrollState, p: TrialPalette, actions: TrialBalanceActions) {
     when (line.kind) {
         // تیره: `border-b-2` (۲۴)؛ روشن: CSS روشن مرز همهٔ ردیف‌ها را `1px solid` می‌کند (۲۳٫۵، مرجع روشن).
         "end" -> Box(
