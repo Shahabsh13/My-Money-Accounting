@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,8 +39,10 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
@@ -68,9 +71,12 @@ internal fun NotificationCenterPanel(ui: NotificationPanelUi, onClose: () -> Uni
                         Box(Modifier.size(30.dp).clip(RoundedCornerShape(11.25.dp)).background(p.iconBox), contentAlignment = Alignment.Center) {
                             LucideIcon(Lucide.Bell, 18.dp, p.icon)
                         }
-                        Column {
-                            WebText("مرکز اعلان‌ها و یادآوری‌ها", 13.125f, p.title, FontWeight.Black, lineHeight = 18.75f)
-                            WebText("هشدارهای سررسید مالی و سیستمی", 10.5f, p.subtitle, lineHeight = 15.75f)
+                        // جعبهٔ سطر CSS (۱۸٫۷۵ + ۱۵٫۷۵ = ۳۴٫۵)؛ بی آن سربرگ ۳۶٫۷ بلند بود (مقایسهٔ run 52695943547).
+                        CompositionLocalProvider(LocalWebTextMetrics provides true) {
+                            Column {
+                                WebText("مرکز اعلان‌ها و یادآوری‌ها", 13.125f, p.title, FontWeight.Black, lineHeight = 18.75f)
+                                WebText("هشدارهای سررسید مالی و سیستمی", 10.5f, p.subtitle, lineHeight = 15.75f)
+                            }
                         }
                     }
                     Box(
@@ -122,12 +128,15 @@ private fun NotificationRow(item: NotificationItemUi, p: HomeDialogPalette, onCl
     }
 }
 
-/** متن بلوکی چندخطی راست‌به‌چپ (عنوان/متن اعلان ممکن است بشکند) با ارتفاع سطر CSS. */
+/**
+ * متن بلوکی چندخطی راست‌به‌چپ (عنوان/متن اعلان ممکن است بشکند) با جعبهٔ سطر CSS ([webLineBox]): بی آن هر سطر ۱۱٫۲۵/۱۵ ارتفاع
+ * ۱۷٫۶۷ داشت و هر ردیف اعلان ۱۱dp بلندتر از مرجع (۱۱۲٫۷ به‌جای ۱۰۱٫۶؛ مقایسهٔ run 52695943547).
+ */
 @Composable
 private fun Paragraph(text: String, size: Float, lineHeight: Float, color: Color, weight: FontWeight = FontWeight.Normal) {
     Text(
         text = text,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().webLineBox(size, lineHeight),
         style = TextStyle(
             fontFamily = Vazirmatn,
             fontWeight = weight,
