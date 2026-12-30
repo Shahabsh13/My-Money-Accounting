@@ -45,9 +45,11 @@ import org.robolectric.annotation.GraphicsMode
 class HomeHeaderScreenshotTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
-    /** نقطهٔ زنگ `animate-pulse` بی‌پایان است: ساعت آزمون دستی جلو می‌رود تا `waitForIdle` منتظر پایان انیمیشن نماند. */
+    /**
+     * `waitForIdle`. نقطهٔ زنگ `animate-pulse` (`rememberInfiniteTransition`) آزمون را مشغول نگه نمی‌دارد (`InfiniteAnimationPolicy` آزمون
+     * Compose). ساعت دستی (`autoAdvance = false`) عکس را یک حالت عقب می‌انداخت (run 52694519067).
+     */
     private fun settle() {
-        compose.mainClock.advanceTimeBy(64)
         compose.waitForIdle()
     }
 
@@ -83,7 +85,6 @@ class HomeHeaderScreenshotTest {
         var closes = 0
         var readAll = 0
         val opened = mutableListOf<String>()
-        compose.mainClock.autoAdvance = false
         compose.setContent {
             val density = compose.activity.resources.displayMetrics.density
             CompositionLocalProvider(
