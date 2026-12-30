@@ -219,6 +219,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     report = container.getBalancesReport,
                     // 4b: پنجرهٔ «هزینه‌ها و درآمدها» (`D9`).
                     breakdown = container.getHomeBreakdown,
+                    // «PDF / اشتراک» صورتحساب تمام‌صفحه: رکورد در hesabno:exported_files (همان C-9b).
+                    exports = container.editExportedFiles,
                 )
             }
             // فاز C (C-8b): پنجرهٔ «تنظیمات صفحه اول» (`jk`) از «تنظیمات پایه» و منوی «…» خانه.
@@ -1391,6 +1393,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             }
             // فاز C (C-9b): فایل خروجی گزارش‌ها در Downloads، «ذخیره»ی بایگانی با SAF و پیام‌های بایگانی.
             ExportEffects(balancesViewModel, trialBalanceViewModel, exportedFilesViewModel, statementViewModel) { toast = it }
+            HomeExportEffects(homeViewModel)
             // اجرای اول روی همهٔ صفحه‌ها (پس از بقیه تا Back آن مقدم باشد). پایان ⇒ خانه دوباره خوانده می‌شود.
             OnboardingRestoreEffects(onboardingViewModel)
             OnboardingHost(onboardingViewModel, onExit = { if (installedAppEntry) finish() else onboardingViewModel.closePreview() }) {

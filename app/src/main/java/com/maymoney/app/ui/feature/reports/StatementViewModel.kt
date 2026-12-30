@@ -297,16 +297,8 @@ class StatementViewModel(
     }
 
     companion object {
-        /**
-         * ردیف‌های دیده‌شده ⇒ اقلام خروجی (`$e`): شماره و تاریخ سند، شرح، طرف حساب کارت (به‌جای `category`/`to`/`from`)، گردش
-         * بدهکار/بستانکار، `amount` = گردش ردیف (B145؛ WebView این کلید را ندارد)، ماندهٔ پس از ردیف و توضیحات.
-         */
-        fun exportItems(rows: List<com.maymoney.app.domain.model.StatementRow>): List<StatementExportItem> = rows.map { r ->
-            StatementExportItem(
-                id = r.key, documentNumber = r.documentNumber, date = r.date, title = r.title, category = r.party, type = r.type,
-                amount = maxOf(r.debit, r.credit), debit = r.debit, credit = r.credit, runningBalance = r.running, notes = r.notes,
-            )
-        }
+        /** ردیف‌های دیده‌شده ⇒ اقلام خروجی (`$e`)؛ همان [StatementExportRules.items]. */
+        fun exportItems(rows: List<com.maymoney.app.domain.model.StatementRow>): List<StatementExportItem> = StatementExportRules.items(rows)
 
         private fun natureText(n: String) = when (n) { "bed" -> "بد"; "bes" -> "بس"; else -> "تسویه" }
 

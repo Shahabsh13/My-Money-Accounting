@@ -163,7 +163,7 @@ fun HomeScreen(
                 HomeBreakdownModal(b, taps.closeBreakdown, taps.breakdownTab, taps.breakdownPeriod, taps.breakdownRow)
             }
             state.accountStatement?.let { page ->
-                com.maymoney.app.ui.feature.reports.AccountStatementPage(page, taps.closeStatement, taps.statementSort, taps.statementSummary, taps.statementRow)
+                com.maymoney.app.ui.feature.reports.AccountStatementPage(page, taps.closeStatement, taps.statementSort, taps.statementSummary, taps.statementRow, taps.statementPdf)
             }
         }
     }

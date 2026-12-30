@@ -16,6 +16,8 @@ class HomeTaps(
     val statementSummary: () -> Unit = {},
     /** لمس ردیف صورتحساب (`onEditTransaction(T)`): ترتیب سند در آرایهٔ اصلی. */
     val statementRow: (Int) -> Unit = {},
+    /** «PDF / اشتراک» صورتحساب (`__hesabnoShareOrExportStatement`). */
+    val statementPdf: () -> Unit = {},
     /** 4b: «درآمد» (false) / «هزینه» (true) کارت hero ⇒ پنجرهٔ «هزینه‌ها و درآمدها» (`D9`). */
     val openBreakdown: (Boolean) -> Unit = {},
     val closeBreakdown: () -> Unit = {},

@@ -35,6 +35,13 @@ import com.maymoney.app.domain.usecase.home.GetHomeBreakdownUseCase
 import com.maymoney.app.domain.usecase.home.HomeBreakdownRules
 import com.maymoney.app.domain.model.StoredValue
 import com.maymoney.app.core.format.Numbers
+import com.maymoney.app.domain.model.ExportFile
+import com.maymoney.app.domain.model.ExportStamp
+import com.maymoney.app.domain.usecase.exports.EditExportedFilesUseCase
+import com.maymoney.app.domain.usecase.exports.ExportFileRules
+import com.maymoney.app.domain.usecase.exports.StatementExportRules
+import com.maymoney.app.ui.feature.exported.ExportClock
+import com.maymoney.app.ui.feature.exported.ExportMoment
 import com.maymoney.app.ui.feature.reports.AccountStatementPageUi
 import com.maymoney.app.ui.feature.reports.StatementViewModel
 import com.maymoney.app.ui.feature.transactions.TransactionToastUi
@@ -78,6 +85,12 @@ class HomeViewModel(
     private val report: GetBalancesReportUseCase? = null,
     /** 4b (۲۰۲۶-۱۲-۳۰): اسناد ماه پنجرهٔ «هزینه‌ها و درآمدها» (`D9`)؛ null ⇒ پنجره بی ردیف (آزمون‌های قدیمی). */
     private val breakdown: GetHomeBreakdownUseCase? = null,
+    /**
+     * «PDF / اشتراک» صورتحساب تمام‌صفحه (`A9`): رکورد در `hesabno:exported_files` (همان برش C-9b)؛ null ⇒ دکمه کاری نمی‌کند
+     * (آزمون‌های قدیمی).
+     */
+    private val exports: EditExportedFilesUseCase? = null,
+    private val clock: () -> ExportMoment = ExportClock::now,
 ) : ViewModel() {
     private val _state = MutableStateFlow(HomeUiState(hidden = visibility.hidden.value))
     private var summary: HomeSummary? = null
@@ -423,6 +436,35 @@ class HomeViewModel(
             renderStatement()
         }
     }
+
+    /**
+     * «PDF / اشتراک» صورتحساب تمام‌صفحه (`A9` ⇒ `__hesabnoShareOrExportStatement`): فایل `W$` در «فایل‌های خروجی» و برای میزبان
+     * ([HomeUiState.statementDownload] ⇒ Downloads) و متن خلاصه برای کلیپ‌بورد ([HomeUiState.statementClipboard]). ردیف‌ها همان
+     * چیدمان صفحه‌اند؛ مبالغ پنهان (چشم) خروجی را عوض نمی‌کنند (WebView هم مبلغ واقعی را می‌دهد). A9 پیامی نشان نمی‌دهد.
+     */
+    fun exportStatementPdf() {
+        val id = statementAccountId ?: return
+        val use = report ?: return
+        val edit = exports ?: return
+        val desc = statementDesc
+        viewModelScope.launch {
+            val accounts = use.accounts()
+            val account = accounts.firstOrNull { it.id?.text == id } ?: return@launch
+            val todayText = today().toStorageString()
+            val r = StatementRules.report(StatementRules.accountSelection(account), use.documents(), accounts, StatementRules.period("all", todayText))
+            val m = clock()
+            val stamp = ExportStamp(m.timestamp, ExportFileRules.createdAt(m.year, m.month, m.day, m.hour, m.minute), todayText, settings.numberFormatRaw)
+            val out = StatementExportRules.accountStatementShare(account.name.orEmpty(), r, desc, stamp)
+            edit.record(out.file)
+            _state.update { it.copy(statementDownload = out.file, statementClipboard = out.summary) }
+        }
+    }
+
+    /** میزبان فایل صورتحساب را در Downloads نوشت (یا نتوانست). */
+    fun consumeStatementDownload() { _state.update { it.copy(statementDownload = null) } }
+
+    /** میزبان متن خلاصه را در کلیپ‌بورد گذاشت. */
+    fun consumeStatementClipboard() { _state.update { it.copy(statementClipboard = null) } }
 
     private suspend fun renderStatement() {
         val id = statementAccountId ?: return

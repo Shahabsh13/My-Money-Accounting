@@ -5,7 +5,10 @@ import com.maymoney.app.domain.model.ExportStamp
 import com.maymoney.app.domain.model.ExportedFileDraft
 import com.maymoney.app.domain.model.StatementExportItem
 import com.maymoney.app.domain.model.StatementExportTotals
+import com.maymoney.app.domain.model.StatementReport
+import com.maymoney.app.domain.model.StatementRow
 import com.maymoney.app.domain.model.StatementShareExport
+import com.maymoney.app.domain.usecase.reports.advanced.StatementRules
 import com.maymoney.app.domain.usecase.exports.ExportFileRules.html
 import com.maymoney.app.domain.usecase.exports.ExportFileRules.ot
 import com.maymoney.app.domain.usecase.exports.ExportFileRules.te
@@ -225,6 +228,29 @@ object StatementExportRules {
         columns: Boolean = true,
     ): StatementShareExport =
         StatementShareExport(pdf(account, items, totals, stamp, escape, signed, columns), summary(account, items, totals, stamp, signed))
+
+    /**
+     * ردیف‌های دیده‌شده ⇒ اقلام خروجی (`$e`): شماره و تاریخ سند، شرح، طرف حساب کارت (به‌جای `category`/`to`/`from`)، گردش
+     * بدهکار/بستانکار، `amount` = گردش ردیف (B145؛ WebView این کلید را ندارد)، ماندهٔ پس از ردیف و توضیحات.
+     */
+    fun items(rows: List<StatementRow>): List<StatementExportItem> = rows.map { r ->
+        StatementExportItem(
+            id = r.key, documentNumber = r.documentNumber, date = r.date, title = r.title, category = r.party, type = r.type,
+            amount = maxOf(r.debit, r.credit), debit = r.debit, credit = r.credit, runningBalance = r.running, notes = r.notes,
+        )
+    }
+
+    /**
+     * «PDF / اشتراک» صورتحساب تمام‌صفحهٔ خانه (`A9`، `data-hesabno-export-statement-pdf`): همان
+     * `__hesabnoShareOrExportStatement(t.name, T, z, {totalDebit: k, totalCredit: S, finalBalance: _})` با ردیف‌های همان صفحه به
+     * همان چیدمان ([desc] = «جدید به قدیم»)، جمع ورودی/خروجی و ماندهٔ نهایی همان سطر جمع گردش ([report]) و نام سرفصل ([account] =
+     * `t.name`). A9 تابع پیام (`o`) نمی‌دهد ⇒ پیامی بالای صفحه نیست. خروجی همان [share] برش C-9b است (فایل `W$` + متن خلاصه).
+     */
+    fun accountStatementShare(account: String, report: StatementReport, desc: Boolean, stamp: ExportStamp): StatementShareExport =
+        share(
+            account, items(StatementRules.visible(report.rows, "", desc)),
+            StatementExportTotals(report.totalDebits, report.totalCredits, report.closing), stamp,
+        )
 
     /** پیام `se`/`Le` صفحهٔ صورتحساب. */
     fun toast(account: String, pdf: Boolean): String =

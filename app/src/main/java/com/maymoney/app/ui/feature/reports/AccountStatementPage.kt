@@ -47,7 +47,7 @@ import com.maymoney.app.ui.feature.home.WebText
  * صورتحساب تمام‌صفحهٔ بانک/صندوق (`A9` در 067 + لایه‌های 098 سربرگ، 156 کارت ردیف، 210 قاب تمام‌صفحه) تیره/روشن: سربرگ با لوگو،
  * نام بانک و «حساب بانکی»/«شماره حساب: …»/«صندوق نقدینگی»، دکمه‌های چیدمان، «PDF / اشتراک» و بستن؛ سطر جمع گردش باز/بسته؛
  * سرستون‌ها؛ کارت ردیف‌ها و ماندهٔ ابتدای دوره همان کارت‌های «گزارش صورتحساب». ابعاد از مرجع
- * `docs/references/phaseC/home-account-statement{,-collapsed}-*`. «PDF / اشتراک» فقط ثبت می‌شود (هنوز بومی نشده؛ ممیزی).
+ * `docs/references/phaseC/home-account-statement{,-collapsed}-*`. «PDF / اشتراک» ([onPdf]) = `__hesabnoShareOrExportStatement` (خروجی C-9b، `StatementExportRules.accountStatementShare`).
  */
 @Composable
 internal fun AccountStatementPage(
