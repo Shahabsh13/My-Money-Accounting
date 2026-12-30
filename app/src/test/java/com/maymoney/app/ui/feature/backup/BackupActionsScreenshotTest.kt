@@ -113,14 +113,12 @@ class BackupActionsScreenshotTest {
             defaults = { emptyMap() },
             io = Dispatchers.Unconfined,
         )
-        val logos = BackupTestData.logoTable
         return BackupViewModel(
             getPage = { BackupPageSource("۲۰ آذر ۱۴۰۵، ۱۴:۳۲", 39, CloudDriveStatus(false, BackupWriteRules.DRIVE_FILE, "")) },
             checkHealth = { DataHealthRules.check(BackupTestData.healthyProbes) },
             storedValues = BackupTestData.stored(theme),
             today = { BackupTestData.today },
             writes = repo,
-            bankLogo = { key -> logos[key]?.let { com.maymoney.app.data.repository.BankLogoRepositoryImpl.decode(it) } },
         )
     }
 

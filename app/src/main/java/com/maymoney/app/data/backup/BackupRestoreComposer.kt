@@ -158,8 +158,6 @@ object BackupRestoreComposer {
         val o = list(current, "hesabno:transactions")
         val fresh = newAccounts(file, a)
         val ae = choice.create ?: fresh.mapNotNull { name(it, "name")?.trim() }.toSet()
-        val ne = choice.map
-        val h = choice.groups
         val se: List<JsonElement>
         var le: List<JsonElement>
         val incoming = arr(file["transactions"]).orEmpty()
@@ -172,7 +170,6 @@ object BackupRestoreComposer {
             fun pick(e: JsonElement?, fallback: String): JsonElement? {
                 val n = (e as? JsonPrimitive)?.content.takeIf { e is JsonPrimitive && (e as JsonPrimitive).isString }
                 return when {
-                    n != null && ne[n] != null -> JsonPrimitive(ne.getValue(n))
                     n != null && n !in ae && isNew(n) -> JsonPrimitive(fallback)
                     else -> e
                 }
@@ -190,7 +187,7 @@ object BackupRestoreComposer {
             fresh.forEach { re ->
                 val tt = name(re, "name")!!.trim()
                 if (tt in ae && merged.none { name(it as JsonObject, "name")?.trim()?.lowercase() == tt.lowercase() }) {
-                    merged += with(re, "group" to (h[tt]?.let { JsonPrimitive(it) } ?: re["group"]))
+                    merged += re
                 }
             }
             se = merged
@@ -208,7 +205,7 @@ object BackupRestoreComposer {
             val me = fresh.filter { re ->
                 val n = name(re, "name")!!.trim()
                 n in ae && system.none { name(it, "name")?.trim()?.lowercase() == n.lowercase() }
-            }.map { re -> with(re, "group" to (h[name(re, "name")!!.trim()]?.let { JsonPrimitive(it) } ?: re["group"])) }
+            }
             var accounts: List<JsonElement> = system + me
             val fe = system.firstOrNull { name(it, "group") == "bank" || name(it, "group") == "cash" }?.let { name(it, "name") } ?: "صندوق"
             val qe = system.firstOrNull { name(it, "group") == "expense" }?.let { name(it, "name") } ?: "هزینه‌ها"

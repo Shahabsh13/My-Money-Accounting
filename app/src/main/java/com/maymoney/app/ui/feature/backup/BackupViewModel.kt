@@ -35,8 +35,6 @@ class BackupViewModel(
     /** برش پشتیبان‌گیری (نسخهٔ نصبی): نوشتن‌ها؛ null = پنجرهٔ فقط‌خواندنی بند ۷ (آزمون‌های قدیمی). */
     private val writes: BackupWriteRepository? = null,
     private val clock: () -> BackupStamp = { stampAt(System.currentTimeMillis()) },
-    /** B163: لوگوی ردیف‌های معادل‌سازی (حذف‌شده)؛ برای سازگاری سازندهٔ میزبان می‌ماند و خوانده نمی‌شود. */
-    @Suppress("unused") private val bankLogo: suspend (String) -> ByteArray? = { null },
 ) : ViewModel() {
     private val _state = MutableStateFlow(BackupUiState())
     val state: StateFlow<BackupUiState> = _state.asStateFlow()
@@ -233,7 +231,7 @@ class BackupViewModel(
         when (action) {
             BackupConfirmAction.APPLY_RESTORE -> {
                 val p = _state.value.preview ?: return@launchWrite
-                val choice = BackupRestoreChoice(p.mode, p.create, p.map, p.groups)
+                val choice = BackupRestoreChoice(p.mode, p.create)
                 val result = repo.restore(p.text, choice, clock())
                 if (result.ok) {
                     _state.value = _state.value.copy(preview = null)

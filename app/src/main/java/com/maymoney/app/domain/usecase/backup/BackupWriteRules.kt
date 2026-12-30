@@ -16,11 +16,11 @@ object BackupWriteRules {
     const val TOAST_EXCEL_FAILED = "خطا در ایجاد خروجی اکسل."
     const val TOAST_ANALYZE_ERROR = "خطا در تحلیل ساختار فایل پشتیبان."
     const val TOAST_NO_DOCUMENTS =
-        "هیچ سند مالی قابل تشخیصی در فایل یافت نشد. لطفاً فایل خروجی اکسل، دیتابیس یا بک‌آپ پارمیس انتخاب کنید."
+        "هیچ سند مالی قابل تشخیصی در فایل یافت نشد. لطفاً فایل پشتیبان JSON خود My Money را انتخاب کنید."
 
-    /** B149: فقط پشتیبان JSON My Money در Native بازیابی می‌شود (WebView اکسل و پارمیس را هم آنالیز می‌کند؛ هنوز بومی نشده). */
+    /** B149/B165: فقط پشتیبان JSON My Money بازیابی می‌شود (ورود اکسل/پارمیس WebView با تصمیم مالک ۲۰۲۶-۱۲-۳۰ کنار گذاشته شد). */
     const val NATIVE_JSON_ONLY =
-        "در این نسخه فقط فایل پشتیبان JSON خود My Money بازیابی می‌شود؛ ورود از اکسل و پارمیس (.par) هنوز فعال نیست."
+        "فقط فایل پشتیبان JSON خود My Money بازیابی می‌شود."
 
     /** پرسش `window.confirm` جایگزینی کامل (`Te`). */
     fun replacePrompt(accounts: Int, documents: Int): String =

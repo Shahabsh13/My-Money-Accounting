@@ -530,9 +530,6 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
             .mapValues { (it.value as kotlinx.serialization.json.JsonPrimitive).content }
     }
 
-    /** لوگوی رسمی بانک با نام کوتاه (برای ردیف‌های معادل‌سازی پنجرهٔ بازیابی). */
-    suspend fun bankLogo(shortName: String): ByteArray? = bankLogos.logo(shortName)
-
     // بند ۸: «ویرایش پروفایل» (فقط-خواندنی؛ فقط user_profile و hesabno:theme؛ ذخیره در فاز A وصل نیست، هیچ hesabno:currency).
     val profilePageRepository: ProfilePageRepository by lazy {
         ProfilePageRepositoryImpl(database.userProfileDao(), database.storedValueDao())

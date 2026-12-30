@@ -5,15 +5,13 @@ import com.maymoney.app.domain.model.BackupRestoreMode
 
 /**
  * پنل «سپر سلامت فایل: ساختار فایل سالم و معتبر است ✓» پس از تحلیل: [preview] نتیجه، [text] متن فایل، [mode] (`W`)، [create] (`ae`)،
- * [map] (`ne`)، [groups] (`H`) و [samplesOpen] (`Q`).
+ * و [samplesOpen] (`Q`) (معادل‌سازی `ne`/`H` با B165 حذف شد).
  */
 data class BackupPreviewUi(
     val preview: BackupFilePreview,
     val text: String,
     val mode: BackupRestoreMode,
     val create: Set<String>,
-    val map: Map<String, String> = emptyMap(),
-    val groups: Map<String, String> = emptyMap(),
     val samplesOpen: Boolean = false,
     /** لوگوی بانک هر حساب تازهٔ «بانک …» (`hesabno-bank-mark` 069). */
     val logos: Map<String, ByteArray> = emptyMap(),

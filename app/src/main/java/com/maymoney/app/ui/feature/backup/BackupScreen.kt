@@ -55,7 +55,7 @@ import com.maymoney.app.ui.feature.fiscal.fiscalTap
 /**
  * پنجرهٔ تمام‌صفحهٔ فقط-خواندنی «پشتیبان‌گیری و بازیابی داده‌ها» (بند ۷-۲، `vq` + لایه‌های 078) در تم تیره و روشن: سربرگ (آیکون،
  * عنوان، دکمهٔ «فایل‌های خروجی» و بستن)، دو زبانه، زبانهٔ پشتیبان‌گیری (آخرین پشتیبان و «N سند فعال»، گوگل درایو، JSON، اکسل،
- * ریست برنامه)، زبانهٔ بازیابی (پارمیس، بازیابی از درایو، فایل دستگاه)، کارت ثابت «بررسی سلامت داده‌ها» و لایهٔ هشدار ریست.
+ * ریست برنامه)، زبانهٔ بازیابی (کارت پشتیبان JSON/اکسل، بازیابی از درایو، فایل دستگاه)، کارت ثابت «بررسی سلامت داده‌ها» و لایهٔ هشدار ریست.
  * «بررسی سلامت داده‌ها» فقط می‌خواند و شمارش می‌کند؛ هر دکمهٔ نوشتنی/اتصالی فقط [onUnwired] را صدا می‌زند (فاز ج).
  */
 @Composable
@@ -143,7 +143,7 @@ private fun Tabs(tab: BackupTab, p: BackupPalette, onTab: (BackupTab) -> Unit) {
     ) {
         TabButton("پشتیبان‌گیری", Lucide.Download, tab == BackupTab.BACKUP, p) { onTab(BackupTab.BACKUP) }
         Spacer(Modifier.width(7.5.dp))
-        TabButton("بازیابی و معادل‌سازی", Lucide.Upload, tab == BackupTab.RESTORE, p) { onTab(BackupTab.RESTORE) }
+        TabButton("بازیابی اطلاعات", Lucide.Upload, tab == BackupTab.RESTORE, p) { onTab(BackupTab.RESTORE) }
     }
 }
 
@@ -355,12 +355,13 @@ private fun RestoreTabContent(
     actions: BackupActionCallbacks,
 ) {
     Spacer(Modifier.height(12.dp))
-    // کارت ابزار پارمیس (`hn-parmis-card`).
+    // کارت بنفش (`hn-parmis-card`). B165 (تصمیم مالک ۲۰۲۶-۱۲-۳۰، B149/B163): ورود پارمیس کنار گذاشته شد؛ همان کارت با همان سبک فقط
+    // آنچه هست را می‌گوید (پشتیبان JSON/اکسل، بازیابی JSON) و دکمه‌اش فایل‌های قابل بازیابی را اعلام می‌کند.
     Column(Modifier.fillMaxWidth().fiscalBox(p.ParmisBg, p.ParmisBorder, RoundedCornerShape(16.dp)).padding(15.dp)) {
-        FT("ورود از فایل پشتیبان پارمیس (.par) — نسخه ۱۰", 13.5f, p.ParmisText, FontWeight.ExtraBold, 20.25f, mono = true)
+        FT("پشتیبان My Money — JSON و اکسل", 13.5f, p.ParmisText, FontWeight.ExtraBold, 20.25f, mono = true)
         Spacer(Modifier.height(6.dp))
         FT(
-            "آنالیز کامل دیتابیس پارمیس، نمایش درخت حساب‌ها به تفکیک سال مالی، تطبیق حساب‌ها، بانک‌ها، اشخاص، تراکنش‌ها، چک‌ها، وام‌ها، پیامک‌ها و گزارش کنترلی + خروجی اکسل و JSON",
+            "پشتیبان کامل JSON و خروجی اکسل جامع در زبانهٔ «پشتیبان‌گیری» ساخته می‌شوند؛ بازیابی فقط از فایل پشتیبان JSON خود برنامه انجام می‌شود (جایگزینی کامل یا ادغام).",
             11.5f, p.ParmisText, FontWeight.Normal, 21.275f, modifier = Modifier.alpha(0.85f), maxLines = 3,
         )
         Spacer(Modifier.height(10.dp))
@@ -368,7 +369,7 @@ private fun RestoreTabContent(
             Modifier.fillMaxWidth().height(44.dp).fiscalBox(p.ParmisButton, null, RoundedCornerShape(12.dp))
                 .fiscalTap { onUnwired(BackupUnwiredAction.PARMIS_TOOL) },
             Alignment.Center,
-        ) { FT("باز کردن ابزار ورود و آنالیز پارمیس (.par)", 14f, Color.White, FontWeight.Bold, 21f) }
+        ) { FT("فایل‌های قابل بازیابی", 14f, Color.White, FontWeight.Bold, 21f) }
     }
     Spacer(Modifier.height(12.dp))
     Card(p.DriveBg, p.DriveBorder, 15f) {
@@ -385,10 +386,10 @@ private fun RestoreTabContent(
     }
     Spacer(Modifier.height(15.dp))
     Card(p.CardBg, p.CardBorder, 15f) {
-        FT("بازیابی و آنالیز فایل پشتیبان (پارمیس .par / اکسل / JSON)", 11.25f, p.CardTitle, FontWeight.Bold, 15f)
+        FT("بازیابی و آنالیز فایل پشتیبان (JSON)", 11.25f, p.CardTitle, FontWeight.Bold, 15f)
         Spacer(Modifier.height(3.75.dp))
         FT(
-            "فایل پشتیبان پارمیس همراه (.par)، اکسل یا JSON را از دستگاه انتخاب کنید. ساختار جداول و اسناد آنالیز شده و امکان معادل‌سازی حساب‌ها فراهم می‌شود.",
+            "فایل پشتیبان JSON برنامه را از دستگاه انتخاب کنید. ساختار جداول و اسناد آنالیز شده و پیش از اعمال، جایگزینی کامل یا ادغام را انتخاب می‌کنید.",
             11f, p.Desc, p.Normal, 17.875f, maxLines = 4,
         )
         Spacer(Modifier.height(11.25.dp))
