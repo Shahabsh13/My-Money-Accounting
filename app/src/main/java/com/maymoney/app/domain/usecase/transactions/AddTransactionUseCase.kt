@@ -57,7 +57,7 @@ class AddTransactionUseCase(
         if (errors.isNotEmpty()) return AddTransactionResult.Invalid(errors)
         val id = nextId()
         val stored = draft.copy(attachment = storeAttachment(draft.attachment))
-        val transaction = AddTransactionRules.buildAny(stored, id, nextDocumentNumber(), timeOfDay(), today, all)
+        val transaction = AddTransactionRules.buildAny(stored, id, nextDocumentNumber(), stored.time?.takeIf { it.isNotEmpty() } ?: timeOfDay(), today, all)
         val saved = writer.append(transaction)
         val store = shortcuts
         val shortcutSaved = shortcutName != null && store != null && run {

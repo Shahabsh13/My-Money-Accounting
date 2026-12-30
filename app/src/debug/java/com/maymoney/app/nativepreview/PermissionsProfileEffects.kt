@@ -55,8 +55,9 @@ internal fun PermissionsProfileEffects(
  * کلیدها، «بازنشانی پیش‌فرض» و «اعطای همه» در stored_values؛ پنجرهٔ مجوز اندروید در [PermissionsProfileEffects].
  */
 @Composable
-internal fun PermissionsHost(vm: PermissionsViewModel, onClose: () -> Unit) {
+internal fun PermissionsHost(vm: PermissionsViewModel, onClose: () -> Unit, smsSample: com.maymoney.app.ui.feature.permissions.SmsSampleViewModel? = null) {
     val state by vm.state.collectAsState()
+    val context = androidx.compose.ui.platform.LocalContext.current
     BackHandler { onClose() }
     PermissionsScreen(
         state = state,
@@ -64,7 +65,21 @@ internal fun PermissionsHost(vm: PermissionsViewModel, onClose: () -> Unit) {
         onToggleDetails = vm::toggleDetails,
         onToggle = vm::toggle,
         onAction = vm::onAction,
+        // B180: راهنمای HyperOS فقط روی گوشی شیائومی/ردمی/پوکو؛ «تنظیمات برنامه» صفحهٔ جزئیات برنامه در تنظیمات اندروید.
+        smsGuide = com.maymoney.app.ui.feature.permissions.SmsGuideText.isXiaomiFamily(android.os.Build.MANUFACTURER, android.os.Build.BRAND),
+        onSmsAppSettings = { openAppDetails(context) },
+        onSmsSender = { smsSample?.open(null) },
     )
+}
+
+/** B180: صفحهٔ «اطلاعات برنامه» اندروید (Autostart و مجوزهای HyperOS از همان‌جا). */
+private fun openAppDetails(context: android.content.Context) {
+    runCatching {
+        context.startActivity(
+            android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", context.packageName, null))
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+    }
 }
 
 /**

@@ -42,7 +42,12 @@ object BankSmsPageMapper {
 
     /** سرفصل با `bankName` رشته‌ای از `extraJson`. */
     fun account(account: Account): BankSmsBankAccount =
-        BankSmsBankAccount(name = account.name, group = account.group, bankName = AccountExtraFields.bankName(account))
+        BankSmsBankAccount(
+            name = account.name, group = account.group, bankName = AccountExtraFields.bankName(account),
+            // B175–B180: حساب پیامک رسیده با برنامهٔ بسته (شناسه، فعال بودن، کارت/حساب برای چهار رقم آخر).
+            id = account.id?.text?.takeIf { it.isNotEmpty() }, active = account.active,
+            cardNumber = AccountExtraFields.text(account, "cardNumber"), accountNumber = AccountExtraFields.text(account, "accountNumber"),
+        )
 
     /** `String(value)` در JS برای مقدارهای ساده (عدد به همان متن JSON؛ ممکن است برای توان‌دار با JS فرق کند). */
     private fun jsString(e: JsonElement): String = when (e) {

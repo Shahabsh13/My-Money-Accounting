@@ -1,11 +1,5 @@
 package com.maymoney.app.nativeapp
 
-import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
-import android.os.Build
-import android.provider.Telephony
 import androidx.lifecycle.lifecycleScope
 import com.maymoney.app.di.AppContainer
 import com.maymoney.app.domain.model.SmsNotice
@@ -36,46 +30,16 @@ class NativeAppActivity : NativeMigrationPreviewActivity() {
     override fun onContainerReady(container: AppContainer) {
         this.container = container
         ReminderAlarms.register(container)
+        collectSmsCaptureEvents()
     }
 
     /**
-     * گام ۷: دریافت زندهٔ پیامک بانکی وقتی برنامه باز است (گیرندهٔ `smsReceiver` در `MainActivity`: ثبت در `onResume` با هر دو مجوز،
-     * لغو در `onPause`؛ پیامک‌های رسیده وقتی برنامه بسته است مثل WebView فقط با «دریافت از گوشی» خوانده می‌شوند).
+     * گام ۷ ⇒ B175 (۲۰۲۶-۱۲-۳۰): گیرندهٔ زندهٔ `SMS_RECEIVED` (ثبت در `onResume`، لغو در `onPause`، مثل `MainActivity`) برداشته شد؛
+     * گیرندهٔ manifest [BankSmsReceiver] هم با برنامهٔ باز و هم بسته پیامک را می‌گیرد (دو گیرنده یک پیامک را دو بار پردازش می‌کردند).
+     * نتیجه‌اش برای صفحهٔ باز از [SmsCaptureEvents] به همان جریان [deviceSmsResults] می‌رود (پیام‌بانک و کارت خانه تازه می‌شوند).
      */
-    private val smsReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent?) {
-            if (intent?.action != Telephony.Sms.Intents.SMS_RECEIVED_ACTION) return
-            val parts = runCatching { Telephony.Sms.Intents.getMessagesFromIntent(intent) }.getOrNull().orEmpty().filterNotNull()
-            if (parts.isEmpty()) return
-            val sender = parts.firstNotNullOfOrNull { it.originatingAddress }.orEmpty()
-            val body = parts.joinToString("") { it.messageBody.orEmpty() }.trim()
-            val ts = parts.lastOrNull { it.timestampMillis > 0 }?.timestampMillis ?: System.currentTimeMillis()
-            val c = container ?: return
-            lifecycleScope.launch {
-                runCatching { c.deviceSms.received(sender, body, ts) }.onSuccess { deviceSmsResults.emit(it) }
-                    .onFailure { android.util.Log.e("MyMoneySms", "incoming bank sms failed", it) }
-            }
-        }
-    }
-    private var smsReceiverRegistered = false
-
-    private fun registerSmsReceiverIfPermitted() {
-        val c = container ?: return
-        if (smsReceiverRegistered || !c.deviceSms.canReceiveLive()) return
-        runCatching {
-            val filter = IntentFilter(Telephony.Sms.Intents.SMS_RECEIVED_ACTION)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) registerReceiver(smsReceiver, filter, Context.RECEIVER_EXPORTED)
-            else registerReceiver(smsReceiver, filter)
-            smsReceiverRegistered = true
-        }
-    }
-
-    override fun onPause() {
-        if (smsReceiverRegistered) {
-            runCatching { unregisterReceiver(smsReceiver) }
-            smsReceiverRegistered = false
-        }
-        super.onPause()
+    private fun collectSmsCaptureEvents() {
+        lifecycleScope.launch { SmsCaptureEvents.results.collect { deviceSmsResults.emit(it) } }
     }
 
     /** اعلان سیستمی پیامک بانکی تازه با شناسهٔ ردیف «مرکز اعلان‌ها» (`showNotificationWithTarget(title, bank, "sms:<id>")`). */
@@ -86,7 +50,6 @@ class NativeAppActivity : NativeMigrationPreviewActivity() {
     /** باز شدن/بازگشت (`onResume` WebView ⇒ `scheduleInactivityReminder` و 218): آخرین ورود، هشدار چهار روزه و روزانه. */
     override fun onResume() {
         super.onResume()
-        registerSmsReceiverIfPermitted()
         reminderScope.launch { runCatching { ReminderAlarms.onAppOpened(applicationContext) }.onFailure { logFailure("onAppOpened", it) } }
     }
 

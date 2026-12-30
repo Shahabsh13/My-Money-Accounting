@@ -28,4 +28,6 @@ data class TransactionDraft(
     val attachment: String? = null,
     val method: String = "normal",
     val check: CheckDraft? = null,
+    /** B178: ساعت سند از پیامک بانکی (`HH:mm:ss`)؛ null ⇒ لحظهٔ ثبت (`lh`) مثل پیش. */
+    val time: String? = null,
 )

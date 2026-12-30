@@ -32,5 +32,21 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+
+        <!--
+          B175 (تأیید مالک ۲۰۲۶-۱۲-۳۰؛ رفتار تازه): پیامک بانکی با برنامهٔ بسته. فقط سیستم (دارندهٔ BROADCAST_SMS) می‌تواند بفرستد؛
+          پردازش، فقط بانک‌های حساب‌دار کاربر، صندوق bank_sms و اعلان در SmsCaptureUseCase. جایگزین گیرندهٔ زندهٔ گام ۷ در Activity.
+        -->
+        <receiver
+            android:name=".nativeapp.BankSmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter android:priority="999">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- B178: کنش «بعداً» اعلان پیامک بانکی (فقط بستن اعلان؛ داخلی). -->
+        <receiver android:name=".nativeapp.SmsNotificationActionReceiver" android:exported="false" />
     </application>
 </manifest>

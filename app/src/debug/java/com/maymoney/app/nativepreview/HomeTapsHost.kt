@@ -46,7 +46,14 @@ internal fun homeTaps(vm: HomeViewModel, openEdit: (Int) -> Unit) = HomeTaps(
  * آن صفحه‌ها به خانه برمی‌گردد.
  */
 @Composable
-internal fun NotificationTargetEffect(vm: HomeViewModel, openHome: () -> Unit, openChecks: () -> Unit, openLoans: () -> Unit, openSms: (String) -> Unit) {
+internal fun NotificationTargetEffect(
+    vm: HomeViewModel,
+    openHome: () -> Unit,
+    openChecks: () -> Unit,
+    openLoans: () -> Unit,
+    openSms: (String) -> Unit,
+    openSmsSample: (String?) -> Unit = { openHome() },
+) {
     val state by vm.state.collectAsState()
     LaunchedEffect(state.notificationTarget) {
         val target = state.notificationTarget ?: return@LaunchedEffect
@@ -55,6 +62,8 @@ internal fun NotificationTargetEffect(vm: HomeViewModel, openHome: () -> Unit, o
             target == "checks" -> openChecks()
             target == "loans" -> openLoans()
             target.startsWith("sms:") -> openSms(target)
+            // B179: اعلان کم‌صدای «پیامک … خوانده نشد» ⇒ «آموزش پیامک بانک».
+            target.startsWith("sms-sample:") -> openSmsSample(target)
             else -> openHome()
         }
     }

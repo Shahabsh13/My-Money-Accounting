@@ -190,8 +190,8 @@ object BankSmsParser {
     }
 
     /** `parse(text, sender)`: بانک شناخته‌شده یا «سایر بانک‌ها» برای متن واریز/برداشت با مانده/حساب/کارت. */
-    fun parse(text: String, sender: String? = null): ParsedSms? {
-        val bank = identify(text, sender)
+    fun parse(text: String, sender: String? = null, banks: List<SmsBankProfile> = SmsBankCatalog.banks): ParsedSms? {
+        val bank = identify(text, sender, banks)
         if (bank != null) return result(text, extract(text, null), bank.name, "builtin-" + bank.id, false)
         val body = normalize(text)
         if (Regex("واریز|برداشت").containsMatchIn(body) && Regex("مانده|موجودی|حساب|کارت").containsMatchIn(body)) {
@@ -209,9 +209,14 @@ object BankSmsParser {
      * «بانک/قرض الحسنه/کارگران/ایران» و فاصله) یکی است یا کلمهٔ کلیدی‌اش در متن است همان الگو را به کار می‌برد (حتی اگر نتیجه
      * null باشد)؛ وگرنه کتابخانه.
      */
-    fun analyze(text: String, patterns: List<SmsPattern>, sender: String? = null): ParsedSms? {
+    fun analyze(
+        text: String,
+        patterns: List<SmsPattern>,
+        sender: String? = null,
+        banks: List<SmsBankProfile> = SmsBankCatalog.banks,
+    ): ParsedSms? {
         if (jsTrim(text).length < 5) return null
-        val bank = identify(text, sender)
+        val bank = identify(text, sender, banks)
         fun canonical(v: String) = normalize(v).replace(canonicalDrop, "")
         for (pattern in patterns) {
             val name = pattern.bankName ?: continue
@@ -220,6 +225,12 @@ object BankSmsParser {
                 (!keyword.isNullOrEmpty() && normalize(text).contains(normalize(keyword)))
             ) return parseCustom(text, pattern)
         }
-        return parse(text, sender)
+        return parse(text, sender, banks)
     }
+
+    /**
+     * پیامک رمز یکبارمصرف/کد تأیید (همان صافی `extract`). دریافت با برنامهٔ بسته (B179) آن را «نامفهوم» نمی‌شمارد. [banks] در
+     * [analyze]/[parse] فقط برای شمارهٔ فرستنده‌ای است که کاربر برای بانکش گذاشته (پیش‌فرض همان کتابخانه، بی تغییر رفتار).
+     */
+    fun isOtp(text: String?): Boolean = otp.containsMatchIn(normalize(text))
 }

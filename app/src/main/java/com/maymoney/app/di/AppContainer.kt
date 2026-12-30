@@ -471,6 +471,26 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
         )
     }
 
+    /**
+     * دریافت پیامک بانکی با برنامهٔ بسته (B175–B180، ۲۰۲۶-۱۲-۳۰؛ رفتار تازهٔ تأییدشدهٔ مالک): همان صندوق `bank_sms`، الگوهای سفارشی و
+     * «مرکز اعلان‌ها»؛ حساب به خاطر سپرده، شماره‌فرستنده‌ها و پیامک‌های نامفهوم در `device_preferences` (بیرون از پشتیبان).
+     */
+    val smsCaptureRepository: com.maymoney.app.domain.repository.SmsCaptureRepository by lazy {
+        com.maymoney.app.data.repository.SmsCaptureRepositoryImpl(devicePreferences)
+    }
+    val smsCapture: com.maymoney.app.domain.usecase.payambank.SmsCaptureUseCase by lazy {
+        com.maymoney.app.domain.usecase.payambank.SmsCaptureUseCase(
+            inbox = bankSmsRepository,
+            patterns = smsPatternRepository,
+            page = bankSmsPageRepository,
+            settings = settingsPageRepository,
+            center = notificationCenter,
+            store = smsCaptureRepository,
+            newSmsId = { editBankSms.newId() },
+            newNoticeId = { java.util.UUID.randomUUID().toString() },
+        )
+    }
+
     /** فاز C (C-8): نوشتن پنجره‌های «تنظیمات پایه» فقط در `stored_values` پایگاه پیش‌نمایش. */
     val settingsWriteRepository: com.maymoney.app.domain.repository.SettingsWriteRepository by lazy {
         com.maymoney.app.data.repository.SettingsWriteRepositoryImpl(database.storedValueDao())

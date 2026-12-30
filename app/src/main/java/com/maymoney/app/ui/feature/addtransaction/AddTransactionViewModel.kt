@@ -95,6 +95,9 @@ class AddTransactionViewModel(
     private var originalDate: String? = null
     private var dateTouched = false
 
+    /** B178: ساعت پیامک بانکی فرم باز شده از اعلان پیامک (null ⇒ لحظهٔ ثبت). */
+    private var templateTime: String? = null
+
     // فاز C (C-2): سند مرکب، گزینه‌های بیشتر، پیوست و سند اصلاحی/برگشت وجه.
     private var compound = false
     private var sources: List<CompoundLegDraft> = listOf(CompoundLegDraft("src-1", null, 0))
@@ -181,6 +184,7 @@ class AddTransactionViewModel(
         editPosition = -1
         originalDate = null
         dateTouched = false
+        templateTime = template?.time?.takeIf { it.isNotEmpty() }
         party = null
         wallet = null
         amountDigits = template?.amount?.let { AddTransactionFormatter.digits(it) } ?: ""
@@ -211,7 +215,8 @@ class AddTransactionViewModel(
             numberFormat = settings.numberFormatRaw
             // تاریخ اولیهٔ فرم = `__hesabnoTransactionDateLimit()` (امروز یا پایان سال مالی فعال اگر زودتر است).
             limit = dateLimit?.invoke(localToday()) ?: localToday()
-            date = limit
+            // B178: فرم از اعلان پیامک بانکی ⇒ تاریخ پیامک (دیرتر از حد تاریخ سند ⇒ همان حد).
+            date = template?.date?.let { JalaliCalendar.parse(it) }?.takeIf { it <= limit } ?: limit
             refreshDate()
             val themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
             accounts = addTransaction.accounts().filter { it.active != false }
@@ -706,6 +711,11 @@ class AddTransactionViewModel(
         _state.update { it.copy(notice = null) }
     }
 
+    /**
+     * B177: حساب ردیف دوم فرم (برای سند درآمد/هزینه همان حساب بانکی) تا پس از ثبت سند از پیامک، بانک ⇒ حساب به خاطر سپرده شود.
+     */
+    fun walletAccount(): com.maymoney.app.domain.model.Account? = wallet
+
     /** «ثبت»: با خطا فقط فهرست خطاها را نشان می‌دهد؛ بی‌خطا سند را فقط در پایگاه دادهٔ Native می‌نویسد. */
     fun submit() {
         if (_state.value.busy || refundMode) return
@@ -783,6 +793,7 @@ class AddTransactionViewModel(
         attachment = attachmentValue,
         method = if (isCheck()) CheckFormRules.METHOD else "normal",
         check = if (isCheck()) CheckDraft(checkNumber, sayadiId, dueDate?.toStorageString().orEmpty(), issuerBank, checkBank, checkStatus) else null,
+        time = templateTime.takeIf { editing == null },
     ).let { if (isCheck()) it.copy(feeEnabled = false, feeAmount = 0) else it }
 
     private fun revalidate() {

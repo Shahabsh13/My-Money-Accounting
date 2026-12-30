@@ -11,6 +11,7 @@ import com.maymoney.app.domain.repository.SettingsPageRepository
 import com.maymoney.app.domain.repository.SmsPatternRepository
 import com.maymoney.app.domain.usecase.notifications.NotificationCenterUseCase
 import com.maymoney.app.domain.usecase.settings.PermissionsWriteRules
+import kotlinx.coroutines.sync.withLock
 import java.time.ZoneId
 
 /**
@@ -55,8 +56,10 @@ class DeviceSmsUseCase(
     /** `i$` + `__hesabnoSendSmsNotification` برای نخستین پنج پیامک تازه. */
     private suspend fun ingest(items: List<DeviceSms?>, notify: Boolean = true): Pair<Int, List<SmsNotice>> {
         val visible = BankSmsWriteRules.visiblePatterns(patterns.getAll())
-        val result = BankSmsIngestRules.ingest(inbox.getAll(), items, visible, zone(), newSmsId)
-        result.inbox?.let { inbox.replaceAll(it) }
+        // B175: یک خواندن-و-نوشتن صندوق در هر لحظه (گیرندهٔ پیامک با برنامهٔ بسته هم همین صندوق را می‌نویسد).
+        val result = BankSmsInboxLock.mutex.withLock {
+            BankSmsIngestRules.ingest(inbox.getAll(), items, visible, zone(), newSmsId).also { r -> r.inbox?.let { inbox.replaceAll(it) } }
+        }
         if (!notify || result.added.isEmpty() || !notificationsOn()) return result.added.size to emptyList()
         val notices = mutableListOf<SmsNotice>()
         for (sms in result.added.take(BankSmsIngestRules.NOTIFY_MAX)) {

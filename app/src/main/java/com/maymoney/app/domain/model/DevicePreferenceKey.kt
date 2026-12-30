@@ -20,6 +20,14 @@ object DevicePreferenceKey {
     const val DELIVERED_DAY = "delivered_day"
     const val DELIVERED_IDS = "delivered_ids"
 
+    /**
+     * دریافت پیامک با برنامهٔ بسته (B175–B180، ۲۰۲۶-۱۲-۳۰): پیشوند حساب به خاطر سپردهٔ هر بانک (+ چهار رقم آخر)، شماره‌فرستنده‌های
+     * کاربر (شیء JSON) و پیامک‌های نامفهوم (آرایهٔ JSON). فقط همین دستگاه؛ هرگز در پشتیبان JSON.
+     */
+    const val SMS_ACCOUNT_PREFIX = "sms_capture_account:"
+    const val SMS_SENDERS = "sms_capture_senders"
+    const val SMS_SUSPICIOUS = "sms_capture_suspicious"
+
     /** مجموعهٔ رشته ⇒ متن (مرتب، هر عضو یک سطر). */
     fun joinSet(values: Set<String>): String = values.filter { it.isNotEmpty() }.sorted().joinToString("\n")
 

@@ -86,6 +86,13 @@ fun PermissionsScreen(
     onToggleDetails: (PermissionKey) -> Unit = {},
     onToggle: (PermissionKey) -> Unit = {},
     onAction: (PermissionsAction) -> Unit = {},
+    /**
+     * B180 (دریافت پیامک با برنامهٔ بسته، رفتار تازه): راهنمای کوتاه HyperOS (شیائومی/پوکو) زیر کارت «پیامک‌ها»: «شروع خودکار» و «پیامک
+     * سرویس». میزبان فقط روی گوشی شیائومی/ردمی/پوکو true می‌دهد؛ false ⇒ صفحه دقیقاً مثل پیش.
+     */
+    smsGuide: Boolean = false,
+    onSmsAppSettings: () -> Unit = {},
+    onSmsSender: () -> Unit = {},
 ) {
     val density = LocalDensity.current
     val p = PermissionsPalette.forTheme(state.themeRaw)
@@ -117,6 +124,10 @@ fun PermissionsScreen(
                             view.cards.forEachIndexed { index, card ->
                                 if (index > 0) CssGap(9.375f)
                                 Card(card, state, p, onToggleDetails, onToggle)
+                                if (smsGuide && card.key == PermissionKey.SMS) {
+                                    CssGap(7.5f)
+                                    SmsHyperOsGuide(p, onSmsAppSettings, onSmsSender)
+                                }
                             }
                         }
                     }
@@ -330,6 +341,43 @@ private fun Card(
             }
         }
         CssGap(12.25f)
+    }
+}
+
+/** B180: متن راهنمای HyperOS و دو پیوند «تنظیمات برنامه» و «شمارهٔ فرستندهٔ بانک». */
+@Composable
+private fun SmsHyperOsGuide(p: PermissionsPalette, onAppSettings: () -> Unit, onSender: () -> Unit) {
+    Column(Modifier.fillMaxWidth().box(p.BoxBg, p.BoxBorder, RoundedCornerShape(11.25.dp)).padding(10.375.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            LucideIcon(Lucide.Info, 14.dp, p.WhyLabel)
+            Spacer(Modifier.width(5.625.dp))
+            T(SmsGuideText.TITLE, 11.25f, p.CardTitle, FontWeight.Bold, lineHeight = 15f)
+        }
+        Spacer(Modifier.height(5.625.dp))
+        SmsGuideText.STEPS.forEach { step ->
+            Paragraph(AnnotatedString(step), 10.5f, p.WhyText, p.BodyWeight, 17.0625f)
+        }
+        Spacer(Modifier.height(7.5.dp))
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.height(28.dp).box(PermissionsPalette.GrantBg, PermissionsPalette.GrantBorder, RoundedCornerShape(11.25.dp))
+                    .tap(onAppSettings).padding(horizontal = 11.25.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                LucideIcon(Lucide.ExternalLink, 13.dp, PermissionsPalette.GrantIcon)
+                Spacer(Modifier.width(3.75.dp))
+                T(SmsGuideText.APP_SETTINGS, 10.5f, p.GrantText, p.ButtonWeight, lineHeight = 15f)
+            }
+            Spacer(Modifier.width(7.5.dp))
+            Row(
+                Modifier.height(28.dp).box(p.ResetBg, null, RoundedCornerShape(11.25.dp)).tap(onSender).padding(horizontal = 11.25.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                LucideIcon(Lucide.MessageSquareText, 13.dp, p.ResetIcon)
+                Spacer(Modifier.width(3.75.dp))
+                T(SmsGuideText.SENDER, 10.5f, p.ResetText, p.ButtonWeight, lineHeight = 15f)
+            }
+        }
     }
 }
 

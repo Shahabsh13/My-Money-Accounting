@@ -74,18 +74,30 @@ object BankSmsIngestRules {
 
     private fun idText(sms: BankSms): String? = sms.id?.text
 
-    /** `i$(items)`: [newId] شناسهٔ `sms-…` نتیجهٔ پردازش برای پیامک بی‌شناسه. */
+    /**
+     * `i$(items)`: [newId] شناسهٔ `sms-…` نتیجهٔ پردازش برای پیامک بی‌شناسه.
+     */
     fun ingest(
         inbox: List<BankSms>,
         items: List<DeviceSms?>,
         patterns: List<SmsPattern>,
         zone: ZoneId,
         newId: () -> String,
+    ): SmsIngest = ingest(inbox, items, patterns, zone, SmsBankCatalog.banks, newId)
+
+    /** همان [ingest] با کتابخانهٔ [banks] (شماره‌فرستنده‌های کاربر، B179). */
+    fun ingest(
+        inbox: List<BankSms>,
+        items: List<DeviceSms?>,
+        patterns: List<SmsPattern>,
+        zone: ZoneId,
+        banks: List<com.maymoney.app.domain.model.SmsBankProfile>,
+        newId: () -> String,
     ): SmsIngest {
         val added = mutableListOf<BankSms>()
         for (it in items) {
             val body = it?.body ?: continue
-            val parsed = BankSmsParser.analyze(body, patterns, it.address) ?: continue
+            val parsed = BankSmsParser.analyze(body, patterns, it.address, banks) ?: continue
             if (parsed.amount == 0L) continue
             val smsId = it.id?.takeIf { id -> id.isNotEmpty() } ?: newId()
             val dup = { x: BankSms -> idText(x) == smsId || x.rawText == parsed.rawText }

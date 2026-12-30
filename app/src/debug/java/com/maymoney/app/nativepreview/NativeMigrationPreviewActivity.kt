@@ -182,6 +182,10 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         // یک بار مصرف: بازسازی Activity یا بازگشت دوباره همان Intent را دوباره نمی‌خواند.
         intent.removeExtra(NotificationExtras.TARGET)
         intent.removeExtra(NotificationExtras.ID)
+        // B178: کنش «ثبت» اعلان پیامک (برخلاف لمس خود اعلان) اعلان را خودکار نمی‌بندد؛ شناسهٔ سیستمی = hash شناسهٔ ردیف صندوق.
+        if (!id.isNullOrEmpty()) {
+            runCatching { (getSystemService(NOTIFICATION_SERVICE) as? android.app.NotificationManager)?.cancel(id.hashCode() and 0x7FFFFFFF) }
+        }
         return id to target
     }
 
@@ -420,8 +424,12 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     logos = container.bankLogoRepository,
                     // گام ۷: «دریافت از گوشی»، پنجرهٔ مجوز و اعلان پیامک تازه.
                     deviceSms = container.deviceSms,
+                    // B177/B178: فرم پیش‌پر اعلان پیامک و به خاطر سپردن حساب بانک.
+                    capture = container.smsCapture,
                 )
             }
+            // B179: «آموزش پیامک بانک» (نمونهٔ پیامک نامفهوم / شمارهٔ فرستنده).
+            initializer { com.maymoney.app.ui.feature.permissions.SmsSampleViewModel(container.smsCapture, container.storedValueRepository) }
             // بند ۳: «دوره‌ای و میانبرهای سریع»؛ فاز C (C-7): قاعده‌ها (فرم، توقف، حذف، «ثبت نوبت جاری») و میانبرها (فرم، کلید،
             // جابه‌جایی، حذف) فقط در پایگاه پیش‌نمایش Native.
             initializer {
@@ -565,6 +573,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         val settingsViewModel = provider[SettingsViewModel::class.java]
         val homeWidgetsViewModel = provider[HomeWidgetsViewModel::class.java]
         val permissionsViewModel = provider[PermissionsViewModel::class.java]
+        val smsSampleViewModel = provider[com.maymoney.app.ui.feature.permissions.SmsSampleViewModel::class.java]
         val onboardingViewModel = provider[OnboardingViewModel::class.java]
         onResumeRefresh = {
             permissionsViewModel.refresh()
@@ -727,12 +736,12 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     SCREEN_BUDGETS -> openBudgets()
                     // فاز C (C-4b): فرم ثبت سند از پیامک به «پیامبانک هوشمند» برمی‌گردد؛ پیامک فقط با ثبت موفق «ثبت شده» می‌شود (B86).
                     SCREEN_PAYAMBANK -> {
-                        payambankViewModel.formClosed(addViewModel.state.value.saved)
+                        payambankViewModel.formClosed(addViewModel.state.value.saved, addViewModel.walletAccount())
                         screen = SCREEN_PAYAMBANK
                     }
                     // گام ۷: فرم باز شده از اعلان پیامک (`__hesabnoOpenAddFromSms`) روی خانه؛ پیامک فقط با ثبت موفق «ثبت شده» (B86).
                     else -> {
-                        payambankViewModel.formClosed(addViewModel.state.value.saved)
+                        payambankViewModel.formClosed(addViewModel.state.value.saved, addViewModel.walletAccount())
                         openHome()
                     }
                 }
@@ -967,7 +976,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 SettingsHost(settingsViewModel, settingsState, openMore, homeWidgetsViewModel)
             } else if (screen == SCREEN_PERMISSIONS) {
                 // بند ۵: پنجرهٔ تمام‌صفحهٔ `oq` روی «بیشتر»؛ فاز C (C-8c): کنش‌های نوشتنی (میزبان بیرون از setContent، سقف اندازهٔ متد).
-                PermissionsHost(permissionsViewModel, openMore)
+                PermissionsHost(permissionsViewModel, openMore, smsSampleViewModel)
             } else if (screen == SCREEN_FISCAL_YEARS) {
                 // بند ۶-۲: مثل WebView نوار پایین ندارد؛ فاز C (C-9 بخش ۱): پنجره‌های نوشتنی (میزبان بیرون از setContent، سقف اندازهٔ متد).
                 FiscalYearsHost(fiscalYearsViewModel, openMore)
@@ -1462,6 +1471,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 openHome = { openHome() },
                 openChecks = { openCheques(); pageReturn = SCREEN_HOME },
                 openLoans = { openLoans(); pageReturn = SCREEN_HOME },
+                openSmsSample = smsSampleViewModel::open,
                 openSms = { target ->
                     // `__hesabnoOpenSmsFromNotification`: فرم سند تازهٔ همان پیامک (WebView صفحهٔ پیامبانک را باز نمی‌کند).
                     payambankViewModel.openFromNotification(target) { open ->
@@ -1472,6 +1482,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 },
             )
             DeviceSmsEffects(payambankViewModel, homeViewModel, deviceSmsResults, ::postSmsNotices)
+            // B179: «آموزش پیامک بانک» تمام‌صفحه روی صفحهٔ فعلی (از اعلان کم‌صدا یا «مدیریت دسترسی‌ها»؛ بیرون از زنجیرهٔ صفحه‌ها، سقف متد).
+            SmsSampleRoute(smsSampleViewModel, payambankViewModel, homeViewModel) { toast = it }
             // اجرای اول روی همهٔ صفحه‌ها (پس از بقیه تا Back آن مقدم باشد). پایان ⇒ خانه دوباره خوانده می‌شود.
             OnboardingRestoreEffects(onboardingViewModel, container.devicePreferences)
             OnboardingHost(onboardingViewModel, onExit = { if (installedAppEntry) finish() else onboardingViewModel.closePreview() }) {

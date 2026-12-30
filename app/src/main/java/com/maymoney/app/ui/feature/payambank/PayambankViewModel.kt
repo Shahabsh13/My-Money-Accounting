@@ -51,6 +51,11 @@ class PayambankViewModel(
     private val today: () -> String,
     /** گام ۷: «پیامک گوشی»؛ null ⇒ «دریافت از گوشی» کاری نمی‌کند (آزمون‌های قدیمی). */
     private val deviceSms: DeviceSmsUseCase? = null,
+    /**
+     * B177/B178 (دریافت پیامک با برنامهٔ بسته، رفتار تازه): فرم پیش‌پر اعلان پیامک (حساب به خاطر سپرده، تاریخ/ساعت و شرح) و به خاطر
+     * سپردن حساب پس از ثبت؛ null ⇒ همان فرم گام ۷ (آزمون‌های قدیمی).
+     */
+    private val capture: com.maymoney.app.domain.usecase.payambank.SmsCaptureUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(PayambankUiState())
     val state: StateFlow<PayambankUiState> = _state.asStateFlow()
@@ -179,12 +184,14 @@ class PayambankViewModel(
     }
 
     /** بسته شدن فرم ثبت سند باز شده از پیامک: با [saved] پیامک «ثبت شده» می‌شود (`Fe`)؛ در هر حال فراموش می‌شود (B86). */
-    fun formClosed(saved: Boolean) {
+    fun formClosed(saved: Boolean, wallet: com.maymoney.app.domain.model.Account? = null) {
         val p = pending ?: return
         pending = null
         val edit = editBankSms ?: return
         viewModelScope.launch {
             if (saved) edit.markRegistered(p.second, p.first)
+            // B177: حساب بانکی انتخاب‌شده برای بانک این پیامک (و چهار رقم آخرش) به خاطر سپرده می‌شود.
+            if (saved && wallet != null) runCatching { capture?.remember(p.first, wallet) }
             reload(null)
         }
     }
@@ -235,7 +242,8 @@ class PayambankViewModel(
             val src = getBankSmsPage(today())
             source = src
             val record = BankSmsIngestRules.findForNotification(src.messages, target) ?: return@launch
-            val open = BankSmsIngestRules.notificationForm(record, src.accounts)
+            // B178: با [capture] فرم پیش‌پر کامل (حساب به خاطر سپرده/چهار رقم آخر، تاریخ و ساعت، شرح)؛ وگرنه فرم گام ۷.
+            val open = capture?.let { c -> runCatching { c.form(target) }.getOrNull() } ?: BankSmsIngestRules.notificationForm(record, src.accounts)
             pending = open.key to open.position
             onOpen(open)
         }

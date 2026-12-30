@@ -33,6 +33,18 @@ object SmsBankCatalog {
         SmsBankProfile("vpod", "ویپاد", listOf("ویپاد", "ترابانک پاسارگاد"), listOf("Vpod", "VPOD", "vpod")),
     )
 
+    /**
+     * دریافت با برنامهٔ بسته (B179، رفتار تازه): همان فهرست با شماره‌فرستنده‌هایی که کاربر برای بانک‌ها گذاشته ([extra]: فرستنده ⇒
+     * شناسهٔ بانک)، تا `identify` پیامک آن فرستنده را به همان بانک نسبت دهد. [extra] خالی ⇒ همین فهرست.
+     */
+    fun withSenders(extra: Map<String, String>): List<SmsBankProfile> {
+        if (extra.isEmpty()) return banks
+        return banks.map { b ->
+            val more = extra.filter { it.value == b.id }.keys.filter { s -> b.senders.none { it.equals(s, ignoreCase = true) } }
+            if (more.isEmpty()) b else b.copy(senders = b.senders + more)
+        }
+    }
+
     /** `HnBankSmsLibrary.names()`: «بانک‌های دارای نمونهٔ داخلی». */
     val names: List<String> get() = banks.map { it.name }
 }
