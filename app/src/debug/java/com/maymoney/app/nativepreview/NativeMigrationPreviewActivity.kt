@@ -548,11 +548,16 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 reportsViewModel.open()
                 screen = SCREEN_REPORTS
             }
+            // چک‌ها، وام‌ها و پیامبانک از خانه (کارت‌های ثابت/ویجت وام‌ها، ۲۰۲۶-۱۲-۳۰) Back را به خانه می‌برند، از «بیشتر» به «بیشتر».
+            var pageReturn by remember { mutableStateOf(SCREEN_MORE) }
+            val backFromPage = { if (pageReturn == SCREEN_HOME) openHome() else openMore() }
             val openCheques = {
+                pageReturn = SCREEN_MORE
                 chequesViewModel.refresh()
                 screen = SCREEN_CHEQUES
             }
             val openLoans = {
+                pageReturn = SCREEN_MORE
                 loansViewModel.open()
                 screen = SCREEN_LOANS
             }
@@ -561,6 +566,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 screen = SCREEN_BUDGETS
             }
             val openPayambank = {
+                pageReturn = SCREEN_MORE
                 payambankViewModel.refresh()
                 screen = SCREEN_PAYAMBANK
             }
@@ -785,7 +791,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 val chequesState by chequesViewModel.state.collectAsState()
                 // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-4): دکمه‌های کارت به
                 // ChequesViewModel.onCardAction و پنجره‌ها با ChequeOverlays (Back هر پنجره را پیش از صفحه می‌بندد).
-                BackHandler { openMore() }
+                BackHandler { backFromPage() }
                 ChequesScreen(
                     state = chequesState,
                     onBack = openMore,
@@ -800,7 +806,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-5): «پرداخت»، لغو پرداخت، «ثبت
                 // دریافت وجه قرعه»، حذف و قفل 194 ویرایش وصل‌اند (پنجره‌ها در LoanOverlays؛ Back هر لایه را پیش از صفحه می‌بندد)؛
                 // C-5b: «ثبت وام/قسط جدید»، «ثبت اولین …» و ویرایش وام آزاد ⇒ فرم تمام‌صفحه (اسناد هنگام ذخیره).
-                BackHandler { openMore() }
+                BackHandler { backFromPage() }
                 LoansScreen(
                     state = loansState,
                     onBack = openMore,
@@ -867,7 +873,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 val payambankState by payambankViewModel.state.collectAsState()
                 // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-4b): نوشتن‌ها وصل‌اند (فقط
                 // «دریافت از گوشی» نه، گام ۷)؛ Back اول پنجرهٔ تأیید، برگهٔ بانک و فرم الگو را می‌بندد.
-                BackHandler { openMore() }
+                BackHandler { backFromPage() }
                 PayambankHost(payambankViewModel, payambankState, openMore) { open ->
                     addViewModel.open(open.type, open.template)
                     addReturn = SCREEN_PAYAMBANK
@@ -1355,6 +1361,10 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                             HomeAction.Profile -> openProfile(SCREEN_HOME)
                             // فاز C (C-8b): دکمهٔ تم سربرگ (`N`) ⇒ `hesabno:theme` و پیام سراسری.
                             HomeAction.Theme -> homeViewModel.toggleTheme()
+                            // ۲۰۲۶-۱۲-۳۰ (4e): کارت‌های ثابت «چک‌ها»/«پیامبانک» و ویجت «کارت اقساط و وام‌های بانکی» صفحه‌های بومی را باز می‌کنند.
+                            HomeAction.Checks -> { openCheques(); pageReturn = SCREEN_HOME }
+                            HomeAction.PayamBank -> { openPayambank(); pageReturn = SCREEN_HOME }
+                            HomeAction.Loans -> { openLoans(); pageReturn = SCREEN_HOME }
                             else -> Unit
                         }
                     },
