@@ -93,8 +93,8 @@ class SmsPrefillViewModelTest {
 
     @After fun tearDown() = Dispatchers.resetMain()
 
-    // سرفصل را کاربر انتخاب می‌کند؛ آزمون آن را با `to` می‌دهد تا سند معتبر باشد.
-    private fun smsTemplate(date: String?, time: String?, to: String = "خوراک") = com.maymoney.app.domain.model.TransactionTemplate(
+    // سرفصل را کاربر انتخاب می‌کند؛ آزمون آن را با `to` می‌دهد تا سند معتبر باشد (زیرسرفصل «نان»؛ سرگروه «خوراک» انتخاب‌پذیر نیست).
+    private fun smsTemplate(date: String?, time: String?, to: String = "نان") = com.maymoney.app.domain.model.TransactionTemplate(
         type = "expense", amount = "1200000", to = to, from = "ملت", description = "بانک ملت - برداشت", name = "", date = date, time = time,
     )
 
@@ -120,7 +120,7 @@ class SmsPrefillViewModelTest {
         assertFalse(vm.state.value.canGoNext)
         vm.open("expense")
         assertEquals(null, vm.walletAccount())
-        vm.open("expense", com.maymoney.app.domain.model.TransactionTemplate("expense", "5000", "خوراک", "ملت", "", ""))
+        vm.open("expense", com.maymoney.app.domain.model.TransactionTemplate("expense", "5000", "نان", "ملت", "", ""))
         vm.submit()
         assertEquals("1405/09/17", writer.written.single().date)
         assertEquals("09:05:07", writer.written.single().time)
