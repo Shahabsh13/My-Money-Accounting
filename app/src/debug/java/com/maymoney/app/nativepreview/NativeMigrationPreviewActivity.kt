@@ -174,6 +174,18 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             .onFailure { android.util.Log.e(FIRST_RUN_LOG_TAG, "first-run seed failed; it is retried on the next launch", it) }
     }
 
+    /**
+     * B160 (گزارش گوشی مالک ۲۰۲۶-۱۲-۳۰؛ targetSdk 35 روی اندروید ۱۵ لبه‌به‌لبه را اجباری می‌کند): مثل ریشهٔ `MainActivity` WebView
+     * (`setOnApplyWindowInsetsListener` با `systemBars | displayCutout | ime` و زمینهٔ #0C1F1D) محتوای Compose درون ناحیهٔ امن
+     * می‌نشیند: سربرگ‌ها زیر نوار وضعیت نمی‌روند و دکمه‌ها/جمع‌های پایین و برگه‌ها زیر نوار ناوبری/اشاره‌ای نمی‌روند. پیش‌تر فقط
+     * بعضی صفحه‌ها `WindowInsets.statusBars` را جدا می‌گرفتند و پایین هیچ‌جا. insetها این‌جا مصرف می‌شوند (CONSUMED)، پس آن
+     * paddingهای درون‌صفحه صفر می‌شوند و دوبار حساب نمی‌شوند؛ همهٔ صفحه‌ها، برگه‌ها، پنجره‌ها و لایه‌های تمام‌صفحه (همه درون همین
+     * ComposeView؛ هیچ Dialog/Popup جدایی نیست) یک‌جا درست می‌شوند. صفحه‌کلید (ime) هم مثل `adjustResize` WebView.
+     */
+    private fun applySystemBarInsetsLikeWebView() {
+        SystemBarInsets.install(findViewById(android.R.id.content))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // مرحلهٔ ۵الف/۵ب: فقط این پیش‌نمایش debug ظرف وابستگی را می‌سازد (یک نمونه)؛ MainActivity (WebView) دست‌نخورده است.
@@ -510,6 +522,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         val backupViewModel = provider[BackupViewModel::class.java]
         val exportedFilesViewModel = provider[ExportedFilesViewModel::class.java]
         val profileViewModel = provider[ProfileViewModel::class.java]
+        applySystemBarInsetsLikeWebView()
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             // نسخهٔ نصبی مالک مستقیم با خانهٔ Native باز می‌شود (منوی آزمایشی ندارد).
