@@ -2536,7 +2536,7 @@ commit `1e0f433` / run 51866760759. سربرگ (آیکون و عنوان) ۰٫۴
 - تفاوت‌های عمدی صریح در انتظارهای موجود: `BalancesRulesTest.cardsMatchWebViewForEveryPeriod` با `groups(webView = true)` همان مرجع WebView را می‌سنجد؛ `b33…` و `BalancesViewModelTest.cardsAndPeriods` هشت کارت اول را با WebView و کارت «سرمایه» را صریح (WebView ۵۵٬۰۰۰٬۰۰۰، Native ۵۳٬۰۰۰٬۰۰۰) می‌سنجند. `TrialBalanceRulesTest` بی تغییر سبز (محلی).
 
 ### CI
-- ثبت در گزارش تحویل (head نهایی و run).
+- کد `2bf4e10`: **run 52670507108 هر سه job ✅** («Build debug APK»، «Build native app APK»، «Accounting and UI regression tests»)؛ commit مستندات پس از آن فقط این خط را افزود.
 
 ## تصمیم‌های مالک ۲۰۲۶-۱۲-۳۰ (بازبینی‌های باز)
 - **۰۵:۵۱ — تأیید (از فهرست باز حذف شد):** متن پیام‌های **B129/B132/B136** همین که هست می‌ماند؛ **Back در حالت قفل** برنامه را می‌بندد (می‌ماند)؛ **ریست پس از پشتیبان** رفتار WebView را نگه می‌دارد (اجرای اول برمی‌گردد و قفل شروع برداشته می‌شود).
