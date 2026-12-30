@@ -40,7 +40,10 @@ class BalancesViewModelTest {
         var st = vm.state.value
         val all = period("all")
         assertEquals(all["cards"]!!.jsonArray.map { s(it.jsonObject, "title") }, st.cards.map { it.title })
-        assertEquals(all["cards"]!!.jsonArray.map { s(it.jsonObject, "amount") }, st.cards.map { it.amountText })
+        assertEquals(all["cards"]!!.jsonArray.take(8).map { s(it.jsonObject, "amount") }, st.cards.take(8).map { it.amountText })
+        // B157 (تفاوت عمدی): «سرمایه» = سرمایهٔ افتتاحیه با اشخاص (WebView بی اشخاص ۵۵,۰۰۰,۰۰۰).
+        assertEquals("۵۵,۰۰۰,۰۰۰ ریال", s(all["cards"]!!.jsonArray[8].jsonObject, "amount"))
+        assertEquals("۵۳,۰۰۰,۰۰۰ ریال", st.cards[8].amountText)
         assertEquals(all["cards"]!!.jsonArray.map { s(it.jsonObject, "code").let { c -> c } }, all["cards"]!!.jsonArray.map { s(it.jsonObject, "code") })
         assertEquals(listOf("کد ۵", "کد ۴", "کد ۱۲۰", "کد ۱۱۰", "کد ۱۳۱", "کد ۱۳۲", "کد ۱۴۰", "کد ۲۰۰", "کد ۳۰۰"), st.cards.map { it.codeText })
         assertEquals(listOf("rose", "emerald", "sky", "rose", "emerald", "rose", "zero", "orange", "teal"), st.cards.map { it.tone })

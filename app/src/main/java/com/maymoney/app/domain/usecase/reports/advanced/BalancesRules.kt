@@ -25,8 +25,9 @@ import com.maymoney.app.domain.usecase.reports.ReportCalendar
  *   ۵۵٬۰۰۰٬۰۰۰ = فقط مانده‌های اولیه)؛ Native برای آن‌ها ماندهٔ پایان بازه (همهٔ اسناد تا پایان بازه) را می‌دهد و درآمد/هزینه
  *   گردش همان بازه می‌ماند ([webViewBalances] رفتار قبلی). **تأیید مالک ۲۰۲۶-۱۲-۱۸ ساعت ۱۷:۳۱.**
  * - **کارت‌ها ([groups]):** همان جمع‌های `C` (فقط حساب‌های `active`؛ درآمد/هزینه فقط ریشه‌ها؛ اشخاص مثبت = بدهکاران، منفی = بستانکاران؛
- *   بدهی‌ها = جمع قدر مطلق + ماندهٔ وام‌ها (مبلغ − اقساط پرداخت‌شده)؛ سرمایهٔ صفر ⇒ اولیهٔ نقد/بانک/دارایی − اولیهٔ بدهی − وام‌های
- *   `alreadySpent`، کمینه ۰).
+ *   بدهی‌ها = جمع قدر مطلق + ماندهٔ وام‌ها (مبلغ − اقساط پرداخت‌شده)؛ WebView: سرمایهٔ صفر ⇒ اولیهٔ نقد/بانک/دارایی − اولیهٔ بدهی −
+ *   وام‌های `alreadySpent`، کمینه ۰ (اشخاص جا می‌افتند). **B157 (Native):** سرمایه = جمع سرفصل‌های سرمایه +
+ *   [OpeningEquityRules.openingEquity] (همان ردیف ۳۰۰۲ ترازنامه).
  * - **فهرست حساب‌ها ([drill]):** ریشه‌ها با زیرحساب‌ها، جست‌وجو در نام/کد و «بدون صفر». **B32:** WebView ریشه را با
  *   `parentId === null` می‌گیرد و حساب‌هایی که فیلد `parentId` ندارند (بانک‌ها، صندوق، اشخاص، سرمایه) هرگز فهرست نمی‌شوند («۰ حساب
  *   کل» زیر کارت ۲۱۵٬۲۶۸٬۰۰۰)؛ Native هر حساب بی والد را ریشه می‌داند.
@@ -66,8 +67,8 @@ object BalancesRules {
 
     private fun active(a: Account) = a.active == true
 
-    /** کارت‌های نُه‌گانه. */
-    fun groups(accounts: List<Account>, balances: List<AccountBalance>, loans: List<Loan>, installments: List<Installment>): List<BalanceGroup> {
+    /** کارت‌های نُه‌گانه. [webView] true = کارت «سرمایه» WebView (بی اشخاص، کف ۰؛ فقط مستند، B157). */
+    fun groups(accounts: List<Account>, balances: List<AccountBalance>, loans: List<Loan>, installments: List<Installment>, webView: Boolean = false): List<BalanceGroup> {
         val bal = accounts.indices.associate { i -> i to balances[i] }
         fun sum(pred: (Account) -> Boolean, abs: Boolean = false): Pair<Long, Boolean> {
             var s = 0L
@@ -101,11 +102,11 @@ object BalancesRules {
             maxOf(0L, (loan.amount ?: 0L) - paid)
         }
         var equity = sum({ it.group == "equity" })
-        if (equity.first == 0L) {
-            val liquid = accounts.filter { active(it) && (it.group == "bank" || it.group == "cash" || it.group == "asset") }.sumOf { it.initialBalance ?: 0L }
-            val owed = accounts.filter { active(it) && it.group == "liability" }.sumOf { it.initialBalance ?: 0L } +
-                loans.filter { it.alreadySpent == true }.sumOf { it.amount ?: 0L }
-            equity = maxOf(0L, liquid - owed) to equity.second
+        equity = if (webView) {
+            if (equity.first == 0L) OpeningEquityRules.webViewBalancesCard(accounts, loans) to equity.second else equity
+        } else {
+            // B157: سرفصل‌های سرمایه + سرمایهٔ افتتاحیهٔ خودکار (همان ردیف ۳۰۰۲ ترازنامه، با اشخاص و بی کف ۰).
+            (equity.first + OpeningEquityRules.openingEquity(accounts, loans)) to equity.second
         }
         val values = mapOf(
             "expense" to expense, "income" to income, "bank" to bank, "cash" to cash, "debtors" to (debtors to personInvalid),

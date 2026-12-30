@@ -3,16 +3,21 @@ package com.maymoney.app.reports
 import com.maymoney.app.domain.model.AdvancedPeriodRange
 import com.maymoney.app.domain.usecase.reports.ReportCalendar
 import com.maymoney.app.domain.usecase.reports.advanced.AdvancedPeriodRules
+import com.maymoney.app.data.mapper.AccountJsonMapper
 import com.maymoney.app.domain.usecase.reports.advanced.BalancesRules
+import com.maymoney.app.domain.usecase.reports.advanced.OpeningEquityRules
+import com.maymoney.app.domain.usecase.reports.advanced.TrialBalanceRules
 import com.maymoney.app.reports.AdvancedReportsTestData.accounts
 import com.maymoney.app.reports.BalancesStatementTestData.TODAY
 import com.maymoney.app.reports.BalancesStatementTestData.installments
 import com.maymoney.app.reports.BalancesStatementTestData.ledgerDocs
 import com.maymoney.app.reports.BalancesStatementTestData.loans
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -36,7 +41,7 @@ class BalancesRulesTest {
     private fun webCards(period: String) = list(web["periods"]!!.jsonObject[period]!!.jsonObject, "cards")
 
     private fun groups(range: AdvancedPeriodRange, webView: Boolean) =
-        BalancesRules.groups(accounts, if (webView) BalancesRules.webViewBalances(accounts, ledgerDocs, range) else BalancesRules.balances(accounts, ledgerDocs, range), loans, installments)
+        BalancesRules.groups(accounts, if (webView) BalancesRules.webViewBalances(accounts, ledgerDocs, range) else BalancesRules.balances(accounts, ledgerDocs, range), loans, installments, webView)
 
     @Test
     fun cardsMatchWebViewForEveryPeriod() {
@@ -68,10 +73,53 @@ class BalancesRulesTest {
         assertEquals(listOf(24_911_000L, 59_570_000L, 170_768_000L, -3_080_000L), month.take(4).map { it.amount })
         // درآمد/هزینه همان گردش بازه (مثل WebView)؛ «همه» بی‌تغییر.
         assertEquals(webCards("month").take(2).map { money(s(it, "amount")) }, month.take(2).map { it.amount })
-        assertEquals(webCards("all").map { money(s(it, "amount")) }, groups(BalancesRules.period("all", TODAY), webView = false).map { it.amount })
+        // B157 (تفاوت عمدی): کارت «سرمایه» Native = سرمایهٔ افتتاحیه با اشخاص (۵۵٬۰۰۰٬۰۰۰ − ۲٬۰۰۰٬۰۰۰ «رضا») = ۵۳٬۰۰۰٬۰۰۰؛ بقیه بی‌تغییر.
+        assertEquals(webCards("all").take(8).map { money(s(it, "amount")) }, groups(BalancesRules.period("all", TODAY), webView = false).take(8).map { it.amount })
+        assertEquals(55_000_000L, money(s(webCards("all")[8], "amount")))
+        assertEquals(53_000_000L, groups(BalancesRules.period("all", TODAY), webView = false)[8].amount)
         // سال ۱۴۰۵: WebView بانک‌ها ۱۸۶٬۲۶۸٬۰۰۰ (بی اسناد پس از سال) — Native ماندهٔ پایان اسفند ۱۴۰۵ = همهٔ اسناد ۱۴۰۵ و پیش از آن.
         assertEquals(186_268_000L, money(s(webCards("year")[2], "amount")))
         assertEquals(215_268_000L, groups(BalancesRules.period("year", TODAY), webView = false)[2].amount)
+    }
+
+    /**
+     * B157: سرمایهٔ افتتاحیهٔ خودکار = رقم ترازکنندهٔ مانده‌های اولیهٔ همهٔ سرفصل‌های دائم (با اشخاص، بی کف ۰)، در کارت «سرمایه» و
+     * ردیف ۳۰۰۲ «ترازنامه آزمایشی» یکی. WebView کارت را بی اشخاص و با کف ۰ می‌سازد (مرجع ۵۵٬۰۰۰٬۰۰۰ همهٔ بازه‌ها).
+     */
+    @Test
+    fun b157OpeningEquityCountsPersonsAndMatchesTheTrialBalance() {
+        assertEquals(53_000_000L, OpeningEquityRules.openingEquity(accounts, loans))
+        assertEquals(55_000_000L, OpeningEquityRules.webViewBalancesCard(accounts, loans))
+        assertEquals(53_000_000L, OpeningEquityRules.webViewTrialBalance(accounts, loans))
+        for (kind in listOf("all", "today", "month", "year")) {
+            val range = BalancesRules.period(kind, TODAY)
+            assertEquals(kind, 55_000_000L, groups(range, webView = true)[8].amount)
+            assertEquals(kind, 53_000_000L, groups(range, webView = false)[8].amount)
+            val trial = TrialBalanceRules.report(accounts, FamilyTrialTestData.docs, loans, installments, TrialBalanceRules.period(kind, TODAY))
+            val opening = trial.groups.first { it.group == "equity" }.children.first { it.id == "opening-equity-balance" }
+            assertEquals(kind, 53_000_000L, opening.creditBalance - opening.debitBalance)
+        }
+        // اشخاص بستانکار بیش از دارایی‌ها ⇒ کسری (منفی) در Native؛ WebView کارت ۰ و ترازنامه هم بی هزینه/درآمد.
+        fun acc(i: Int, group: String, balance: Long, active: Boolean = true) = AccountJsonMapper.fromJson(
+            buildJsonObject { put("id", "t$i"); put("name", "حساب $i"); put("group", group); put("initialBalance", balance); put("active", active) }, i,
+        )
+        val synthetic = listOf(
+            acc(0, "bank", 400_000_000), acc(1, "cash", 1_000_000), acc(2, "asset", 900_000_000), acc(3, "person", -3_000_000_000),
+            acc(4, "person", 250_000_000), acc(5, "liability", 50_000_000), acc(6, "equity", 0), acc(7, "expense", 7_000_000),
+            acc(8, "income", 3_000_000), acc(9, "person", -1_000_000, active = false),
+        )
+        assertEquals(400_000_000L + 1_000_000 + 900_000_000 - 3_000_000_000 + 250_000_000 - 50_000_000 - 1_000_000, OpeningEquityRules.openingEquity(synthetic, emptyList()))
+        assertEquals(-1_500_000_000L, OpeningEquityRules.openingEquity(synthetic, emptyList()))
+        assertEquals(1_251_000_000L, maxOf(0L, 400_000_000L + 1_000_000 + 900_000_000 - 50_000_000))
+        assertEquals(1_251_000_000L, OpeningEquityRules.webViewBalancesCard(synthetic, emptyList()))
+        assertEquals(-1_500_000_000L + 7_000_000 - 3_000_000, OpeningEquityRules.webViewTrialBalance(synthetic, emptyList()))
+        val noDocs = BalancesRules.balances(synthetic, emptyList(), BalancesRules.period("all", TODAY))
+        assertEquals(-1_500_000_000L, BalancesRules.groups(synthetic, noDocs, emptyList(), emptyList())[8].amount)
+        assertEquals(1_251_000_000L, BalancesRules.groups(synthetic, noDocs, emptyList(), emptyList(), webView = true)[8].amount)
+        val trial = TrialBalanceRules.report(synthetic, emptyList(), emptyList(), emptyList(), TrialBalanceRules.period("all", TODAY))
+        val deficit = trial.groups.first { it.group == "equity" }.children.single { it.id == "opening-equity-balance" }
+        assertEquals("کسری سرمایه اولیه (تراز افتتاحیه)", deficit.name)
+        assertEquals(1_500_000_000L, deficit.debitBalance)
     }
 
     private fun webDrill(title: String) = web["drills"]!!.jsonObject[title]!!.jsonObject

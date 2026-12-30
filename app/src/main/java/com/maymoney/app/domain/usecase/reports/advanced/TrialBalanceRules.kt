@@ -131,10 +131,8 @@ object TrialBalanceRules {
                 }
             }
             if (spec.group == "equity") {
-                val openingNet = accounts.sumOf { a ->
-                    val b = a.initialBalance ?: 0L
-                    when (a.group) { "bank", "cash", "asset", "person", "expense" -> b; "liability", "income", "equity" -> -b; else -> 0L }
-                } - loans.filter { it.alreadySpent == true }.sumOf { it.amount ?: 0L }
+                // B157: یک قاعده با کارت «سرمایه» گزارش مانده‌ها؛ WebView هزینه/درآمد را هم می‌شمارد.
+                val openingNet = if (webView) OpeningEquityRules.webViewTrialBalance(accounts, loans) else OpeningEquityRules.openingEquity(accounts, loans)
                 if (openingNet > 0) rows += TrialBalanceRow("opening-equity-balance", "سرمایه اولیه (تراز افتتاحیه)", "3002", 2, "equity", "💰", 0L, openingNet, 0L, openingNet, null, emptyList(), false)
                 else if (openingNet < 0) rows += TrialBalanceRow("opening-equity-balance", "کسری سرمایه اولیه (تراز افتتاحیه)", "3002", 2, "equity", "💰", 0L, 0L, -openingNet, 0L, null, emptyList(), false)
             }

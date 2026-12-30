@@ -214,8 +214,9 @@ class BalancesViewModel(
             val drill = group?.let { key ->
                 val g = groups.first { it.key == key }
                 var rows = BalancesRules.drill(key, accounts, balances, search, noZero)
-                // لایهٔ 171: «سرمایه» با جمع مثبت و همهٔ ردیف‌های صفر ⇒ ردیف «سرمایه اولیه» (یا کد 3002) همان جمع را نشان می‌دهد.
-                if (key == "equity" && g.amount > 0 && rows.isNotEmpty() && rows.all { it.amount == 0L }) {
+                // لایهٔ 171: «سرمایه» با جمع ناصفر و همهٔ ردیف‌های صفر ⇒ ردیف «سرمایه اولیه» (یا کد 3002) همان جمع را نشان می‌دهد
+                // (WebView فقط جمع مثبت، چون کارتش کف ۰ دارد؛ B157: کسری سرمایهٔ افتتاحیه منفی هم دیده می‌شود).
+                if (key == "equity" && g.amount != 0L && rows.isNotEmpty() && rows.all { it.amount == 0L }) {
                     val target = rows.firstOrNull { it.account.name?.trim() == "سرمایه اولیه" } ?: rows.firstOrNull { it.account.code == "3002" }
                     if (target != null) rows = rows.map { if (it === target) it.copy(amount = g.amount) else it }
                 }
