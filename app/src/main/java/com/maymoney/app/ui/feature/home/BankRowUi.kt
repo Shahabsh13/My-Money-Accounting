@@ -7,4 +7,6 @@ class BankRowUi(
     val negative: Boolean,
     val background: Long,
     val logo: ByteArray?,
+    /** شناسهٔ سرفصل (لمس ردیف ⇒ صورتحساب تمام‌صفحه). */
+    val accountId: String? = null,
 )

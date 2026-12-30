@@ -42,6 +42,7 @@ class GetHomeSummaryUseCase(
         var receivables = 0L
         var payables = 0L
         val banks = mutableListOf<BankBalance>()
+        val cashBoxes = mutableListOf<BankBalance>()
         list.forEachIndexed { index, account ->
             val balance = balances.getOrNull(index)?.balance ?: return@forEachIndexed
             // gk: `group === "person" && active` (truthy، نه `!== false`).
@@ -51,9 +52,12 @@ class GetHomeSummaryUseCase(
             if (account.active == false) return@forEachIndexed
             if (account.group == "bank") {
                 bank += balance
-                banks += BankBalance(account.name.orEmpty(), balance)
+                banks += BankBalance(account.name.orEmpty(), balance, account)
             }
-            if (account.group == "cash" || isCashType(account)) cash += balance
+            if (account.group == "cash" || isCashType(account)) {
+                cash += balance
+                cashBoxes += BankBalance(account.name.orEmpty(), balance, account)
+            }
         }
         return HomeSummary(
             monthIncome = month.income,
@@ -65,6 +69,7 @@ class GetHomeSummaryUseCase(
             personReceivables = receivables,
             personPayables = payables,
             banks = banks,
+            cashBoxes = cashBoxes,
         )
     }
 

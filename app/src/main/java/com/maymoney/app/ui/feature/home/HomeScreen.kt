@@ -92,7 +92,10 @@ fun HomeScreen(
     onManageWidgets: () -> Unit = {},
     /** «حذف» منوی «…» (`ce`). */
     onRemoveWidget: (String) -> Unit = {},
+    /** ۲۰۲۶-۱۲-۳۰: «موجودی کل» ⇒ `T9`، ردیف‌های بانک/صندوق ⇒ صورتحساب تمام‌صفحه `A9`. */
+    taps: HomeTaps = HomeTaps(),
 ) {
+    val onHomeAction: (HomeAction) -> Unit = { a -> if (a == HomeAction.HeroBalance) taps.openBalance() else onAction(a) }
     val density = LocalDensity.current
     val anchors = remember { mutableStateMapOf<String, androidx.compose.ui.geometry.Rect>() }
     val menu = WidgetMenuState(state.widgetMenu, onToggle = { key -> onWidgetMenu(if (state.widgetMenu == key) null else key) }, anchors = anchors)
@@ -107,7 +110,7 @@ fun HomeScreen(
     ) {
         Box(modifier = modifier.fillMaxSize().background(HomeColors.ShellBackground)) {
             Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
-                HomeHeader(state, onToggleHidden = onToggleHidden, onAction = onAction)
+                HomeHeader(state, onToggleHidden = onToggleHidden, onAction = onHomeAction)
                 // border-b سربرگ (۱px داخل ارتفاع ۵۹٫۱ WebView).
                 Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.HeaderBorder))
                 Column(
@@ -119,21 +122,21 @@ fun HomeScreen(
                         .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
                     verticalArrangement = Arrangement.spacedBy(13.125.dp),
                 ) {
-                    GreetingRow(name = state.greetingName, dateLabel = state.dateLabel, onAction = onAction)
-                    state.hero?.let { HeroCard(it, onAction) }
-                    ActionButtons(onAction)
+                    GreetingRow(name = state.greetingName, dateLabel = state.dateLabel, onAction = onHomeAction)
+                    state.hero?.let { HeroCard(it, onHomeAction) }
+                    ActionButtons(onHomeAction)
                     state.cards?.let { cards ->
-                        FixedDashboardCards(cards, onAction)
+                        FixedDashboardCards(cards, onHomeAction)
                         state.widgets.forEach { widget ->
                             when (widget) {
-                                HomeWidget.ReceivablesPayables -> ReceivablesPayablesWidget(cards, onAction)
+                                HomeWidget.ReceivablesPayables -> ReceivablesPayablesWidget(cards, onHomeAction)
                                 HomeWidget.TodayTransactions -> state.today?.let { TodayTransactionsWidget(it, onOpenTransaction) }
                                 HomeWidget.ChartCategoryBars -> state.categoryBars?.let { CategoryBarsWidget(it, onBarsPeriod, onBarsMode) }
-                                HomeWidget.Shortcuts -> state.shortcuts?.let { ShortcutsWidget(it, onAction, onShortcut) }
-                                HomeWidget.Recurring -> state.recurring?.let { RecurringWidget(it, onAction) }
-                                HomeWidget.RecentTransactions -> state.recent?.let { RecentTransactionsWidget(it, onAction, onOpenTransaction) }
-                                HomeWidget.LoansCard -> state.loans?.let { LoansWidget(it, onAction) }
-                                HomeWidget.BanksCard -> state.banks?.let { BanksWidget(it, onAction) }
+                                HomeWidget.Shortcuts -> state.shortcuts?.let { ShortcutsWidget(it, onHomeAction, onShortcut) }
+                                HomeWidget.Recurring -> state.recurring?.let { RecurringWidget(it, onHomeAction) }
+                                HomeWidget.RecentTransactions -> state.recent?.let { RecentTransactionsWidget(it, onHomeAction, onOpenTransaction) }
+                                HomeWidget.LoansCard -> state.loans?.let { LoansWidget(it, onHomeAction) }
+                                HomeWidget.BanksCard -> state.banks?.let { BanksWidget(it, onHomeAction, taps.openStatement) }
                                 HomeWidget.ChartDonut -> state.categoryDonut?.let { CategoryDonutWidget(it, onDonutPeriod, onDonutMode, onDonutSlice) }
                                 // بقیهٔ ویجت‌ها در زیرمرحله‌های بعدی ۵ب بومی می‌شوند.
                                 else -> Unit
@@ -143,8 +146,14 @@ fun HomeScreen(
                     state.errorMessage?.let { WebText(it, 11.25f, Color(0xFFFF637E)) }
                 }
             }
-            HomeBottomNav(modifier = Modifier.align(Alignment.BottomCenter), onAction = onAction)
+            HomeBottomNav(modifier = Modifier.align(Alignment.BottomCenter), onAction = onHomeAction)
             WidgetMenuOverlay(menu, onManage = { onWidgetMenu(null); onManageWidgets() }, onRemove = { onWidgetMenu(null); onRemoveWidget(it) }, onDismiss = { onWidgetMenu(null) })
+            state.balanceModal?.let { m ->
+                HomeBalanceModal(m, state.themeRaw == "light", taps.closeBalance, taps.balanceTab, taps.toggleIncludeCash, taps.openStatement)
+            }
+            state.accountStatement?.let { page ->
+                com.maymoney.app.ui.feature.reports.AccountStatementPage(page, taps.closeStatement, taps.statementSort, taps.statementSummary, taps.statementRow)
+            }
         }
     }
 }

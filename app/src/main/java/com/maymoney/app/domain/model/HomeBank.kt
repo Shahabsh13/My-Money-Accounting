@@ -9,4 +9,6 @@ class HomeBank(
     val balance: Long,
     val background: Long,
     val logo: ByteArray?,
+    /** شناسهٔ سرفصل بانک (لمس ردیف ⇒ صورتحساب تمام‌صفحهٔ همان بانک، `U(xt)`). */
+    val accountId: String? = null,
 )

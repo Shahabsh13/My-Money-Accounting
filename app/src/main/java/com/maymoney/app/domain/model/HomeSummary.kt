@@ -19,4 +19,6 @@ data class HomeSummary(
     val personPayables: Long = 0,
     /** سرفصل‌های بانکی فعال با مانده، به ترتیب (`ze`). */
     val banks: List<BankBalance> = emptyList(),
+    /** صندوق‌های فعال با مانده، به ترتیب (`Oe` داشبورد: `group === "cash" || type === "cash"`، `active !== false`). */
+    val cashBoxes: List<BankBalance> = emptyList(),
 )

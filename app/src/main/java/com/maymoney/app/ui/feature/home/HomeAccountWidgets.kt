@@ -84,7 +84,7 @@ internal fun LoansWidget(ui: LoansUi, onAction: (HomeAction) -> Unit) {
 
 /** «حساب‌های بانکی» (`banksCard`): ردیف هر بانک فعال با لوگوی `Pa`، مبلغ و ورود به صورتحساب. */
 @Composable
-internal fun BanksWidget(rows: List<BankRowUi>, onAction: (HomeAction) -> Unit) {
+internal fun BanksWidget(rows: List<BankRowUi>, onAction: (HomeAction) -> Unit, onRow: (String) -> Unit = {}) {
     WidgetCard(
         menuKey = "banksCard",
         title = "حساب‌های بانکی",
@@ -115,7 +115,8 @@ internal fun BanksWidget(rows: List<BankRowUi>, onAction: (HomeAction) -> Unit) 
             ) {
                 rows.forEachIndexed { index, row ->
                     if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.ListDivider))
-                    BankRow(row) { onAction(HomeAction.BankStatement) }
+                    // `U(xt)`: صورتحساب تمام‌صفحهٔ همین بانک (شناسهٔ سرفصل)؛ بی شناسه همان کنش قبلی.
+                    BankRow(row) { row.accountId?.let(onRow) ?: onAction(HomeAction.BankStatement) }
                 }
             }
         }

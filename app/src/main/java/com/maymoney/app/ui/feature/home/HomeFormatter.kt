@@ -323,6 +323,7 @@ object HomeFormatter {
             negative = it.balance < 0,
             background = it.background,
             logo = it.logo,
+            accountId = it.accountId,
         )
     }
 

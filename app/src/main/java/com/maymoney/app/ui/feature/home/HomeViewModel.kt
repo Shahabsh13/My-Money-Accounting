@@ -25,6 +25,15 @@ import com.maymoney.app.domain.usecase.home.GetHomeCardsUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeQuickListsUseCase
 import com.maymoney.app.domain.usecase.home.GetTodayTransactionsUseCase
 import com.maymoney.app.domain.usecase.home.EditHomeDisplayUseCase
+import com.maymoney.app.domain.usecase.reports.advanced.ExpenseIncomeRules
+import com.maymoney.app.domain.usecase.reports.advanced.GetBalancesReportUseCase
+import com.maymoney.app.domain.usecase.reports.advanced.StatementRules
+import com.maymoney.app.domain.model.Account
+import com.maymoney.app.domain.model.BankBalance
+import com.maymoney.app.domain.model.StoredValue
+import com.maymoney.app.core.format.Numbers
+import com.maymoney.app.ui.feature.reports.AccountStatementPageUi
+import com.maymoney.app.ui.feature.reports.StatementViewModel
 import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 import com.maymoney.app.ui.state.AmountsVisibility
 import java.time.LocalDate
@@ -59,6 +68,11 @@ class HomeViewModel(
     private val editDisplay: EditHomeDisplayUseCase? = null,
     /** فاز C (C-8b2): وضعیت چشم مشترک با فهرست تراکنش‌ها (فقط حافظه، مثل `x` ریشهٔ WebView). */
     private val visibility: AmountsVisibility = AmountsVisibility(),
+    /**
+     * لمس‌های خانه (۲۰۲۶-۱۲-۳۰): سرفصل‌ها، اسناد، فیلدهای کناری و لوگوها برای پنجرهٔ «موجودی نقد و بانک» (`T9`) و صورتحساب
+     * تمام‌صفحه (`A9`) با قاعدهٔ «گزارش صورتحساب»؛ null ⇒ صورتحساب بی ردیف (آزمون‌های قدیمی).
+     */
+    private val report: GetBalancesReportUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(HomeUiState(hidden = visibility.hidden.value))
     private var summary: HomeSummary? = null
@@ -76,6 +90,11 @@ class HomeViewModel(
     private var quickLists: HomeQuickLists? = null
     private var homeBanks: List<HomeBank>? = null
     private var recentItems: List<RecentTransaction>? = null
+    private var modalTab: String? = null
+    private var statementAccountId: String? = null
+    private var statementDesc = true
+    private var statementExpanded = true
+    private val liquidityLogos = HashMap<String, Pair<Long, ByteArray?>>()
 
     /** وضعیت فعلی صفحه. */
     val state: StateFlow<HomeUiState> = _state.asStateFlow()
@@ -177,6 +196,8 @@ class HomeViewModel(
                         errorMessage = null,
                     )
                 }
+                if (modalTab != null) renderModal()
+                if (statementAccountId != null) renderStatement()
             } catch (cancel: CancellationException) {
                 throw cancel
             } catch (error: Exception) {
@@ -208,6 +229,7 @@ class HomeViewModel(
                 recent = recentItems?.let { HomeFormatter.recent(it, localToday(), settings, hidden) },
             )
         }
+        if (modalTab != null || statementAccountId != null) viewModelScope.launch { renderModal(); renderStatement() }
     }
 
     /** زبانهٔ بازهٔ نمودار افقی سرفصل‌ها (state محلی کامپوننت در WebView؛ ذخیره نمی‌شود). */
@@ -276,4 +298,184 @@ class HomeViewModel(
     )
 
     private suspend fun raw(key: String): String? = storedValues.get(key)?.rawValue
+
+    // ─── لمس‌های خانه (۲۰۲۶-۱۲-۳۰): «موجودی کل» ⇒ `T9`، ردیف ⇒ `A9` ─────────────────────────────────────────────────────────────
+
+
+    private fun extra(a: Account?, key: String): String? = a?.let { report?.extra?.invoke(it, key) }?.trim()?.takeIf { it.isNotEmpty() }
+
+    /** لمس «موجودی کل» (`L(!0)`): پنجره با زبانهٔ «بانک‌ها» (`useState("bank")` هر بار از نو). */
+    fun openBalanceModal() {
+        modalTab = "bank"
+        viewModelScope.launch { renderModal() }
+    }
+
+    fun closeBalanceModal() {
+        modalTab = null
+        _state.update { it.copy(balanceModal = null) }
+    }
+
+    fun balanceTab(tab: String) {
+        if (modalTab == null) return
+        modalTab = tab
+        viewModelScope.launch { renderModal() }
+    }
+
+    /** کلید «محاسبه داشبورد» (`Se(!se)`): `hesabno:includeCashInDashboard` = "true"/"false"؛ کارت hero همان دم. */
+    fun toggleIncludeCash() {
+        val next = !settings.includeCash
+        settings = settings.copy(includeCashRaw = next.toString())
+        viewModelScope.launch {
+            storedValues.save(StoredValue(HomeSettings.KEY_INCLUDE_CASH, next.toString()))
+            _state.update { it.copy(hero = summary?.let { s -> HomeFormatter.hero(s, settings, it.hidden) }) }
+            renderModal()
+        }
+    }
+
+    private suspend fun liquidityLogo(name: String): Pair<Long, ByteArray?> = liquidityLogos[name] ?: run {
+        val bank = getHomeBanks(listOf(BankBalance(name, 0))).firstOrNull()
+        ((bank?.background ?: 0xFFF1F5F9) to bank?.logo).also { liquidityLogos[name] = it }
+    }
+
+    private suspend fun renderModal() {
+        val tab = modalTab ?: return
+        val s = summary ?: return
+        val hidden = _state.value.hidden
+        fun money(v: Long) = if (hidden) HIDDEN_MODAL else HomeFormatter.money(v, settings)
+        val bankTotal = s.banks.sumOf { it.balance }
+        val cashTotal = s.cashBoxes.sumOf { it.balance }
+        val dashboard = if (settings.includeCash) bankTotal + cashTotal else bankTotal
+        val list = if (tab == "bank") s.banks else s.cashBoxes
+        val rows = list.mapNotNull { b ->
+            val a = b.account ?: return@mapNotNull null
+            if (tab == "bank") {
+                val card = extra(a, "cardNumber")
+                val number = extra(a, "accountNumber")
+                val (bg, logo) = liquidityLogo(extra(a, "bankName") ?: b.name)
+                HomeLiquidityRowUi(
+                    accountId = a.id?.text.orEmpty(), cash = false, name = b.name,
+                    sub = when {
+                        card != null -> "کارت: " + Numbers.toPersianDigits(card.takeLast(4)) + "••••"
+                        number != null -> "حساب: " + Numbers.toPersianDigits(number)
+                        else -> "حساب بانکی فعال"
+                    },
+                    subMuted = card == null && number == null,
+                    amountText = money(b.balance), negative = b.balance < 0, logoBackground = bg, logo = logo, emoji = "",
+                )
+            } else {
+                val picture = a.picture?.takeIf { it.isNotEmpty() && !Regex("^(Banknote|Wallet|Landmark)$", RegexOption.IGNORE_CASE).matches(it) }
+                HomeLiquidityRowUi(
+                    accountId = a.id?.text.orEmpty(), cash = true, name = b.name, sub = extra(a, "description") ?: "صندوق نقدینگی", subMuted = false,
+                    amountText = money(b.balance), negative = b.balance < 0, logoBackground = 0, logo = null, emoji = picture ?: "💵",
+                )
+            }
+        }
+        val total = if (tab == "bank") bankTotal else cashTotal
+        _state.update {
+            it.copy(
+                balanceModal = HomeBalanceModalUi(
+                    tab = tab, includeCash = settings.includeCash, dashboardText = money(dashboard), dashboardNegative = dashboard < 0,
+                    bankCount = Numbers.toPersianDigits(s.banks.size.toString()), cashCount = Numbers.toPersianDigits(s.cashBoxes.size.toString()),
+                    totalText = money(total), totalNegative = total < 0, rows = rows,
+                ),
+            )
+        }
+    }
+
+    /**
+     * ردیف پنجره (`c(N)`) یا ردیف ویجت «حساب‌های بانکی» (`U(xt)`): صورتحساب تمام‌صفحهٔ سرفصل [accountId] («جدید به قدیم»،
+     * سطر جمع گردش از `hesabno:bankStatementSummaryExpanded`، نبودش = باز).
+     */
+    fun openAccountStatement(accountId: String) {
+        statementAccountId = accountId
+        statementDesc = true
+        viewModelScope.launch {
+            statementExpanded = raw(KEY_STATEMENT_SUMMARY)?.let { it == "true" } ?: true
+            renderStatement()
+        }
+    }
+
+    fun closeAccountStatement() {
+        statementAccountId = null
+        _state.update { it.copy(accountStatement = null) }
+    }
+
+    /** دکمهٔ چیدمان (`u(z => z === "desc" ? "asc" : "desc")`). */
+    fun toggleStatementSort() {
+        statementDesc = !statementDesc
+        viewModelScope.launch { renderStatement() }
+    }
+
+    /** باز/بستن سطر جمع گردش (`m`)؛ ذخیره در `hesabno:bankStatementSummaryExpanded`. */
+    fun toggleStatementSummary() {
+        statementExpanded = !statementExpanded
+        viewModelScope.launch {
+            storedValues.save(StoredValue(KEY_STATEMENT_SUMMARY, statementExpanded.toString()))
+            renderStatement()
+        }
+    }
+
+    private suspend fun renderStatement() {
+        val id = statementAccountId ?: return
+        val use = report
+        val accounts = use?.accounts().orEmpty()
+        val account = accounts.firstOrNull { it.id?.text == id }
+            ?: (summary?.banks.orEmpty() + summary?.cashBoxes.orEmpty()).firstOrNull { it.account?.id?.text == id }?.account
+            ?: return
+        val docs = use?.documents().orEmpty()
+        val logoKeys = use?.logoKeys().orEmpty()
+        val textOf = ExpenseIncomeRules.AccountText { a, k -> use?.extra?.invoke(a, k) }
+        val logos = HashMap<String, ByteArray?>()
+        for (a in accounts) {
+            if (a.group != "bank" && textOf.text(a, "bankName").isNullOrEmpty()) continue
+            val key = ExpenseIncomeRules.logoKey(textOf.text(a, "bankName") ?: a.name ?: "", logoKeys) ?: continue
+            if (!logos.containsKey(key)) logos[key] = use?.logo(key)
+        }
+        val selection = StatementRules.accountSelection(account)
+        val page = StatementViewModel.state(
+            accounts, docs, selection, "all", today().toStorageString(), "", statementDesc, null, false, "all", "all",
+            showNotes = true, showMeta = true, showOpening = true, display = settings, extra = textOf, logoKeys = logoKeys, logos = logos,
+        )
+        val r = StatementRules.report(selection, docs, accounts, StatementRules.period("all", today().toStorageString()))
+        val hidden = _state.value.hidden
+        fun money(v: Long) = HomeFormatter.money(v, settings)
+        fun signed(v: Long, mask: String) = if (v < 0) "-" + (if (hidden) mask else money(-v)) else if (hidden) mask else money(v)
+        val cash = account.group == "cash"
+        val number = extra(account, "accountNumber")
+        val bankName = extra(account, "bankName")
+        val (bg, logo) = if (cash) (null to null) else liquidityLogo(bankName ?: account.name.orEmpty())
+        val rows = page.rows.map { row ->
+            row.copy(
+                chips = row.chips.filter { it.kind != "family" },
+                amountText = if (hidden) row.amountText.take(2) + HIDDEN_MODAL else row.amountText,
+                runningText = if (hidden) (if (row.runningText.startsWith("-")) "-" else "") + HIDDEN_SHORT_RUN else row.runningText,
+            )
+        }
+        val opening = page.opening?.let { o ->
+            if (!hidden) o else o.copy(amountText = o.amountText.take(2) + HIDDEN_MODAL, runningText = (if (o.runningText.startsWith("-")) "-" else "") + HIDDEN_SHORT_RUN)
+        }
+        _state.update {
+            it.copy(
+                accountStatement = AccountStatementPageUi(
+                    accountId = id, themeRaw = settings.themeRaw,
+                    // 098: نام بانک (`bankName || name`)؛ زیرنویس «شماره حساب: …» یا «صندوق نقدینگی» / «حساب بانکی».
+                    title = bankName ?: account.name.orEmpty(),
+                    subtitle = number?.let { n -> "شماره حساب: " + Numbers.toPersianDigits(n) } ?: if (cash) "صندوق نقدینگی" else "حساب بانکی",
+                    logo = logo, logoBackground = bg,
+                    icon = account.picture?.takeIf { p -> p.isNotEmpty() && !Regex("^(Banknote|Wallet|Landmark)$", RegexOption.IGNORE_CASE).matches(p) } ?: if (cash) "💵" else "🏦",
+                    desc = statementDesc, expanded = statementExpanded,
+                    inflowText = if (hidden) HIDDEN_MODAL else money(r.totalDebits),
+                    outflowText = if (hidden) HIDDEN_MODAL else money(r.totalCredits),
+                    finalText = signed(r.closing, HIDDEN_MODAL),
+                    rows = rows, opening = opening,
+                ),
+            )
+        }
+    }
+
+    private companion object {
+        const val HIDDEN_MODAL = "••••••"
+        const val HIDDEN_SHORT_RUN = "••••"
+        const val KEY_STATEMENT_SUMMARY = "hesabno:bankStatementSummaryExpanded"
+    }
 }

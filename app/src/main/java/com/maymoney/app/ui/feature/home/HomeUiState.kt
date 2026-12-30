@@ -41,4 +41,8 @@ data class HomeUiState(
     val homeToast: HomeToastUi? = null,
     /** فاز C (C-8b): پیام کوتاه سراسری (`.hn-toast`، دکمهٔ تم). */
     val toast: com.maymoney.app.ui.feature.transactions.TransactionToastUi? = null,
+    /** پنجرهٔ «موجودی نقد و بانک» (`T9`)؛ null = بسته. */
+    val balanceModal: HomeBalanceModalUi? = null,
+    /** صورتحساب تمام‌صفحهٔ بانک/صندوق (`A9`)؛ null = بسته. */
+    val accountStatement: com.maymoney.app.ui.feature.reports.AccountStatementPageUi? = null,
 )

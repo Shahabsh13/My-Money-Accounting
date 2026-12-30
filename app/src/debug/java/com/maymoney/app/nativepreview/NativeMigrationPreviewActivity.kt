@@ -215,6 +215,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     editDisplay = container.editHomeDisplay,
                     // فاز C (C-8b2): چشم مشترک با فهرست تراکنش‌ها (فقط حافظه).
                     visibility = container.amountsVisibility,
+                    // ۲۰۲۶-۱۲-۳۰: پنجرهٔ «موجودی نقد و بانک» و صورتحساب تمام‌صفحه با قاعدهٔ «گزارش صورتحساب».
+                    report = container.getBalancesReport,
                 )
             }
             // فاز C (C-8b): پنجرهٔ «تنظیمات صفحه اول» (`jk`) از «تنظیمات پایه» و منوی «…» خانه.
@@ -1330,6 +1332,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onWidgetMenu = homeViewModel::widgetMenu,
                     onManageWidgets = { homeWidgetsViewModel.open(HomeWidgetsOrigin.HOME) },
                     onRemoveWidget = homeViewModel::removeWidget,
+                    taps = remember(homeViewModel) { homeTaps(homeViewModel) { openEdit(it, SCREEN_HOME) } },
                     onAction = { action ->
                         // «مشاهده همه» و زبانهٔ «تراکنش‌ها» به فهرست بومی می‌روند؛ بقیه هنوز بومی نشده‌اند (فهرست در ممیزی ۵ه-۲:
                         // بانک ← صورتحساب بانک، وام‌ها، دوره‌ای، چک‌ها، پیام‌بانک، اشخاص، جزئیات hero، تقویم، اعلان، تم،

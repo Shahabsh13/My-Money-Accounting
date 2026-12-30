@@ -13,6 +13,7 @@ class GetHomeBanksUseCase(private val logos: BankLogoRepository) {
             balance = bank.balance,
             background = info?.background ?: DEFAULT_BACKGROUND,
             logo = info?.let { logos.logo(it.shortName) },
+            accountId = bank.account?.id?.text,
         )
     }
 

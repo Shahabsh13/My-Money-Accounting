@@ -383,15 +383,18 @@ private fun QuickRow(items: List<Triple<String, String, Lucide>>, p: LedgerRepor
 }
 
 /** ارتفاع کارت ردیف: p-2 با مرز (۸٫۵ × ۲) + سطر بالا ۲۱٫۲۵ + mb ۳٫۷۵ + طرف حساب ۳۵٫۲۵ = ۷۷٫۲۵؛ توضیحات ۳٫۷۵ + ۲۶٫۲۲۵؛ برچسب‌ها ۳٫۷۵ + (۲۳ یا ۲۵٫۲ با برچسب پروژه/عضو). */
-private fun rowHeights(r: StatementRowUi): List<Dp> = buildList {
+private fun rowHeights(r: StatementRowUi, compact: Boolean = false): List<Dp> = buildList {
     add(21.25.dp); add(3.75.dp); add(35.25.dp)
     if (r.notes != null) { add(3.75.dp); add(26.225.dp) }
-    if (r.chips.isNotEmpty()) { add(3.75.dp); add(chipsHeight(r).dp) }
+    if (r.chips.isNotEmpty()) { add(3.75.dp); add(chipsHeight(r, compact).dp) }
 }
 
-private fun chipsHeight(r: StatementRowUi): Float = if (r.chips.any { it.kind == "project" || it.kind == "family" }) 25.2f else 23f
+/** [compact]: برچسب‌های صورتحساب تمام‌صفحه (`A9`: `flex-wrap gap-1 pt-0.5`) = ۱٫۸۷۵ + ۱۵٫۵؛ گزارش (`py-1`) ۲۳ / ۲۵٫۲. */
+private fun chipsHeight(r: StatementRowUi, compact: Boolean = false): Float =
+    if (compact) (if (r.chips.any { it.kind == "project" }) 19.575f else 17.375f)
+    else if (r.chips.any { it.kind == "project" || it.kind == "family" }) 25.2f else 23f
 
-private fun rowHeight(r: StatementRowUi): Float = 17f + rowHeights(r).sumOf { it.value.toDouble() }.toFloat()
+internal fun rowHeight(r: StatementRowUi, compact: Boolean = false): Float = 17f + rowHeights(r, compact).sumOf { it.value.toDouble() }.toFloat()
 
 @Composable
 private fun Rows(state: StatementUiState, p: LedgerReportsPalette, onDocument: (Int) -> Unit) {
@@ -424,12 +427,12 @@ private fun Rows(state: StatementUiState, p: LedgerReportsPalette, onDocument: (
 }
 
 @Composable
-private fun RowCard(r: StatementRowUi, p: LedgerReportsPalette, onClick: () -> Unit) {
+internal fun RowCard(r: StatementRowUi, p: LedgerReportsPalette, compact: Boolean = false, onClick: () -> Unit) {
     EiStack(
         0.dp,
         Modifier.fillMaxSize().box(Color.Transparent, if (r.reversal) p.AmberBorder else p.RowBorder, 11.25.dp)
             .background(Brush.linearGradient(listOf(p.RowStart, p.RowEnd))).tap(onClick).padding(horizontal = 8.5.dp).testTag("statement-row"),
-        top = 8.5.dp, bottom = 8.5.dp, heights = rowHeights(r),
+        top = 8.5.dp, bottom = 8.5.dp, heights = rowHeights(r, compact),
     ) {
         Column(Modifier.fillMaxWidth().height(21.25.dp)) {
             Row(Modifier.fillMaxWidth().height(15.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -468,7 +471,7 @@ private fun RowCard(r: StatementRowUi, p: LedgerReportsPalette, onClick: () -> U
         }
         if (r.chips.isNotEmpty()) {
             Spacer(Modifier.height(3.75.dp))
-            RowChips(r, p)
+            RowChips(r, p, compact)
         }
     }
 }
@@ -478,8 +481,11 @@ private fun RowCard(r: StatementRowUi, p: LedgerReportsPalette, onClick: () -> U
  * جداکنندهٔ ۱ × ۸٫۳ بعد از هر کدام؛ چک/اصلاحیه کهربایی (۱۵٫۵، آیکن ۹، px-1.5 + مرز، «چک» و شماره با فاصلهٔ ۱٫۸۷۵).
  */
 @Composable
-private fun RowChips(r: StatementRowUi, p: LedgerReportsPalette) {
-    Row(Modifier.fillMaxWidth().height(chipsHeight(r).dp).padding(vertical = 3.75.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun RowChips(r: StatementRowUi, p: LedgerReportsPalette, compact: Boolean = false) {
+    Row(
+        Modifier.fillMaxWidth().height(chipsHeight(r, compact).dp).padding(top = if (compact) 1.875.dp else 3.75.dp, bottom = if (compact) 0.dp else 3.75.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         r.chips.forEachIndexed { i, c ->
             val meta = c.kind == "project" || c.kind == "family"
             if (meta) {
@@ -514,10 +520,10 @@ private fun RowChips(r: StatementRowUi, p: LedgerReportsPalette) {
 }
 
 /** ابتدای دوره: p-2 با مرز + شبکهٔ سه ستونه ۱۵٫۷ + mb ۳٫۷۵ + خط بالا (۱ + pt ۱٫۸۷۵ + ۱۵) = ۵۴٫۳. */
-private const val OPENING_HEIGHT = 54.325f
+internal const val OPENING_HEIGHT = 54.325f
 
 @Composable
-private fun OpeningCard(o: StatementOpeningUi, p: LedgerReportsPalette) {
+internal fun OpeningCard(o: StatementOpeningUi, p: LedgerReportsPalette) {
     EiStack(
         0.dp,
         Modifier.fillMaxSize().box(p.Opening, p.OpeningBorder, 11.25.dp).padding(horizontal = 8.5.dp).semantics { contentDescription = "مانده اولیه و افتتاحیه حساب" },
