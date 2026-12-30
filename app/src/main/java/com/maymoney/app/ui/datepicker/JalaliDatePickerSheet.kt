@@ -54,6 +54,21 @@ import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.feature.home.WebText
+import com.maymoney.app.ui.components.AppButton
+import com.maymoney.app.ui.components.AppButtonKind
+import com.maymoney.app.ui.motion.LocalSheetClosing
+import com.maymoney.app.ui.motion.Motion
+import com.maymoney.app.ui.motion.rememberHaptics
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animate
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.graphicsLayer
+import kotlinx.coroutines.launch
 
 private val PersianMonths = listOf(
     "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
@@ -90,7 +105,15 @@ fun JalaliDatePickerSheet(
     val canGoPrevious = JalaliDatePickerRules.canNavigateMonth(visibleYear, visibleMonth, -1, minDate, effectiveMaxDate)
     val canGoNext = JalaliDatePickerRules.canNavigateMonth(visibleYear, visibleMonth, 1, minDate, effectiveMaxDate)
 
-    BackHandler(onBack = onDismiss)
+    // نمونهٔ حرکت (مالک ۲۰۲۶-۱۲-۳۰): برگه با فنر از پایین می‌آید و پرده نرم پدیدار می‌شود؛ در MotionSheetHost با فنر پایین می‌رود.
+    // کشیدن به پایین (بیش از Motion.SHEET_DISMISS_DP یا پرتاب تند) همان × است. تأیید/× مثل قبل هم‌زمان صدا زده می‌شوند.
+    val closing = LocalSheetClosing.current
+    val appear = remember { Animatable(0f) }
+    LaunchedEffect(closing) { appear.animateTo(if (closing) 0f else 1f, Motion.sheet()) }
+    var dragPx by remember { mutableFloatStateOf(0f) }
+    val scope = rememberCoroutineScope()
+    val haptics = rememberHaptics()
+    BackHandler(enabled = !closing, onBack = onDismiss)
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
@@ -101,7 +124,7 @@ fun JalaliDatePickerSheet(
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
-                .background(palette.scrim)
+                .drawBehind { drawRect(palette.scrim, alpha = appear.value.coerceIn(0f, 1f)) }
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = {}),
             contentAlignment = Alignment.BottomCenter,
         ) {
@@ -111,6 +134,24 @@ fun JalaliDatePickerSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(sheetHeight)
+                    .graphicsLayer {
+                        val hidden = (1f - appear.value).coerceAtLeast(0f)
+                        translationY = hidden * sheetHeight.toPx() + dragPx
+                    }
+                    .draggable(
+                        orientation = Orientation.Vertical,
+                        enabled = !closing,
+                        state = rememberDraggableState { delta -> dragPx = (dragPx + delta).coerceAtLeast(0f) },
+                        onDragStopped = { velocity ->
+                            val far = dragPx > Motion.SHEET_DISMISS_DP * density.density
+                            val fling = velocity > Motion.SHEET_FLING_DP_PER_S * density.density
+                            if (far || fling) {
+                                onDismiss()
+                            } else {
+                                scope.launch { animate(dragPx, 0f, animationSpec = Motion.sheet()) { v, _ -> dragPx = v } }
+                            }
+                        },
+                    )
                     .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                     .background(palette.sheet)
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = {})
@@ -140,7 +181,10 @@ fun JalaliDatePickerSheet(
                         choosingYear = false
                     }
                 } else {
-                    MonthGrid(palette, visibleYear, visibleMonth, pending, today, minDate, effectiveMaxDate) { pending = it }
+                    MonthGrid(palette, visibleYear, visibleMonth, pending, today, minDate, effectiveMaxDate) {
+                        haptics.tick()
+                        pending = it
+                    }
                 }
                 Footer(
                     palette,
@@ -150,6 +194,7 @@ fun JalaliDatePickerSheet(
                         pending = today
                     },
                     onConfirm = {
+                        haptics.tick()
                         val date = pending
                         onDateSelected(date)
                         onDismiss()
@@ -360,25 +405,20 @@ private fun YearGrid(palette: JalaliDatePickerPalette, years: List<Int>, visible
 
 @Composable
 private fun Footer(palette: JalaliDatePickerPalette, onToday: () -> Unit, onConfirm: () -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(top = 15.dp).background(palette.footerBg).windowInsetsPadding(WindowInsets.navigationBars)) {
+    // سربرگ جای نوار ناوبری را نمی‌گیرد: ریشهٔ Activity (B160) کل محتوا را بالای نوار اشاره‌ای نگه می‌دارد (B182).
+    Column(Modifier.fillMaxWidth().padding(top = 15.dp).background(palette.footerBg)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(palette.footerBorder))
         Row(
             Modifier.fillMaxWidth().padding(top = 7.5.dp, bottom = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(11.25.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                Modifier.height(44.dp).chip(palette.todayButtonBg, palette.todayButtonBorder, 14.dp).clickable(onClick = onToday).padding(horizontal = 14.125.dp),
-                horizontalArrangement = Arrangement.spacedBy(5.625.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                LucideIcon(Lucide.Calendar, 14.dp, palette.todayButtonIcon)
-                WebText("امروز", 11.25f, palette.todayButtonText, FontWeight.Bold, lineHeight = 15f)
-            }
-            Box(
-                Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(14.dp)).background(palette.selectedBg).clickable(onClick = onConfirm),
-                contentAlignment = Alignment.Center,
-            ) { WebText("تأیید تاریخ", 11.25f, Color.White, FontWeight.Black, lineHeight = 15f) }
+            // نمونهٔ دکمه‌ها (مالک ۲۰۲۶-۱۲-۳۰): «امروز» تُنال، «تأیید تاریخ» اصلی (۵۲dp، گوشهٔ ۱۴، فشردن ۰٫۹۷).
+            AppButton(
+                "امروز", onToday, kind = AppButtonKind.Secondary, primary = palette.todayButtonText, textSize = 12f,
+                leading = { c -> LucideIcon(Lucide.Calendar, 14.dp, c) },
+            )
+            AppButton("تأیید تاریخ", onConfirm, Modifier.weight(1f), primary = palette.selectedBg, textSize = 12f)
         }
     }
 }

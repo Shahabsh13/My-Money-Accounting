@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.transactions
 
+import com.maymoney.app.ui.motion.Motion
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -137,6 +138,8 @@ fun TransactionsScreen(
                 item(key = "header") { PageHeader(state.countText, state.filterCount > 0, filterPalette, filterActions.onOpen) }
                 item(key = "search") { SearchPanel(state, onFilter, onQuery, filterPalette, filterActions.onClear) }
                 items(count = rows.itemCount, key = rows.itemKey { it.key }) { index ->
+                  // نمونهٔ حرکت (بند ۴، مالک ۲۰۲۶-۱۲-۳۰): افزودن/حذف/جابه‌جایی ردیف با فنر به‌جای پرش.
+                  Box(Modifier.animateItem(fadeInSpec = Motion.soft(), placementSpec = Motion.soft(), fadeOutSpec = Motion.soft())) {
                     when (val row = rows[index]) {
                         is TransactionListRowUi.Day -> DayHeader(row)
                         is TransactionListRowUi.Item -> {
@@ -147,6 +150,7 @@ fun TransactionsScreen(
                         }
                         null -> Unit
                     }
+                  }
                 }
                 state.errorMessage?.let { message -> item(key = "error") { WebText(message, 11.25f, TransactionsColors.Expense) } }
             }

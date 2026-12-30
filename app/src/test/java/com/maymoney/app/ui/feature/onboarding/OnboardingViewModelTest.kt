@@ -95,6 +95,18 @@ class OnboardingViewModelTest {
         // باز شدن دوباره: هیچ.
         vm.launch()
         assertFalse(vm.state.value.visible)
+        // B183: تصمیم «هیچ» هم پردهٔ آغاز را آزاد می‌کند (خانه پس از پرده).
+        assertTrue(vm.state.value.startResolved)
+    }
+
+    /** B183 (N4): پیش از launch تصمیم شروع معلوم نیست (پردهٔ آغاز می‌ماند)؛ نصب تازه ⇒ تور با startResolved و visible در یک وضعیت. */
+    @Test
+    fun launchResolvesTheStartTogetherWithTheTour() {
+        val f = OnboardingTestStore()
+        assertFalse(f.vm.state.value.startResolved)
+        f.vm.launch()
+        assertTrue(f.vm.state.value.startResolved && f.vm.state.value.visible)
+        assertEquals(OnboardingStep.INTRO, f.vm.state.value.step)
     }
 
     @Test

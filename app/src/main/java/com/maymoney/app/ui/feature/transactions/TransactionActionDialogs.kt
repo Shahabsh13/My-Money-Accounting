@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.transactions
 
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -77,12 +79,27 @@ internal fun ActionOverlay(scrim: Color, onDismiss: () -> Unit, content: @Compos
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
     ) {
+        // نمونهٔ حرکت (بند ۲، مالک ۲۰۲۶-۱۲-۳۰): پرده نرم پدیدار می‌شود و پنجره با فنر از کمی پایین‌تر بالا می‌آید؛ در MotionSheetHost
+        // هنگام بسته شدن برعکس. لمس پرده مثل قبل فقط می‌بندد.
+        val closing = com.maymoney.app.ui.motion.LocalSheetClosing.current
+        val appear = remember { androidx.compose.animation.core.Animatable(0f) }
+        androidx.compose.runtime.LaunchedEffect(closing) { appear.animateTo(if (closing) 0f else 1f, com.maymoney.app.ui.motion.Motion.sheet()) }
         Box(
-            Modifier.fillMaxSize().background(scrim)
+            Modifier.fillMaxSize().drawBehind { drawRect(scrim, alpha = appear.value.coerceIn(0f, 1f)) }
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onDismiss)
                 .padding(15.dp),
             contentAlignment = Alignment.Center,
-        ) { content() }
+        ) {
+            Box(
+                Modifier.graphicsLayer {
+                    val shown = appear.value.coerceIn(0f, 1f)
+                    translationY = (1f - appear.value).coerceAtLeast(0f) * 56.dp.toPx()
+                    alpha = shown
+                    scaleX = 0.96f + 0.04f * shown
+                    scaleY = 0.96f + 0.04f * shown
+                },
+            ) { content() }
+        }
     }
 }
 
@@ -191,8 +208,14 @@ fun FormDeleteConfirmDialog(title: String, subtitle: String, palette: Transactio
                 11.25f, p.DialogText, p.DialogTextWeight, 15f,
             )
             Row(Modifier.padding(top = 3.75.dp), horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
-                ConfirmButton(p, "بله، حذف شود", p.Confirm, icon = true, modifier = Modifier.weight(1f), onClick = onConfirm)
-                SecondaryButton("بازگشت به فرم", p.CancelBg, p.CancelText, onDismiss)
+                // نمونهٔ دکمه‌ها (مالک ۲۰۲۶-۱۲-۳۰): فقط تأیید نهایی حذف قرمز پُر است؛ «بازگشت به فرم» تُنال.
+                com.maymoney.app.ui.components.AppButton(
+                    "بله، حذف شود", onConfirm, Modifier.weight(1f), kind = com.maymoney.app.ui.components.AppButtonKind.DestructiveConfirm, textSize = 12.5f,
+                    leading = { c -> LucideIcon(Lucide.Trash2, 16.dp, c) },
+                )
+                com.maymoney.app.ui.components.AppButton(
+                    "بازگشت به فرم", onDismiss, kind = com.maymoney.app.ui.components.AppButtonKind.Secondary, primary = p.CancelText, textSize = 12.5f,
+                )
             }
         }
     }

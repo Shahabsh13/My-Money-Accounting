@@ -47,6 +47,16 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
+import com.maymoney.app.ui.feature.splash.StartupSplash
+import com.maymoney.app.ui.motion.Motion
+import com.maymoney.app.ui.motion.rememberHaptics
 import com.maymoney.app.ui.feature.accounts.AccountActions
 import com.maymoney.app.ui.feature.accounts.AccountFormOverlay
 import com.maymoney.app.ui.feature.accounts.AccountsScreen
@@ -788,15 +798,34 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     screen = SCREEN_ADD
                 }
             }
-            Box(Modifier.fillMaxSize()) {
-            if (screen == SCREEN_ADD) {
+            // B182 (N3): ریشهٔ Activity (B160) insetهای نوارها را padding کرده است؛ Compose هم همان insetها را می‌دید و سربرگ‌ها
+            // (`statusBars`) و نوار پایین (`navigationBars`) نوار خالی دوم می‌گرفتند. این‌جا مصرف می‌شوند تا درون صفحه‌ها صفر باشند.
+            Box(Modifier.fillMaxSize().consumeWindowInsets(WindowInsets.systemBars.union(WindowInsets.displayCutout).union(WindowInsets.ime))) {
+            // نمونهٔ حرکت (مالک ۲۰۲۶-۱۲-۳۰، بند ۱ و ۷): صفحهٔ تازه با فنر از جلو (در RTL از چپ) می‌آید و قبلی کمی عقب می‌رود و کم‌رنگ
+            // می‌شود؛ میان چهار زبانهٔ پایین فقط محوشدن متقاطع. گزارش پیشرفتهٔ باز هم یک صفحه است (ScreenKey).
+            val navKey = ScreenKey(screen, if (screen == SCREEN_REPORTS) openAdvanced.advancedReport else null)
+            AnimatedContent(
+                targetState = navKey,
+                modifier = Modifier.fillMaxSize(),
+                transitionSpec = { Motion.screenTransform(screenDepth(initialState), screenDepth(targetState)) },
+                label = "screens",
+            ) { shownKey ->
+            val shown = shownKey.screen
+            if (shown == SCREEN_ADD) {
                 val addState by addViewModel.state.collectAsState()
                 BackHandler { closeAdd() }
                 // ۵ه-۱: Back اول انتخابگر حساب را می‌بندد (مثل اولویت Back در WebView).
                 BackHandler(enabled = addState.picker != 0) { addViewModel.openPicker(0) }
                 // ۵ه-۳: Back اگر صفحه‌کلید مبلغ باز است فقط آن را می‌بندد (`__hesabnoCloseAmountKeyboard`).
                 BackHandler(enabled = addState.keypad != null) { addViewModel.keypadClose() }
-                LaunchedEffect(addState.saved, addState.deleted) { if (addState.saved || addState.deleted) closeAdd() }
+                // نمونهٔ حرکت (بند ۵): لرزش سبک ذخیره/حذف موفق، سپس بستن فرم مثل قبل.
+                val haptics = rememberHaptics()
+                LaunchedEffect(addState.saved, addState.deleted) {
+                    if (addState.saved || addState.deleted) {
+                        if (addState.deleted) haptics.delete() else haptics.confirm()
+                        closeAdd()
+                    }
+                }
                 // C-1: Back اول پنجرهٔ قفل یا تأیید حذف را می‌بندد.
                 BackHandler(enabled = addState.deleteConfirm != null) { addViewModel.closeDeleteConfirm() }
                 BackHandler(enabled = addState.notice != null) { addViewModel.closeNotice() }
@@ -859,10 +888,10 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onPickerAdd = { key -> addViewModel.pickerAdd(key) { group, parent -> accountsViewModel.openPickerForm(group, parent, addViewModel::pickerAccountSaved) } },
                 )
                 PickerAccountFormHost(accountsViewModel)
-            } else if (screen == SCREEN_ACCOUNTS) {
+            } else if (shown == SCREEN_ACCOUNTS) {
                 // C-3: میزبان صفحه در تابع جدا (بدنهٔ لامبدای setContent از سقف ۶۴KB متد JVM نگذرد — «Method too large»).
                 AccountsHost(accountsViewModel) { if (accountsReturn == SCREEN_MORE) openMore() else openHome() }
-            } else if (screen == SCREEN_CHEQUES) {
+            } else if (shown == SCREEN_CHEQUES) {
                 val chequesState by chequesViewModel.state.collectAsState()
                 // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-4): دکمه‌های کارت به
                 // ChequesViewModel.onCardAction و پنجره‌ها با ChequeOverlays (Back هر پنجره را پیش از صفحه می‌بندد).
@@ -876,7 +905,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onUnwired = chequesViewModel::onCardAction,
                     dialogs = ChequeDialogActions.of(chequesViewModel),
                 )
-            } else if (screen == SCREEN_LOANS) {
+            } else if (shown == SCREEN_LOANS) {
                 val loansState by loansViewModel.state.collectAsState()
                 // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-5): «پرداخت»، لغو پرداخت، «ثبت
                 // دریافت وجه قرعه»، حذف و قفل 194 ویرایش وصل‌اند (پنجره‌ها در LoanOverlays؛ Back هر لایه را پیش از صفحه می‌بندد)؛
@@ -894,7 +923,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onAction = loanActionOf(loansViewModel),
                     dialogs = LoanDialogActions.of(loansViewModel),
                 )
-            } else if (screen == SCREEN_BUDGETS) {
+            } else if (shown == SCREEN_BUDGETS) {
                 val budgetsState by budgetsViewModel.state.collectAsState()
                 // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-6): دکمه‌های نوشتن وصل‌اند؛ Back
                 // اول صفحه‌کلید مبلغ، بعد انتخابگر سرفصل، پنجرهٔ مدل و فرم را می‌بندد.
@@ -944,7 +973,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                         onKeypadClose = budgetsViewModel::keypadClose,
                     ),
                 )
-            } else if (screen == SCREEN_PAYAMBANK) {
+            } else if (shown == SCREEN_PAYAMBANK) {
                 val payambankState by payambankViewModel.state.collectAsState()
                 // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-4b): نوشتن‌ها وصل‌اند و گام ۷
                 // «دریافت از گوشی»؛ Back اول پنجرهٔ تأیید، برگهٔ بانک و فرم الگو را می‌بندد.
@@ -954,33 +983,33 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     addReturn = SCREEN_PAYAMBANK
                     screen = SCREEN_ADD
                 }
-            } else if (screen == SCREEN_RECURRING) {
+            } else if (shown == SCREEN_RECURRING) {
                 val recurringState by recurringViewModel.state.collectAsState()
                 // مثل WebView نوار پایین ندارد؛ دکمهٔ برگشت مثل `onBack: () => s("more")` به «بیشتر» می‌رود و Back سیستم به صفحهٔ
                 // مبدأ («بیشتر» یا خانه). فاز C (C-7): همهٔ دکمه‌های نوشتن وصل‌اند (لایه‌ها در RecurringOverlays؛ Back هر لایه را
                 // پیش از صفحه می‌بندد). میزبان در تابع جدا (سقف ۶۴KB متد setContent).
                 BackHandler { if (recurringReturn == SCREEN_HOME) openHome() else openMore() }
                 RecurringHost(recurringViewModel, recurringState, openMore)
-            } else if (screen == SCREEN_PROJECT_FAMILY) {
+            } else if (shown == SCREEN_PROJECT_FAMILY) {
                 val projectFamilyState by projectFamilyViewModel.state.collectAsState()
                 // بند ۴: مثل WebView (صفحهٔ تمام‌صفحهٔ 077 روی «بیشتر») نوار پایین ندارد؛ «‹» و Back سیستم (073) به «بیشتر»
                 // برمی‌گردند. C-7b: «افزودن …»، «ویرایش» و «حذف» وصل‌اند؛ Back با پنجرهٔ باز فقط پنجره را می‌بندد. میزبان در تابع جدا (سقف ۶۴KB متد setContent).
                 BackHandler { if (projectFamilyState.form != null) projectFamilyViewModel.closeForm() else openMore() }
                 ProjectFamilyHost(projectFamilyViewModel, projectFamilyState, openMore)
-            } else if (screen == SCREEN_SETTINGS) {
+            } else if (shown == SCREEN_SETTINGS) {
                 val settingsState by settingsViewModel.state.collectAsState()
                 // بند ۵: مثل WebView (`base-settings` در فهرست صفحه‌های بی‌نوار) نوار پایین ندارد؛ دکمهٔ برگشت (`onBack: () =>
                 // s("more")`) و Back سیستم به «بیشتر». C-8: «قفل امنیتی»، «اعلان‌ها» و «جداسازی ارقام» وصل‌اند؛ Back با پنجرهٔ
                 // باز فقط پنجره را می‌بندد (بی ذخیره). میزبان در تابع جدا (سقف ۶۴KB متد setContent).
                 BackHandler { if (settingsViewModel.dialogOpen) settingsViewModel.closeDialog() else openMore() }
                 SettingsHost(settingsViewModel, settingsState, openMore, homeWidgetsViewModel)
-            } else if (screen == SCREEN_PERMISSIONS) {
+            } else if (shown == SCREEN_PERMISSIONS) {
                 // بند ۵: پنجرهٔ تمام‌صفحهٔ `oq` روی «بیشتر»؛ فاز C (C-8c): کنش‌های نوشتنی (میزبان بیرون از setContent، سقف اندازهٔ متد).
                 PermissionsHost(permissionsViewModel, openMore, smsSampleViewModel)
-            } else if (screen == SCREEN_FISCAL_YEARS) {
+            } else if (shown == SCREEN_FISCAL_YEARS) {
                 // بند ۶-۲: مثل WebView نوار پایین ندارد؛ فاز C (C-9 بخش ۱): پنجره‌های نوشتنی (میزبان بیرون از setContent، سقف اندازهٔ متد).
                 FiscalYearsHost(fiscalYearsViewModel, openMore)
-            } else if (screen == SCREEN_BACKUP) {
+            } else if (shown == SCREEN_BACKUP) {
                 // بند ۷-۲ + برش پشتیبان‌گیری: پنجرهٔ تمام‌صفحهٔ `vq` با همهٔ دکمه‌ها وصل (میزبان در BackupEffects.kt، سقف اندازهٔ متد)؛
                 // Back اول پنجرهٔ PIN، سپس لایهٔ ریست را می‌بندد.
                 BackupHost(
@@ -990,7 +1019,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onOpenExported = { openExported(SCREEN_BACKUP) },
                     onToast = { toast = it },
                 )
-            } else if (screen == SCREEN_EXPORTED) {
+            } else if (shown == SCREEN_EXPORTED) {
                 val exportedState by exportedFilesViewModel.state.collectAsState()
                 // بند ۷-۲: `yq`؛ Back اول لایهٔ پاک‌سازی و نمایشگر را می‌بندد. «ذخیره»، حذف و «حذف همه» وصل نیستند (ممیزی بند ۷).
                 val closeExported = {
@@ -1017,10 +1046,10 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onDelete = exportedFilesViewModel::delete,
                     onClearAll = exportedFilesViewModel::clearAll,
                 )
-            } else if (screen == SCREEN_PROFILE) {
+            } else if (shown == SCREEN_PROFILE) {
                 // بند ۸-۲: بی نوار پایین؛ «‹» و Back به صفحهٔ مبدأ. فاز C (C-8c): «ذخیره و تأیید» (میزبان بیرون از setContent).
                 ProfileHost(profileViewModel) { if (profileReturn == SCREEN_HOME) openHome() else openMore() }
-            } else if (screen == SCREEN_REPORTS && openAdvanced.advancedReport == "pnl") {
+            } else if (shown == SCREEN_REPORTS && shownKey.advanced == "pnl") {
                 // بند ۹-۴: «گزارش هزینه و درآمد» از منوی پیشرفته؛ «‹» و Back به منو، Back اول برگهٔ ماه یا حباب ستون را می‌بندد.
                 val pnlState by expenseIncomeViewModel.state.collectAsState()
                 BackHandler { reportsViewModel.closeAdvancedReport() }
@@ -1054,7 +1083,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     },
                     onHome = openHome,
                 )
-            } else if (screen == SCREEN_REPORTS && openAdvanced.advancedReport == "balances") {
+            } else if (shown == SCREEN_REPORTS && shownKey.advanced == "balances") {
                 // بند ۹-۵: «گزارش مانده ها»؛ Back اول ریز اسناد، برگهٔ بازه یا صفحهٔ سرفصل را می‌بندد، بعد به منو.
                 val balState by balancesViewModel.state.collectAsState()
                 BackHandler { reportsViewModel.closeAdvancedReport() }
@@ -1078,7 +1107,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onCloseOverlay = balancesViewModel::closeOverlay,
                     onDocument = { openEdit(it, SCREEN_REPORTS) },
                 )
-            } else if (screen == SCREEN_REPORTS && openAdvanced.advancedReport == "statement") {
+            } else if (shown == SCREEN_REPORTS && shownKey.advanced == "statement") {
                 // بند ۹-۵: «گزارش صورتحساب»؛ Back اول برگهٔ انتخاب یا تنظیمات را می‌بندد، بعد به منو.
                 val stState by statementViewModel.state.collectAsState()
                 BackHandler { reportsViewModel.closeAdvancedReport() }
@@ -1117,7 +1146,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     },
                     onHome = openHome,
                 )
-            } else if (screen == SCREEN_REPORTS && openAdvanced.advancedReport == "family") {
+            } else if (shown == SCREEN_REPORTS && shownKey.advanced == "family") {
                 // بند ۹-۶: پنجرهٔ تمام‌صفحهٔ 109 (بی نوار پایین)؛ Back یا «×» به منو.
                 val famState by familyProjectViewModel.state.collectAsState()
                 BackHandler { reportsViewModel.closeAdvancedReport() }
@@ -1127,7 +1156,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onTab = familyProjectViewModel::selectTab,
                     onSelect = familyProjectViewModel::select,
                 )
-            } else if (screen == SCREEN_REPORTS && openAdvanced.advancedReport == "trialBalance") {
+            } else if (shown == SCREEN_REPORTS && shownKey.advanced == "trialBalance") {
                 // بند ۹-۶: «ترازنامه آزمایشی»؛ Back اول ریز صورتحساب، پنجرهٔ سرفصل یا برگهٔ بازه را می‌بندد، بعد به منو.
                 val trialState by trialBalanceViewModel.state.collectAsState()
                 BackHandler { reportsViewModel.closeAdvancedReport() }
@@ -1164,7 +1193,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                         onHome = openHome,
                     ),
                 )
-            } else if (screen == SCREEN_REPORTS && openAdvanced.advancedReport == "summary") {
+            } else if (shown == SCREEN_REPORTS && shownKey.advanced == "summary") {
                 // بند ۹-۳: «خلاصه گزارش مالی» از منوی پیشرفته؛ «‹» و Back به منو، Back اول برگه/انتخابگر باز را می‌بندد.
                 val summaryState by financialSummaryViewModel.state.collectAsState()
                 BackHandler { reportsViewModel.closeAdvancedReport() }
@@ -1210,7 +1239,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     },
                     onHome = openHome,
                 )
-            } else if (screen == SCREEN_REPORTS) {
+            } else if (shown == SCREEN_REPORTS) {
                 val reportsState by reportsViewModel.state.collectAsState()
                 BackHandler { openHome() }
                 BackHandler(enabled = reportsState.sheetOpen) { reportsViewModel.closeSheet() }
@@ -1269,7 +1298,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     },
                     onHome = openHome,
                 )
-            } else if (screen == SCREEN_MORE) {
+            } else if (shown == SCREEN_MORE) {
                 val moreState by moreViewModel.state.collectAsState()
                 BackHandler { openHome() }
                 MoreScreen(
@@ -1313,7 +1342,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     },
                     onHome = openHome,
                 )
-            } else if (screen == SCREEN_TRANSACTIONS) {
+            } else if (shown == SCREEN_TRANSACTIONS) {
                 val transactionsState by transactionsViewModel.state.collectAsState()
                 val rows = transactionsViewModel.rows.collectAsLazyPagingItems()
                 BackHandler { openHome() }
@@ -1387,7 +1416,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     },
                 )
                 ChequeTransactionOverlayHost(chequesViewModel, transactionsViewModel::refresh)
-            } else if (screen == SCREEN_HOME) {
+            } else if (shown == SCREEN_HOME) {
                 val homeState by homeViewModel.state.collectAsState()
                 // نسخهٔ نصبی: Back از خانه برنامه را می‌بندد (مثل خروج از صفحهٔ اصلی)؛ پیش‌نمایش: برگشت به منوی آزمایشی.
                 BackHandler { if (installedAppEntry) finish() else { screen = SCREEN_MENU } }
@@ -1457,6 +1486,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onClose = ::finish,
                 )
             }
+            }
             // فاز C (C-8b): پنجرهٔ «تنظیمات صفحه اول» و پیام کوتاه محلی خانه روی هر صفحه (میزبان در تابع جدا، سقف ۶۴KB متد).
             HomeWidgetsHost(homeWidgetsViewModel, homeViewModel, showHomeToast = screen == SCREEN_HOME) { toast = it }
             // فاز C (C-8c): پیام‌ها و پنجرهٔ مجوز «مدیریت دسترسی‌ها»/«ذخیره اعلان‌ها» و بستن پروفایل پس از ذخیره.
@@ -1491,6 +1521,12 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             }
             // قفل شروع بالای همه‌چیز (حتی اجرای اول)؛ Back با قفل باز برنامه را می‌بندد.
             LaunchLockHost(launchLockViewModel, onExit = ::finish)
+            // B183/B184 (N4/N5): نسخهٔ نصبی با پردهٔ آغاز متحرک WebView باز می‌شود که تا معلوم شدن تصمیم اجرای اول (تور یا خانه) کنار
+            // نمی‌رود؛ پس خانه پیش از تور معرفی دیده نمی‌شود. پیش‌نمایش debug پرده ندارد.
+            if (installedAppEntry) {
+                val onboardingStart by onboardingViewModel.state.collectAsState()
+                StartupSplash(ready = onboardingStart.startResolved)
+            }
             notice?.let { LinkedDocumentNoticeDialog(it, noticeTheme) { notice = null } }
             toast?.let { t ->
                 TransactionToast(t, onUndo = undoDelete, onDone = { if (toast?.id == t.id) toast = null }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp))
@@ -1498,6 +1534,15 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             }
             BackHandler(enabled = notice != null) { notice = null }
         }
+    }
+
+    /** نمونهٔ حرکت: عمق صفحه برای جهت جابه‌جایی (۰ زبانه‌های پایین، ۱ صفحه‌های تمام‌صفحه و گزارش پیشرفته، ۲ فرم ثبت). */
+    private fun screenDepth(key: ScreenKey): Int = when {
+        key.screen == SCREEN_ADD -> 2
+        key.screen == SCREEN_REPORTS && key.advanced != null -> 1
+        key.screen == SCREEN_MENU || key.screen == SCREEN_HOME || key.screen == SCREEN_TRANSACTIONS ||
+            key.screen == SCREEN_REPORTS || key.screen == SCREEN_MORE -> 0
+        else -> 1
     }
 
     private companion object {
@@ -2054,3 +2099,6 @@ private fun FiscalYearsHost(vm: FiscalYearsViewModel, onBack: () -> Unit) {
         state.toast?.let { TransactionToast(it, onUndo = {}, onDone = vm::consumeToast, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp)) }
     }
 }
+
+/** نمونهٔ حرکت: کلید صفحهٔ فعال برای AnimatedContent (گزارش پیشرفتهٔ باز درون «گزارش‌ها» صفحهٔ جداست). */
+private data class ScreenKey(val screen: Int, val advanced: String?)

@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.home
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -59,7 +60,8 @@ internal fun TodayTransactionsWidget(today: HomeTodayUi, onOpenTransaction: (Int
 private fun TodaySection(menuKey: String, title: String, emptyText: String, section: TodaySectionUi, expense: Boolean, onOpen: (Int) -> Unit) {
     val tone = if (expense) HomeColors.Rose else HomeColors.Emerald
     val icon = if (expense) Lucide.ArrowUpLeft else Lucide.ArrowDownRight
-    val shape = RoundedCornerShape(22.5.dp)
+    // نمونهٔ طراحی (مالک ۲۰۲۶-۱۲-۳۰): گوشهٔ کارت ۱۶dp (پیش‌تر ۲۲٫۵).
+    val shape = com.maymoney.app.ui.components.AppButtonDefaults.CardShape
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -132,9 +134,14 @@ private fun RowsList(rows: List<TodayRowUi>, expense: Boolean, tone: HomeTone, o
             .clip(shape)
             .background(HomeColors.WidgetSurface)
             .border(1.dp, HomeColors.Border, shape)
-            .padding(1.dp),
+            .padding(1.dp)
+            // نمونهٔ حرکت (بند ۴): افزودن/حذف ردیف نرم باز و جمع می‌شود به‌جای پرش.
+            .animateContentSize(com.maymoney.app.ui.motion.Motion.listSize()),
     ) {
-        rows.forEach { row -> TodayRow(row, expense, tone, onOpen) }
+        val settled = com.maymoney.app.ui.motion.rememberListSettled()
+        rows.forEach { row ->
+            androidx.compose.runtime.key(row.position) { com.maymoney.app.ui.motion.MotionListRow(animateIn = settled) { TodayRow(row, expense, tone, onOpen) } }
+        }
     }
 }
 

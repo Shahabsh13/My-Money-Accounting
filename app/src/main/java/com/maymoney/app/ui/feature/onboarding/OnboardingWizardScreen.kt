@@ -1,5 +1,8 @@
 package com.maymoney.app.ui.feature.onboarding
 
+import androidx.compose.runtime.getValue
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -102,11 +105,24 @@ internal fun OnboardingWizardScreen(state: OnboardingUiState, actions: Onboardin
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)) {
                 Box(Modifier.fillMaxWidth().heightIn(min = minHeight), contentAlignment = Alignment.Center) {
                     WizardCard(p) {
-                        when (state.step) {
-                            OnboardingStep.RESTORE, OnboardingStep.INTRO -> RestoreStep(state, t, p, actions)
-                            OnboardingStep.PROFILE -> ProfileStep(state, t, p, actions)
-                            OnboardingStep.PERMISSIONS -> PermissionsStep(state, t, p, actions)
-                            OnboardingStep.PREFERENCES -> PreferencesStep(state, t, p, actions)
+                        // نمونهٔ حرکت (مالک ۲۰۲۶-۱۲-۳۰): گام بعد با فنر از جلو (در RTL از چپ) می‌آید و گام قبل کمی عقب می‌رود؛ «قبلی» برعکس.
+                        // ارتفاع کارت هم با فنر به گام تازه می‌رسد.
+                        androidx.compose.animation.AnimatedContent(
+                            targetState = state.step,
+                            transitionSpec = {
+                                com.maymoney.app.ui.motion.Motion.screenTransform(initialState.ordinal, targetState.ordinal)
+                                    .using(androidx.compose.animation.SizeTransform(clip = true) { _, _ -> com.maymoney.app.ui.motion.Motion.listSize() })
+                            },
+                            label = "onboarding-step",
+                        ) { step ->
+                            Column {
+                                when (step) {
+                                    OnboardingStep.RESTORE, OnboardingStep.INTRO -> RestoreStep(state, t, p, actions)
+                                    OnboardingStep.PROFILE -> ProfileStep(state, t, p, actions)
+                                    OnboardingStep.PERMISSIONS -> PermissionsStep(state, t, p, actions)
+                                    OnboardingStep.PREFERENCES -> PreferencesStep(state, t, p, actions)
+                                }
+                            }
                         }
                     }
                 }
@@ -145,9 +161,11 @@ private fun Title(text: String, p: OnboardingPalette) {
 /** دکمهٔ تمام‌عرض «بعدی ←» / «ورود به برنامه ←» (`.hesabno-fr-submit`، ۴۴ بلند، گرادیان ۱۰۰deg سه‌رنگ، سایهٔ ۰/۱۰/۲۵). */
 @Composable
 private fun SubmitButton(label: String, p: OnboardingPalette, arrow: Boolean, textColor: Color, fontSize: Float, modifier: Modifier, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(12.dp)
+    // نمونهٔ دکمه‌ها (مالک ۲۰۲۶-۱۲-۳۰): ۵۲dp، گوشهٔ ۱۴ و فشردن ۰٫۹۷ با فنر؛ گرادیان و سایهٔ همان پالت اجرای اول می‌ماند.
+    val shape = RoundedCornerShape(com.maymoney.app.ui.components.AppButtonDefaults.Radius)
+    val source = com.maymoney.app.ui.motion.rememberPressSource()
     Row(
-        modifier.height(44.dp)
+        modifier.then(com.maymoney.app.ui.motion.pressScaleOf(source)).height(com.maymoney.app.ui.components.AppButtonDefaults.Height)
             .cssShadow(p.SubmitShadow, 10.dp, 25.dp, 12.dp)
             .clip(shape)
             .drawWithCache {
@@ -156,7 +174,7 @@ private fun SubmitButton(label: String, p: OnboardingPalette, arrow: Boolean, te
             }
             .border(1.dp, p.SubmitBorder, shape)
             .semantics(mergeDescendants = true) { role = Role.Button }
-            .fiscalTap(onClick),
+            .clickable(interactionSource = source, indication = null, onClick = onClick),
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -168,11 +186,14 @@ private fun SubmitButton(label: String, p: OnboardingPalette, arrow: Boolean, te
 /** دکمهٔ آبی `.hesabno-fr-back-restore` («قبلی»، «→ بازگشت به مرحله دسترسی‌ها»). */
 @Composable
 private fun BackButton(label: String, p: OnboardingPalette, modifier: Modifier, radius: Dp, size: Float, arrow: Boolean, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(radius)
+    // نمونهٔ دکمه‌ها: دکمهٔ دوم «تُنال» (ته‌رنگ رنگ متن آبی، بی حاشیه)، ۵۲dp، گوشهٔ ۱۴، فشردن ۰٫۹۷. [radius] پیشین دیگر به کار نمی‌رود.
+    val shape = RoundedCornerShape(com.maymoney.app.ui.components.AppButtonDefaults.Radius)
+    val source = com.maymoney.app.ui.motion.rememberPressSource()
     Row(
-        modifier.height(44.dp).clip(shape).background(p.BackBg).border(1.dp, p.BackBorder, shape)
+        modifier.then(com.maymoney.app.ui.motion.pressScaleOf(source)).height(com.maymoney.app.ui.components.AppButtonDefaults.Height).clip(shape)
+            .background(p.BackText.copy(alpha = 0.14f))
             .semantics(mergeDescendants = true) { role = Role.Button }
-            .fiscalTap(onClick),
+            .clickable(interactionSource = source, indication = null, onClick = onClick),
         horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -351,15 +372,20 @@ private fun PermissionsStep(state: OnboardingUiState, t: OnboardingTexts, p: Onb
 @Composable
 private fun Switch(on: Boolean, p: OnboardingPalette, description: String, onClick: () -> Unit) {
     val shape = RoundedCornerShape(999.dp)
+    val haptics = com.maymoney.app.ui.motion.rememberHaptics()
+    // B181 (N1): `offset` در RTL آینه می‌شود؛ دایره با CenterLeft + offset(5/23) به -5/-23 می‌رفت (روشن نیمه‌بیرون، خاموش کاملاً
+    // بیرون و نامرئی). absoluteOffset مثل `translate` CSS همیشه از چپ است: روشن ۵dp از چپ، خاموش ۲۳dp از چپ (۵dp از راست)،
+    // هر دو کاملاً درون قاب ۴۴×۲۴. نمونهٔ حرکت: دایره با فنر جابه‌جا می‌شود و لمس لرزش سبک دارد.
+    val knobX by androidx.compose.animation.core.animateDpAsState(if (on) 5.dp else 23.dp, com.maymoney.app.ui.motion.Motion.press(), label = "switch-knob")
     Box(
         Modifier.size(44.dp, 24.dp).clip(shape)
             .background(if (on) p.SwitchOn else p.SwitchOff)
             .border(1.dp, if (on) p.SwitchOnBorder else p.SwitchOffBorder, shape)
             .semantics { role = Role.Switch; contentDescription = description }
-            .fiscalTap(onClick),
+            .fiscalTap { haptics.tick(); onClick() },
     ) {
         Box(
-            Modifier.align(AbsoluteAlignment.CenterLeft).offset(x = if (on) 5.dp else 23.dp)
+            Modifier.align(AbsoluteAlignment.CenterLeft).absoluteOffset(x = knobX)
                 .size(16.dp).clip(shape).background(p.Knob),
         )
     }

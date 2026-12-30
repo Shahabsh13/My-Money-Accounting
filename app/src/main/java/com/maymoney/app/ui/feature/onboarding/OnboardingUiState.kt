@@ -33,6 +33,8 @@ data class OnboardingUiState(
     val checkAlertDays: String = "3",
     val deviceRequest: DeviceRequestUi? = null,
     val finishedSeq: Long = 0,
+    /** B183: تصمیم شروع ([OnboardingViewModel.launch]: تور/فرم شروع یا هیچ) گرفته شد؛ پردهٔ آغاز تا آن وقت می‌ماند. */
+    val startResolved: Boolean = false,
     val texts: OnboardingTexts = OnboardingViewModel.TEXTS,
 )
 

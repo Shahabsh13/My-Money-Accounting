@@ -65,6 +65,10 @@ import com.maymoney.app.ui.components.WebText as WebMetrics
 import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
 import androidx.compose.material3.Text
+import com.maymoney.app.ui.motion.pressScale
+import com.maymoney.app.ui.motion.rememberPressSource
+import com.maymoney.app.ui.motion.rememberCountUpText
+import com.maymoney.app.ui.components.AppButtonDefaults
 
 /**
  * صفحهٔ خانه (مرحلهٔ ۵ب): سربرگ، خوشامد و تاریخ، کارت hero، سه دکمهٔ ثبت، کارت‌های ثابت چک/پیامبانک
@@ -238,12 +242,14 @@ private fun HomeHeader(state: HomeUiState, onToggleHidden: () -> Unit, onAction:
 
 @Composable
 private fun HeaderButton(icon: Lucide, tint: Color, unreadDot: Boolean = false, description: String? = null, onClick: () -> Unit) {
+    val source = rememberPressSource()
     Box(
         modifier = Modifier
+            .pressScale(source, 0.92f)
             .size(33.75.dp)
             .clip(RoundedCornerShape(11.25.dp))
             .background(HomeColors.HeaderButtonBg)
-            .clickable(onClick = onClick)
+            .clickable(interactionSource = source, indication = null, onClick = onClick)
             .then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier),
         contentAlignment = Alignment.Center,
     ) {
@@ -324,7 +330,8 @@ private fun GreetingRow(name: String, dateLabel: String, onAction: (HomeAction) 
 
 @Composable
 private fun HeroCard(hero: HomeHeroUi, onAction: (HomeAction) -> Unit) {
-    val shape = RoundedCornerShape(22.5.dp)
+    // نمونهٔ طراحی (مالک ۲۰۲۶-۱۲-۳۰): گوشهٔ کارت‌ها ۱۶dp هم‌خوان با دکمه‌ها (پیش‌تر ۲۲٫۵).
+    val shape = AppButtonDefaults.CardShape
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -382,7 +389,8 @@ private fun HeroFlowRow(
             WebText(label, 11f, HomeColors.HeroLabel, FontWeight.Medium, lineHeight = 13.75f)
             Spacer(Modifier.height(1.875.dp))
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
-                WebText(value, 11.25f, valueColor, FontWeight.Bold, lineHeight = 15f, ltr = true)
+                // نمونهٔ حرکت (بند ۷): مبلغ با تغییر کوتاه می‌شمارد (فقط نمایش؛ متن مقصد همان متن ViewModel).
+                WebText(rememberCountUpText(value), 11.25f, valueColor, FontWeight.Bold, lineHeight = 15f, ltr = true)
                 WebText(currency, 10f, currencyColor, FontWeight.Medium, lineHeight = 15f)
             }
         }
@@ -428,7 +436,7 @@ private fun HeroBalance(hero: HomeHeroUi, modifier: Modifier, onClick: () -> Uni
                     ) {
                         // `items-baseline` مثل WebView (مرجع موبایل): «ریال» روی خط پایهٔ عدد، نه پایین جعبهٔ آن (۵dp پایین‌تر بود).
                         WebText(hero.currencyLabel, 10f, HomeColors.HeroBalanceCurrency, FontWeight.Medium, lineHeight = 15f, modifier = Modifier.alignByBaseline())
-                        WebText(hero.balanceText, valueSize, HomeColors.HeroBalanceValue, FontWeight.Bold, lineHeight = valueSize * 1.4f, ltr = true, modifier = Modifier.alignByBaseline())
+                        WebText(rememberCountUpText(hero.balanceText), valueSize, HomeColors.HeroBalanceValue, FontWeight.Bold, lineHeight = valueSize * 1.4f, ltr = true, modifier = Modifier.alignByBaseline())
                     }
                 }
                 WebText(hero.balanceKind, 10.2f, HomeColors.HeroBalanceKind, FontWeight.Bold, lineHeight = 14.28f)
@@ -448,13 +456,16 @@ private fun ActionButtons(onAction: (HomeAction) -> Unit) {
 
 @Composable
 private fun ActionButton(label: String, icon: Lucide, iconSize: Dp, style: HomeActionStyle, modifier: Modifier, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(15.dp)
+    // نمونهٔ طراحی: گوشهٔ ۱۶ و بازخورد فشردن ۰٫۹۷ با فنر (بی موج لمسی).
+    val shape = AppButtonDefaults.CardShape
+    val source = rememberPressSource()
     Column(
         modifier = modifier
+            .pressScale(source)
             .clip(shape)
             .background(style.background)
             .border(1.dp, style.border, shape)
-            .clickable(onClick = onClick)
+            .clickable(interactionSource = source, indication = null, onClick = onClick)
             // p-3 داخل border یک‌پیکسلی (۱۱٫۲۵ + ۱) تا ارتفاع ۸۶ مثل WebView شود.
             .padding(12.25.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -472,27 +483,24 @@ private fun ActionButton(label: String, icon: Lucide, iconSize: Dp, style: HomeA
     }
 }
 
-/** نوار پایین مشترک؛ [activeIndex] زبانهٔ فعال (۰ خانه، ۱ تراکنش‌ها، ۲ گزارش‌ها، ۳ بیشتر). */
+/**
+ * نوار پایین مشترک؛ [activeIndex] زبانهٔ فعال (۰ خانه، ۱ تراکنش‌ها، ۲ گزارش‌ها، ۳ بیشتر). نمونهٔ طراحی مالک (۲۰۲۶-۱۲-۳۰): بلندی ۷۲dp،
+ * آیکون ۲۶dp، برچسب ۱۲sp؛ زبانهٔ فعال: آیکون پررنگ‌تر به رنگ اصلی روی قرص ته‌رنگ، با فنر کوچک مقیاس هنگام انتخاب و لرزش سبک؛ به‌جای
+ * قاب/سایهٔ سنگین فقط خط بسیار کم‌رنگ بالا. B182: جای نوار ناوبری را ریشهٔ Activity نگه می‌دارد (این‌جا inset دوباره گرفته نمی‌شود).
+ */
 @Composable
 internal fun HomeBottomNav(modifier: Modifier, onAction: (HomeAction) -> Unit, activeIndex: Int = 0, onHome: () -> Unit = {}) {
-    val framed = HomeColors.NavFramed
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(HomeColors.NavBackground)
-            // تم روشن: حاشیهٔ یک‌پیکسلی دورتادور نوار (در تیره فقط خط بالا).
-            .then(if (framed) Modifier.border(1.dp, HomeColors.NavBorder) else Modifier)
-            .windowInsetsPadding(WindowInsets.navigationBars),
-    ) {
-        Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.NavBorder))
+    val haptics = com.maymoney.app.ui.motion.rememberHaptics()
+    Column(modifier = modifier.fillMaxWidth().background(HomeColors.NavBackground)) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.NavBorder.copy(alpha = 0.35f)))
         Row(
-            modifier = Modifier.fillMaxWidth().padding(start = if (framed) 8.5.dp else 7.5.dp, end = if (framed) 8.5.dp else 7.5.dp, top = 7.5.dp, bottom = if (framed) 8.5.dp else 7.5.dp),
-            horizontalArrangement = Arrangement.spacedBy(3.75.dp),
+            modifier = Modifier.fillMaxWidth().height(72.dp).padding(horizontal = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            NavItem("خانه", Lucide.House, active = activeIndex == 0, Modifier.weight(1f), onHome)
-            NavItem("تراکنش‌ها", Lucide.ReceiptText, active = activeIndex == 1, Modifier.weight(1f)) { onAction(HomeAction.TabTransactions) }
-            NavItem("گزارش‌ها", Lucide.ChartPie, active = activeIndex == 2, Modifier.weight(1f)) { onAction(HomeAction.TabReports) }
-            NavItem("بیشتر", Lucide.LayoutGrid, active = activeIndex == 3, Modifier.weight(1f)) { onAction(HomeAction.TabMore) }
+            NavItem("خانه", Lucide.House, active = activeIndex == 0, Modifier.weight(1f)) { haptics.tick(); onHome() }
+            NavItem("تراکنش‌ها", Lucide.ReceiptText, active = activeIndex == 1, Modifier.weight(1f)) { haptics.tick(); onAction(HomeAction.TabTransactions) }
+            NavItem("گزارش‌ها", Lucide.ChartPie, active = activeIndex == 2, Modifier.weight(1f)) { haptics.tick(); onAction(HomeAction.TabReports) }
+            NavItem("بیشتر", Lucide.LayoutGrid, active = activeIndex == 3, Modifier.weight(1f)) { haptics.tick(); onAction(HomeAction.TabMore) }
         }
     }
 }
@@ -501,20 +509,32 @@ internal fun HomeBottomNav(modifier: Modifier, onAction: (HomeAction) -> Unit, a
 private fun NavItem(label: String, icon: Lucide, active: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val tint = if (active) HomeColors.NavActiveIcon else HomeColors.NavItemIcon
     val labelColor = if (active) HomeColors.NavActiveLabel else HomeColors.NavItemLabel
-    val itemBorder = if (active) HomeColors.NavActiveBorder else HomeColors.NavItemBorder
-    val shape = RoundedCornerShape(11.25.dp)
+    val source = com.maymoney.app.ui.motion.rememberPressSource()
+    // فنر کوچک هنگام انتخاب: آیکون فعال از ۰٫۸۶ با فنر نرم به ۱ می‌رسد.
+    val pop = remember { androidx.compose.animation.core.Animatable(1f) }
+    androidx.compose.runtime.LaunchedEffect(active) {
+        if (active) {
+            pop.snapTo(0.86f)
+            pop.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.72f, stiffness = com.maymoney.app.ui.motion.Motion.STIFFNESS_PRESS))
+        }
+    }
     Column(
         modifier = modifier
-            .clip(shape)
-            .background(if (active) HomeColors.NavActiveBg else HomeColors.NavItemBg)
-            .then(if (itemBorder != null) Modifier.border(1.dp, itemBorder, shape) else Modifier)
-            .clickable(onClick = onClick)
-            .padding(vertical = if (itemBorder != null) 6.625.dp else 5.625.dp),
+            .pressScale(source)
+            .fillMaxHeight()
+            .clickable(interactionSource = source, indication = null, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(3.75.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
-        LucideIcon(icon, 20.dp, tint, strokeWidth = if (active) 2.5f else 1.8f)
-        WebText(label, 11f, labelColor, if (active) FontWeight.Bold else FontWeight.Normal, lineHeight = 11f)
+        Box(
+            Modifier
+                .size(width = 58.dp, height = 34.dp)
+                .graphicsLayer { scaleX = pop.value; scaleY = pop.value }
+                .clip(RoundedCornerShape(17.dp))
+                .background(if (active) HomeColors.NavActiveIcon.copy(alpha = 0.16f) else Color.Transparent),
+            contentAlignment = Alignment.Center,
+        ) { LucideIcon(icon, 26.dp, tint, strokeWidth = if (active) 2.6f else 1.8f) }
+        WebText(label, 12f, labelColor, if (active) FontWeight.Bold else FontWeight.Medium, lineHeight = 15f)
     }
 }
 

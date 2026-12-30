@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.addtransaction
 
+import androidx.compose.animation.animateContentSize
 import android.graphics.BitmapFactory
 import android.util.Base64
 import androidx.compose.foundation.Image
@@ -134,8 +135,14 @@ private fun CompoundSection(section: CompoundSectionUi, p: DocumentFormPalette, 
             }
             Box(Modifier.fillMaxWidth().height(1.dp).background(p.SectionDivider))
         }
-        Column(verticalArrangement = Arrangement.spacedBy(7.5.dp)) {
-            section.legs.forEachIndexed { index, leg -> LegRow(section.source, index, leg, p, actions, locked) }
+        // نمونهٔ حرکت (بند ۴، مالک ۲۰۲۶-۱۲-۳۰): ردیف تازهٔ سند مرکب با فنر باز می‌شود و حذف ردیف نرم جمع می‌شود.
+        val settled = com.maymoney.app.ui.motion.rememberListSettled()
+        Column(Modifier.animateContentSize(com.maymoney.app.ui.motion.Motion.listSize()), verticalArrangement = Arrangement.spacedBy(7.5.dp)) {
+            section.legs.forEachIndexed { index, leg ->
+                androidx.compose.runtime.key(index) {
+                    com.maymoney.app.ui.motion.MotionListRow(animateIn = settled) { LegRow(section.source, index, leg, p, actions, locked) }
+                }
+            }
         }
         Row(
             Modifier

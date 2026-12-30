@@ -47,7 +47,8 @@ import com.maymoney.app.ui.components.LucideIcon
  */
 @Composable
 internal fun CategoryBarsWidget(ui: CategoryBarsUi, onPeriod: (CategoryPeriod) -> Unit, onMode: (Boolean) -> Unit) {
-    val shape = RoundedCornerShape(22.5.dp)
+    // نمونهٔ طراحی (مالک ۲۰۲۶-۱۲-۳۰): گوشهٔ کارت ۱۶dp (پیش‌تر ۲۲٫۵).
+    val shape = com.maymoney.app.ui.components.AppButtonDefaults.CardShape
     Box(
         modifier = Modifier
             .fillMaxWidth()

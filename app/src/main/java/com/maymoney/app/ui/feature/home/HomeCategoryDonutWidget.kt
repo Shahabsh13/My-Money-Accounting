@@ -48,7 +48,8 @@ internal fun CategoryDonutWidget(
     onMode: (Boolean) -> Unit,
     onSelect: (Int) -> Unit,
 ) {
-    val shape = RoundedCornerShape(22.5.dp)
+    // نمونهٔ طراحی (مالک ۲۰۲۶-۱۲-۳۰): گوشهٔ کارت ۱۶dp (پیش‌تر ۲۲٫۵).
+    val shape = com.maymoney.app.ui.components.AppButtonDefaults.CardShape
     Box(
         modifier = Modifier
             .fillMaxWidth()

@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.home
 
+import com.maymoney.app.ui.motion.pressScale
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.TextStyle
@@ -74,13 +75,16 @@ private fun badgeColors(index: Int): Pair<Color, Color> = when (index) {
 
 @Composable
 private fun FixedCard(title: String, rows: List<Pair<String, String>>, modifier: Modifier, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(18.75.dp)
+    // نمونهٔ طراحی: گوشهٔ کارت ۱۶dp (پیش‌تر ۱۸٫۷۵).
+    val shape = com.maymoney.app.ui.components.AppButtonDefaults.CardShape
+    val source = com.maymoney.app.ui.motion.rememberPressSource()
     Column(
         modifier = modifier
+            .then(Modifier.pressScale(source))
             .clip(shape)
             .background(CssAngleGradient(145f, listOf(HomeColors.FixedCardStart, HomeColors.FixedCardEnd)))
             .border(1.dp, HomeColors.FixedCardBorder, shape)
-            .clickable(onClick = onClick)
+            .clickable(interactionSource = source, indication = null, onClick = onClick)
             .padding(horizontal = 14.5.dp, vertical = 13.75.dp),
     ) {
         Row(
@@ -144,7 +148,8 @@ internal fun WidgetCard(
     iconContent: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
-    val shape = RoundedCornerShape(22.5.dp)
+    // نمونهٔ طراحی (مالک ۲۰۲۶-۱۲-۳۰): گوشهٔ کارت ۱۶dp (پیش‌تر ۲۲٫۵).
+    val shape = com.maymoney.app.ui.components.AppButtonDefaults.CardShape
     Box(
         modifier = Modifier
             .fillMaxWidth()

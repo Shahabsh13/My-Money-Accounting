@@ -63,7 +63,7 @@ class OnboardingViewModel(
 
     private suspend fun open(launch: OnboardingLaunch) {
         if (launch == OnboardingLaunch.NONE) {
-            _state.value = _state.value.copy(visible = false)
+            _state.value = _state.value.copy(visible = false, startResolved = true)
             return
         }
         val prefs = edit.preferences()
@@ -78,6 +78,7 @@ class OnboardingViewModel(
             timeLabel = OnboardingRules.timeLabel(prefs.time),
             checkAlertDays = prefs.checkAlertDays,
             finishedSeq = _state.value.finishedSeq,
+            startResolved = true,
         )
     }
 

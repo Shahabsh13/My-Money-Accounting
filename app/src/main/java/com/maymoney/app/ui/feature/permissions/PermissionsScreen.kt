@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.permissions
 
+import androidx.compose.runtime.getValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -408,9 +409,13 @@ private fun Badge(text: String, color: Color, bg: Color, border: Color) {
  */
 @Composable
 private fun Switch(on: Boolean, p: PermissionsPalette, modifier: Modifier, onClick: () -> Unit) {
+    // N1 (بررسی ۲۰۲۶-۱۲-۳۰): این کلید درست بود (padding `start` در RTL از راست است، دایره در هر دو حالت درون قاب). نمونهٔ حرکت:
+    // دایره با فنر جابه‌جا می‌شود و لمس لرزش سبک دارد (مثل کلید اجرای اول، B181).
+    val haptics = com.maymoney.app.ui.motion.rememberHaptics()
+    val knob by androidx.compose.animation.core.animateDpAsState(if (on) 22.5.dp else 3.75.dp, com.maymoney.app.ui.motion.Motion.press(), label = "switch-knob")
     Box(
         modifier.size(width = 41.25.dp, height = 22.5.dp).clip(CircleShape).background(if (on) p.SwitchOn else p.SwitchOff)
-            .tap(onClick)
+            .tap { haptics.tick(); onClick() }
             .semantics {
                 role = Role.Switch
                 stateDescription = if (on) "on" else "off"
@@ -418,7 +423,7 @@ private fun Switch(on: Boolean, p: PermissionsPalette, modifier: Modifier, onCli
         contentAlignment = Alignment.CenterStart,
     ) {
         // RTL: Start = راست. روشن ⇒ دایره ۳٫۷۵ از چپ (۲۲٫۵ از راست)، خاموش ⇒ ۳٫۷۵ از راست.
-        Box(Modifier.padding(start = if (on) 22.5.dp else 3.75.dp).size(15.dp).clip(CircleShape).background(Color.White))
+        Box(Modifier.padding(start = knob).size(15.dp).clip(CircleShape).background(Color.White))
     }
 }
 

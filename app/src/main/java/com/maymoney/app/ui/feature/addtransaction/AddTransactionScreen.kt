@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.addtransaction
 
+import com.maymoney.app.ui.components.AppButton
+import com.maymoney.app.ui.motion.MotionSheetHost
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -196,7 +198,8 @@ fun AddTransactionScreen(
                 )
               }
             }
-            state.datePicker?.let { picker ->
+            // نمونهٔ حرکت (بند ۲): برگهٔ تاریخ با فنر می‌آید و با فنر می‌رود (MotionSheetHost آخرین وضعیت را تا پایان خروج نگه می‌دارد).
+            MotionSheetHost(state.datePicker) { picker ->
                 JalaliDatePickerSheet(
                     value = picker.value,
                     today = picker.today,
@@ -210,7 +213,7 @@ fun AddTransactionScreen(
             }
             OptionSheet(state.more, state.themeRaw, actions)
             if (state.attachment.viewerOpen) AttachmentViewer(state.attachment, state.themeRaw) { actions.onViewer(false) }
-            state.deleteConfirm?.let { TransactionDeleteConfirmDialog(it, state.themeRaw, onConfirmDelete, onDismissDelete) }
+            MotionSheetHost(state.deleteConfirm) { TransactionDeleteConfirmDialog(it, state.themeRaw, onConfirmDelete, onDismissDelete) }
             state.notice?.let { LinkedDocumentNoticeDialog(it, state.themeRaw, onDismissNotice) }
         }
     }
@@ -609,19 +612,12 @@ private fun SubmitBar(state: AddTransactionUiState, onSubmit: () -> Unit, modifi
     val amber = if (state.correction != null) amberSubmitColors(state.themeRaw) else null
     val submitBg = amber?.first ?: AddTransactionColors.solid(state.type)
     val submitText = amber?.second ?: AddTransactionColors.onSolid(state.type)
-    Box(modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(39.8.dp)
-                .clip(RoundedCornerShape(15.dp))
-                .background(submitBg)
-                .clickable(enabled = !state.busy, onClick = onSubmit),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally),
-        ) {
-            LucideIcon(Lucide.Check, 18.dp, submitText, strokeWidth = 3f)
-            WebText(state.submitLabel, 13.125f, submitText, AddTransactionColors.StrongWeight, lineHeight = 18.75f)
-        }
+    // نمونهٔ دکمه‌ها (مالک ۲۰۲۶-۱۲-۳۰): دکمهٔ اصلی مشترک ۵۲dp با گوشهٔ ۱۴، گرادیان بسیار ملایم و سایهٔ نرم به رنگ نوع سند، فشردن ۰٫۹۷.
+    // B182: فاصله از نوار اشاره‌ای را ریشهٔ Activity نگه می‌دارد (inset این‌جا دوباره گرفته نمی‌شد و نوار خالی دوم می‌ساخت).
+    Box(modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
+        AppButton(
+            state.submitLabel, onSubmit, Modifier.fillMaxWidth(), enabled = !state.busy, primary = submitBg, onPrimary = submitText, textSize = 13.5f,
+            leading = { c -> LucideIcon(Lucide.Check, 18.dp, c, strokeWidth = 3f) },
+        )
     }
 }
