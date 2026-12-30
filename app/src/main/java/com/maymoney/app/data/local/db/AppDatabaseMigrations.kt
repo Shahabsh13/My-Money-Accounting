@@ -23,6 +23,9 @@ import com.maymoney.app.domain.usecase.ledger.AccountLinkResolver
  * `lotteryReceivedAccountId`، `upfrontFeeAccountId`؛ `installments.paidFromAccountId`) و `fiscal_years.archivedAccountLinksJson` برای اسناد
  * بایگانی سال‌های بسته، سپس پرکردن با همان [AccountLinkResolver] ([SideLinkFields]، [ArchivedDocumentLinks]). هیچ ستون یا سطری حذف یا
  * عوض نمی‌شود؛ نام‌ها و JSON بایگانی دست نمی‌خورند.
+ *
+ * **۳ ⇒ ۴ (فاز D، D-1):** فقط جدول تازهٔ `device_preferences` (تنظیم‌های همین دستگاه که پیش‌تر SharedPreferences بودند). هیچ جدول، ستون
+ * یا سطر موجودی دست نمی‌خورد؛ مقدارهای SharedPreferences پس از باز شدن پایگاه یک‌بار منتقل می‌شوند (`AppContainer.devicePreferences`).
  */
 object AppDatabaseMigrations {
     /** آخرین شمارش پرکردن شناسه‌ها در این فرایند (فقط برای آزمون/گزارش؛ ذخیره نمی‌شود). */
@@ -81,8 +84,19 @@ object AppDatabaseMigrations {
         }
     }
 
+    /** دستورهای شِمای ۳ ⇒ ۴ (همان متن Room در شِمای `4.json`؛ آزمون JVM می‌سنجد). */
+    val SCHEMA_3_4: List<String> = listOf(
+        "CREATE TABLE IF NOT EXISTS `device_preferences` (`prefKey` TEXT NOT NULL, `prefValue` TEXT NOT NULL, `extraJson` TEXT, PRIMARY KEY(`prefKey`))",
+    )
+
+    val MIGRATION_3_4: Migration = object : Migration(3, 4) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            SCHEMA_3_4.forEach(db::execSQL)
+        }
+    }
+
     /** همهٔ مهاجرت‌ها به ترتیب، برای `Room.databaseBuilder(...).addMigrations(...)`. */
-    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3)
+    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
 
     private fun rawQuery(db: SupportSQLiteDatabase): (String) -> List<Array<Any?>> = { sql ->
         db.query(sql).use { c ->

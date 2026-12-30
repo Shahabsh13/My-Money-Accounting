@@ -19,6 +19,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import com.maymoney.app.domain.model.DevicePreferenceKey
+import com.maymoney.app.domain.repository.DevicePreferenceRepository
 import com.maymoney.app.domain.usecase.backup.BackupWriteRules
 import com.maymoney.app.ui.feature.backup.BackupActionCallbacks
 import com.maymoney.app.ui.feature.backup.BackupRequest
@@ -44,9 +46,15 @@ import kotlinx.coroutines.withContext
  *   شروع دوبارهٔ کامل برنامه پس از بازیابی/ریست (`__hesabnoSoftReload`).
  */
 @Composable
-internal fun BackupHost(vm: BackupViewModel, onClose: () -> Unit, onOpenExported: () -> Unit, onToast: (TransactionToastUi) -> Unit) {
+internal fun BackupHost(
+    vm: BackupViewModel,
+    prefs: DevicePreferenceRepository,
+    onClose: () -> Unit,
+    onOpenExported: () -> Unit,
+    onToast: (TransactionToastUi) -> Unit,
+) {
     val state by vm.state.collectAsState()
-    BackupEffects(vm, onToast)
+    BackupEffects(vm, prefs, onToast)
     BackHandler {
         when {
             state.pin != null -> vm.pinCancel()
@@ -92,7 +100,7 @@ internal fun BackupHost(vm: BackupViewModel, onClose: () -> Unit, onOpenExported
 }
 
 @Composable
-private fun BackupEffects(vm: BackupViewModel, onToast: (TransactionToastUi) -> Unit) {
+private fun BackupEffects(vm: BackupViewModel, prefs: DevicePreferenceRepository, onToast: (TransactionToastUi) -> Unit) {
     val context = LocalContext.current
     val state by vm.state.collectAsState()
     LaunchedEffect(state.toast?.id) { state.toast?.let { onToast(it); vm.consumeToast() } }
@@ -112,8 +120,8 @@ private fun BackupEffects(vm: BackupViewModel, onToast: (TransactionToastUi) -> 
         val payload = pendingDrivePayload
         pendingDrivePayload = null
         if (result.resultCode != Activity.RESULT_OK || uri == null || payload == null) return@rememberLauncherForActivityResult
-        DriveFiles.persist(context, uri)
-        vm.driveWritten(DriveFiles.writeDrive(context, uri, payload), connected = true)
+        DriveFiles.persist(context, prefs, uri)
+        vm.driveWritten(DriveFiles.writeDrive(context, prefs, uri, payload), connected = true)
     }
     val drivePick = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val uri = result.data?.data
@@ -142,8 +150,8 @@ private fun BackupEffects(vm: BackupViewModel, onToast: (TransactionToastUi) -> 
                 }
             }
             is BackupRequest.DriveSync -> {
-                val uri = DriveFiles.savedUri(context)
-                if (uri != null && DriveFiles.writeDrive(context, uri, request.payload)) {
+                val uri = DriveFiles.savedUri(prefs)
+                if (uri != null && DriveFiles.writeDrive(context, prefs, uri, request.payload)) {
                     Toast.makeText(context, BackupWriteRules.TOAST_DRIVE_SYNC_NATIVE, Toast.LENGTH_SHORT).show()
                     vm.driveWritten(true, connected = false)
                 } else {
@@ -151,7 +159,7 @@ private fun BackupEffects(vm: BackupViewModel, onToast: (TransactionToastUi) -> 
                     runCatching { driveCreate.launch(DriveFiles.createIntent()) }.onFailure { pendingDrivePayload = null }
                 }
             }
-            BackupRequest.DriveDisconnect -> { DriveFiles.disconnect(context); vm.refresh() }
+            BackupRequest.DriveDisconnect -> { DriveFiles.disconnect(prefs); vm.refresh() }
             BackupRequest.DrivePick -> {
                 val intent = DriveFiles.pickIntent()
                 if (intent.resolveActivity(context.packageManager) != null) {
@@ -180,7 +188,7 @@ private var pendingDrivePayload: String? = null
 
 /** بازیابی اجرای اول (217): «بازیابی از گوگل درایو» = فایل متصل، وگرنه انتخابگر درایو یا پیام/پرسش سایت درایو؛ «انتخاب فایل». */
 @Composable
-internal fun OnboardingRestoreEffects(vm: OnboardingViewModel) {
+internal fun OnboardingRestoreEffects(vm: OnboardingViewModel, prefs: DevicePreferenceRepository) {
     val context = LocalContext.current
     val state by vm.state.collectAsState()
     val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -196,7 +204,7 @@ internal fun OnboardingRestoreEffects(vm: OnboardingViewModel) {
         when (request) {
             OnboardingRestoreRequest.FILE -> runCatching { pickFile.launch(arrayOf("*/*")) }
             OnboardingRestoreRequest.DRIVE -> {
-                val direct = DriveFiles.savedUri(context)?.let { DriveFiles.read(context, it) }
+                val direct = DriveFiles.savedUri(prefs)?.let { DriveFiles.read(context, it) }
                 if (!direct.isNullOrBlank()) {
                     vm.restoreText(direct)
                     return@LaunchedEffect
@@ -214,12 +222,14 @@ internal fun OnboardingRestoreEffects(vm: OnboardingViewModel) {
     }
 }
 
-/** کارهای فایل/درایو با همان کلیدها و رفتار `MainActivity` (`hesabno_cloud_prefs`). */
+/**
+ * کارهای فایل/درایو با همان کلیدها و رفتار `MainActivity` (`hesabno_cloud_prefs`). از فاز D (D-1) اتصال در `device_preferences`
+ * پایگاه Native ([DevicePreferenceRepository]) نگه داشته می‌شود، نه SharedPreferences.
+ */
 internal object DriveFiles {
-    private const val PREFS = "hesabno_cloud_prefs"
-    private const val KEY_URI = "cloud_drive_uri"
-    private const val KEY_NAME = "cloud_drive_name"
-    private const val KEY_LAST_SYNC = "cloud_drive_last_sync"
+    private const val KEY_URI = DevicePreferenceKey.CLOUD_DRIVE_URI
+    private const val KEY_NAME = DevicePreferenceKey.CLOUD_DRIVE_NAME
+    private const val KEY_LAST_SYNC = DevicePreferenceKey.CLOUD_DRIVE_LAST_SYNC
 
     fun createIntent(): Intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
         addCategory(Intent.CATEGORY_OPENABLE)
@@ -239,25 +249,22 @@ internal object DriveFiles {
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
 
-    fun persist(context: Context, uri: Uri) {
+    fun persist(context: Context, prefs: DevicePreferenceRepository, uri: Uri) {
         runCatching {
             context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
         }.recoverCatching { context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putString(KEY_URI, uri.toString())
-            .putString(KEY_NAME, displayName(context, uri, BackupWriteRules.DRIVE_FILE))
-            .commit()
+        prefs.put(mapOf(KEY_URI to uri.toString(), KEY_NAME to displayName(context, uri, BackupWriteRules.DRIVE_FILE)))
     }
 
-    fun savedUri(context: Context): Uri? =
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_URI, "")?.takeIf { it.isNotEmpty() }?.let { runCatching { Uri.parse(it) }.getOrNull() }
+    fun savedUri(prefs: DevicePreferenceRepository): Uri? =
+        prefs.get(KEY_URI)?.takeIf { it.isNotEmpty() }?.let { runCatching { Uri.parse(it) }.getOrNull() }
 
-    fun disconnect(context: Context) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(KEY_URI).remove(KEY_NAME).remove(KEY_LAST_SYNC).commit()
+    fun disconnect(prefs: DevicePreferenceRepository) {
+        prefs.remove(listOf(KEY_URI, KEY_NAME, KEY_LAST_SYNC))
     }
 
     /** `writeCloudDriveUri`: نوشتن («wt») و برچسب `yyyy/MM/dd HH:mm` آخرین همگام‌سازی. */
-    fun writeDrive(context: Context, uri: Uri, payload: String): Boolean {
+    fun writeDrive(context: Context, prefs: DevicePreferenceRepository, uri: Uri, payload: String): Boolean {
         if (payload.isBlank()) return false
         val ok = runCatching {
             val out = runCatching { context.contentResolver.openOutputStream(uri, "wt") }.getOrNull() ?: context.contentResolver.openOutputStream(uri)
@@ -265,7 +272,7 @@ internal object DriveFiles {
         }.getOrDefault(false)
         if (ok) {
             val stamp = java.text.SimpleDateFormat("yyyy/MM/dd HH:mm", java.util.Locale.US).format(java.util.Date())
-            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_LAST_SYNC, stamp).commit()
+            prefs.put(mapOf(KEY_LAST_SYNC to stamp))
         }
         return ok
     }

@@ -976,6 +976,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 // Back اول پنجرهٔ PIN، سپس لایهٔ ریست را می‌بندد.
                 BackupHost(
                     backupViewModel,
+                    prefs = container.devicePreferences,
                     onClose = { if (backupReturn == SCREEN_EXPORTED) openExported(SCREEN_MORE) else openMore() },
                     onOpenExported = { openExported(SCREEN_BACKUP) },
                     onToast = { toast = it },
@@ -1472,7 +1473,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             )
             DeviceSmsEffects(payambankViewModel, homeViewModel, deviceSmsResults, ::postSmsNotices)
             // اجرای اول روی همهٔ صفحه‌ها (پس از بقیه تا Back آن مقدم باشد). پایان ⇒ خانه دوباره خوانده می‌شود.
-            OnboardingRestoreEffects(onboardingViewModel)
+            OnboardingRestoreEffects(onboardingViewModel, container.devicePreferences)
             OnboardingHost(onboardingViewModel, onExit = { if (installedAppEntry) finish() else onboardingViewModel.closePreview() }) {
                 if (installedAppEntry) openHome() else homeViewModel.refresh()
             }

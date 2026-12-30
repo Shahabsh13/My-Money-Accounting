@@ -25,7 +25,7 @@ import java.sql.ResultSet
 
 /**
  * [LedgerDao] روی SQLite واقعی (sqlite-jdbc) با جدول‌های ساخته‌شده از شِمای exportشدهٔ Room
- * (`app/schemas/.../3.json (آخرین نسخه)`) و **همان متن کوئری‌های [LedgerSql]**؛ تا SQL تجمیعی بدون دستگاه اندروید آزموده شود.
+ * (`app/schemas/.../4.json (آخرین نسخه)`) و **همان متن کوئری‌های [LedgerSql]**؛ تا SQL تجمیعی بدون دستگاه اندروید آزموده شود.
  * نگاشت ستون⇄فیلد این‌جا دستی است؛ نگاشت خود Room را KSP در زمان کامپایل بررسی می‌کند.
  */
 class JdbcLedgerDao(transactions: List<Transaction>, accounts: List<Account> = emptyList()) : LedgerDao {
@@ -33,7 +33,7 @@ class JdbcLedgerDao(transactions: List<Transaction>, accounts: List<Account> = e
 
     init {
         val schema = listOf("schemas", "app/schemas")
-            .map { File(it, "com.maymoney.app.data.local.db.AppDatabase/3.json") }.first { it.exists() }.readText()
+            .map { File(it, "com.maymoney.app.data.local.db.AppDatabase/4.json") }.first { it.exists() }.readText()
         val entities = LegacyJson.parseToJsonElement(schema).jsonObject["database"]!!.jsonObject["entities"]!!.jsonArray
         connection.createStatement().use { st ->
             for (entity in entities) {

@@ -15,7 +15,7 @@ class BankLogoRepositoryImplTest {
         .map { File(it, BankLogoRepositoryImpl.ASSET_PATH) }
         .first { it.exists() }
 
-    /** همان فایل WebView خوانده می‌شود و هر لوگو WebP معتبر است (سرآیند RIFF/WEBP). */
+    /** فایل بومی لوگوها (فاز D، D-2؛ پیش‌تر همان فایل WebView) خوانده می‌شود و هر لوگو WebP معتبر است (سرآیند RIFF/WEBP). */
     @Test
     fun readsEveryOfficialLogoFromTheWebViewAsset() = runBlocking {
         val map = BankLogoRepositoryImpl.parse(asset.readText())
@@ -29,6 +29,18 @@ class BankLogoRepositoryImplTest {
         // نام‌های کوتاه فهرست بانک‌ها که در WebView لوگو دارند، اینجا هم دارند.
         val withLogo = BankCatalog.banks.map { it.shortName }.filter { it in map }
         assertTrue(withLogo.size >= 40)
+    }
+
+    /** فاز D (D-2): فایل بومی همان شیء اسکریپت مرجع WebView است (همان کلیدها به همان ترتیب و همان data URLها). */
+    @Test
+    fun nativeAssetEqualsTheWebViewLogoScript() {
+        val reference = listOf("src/main/assets/src/scripts/066-inline.js", "app/src/main/assets/src/scripts/066-inline.js")
+            .map(::File).first { it.exists() }
+        val native = BankLogoRepositoryImpl.parse(asset.readText())
+        val webView = BankLogoRepositoryImpl.parse(reference.readText())
+        assertEquals(webView.keys.toList(), native.keys.toList())
+        assertEquals(webView, native)
+        assertEquals("native/bank-logos.json", BankLogoRepositoryImpl.ASSET_PATH)
     }
 
     @Test

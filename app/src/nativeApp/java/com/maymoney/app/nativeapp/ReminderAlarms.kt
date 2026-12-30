@@ -12,6 +12,8 @@ import android.net.Uri
 import android.os.Build
 import com.maymoney.app.R
 import com.maymoney.app.di.AppContainer
+import com.maymoney.app.domain.model.DevicePreferenceKey
+import com.maymoney.app.domain.repository.DevicePreferenceRepository
 import com.maymoney.app.domain.usecase.reminders.ReminderRules
 import com.maymoney.app.nativepreview.NotificationExtras
 import java.time.ZoneId
@@ -34,10 +36,9 @@ internal object ReminderAlarms {
     const val ACTION_DAILY = "com.maymoney.app.native.ACTION_DAILY_REMINDER"
     const val ACTION_INACTIVITY = "com.maymoney.app.native.ACTION_INACTIVITY_REMINDER"
     private const val CHANNEL_ID = "hesabno_reminders_channel"
-    private const val PREFS = "maymoney_native_reminders"
-    private const val KEY_LAST_OPEN = "last_app_open_ts"
-    private const val KEY_DELIVERED_DAY = "delivered_day"
-    private const val KEY_DELIVERED_IDS = "delivered_ids"
+    private const val KEY_LAST_OPEN = DevicePreferenceKey.LAST_APP_OPEN
+    private const val KEY_DELIVERED_DAY = DevicePreferenceKey.DELIVERED_DAY
+    private const val KEY_DELIVERED_IDS = DevicePreferenceKey.DELIVERED_IDS
     private const val REQUEST_DAILY = 5020
     private const val REQUEST_INACTIVITY = 5004
 
@@ -49,14 +50,17 @@ internal object ReminderAlarms {
 
     fun register(container: AppContainer) { shared = container }
 
-    private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    /** فاز D (D-1): حالت یادآورها در `device_preferences` پایگاه Native (پیش‌تر SharedPreferences `maymoney_native_reminders`). */
+    private fun prefs(context: Context): DevicePreferenceRepository = container(context).devicePreferences
+
+    private fun lastOpen(context: Context): Long = prefs(context).get(KEY_LAST_OPEN)?.toLongOrNull() ?: 0L
 
     private fun zone(): ZoneId = ZoneId.systemDefault()
 
     /** باز شدن/بازگشت به برنامه: ثبت آخرین ورود، هشدار چهار روزه از اکنون و هشدار روزانه (`scheduleInactivityReminder` + 218). */
     suspend fun onAppOpened(context: Context) {
         val now = System.currentTimeMillis()
-        prefs(context).edit().putLong(KEY_LAST_OPEN, now).apply()
+        prefs(context).put(mapOf(KEY_LAST_OPEN to now.toString()))
         setAlarm(context, ACTION_INACTIVITY, REQUEST_INACTIVITY, now + ReminderRules.INACTIVITY_THRESHOLD_MS)
         scheduleDaily(context)
     }
@@ -73,11 +77,11 @@ internal object ReminderAlarms {
         val now = System.currentTimeMillis()
         val today = ReminderRules.today(now, zone())
         val p = prefs(context)
-        val delivered = if (p.getLong(KEY_DELIVERED_DAY, -1L) == today) p.getStringSet(KEY_DELIVERED_IDS, emptySet()).orEmpty().toMutableSet() else mutableSetOf()
+        val delivered = if (p.get(KEY_DELIVERED_DAY)?.toLongOrNull() == today) DevicePreferenceKey.splitSet(p.get(KEY_DELIVERED_IDS)).toMutableSet() else mutableSetOf()
         for (notice in use.due(today, delivered)) {
             if (post(context, notice) && notice.entryId != null) {
                 delivered += notice.entryId!!
-                p.edit().putLong(KEY_DELIVERED_DAY, today).putStringSet(KEY_DELIVERED_IDS, HashSet(delivered)).apply()
+                p.put(mapOf(KEY_DELIVERED_DAY to today.toString(), KEY_DELIVERED_IDS to DevicePreferenceKey.joinSet(delivered)))
             }
         }
         scheduleDaily(context)
@@ -85,7 +89,7 @@ internal object ReminderAlarms {
 
     /** هشدار چهار روزه یا روشن شدن گوشی ([boot]). */
     suspend fun inactivity(context: Context, boot: Boolean) {
-        val lastOpen = prefs(context).getLong(KEY_LAST_OPEN, 0L)
+        val lastOpen = lastOpen(context)
         val allowed = container(context).reminders.notificationsAllowed()
         val step = ReminderRules.inactivity(lastOpen, System.currentTimeMillis(), boot, allowed)
         step.rescheduleAt?.let { setAlarm(context, ACTION_INACTIVITY, REQUEST_INACTIVITY, it) }
@@ -94,7 +98,7 @@ internal object ReminderAlarms {
 
     /** تغییر ساعت یا به‌روزرسانی برنامه: هشدار چهار روزه تا موعدش دوباره گذاشته می‌شود (بی اعلان؛ موعد گذشته ⇒ هیچ). */
     fun rescheduleInactivity(context: Context) {
-        val lastOpen = prefs(context).getLong(KEY_LAST_OPEN, 0L)
+        val lastOpen = lastOpen(context)
         val target = lastOpen + ReminderRules.INACTIVITY_THRESHOLD_MS
         if (lastOpen > 0L && target > System.currentTimeMillis()) setAlarm(context, ACTION_INACTIVITY, REQUEST_INACTIVITY, target)
     }

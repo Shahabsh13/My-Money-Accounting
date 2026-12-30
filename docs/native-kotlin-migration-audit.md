@@ -2842,3 +2842,36 @@ Downloads، متن خلاصه در کلیپ‌بورد، بی پیام در صف
    مجوز جدا می‌دهد — اگر پیامک بانک خوانده نشد، مجوز «Service SMS» در تنظیمات برنامه.
 
 شمارهٔ بعدی اشکال WebView: **B175**.
+
+## فاز D — مهاجرت نهایی و حذف WebView از اپ (اجازهٔ صریح مالک ۲۰۲۶-۱۲-۳۰ ساعت ۰۵:۵۵)
+برنامهٔ برش‌ها در `GUIDE.md` §۷ «فاز D — برنامهٔ برش‌ها». قواعد: `kotlin` همیشه سبز (برش پرریسک اول روی `ci/...`)، هیچ آزمونی حذف/Skip/سست
+نمی‌شود جز آزمون‌هایی که فقط لایهٔ WebView حذف‌شده را می‌آزمایند (فهرست پایین با دلیل)، ظاهر بی تغییر، `hesabno:currency` هرگز
+خوانده/نوشته/حذف نمی‌شود، بازیابی پشتیبان JSON WebView عیناً می‌ماند.
+
+### بررسی اولیه: نسخهٔ نصبی کجا هنوز kv نگه می‌دارد؟
+- **`kv_store`/localStorage WebView:** هیچ. همهٔ دادهٔ برنامه (حتی کلیدهای localStorage مثل `hesabno:theme`) از فاز C در جدول‌های Room
+  `maymoney.db` است (`stored_values` برای کلیدهای ساده). `hesabno_native_store.db` فقط در منوی آزمایشی پیش‌نمایش debug (مهاجرت پیش‌نمایش)
+  و فقط-خواندنی باز می‌شود؛ نسخهٔ نصبی هرگز آن را باز نمی‌کند (آزمون `native-app-variant`).
+- **SharedPreferences (kv بیرون از Room):** دو فایل — `hesabno_cloud_prefs` (اتصال فایل گوگل درایو: `cloud_drive_uri`، `cloud_drive_name`،
+  `cloud_drive_last_sync`؛ `DriveFiles` و وضعیت صفحهٔ پشتیبان) و `maymoney_native_reminders` (`last_app_open_ts`، `delivered_day`،
+  `delivered_ids`؛ `ReminderAlarms`). هر دو به D-1 منتقل شدند.
+
+### D-1 — تنظیم‌های دستگاه در Room (شِمای ۴)
+- جدول `device_preferences` (`prefKey` کلید، `prefValue`، `extraJson`)؛ `MIGRATION_3_4` فقط `CREATE TABLE` همان متن Room (`SCHEMA_3_4` =
+  `createSql` شِمای `4.json`)؛ هیچ جدول/ستون/سطر موجودی دست نمی‌خورد. جدول‌های دیگر `4.json` عیناً همان `3.json`اند (آزمون).
+- `DevicePreferenceRepository` (دامنه) / `DevicePreferenceRepositoryImpl` (همهٔ جدول یک‌بار در حافظه؛ هر نوشتن هم‌زمان روی IO در Room و
+  سپس حافظه، مثل `commit()` پیشین). `AppContainer.devicePreferences` در نخستین دسترسی هر دو فایل SharedPreferences را یک‌بار می‌آورد:
+  فقط کلیدهایی که Room ندارد (`INSERT … OR IGNORE`؛ مقدار Room تازه‌تر است)، عدد/بولی ⇒ متن، مجموعه ⇒ سطرهای مرتب؛ فایل فقط پس از
+  نوشتن موفق پاک می‌شود (شکست ⇒ اجرای بعد دوباره). گیرندهٔ یادآورها (`ReminderAlarms.container`) از همان ظرف می‌خواند، پس حتی
+  `MY_PACKAGE_REPLACED` پیش از نخستین باز شدن هم دادهٔ منتقل‌شده را می‌بیند.
+- **بیرون از پشتیبان مثل پیش:** `stored_values` (که پشتیبان JSON از آن ساخته می‌شود) دست نمی‌خورد؛ بازیابی/ریست به `device_preferences`
+  دست نمی‌زند (مثل SharedPreferences پیشین که WebView هم بیرون از localStorage نگه می‌داشت). قاعدهٔ پشتیبان خودکار اندروید هم‌چنان
+  `maymoney.db` را دارد.
+- آزمون‌ها: `DevicePreferenceRepositoryImplTest` (JVM)، `DevicePreferencesMigrationTest` (Robolectric/SQLite واقعی: پایگاه نسخهٔ ۳ از
+  `3.json` ⇒ ۴ با اعتبارسنجی Room و بی از دست رفتن سطر؛ انتقال SharedPreferences و برتری Room)، `tests/native-phase-d.test.cjs`؛
+  آزمون‌های JDBC جدول‌ها را از آخرین شِما (`4.json`) می‌سازند. مهاجرت‌های ۱ ⇒ ۲ و ۲ ⇒ ۳ موجود اکنون تا ۴ می‌روند و با شِمای ۴ سنجیده می‌شوند.
+
+### D-2 — لوگوی بانک‌ها از فایل بومی
+- `BankLogoRepositoryImpl.ASSET_PATH` = `native/bank-logos.json` (پیش‌تر اسکریپت WebView `src/scripts/066-inline.js`). فایل = همان شیء
+  `__HESABNO_OFFICIAL_BANK_LOGOS` (۴۶ لوگو، همان کلیدها به همان ترتیب و همان data URLها) با `tools/js/native-bank-logos.cjs`؛ آزمون تازگی
+  Node و `BankLogoRepositoryImplTest.nativeAssetEqualsTheWebViewLogoScript`. ظاهر بی تغییر (همان بایت‌های تصویر).

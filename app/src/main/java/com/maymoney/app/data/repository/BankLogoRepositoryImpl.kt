@@ -13,8 +13,9 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
 /**
- * لوگوهای رسمی بانک‌ها از همان فایل WebView (`assets/src/scripts/066-inline.js` که
- * `window.__HESABNO_OFFICIAL_BANK_LOGOS = {...}` است)، تا منبع یکی بماند. یک‌بار خوانده و نگه داشته می‌شود.
+ * لوگوهای رسمی بانک‌ها. از فاز D (D-2) از فایل بومی `assets/native/bank-logos.json` (همان شیء
+ * `window.__HESABNO_OFFICIAL_BANK_LOGOS = {...}` اسکریپت مرجع WebView `src/scripts/066-inline.js`، ساخته با
+ * `tools/js/native-bank-logos.cjs` و هم‌سنجیده با آزمون تازگی) تا زمان اجرا هیچ فایل WebView نخواند. یک‌بار خوانده و نگه داشته می‌شود.
  */
 class BankLogoRepositoryImpl(private val open: () -> InputStream) : BankLogoRepository {
     private val mutex = Mutex()
@@ -32,9 +33,9 @@ class BankLogoRepositoryImpl(private val open: () -> InputStream) : BankLogoRepo
     }
 
     companion object {
-        const val ASSET_PATH = "src/scripts/066-inline.js"
+        const val ASSET_PATH = "native/bank-logos.json"
 
-        /** متن اسکریپت → نگاشت نام کوتاه به data URL. */
+        /** متن JSON (یا اسکریپت مرجع با همان شیء) → نگاشت نام کوتاه به data URL. */
         fun parse(script: String): Map<String, String> {
             val start = script.indexOf('{')
             val end = script.lastIndexOf('}')

@@ -138,6 +138,9 @@ import com.maymoney.app.domain.usecase.transactions.GetPickerAccountsUseCase
 import com.maymoney.app.domain.usecase.transactions.GetTransactionCardUseCase
 import com.maymoney.app.domain.usecase.transactions.GetTransactionDateLimitUseCase
 import com.maymoney.app.domain.usecase.transactions.GetTransactionListUseCase
+import com.maymoney.app.data.repository.DevicePreferenceRepositoryImpl
+import com.maymoney.app.domain.model.DevicePreferenceKey
+import com.maymoney.app.domain.repository.DevicePreferenceRepository
 
 /**
  * ظرف ساده و دستی وابستگی‌ها (بدون Hilt). یک نمونه برای کل برنامه کافی است و همه‌چیز lazy ساخته می‌شود،
@@ -528,8 +531,28 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
     // هیچ نوشتن در kv_store/Room/فایل، هیچ hesabno:currency).
     val backupPageRepository: BackupPageRepository by lazy { BackupPageRepositoryImpl(database.storedValueDao(), database.dataHealthDao()) }
     val cloudDriveStatusRepository: CloudDriveStatusRepository by lazy {
-        val prefs = appContext.getSharedPreferences(CloudDriveStatusRepositoryImpl.PREFS, Context.MODE_PRIVATE)
-        CloudDriveStatusRepositoryImpl { key -> prefs.getString(key, null) }
+        CloudDriveStatusRepositoryImpl { key -> devicePreferences.get(key) }
+    }
+
+    /**
+     * فاز D (D-1): تنظیم‌های همین دستگاه در Room (`device_preferences`، شِمای ۴) به‌جای SharedPreferences. نخستین دسترسی، مقدارهای
+     * فایل‌های SharedPreferences پیشین ([DevicePreferenceKey.LEGACY_FILES]) را یک‌بار منتقل می‌کند (فقط کلیدهای ناموجود در Room) و
+     * سپس آن فایل‌ها را پاک می‌کند؛ شکست نوشتن Room ⇒ فایل دست‌نخورده می‌ماند و اجرای بعد دوباره تلاش می‌کند.
+     */
+    val devicePreferences: DevicePreferenceRepository by lazy {
+        DevicePreferenceRepositoryImpl(database.devicePreferenceDao()).also(::importLegacyDevicePreferences)
+    }
+
+    private fun importLegacyDevicePreferences(target: DevicePreferenceRepositoryImpl) {
+        for (name in DevicePreferenceKey.LEGACY_FILES) {
+            runCatching {
+                val prefs = appContext.getSharedPreferences(name, Context.MODE_PRIVATE)
+                val values = prefs.all
+                if (values.isEmpty()) return@runCatching
+                target.importMissing(values)
+                prefs.edit().clear().commit()
+            }.onFailure { android.util.Log.e("MayMoneyDevicePrefs", "device preference import from $name failed; retried next launch", it) }
+        }
     }
     val getBackupPage: GetBackupPageUseCase by lazy { GetBackupPageUseCase(backupPageRepository, cloudDriveStatusRepository, bankLogos) }
 

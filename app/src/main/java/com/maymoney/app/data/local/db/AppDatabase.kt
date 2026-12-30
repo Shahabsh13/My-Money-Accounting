@@ -11,6 +11,7 @@ import com.maymoney.app.data.local.dao.CatalogItemDao
 import com.maymoney.app.data.local.dao.CatalogMetaDao
 import com.maymoney.app.data.local.dao.ChequeDao
 import com.maymoney.app.data.local.dao.DataHealthDao
+import com.maymoney.app.data.local.dao.DevicePreferenceDao
 import com.maymoney.app.data.local.dao.FiscalCloseDao
 import com.maymoney.app.data.local.dao.FiscalYearDao
 import com.maymoney.app.data.local.dao.InstallmentDao
@@ -29,6 +30,7 @@ import com.maymoney.app.data.local.entity.BudgetEntity
 import com.maymoney.app.data.local.entity.CatalogItemEntity
 import com.maymoney.app.data.local.entity.CatalogMetaEntity
 import com.maymoney.app.data.local.entity.ChequeEntity
+import com.maymoney.app.data.local.entity.DevicePreferenceEntity
 import com.maymoney.app.data.local.entity.FiscalYearEntity
 import com.maymoney.app.data.local.entity.InstallmentEntity
 import com.maymoney.app.data.local.entity.LoanEntity
@@ -50,7 +52,8 @@ import com.maymoney.app.data.local.entity.UserProfileEntity
  * شِما نسخه را بالا می‌برد و `Migration` صریح در [AppDatabaseMigrations] دارد (هرگز مهاجرت ویرانگر). **نسخهٔ ۲ (B155):** شناسهٔ
  * سرفصل کنار نام‌ها در `transactions`/`transaction_legs`، پرشده از نام‌ها با [AppDatabaseMigrations.MIGRATION_1_2]. **نسخهٔ ۳ (B156):**
  * شناسهٔ سرفصل کنار نام‌های بودجه، دوره‌ای، میانبر، وام و قسط و شناسه‌های اسناد بایگانی سال‌های بسته
- * ([AppDatabaseMigrations.MIGRATION_2_3]).
+ * ([AppDatabaseMigrations.MIGRATION_2_3]). **نسخهٔ ۴ (فاز D، D-1):** جدول `device_preferences` برای تنظیم‌های همین دستگاه که پیش‌تر در
+ * SharedPreferences بودند ([AppDatabaseMigrations.MIGRATION_3_4]؛ انتقال یک‌بارهٔ مقدارها در `AppContainer.devicePreferences`).
  */
 @Database(
     entities = [
@@ -69,8 +72,9 @@ import com.maymoney.app.data.local.entity.UserProfileEntity
         BankSmsEntity::class,
         UserProfileEntity::class,
         StoredValueEntity::class,
+        DevicePreferenceEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -105,6 +109,9 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun bankSmsDao(): BankSmsDao
     abstract fun userProfileDao(): UserProfileDao
     abstract fun storedValueDao(): StoredValueDao
+
+    /** فاز D (D-1): تنظیم‌های همین دستگاه (اتصال درایو، حالت یادآورها)؛ بیرون از پشتیبان. */
+    abstract fun devicePreferenceDao(): DevicePreferenceDao
 
     /** بند ۷: شمارش‌های فقط-خواندنی «بررسی سلامت داده‌ها» (بدون تغییر شِما). */
     abstract fun dataHealthDao(): DataHealthDao
