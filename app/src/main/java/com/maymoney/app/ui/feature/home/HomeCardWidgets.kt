@@ -81,9 +81,8 @@ private fun FixedCard(title: String, rows: List<Pair<String, String>>, modifier:
     Column(
         modifier = modifier
             .then(Modifier.pressScale(source))
-            .clip(shape)
-            .background(CssAngleGradient(145f, listOf(HomeColors.FixedCardStart, HomeColors.FixedCardEnd)))
-            .border(1.dp, HomeColors.FixedCardBorder, shape)
+            // نمونهٔ طراحی ۲ (D2): سطح کارت با سایهٔ نرم به‌جای گرادیان و حاشیه.
+            .homeCard(shape)
             .clickable(interactionSource = source, indication = null, onClick = onClick)
             .padding(horizontal = 14.5.dp, vertical = 13.75.dp),
     ) {
@@ -150,13 +149,8 @@ internal fun WidgetCard(
 ) {
     // نمونهٔ طراحی (مالک ۲۰۲۶-۱۲-۳۰): گوشهٔ کارت ۱۶dp (پیش‌تر ۲۲٫۵).
     val shape = com.maymoney.app.ui.components.AppButtonDefaults.CardShape
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(HomeColors.WidgetSurface)
-            .border(1.dp, HomeColors.Border, shape),
-    ) {
+    // نمونهٔ طراحی ۲ (D2): سطح سفید با سایهٔ نرم به‌جای حاشیه.
+    Box(modifier = Modifier.fillMaxWidth().homeCard(shape)) {
         Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
             Row(
                 modifier = Modifier
@@ -171,7 +165,8 @@ internal fun WidgetCard(
                     verticalAlignment = if (compact) Alignment.Top else Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(9.375.dp),
                 ) {
-                    IconBox(30.dp, HomeColors.Chip, HomeColors.WidgetIconBorder) { iconContent?.invoke() ?: LucideIcon(icon, 16.dp, iconTint) }
+                    // D6: چیپ یک‌دست (اندازه/شکل یکسان، زمینهٔ کم‌رنگ هم‌خانوادهٔ آیکون).
+                    HomeIconChip(iconTint) { iconContent?.invoke() ?: LucideIcon(icon, 17.dp, iconTint) }
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(7.5.dp),
                         verticalArrangement = Arrangement.spacedBy(7.5.dp),
@@ -254,9 +249,8 @@ internal fun ReceivablesPayablesWidget(cards: HomeCardsUi, onAction: (HomeAction
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(shape)
-                .background(HomeColors.WidgetSurface)
-                .border(1.dp, HomeColors.Border, shape)
+                // D2: جعبهٔ درونی بی حاشیه با زمینهٔ کم‌رنگ.
+                .homeInset(shape)
                 .clickable(onClick = open)
                 .padding(12.25.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -275,7 +269,7 @@ internal fun ReceivablesPayablesWidget(cards: HomeCardsUi, onAction: (HomeAction
 @Composable
 private fun PeopleAmount(icon: Lucide, tone: HomeTone, label: String, value: String, valueColor: Color, modifier: Modifier) {
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
-        IconBox(30.dp, tone.soft(0.15f), null) { LucideIcon(icon, 16.dp, tone.icon) }
+        HomeIconChip(icon, tone.icon)
         Column {
             WebText(label, 10f, HomeColors.TextMuted, HomeColors.InheritedWeight, lineHeight = 13.33f)
             WebText(value, 11.25f, valueColor, FontWeight.Bold, lineHeight = 15f)
@@ -294,20 +288,4 @@ internal fun IconBox(size: Dp, background: Color, border: Color?, content: @Comp
             .then(if (border != null) Modifier.border(1.dp, border, shape) else Modifier),
         contentAlignment = Alignment.Center,
     ) { content() }
-}
-
-/** `linear-gradient(<angle>deg, …)` با همان طول خط گرادیان CSS (مستقل از جهت متن). */
-private class CssAngleGradient(private val angleDeg: Float, private val colors: List<Color>) : ShaderBrush() {
-    override fun createShader(size: Size): Shader {
-        val rad = Math.toRadians(angleDeg.toDouble())
-        val dx = sin(rad).toFloat()
-        val dy = -cos(rad).toFloat()
-        val half = ((abs(size.width * sin(rad)) + abs(size.height * cos(rad))) / 2).toFloat()
-        val cx = size.width / 2
-        val cy = size.height / 2
-        return LinearGradientShader(Offset(cx - dx * half, cy - dy * half), Offset(cx + dx * half, cy + dy * half), colors)
-    }
-
-    override fun equals(other: Any?) = other is CssAngleGradient && other.angleDeg == angleDeg && other.colors == colors
-    override fun hashCode() = 31 * angleDeg.hashCode() + colors.hashCode()
 }

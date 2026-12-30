@@ -55,12 +55,15 @@ test('B183/B184: animated startup splash waits for the first-run decision', () =
   assert.match(read(`${ui}/feature/onboarding/OnboardingViewModel.kt`), /copy\(visible = false, startResolved = true\)/);
 });
 
-test('bottom tab bar 72dp, 26dp icons, 12sp labels, tinted pill; shared buttons 52dp / radius 14; cards 16dp', () => {
+// UI-M2 (N7/B185، مالک ۲۰۲۶-۱۲-۳۰ ۲۲:۴۰): نوار ۷۲dp نمونهٔ اول با طرح تازهٔ تأییدشده جایگزین شد (۶۴dp، آیکون ۲۴، برچسب ۱۱٫۵، قرص
+// پررنگ NavPill)؛ همان بررسی‌ها با مقدارهای تازه (تغییر عمدی تأییدشده، نه سست‌تر). جزئیات در tests/native-ui-design-sample-2.test.cjs.
+test('bottom tab bar 64dp (UI-M2), 24dp icons, 11.5sp labels, primary-tinted pill; shared buttons 52dp / radius 14; cards 16dp', () => {
   const home = read(`${ui}/feature/home/HomeScreen.kt`);
-  assert.match(home, /\.height\(72\.dp\)/);
-  assert.match(home, /LucideIcon\(icon, 26\.dp, tint/);
-  assert.match(home, /WebText\(label, 12f, labelColor/);
-  assert.match(home, /NavActiveIcon\.copy\(alpha = 0\.16f\)/);
+  assert.match(home, /internal const val NAV_HEIGHT_DP = 64/);
+  assert.match(home, /\.height\(NAV_HEIGHT_DP\.dp\)/);
+  assert.match(home, /LucideIcon\(icon, 24\.dp, tint/);
+  assert.match(home, /WebText\(label, 11\.5f, tint/);
+  assert.match(home, /background\(if \(active\) HomeColors\.NavPill else Color\.Transparent\)/);
   assert.doesNotMatch(home.slice(home.indexOf('internal fun HomeBottomNav')), /windowInsetsPadding\(WindowInsets\.navigationBars\)/);
   const button = read(`${ui}/components/AppButton.kt`);
   assert.match(button, /val Height: Dp = 52\.dp/);

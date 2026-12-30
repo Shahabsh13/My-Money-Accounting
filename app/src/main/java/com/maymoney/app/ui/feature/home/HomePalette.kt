@@ -227,6 +227,45 @@ class HomePalette private constructor(val isLight: Boolean) {
     val NavItemIcon = pick(0xFF94A3B8, 0xFF667684)
     val NavItemLabel = pick(0xFF94A3B8, 0xFF485565)
 
+    // ── نمونهٔ طراحی ۲ (UI-M2، تأیید مالک ۲۰۲۶-۱۲-۳۰ ۲۲:۴۰؛ بیرون از هم‌ارزی WebView) ──
+    /** D2: سطح کارت‌ها — سفید با سایهٔ بسیار نرم در روشن؛ در تیره یک پله روشن‌تر از صفحه با خط ۶٪ سفید (سایه در تیره دیده نمی‌شود). */
+    val CardSurface = pick(0xFF161B22, 0xFFFFFFFF)
+    val CardStroke: Color? = if (isLight) null else Color(0x10FFFFFF)
+    val CardShadow: Color = if (isLight) Color(0x2E0F2A3A) else Color.Transparent
+    val CardElevationDp: Float = if (isLight) 5f else 0f
+    /** جعبه‌های درون کارت (نوار اشخاص، حالت خالی). */
+    val CardInset = pick(0xFF1E242D, 0xFFF3F6F9)
+
+    /** D4/D5: مبلغ صفر کم‌رنگ؛ «ریال» کوچک‌تر و کم‌رنگ‌تر از عدد. */
+    val AmountMuted = pick(0xFF5F6B7A, 0xFF9AA6B2)
+    val EmptyIcon = pick(0xFF7A8796, 0xFF8C99A6)
+
+    /** D6: چیپ آیکون عنوان ویجت‌ها — یک اندازه، یک شکل، زمینهٔ کم‌رنگ هم‌خانوادهٔ آیکون. */
+    val IconChipAlpha: Float = if (isLight) 0.12f else 0.16f
+
+    /** D7: اسکلت بارگذاری. */
+    val SkeletonBase = pick(0xFF1C222A, 0xFFE7EDF2)
+    val SkeletonHighlight = pick(0xFF29313B, 0xFFF7F9FB)
+
+    /** D3: کارت «موجودی کل» حس کارت بانکی — گرادیان سبز ملایم مورب، طرح محو، سایهٔ سبز. */
+    val HeroCardGradient: List<Color> = if (isLight) {
+        listOf(Color(0xFF34957B), Color(0xFF27795F), Color(0xFF1C604E))
+    } else {
+        listOf(Color(0xFF0F3F39), Color(0xFF0B302D), Color(0xFF082224))
+    }
+    val HeroPattern: Color = if (isLight) Color(0x1CFFFFFF) else Color(0x1434D399)
+    val HeroCardStroke: Color? = if (isLight) null else Color(0x3334D399)
+    val HeroShadow: Color = if (isLight) Color(0x662B806B) else Color.Transparent
+    val HeroMutedValue: Color = if (isLight) Color(0xB3FFFFFF) else Color(0x99CBD5E1)
+
+    /** N7: نوار پایین تازه — سطح سفید/تیره با سایهٔ نرم بالا، قرص پررنگ‌تر، آیکون و برچسب رنگ اصلی در زبانهٔ فعال. */
+    val NavSurface = pick(0xFF141920, 0xFFFFFFFF)
+    val NavShadow: Color = if (isLight) Color(0x1A0F2A3A) else Color(0x66000000)
+    val NavTopLine: Color = if (isLight) Color(0x0F0F2A3A) else Color(0x12FFFFFF)
+    val NavPill = pick(Color(0x3300BC7D), Color(0xFFD3EFE4))
+    val NavPillContent = pick(0xFF34D399, 0xFF047857)
+    val NavIdle = pick(0xFF8D99A8, 0xFF6F7D8A)
+
     companion object {
         /** تم تیره (پیش‌فرض WebView). */
         val Dark = HomePalette(isLight = false)

@@ -676,6 +676,8 @@ private fun LoanSelect(schedule: LoanScheduleView, p: LoansPalette, onLoan: (Leg
             LucideIcon(Lucide.ChevronDown, 14.dp, p.SelectText)
         }
         if (open) {
+            // N12/B189: Back فهرست باز را می‌بندد و روی همین صفحه می‌ماند.
+            androidx.activity.compose.BackHandler { open = false }
             Column(Modifier.fillMaxWidth().box(p.SelectBg, p.SelectBorder, 11.25.dp)) {
                 schedule.options.forEach { (id, label) ->
                     Box(Modifier.fillMaxWidth().tap { open = false; onLoan(id) }.padding(horizontal = 12.25.dp, vertical = 7.5.dp)) {

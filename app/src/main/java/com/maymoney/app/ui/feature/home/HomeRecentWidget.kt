@@ -58,9 +58,7 @@ internal fun RecentTransactionsWidget(rows: List<RecentRowUi>, onAction: (HomeAc
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(shape)
-                .background(HomeColors.WidgetSurface)
-                .border(1.dp, HomeColors.Border, shape)
+                .homeInset(shape)
                 .padding(1.dp),
         ) {
             if (rows.isEmpty()) {

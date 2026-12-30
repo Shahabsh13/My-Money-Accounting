@@ -41,6 +41,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.gestures.detectDragGestures
+import kotlinx.coroutines.launch
 
 /**
  * سامانهٔ حرکت مرکزی (نمونهٔ طراحی تأییدشدهٔ مالک ۲۰۲۶-۱۲-۳۰ ۲۰:۴۲؛ ممیزی «حرکت و طراحی — نمونه»). همهٔ فنرها و زمان‌ها فقط
@@ -73,6 +76,26 @@ object Motion {
     /** کشیدن برگه به پایین بیش از این (dp) یا با سرعت بیش از [SHEET_FLING_DP_PER_S] آن را می‌بندد. */
     const val SHEET_DISMISS_DP: Float = 110f
     const val SHEET_FLING_DP_PER_S: Float = 1200f
+
+    /**
+     * N9/B187: گام‌های فرم شروع کار هر دو با تمام پهنا جابه‌جا می‌شوند (گام تازه از جلو، گام قبل تا بیرون از لبهٔ دیگر) و گام قبل زود
+     * محو می‌شود؛ ظرف بریده می‌شود ([stepTransform]). جابه‌جایی ۲۲٪ صفحه‌ها برای گام‌های بی‌زمینه روی هم می‌افتاد.
+     */
+    const val STEP_FADE_OUT_MS: Int = 140
+    const val STEP_FADE_IN_MS: Int = 220
+
+    /**
+     * N11/B188: پیام کوتاه پایین صفحه با کشیدن بسته می‌شود — افقی بیش از [TOAST_DISMISS_DP] (همان ۷۰px اسکریپت 078 WebView) یا
+     * به پایین بیش از [TOAST_DISMISS_DOWN_DP]، یا پرتاب سریع‌تر از [TOAST_FLING_DP_PER_S]؛ کدری مثل WebView `max(0.2, 1 - |dx|/250)`.
+     */
+    const val TOAST_DISMISS_DP: Float = 70f
+    const val TOAST_DISMISS_DOWN_DP: Float = 36f
+    const val TOAST_FADE_DP: Float = 250f
+    const val TOAST_FLING_DP_PER_S: Float = 900f
+    const val TOAST_OUT_MS: Int = 180
+
+    /** D7: یک گذر درخشش اسکلت بارگذاری خانه. */
+    const val SHIMMER_MS: Int = 1300
 
     fun <T> soft(): FiniteAnimationSpec<T> = spring(dampingRatio = DAMPING, stiffness = STIFFNESS_SCREEN)
 
@@ -112,6 +135,23 @@ object Motion {
         // صفحهٔ عمیق‌تر همیشه رو است: هنگام باز شدن روی صفحهٔ قبلی می‌آید و هنگام بستن از رویش کنار می‌رود.
         return transform.apply { targetContentZIndex = if (forward) depthTo.toFloat() else depthTo.toFloat() - 0.5f }
     }
+
+    /**
+     * N9/B187: جابه‌جایی گام‌های فرم شروع کار ([from]/[to] شمارهٔ گام). هر دو گام تمام پهنا حرکت می‌کنند پس هیچ‌گاه روی هم نمی‌افتند؛
+     * همراه `SizeTransform(clip = true)` و `clipToBounds` ظرف به کار می‌رود.
+     */
+    fun stepTransform(from: Int, to: Int, rtl: Boolean = true): ContentTransform {
+        val ahead = if (rtl) -1 else 1
+        val dir = if (to >= from) ahead else -ahead
+        return (slideInHorizontally(screenOffset) { w -> dir * w } + fadeIn(tween(STEP_FADE_IN_MS, easing = FastOutSlowInEasing))) togetherWith
+            (slideOutHorizontally(screenOffset) { w -> -dir * w } + fadeOut(tween(STEP_FADE_OUT_MS, easing = FastOutSlowInEasing)))
+    }
+
+    /**
+     * D7: حرکت‌های تزئینی بی‌پایان (درخشش اسکلت) فقط وقتی «مقیاس مدت انیمیشن» سیستم صفر نیست؛ با انیمیشن خاموش اسکلت ایستا است.
+     */
+    fun animationsEnabled(context: android.content.Context): Boolean =
+        android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f
 
     /**
      * عدد درون متن مبلغ (رقم فارسی یا لاتین، جداکنندهٔ «,» یا «٬») را برای شمارش جدا می‌کند؛ بی عدد یا بیش از ۱۵ رقم ⇒ null.
@@ -254,3 +294,67 @@ fun rememberListSettled(): Boolean {
     LaunchedEffect(Unit) { settled = true }
     return settled
 }
+
+/**
+ * N11/B188: کشیدن برای بستن پیام کوتاه پایین صفحه (افقی هر دو سو و رو به پایین)؛ زمان‌سنج خود پیام دست نمی‌خورد. لمس کوتاه (زیر
+ * آستانهٔ کشیدن) به دکمه‌های درون پیام («برگرداندن») می‌رسد. [key] شناسهٔ پیام: پیام تازه از جای اصلی شروع می‌کند.
+ */
+fun Modifier.swipeToDismiss(key: Any?, onDismiss: () -> Unit): Modifier = composed {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var dx by remember(key) { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    var dy by remember(key) { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    var leaving by remember(key) { mutableStateOf(false) }
+    val dismissX = with(density) { Motion.TOAST_DISMISS_DP.dp.toPx() }
+    val dismissY = with(density) { Motion.TOAST_DISMISS_DOWN_DP.dp.toPx() }
+    val fadeX = with(density) { Motion.TOAST_FADE_DP.dp.toPx() }
+    val fling = with(density) { Motion.TOAST_FLING_DP_PER_S.dp.toPx() }
+    val tracker = remember(key) { androidx.compose.ui.input.pointer.util.VelocityTracker() }
+    fun settle() {
+        scope.launch { androidx.compose.animation.core.animate(dx, 0f, animationSpec = Motion.press()) { v, _ -> dx = v } }
+        scope.launch { androidx.compose.animation.core.animate(dy, 0f, animationSpec = Motion.press()) { v, _ -> dy = v } }
+    }
+    this
+        .pointerInput(key) {
+            detectDragGestures(
+                onDragStart = { tracker.resetTracking() },
+                onDragCancel = { if (!leaving) settle() },
+                onDragEnd = {
+                    if (leaving) return@detectDragGestures
+                    val v = tracker.calculateVelocity()
+                    val horizontal = kotlin.math.abs(dx) > dismissX ||
+                        (kotlin.math.abs(v.x) > fling && kotlin.math.abs(v.x) > kotlin.math.abs(v.y) && kotlin.math.sign(v.x) == kotlin.math.sign(dx))
+                    val down = dy > dismissY || (v.y > fling && v.y > kotlin.math.abs(v.x))
+                    if (horizontal || down) {
+                        leaving = true
+                        scope.launch {
+                            val spec = tween<Float>(Motion.TOAST_OUT_MS, easing = FastOutSlowInEasing)
+                            if (horizontal) {
+                                val target = kotlin.math.sign(if (dx != 0f) dx else v.x) * (size.width + dismissX)
+                                androidx.compose.animation.core.animate(dx, target, animationSpec = spec) { value, _ -> dx = value }
+                            } else {
+                                androidx.compose.animation.core.animate(dy, size.height * 2f, animationSpec = spec) { value, _ -> dy = value }
+                            }
+                            onDismiss()
+                        }
+                    } else {
+                        settle()
+                    }
+                },
+            ) { change, drag ->
+                if (leaving) return@detectDragGestures
+                change.consume()
+                tracker.addPosition(change.uptimeMillis, change.position)
+                dx += drag.x
+                dy = (dy + drag.y).coerceAtLeast(0f)
+            }
+        }
+        .graphicsLayer {
+            translationX = dx
+            translationY = dy
+            alpha = kotlin.math.max(0.2f, 1f - kotlin.math.max(kotlin.math.abs(dx) / fadeX, dy / (dismissY * 4f)))
+        }
+}
+
+/** همان [swipeToDismiss] برای زنجیره‌هایی که با `Modifier.then` ساخته می‌شوند. */
+fun swipeToDismissOf(key: Any?, onDismiss: () -> Unit): Modifier = Modifier.swipeToDismiss(key, onDismiss)

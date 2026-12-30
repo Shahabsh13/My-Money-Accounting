@@ -50,27 +50,16 @@ internal fun CategoryDonutWidget(
 ) {
     // نمونهٔ طراحی (مالک ۲۰۲۶-۱۲-۳۰): گوشهٔ کارت ۱۶dp (پیش‌تر ۲۲٫۵).
     val shape = com.maymoney.app.ui.components.AppButtonDefaults.CardShape
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(HomeColors.WidgetSurface)
-            .border(1.dp, HomeColors.Border, shape),
-    ) {
+    // نمونهٔ طراحی ۲ (D2): سطح سفید با سایهٔ نرم به‌جای حاشیه.
+    Box(modifier = Modifier.fillMaxWidth().homeCard(shape)) {
         Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(end = 30.dp),
                 verticalArrangement = Arrangement.spacedBy(9.375.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
-                    Box(
-                        modifier = Modifier
-                            .size(30.dp)
-                            .clip(RoundedCornerShape(11.25.dp))
-                            .background(HomeColors.Cyan.soft(0.15f))
-                            .border(1.dp, HomeColors.Cyan.softBorder(0.25f), RoundedCornerShape(11.25.dp)),
-                        contentAlignment = Alignment.Center,
-                    ) { LucideIcon(Lucide.ChartPie, 16.dp, HomeColors.Cyan.icon) }
+                    // D6: چیپ یک‌دست.
+                    HomeIconChip(Lucide.ChartPie, HomeColors.Cyan.icon)
                     WebText("نمودار دایره‌ای دسته‌ها", 13.125f, HomeColors.TextPrimary, FontWeight.Bold, lineHeight = 18.75f)
                 }
                 ChartPeriodTabs(ui.period, onPeriod, Modifier.align(Alignment.End), includeToday = true)
@@ -91,7 +80,7 @@ internal fun CategoryDonutWidget(
             Box(Modifier.height(11.25.dp + 3.75.dp))
             val empty = ui.emptyText
             if (empty != null) {
-                EmptyDashed(empty)
+                EmptyDashed(empty, Lucide.ChartPie)
             } else {
                 Column(
                     modifier = Modifier.fillMaxWidth(),

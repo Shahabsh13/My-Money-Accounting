@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
@@ -105,12 +106,14 @@ internal fun OnboardingWizardScreen(state: OnboardingUiState, actions: Onboardin
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)) {
                 Box(Modifier.fillMaxWidth().heightIn(min = minHeight), contentAlignment = Alignment.Center) {
                     WizardCard(p) {
-                        // نمونهٔ حرکت (مالک ۲۰۲۶-۱۲-۳۰): گام بعد با فنر از جلو (در RTL از چپ) می‌آید و گام قبل کمی عقب می‌رود؛ «قبلی» برعکس.
-                        // ارتفاع کارت هم با فنر به گام تازه می‌رسد.
+                        // نمونهٔ حرکت (مالک ۲۰۲۶-۱۲-۳۰): گام بعد با فنر از جلو (در RTL از چپ) می‌آید؛ «قبلی» برعکس. ارتفاع کارت هم با فنر به
+                        // گام تازه می‌رسد. N9/B187: هر دو گام تمام پهنا جابه‌جا می‌شوند (`Motion.stepTransform`) و ظرف بریده می‌شود؛ با
+                        // `screenTransform` گام قبل فقط ۲۲٪ عقب می‌رفت و چون گام‌ها زمینه ندارند فیلدهای دو گام روی هم دیده می‌شدند.
                         androidx.compose.animation.AnimatedContent(
                             targetState = state.step,
+                            modifier = Modifier.fillMaxWidth().clipToBounds(),
                             transitionSpec = {
-                                com.maymoney.app.ui.motion.Motion.screenTransform(initialState.ordinal, targetState.ordinal)
+                                com.maymoney.app.ui.motion.Motion.stepTransform(initialState.ordinal, targetState.ordinal)
                                     .using(androidx.compose.animation.SizeTransform(clip = true) { _, _ -> com.maymoney.app.ui.motion.Motion.listSize() })
                             },
                             label = "onboarding-step",

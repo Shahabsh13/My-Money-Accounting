@@ -55,9 +55,7 @@ internal fun LoansWidget(ui: LoansUi, onAction: (HomeAction) -> Unit) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(shape)
-                .background(HomeColors.WidgetSurface)
-                .border(1.dp, HomeColors.Border, shape)
+                .homeInset(shape)
                 .clickable(onClick = open)
                 .padding(12.25.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -98,9 +96,7 @@ internal fun BanksWidget(rows: List<BankRowUi>, onAction: (HomeAction) -> Unit, 
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(shape)
-                    .background(HomeColors.WidgetSurface)
-                    .border(1.dp, HomeColors.Border, shape)
+                    .homeInset(shape)
                     .padding(vertical = 23.5.dp),
                 contentAlignment = Alignment.Center,
             ) { WebText("حساب بانکی فعالی ثبت نشده است.", 11.25f, HomeColors.EmptyStrongText, HomeColors.InheritedWeight, lineHeight = 15f) }
@@ -108,9 +104,7 @@ internal fun BanksWidget(rows: List<BankRowUi>, onAction: (HomeAction) -> Unit, 
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(shape)
-                    .background(HomeColors.WidgetSurface)
-                    .border(1.dp, HomeColors.Border, shape)
+                    .homeInset(shape)
                     .padding(1.dp),
             ) {
                 rows.forEachIndexed { index, row ->

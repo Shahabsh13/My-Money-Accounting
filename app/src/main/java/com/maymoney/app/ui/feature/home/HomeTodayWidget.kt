@@ -44,45 +44,50 @@ import com.maymoney.app.ui.theme.Vazirmatn
  * صفحهٔ WebView در ۳۹۳dp. padding هرجا border یک‌پیکسلی هست یک dp بیشتر است (padding داخل border در CSS).
  */
 @Composable
-internal fun TodayTransactionsWidget(today: HomeTodayUi, onOpenTransaction: (Int) -> Unit) {
+internal fun TodayTransactionsWidget(today: HomeTodayUi, onOpenTransaction: (Int) -> Unit, onAction: (HomeAction) -> Unit = {}) {
     // space-y-4 بین دو بخش.
     Column(verticalArrangement = Arrangement.spacedBy(15.dp)) {
         today.expenses?.let {
-            TodaySection("todayExpenses", "هزینه‌های امروز", "هیچ هزینه‌ای برای امروز ثبت نشده است.", it, expense = true, onOpenTransaction)
+            TodaySection("todayExpenses", "هزینه‌های امروز", "هیچ هزینه‌ای برای امروز ثبت نشده است.", it, expense = true, onOpenTransaction) {
+                onAction(HomeAction.Expense)
+            }
         }
         today.incomes?.let {
-            TodaySection("todayIncomes", "درآمدهای امروز", "هیچ درآمدی برای امروز ثبت نشده است.", it, expense = false, onOpenTransaction)
+            TodaySection("todayIncomes", "درآمدهای امروز", "هیچ درآمدی برای امروز ثبت نشده است.", it, expense = false, onOpenTransaction) {
+                onAction(HomeAction.Income)
+            }
         }
     }
 }
 
+/** D4: پیوند حالت خالی که فرم ثبت را با همان نوع باز می‌کند (همان کار دکمه‌های «پرداخت»/«دریافت» خانه). */
+internal const val TODAY_EMPTY_EXPENSE_LINK = "ثبت اولین هزینه"
+internal const val TODAY_EMPTY_INCOME_LINK = "ثبت اولین درآمد"
+
 @Composable
-private fun TodaySection(menuKey: String, title: String, emptyText: String, section: TodaySectionUi, expense: Boolean, onOpen: (Int) -> Unit) {
+private fun TodaySection(
+    menuKey: String,
+    title: String,
+    emptyText: String,
+    section: TodaySectionUi,
+    expense: Boolean,
+    onOpen: (Int) -> Unit,
+    onAdd: () -> Unit,
+) {
     val tone = if (expense) HomeColors.Rose else HomeColors.Emerald
     val icon = if (expense) Lucide.ArrowUpLeft else Lucide.ArrowDownRight
     // نمونهٔ طراحی (مالک ۲۰۲۶-۱۲-۳۰): گوشهٔ کارت ۱۶dp (پیش‌تر ۲۲٫۵).
     val shape = com.maymoney.app.ui.components.AppButtonDefaults.CardShape
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(HomeColors.WidgetSurface)
-            .border(1.dp, HomeColors.Border, shape),
-    ) {
+    // نمونهٔ طراحی ۲ (D2): سطح سفید با سایهٔ نرم به‌جای حاشیه.
+    Box(modifier = Modifier.fillMaxWidth().homeCard(shape)) {
         Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(end = 30.dp, bottom = 3.75.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(9.375.dp),
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(30.dp)
-                        .clip(RoundedCornerShape(11.25.dp))
-                        .background(tone.soft(0.15f))
-                        .border(1.dp, tone.softBorder(0.25f), RoundedCornerShape(11.25.dp)),
-                    contentAlignment = Alignment.Center,
-                ) { LucideIcon(icon, 16.dp, tone.icon) }
+                // D6: چیپ یک‌دست.
+                HomeIconChip(icon, tone.icon)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
                     WebText(title, 13.125f, HomeColors.TextPrimary, FontWeight.Bold, lineHeight = 18.75f)
                     section.badge?.let { CountBadge(it, tone) }
@@ -90,8 +95,12 @@ private fun TodaySection(menuKey: String, title: String, emptyText: String, sect
             }
             Box(Modifier.height(11.25.dp))
             when (section.empty) {
-                TodayEmpty.Compact -> EmptyBox(emptyText, RoundedCornerShape(14.dp), horizontal = 13f, vertical = 10f)
-                TodayEmpty.Filtered -> EmptyBox(emptyText, RoundedCornerShape(15.dp), horizontal = 16f, vertical = 16f)
+                // D4: آیکون کوچک و پیوند «ثبت اولین …» به‌جای جعبهٔ خاکستری ساده. «Filtered» (همهٔ ردیف‌ها پنهان) سند دارد ⇒ بی پیوند.
+                TodayEmpty.Compact -> HomeEmptyState(
+                    icon, emptyText, tone.icon,
+                    link = if (expense) TODAY_EMPTY_EXPENSE_LINK else TODAY_EMPTY_INCOME_LINK, onLink = onAdd,
+                )
+                TodayEmpty.Filtered -> HomeEmptyState(icon, emptyText, tone.icon)
                 null -> RowsList(section.rows, expense, tone, onOpen)
             }
         }
@@ -113,28 +122,13 @@ private fun CountBadge(text: String, tone: HomeTone) {
 }
 
 @Composable
-private fun EmptyBox(text: String, shape: RoundedCornerShape, horizontal: Float, vertical: Float) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(HomeColors.Chip)
-            .border(1.dp, HomeColors.Border, shape)
-            .padding(horizontal = horizontal.dp, vertical = vertical.dp),
-        contentAlignment = Alignment.Center,
-    ) { WebText(text, 11.25f, HomeColors.TodayEmptyText, HomeColors.InheritedWeight, lineHeight = 15f) }
-}
-
-@Composable
 private fun RowsList(rows: List<TodayRowUi>, expense: Boolean, tone: HomeTone, onOpen: (Int) -> Unit) {
     val shape = RoundedCornerShape(14.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            // D2: فهرست درون کارت بی حاشیه (ردیف‌ها زمینهٔ خود را دارند).
             .clip(shape)
-            .background(HomeColors.WidgetSurface)
-            .border(1.dp, HomeColors.Border, shape)
-            .padding(1.dp)
             // نمونهٔ حرکت (بند ۴): افزودن/حذف ردیف نرم باز و جمع می‌شود به‌جای پرش.
             .animateContentSize(com.maymoney.app.ui.motion.Motion.listSize()),
     ) {

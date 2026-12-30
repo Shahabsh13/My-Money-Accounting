@@ -113,7 +113,8 @@ fun JalaliDatePickerSheet(
     var dragPx by remember { mutableFloatStateOf(0f) }
     val scope = rememberCoroutineScope()
     val haptics = rememberHaptics()
-    BackHandler(enabled = !closing, onBack = onDismiss)
+    // N12/B189: Back فقط برگه را می‌بندد؛ در مدت فنر خروج هم Back گرفته می‌شود (بی‌اثر) تا به صفحهٔ زیر نرسد و از آن بیرون نرود.
+    BackHandler { if (!closing) onDismiss() }
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,

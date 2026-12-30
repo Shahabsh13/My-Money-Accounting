@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.absoluteOffset
+import androidx.compose.ui.AbsoluteAlignment
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -57,6 +59,7 @@ import com.maymoney.app.domain.model.HomeWidgetsText
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import kotlin.math.roundToInt
+import com.maymoney.app.ui.motion.swipeToDismiss
 
 /**
  * منوی «…» ویجت‌های خانه (فاز C، C-8b؛ `fc` در 067): دکمهٔ ۲۹٫۲۵ گوشهٔ چپ بالای هر کارت (`absolute left-2.5 top-2.5`) و منوی
@@ -103,19 +106,27 @@ internal fun WidgetMenuOverlay(menu: WidgetMenuState, onManage: () -> Unit, onRe
     var origin by remember { mutableStateOf(Offset.Zero) }
     val anchor = menu.anchors[key]
     val density = LocalDensity.current
-    Box(
+    BoxWithConstraints(
         Modifier.fillMaxSize()
             .onGloballyPositioned { origin = it.positionInRoot() }
             .pointerInput(key) { detectTapGestures { onDismiss() } },
     ) {
         if (anchor != null) {
-            val x = with(density) { (anchor.left - origin.x).roundToInt() }
+            // N8/B186: جای منو با مختصات مطلق (از چپ صفحه) مثل `absolute left-0 top-9` WebView: لبهٔ چپ منو = لبهٔ چپ دکمهٔ «…»
+            // (گوشهٔ چپ کارت در RTL)، ۳۳٫۷۵ زیر بالای دکمه. پیش‌تر `Modifier.offset` درون جعبهٔ RTL آینه می‌شد و منو از سمت راست
+            // زیر عنوان باز می‌شد. لبه‌ها درون صفحه می‌مانند.
+            val menuWidth = with(density) { MENU_WIDTH.toPx() }
+            val edge = with(density) { 8.dp.toPx() }
+            val maxX = (constraints.maxWidth - menuWidth - edge).coerceAtLeast(edge)
+            val x = (anchor.left - origin.x).coerceIn(edge, maxX).roundToInt()
             val y = with(density) { (anchor.top - origin.y + 33.75.dp.toPx()).roundToInt() }
             val shape = RoundedCornerShape(15.dp)
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 Column(
-                    Modifier.offset { IntOffset(x, y) }
-                        .width(155.dp)
+                    Modifier.align(AbsoluteAlignment.TopLeft)
+                        .absoluteOffset { IntOffset(x, y) }
+                        .width(MENU_WIDTH)
+                        .testTag(MENU_TAG)
                         .shadow(25.dp, shape, ambientColor = Color(0x40000000), spotColor = Color(0x40000000))
                         .clip(shape)
                         .background(HomeColors.MenuBg)
@@ -136,6 +147,12 @@ internal fun WidgetMenuOverlay(menu: WidgetMenuState, onManage: () -> Unit, onRe
     }
 }
 
+/** پهنای منوی «…» (`w-[155px]` در `fc`). */
+internal val MENU_WIDTH = 155.dp
+
+/** برچسب آزمون جعبهٔ منو (N8/B186). */
+internal const val MENU_TAG = "home-widget-menu"
+
 @Composable
 private fun MenuItem(label: String, icon: Lucide, iconColor: Color, textColor: Color, bg: Color, onClick: () -> Unit) {
     Row(
@@ -152,10 +169,11 @@ private fun MenuItem(label: String, icon: Lucide, iconColor: Color, textColor: C
 
 /**
  * پیام کوتاه محلی خانه (`W`، `fixed bottom-20 left-1/2 -translate-x-1/2`): حداکثر نیم پهنای صفحه (متن بلند دوسطری می‌شود)،
- * ۷۵ بالاتر از پایین، `px-4 py-2 rounded-2xl` با حاشیه، `circle-check` ۱۵ زمردی و متن ۱۱٫۲۵/۱۵. لمس نمی‌گیرد.
+ * ۷۵ بالاتر از پایین، `px-4 py-2 rounded-2xl` با حاشیه، `circle-check` ۱۵ زمردی و متن ۱۱٫۲۵/۱۵. N11/B188: با [onDismiss] کشیدن
+ * افقی یا رو به پایین آن را می‌بندد (زمان‌سنج میزبان می‌ماند).
  */
 @Composable
-fun HomeToast(toast: HomeToastUi, themeRaw: String?, modifier: Modifier = Modifier) {
+fun HomeToast(toast: HomeToastUi, themeRaw: String?, modifier: Modifier = Modifier, onDismiss: (() -> Unit)? = null) {
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalHomePalette provides HomePalette.forTheme(themeRaw),
@@ -167,6 +185,8 @@ fun HomeToast(toast: HomeToastUi, themeRaw: String?, modifier: Modifier = Modifi
             Row(
                 Modifier
                     .widthIn(max = maxWidth / 2)
+                    // N11/B188: کشیدن افقی یا رو به پایین پیام را پیش از پایان زمانش می‌بندد.
+                    .then(if (onDismiss != null) Modifier.swipeToDismiss(toast.id, onDismiss) else Modifier)
                     .shadow(12.dp, shape, ambientColor = Color(0x1A000000), spotColor = Color(0x1A000000))
                     .clip(shape)
                     .background(HomeColors.HomeToastBg)

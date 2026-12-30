@@ -266,26 +266,17 @@ private fun BoxScope.SaveButton(p: ProfilePalette, onSave: () -> Unit) {
 /**
  * پیام کوتاه `.hn-toast` (078 + 235): ۸۸ بالای پایین صفحه، پهنای `min(92vw, 420px)` (۳۶۱٫۵)، `rounded 16`، زمینهٔ
  * `rgba(28,25,23,.97)` در هر دو تم، متن ۱۳/۲۰٫۸ و نوار زمردی ۳px که در ۳ ثانیه از چپ به راست جمع می‌شود (`transform-origin: right`).
- * کشیدن افقی بیش از ۷۰ آن را می‌بندد (مثل 078).
+ * کشیدن افقی بیش از ۷۰ (مثل 078) یا رو به پایین آن را می‌بندد (N11/B188).
  */
 @Composable
 private fun BoxScope.ProfileToast(toast: ProfileToastUi, onDismiss: () -> Unit) {
     val progress = remember(toast.id) { Animatable(1f) }
     LaunchedEffect(toast.id) { progress.animateTo(0f, tween(ProfileViewModel.TOAST_MS.toInt(), easing = LinearEasing)) }
-    var drag by remember(toast.id) { mutableFloatStateOf(0f) }
-    val density = LocalDensity.current
     val shape = RoundedCornerShape(16.dp)
     Column(
         Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp).width(361.5.dp)
-            .offset { IntOffset(drag.roundToInt(), 0) }
-            .draggable(
-                state = rememberDraggableState { delta -> drag += delta },
-                orientation = Orientation.Horizontal,
-                onDragStopped = {
-                    if (abs(drag) > with(density) { 70.dp.toPx() }) onDismiss()
-                    drag = 0f
-                },
-            )
+            // N11/B188: همان کشیدن برای بستن سراسری (افقی بیش از ۷۰ مثل 078، و رو به پایین).
+            .then(com.maymoney.app.ui.motion.swipeToDismissOf(toast.id, onDismiss))
             .clip(shape).background(ProfilePalette.ToastBg).border(1.dp, ProfilePalette.ToastBorder, shape),
     ) {
         FT(

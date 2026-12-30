@@ -49,13 +49,8 @@ import com.maymoney.app.ui.components.LucideIcon
 internal fun CategoryBarsWidget(ui: CategoryBarsUi, onPeriod: (CategoryPeriod) -> Unit, onMode: (Boolean) -> Unit) {
     // نمونهٔ طراحی (مالک ۲۰۲۶-۱۲-۳۰): گوشهٔ کارت ۱۶dp (پیش‌تر ۲۲٫۵).
     val shape = com.maymoney.app.ui.components.AppButtonDefaults.CardShape
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(HomeColors.WidgetSurface)
-            .border(1.dp, HomeColors.Border, shape),
-    ) {
+    // نمونهٔ طراحی ۲ (D2): سطح سفید با سایهٔ نرم به‌جای حاشیه.
+    Box(modifier = Modifier.fillMaxWidth().homeCard(shape)) {
         Column(modifier = Modifier.fillMaxWidth().padding(start = 12.25.dp, end = 12.25.dp, top = 12.25.dp + 7.5.dp, bottom = 12.25.dp)) {
             // سرستون: آیکون و عنوان، سپس زبانه‌های بازه در انتها (چپ).
             Column(
@@ -63,14 +58,8 @@ internal fun CategoryBarsWidget(ui: CategoryBarsUi, onPeriod: (CategoryPeriod) -
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
-                    Box(
-                        modifier = Modifier
-                            .size(26.25.dp)
-                            .clip(RoundedCornerShape(11.25.dp))
-                            .background(HomeColors.Amber.soft(0.15f))
-                            .border(1.dp, HomeColors.Amber.softBorder(0.25f), RoundedCornerShape(11.25.dp)),
-                        contentAlignment = Alignment.Center,
-                    ) { LucideIcon(Lucide.ChartColumn, 16.dp, HomeColors.BarsHeaderIcon) }
+                    // D6: چیپ یک‌دست (پیش‌تر ۲۶٫۲۵ با حاشیه).
+                    HomeIconChip(Lucide.ChartColumn, HomeColors.BarsHeaderIcon)
                     WebText("نمودار افقی سرفصل‌ها", 13.125f, HomeColors.TextPrimary, FontWeight.Bold, lineHeight = 18.75f)
                 }
                 ChartPeriodTabs(ui.period, onPeriod, Modifier.align(Alignment.End), includeToday = false)
@@ -100,26 +89,9 @@ internal fun CategoryBarsWidget(ui: CategoryBarsUi, onPeriod: (CategoryPeriod) -
 }
 
 @Composable
-internal fun EmptyDashed(text: String) {
-    val dashColor = HomeColors.Border
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(15.dp))
-            .background(HomeColors.WidgetSurface)
-            .drawBehind {
-                val stroke = 1.dp.toPx()
-                drawRoundRect(
-                    color = dashColor,
-                    topLeft = Offset(stroke / 2, stroke / 2),
-                    size = Size(size.width - stroke, size.height - stroke),
-                    cornerRadius = CornerRadius(15.dp.toPx() - stroke / 2),
-                    style = Stroke(width = stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3 * stroke, 3 * stroke))),
-                )
-            }
-            .padding(vertical = 31.dp),
-        contentAlignment = Alignment.Center,
-    ) { WebText(text, 11.25f, HomeColors.TextMuted, lineHeight = 15f) }
+internal fun EmptyDashed(text: String, icon: Lucide = Lucide.ChartColumn) {
+    // نمونهٔ طراحی ۲ (D4): حالت خالی نمودار با آیکون کوچک به‌جای جعبهٔ خط‌چین ساده (بی پیوند: بازهٔ خالی، نه «اولین» ثبت).
+    HomeEmptyState(icon, text, HomeColors.EmptyIcon)
 }
 
 @Composable
@@ -129,9 +101,7 @@ private fun BarRow(row: CategoryBarRowUi, expense: Boolean) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(HomeColors.WidgetSurface)
-            .border(1.dp, HomeColors.Border, shape)
+            .homeInset(shape)
             .padding(8.5.dp),
     ) {
         Row(

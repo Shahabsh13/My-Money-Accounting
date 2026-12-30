@@ -604,6 +604,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         val backupViewModel = provider[BackupViewModel::class.java]
         val exportedFilesViewModel = provider[ExportedFilesViewModel::class.java]
         val profileViewModel = provider[ProfileViewModel::class.java]
+        // D1 (UI-M2): لبه‌به‌لبه روی همهٔ نسخه‌ها و نوارهای سیستم شفاف؛ رنگشان را `SystemBarsRoute` از صفحهٔ فعال و تم می‌گذارد.
+        SystemBarInsets.edgeToEdge(window)
         applySystemBarInsetsLikeWebView()
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
@@ -815,9 +817,9 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 val addState by addViewModel.state.collectAsState()
                 BackHandler { closeAdd() }
                 // ۵ه-۱: Back اول انتخابگر حساب را می‌بندد (مثل اولویت Back در WebView).
-                BackHandler(enabled = addState.picker != 0) { addViewModel.openPicker(0) }
+                if (addState.picker != 0) BackHandler { addViewModel.openPicker(0) }
                 // ۵ه-۳: Back اگر صفحه‌کلید مبلغ باز است فقط آن را می‌بندد (`__hesabnoCloseAmountKeyboard`).
-                BackHandler(enabled = addState.keypad != null) { addViewModel.keypadClose() }
+                if (addState.keypad != null) BackHandler { addViewModel.keypadClose() }
                 // نمونهٔ حرکت (بند ۵): لرزش سبک ذخیره/حذف موفق، سپس بستن فرم مثل قبل.
                 val haptics = rememberHaptics()
                 LaunchedEffect(addState.saved, addState.deleted) {
@@ -827,11 +829,11 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     }
                 }
                 // C-1: Back اول پنجرهٔ قفل یا تأیید حذف را می‌بندد.
-                BackHandler(enabled = addState.deleteConfirm != null) { addViewModel.closeDeleteConfirm() }
-                BackHandler(enabled = addState.notice != null) { addViewModel.closeNotice() }
+                if (addState.deleteConfirm != null) BackHandler { addViewModel.closeDeleteConfirm() }
+                if (addState.notice != null) BackHandler { addViewModel.closeNotice() }
                 // C-2: Back برگهٔ پروژه/عضو و نمای تصویر پیوست را می‌بندد.
-                BackHandler(enabled = addState.more.sheet != null) { addViewModel.openOptionSheet(null) }
-                BackHandler(enabled = addState.attachment.viewerOpen) { addViewModel.setViewer(false) }
+                if (addState.more.sheet != null) BackHandler { addViewModel.openOptionSheet(null) }
+                if (addState.attachment.viewerOpen) BackHandler { addViewModel.setViewer(false) }
                 val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
                     uri?.let { AttachmentImageReader.read(applicationContext, it, addViewModel.attachmentPolicy) }?.let { (name, data) -> addViewModel.setAttachment(name, data) }
                 }
@@ -928,10 +930,10 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-6): دکمه‌های نوشتن وصل‌اند؛ Back
                 // اول صفحه‌کلید مبلغ، بعد انتخابگر سرفصل، پنجرهٔ مدل و فرم را می‌بندد.
                 BackHandler { openMore() }
-                BackHandler(enabled = budgetsState.form != null) { budgetsViewModel.closeForm() }
-                BackHandler(enabled = budgetsState.modelOpen) { budgetsViewModel.closeModel() }
-                BackHandler(enabled = budgetsState.picker != null) { budgetsViewModel.closePicker() }
-                BackHandler(enabled = budgetsState.keypad != null) { budgetsViewModel.keypadClose() }
+                if (budgetsState.form != null) BackHandler { budgetsViewModel.closeForm() }
+                if (budgetsState.modelOpen) BackHandler { budgetsViewModel.closeModel() }
+                if (budgetsState.picker != null) BackHandler { budgetsViewModel.closePicker() }
+                if (budgetsState.keypad != null) BackHandler { budgetsViewModel.keypadClose() }
                 BudgetsScreen(
                     state = budgetsState,
                     onBack = openMore,
@@ -1053,8 +1055,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 // بند ۹-۴: «گزارش هزینه و درآمد» از منوی پیشرفته؛ «‹» و Back به منو، Back اول برگهٔ ماه یا حباب ستون را می‌بندد.
                 val pnlState by expenseIncomeViewModel.state.collectAsState()
                 BackHandler { reportsViewModel.closeAdvancedReport() }
-                BackHandler(enabled = pnlState.bubble != null) { expenseIncomeViewModel.dismissBubble() }
-                BackHandler(enabled = pnlState.monthSheet != null) { expenseIncomeViewModel.closeMonthSheet() }
+                if (pnlState.bubble != null) BackHandler { expenseIncomeViewModel.dismissBubble() }
+                if (pnlState.monthSheet != null) BackHandler { expenseIncomeViewModel.closeMonthSheet() }
                 ExpenseIncomeScreen(
                     state = pnlState,
                     onBack = reportsViewModel::closeAdvancedReport,
@@ -1087,9 +1089,9 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 // بند ۹-۵: «گزارش مانده ها»؛ Back اول ریز اسناد، برگهٔ بازه یا صفحهٔ سرفصل را می‌بندد، بعد به منو.
                 val balState by balancesViewModel.state.collectAsState()
                 BackHandler { reportsViewModel.closeAdvancedReport() }
-                BackHandler(enabled = balState.drill != null) { balancesViewModel.backToGroups() }
-                BackHandler(enabled = balState.periodSheet) { balancesViewModel.closePeriodSheet() }
-                BackHandler(enabled = balState.overlay != null) { balancesViewModel.closeOverlay() }
+                if (balState.drill != null) BackHandler { balancesViewModel.backToGroups() }
+                if (balState.periodSheet) BackHandler { balancesViewModel.closePeriodSheet() }
+                if (balState.overlay != null) BackHandler { balancesViewModel.closeOverlay() }
                 BalancesScreen(
                     state = balState,
                     onBack = reportsViewModel::closeAdvancedReport,
@@ -1111,8 +1113,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 // بند ۹-۵: «گزارش صورتحساب»؛ Back اول برگهٔ انتخاب یا تنظیمات را می‌بندد، بعد به منو.
                 val stState by statementViewModel.state.collectAsState()
                 BackHandler { reportsViewModel.closeAdvancedReport() }
-                BackHandler(enabled = stState.picker != null) { statementViewModel.closePicker() }
-                BackHandler(enabled = stState.settings != null) { statementViewModel.closeSettings() }
+                if (stState.picker != null) BackHandler { statementViewModel.closePicker() }
+                if (stState.settings != null) BackHandler { statementViewModel.closeSettings() }
                 StatementScreen(
                     state = stState,
                     onBack = reportsViewModel::closeAdvancedReport,
@@ -1160,9 +1162,9 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 // بند ۹-۶: «ترازنامه آزمایشی»؛ Back اول ریز صورتحساب، پنجرهٔ سرفصل یا برگهٔ بازه را می‌بندد، بعد به منو.
                 val trialState by trialBalanceViewModel.state.collectAsState()
                 BackHandler { reportsViewModel.closeAdvancedReport() }
-                BackHandler(enabled = trialState.periodSheet) { trialBalanceViewModel.closePeriodSheet() }
-                BackHandler(enabled = trialState.group != null) { trialBalanceViewModel.closeGroup() }
-                BackHandler(enabled = trialState.statement != null) { trialBalanceViewModel.closeStatement() }
+                if (trialState.periodSheet) BackHandler { trialBalanceViewModel.closePeriodSheet() }
+                if (trialState.group != null) BackHandler { trialBalanceViewModel.closeGroup() }
+                if (trialState.statement != null) BackHandler { trialBalanceViewModel.closeStatement() }
                 TrialBalanceScreen(
                     state = trialState,
                     actions = TrialBalanceActions(
@@ -1197,9 +1199,9 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 // بند ۹-۳: «خلاصه گزارش مالی» از منوی پیشرفته؛ «‹» و Back به منو، Back اول برگه/انتخابگر باز را می‌بندد.
                 val summaryState by financialSummaryViewModel.state.collectAsState()
                 BackHandler { reportsViewModel.closeAdvancedReport() }
-                BackHandler(enabled = summaryState.periodSheetOpen) { financialSummaryViewModel.closePeriodSheet() }
-                BackHandler(enabled = summaryState.picker != null) { financialSummaryViewModel.closePicker() }
-                BackHandler(enabled = summaryState.rangePicker != null) { financialSummaryViewModel.rangeCancel() }
+                if (summaryState.periodSheetOpen) BackHandler { financialSummaryViewModel.closePeriodSheet() }
+                if (summaryState.picker != null) BackHandler { financialSummaryViewModel.closePicker() }
+                if (summaryState.rangePicker != null) BackHandler { financialSummaryViewModel.rangeCancel() }
                 FinancialSummaryScreen(
                     state = summaryState,
                     onBack = reportsViewModel::closeAdvancedReport,
@@ -1242,10 +1244,10 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             } else if (shown == SCREEN_REPORTS) {
                 val reportsState by reportsViewModel.state.collectAsState()
                 BackHandler { openHome() }
-                BackHandler(enabled = reportsState.sheetOpen) { reportsViewModel.closeSheet() }
-                BackHandler(enabled = reportsState.drill != null) { reportsViewModel.closeDrill() }
-                BackHandler(enabled = reportsState.drillSheetOpen) { reportsViewModel.closeDrillSheet() }
-                BackHandler(enabled = reportsState.picker != null) { reportsViewModel.pickerCancel() }
+                if (reportsState.sheetOpen) BackHandler { reportsViewModel.closeSheet() }
+                if (reportsState.drill != null) BackHandler { reportsViewModel.closeDrill() }
+                if (reportsState.drillSheetOpen) BackHandler { reportsViewModel.closeDrillSheet() }
+                if (reportsState.picker != null) BackHandler { reportsViewModel.pickerCancel() }
                 ReportsScreen(
                     state = reportsState,
                     onPrevious = reportsViewModel::previous,
@@ -1347,12 +1349,12 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 val rows = transactionsViewModel.rows.collectAsLazyPagingItems()
                 BackHandler { openHome() }
                 // C-1b: Back اول پنجره‌های حذف، لغو و قفل را می‌بندد.
-                BackHandler(enabled = transactionsState.deleteDialog != null) { transactionsViewModel.closeDelete() }
-                BackHandler(enabled = transactionsState.cancelDialog != null) { transactionsViewModel.closeCancel() }
-                BackHandler(enabled = transactionsState.notice != null) { transactionsViewModel.closeNotice() }
-                BackHandler(enabled = transactionsState.receiptDialog != null) { transactionsViewModel.closeReceipt() }
+                if (transactionsState.deleteDialog != null) BackHandler { transactionsViewModel.closeDelete() }
+                if (transactionsState.cancelDialog != null) BackHandler { transactionsViewModel.closeCancel() }
+                if (transactionsState.notice != null) BackHandler { transactionsViewModel.closeNotice() }
+                if (transactionsState.receiptDialog != null) BackHandler { transactionsViewModel.closeReceipt() }
                 // C-1c: Back انتخابگر بازه، نمای پیشرفته (← برگه) و برگهٔ «فیلتر تراکنش» را می‌بندد.
-                BackHandler(enabled = transactionsState.filterPanel != null) { transactionsViewModel.filterBack() }
+                if (transactionsState.filterPanel != null) BackHandler { transactionsViewModel.filterBack() }
                 TransactionsScreen(
                     state = transactionsState,
                     rows = rows,
@@ -1421,7 +1423,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 // نسخهٔ نصبی: Back از خانه برنامه را می‌بندد (مثل خروج از صفحهٔ اصلی)؛ پیش‌نمایش: برگشت به منوی آزمایشی.
                 BackHandler { if (installedAppEntry) finish() else { screen = SCREEN_MENU } }
                 // فاز C (C-8b): Back اول منوی «…» باز را می‌بندد.
-                BackHandler(enabled = homeState.widgetMenu != null) { homeViewModel.widgetMenu(null) }
+                if (homeState.widgetMenu != null) BackHandler { homeViewModel.widgetMenu(null) }
                 HomeScreen(
                     state = homeState,
                     onToggleHidden = homeViewModel::toggleHidden,
@@ -1523,16 +1525,24 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             LaunchLockHost(launchLockViewModel, onExit = ::finish)
             // B183/B184 (N4/N5): نسخهٔ نصبی با پردهٔ آغاز متحرک WebView باز می‌شود که تا معلوم شدن تصمیم اجرای اول (تور یا خانه) کنار
             // نمی‌رود؛ پس خانه پیش از تور معرفی دیده نمی‌شود. پیش‌نمایش debug پرده ندارد.
+            var splashUp by remember { mutableStateOf(installedAppEntry) }
+            androidx.compose.runtime.CompositionLocalProvider(com.maymoney.app.ui.feature.splash.LocalSplashGone provides { splashUp = false }) {
             if (installedAppEntry) {
                 val onboardingStart by onboardingViewModel.state.collectAsState()
                 StartupSplash(ready = onboardingStart.startResolved)
             }
+            }
+            // D1 (UI-M2): رنگ نوارهای سیستم هم‌رنگ سربرگ و نوار زبانه‌ها/صفحه (بی نوار سیاه).
+            SystemBarsRoute(this@NativeMigrationPreviewActivity, homeViewModel, onboardingViewModel, launchLockViewModel, tabBar = screen in TAB_BAR_SCREENS, splash = splashUp)
             notice?.let { LinkedDocumentNoticeDialog(it, noticeTheme) { notice = null } }
             toast?.let { t ->
                 TransactionToast(t, onUndo = undoDelete, onDone = { if (toast?.id == t.id) toast = null }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp))
             }
             }
-            BackHandler(enabled = notice != null) { notice = null }
+            // N12/B189: پنجرهٔ قفل اسناد مرتبط روی هر صفحه‌ای باز می‌شود؛ handler آن فقط هنگام باز بودن ساخته می‌شود تا پس از handler صفحهٔ
+            // فعال ثبت شود و Back فقط پنجره را ببندد (پیش‌تر `enabled = …` از آغاز ثبت شده بود و handler صفحه‌ای که بعداً باز شده بود
+            // اولویت داشت ⇒ Back از صفحه بیرون می‌رفت).
+            if (notice != null) BackHandler { notice = null }
         }
     }
 
@@ -1547,6 +1557,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
 
     private companion object {
         const val FIRST_RUN_LOG_TAG = "MyMoneyFirstRun"
+        /** D1: صفحه‌هایی که نوار زبانه‌های پایین دارند (رنگ نوار زیر ناوبری سیستم ادامه دارد). */
+        val TAB_BAR_SCREENS = setOf(SCREEN_HOME, SCREEN_TRANSACTIONS, SCREEN_REPORTS, SCREEN_MORE)
         const val SCREEN_MENU = 0
         const val SCREEN_HOME = 1
         const val SCREEN_TRANSACTIONS = 2
@@ -1579,9 +1591,9 @@ private fun PayambankHost(
     onOpenForm: (com.maymoney.app.domain.model.BankSmsRegistration.Open) -> Unit,
 ) {
     val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
-    BackHandler(enabled = state.tab == com.maymoney.app.ui.feature.payambank.PayambankTab.PATTERNS && state.patternForm.open) { viewModel.setPatternFormOpen(false) }
-    BackHandler(enabled = state.patternForm.pickerOpen) { viewModel.setBankPicker(false) }
-    BackHandler(enabled = state.clearConfirm) { viewModel.dismissClear() }
+    if (state.tab == com.maymoney.app.ui.feature.payambank.PayambankTab.PATTERNS && state.patternForm.open) BackHandler { viewModel.setPatternFormOpen(false) }
+    if (state.patternForm.pickerOpen) BackHandler { viewModel.setBankPicker(false) }
+    if (state.clearConfirm) BackHandler { viewModel.dismissClear() }
     PayambankScreen(
         state = state,
         onBack = onBack,
@@ -1623,11 +1635,13 @@ private fun AccountsHost(viewModel: AccountsViewModel, onClose: () -> Unit) {
     // مثل WebView نوار پایین در این صفحه نیست؛ Back (و دکمهٔ برگشت) به «بیشتر» برمی‌گردد اگر از آن‌جا باز شده
     // بود (مثل WebView)، وگرنه (نوار «طلب و بدهی اشخاص») به خانه.
     val closeAccounts = onClose
+    // N12/B189: Back هر لایهٔ باز (منو، فرم، پنجره، صفحه‌کلید، برگهٔ بانک) را پیش از صفحه می‌بندد — handlerهای لایه‌ها فقط وقتی لایه باز است
+    // ساخته می‌شوند تا همیشه پس از handler صفحه ثبت شوند و اولویت داشته باشند.
     BackHandler { closeAccounts() }
-    BackHandler(enabled = accountsState.menuKey != null) { viewModel.closeMenu() }
-    BackHandler(
-        enabled = accountsState.form != null || accountsState.dialog != null || accountsState.keypad != null || accountsState.bankPicker != null,
-    ) { viewModel.back() }
+    if (accountsState.menuKey != null) BackHandler { viewModel.closeMenu() }
+    if (accountsState.form != null || accountsState.dialog != null || accountsState.keypad != null || accountsState.bankPicker != null) {
+        BackHandler { viewModel.back() }
+    }
     AccountsScreen(
         state = accountsState,
         onBack = closeAccounts,
@@ -1691,7 +1705,7 @@ private fun ChequeTransactionOverlayHost(viewModel: ChequesViewModel, reload: ()
 @Composable
 private fun PickerAccountFormHost(viewModel: AccountsViewModel) {
     val accountsState by viewModel.state.collectAsState()
-    BackHandler(enabled = accountsState.form != null) { viewModel.back() }
+    if (accountsState.form != null) BackHandler { viewModel.back() }
     AccountFormOverlay(accountsState, accountActionsOf(viewModel))
 }
 
@@ -2024,7 +2038,8 @@ private fun HomeWidgetsHost(vm: HomeWidgetsViewModel, home: HomeViewModel, showH
             kotlinx.coroutines.delay(HomeToastUi.DURATION_MS)
             home.consumeHomeToast(homeToast.id)
         }
-        if (showHomeToast || state.dialog != null) HomeToast(homeToast, homeState.themeRaw)
+        // N11/B188: کشیدن افقی یا رو به پایین پیام محلی خانه را پیش از ۲٫۵ ثانیه می‌بندد.
+        if (showHomeToast || state.dialog != null) HomeToast(homeToast, homeState.themeRaw, onDismiss = { home.consumeHomeToast(homeToast.id) })
     }
 }
 

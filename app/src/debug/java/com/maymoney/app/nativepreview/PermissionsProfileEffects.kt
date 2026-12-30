@@ -90,6 +90,8 @@ private fun openAppDetails(context: android.content.Context) {
 internal fun ProfileHost(vm: ProfileViewModel, onClose: () -> Unit) {
     val state by vm.state.collectAsState()
     BackHandler { onClose() }
+    // N12/B189: Back اول انتخابگر شکلک/رنگ باز را می‌بندد و روی «ویرایش پروفایل» می‌ماند.
+    if (state.pickerOpen) BackHandler { vm.togglePicker() }
     ProfileScreen(
         state = state,
         onBack = onClose,

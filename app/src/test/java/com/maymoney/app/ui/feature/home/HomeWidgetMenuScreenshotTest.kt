@@ -21,6 +21,8 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
@@ -31,6 +33,7 @@ import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.SemanticsBoundsDump
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -104,6 +107,14 @@ class HomeWidgetMenuScreenshotTest {
             compose.waitForIdle()
             compose.onNodeWithText(HomeWidgetSettingsRules.MENU_MANAGE).assertExists()
             capture("home-widget-menu-$suffix.png")
+            // N8/B186: منو کنار دکمهٔ «…» (گوشهٔ چپ کارت در RTL) باز می‌شود، نه سمت راست زیر عنوان: لبهٔ چپ منو = لبهٔ چپ دکمه
+            // (`absolute left-0 top-9` WebView) و منو در نیمهٔ چپ صفحه، ۳۳٫۷۵ زیر بالای دکمه.
+            val density = compose.activity.resources.displayMetrics.density
+            val button = compose.onNodeWithContentDescription(com.maymoney.app.domain.model.HomeWidgetsText.MENU_TITLE).fetchSemanticsNode().boundsInRoot
+            val box = compose.onNodeWithTag(MENU_TAG).fetchSemanticsNode().boundsInRoot
+            assertTrue("menu left ${box.left / density} vs button ${button.left / density}", kotlin.math.abs(box.left - button.left) / density <= 1f)
+            assertTrue("menu right ${box.right / density}", box.right / density <= 393f / 2 + 20f)
+            assertTrue("menu top ${box.top / density}", kotlin.math.abs((box.top - button.top) / density - 33.75f) <= 1f)
         }
         compose.onNodeWithText(HomeWidgetSettingsRules.MENU_REMOVE).performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()

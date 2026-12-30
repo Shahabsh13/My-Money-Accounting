@@ -60,10 +60,18 @@ import kotlin.math.sin
  * B183 (N4): تا [ready] نشده (وضعیت اجرای اول — تور/فرم شروع یا خانه — معلوم نشده) کنار نمی‌رود، پس خانه پیش از تور معرفی دیده
  * نمی‌شود. فقط یک بار در عمر Activity ([rememberSaveable]).
  */
+/** D1 (UI-M2): پرده کنار رفت (یا پیش‌تر در همین Activity رفته بود) ⇒ میزبان رنگ نوارهای سیستم را به صفحه می‌سپارد. */
+val LocalSplashGone = androidx.compose.runtime.staticCompositionLocalOf<() -> Unit> { {} }
+
 @Composable
 fun StartupSplash(ready: Boolean) {
     var gone by rememberSaveable { mutableStateOf(false) }
-    if (gone) return
+    // D1 (UI-M2): میزبان پس از کنار رفتن پرده رنگ نوارهای سیستم را به رنگ صفحه برمی‌گرداند ([LocalSplashGone]).
+    val onGone = LocalSplashGone.current
+    if (gone) {
+        androidx.compose.runtime.SideEffect { onGone() }
+        return
+    }
     val startedAt = remember { SystemClock.uptimeMillis() }
     val alpha = remember { Animatable(1f) }
     var timedOut by remember { mutableStateOf(false) }

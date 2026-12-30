@@ -41,6 +41,11 @@ import androidx.compose.ui.unit.sp
 import com.maymoney.app.ui.components.WebText as WebMetrics
 import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.theme.Vazirmatn
+import com.maymoney.app.ui.motion.swipeToDismiss
+import androidx.compose.ui.platform.testTag
+
+/** برچسب آزمون پیام کوتاه سراسری (N11/B188). */
+const val TOAST_TAG = "transaction-toast"
 
 /** رنگ‌های ثابت `.hn-toast` (235؛ در هر دو تم یکسان، مرجع `tx-undo-toast`/`tx-edit-toast`). */
 private val ToastBg = Color(28, 25, 23).copy(alpha = 0.97f)
@@ -63,8 +68,9 @@ private fun toastStyle(size: Float, color: Color, weight: FontWeight, lineHeight
 /**
  * پیام کوتاه `.hn-toast` (078 + 235): پایین صفحه با فاصلهٔ ۸۸ از لبه (بالای نوار پایین)، عرض `min(92vw, 420px)`، `r=16`، متن ۱۳ با
  * `line-height: 1.6`، دکمهٔ «برگرداندن» (فقط [TransactionToastUi.undo]) و نوار پیشرفت ۳px که در [TransactionToastUi.durationMs]
- * از راست جمع می‌شود. پس از پایان زمان [onDone]؛ «برگرداندن» [onUndo] و سپس [onDone]. کشیدن افقی برای بستن (`pointermove`) در
- * Native نیست (لمس دکمه یا پایان زمان کافی است). [progress] برای تصویر آزمون: کسر ثابت نوار (null یعنی متحرک).
+ * از راست جمع می‌شود. پس از پایان زمان [onDone]؛ «برگرداندن» [onUndo] و سپس [onDone]. **N11/B188:** کشیدن افقی (مثل `pointermove`
+ * اسکریپت 078: بیش از ۷۰، کدری `max(0.2, 1 - |dx|/250)`) یا رو به پایین پیام را پیش از پایان زمان می‌بندد ([onDone])؛ زمان‌سنج
+ * می‌ماند. [progress] برای تصویر آزمون: کسر ثابت نوار (null یعنی متحرک).
  */
 @Composable
 fun TransactionToast(
@@ -88,7 +94,10 @@ fun TransactionToast(
     ) {
         val shape = RoundedCornerShape(16.dp)
         Column(
-            modifier.widthIn(max = 420.dp).fillMaxWidth(0.92f).clip(shape).background(ToastBg).border(1.dp, ToastBorder, shape),
+            modifier.widthIn(max = 420.dp).fillMaxWidth(0.92f)
+                .swipeToDismiss(toast.id, onDone)
+                .clip(shape).background(ToastBg).border(1.dp, ToastBorder, shape)
+                .testTag(TOAST_TAG),
         ) {
             Row(
                 Modifier.fillMaxWidth().padding(start = 15.dp, end = 15.dp, top = 13.dp, bottom = 12.dp),

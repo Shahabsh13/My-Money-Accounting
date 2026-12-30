@@ -41,6 +41,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
@@ -126,6 +128,8 @@ fun HomeScreen(
         LocalWebTextMetrics provides true,
         LocalWebTabularDigits provides true,
         LocalWidgetMenu provides menu,
+        // نمونهٔ طراحی ۲ (D5): سبک مبلغ‌ها فقط درون خانه.
+        LocalAmountStyling provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(HomeColors.ShellBackground)) {
             Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
@@ -142,14 +146,18 @@ fun HomeScreen(
                     verticalArrangement = Arrangement.spacedBy(13.125.dp),
                 ) {
                     GreetingRow(name = state.greetingName, dateLabel = state.dateLabel, onAction = onHomeAction)
-                    state.hero?.let { HeroCard(it, onHomeAction) }
+                    // D7: تا دادهٔ اول، اسکلت درخشان به‌جای صفرها/جای خالی (خطا ⇒ اسکلت نه، متن خطا).
+                    val loading = state.errorMessage == null
+                    val hero = state.hero
+                    if (hero != null) HeroCard(hero, onHomeAction) else if (loading) HomeSkeleton(heroOnly = true)
                     ActionButtons(onHomeAction)
+                    if (state.cards == null && loading) HomeSkeletonCards()
                     state.cards?.let { cards ->
                         FixedDashboardCards(cards, onHomeAction)
                         state.widgets.forEach { widget ->
                             when (widget) {
                                 HomeWidget.ReceivablesPayables -> ReceivablesPayablesWidget(cards, onHomeAction)
-                                HomeWidget.TodayTransactions -> state.today?.let { TodayTransactionsWidget(it, onOpenTransaction) }
+                                HomeWidget.TodayTransactions -> state.today?.let { TodayTransactionsWidget(it, onOpenTransaction, onHomeAction) }
                                 HomeWidget.ChartCategoryBars -> state.categoryBars?.let { CategoryBarsWidget(it, onBarsPeriod, onBarsMode) }
                                 HomeWidget.Shortcuts -> state.shortcuts?.let { ShortcutsWidget(it, onHomeAction, onShortcut) }
                                 HomeWidget.Recurring -> state.recurring?.let { RecurringWidget(it, onHomeAction) }
@@ -332,15 +340,20 @@ private fun GreetingRow(name: String, dateLabel: String, onAction: (HomeAction) 
 private fun HeroCard(hero: HomeHeroUi, onAction: (HomeAction) -> Unit) {
     // نمونهٔ طراحی (مالک ۲۰۲۶-۱۲-۳۰): گوشهٔ کارت‌ها ۱۶dp هم‌خوان با دکمه‌ها (پیش‌تر ۲۲٫۵).
     val shape = AppButtonDefaults.CardShape
+    // نمونهٔ طراحی ۲ (D3): حس کارت بانکی — گرادیان سبز ملایم مورب، دو دایرهٔ محو و خطوط مورب بسیار کم‌رنگ، سایهٔ سبز نرم؛ بی حاشیه در روشن.
+    val gradient = HomeColors.HeroCardGradient
+    val pattern = HomeColors.HeroPattern
+    val stroke = HomeColors.HeroCardStroke
+    val glow = HomeColors.HeroShadow
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .then(if (glow != Color.Transparent) Modifier.shadow(10.dp, shape, clip = false, ambientColor = glow, spotColor = glow) else Modifier)
             .clip(shape)
-            // bg-gradient-to-l: از راست (from) به چپ (to)
-            .background(Brush.horizontalGradient(HomeColors.HeroGradient))
-            .border(BorderStroke(1.dp, HomeColors.HeroBorder), shape)
-            // padding در CSS داخل border است: ۱۵ + ۱.
-            .padding(16.dp)
+            .background(Brush.linearGradient(gradient, start = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f), end = androidx.compose.ui.geometry.Offset(0f, Float.POSITIVE_INFINITY)))
+            .drawBehind { drawHeroPattern(pattern) }
+            .then(if (stroke != null) Modifier.border(BorderStroke(1.dp, stroke), shape) else Modifier)
+            .padding(horizontal = 16.dp, vertical = 20.dp)
             .height(IntrinsicSize.Min),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.375.dp),
@@ -390,8 +403,10 @@ private fun HeroFlowRow(
             Spacer(Modifier.height(1.875.dp))
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
                 // نمونهٔ حرکت (بند ۷): مبلغ با تغییر کوتاه می‌شمارد (فقط نمایش؛ متن مقصد همان متن ViewModel).
-                WebText(rememberCountUpText(value), 11.25f, valueColor, FontWeight.Bold, lineHeight = 15f, ltr = true)
-                WebText(currency, 10f, currencyColor, FontWeight.Medium, lineHeight = 15f)
+                // D4/D5: صفر کم‌رنگ؛ «ریال» کوچک‌تر از عدد.
+                val zero = isZeroAmount(value)
+                WebText(rememberCountUpText(value), 12.5f, if (zero) HomeColors.HeroMutedValue else valueColor, FontWeight.Bold, lineHeight = 15f, ltr = true)
+                WebText(currency, 9f, if (zero) HomeColors.HeroMutedValue else currencyColor, FontWeight.Medium, lineHeight = 15f)
             }
         }
         Box(
@@ -408,7 +423,9 @@ private fun HeroFlowRow(
 @Composable
 private fun HeroBalance(hero: HomeHeroUi, modifier: Modifier, onClick: () -> Unit) {
     val viewport = LocalConfiguration.current.screenWidthDp.toFloat()
-    val valueSize = HomeFormatter.balanceFontSize(hero.balanceText, viewport)
+    // D3: عدد «موجودی کل» بزرگ‌تر (۱٫۳۵ برابر قاعدهٔ اندازهٔ WebView که با طول عدد کوچک می‌شود).
+    val valueSize = HomeFormatter.balanceFontSize(hero.balanceText, viewport) * 1.35f
+    val balanceZero = isZeroAmount(hero.balanceText)
     // بلوک dir=ltr و justify-start: آیکون کیف پول در چپ، متن‌ها کنارش.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(
@@ -435,8 +452,8 @@ private fun HeroBalance(hero: HomeHeroUi, modifier: Modifier, onClick: () -> Uni
                         horizontalArrangement = Arrangement.spacedBy(3.75.dp),
                     ) {
                         // `items-baseline` مثل WebView (مرجع موبایل): «ریال» روی خط پایهٔ عدد، نه پایین جعبهٔ آن (۵dp پایین‌تر بود).
-                        WebText(hero.currencyLabel, 10f, HomeColors.HeroBalanceCurrency, FontWeight.Medium, lineHeight = 15f, modifier = Modifier.alignByBaseline())
-                        WebText(rememberCountUpText(hero.balanceText), valueSize, HomeColors.HeroBalanceValue, FontWeight.Bold, lineHeight = valueSize * 1.4f, ltr = true, modifier = Modifier.alignByBaseline())
+                        WebText(hero.currencyLabel, 10f, if (balanceZero) HomeColors.HeroMutedValue else HomeColors.HeroBalanceCurrency, FontWeight.Medium, lineHeight = 15f, modifier = Modifier.alignByBaseline())
+                        WebText(rememberCountUpText(hero.balanceText), valueSize, if (balanceZero) HomeColors.HeroMutedValue else HomeColors.HeroBalanceValue, FontWeight.Bold, lineHeight = valueSize * 1.3f, ltr = true, modifier = Modifier.alignByBaseline())
                     }
                 }
                 WebText(hero.balanceKind, 10.2f, HomeColors.HeroBalanceKind, FontWeight.Bold, lineHeight = 14.28f)
@@ -484,33 +501,63 @@ private fun ActionButton(label: String, icon: Lucide, iconSize: Dp, style: HomeA
 }
 
 /**
- * نوار پایین مشترک؛ [activeIndex] زبانهٔ فعال (۰ خانه، ۱ تراکنش‌ها، ۲ گزارش‌ها، ۳ بیشتر). نمونهٔ طراحی مالک (۲۰۲۶-۱۲-۳۰): بلندی ۷۲dp،
- * آیکون ۲۶dp، برچسب ۱۲sp؛ زبانهٔ فعال: آیکون پررنگ‌تر به رنگ اصلی روی قرص ته‌رنگ، با فنر کوچک مقیاس هنگام انتخاب و لرزش سبک؛ به‌جای
- * قاب/سایهٔ سنگین فقط خط بسیار کم‌رنگ بالا. B182: جای نوار ناوبری را ریشهٔ Activity نگه می‌دارد (این‌جا inset دوباره گرفته نمی‌شود).
+ * D3: طرح محو پشت کارت «موجودی کل»: دو دایرهٔ بزرگ نیمه‌بیرون (گوشهٔ بالا-چپ و پایین-راست) و چند خط مورب نازک، همه با [color] کم‌رنگ.
+ */
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawHeroPattern(color: Color) {
+    val w = size.width
+    val h = size.height
+    drawCircle(color, radius = h * 0.95f, center = androidx.compose.ui.geometry.Offset(w * 0.08f, -h * 0.25f))
+    drawCircle(color.copy(alpha = color.alpha * 0.7f), radius = h * 0.75f, center = androidx.compose.ui.geometry.Offset(w * 0.98f, h * 1.15f))
+    val stroke = 1.dp.toPx()
+    val step = 14.dp.toPx()
+    var x = -h
+    while (x < w * 0.45f) {
+        drawLine(color.copy(alpha = color.alpha * 0.55f), androidx.compose.ui.geometry.Offset(x, h), androidx.compose.ui.geometry.Offset(x + h, 0f), stroke)
+        x += step
+    }
+}
+
+/**
+ * نوار پایین مشترک؛ [activeIndex] زبانهٔ فعال (۰ خانه، ۱ تراکنش‌ها، ۲ گزارش‌ها، ۳ بیشتر).
+ *
+ * N7/B185 (نمونهٔ طراحی ۲، مالک ۲۰۲۶-۱۲-۳۰ ۲۲:۴۰): نوار ۷۲dp نمونهٔ اول نوار خاکستری هم‌رنگ صفحه با قرص کدر، آیکون‌های بزرگ نازک و
+ * برچسب‌های درشت بود. اکنون: سطح سفید/تیرهٔ جدا ([HomePalette.NavSurface]) با سایهٔ نرم بالا، بلندی ۶۴dp (نزدیک WebView)، آیکون ۲۴dp،
+ * برچسب ۱۱٫۵sp؛ زبانهٔ فعال: قرص پررنگ‌تر ته‌رنگ اصلی و آیکون/برچسب رنگ اصلی، فنر کوچک و لرزش سبک. رنگ همین نوار زیر نوار ناوبری
+ * سیستم هم ادامه دارد (D1، ریشهٔ Activity). B182: جای نوار ناوبری را ریشهٔ Activity نگه می‌دارد (این‌جا inset دوباره گرفته نمی‌شود).
  */
 @Composable
 internal fun HomeBottomNav(modifier: Modifier, onAction: (HomeAction) -> Unit, activeIndex: Int = 0, onHome: () -> Unit = {}) {
     val haptics = com.maymoney.app.ui.motion.rememberHaptics()
-    Column(modifier = modifier.fillMaxWidth().background(HomeColors.NavBackground)) {
-        Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.NavBorder.copy(alpha = 0.35f)))
-        Row(
-            modifier = Modifier.fillMaxWidth().height(72.dp).padding(horizontal = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            NavItem("خانه", Lucide.House, active = activeIndex == 0, Modifier.weight(1f)) { haptics.tick(); onHome() }
-            NavItem("تراکنش‌ها", Lucide.ReceiptText, active = activeIndex == 1, Modifier.weight(1f)) { haptics.tick(); onAction(HomeAction.TabTransactions) }
-            NavItem("گزارش‌ها", Lucide.ChartPie, active = activeIndex == 2, Modifier.weight(1f)) { haptics.tick(); onAction(HomeAction.TabReports) }
-            NavItem("بیشتر", Lucide.LayoutGrid, active = activeIndex == 3, Modifier.weight(1f)) { haptics.tick(); onAction(HomeAction.TabMore) }
+    val shadow = HomeColors.NavShadow
+    Column(modifier = modifier.fillMaxWidth()) {
+        // سایهٔ نرم بالای نوار (گرادیان رسم‌شده؛ بی لایهٔ ارتفاع تا روی بوم نرم‌افزاری آزمون‌ها هم یکسان باشد).
+        Box(Modifier.fillMaxWidth().height(NAV_SHADOW_DP.dp).background(Brush.verticalGradient(listOf(Color.Transparent, shadow))))
+        Column(Modifier.fillMaxWidth().background(HomeColors.NavSurface)) {
+            Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.NavTopLine))
+            Row(
+                modifier = Modifier.fillMaxWidth().height(NAV_HEIGHT_DP.dp).padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                NavItem("خانه", Lucide.House, active = activeIndex == 0, Modifier.weight(1f)) { haptics.tick(); onHome() }
+                NavItem("تراکنش‌ها", Lucide.ReceiptText, active = activeIndex == 1, Modifier.weight(1f)) { haptics.tick(); onAction(HomeAction.TabTransactions) }
+                NavItem("گزارش‌ها", Lucide.ChartPie, active = activeIndex == 2, Modifier.weight(1f)) { haptics.tick(); onAction(HomeAction.TabReports) }
+                NavItem("بیشتر", Lucide.LayoutGrid, active = activeIndex == 3, Modifier.weight(1f)) { haptics.tick(); onAction(HomeAction.TabMore) }
+            }
         }
     }
 }
 
+/** N7: بلندی ردیف نوار پایین (بی خط بالا و سایه). */
+internal const val NAV_HEIGHT_DP = 64
+
+/** N7: بلندی سایهٔ نرم بالای نوار. */
+internal const val NAV_SHADOW_DP = 10
+
 @Composable
 private fun NavItem(label: String, icon: Lucide, active: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val tint = if (active) HomeColors.NavActiveIcon else HomeColors.NavItemIcon
-    val labelColor = if (active) HomeColors.NavActiveLabel else HomeColors.NavItemLabel
+    val tint = if (active) HomeColors.NavPillContent else HomeColors.NavIdle
     val source = com.maymoney.app.ui.motion.rememberPressSource()
-    // فنر کوچک هنگام انتخاب: آیکون فعال از ۰٫۸۶ با فنر نرم به ۱ می‌رسد.
+    // فنر کوچک هنگام انتخاب: قرص فعال از ۰٫۸۶ با فنر نرم به ۱ می‌رسد.
     val pop = remember { androidx.compose.animation.core.Animatable(1f) }
     androidx.compose.runtime.LaunchedEffect(active) {
         if (active) {
@@ -524,17 +571,17 @@ private fun NavItem(label: String, icon: Lucide, active: Boolean, modifier: Modi
             .fillMaxHeight()
             .clickable(interactionSource = source, indication = null, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
     ) {
         Box(
             Modifier
-                .size(width = 58.dp, height = 34.dp)
+                .size(width = 56.dp, height = 30.dp)
                 .graphicsLayer { scaleX = pop.value; scaleY = pop.value }
-                .clip(RoundedCornerShape(17.dp))
-                .background(if (active) HomeColors.NavActiveIcon.copy(alpha = 0.16f) else Color.Transparent),
+                .clip(RoundedCornerShape(15.dp))
+                .background(if (active) HomeColors.NavPill else Color.Transparent),
             contentAlignment = Alignment.Center,
-        ) { LucideIcon(icon, 26.dp, tint, strokeWidth = if (active) 2.6f else 1.8f) }
-        WebText(label, 12f, labelColor, if (active) FontWeight.Bold else FontWeight.Medium, lineHeight = 15f)
+        ) { LucideIcon(icon, 24.dp, tint, strokeWidth = if (active) 2.3f else 1.9f) }
+        WebText(label, 11.5f, tint, if (active) FontWeight.Bold else FontWeight.Medium, lineHeight = 14f)
     }
 }
 
@@ -557,8 +604,10 @@ internal fun WebText(
     letterSpacingPx: Float = 0f,
 ) {
     val metrics = LocalWebTextMetrics.current
+    // نمونهٔ طراحی ۲ (D4/D5): درون خانه «… ریال» با عدد پررنگ و «ریال» کوچک‌تر/کم‌رنگ‌تر، «۰ ریال» کم‌رنگ؛ متن همان متن ViewModel است.
+    val styled = if (LocalAmountStyling.current) styledAmount(text, sizePx, color, HomeColors.AmountMuted) else null
     Text(
-        text = text,
+        text = styled?.first ?: androidx.compose.ui.text.AnnotatedString(text),
         modifier = modifier.webLineBox(sizePx, lineHeight, metrics),
         maxLines = 1,
         softWrap = false,
@@ -568,7 +617,7 @@ internal fun WebText(
             fontWeight = weight,
             fontSize = sizePx.sp,
             lineHeight = lineHeight.sp,
-            color = color,
+            color = styled?.second ?: color,
             textDirection = if (ltr) TextDirection.Ltr else TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             textMotion = if (metrics) WebMetrics.Motion else null,
