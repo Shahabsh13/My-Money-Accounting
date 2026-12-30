@@ -1,6 +1,11 @@
 package com.maymoney.app.nativeapp
 
+import com.maymoney.app.di.AppContainer
 import com.maymoney.app.nativepreview.NativeMigrationPreviewActivity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 /**
  * نسخهٔ نصبی مالک (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۴۰؛ build type `nativeApp`، شناسهٔ `com.maymoney.app`): launcher برنامه.
@@ -13,6 +18,28 @@ import com.maymoney.app.nativepreview.NativeMigrationPreviewActivity
  */
 class NativeAppActivity : NativeMigrationPreviewActivity() {
     override val installedAppEntry: Boolean get() = true
+
+    /** کار یادآورها روی IO، مستقل از چرخهٔ Activity (زمان‌بندی کوتاه است و نباید با بسته شدن صفحه نیمه‌کاره بماند). */
+    private val reminderScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /** گیرندهٔ یادآورها وقتی برنامه باز است همین ظرف (همان پایگاه و همان صندوق اعلان‌ها) را به کار می‌برد. */
+    override fun onContainerReady(container: AppContainer) {
+        ReminderAlarms.register(container)
+    }
+
+    /** باز شدن/بازگشت (`onResume` WebView ⇒ `scheduleInactivityReminder` و 218): آخرین ورود، هشدار چهار روزه و روزانه. */
+    override fun onResume() {
+        super.onResume()
+        reminderScope.launch { runCatching { ReminderAlarms.onAppOpened(applicationContext) }.onFailure { logFailure("onAppOpened", it) } }
+    }
+
+    /** ترک برنامه: هشدار روزانه از آخرین دادهٔ ثبت‌شده (WebView هر بار ذخیرهٔ برنامهٔ مالی را دوباره زمان‌بندی می‌کرد). */
+    override fun onStop() {
+        super.onStop()
+        reminderScope.launch { runCatching { ReminderAlarms.scheduleDaily(applicationContext) }.onFailure { logFailure("scheduleDaily", it) } }
+    }
+
+    private fun logFailure(step: String, e: Throwable) = android.util.Log.e("MyMoneyReminders", "reminder $step failed", e)
 
     /** فایل seed همراه APK (CI وجودش را بررسی می‌کند)؛ نبودنش بی‌صدا بلعیده نمی‌شود و در Logcat ثبت می‌شود. */
     override fun firstRunSeedJson(): String? =

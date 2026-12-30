@@ -31,7 +31,33 @@ internal fun homeTaps(vm: HomeViewModel, openEdit: (Int) -> Unit) = HomeTaps(
     breakdownTab = vm::breakdownTab,
     breakdownPeriod = vm::breakdownPeriod,
     breakdownRow = openEdit,
+    // سربرگ: تقویم (116) و زنگ «مرکز اعلان‌ها و یادآوری‌ها» (000b)؛ لمس اعلان ⇒ `notificationTarget` ⇒ [NotificationTargetEffect].
+    openCalendar = vm::openCalendar,
+    closeCalendar = vm::closeCalendar,
+    openNotifications = vm::openNotifications,
+    closeNotifications = vm::closeNotifications,
+    readAllNotifications = vm::readAllNotifications,
+    openNotification = vm::openNotification,
 )
+
+/**
+ * مقصد اعلانِ لمس‌شده (پنجرهٔ زنگ یا اعلان سیستمی): `home` ⇒ خانه، `checks` ⇒ چک‌ها، `loans` ⇒ وام‌ها، `sms:<id>` ⇒ پیامبانک
+ * (همان `navigate(target)` در 000b)؛ Back از آن صفحه‌ها به خانه برمی‌گردد.
+ */
+@Composable
+internal fun NotificationTargetEffect(vm: HomeViewModel, openHome: () -> Unit, openChecks: () -> Unit, openLoans: () -> Unit, openPayambank: () -> Unit) {
+    val state by vm.state.collectAsState()
+    LaunchedEffect(state.notificationTarget) {
+        val target = state.notificationTarget ?: return@LaunchedEffect
+        vm.consumeNotificationTarget()
+        when {
+            target == "checks" -> openChecks()
+            target == "loans" -> openLoans()
+            target.startsWith("sms:") -> openPayambank()
+            else -> openHome()
+        }
+    }
+}
 
 /**
  * «PDF / اشتراک» صورتحساب تمام‌صفحهٔ خانه (`A9`): فایل در «Downloads» (همان [ExportDownloads] برش C-9b) و متن خلاصه در

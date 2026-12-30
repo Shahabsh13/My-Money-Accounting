@@ -32,5 +32,19 @@
 
         <receiver android:name=".MainActivity$DailyReminderReceiver" tools:node="remove" />
         <receiver android:name=".MainActivity$InactivityReminderReceiver" tools:node="remove" />
+
+        <!--
+          یادآورهای زمان‌بندی‌شدهٔ Native (۲۰۲۶-۱۲-۳۰؛ nativeapp.ReminderAlarms): هشدار روزانه/چهار روزه (Intent صریح با action
+          خود برنامه) و پس از روشن شدن گوشی، تغییر ساعت/منطقهٔ زمانی و به‌روزرسانی برنامه دوباره زمان‌بندی می‌شود
+          (همان فیلترهای DailyReminderReceiver WebView).
+        -->
+        <receiver android:name=".nativeapp.ReminderReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

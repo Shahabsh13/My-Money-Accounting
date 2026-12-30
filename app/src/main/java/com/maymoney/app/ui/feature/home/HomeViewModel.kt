@@ -40,6 +40,8 @@ import com.maymoney.app.domain.model.ExportStamp
 import com.maymoney.app.domain.usecase.exports.EditExportedFilesUseCase
 import com.maymoney.app.domain.usecase.exports.ExportFileRules
 import com.maymoney.app.domain.usecase.exports.StatementExportRules
+import com.maymoney.app.domain.model.NotificationEntry
+import com.maymoney.app.domain.usecase.notifications.NotificationCenterUseCase
 import com.maymoney.app.ui.feature.exported.ExportClock
 import com.maymoney.app.ui.feature.exported.ExportMoment
 import com.maymoney.app.ui.feature.reports.AccountStatementPageUi
@@ -91,6 +93,10 @@ class HomeViewModel(
      */
     private val exports: EditExportedFilesUseCase? = null,
     private val clock: () -> ExportMoment = ExportClock::now,
+    /** زنگ سربرگ: صندوق «مرکز اعلان‌ها و یادآوری‌ها» (000b)؛ null ⇒ صندوق خالی (آزمون‌های قدیمی). */
+    private val notifications: NotificationCenterUseCase? = null,
+    /** زمان نمایشی اعلان (`toLocaleString("fa-IR")` در منطقهٔ زمانی دستگاه). */
+    private val notificationClock: (Long) -> ExportMoment = ExportClock::at,
 ) : ViewModel() {
     private val _state = MutableStateFlow(HomeUiState(hidden = visibility.hidden.value))
     private var summary: HomeSummary? = null
@@ -164,8 +170,83 @@ class HomeViewModel(
         _state.update { it.copy(toast = null) }
     }
 
+    // ─── سربرگ: تقویم (116) و «مرکز اعلان‌ها و یادآوری‌ها» (`i9` + 000b) ───────────────────────────────────────────────────────
+
+    /** لمس «مشاهده تقویم و تاریخ امروز» (`B(!0)`). */
+    fun openCalendar() { _state.update { it.copy(calendar = HomeFormatter.calendar(today(), settings.themeRaw)) } }
+
+    /** «×» (116، `__hesabnoCloseDashboardCalendar`) یا Back. */
+    fun closeCalendar() { _state.update { it.copy(calendar = null) } }
+
+    /** نقطهٔ «خوانده‌نشده» زنگ و فهرست پنجرهٔ باز را دوباره از صندوق می‌خواند (پس از هر اعلان تازه یا بازگشت به برنامه). */
+    fun reloadNotifications() {
+        val use = notifications ?: return
+        viewModelScope.launch {
+            val list = use.list()
+            _state.update { s -> s.copy(notificationsUnread = list.any { !it.read }, notificationPanel = s.notificationPanel?.let { panel(list) }) }
+        }
+    }
+
+    /** لمس زنگ (`x(!0)`): فهرست صندوق؛ دیدن فهرست چیزی را خوانده نمی‌کند. */
+    fun openNotifications() {
+        val use = notifications
+        if (use == null) { _state.update { it.copy(notificationPanel = panel(emptyList())) }; return }
+        viewModelScope.launch {
+            val list = use.list()
+            _state.update { it.copy(notificationPanel = panel(list), notificationsUnread = list.any { n -> !n.read }) }
+        }
+    }
+
+    /** «×» یا «متوجه شدم» (`x(!1)`). */
+    fun closeNotifications() { _state.update { it.copy(notificationPanel = null) } }
+
+    /** «خواندن همه» (`readAll`)؛ پنجره باز می‌ماند. */
+    fun readAllNotifications() {
+        val use = notifications ?: return
+        viewModelScope.launch { use.readAll(); reloadNotifications() }
+    }
+
+    /**
+     * لمس یک اعلان (`open(item)` = `navigate(target) && read(id)`، سپس `x(!1)`): مقصد برای میزبان ([HomeUiState.notificationTarget])،
+     * اعلان خوانده و پنجره بسته می‌شود. همهٔ مقصدها (`home`/`checks`/`loans`/`sms:`) در Native صفحه دارند، پس ناوبری همیشه موفق است.
+     */
+    fun openNotification(id: String) {
+        val use = notifications ?: return
+        viewModelScope.launch {
+            val item = use.list().firstOrNull { it.id == id } ?: return@launch
+            use.read(item.id)
+            _state.update { it.copy(notificationPanel = null, notificationTarget = item.target) }
+            reloadNotifications()
+        }
+    }
+
+    /**
+     * لمس اعلان سیستمی یادآور (نسخهٔ نصبی؛ `HnNotificationCenter.readNative` + `navigate(target)`): اعلان صندوق با شناسهٔ سیستمی
+     * [nativeId] خوانده می‌شود و میزبان به [target] می‌رود. مقصد خالی ⇒ خانه.
+     */
+    fun openSystemNotification(nativeId: String?, target: String?) {
+        _state.update { it.copy(notificationPanel = null, calendar = null, notificationTarget = target?.ifBlank { null } ?: "home") }
+        val use = notifications ?: return
+        if (nativeId.isNullOrBlank()) return
+        viewModelScope.launch { use.readNative(nativeId); reloadNotifications() }
+    }
+
+    /** میزبان به مقصد اعلان رفت. */
+    fun consumeNotificationTarget() { _state.update { it.copy(notificationTarget = null) } }
+
+    private fun panel(list: List<NotificationEntry>) = NotificationPanelUi(
+        items = list.map { n ->
+            val m = notificationClock(n.createdAt)
+            val second = (Math.floorMod(n.createdAt, 60_000L) / 1000L).toInt()
+            NotificationItemUi(n.id, n.title, n.body, HomeFormatter.notificationTime(m.year, m.month, m.day, m.hour, m.minute, second), n.read)
+        },
+        anyUnread = list.any { !it.read },
+        themeRaw = settings.themeRaw,
+    )
+
     /** خواندن دوبارهٔ همه‌چیز (مثلاً بعد از مهاجرت). */
     fun refresh() {
+        reloadNotifications()
         viewModelScope.launch {
             try {
                 val date = today()

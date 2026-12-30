@@ -513,6 +513,21 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
     }
     val getBackupPage: GetBackupPageUseCase by lazy { GetBackupPageUseCase(backupPageRepository, cloudDriveStatusRepository, bankLogos) }
 
+    // ۲۰۲۶-۱۲-۳۰: «مرکز اعلان‌ها و یادآوری‌ها» (`hesabno:notification-center:v1` در stored_values، 000b) و یادآورهای زمان‌بندی‌شده
+    // (روزانه، سررسید چک/قسط، چهار روز بی ورود؛ برگردان `MainActivity` + 218). فقط خواندن داده؛ صندوق اعلان‌ها تنها نوشتن است.
+    val notificationCenterRepository: com.maymoney.app.domain.repository.NotificationCenterRepository by lazy {
+        com.maymoney.app.data.repository.NotificationCenterRepositoryImpl(database.storedValueDao())
+    }
+    val notificationCenter: com.maymoney.app.domain.usecase.notifications.NotificationCenterUseCase by lazy {
+        com.maymoney.app.domain.usecase.notifications.NotificationCenterUseCase(notificationCenterRepository)
+    }
+    val reminders: com.maymoney.app.domain.usecase.reminders.RemindersUseCase by lazy {
+        com.maymoney.app.domain.usecase.reminders.RemindersUseCase(
+            com.maymoney.app.data.repository.ReminderSourceRepositoryImpl(transactionRepository, installmentRepository, loanRepository, storedValueRepository),
+            notificationCenter,
+        )
+    }
+
     // فاز C (C-9b): خروجی‌های اکسل/PDF گزارش‌ها و «ذخیره»/حذف/«حذف همه»ی بایگانی، فقط hesabno:exported_files در stored_values
     // پایگاه پیش‌نمایش (هرگز kv_store، هرگز hesabno:currency).
     val exportedFilesWriteRepository: com.maymoney.app.domain.repository.ExportedFilesWriteRepository by lazy {

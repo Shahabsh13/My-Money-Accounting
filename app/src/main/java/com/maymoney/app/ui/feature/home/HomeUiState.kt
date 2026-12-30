@@ -49,6 +49,14 @@ data class HomeUiState(
     val statementDownload: com.maymoney.app.domain.model.ExportFile? = null,
     /** متن خلاصهٔ `__hesabnoShareOrExportStatement` برای کلیپ‌بورد (میزبان). */
     val statementClipboard: String? = null,
+    /** پنجرهٔ تقویم سربرگ؛ null = بسته. */
+    val calendar: HomeCalendarUi? = null,
+    /** نقطهٔ سبز «خوانده‌نشده» روی زنگ سربرگ. */
+    val notificationsUnread: Boolean = false,
+    /** پنجرهٔ «مرکز اعلان‌ها و یادآوری‌ها»؛ null = بسته. */
+    val notificationPanel: NotificationPanelUi? = null,
+    /** مقصد اعلانِ لمس‌شده برای میزبان (`home`/`checks`/`loans`/`sms:<id>`)؛ null = هیچ. */
+    val notificationTarget: String? = null,
     /** پنجرهٔ «هزینه‌ها و درآمدها» (`D9`، لمس «درآمد»/«هزینه» کارت hero)؛ null = بسته. */
     val breakdown: HomeBreakdownUi? = null,
 )

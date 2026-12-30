@@ -164,6 +164,28 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         onResumeRefresh?.invoke()
     }
 
+    /** لمس اعلان سیستمی یادآور (نسخهٔ نصبی) وقتی برنامه باز است (`SINGLE_TOP`) یا از نو باز می‌شود (`onCreate`). */
+    private var onNotificationIntent: ((android.content.Intent?) -> Unit)? = null
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        onNotificationIntent?.invoke(intent)
+    }
+
+    /** شناسهٔ سیستمی و مقصد اعلان از extras ([NotificationExtras])؛ Intent عادی launcher ⇒ null. */
+    private fun readNotificationIntent(intent: android.content.Intent?): Pair<String?, String?>? {
+        val target = intent?.getStringExtra(NotificationExtras.TARGET) ?: return null
+        val id = intent.getStringExtra(NotificationExtras.ID)
+        // یک بار مصرف: بازسازی Activity یا بازگشت دوباره همان Intent را دوباره نمی‌خواند.
+        intent.removeExtra(NotificationExtras.TARGET)
+        intent.removeExtra(NotificationExtras.ID)
+        return id to target
+    }
+
+    /** نسخهٔ نصبی: ظرف ساخته شد (یادآورهای زمان‌بندی‌شده همان نمونه را به کار می‌برند). پیش‌نمایش debug: هیچ. */
+    protected open fun onContainerReady(container: AppContainer) {}
+
     /**
      * نسخهٔ نصبی: دادهٔ اجرای اول را هم‌زمان (main منتظر می‌ماند؛ نوشتن روی IO) پیش از هر ViewModel می‌نویسد. شکست ثبت و
      * بلعیده نمی‌شود بی‌صدا: در Logcat ثبت می‌شود و چون نشانگری نوشته نشده، اجرای بعد دوباره تلاش می‌کند (تراکنش یک‌جا برمی‌گردد).
@@ -221,6 +243,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     breakdown = container.getHomeBreakdown,
                     // «PDF / اشتراک» صورتحساب تمام‌صفحه: رکورد در hesabno:exported_files (همان C-9b).
                     exports = container.editExportedFiles,
+                    // سربرگ: صندوق «مرکز اعلان‌ها و یادآوری‌ها» (`hesabno:notification-center:v1`، 000b).
+                    notifications = container.notificationCenter,
                 )
             }
             // فاز C (C-8b): پنجرهٔ «تنظیمات صفحه اول» (`jk`) از «تنظیمات پایه» و منوی «…» خانه.
@@ -516,7 +540,12 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         onResumeRefresh = {
             permissionsViewModel.refresh()
             onboardingViewModel.refreshPermissions()
+            // اعلان تازهٔ یادآور (نسخهٔ نصبی) ⇒ نقطهٔ زنگ و فهرست پنجره.
+            homeViewModel.reloadNotifications()
         }
+        onNotificationIntent = { intent -> readNotificationIntent(intent)?.let { (id, target) -> homeViewModel.openSystemNotification(id, target) } }
+        if (savedInstanceState == null) onNotificationIntent?.invoke(intent)
+        onContainerReady(container)
         // نسخهٔ نصبی: پس از دادهٔ اجرای اول، تور معرفی/فرم شروع کار اگر `hesabno:first_run_profile_done` نباشد (همان کلید و قاعدهٔ
         // `startFirstRun` WebView). فقط در ساخت تازهٔ Activity (ViewModel پس از بازسازی وضعیت گام را نگه می‌دارد).
         if (installedAppEntry && savedInstanceState == null) onboardingViewModel.launch()
@@ -1394,6 +1423,13 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             // فاز C (C-9b): فایل خروجی گزارش‌ها در Downloads، «ذخیره»ی بایگانی با SAF و پیام‌های بایگانی.
             ExportEffects(balancesViewModel, trialBalanceViewModel, exportedFilesViewModel, statementViewModel) { toast = it }
             HomeExportEffects(homeViewModel)
+            NotificationTargetEffect(
+                homeViewModel,
+                openHome = { openHome() },
+                openChecks = { openCheques(); pageReturn = SCREEN_HOME },
+                openLoans = { openLoans(); pageReturn = SCREEN_HOME },
+                openPayambank = { openPayambank(); pageReturn = SCREEN_HOME },
+            )
             // اجرای اول روی همهٔ صفحه‌ها (پس از بقیه تا Back آن مقدم باشد). پایان ⇒ خانه دوباره خوانده می‌شود.
             OnboardingRestoreEffects(onboardingViewModel)
             OnboardingHost(onboardingViewModel, onExit = { if (installedAppEntry) finish() else onboardingViewModel.closePreview() }) {

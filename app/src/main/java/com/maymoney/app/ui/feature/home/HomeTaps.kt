@@ -27,4 +27,12 @@ class HomeTaps(
     val breakdownPeriod: (Boolean) -> Unit = {},
     /** لمس ردیف پنجره (`onEditTransaction(V)`): ترتیب سند در آرایهٔ اصلی. */
     val breakdownRow: (Int) -> Unit = {},
+    /** تقویم سربرگ: باز/بسته. */
+    val openCalendar: () -> Unit = {},
+    val closeCalendar: () -> Unit = {},
+    /** زنگ سربرگ: پنجرهٔ «مرکز اعلان‌ها و یادآوری‌ها»، «خواندن همه» و لمس اعلان (شناسه). */
+    val openNotifications: () -> Unit = {},
+    val closeNotifications: () -> Unit = {},
+    val readAllNotifications: () -> Unit = {},
+    val openNotification: (String) -> Unit = {},
 )

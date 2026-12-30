@@ -46,6 +46,26 @@ object HomeFormatter {
         return "$weekday ${Numbers.toPersianDigits(today.day.toString())} $month ${Numbers.toPersianDigits(today.year.toString())}"
     }
 
+    /** نام روزهای `Intl.DateTimeFormat("fa-IR", {weekday: "long"})` (116؛ «پنجشنبه» بی نیم‌فاصله، برخلاف سربرگ React). */
+    private val intlWeekdays = listOf("شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه")
+    private val shortMonths = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+    /** پنجرهٔ تقویم (116: `weekday`، `month + " " + year`، `en-US` کوتاه) برای «امروز» تهران [today]. */
+    fun calendar(today: JalaliDate, themeRaw: String?): HomeCalendarUi {
+        val g = JalaliCalendar.toGregorian(today)
+        return HomeCalendarUi(
+            weekday = intlWeekdays[g.weekdayIndexSaturdayFirst()],
+            month = months.getOrNull(today.month - 1).orEmpty(),
+            year = Numbers.toPersianDigits(today.year.toString()),
+            gregorian = "${shortMonths[g.month - 1]} ${g.day}, ${g.year}",
+            themeRaw = themeRaw,
+        )
+    }
+
+    /** `new Date(ms).toLocaleString("fa-IR")`: «سال/ماه/روز, ساعت:دقیقه:ثانیه» شمسی با رقم فارسی، بی صفر پیشین در ماه/روز/ساعت. */
+    fun notificationTime(year: Int, month: Int, day: Int, hour: Int, minute: Int, second: Int): String =
+        Numbers.toPersianDigits("$year/$month/$day, $hour:${minute.toString().padStart(2, '0')}:${second.toString().padStart(2, '0')}")
+
     /**
      * مقدار نمایشی hero: همان مقدار ذخیره‌شده (تصمیم صاحب پروژه ۱۴۰۵/۰۹/۲۱؛ بدون ضریب). WebView (`me`) در حالت تومان ×۱۰
      * می‌کرد؛ [webViewDisplayValue] آن را فقط برای سند نگه می‌دارد.

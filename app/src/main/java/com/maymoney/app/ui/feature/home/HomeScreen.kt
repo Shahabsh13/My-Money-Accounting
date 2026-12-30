@@ -5,6 +5,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.ui.platform.testTag
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.semantics.semantics
 import com.maymoney.app.ui.feature.more.MorePalette
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -98,6 +102,9 @@ fun HomeScreen(
     val onHomeAction: (HomeAction) -> Unit = { a ->
         when (a) {
             HomeAction.HeroBalance -> taps.openBalance()
+            // سربرگ: تقویم (116) و زنگ «مرکز اعلان‌ها و یادآوری‌ها» (`i9` + 000b).
+            HomeAction.Calendar -> taps.openCalendar()
+            HomeAction.Notifications -> taps.openNotifications()
             // 4b: `Y("income"|"expense"), J(!0)` ⇒ پنجرهٔ «هزینه‌ها و درآمدها».
             HomeAction.HeroIncome -> taps.openBreakdown(false)
             HomeAction.HeroExpense -> taps.openBreakdown(true)
@@ -162,6 +169,8 @@ fun HomeScreen(
             state.breakdown?.let { b ->
                 HomeBreakdownModal(b, taps.closeBreakdown, taps.breakdownTab, taps.breakdownPeriod, taps.breakdownRow)
             }
+            state.calendar?.let { HomeCalendarModal(it, taps.closeCalendar) }
+            state.notificationPanel?.let { NotificationCenterPanel(it, taps.closeNotifications, taps.readAllNotifications, taps.openNotification) }
             state.accountStatement?.let { page ->
                 com.maymoney.app.ui.feature.reports.AccountStatementPage(page, taps.closeStatement, taps.statementSort, taps.statementSummary, taps.statementRow, taps.statementPdf)
             }
@@ -220,22 +229,54 @@ private fun HomeHeader(state: HomeUiState, onToggleHidden: () -> Unit, onAction:
         Row(horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
             // در تم روشن WebView آیکون ماه نشان داده می‌شود (رفتن به تیره).
             HeaderButton(if (HomeColors.isLight) Lucide.Moon else Lucide.Sun, HomeColors.ThemeIcon) { onAction(HomeAction.Theme) }
-            HeaderButton(if (hidden) Lucide.EyeOff else Lucide.Eye, HomeColors.HeaderButtonIcon, onToggleHidden)
-            HeaderButton(Lucide.Bell, HomeColors.HeaderButtonIcon) { onAction(HomeAction.Notifications) }
+            HeaderButton(if (hidden) Lucide.EyeOff else Lucide.Eye, HomeColors.HeaderButtonIcon, onClick = onToggleHidden)
+            // نقطهٔ `absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-stone-900 animate-pulse` با هر اعلان خوانده‌نشده.
+            HeaderButton(Lucide.Bell, HomeColors.HeaderButtonIcon, unreadDot = state.notificationsUnread, description = "مرکز اعلان‌ها و یادآوری‌ها") { onAction(HomeAction.Notifications) }
         }
     }
 }
 
 @Composable
-private fun HeaderButton(icon: Lucide, tint: Color, onClick: () -> Unit) {
+private fun HeaderButton(icon: Lucide, tint: Color, unreadDot: Boolean = false, description: String? = null, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .size(33.75.dp)
             .clip(RoundedCornerShape(11.25.dp))
             .background(HomeColors.HeaderButtonBg)
-            .clickable(onClick = onClick),
+            .clickable(onClick = onClick)
+            .then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier),
         contentAlignment = Alignment.Center,
-    ) { LucideIcon(icon, 18.75.dp, tint) }
+    ) {
+        LucideIcon(icon, 18.75.dp, tint)
+        if (unreadDot) UnreadDot(Modifier.align(Alignment.TopStart))
+    }
+}
+
+/** نقطهٔ خوانده‌نشده: ۹٫۳۷۵dp با حلقهٔ ۲dp `stone-900`، ۵٫۶۲۵dp از بالا و راست؛ `animate-pulse` (کدری ۱ ⇄ ۰٫۵ در ۲ ثانیه). */
+@Composable
+private fun UnreadDot(modifier: Modifier) {
+    val pulse = androidx.compose.animation.core.rememberInfiniteTransition(label = "unread")
+    val alpha by pulse.animateFloat(
+        1f, 0.5f,
+        androidx.compose.animation.core.infiniteRepeatable<Float>(
+            androidx.compose.animation.core.tween<Float>(1000, easing = androidx.compose.animation.core.CubicBezierEasing(0.4f, 0f, 0.6f, 1f)),
+            androidx.compose.animation.core.RepeatMode.Reverse,
+        ),
+        label = "unread-alpha",
+    )
+    Box(
+        modifier
+            .offset(x = 3.625.dp, y = 3.625.dp)
+            .size(13.375.dp)
+            .graphicsLayer { this.alpha = alpha }
+            .clip(CircleShape)
+            // `ring-stone-900` (oklch(0.216 0.006 56.043)) در هر دو تم — تم روشن WebView حلقه را بازنویسی نمی‌کند (مرجع home-header-unread-light).
+            .background(Color(0xFF1C1917))
+            .padding(2.dp)
+            .clip(CircleShape)
+            .background(if (HomeColors.isLight) Color(0xFF2B8A73) else Color(0xFF00BC7D))
+            .testTag("home-unread-dot"),
+    )
 }
 
 @Composable
@@ -260,6 +301,8 @@ private fun GreetingRow(name: String, dateLabel: String, onAction: (HomeAction) 
                 .clip(RoundedCornerShape(11.25.dp))
                 .background(HomeColors.Chip)
                 .clickable { onAction(HomeAction.Calendar) }
+                // `title="مشاهده تقویم و تاریخ امروز"` (067).
+                .semantics { contentDescription = "مشاهده تقویم و تاریخ امروز" }
                 .padding(horizontal = 7.5.dp, vertical = 3.75.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
