@@ -47,12 +47,18 @@ test('host wires every backup button to the ViewModel and the Android pickers li
   assert.match(raw, /Intent\.ACTION_CREATE_DOCUMENT/);
   assert.match(raw, /content:\/\/com\.google\.android\.apps\.docs\.storage\/root/);
   assert.match(raw, /setPackage\("com\.google\.android\.apps\.docs"\)/);
-  assert.match(raw, /"hesabno_cloud_prefs"/);
+  // Phase D (D-1): the Drive link keys of MainActivity's hesabno_cloud_prefs now live in Room device_preferences (same key names).
+  assert.match(raw, /DevicePreferenceKey\.CLOUD_DRIVE_URI/);
+  const keys = read('app/src/main/java/com/maymoney/app/domain/model/DevicePreferenceKey.kt');
+  assert.match(keys, /LEGACY_CLOUD_PREFS = "hesabno_cloud_prefs"/);
+  for (const key of ['cloud_drive_uri', 'cloud_drive_name', 'cloud_drive_last_sync']) {
+    assert.ok(keys.includes(`"${key}"`), key);
+  }
   assert.doesNotMatch(host, /GoogleSignIn|AccountManager|oauth|password/i);
   const activity = read('app/src/debug/java/com/maymoney/app/nativepreview/NativeMigrationPreviewActivity.kt');
   assert.match(activity, /writes = container\.backupWriteRepository/);
   assert.match(activity, /restoreBackup = \{ text -> container\.backupWriteRepository\.onboardingRestore\(text\) \}/);
-  assert.ok(activity.indexOf('OnboardingRestoreEffects(onboardingViewModel)') >= 0);
+  assert.ok(activity.indexOf('OnboardingRestoreEffects(onboardingViewModel, container.devicePreferences)') >= 0);
 });
 
 test('backup writes never touch kv_store or hesabno:currency and never change the Room schema', () => {
