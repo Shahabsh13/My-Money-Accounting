@@ -2917,6 +2917,7 @@ Downloads، متن خلاصه در کلیپ‌بورد، بی پیام در صف
   `com.maymoney.app.nativeapp.NativeAppActivity`، «My Money»، غیر debuggable، بی `assets/index.html`/`src/`/`assets/` WebView، بی
   `MainActivity`/`androidx.webkit` در dex و manifest، با `assets/native/bank-logos.json`. بی `keystore.properties` ⇒ unsigned. APK به کسی داده
   نشد و پاک شد. به CI اضافه نشد (کامپایل کامل variant سوم)؛ job «Build native app APK» همان منبع/manifest را با lintVital می‌سازد.
+- **CI خود D-4:** `6017ebf` (GUIDE §۵) + `6d0a30c` (این بخش) run 52725109460 هر سه job سبز (دو شکست گذرای «Build debug APK»: resolve افزونهٔ KSP و 429 Maven Central برای jar Robolectric؛ هر بار فقط اجرای دوبارهٔ job، بی تغییر کد).
 - **آزمون‌ها:** هیچ آزمونی حذف، Skip یا سست نشد؛ فهرست آزمون‌های تغییریافته با دلیل در جدول بالا کامل است.
 - **تصمیم مالک — بی ارتقای درجای WebView ⇒ Native:** ردیف «معوق» GUIDE §۷ بسته شد. هیچ مسیری `kv_store`/localStorage یک نصب WebView را در
   `maymoney.db` نمی‌خواند (و `hesabno:currency` هیچ گوشی‌ای خوانده نمی‌شود). برنامهٔ مالک: تنها کاربر WebView پشتیبان JSON می‌گیرد، WebView را
