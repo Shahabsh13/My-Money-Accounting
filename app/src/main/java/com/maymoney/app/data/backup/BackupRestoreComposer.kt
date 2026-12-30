@@ -211,7 +211,7 @@ object BackupRestoreComposer {
             val qe = system.firstOrNull { name(it, "group") == "expense" }?.let { name(it, "name") } ?: "هزینه‌ها"
             le = incoming.map { remap(it, fe, qe, qe) }
             val fileAccounts = arr(file["accounts"])
-            if (fileAccounts != null && fileAccounts.isNotEmpty() && ne.isEmpty() && h.isEmpty()) {
+            if (fileAccounts != null && fileAccounts.isNotEmpty()) {
                 accounts = fileAccounts
                 le = incoming
             }
