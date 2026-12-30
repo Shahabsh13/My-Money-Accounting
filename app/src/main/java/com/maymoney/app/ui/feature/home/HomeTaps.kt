@@ -2,7 +2,8 @@ package com.maymoney.app.ui.feature.home
 
 /**
  * لمس‌های خانه که پنجره/صفحه‌ای روی خود خانه باز می‌کنند (۲۰۲۶-۱۲-۳۰، برگردان WebView): «موجودی کل» ⇒ پنجرهٔ «موجودی نقد و
- * بانک» (`T9`) و ردیف آن یا ردیف ویجت «حساب‌های بانکی» ⇒ صورتحساب تمام‌صفحه (`A9`). پیش‌فرض‌ها هیچ کاری نمی‌کنند (آزمون‌ها).
+ * بانک» (`T9`) و ردیف آن یا ردیف ویجت «حساب‌های بانکی» ⇒ صورتحساب تمام‌صفحه (`A9`)؛ «درآمد»/«هزینه» ⇒ «هزینه‌ها و درآمدها»
+ * (`D9`، 4b). پیش‌فرض‌ها هیچ کاری نمی‌کنند (آزمون‌ها).
  */
 class HomeTaps(
     val openBalance: () -> Unit = {},
@@ -15,4 +16,13 @@ class HomeTaps(
     val statementSummary: () -> Unit = {},
     /** لمس ردیف صورتحساب (`onEditTransaction(T)`): ترتیب سند در آرایهٔ اصلی. */
     val statementRow: (Int) -> Unit = {},
+    /** 4b: «درآمد» (false) / «هزینه» (true) کارت hero ⇒ پنجرهٔ «هزینه‌ها و درآمدها» (`D9`). */
+    val openBreakdown: (Boolean) -> Unit = {},
+    val closeBreakdown: () -> Unit = {},
+    /** زبانهٔ «هزینه‌ها» (true) / «درآمدها» (false). */
+    val breakdownTab: (Boolean) -> Unit = {},
+    /** «امروز» (true) / «ماهانه» (false)، `hesabno:dashboardPeriod`. */
+    val breakdownPeriod: (Boolean) -> Unit = {},
+    /** لمس ردیف پنجره (`onEditTransaction(V)`): ترتیب سند در آرایهٔ اصلی. */
+    val breakdownRow: (Int) -> Unit = {},
 )

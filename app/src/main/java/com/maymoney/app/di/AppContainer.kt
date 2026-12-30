@@ -114,6 +114,7 @@ import com.maymoney.app.domain.usecase.home.GetHomeCardsUseCase
 import com.maymoney.app.domain.usecase.home.GetHomeQuickListsUseCase
 import com.maymoney.app.domain.usecase.home.GetRecentTransactionsUseCase
 import com.maymoney.app.domain.usecase.home.GetTodayTransactionsUseCase
+import com.maymoney.app.domain.usecase.home.GetHomeBreakdownUseCase
 import com.maymoney.app.domain.usecase.ledger.LedgerAccountsSource
 import com.maymoney.app.domain.usecase.loans.GetLoanPageUseCase
 import com.maymoney.app.domain.usecase.more.GetMorePageUseCase
@@ -209,6 +210,13 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
             transactionRepository, ledgerAccounts, ledgerRepository,
             LedgerDocumentMapper::fromTransaction, HomeExtraFields::checkReturnedWithCorrection,
         )
+    }
+
+    /** 4b (۲۰۲۶-۱۲-۳۰): پنجرهٔ «هزینه‌ها و درآمدها» خانه (`D9` + 152). */
+    val getHomeBreakdown: GetHomeBreakdownUseCase by lazy {
+        GetHomeBreakdownUseCase(
+            transactionRepository, ledgerAccounts, ledgerRepository, LedgerDocumentMapper::fromTransaction,
+        ) { shortName -> bankLogos.logo(shortName) }
     }
 
     val getCategoryBars: GetCategoryBarsUseCase by lazy {

@@ -57,7 +57,16 @@ class MorePageRulesTest {
             val actual = view.sections.flatMap { section ->
                 listOf(listOf(section.heading)) + section.items.map { listOf(it.title, it.description) }
             }
-            val wanted = rows.map { row -> row.str("heading")?.let { listOf(it) } ?: listOf(row.str("title")!!, row.str("description")!!) }
+            // B166: مرجع WebView متن «… پارمیس …» ردیف پشتیبان را دارد (همین‌جا سنجیده می‌شود) و Native متن B166 را؛ بقیهٔ متن‌ها برابر.
+            val wanted = rows.map { row ->
+                row.str("heading")?.let { listOf(it) } ?: listOf(
+                    row.str("title")!!,
+                    row.str("description")!!.let { d -> if (d == MorePageRules.WEBVIEW_BACKUP_DESCRIPTION) MorePageRules.BACKUP_DESCRIPTION else d },
+                )
+            }
+            if (expected.str("lastBackup").isNullOrEmpty() && variant["input"]!!.jsonObject.str("last_backup_date").isNullOrEmpty()) {
+                assertEquals(name, true, rows.any { it.str("description") == MorePageRules.WEBVIEW_BACKUP_DESCRIPTION })
+            }
             assertEquals(name, wanted, actual)
             assertEquals(name, "My Money · نسخه ۱.۰.۲", expected.str("version"))
             assertEquals(name, "1.0.2", view.version)
@@ -78,7 +87,9 @@ class MorePageRulesTest {
             sections.map { s -> s.items.map { it.id } },
         )
         assertEquals("آخرین پشتیبان: 1405/09/10", MorePageRules.backupDescription("1405/09/10"))
-        assertEquals("تهیه فایل پشتیبان، پارمیس و ریست داده‌ها", MorePageRules.backupDescription(""))
+        // B166: بی تاریخ پشتیبان، متن Native بی «پارمیس» (WebView: «تهیه فایل پشتیبان، پارمیس و ریست داده‌ها»).
+        assertEquals("تهیه فایل پشتیبان JSON و اکسل و ریست داده‌ها", MorePageRules.backupDescription(""))
+        assertEquals("تهیه فایل پشتیبان، پارمیس و ریست داده‌ها", MorePageRules.WEBVIEW_BACKUP_DESCRIPTION)
     }
 
     @Test

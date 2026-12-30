@@ -217,6 +217,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     visibility = container.amountsVisibility,
                     // ۲۰۲۶-۱۲-۳۰: پنجرهٔ «موجودی نقد و بانک» و صورتحساب تمام‌صفحه با قاعدهٔ «گزارش صورتحساب».
                     report = container.getBalancesReport,
+                    // 4b: پنجرهٔ «هزینه‌ها و درآمدها» (`D9`).
+                    breakdown = container.getHomeBreakdown,
                 )
             }
             // فاز C (C-8b): پنجرهٔ «تنظیمات صفحه اول» (`jk`) از «تنظیمات پایه» و منوی «…» خانه.

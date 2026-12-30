@@ -45,4 +45,6 @@ data class HomeUiState(
     val balanceModal: HomeBalanceModalUi? = null,
     /** صورتحساب تمام‌صفحهٔ بانک/صندوق (`A9`)؛ null = بسته. */
     val accountStatement: com.maymoney.app.ui.feature.reports.AccountStatementPageUi? = null,
+    /** پنجرهٔ «هزینه‌ها و درآمدها» (`D9`، لمس «درآمد»/«هزینه» کارت hero)؛ null = بسته. */
+    val breakdown: HomeBreakdownUi? = null,
 )

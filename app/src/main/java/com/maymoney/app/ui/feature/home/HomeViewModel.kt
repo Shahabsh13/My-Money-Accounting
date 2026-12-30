@@ -30,6 +30,9 @@ import com.maymoney.app.domain.usecase.reports.advanced.GetBalancesReportUseCase
 import com.maymoney.app.domain.usecase.reports.advanced.StatementRules
 import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.BankBalance
+import com.maymoney.app.domain.model.HomeBreakdownEntry
+import com.maymoney.app.domain.usecase.home.GetHomeBreakdownUseCase
+import com.maymoney.app.domain.usecase.home.HomeBreakdownRules
 import com.maymoney.app.domain.model.StoredValue
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.ui.feature.reports.AccountStatementPageUi
@@ -73,6 +76,8 @@ class HomeViewModel(
      * تمام‌صفحه (`A9`) با قاعدهٔ «گزارش صورتحساب»؛ null ⇒ صورتحساب بی ردیف (آزمون‌های قدیمی).
      */
     private val report: GetBalancesReportUseCase? = null,
+    /** 4b (۲۰۲۶-۱۲-۳۰): اسناد ماه پنجرهٔ «هزینه‌ها و درآمدها» (`D9`)؛ null ⇒ پنجره بی ردیف (آزمون‌های قدیمی). */
+    private val breakdown: GetHomeBreakdownUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(HomeUiState(hidden = visibility.hidden.value))
     private var summary: HomeSummary? = null
@@ -94,6 +99,8 @@ class HomeViewModel(
     private var statementAccountId: String? = null
     private var statementDesc = true
     private var statementExpanded = true
+    private var breakdownExpense: Boolean? = null
+    private var breakdownEntries: List<HomeBreakdownEntry> = emptyList()
     private val liquidityLogos = HashMap<String, Pair<Long, ByteArray?>>()
 
     /** وضعیت فعلی صفحه. */
@@ -198,6 +205,7 @@ class HomeViewModel(
                 }
                 if (modalTab != null) renderModal()
                 if (statementAccountId != null) renderStatement()
+                if (breakdownExpense != null) loadBreakdown()
             } catch (cancel: CancellationException) {
                 throw cancel
             } catch (error: Exception) {
@@ -230,6 +238,7 @@ class HomeViewModel(
             )
         }
         if (modalTab != null || statementAccountId != null) viewModelScope.launch { renderModal(); renderStatement() }
+        if (breakdownExpense != null) renderBreakdown()
     }
 
     /** زبانهٔ بازهٔ نمودار افقی سرفصل‌ها (state محلی کامپوننت در WebView؛ ذخیره نمی‌شود). */
@@ -473,9 +482,96 @@ class HomeViewModel(
         }
     }
 
+    // ─── 4b (۲۰۲۶-۱۲-۳۰): «درآمد»/«هزینه» کارت hero ⇒ پنجرهٔ «هزینه‌ها و درآمدها» (`D9` + 152) ─────────────────────────────────
+
+    /** لمس «درآمد»/«هزینه» کارت hero (`Y(side), J(!0)`): پنجره با زبانهٔ همان سمت. */
+    fun openBreakdown(expense: Boolean) {
+        breakdownExpense = expense
+        viewModelScope.launch { loadBreakdown() }
+    }
+
+    fun closeBreakdown() {
+        breakdownExpense = null
+        _state.update { it.copy(breakdown = null) }
+    }
+
+    /** زبانه‌های «هزینه‌ها»/«درآمدها» (`m(...)`، فقط حافظه). */
+    fun breakdownTab(expense: Boolean) {
+        if (breakdownExpense == null) return
+        breakdownExpense = expense
+        renderBreakdown()
+    }
+
+    /** «امروز»/«ماهانه» (`A(...)`): `hesabno:dashboardPeriod` = "today"/"month"، کارت hero همان دم. */
+    fun breakdownPeriod(today: Boolean) {
+        val raw = if (today) "today" else "month"
+        settings = settings.copy(dashboardPeriodRaw = raw)
+        _state.update { it.copy(hero = summary?.let { s -> HomeFormatter.hero(s, settings, it.hidden) }) }
+        renderBreakdown()
+        viewModelScope.launch { storedValues.save(StoredValue(HomeSettings.KEY_DASHBOARD_PERIOD, raw)) }
+    }
+
+    private suspend fun loadBreakdown() {
+        breakdownEntries = breakdown?.invoke(today().toStorageString()).orEmpty()
+        renderBreakdown()
+    }
+
+    private fun renderBreakdown() {
+        val expense = breakdownExpense ?: return
+        val date = today().toStorageString().split("/")
+        val month = date.getOrNull(1)?.toIntOrNull() ?: 0
+        val day = date.getOrNull(2)?.toIntOrNull() ?: 0
+        val todayMode = settings.isTodayPeriod
+        val hidden = _state.value.hidden
+        val inPeriod = breakdownEntries.filter { !todayMode || it.isToday }
+        val expenses = inPeriod.filter { it.expenseAmount > 0 }
+        val incomes = inPeriod.filter { it.incomeAmount > 0 }
+        val expenseSum = expenses.sumOf { it.expenseAmount }
+        val incomeSum = incomes.sumOf { it.incomeAmount }
+        val list = if (expense) expenses else incomes
+        fun money(v: Long) = HomeFormatter.money(v, settings)
+        val rows = list.map { e ->
+            val amount = if (expense) e.expenseAmount else e.incomeAmount
+            HomeBreakdownRowUi(
+                position = e.position,
+                title = HomeBreakdownRules.title(e, expense),
+                amountText = (if (expense) "- " else "+ ") + if (hidden) HIDDEN_MODAL else money(amount),
+                picture = if (e.isCompound) "🔀" else if (expense) e.expensePicture else e.incomePicture,
+                compound = e.isCompound,
+                account = HomeBreakdownRules.accountText(e, expense),
+                accountLogo = e.accountLogo,
+                date = if (todayMode) "" else HomeBreakdownRules.dateLabel(e.date),
+                description = e.manualDescription,
+                chips = e.chips,
+                footerElement = e.d9Footer || e.chips.isNotEmpty(),
+            )
+        }
+        val net = incomeSum - expenseSum
+        _state.update {
+            it.copy(
+                breakdown = HomeBreakdownUi(
+                    expense = expense, today = todayMode, light = settings.themeRaw == "light",
+                    todayLabel = Numbers.toPersianDigits(day.toString()) + " " + monthName(month),
+                    monthName = monthName(month),
+                    expenseCount = Numbers.toPersianDigits(expenses.size.toString()),
+                    incomeCount = Numbers.toPersianDigits(incomes.size.toString()),
+                    totalText = if (hidden) HIDDEN_MODAL else money(if (expense) expenseSum else incomeSum),
+                    countText = Numbers.toPersianDigits(list.size.toString()) + " تراکنش",
+                    rows = rows,
+                    netText = if (hidden) HIDDEN_SHORT_RUN else money(net),
+                    netNegative = net < 0,
+                ),
+            )
+        }
+    }
+
+    /** `us(y) || "ماه جاری"`. */
+    private fun monthName(month: Int): String = MONTHS.getOrNull(month - 1) ?: "ماه جاری"
+
     private companion object {
         const val HIDDEN_MODAL = "••••••"
         const val HIDDEN_SHORT_RUN = "••••"
         const val KEY_STATEMENT_SUMMARY = "hesabno:bankStatementSummaryExpanded"
+        val MONTHS = listOf("فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند")
     }
 }

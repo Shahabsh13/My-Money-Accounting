@@ -17,4 +17,9 @@ internal fun homeTaps(vm: HomeViewModel, openEdit: (Int) -> Unit) = HomeTaps(
     statementSort = vm::toggleStatementSort,
     statementSummary = vm::toggleStatementSummary,
     statementRow = openEdit,
+    openBreakdown = vm::openBreakdown,
+    closeBreakdown = vm::closeBreakdown,
+    breakdownTab = vm::breakdownTab,
+    breakdownPeriod = vm::breakdownPeriod,
+    breakdownRow = openEdit,
 )

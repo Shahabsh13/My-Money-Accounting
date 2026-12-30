@@ -95,7 +95,15 @@ fun HomeScreen(
     /** ۲۰۲۶-۱۲-۳۰: «موجودی کل» ⇒ `T9`، ردیف‌های بانک/صندوق ⇒ صورتحساب تمام‌صفحه `A9`. */
     taps: HomeTaps = HomeTaps(),
 ) {
-    val onHomeAction: (HomeAction) -> Unit = { a -> if (a == HomeAction.HeroBalance) taps.openBalance() else onAction(a) }
+    val onHomeAction: (HomeAction) -> Unit = { a ->
+        when (a) {
+            HomeAction.HeroBalance -> taps.openBalance()
+            // 4b: `Y("income"|"expense"), J(!0)` ⇒ پنجرهٔ «هزینه‌ها و درآمدها».
+            HomeAction.HeroIncome -> taps.openBreakdown(false)
+            HomeAction.HeroExpense -> taps.openBreakdown(true)
+            else -> onAction(a)
+        }
+    }
     val density = LocalDensity.current
     val anchors = remember { mutableStateMapOf<String, androidx.compose.ui.geometry.Rect>() }
     val menu = WidgetMenuState(state.widgetMenu, onToggle = { key -> onWidgetMenu(if (state.widgetMenu == key) null else key) }, anchors = anchors)
@@ -150,6 +158,9 @@ fun HomeScreen(
             WidgetMenuOverlay(menu, onManage = { onWidgetMenu(null); onManageWidgets() }, onRemove = { onWidgetMenu(null); onRemoveWidget(it) }, onDismiss = { onWidgetMenu(null) })
             state.balanceModal?.let { m ->
                 HomeBalanceModal(m, state.themeRaw == "light", taps.closeBalance, taps.balanceTab, taps.toggleIncludeCash, taps.openStatement)
+            }
+            state.breakdown?.let { b ->
+                HomeBreakdownModal(b, taps.closeBreakdown, taps.breakdownTab, taps.breakdownPeriod, taps.breakdownRow)
             }
             state.accountStatement?.let { page ->
                 com.maymoney.app.ui.feature.reports.AccountStatementPage(page, taps.closeStatement, taps.statementSort, taps.statementSummary, taps.statementRow)

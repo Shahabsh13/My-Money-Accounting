@@ -53,7 +53,14 @@ object MorePageRules {
     const val EXPORTED_FILES = "exportedFiles"
     const val BACKUP = "backup"
 
-    private const val BACKUP_DESCRIPTION = "تهیه فایل پشتیبان، پارمیس و ریست داده‌ها"
+    /**
+     * B166 (پیرو B165، ورود پارمیس با تصمیم مالک ۲۰۲۶-۱۲-۳۰ کنار گذاشته شد): WebView «تهیه فایل پشتیبان، پارمیس و ریست داده‌ها»
+     * ([WEBVIEW_BACKUP_DESCRIPTION]) را می‌نویسد؛ Native فقط آنچه هست: پشتیبان JSON/اکسل My Money و ریست.
+     */
+    const val BACKUP_DESCRIPTION = "تهیه فایل پشتیبان JSON و اکسل و ریست داده‌ها"
+
+    /** متن WebView همان ردیف (`Wr`/077) پیش از B166؛ فقط برای سند و آزمون مرجع. */
+    const val WEBVIEW_BACKUP_DESCRIPTION = "تهیه فایل پشتیبان، پارمیس و ریست داده‌ها"
 
     /** همهٔ گزینه‌ها با متن `Wr`/077 (بدون «دانلود فایل HTML مستقل نرم‌افزار» که 078 حذف می‌کند). */
     private val ITEMS: Map<String, MorePageItem> = listOf(

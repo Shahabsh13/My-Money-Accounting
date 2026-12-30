@@ -23,6 +23,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import com.maymoney.app.domain.model.HomeBreakdownChip
 import com.maymoney.app.ui.components.LocalWebTabularDigits
 import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.SemanticsBoundsDump
@@ -197,5 +198,81 @@ class HomeTapsScreenshotTest {
         assertEquals(listOf("2"), statements)
         // نه کنش قدیمی «HeroBalance» به میزبان می‌رسد و نه «BankStatement» بی شناسه.
         assertTrue(actions.none { it == HomeAction.HeroBalance || it == HomeAction.BankStatement })
+    }
+
+    private fun bRow(pos: Int, title: String, amount: String, picture: String?, account: String?, date: String, chips: List<HomeBreakdownChip> = emptyList(), compound: Boolean = false) =
+        HomeBreakdownRowUi(pos, title, amount, picture, compound, account, null, date, "", chips, chips.isNotEmpty())
+
+    private fun breakdown(expense: Boolean, light: Boolean, today: Boolean = false) = HomeBreakdownUi(
+        expense = expense, today = today, light = light, todayLabel = "۱۶ آذر", monthName = "آذر", expenseCount = if (today) "۲" else "۶",
+        incomeCount = if (today) "۱" else "۲",
+        totalText = if (expense) (if (today) "330,000 ریال" else "9,942,000 ریال") else (if (today) "3,000,000 ریال" else "28,000,000 ریال"),
+        countText = if (expense) (if (today) "۲ تراکنش" else "۶ تراکنش") else (if (today) "۱ تراکنش" else "۲ تراکنش"),
+        rows = (if (expense) listOf(
+            bRow(6, "ناهار", "- 250,000 ریال", "🍔", "صندوق", "۱۴۰۵/۰۹/۱۶"),
+            bRow(7, "تاکسی", "- 80,000 ریال", null, "ملت", "۱۴۰۵/۰۹/۱۶"),
+            bRow(5, "سند مرکب", "- 1,500,000 ریال", "🔀", "ملت، صندوق", "۱۴۰۵/۰۹/۱۴", listOf(HomeBreakdownChip("compound", "سند مرکب")), compound = true),
+            bRow(4, "چک در جریان", "- 900,000 ریال", "🍔", "اسناد پرداختنی", "۱۴۰۵/۰۹/۱۱", listOf(HomeBreakdownChip("check", "چک: ۷۷۲۱"))),
+            bRow(3, "چک اجاره", "- 4,000,000 ریال", "🍔", "ملت", "۱۴۰۵/۰۹/۱۰", listOf(HomeBreakdownChip("check", "چک: ۷۷۲۰"))),
+            bRow(1, "خرید ماهانه", "- 3,212,000 ریال", "🍔", "ملت", "۱۴۰۵/۰۹/۰۵"),
+        ) else listOf(
+            bRow(8, "پاداش", "+ 3,000,000 ریال", "💰", "بانک ملی", "۱۴۰۵/۰۹/۱۶"),
+            bRow(0, "حقوق آذر", "+ 25,000,000 ریال", "💰", "ملت", "۱۴۰۵/۰۹/۰۱"),
+        )).let { rows -> if (today) rows.filter { it.date == "۱۴۰۵/۰۹/۱۶" }.map { it.copy(date = "") } else rows },
+        netText = if (today) "2,670,000 ریال" else "18,058,000 ریال", netNegative = false,
+    )
+
+    @Test
+    fun breakdownModalScreensAndTaps() {
+        var ui by mutableStateOf(breakdown(expense = true, light = false))
+        val tabs = mutableListOf<Boolean>()
+        val periods = mutableListOf<Boolean>()
+        val rowsTapped = mutableListOf<Int>()
+        var closes = 0
+        compose.setContent {
+            frame { HomeBreakdownModal(ui, onClose = { closes++ }, onTab = { tabs += it }, onPeriod = { periods += it }, onRow = { rowsTapped += it }) }
+        }
+        for (theme in listOf("dark", "light")) {
+            val light = theme == "light"
+            ui = breakdown(true, light); capture("home-breakdown-expense-$theme")
+            ui = breakdown(false, light); capture("home-breakdown-income-$theme")
+            ui = breakdown(true, light, today = true); capture("home-breakdown-expense-today-$theme")
+            ui = breakdown(true, light).copy(rows = emptyList(), expenseCount = "۰", totalText = "0 ریال", countText = "۰ تراکنش"); capture("home-breakdown-empty-$theme")
+        }
+        ui = breakdown(true, false)
+        compose.waitForIdle()
+        val density = compose.activity.resources.displayMetrics.density
+        val card = compose.onNodeWithTag("home-breakdown-modal").fetchSemanticsNode().boundsInRoot
+        assertEquals(646f * density, card.height, 2f * density)
+        assertEquals(363f * density, card.width, 2f * density)
+        // ردیف نخست مرجع: y = ۳۰۰٫۴ − ۱۱۳٫۵ از بالای کارت، ارتفاع ۷۰٫۸ (کاشی ۳۰)؛ دومی (نقطه) ۵۵٫۸.
+        val rowNodes = compose.onAllNodesWithTag("home-breakdown-row")
+        val first = rowNodes[0].fetchSemanticsNode().boundsInRoot
+        val second = rowNodes[1].fetchSemanticsNode().boundsInRoot
+        assertEquals((300.4f - 113.5f) * density, first.top - card.top, 1.5f * density)
+        assertEquals(70.8f * density, first.height, 1.5f * density)
+        assertEquals(55.8f * density, second.height, 1.5f * density)
+        compose.onNodeWithText("درآمدها").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("امروز (۱۶ آذر)").performSemanticsAction(SemanticsActions.OnClick)
+        rowNodes[2].performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNode(hasContentDescription("بستن")).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        assertEquals(listOf(false), tabs)
+        assertEquals(listOf(true), periods)
+        assertEquals(listOf(5), rowsTapped)
+        assertEquals(1, closes)
+    }
+
+    @Test
+    fun homeHeroIncomeAndExpenseOpenTheBreakdown() {
+        val state = HomeUiState(hero = HomeHeroUi("درآمد این ماه", "هزینه این ماه", "28,000,000", "9,942,000", "68,958,000", "بانک و صندوق", "ریال"))
+        val opened = mutableListOf<Boolean>()
+        val actions = mutableListOf<HomeAction>()
+        compose.setContent { HomeScreen(state, onToggleHidden = {}, onAction = { actions += it }, taps = HomeTaps(openBreakdown = { opened += it })) }
+        compose.onNodeWithText("درآمد این ماه", substring = true).performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("هزینه این ماه", substring = true).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        assertEquals(listOf(false, true), opened)
+        assertTrue(actions.none { it == HomeAction.HeroIncome || it == HomeAction.HeroExpense })
     }
 }
