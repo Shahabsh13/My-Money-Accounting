@@ -200,8 +200,8 @@ class HomeTapsScreenshotTest {
         assertTrue(actions.none { it == HomeAction.HeroBalance || it == HomeAction.BankStatement })
     }
 
-    private fun bRow(pos: Int, title: String, amount: String, picture: String?, account: String?, date: String, chips: List<HomeBreakdownChip> = emptyList(), compound: Boolean = false) =
-        HomeBreakdownRowUi(pos, title, amount, picture, compound, account, null, date, "", chips, chips.isNotEmpty())
+    private fun bRow(pos: Int, title: String, amount: String, picture: String?, account: String?, date: String, chips: List<HomeBreakdownChip> = emptyList(), compound: Boolean = false, logo: ByteArray? = null) =
+        HomeBreakdownRowUi(pos, title, amount, picture, compound, account, logo, date, "", chips, chips.isNotEmpty())
 
     private fun breakdown(expense: Boolean, light: Boolean, today: Boolean = false) = HomeBreakdownUi(
         expense = expense, today = today, light = light, todayLabel = "۱۶ آذر", monthName = "آذر", expenseCount = if (today) "۲" else "۶",
@@ -216,7 +216,8 @@ class HomeTapsScreenshotTest {
             bRow(3, "چک اجاره", "- 4,000,000 ریال", "🍔", "ملت", "۱۴۰۵/۰۹/۱۰", listOf(HomeBreakdownChip("check", "چک: ۷۷۲۰"))),
             bRow(1, "خرید ماهانه", "- 3,212,000 ریال", "🍔", "ملت", "۱۴۰۵/۰۹/۰۵"),
         ) else listOf(
-            bRow(8, "پاداش", "+ 3,000,000 ریال", "💰", "بانک ملی", "۱۴۰۵/۰۹/۱۶"),
+            // «بانک ملی» نشان بانک 069 دارد (سطر حساب ۱۸ ⇒ ردیف ۷۴٫۸ مرجع)؛ بایت‌های ساختگی تصویر نمی‌سازند ولی کادر ۱۸ کشیده می‌شود.
+            bRow(8, "پاداش", "+ 3,000,000 ریال", "💰", "بانک ملی", "۱۴۰۵/۰۹/۱۶", logo = byteArrayOf(0)),
             bRow(0, "حقوق آذر", "+ 25,000,000 ریال", "💰", "ملت", "۱۴۰۵/۰۹/۰۱"),
         )).let { rows -> if (today) rows.filter { it.date == "۱۴۰۵/۰۹/۱۶" }.map { it.copy(date = "") } else rows },
         netText = if (today) "2,670,000 ریال" else "18,058,000 ریال", netNegative = false,

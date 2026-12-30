@@ -161,9 +161,11 @@ private fun Tabs(ui: HomeBalanceModalUi, p: BalanceModalPalette, onTab: (String)
             TabButton("بانک‌ها", Lucide.Landmark, ui.bankCount, ui.tab == "bank", p.bankActive, p.bankPill, p, Modifier.weight(1f)) { onTab("bank") }
             TabButton("صندوق‌ها", Lucide.Banknote, ui.cashCount, ui.tab == "cash", p.cashActive, p.cashPill, p, Modifier.weight(1f)) { onTab("cash") }
         }
+        // مرجع: جعبهٔ «مانده کل …» فقط به پهنای برچسب + مبلغ (۲۲۰٫۳ در ۳۳۱، `justify-between` بی فاصلهٔ اضافه) در سمت راست است،
+        // نه تمام‌عرض؛ خط متن ۱۶٫۵ از ۲۴ − ۷٫۵ کمی بالاتر از وسط می‌نشیند (برچسب ۲۸۰٫۷ با جعبهٔ ۲۷۴٫۲).
         Row(
-            Modifier.fillMaxWidth().height(24.dp).padding(start = 7.5.dp, end = 7.5.dp, top = 7.5.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween,
+            Modifier.height(24.dp).padding(start = 7.5.dp, end = 7.5.dp, top = 6.5.dp),
+            verticalAlignment = Alignment.Top,
         ) {
             WebText(if (ui.tab == "bank") "مانده کل حساب‌های بانکی:" else "مانده کل صندوق‌ها:", 11f, p.muted, lineHeight = 16.5f)
             WebText(ui.totalText, 11.25f, if (ui.totalNegative) p.rose else p.emerald, FontWeight.Black, lineHeight = 15f, mono = true)
@@ -218,7 +220,8 @@ private fun LiquidityRow(r: HomeLiquidityRowUi, p: BalanceModalPalette, onClick:
                     WebText(r.emoji, 18.75f, p.amber, lineHeight = 18.75f)
                 }
             } else BankLogoBox(r, 40.dp, p)
-            Column {
+            // ستون متن بانک ۳۷٫۵ بلند است و نام از بالای آن شروع می‌شود (مرجع: نام ۳۳۲٫۵، زیرنویس ۳۵۱٫۵ کنار لوگوی ۴۰).
+            Column(if (r.cash) Modifier else Modifier.height(37.5.dp)) {
                 WebText(r.name, 11.25f, p.title, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(if (r.cash) 1.9.dp else 4.dp))
                 WebText(r.sub, 10f, if (r.subMuted) p.faint else p.sub, if (p.light) FontWeight.Medium else FontWeight.Normal, lineHeight = 15f, overflow = TextOverflow.Ellipsis, mono = !r.cash)
