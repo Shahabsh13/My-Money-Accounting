@@ -97,9 +97,10 @@ private fun Header(ui: HomeBalanceModalUi, p: BalanceModalPalette, onClose: () -
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         WebText("موجودی داشبورد:", 11f, p.muted, lineHeight = 16.5f)
                         Spacer(Modifier.width(3.dp))
-                        WebText(ui.dashboardText, 11f, if (ui.dashboardNegative) p.rose else p.emerald, FontWeight.Black, lineHeight = 16.5f, mono = true)
+                        // مرجع: مبلغ ۱٫۱ و «(…)» ۱٫۴ بالاتر از وسط خط ۱۶٫۵ (هم‌خط‌پایه در `p`؛ Row وسط‌چین است).
+                        WebText(ui.dashboardText, 11f, if (ui.dashboardNegative) p.rose else p.emerald, FontWeight.Black, lineHeight = 16.5f, mono = true, modifier = Modifier.offset(y = (-1.1).dp))
                         Spacer(Modifier.width(3.75.dp))
-                        WebText("(" + (if (ui.includeCash) "بانک + صندوق" else "فقط بانک‌ها") + ")", 9.5f, p.faint, lineHeight = 14.25f)
+                        WebText("(" + (if (ui.includeCash) "بانک + صندوق" else "فقط بانک‌ها") + ")", 9.5f, p.faint, lineHeight = 14.25f, modifier = Modifier.offset(y = (-1.4).dp))
                     }
                 }
             }
