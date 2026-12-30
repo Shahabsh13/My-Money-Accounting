@@ -91,8 +91,12 @@ class DeviceSmsUseCase(
     suspend fun permissionResult(): SmsFetch {
         val read = device.canRead()
         val receive = device.canReceive()
-        permissionsWrite.apply(PermissionsWriteRules.resultPatch(PermissionKey.SMS, read && receive))
-        if (read && settingOn()) {
+        val granted = read && receive
+        // B171 با تنظیم پیش از این پنجره: `{sms: false}` همین پاسخ (یک مجوز از دو) دسترسی را «خاموش» نمی‌کند؛ Java با READ_SMS
+        // صندوق را می‌خواند (`deliverSmsBatchToWeb`). با هر دو مجوز `{sms: true}` تنظیم را روشن می‌کند (B172).
+        val wasOn = settingOn()
+        permissionsWrite.apply(PermissionsWriteRules.resultPatch(PermissionKey.SMS, granted))
+        if (read && (if (granted) settingOn() else wasOn)) {
             val (n, notices) = ingest(readDevice())
             return SmsFetch(BankSmsIngestRules.permissionFetchedToast(n), notices = notices, added = n)
         }
