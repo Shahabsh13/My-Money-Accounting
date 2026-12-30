@@ -255,7 +255,7 @@ class HomePalette private constructor(val isLight: Boolean) {
     }
     val HeroPattern: Color = if (isLight) Color(0x1CFFFFFF) else Color(0x1434D399)
     val HeroCardStroke: Color? = if (isLight) null else Color(0x3334D399)
-    val HeroShadow: Color = if (isLight) Color(0x662B806B) else Color.Transparent
+    val HeroShadow: Color = if (isLight) Color(0x552B806B) else Color.Transparent
     val HeroMutedValue: Color = if (isLight) Color(0xB3FFFFFF) else Color(0x99CBD5E1)
 
     /** N7: نوار پایین تازه — سطح سفید/تیره با سایهٔ نرم بالا، قرص پررنگ‌تر، آیکون و برچسب رنگ اصلی در زبانهٔ فعال. */

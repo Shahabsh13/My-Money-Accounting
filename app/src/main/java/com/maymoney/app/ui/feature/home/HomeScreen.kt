@@ -348,7 +348,7 @@ private fun HeroCard(hero: HomeHeroUi, onAction: (HomeAction) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .then(if (glow != Color.Transparent) Modifier.shadow(10.dp, shape, clip = false, ambientColor = glow, spotColor = glow) else Modifier)
+            .then(if (glow != Color.Transparent) Modifier.shadow(6.dp, shape, clip = false, ambientColor = glow, spotColor = glow) else Modifier)
             .clip(shape)
             .background(Brush.linearGradient(gradient, start = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f), end = androidx.compose.ui.geometry.Offset(0f, Float.POSITIVE_INFINITY)))
             .drawBehind { drawHeroPattern(pattern) }
