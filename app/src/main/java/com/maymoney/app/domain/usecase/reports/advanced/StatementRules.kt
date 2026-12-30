@@ -44,6 +44,9 @@ object StatementRules {
 
     fun groupSelection(q: QuickGroup) = StatementSelection(true, q.id, q.name, q.group, q.picture, null)
 
+    /** B158: ردیف «کل <گروه>» انتخابگر `Mr` (`onSelectGroup`): شناسهٔ `group_<id>`، نام «کل <برچسب زبانه>»، تصویر 📊. */
+    fun pickerGroupSelection(group: String, label: String) = StatementSelection(true, "group_$group", "کل $label", group, "📊", null)
+
     fun accountSelection(a: Account) = StatementSelection(false, a.id?.text ?: "", a.name ?: "", a.group ?: "", a.picture, a)
 
     /** برچسب گروه (`De`). */

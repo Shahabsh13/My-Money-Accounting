@@ -10,7 +10,7 @@ import com.maymoney.app.domain.model.FiscalYearWrite
 /**
  * «بازگشایی مجدد سال مالی» (برگردان `Bq` در `067-inline.js`؛ فاز C، C-9 بخش ۲) با تصمیم‌های مالک ۲۰۲۶-۱۲-۲۹:
  * - **B129** فقط آخرین سال بسته (بیشترین تاریخ شروع میان دوره‌های بسته) و فقط وقتی سال بعدش جز سند افتتاحیه سندی ندارد و سرفصل‌ها از
- *   بستن به بعد دست نخورده‌اند ([check])؛ وگرنه دکمه غیرفعال با پیام فارسی (متن Native). WebView اسناد و سرفصل‌های پس از بستن را با
+ *   بستن به بعد دست نخورده‌اند ([check]؛ **B159**: تغییر نام تنها مجاز است)؛ وگرنه دکمه غیرفعال با پیام فارسی (متن Native). WebView اسناد و سرفصل‌های پس از بستن را با
  *   بایگانی جایگزین و پاک می‌کرد.
  * - **B130** بازگشایی سند اختتامیهٔ خود را از اسناد بازگردانده برمی‌دارد (WebView آن را درآمد زنده می‌کرد)، سال بعد خودساخته (با رکورد
  *   افتتاحیه‌اش) و کلیدهای بستن سال بازگشایی‌شده را پاک برمی‌دارد، و دوره‌های باز دیگر را فقط `status: "closed"` می‌کند (WebView
@@ -46,7 +46,8 @@ object FiscalReopenRules {
         }
         val changed = archive.accounts.orEmpty().any { old ->
             val now = snapshot.accounts.firstOrNull { it.id == old.id }
-            now == null || now.name != old.name || now.group != old.group || now.parentId != old.parentId
+            // B159 (تصمیم مالک ۲۰۲۶-۱۲-۳۰ ساعت ۰۷:۱۸): نام بررسی نمی‌شود؛ اسناد بایگانی از B156 با شناسه پیوند دارند.
+            now == null || now.group != old.group || now.parentId != old.parentId
         } || archive.carriedBalances.orEmpty().any { c ->
             val now = snapshot.accounts.firstOrNull { it.id == c.accountId }
             now != null && now.initialBalance != c.initialBalance

@@ -50,9 +50,17 @@ data class StatementChipUi(val kind: String, val text: String)
 
 data class StatementOpeningUi(val amountText: String, val amountTone: String, val runningText: String, val natureText: String?, val natureTone: String, val onTop: Boolean)
 
-data class StatementPickerUi(val group: String, val chips: List<Pair<String, String>>, val options: List<StatementOptionUi>)
-
-data class StatementOptionUi(val id: String, val name: String, val sub: String, val icon: String, val logo: ByteArray?, val child: Boolean, val active: Boolean)
+/**
+ * B158: برگهٔ انتخاب = انتخابگر مشترک `Mr` ([sheet]) با زبانهٔ فعال [group] و ردیف گروه «کل <گروه>» ([groupTitle]، بنفش وقتی
+ * [groupSelected]؛ فقط وقتی [showGroupRow]، یعنی بی متن جست‌وجو).
+ */
+data class StatementPickerUi(
+    val group: String,
+    val sheet: com.maymoney.app.ui.feature.addtransaction.AccountPickerUiState,
+    val groupTitle: String,
+    val groupSelected: Boolean,
+    val showGroupRow: Boolean,
+)
 
 data class StatementSettingsUi(
     val families: List<String>,

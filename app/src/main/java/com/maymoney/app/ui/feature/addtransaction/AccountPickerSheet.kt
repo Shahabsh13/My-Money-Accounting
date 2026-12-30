@@ -95,6 +95,8 @@ fun AccountPickerSheet(
     onPin: ((Int) -> Unit)? = null,
     /** فاز C (C-3): «افزودن …» و «ایجاد اولین حساب تفصیلی» (`H(parent)` در `Mr`): کلید سرگروه یا null؛ null ⇒ فقط ظاهر. */
     onAdd: ((Int?) -> Unit)? = null,
+    /** B158: ردیف بالای فهرست (پس از سنجاق‌شده‌ها)، مثل «کل <گروه>» `allowGroupSelection` در `Mr`؛ null ⇒ هیچ. */
+    listHeader: (@Composable () -> Unit)? = null,
 ) {
     val density = LocalDensity.current
     // A-2: برگه خودش RTL و fontScale ۱ را می‌دهد (مثل `JalaliDatePickerSheet`)؛ پیش‌تر فقط فرم میزبان RTL بود و آزمون تصویری
@@ -104,7 +106,7 @@ fun AccountPickerSheet(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalWebTextMetrics provides true,
-    ) { PickerContent(state, onTab, onSearch, onToggle, onChoose, onDismiss, subtitle, special, specialHeight, showAddButtons, PickerWrite(onPin, onAdd)) }
+    ) { PickerContent(state, onTab, onSearch, onToggle, onChoose, onDismiss, subtitle, special, specialHeight, showAddButtons, PickerWrite(onPin, onAdd), listHeader) }
 }
 
 @Composable
@@ -120,6 +122,7 @@ private fun PickerContent(
     specialHeight: Float = 0f,
     showAddButtons: Boolean = true,
     write: PickerWrite = PickerWrite(null, null),
+    listHeader: (@Composable () -> Unit)? = null,
 ) {
     Column(
         Modifier
@@ -152,6 +155,7 @@ private fun PickerContent(
                 PinnedSection(state, onChoose, write)
                 Spacer(Modifier.height(9.375.dp))
             }
+            listHeader?.invoke()
             if (state.hierarchical) HierarchicalList(state, onToggle, onChoose, showAddButtons, write) else FlatList(state, onChoose, showAddButtons, write)
         }
     }

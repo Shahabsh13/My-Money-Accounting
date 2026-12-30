@@ -293,6 +293,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     today = PersianToday::current,
                     // فاز C (C-9b بخش ۲): خروجی اکسل/PDF صورتحساب فقط در hesabno:exported_files پایگاه پیش‌نمایش (+ فایل و کلیپ‌بورد).
                     edit = container.editExportedFiles,
+                    // B158: برگهٔ انتخاب = انتخابگر مشترک `Mr` (لوگوی بانک‌ها، ریشهٔ صریح).
+                    pickerAccounts = { container.getPickerAccounts() },
                 )
             }
             // بند ۹-۶: «اعضای خانواده و پروژه‌ها» و «ترازنامه آزمایشی» (فقط-خواندنی؛ زبانه، بازه، ستون‌ها و فیلترها فقط در حافظه).
@@ -1001,7 +1003,10 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onOpenPicker = statementViewModel::openPicker,
                     onClosePicker = statementViewModel::closePicker,
                     onPickerGroup = statementViewModel::pickerGroup,
-                    onPickAccount = statementViewModel::pickAccount,
+                    onPickerSearch = statementViewModel::pickerSearch,
+                    onPickerToggle = statementViewModel::pickerToggle,
+                    onPickerChoose = statementViewModel::pickerChoose,
+                    onPickerSelectGroup = statementViewModel::pickerSelectGroup,
                     onGroup = statementViewModel::selectGroup,
                     onPeriod = statementViewModel::selectPeriod,
                     onSearch = statementViewModel::setSearch,

@@ -190,7 +190,24 @@ class FiscalCloseRulesTest {
         st.accounts[i] = st.accounts[i].copy(initialBalance = 1L)
         val position = st.years.first { it.jsId == "fy-1405" }.position
         assertEquals(FiscalReopenRules.ACCOUNTS_CHANGED, runBlocking { st.useCase.reopenChecks(st.today) }[position]!!.message)
+        // B159 (تصمیم مالک ۲۰۲۶-۱۲-۳۰ ساعت ۰۷:۱۸، تفاوت عمدی با B129 پیشین): تغییر نام تنها دیگر بازگشایی را مسدود نمی‌کند؛ اسناد
+        // بایگانی سال بسته از B156 با شناسهٔ سرفصل پیوند دارند. تغییر ماندهٔ اولیه (بالا) همچنان مسدود می‌کند.
         st.accounts[i] = st.accounts[i].copy(initialBalance = 164_719_000L, name = "ملت تازه")
+        assertNull(runBlocking { st.useCase.reopenChecks(st.today) }[position]!!.message)
+        val result = runBlocking { st.useCase.reopen(position, st.today) }
+        assertTrue(result.toString(), result is FiscalWriteResult.Saved)
+        // نام تازه می‌ماند (بازگشایی فقط ماندهٔ اولیهٔ بایگانی را برمی‌گرداند، نه نام کهنه).
+        assertTrue(st.accounts.any { it.name == "ملت تازه" })
+        assertFalse(st.accounts.any { it.name == "ملت" })
+    }
+
+    @Test
+    fun reopenIsStillBlockedWhenAnAccountWasRegroupedOrDeleted() {
+        val st = store()
+        auto(st)
+        val i = st.accounts.indexOfFirst { it.name == "ملت" }
+        val position = st.years.first { it.jsId == "fy-1405" }.position
+        st.accounts[i] = st.accounts[i].copy(group = "cash")
         assertEquals(FiscalReopenRules.ACCOUNTS_CHANGED, runBlocking { st.useCase.reopenChecks(st.today) }[position]!!.message)
     }
 

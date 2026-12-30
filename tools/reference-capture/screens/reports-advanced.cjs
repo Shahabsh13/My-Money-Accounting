@@ -75,6 +75,10 @@ module.exports = {
     'reports-balances': job(advanced(), report('گزارش مانده و دارایی‌ها'), [], { full: true }),
     'reports-statement-empty': job(advanced(), report('گزارش صورتحساب و گردش')),
     'reports-statement': job(advanced(), report('گزارش صورتحساب و گردش'), [tap('کل هزینه‌ها')], { full: true }),
+    // B158: «مشاهده و انتخاب از ساختار کامل حساب‌ها و گروه‌ها» ⇒ انتخابگر مشترک `Mr` (allowGroupSelection، hidePinned).
+    'reports-statement-picker': job(advanced(), report('گزارش صورتحساب و گردش'), [tap('مشاهده و انتخاب از ساختار کامل حساب‌ها و گروه‌ها')]),
+    'reports-statement-picker-group': job(advanced(), report('گزارش صورتحساب و گردش'),
+      [tap('مشاهده و انتخاب از ساختار کامل حساب‌ها و گروه‌ها'), tap('کل گروه'), tap('تغییر انتخاب')]),
     'reports-projects': job(advanced(), report('اعضای خانواده و پروژه‌ها')),
     'reports-family': job(advanced(), report('اعضای خانواده و پروژه‌ها'), [tap('اعضای خانواده')]),
     'reports-trial': job(advanced(), report('ترازنامه آزمایشی استاندارد')),

@@ -212,7 +212,9 @@ class BalancesScreenshotTest {
         setup.statement.openPicker()
         compose.waitForIdle()
         compose.onNodeWithTag("statement-picker").assertExists()
-        compose.onNodeWithText("انتخاب حساب یا سرفصل جهت صورتحساب").assertExists()
+        // B158: برگهٔ `Mr` با عنوان 175 («گزارش صورتحساب») و ردیف «کل بانک‌ها» (زبانهٔ گروه انتخاب).
+        compose.onNodeWithTag("statement-picker-group").assertExists()
+        compose.onNodeWithText("کل بانک‌ها").assertExists()
         capture("reports-statement-picker-dark")
         setup.statement.closePicker()
         setup.statement.openSettings()

@@ -56,6 +56,8 @@ import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.components.WebText as WebMetrics
 import com.maymoney.app.ui.components.webLineBox
+import com.maymoney.app.ui.feature.addtransaction.AccountPickerPalette
+import com.maymoney.app.ui.feature.addtransaction.AccountPickerSheet
 import com.maymoney.app.ui.feature.home.HomeAction
 import com.maymoney.app.ui.feature.home.HomeBottomNav
 import com.maymoney.app.ui.feature.home.HomePalette
@@ -85,7 +87,10 @@ fun StatementScreen(
     onOpenPicker: () -> Unit = {},
     onClosePicker: () -> Unit = {},
     onPickerGroup: (String) -> Unit = {},
-    onPickAccount: (String) -> Unit = {},
+    onPickerSearch: (String) -> Unit = {},
+    onPickerToggle: (Int) -> Unit = {},
+    onPickerChoose: (Int) -> Unit = {},
+    onPickerSelectGroup: () -> Unit = {},
     onGroup: (String) -> Unit = {},
     onPeriod: (String) -> Unit = {},
     onSearch: (String) -> Unit = {},
@@ -124,7 +129,7 @@ fun StatementScreen(
                 }
             }
             HomeBottomNav(modifier = Modifier.align(Alignment.BottomCenter), onAction = onAction, activeIndex = 2, onHome = onHome)
-            state.picker?.let { Picker(it, p, onClosePicker, onPickerGroup, onPickAccount, onGroup) }
+            state.picker?.let { Picker(it, state.themeRaw, onClosePicker, onPickerGroup, onPickerSearch, onPickerToggle, onPickerChoose, onPickerSelectGroup) }
             state.settings?.let { Settings(it, p, onCloseSettings, onFamily, onProject, onToggleNotes, onToggleMeta, onToggleOpening) }
             state.toast?.let { ExportToast(it, p, state.themeRaw == "light") }
         }
@@ -556,33 +561,63 @@ private fun SheetFrame(title: String, sub: String?, p: LedgerReportsPalette, tag
     }
 }
 
+/**
+ * B158: برگهٔ انتخاب = انتخابگر مشترک `Mr` (تمام‌صفحه، زبانه‌ها، جست‌وجو، درخت، بی سنجاق و بی «افزودن» مثل مرجع
+ * `reports-statement-picker-*`) با ردیف «کل <گروه>» بالای فهرست (`allowGroupSelection`، متن کوتاه 175).
+ */
 @Composable
-private fun Picker(s: StatementPickerUi, p: LedgerReportsPalette, onClose: () -> Unit, onGroup: (String) -> Unit, onAccount: (String) -> Unit, onQuick: (String) -> Unit) {
-    SheetFrame("انتخاب حساب یا سرفصل جهت صورتحساب", "سرفصل حساب‌ها، گروه‌ها و زیرمجموعه‌ها", p, "statement-picker", onClose) {
-        s.chips.chunked(3).forEach { row ->
-            Row(Modifier.fillMaxWidth().padding(bottom = 5.625.dp), horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
-                row.forEach { (id, label) ->
-                    val on = s.group == id
-                    Box(Modifier.weight(1f).height(26.dp).box(if (on) p.ChipActive else p.Box850, if (on) p.ChipActiveBorder else p.Line, 11.25.dp).tap { onGroup(id) }, contentAlignment = Alignment.Center) {
-                        WebText(label, 10f, if (on) p.White else p.Muted, FontWeight.Bold, lineHeight = 15f)
-                    }
-                }
-                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+private fun Picker(
+    s: StatementPickerUi,
+    themeRaw: String?,
+    onClose: () -> Unit,
+    onTab: (String) -> Unit,
+    onSearch: (String) -> Unit,
+    onToggle: (Int) -> Unit,
+    onChoose: (Int) -> Unit,
+    onSelectGroup: () -> Unit,
+) {
+    Box(Modifier.fillMaxSize().testTag("statement-picker")) {
+        AccountPickerSheet(
+            state = s.sheet,
+            onTab = onTab,
+            onSearch = onSearch,
+            onToggle = onToggle,
+            onChoose = onChoose,
+            onDismiss = onClose,
+            palette = AccountPickerPalette.forTheme(themeRaw),
+            showAddButtons = false,
+            listHeader = if (s.showGroupRow) ({ GroupSelectRow(s.groupTitle, s.groupSelected, themeRaw == "light", onSelectGroup) }) else null,
+        )
+    }
+}
+
+/** ردیف «کل <گروه>» `Mr` (p-3 rounded-2xl mb-2.5؛ رنگ‌ها از computed style مرجع تیره/روشن، انتخاب‌شده بنفش). */
+@Composable
+private fun GroupSelectRow(title: String, selected: Boolean, light: Boolean, onClick: () -> Unit) {
+    val bg = if (selected) Color(0x663C0366) else if (light) Color(0xFFE6EDF1) else Color(0xFF252A32)
+    val border = if (selected) Color(0xFFAD46FF) else if (light) Color(0xFFC8D5DE) else Color(0xFF39414D)
+    val titleColor = if (light) (if (selected) Color(0xFF5C4777) else Color(0xFF574573)) else Color(0xFFDAB2FF)
+    val badgeText = if (light) Color(0xFF574573) else Color(0xFFC27AFF)
+    val badgeBg = if (light) Color(0xFFEEEAF4) else Color(0x1AAD46FF)
+    val badgeBorder = if (light) Color(0xFFC9BADB) else Color(0x33AD46FF)
+    val iconBg = if (light) Color(0xFFEEEAF4) else Color(0x26AD46FF)
+    val iconBorder = if (light) Color(0xFFC9BADB) else Color(0x4DAD46FF)
+    Column(Modifier.fillMaxWidth().height(62.dp + 9.375.dp)) {
+        Row(
+            Modifier.fillMaxWidth().height(62.dp)
+                .then(if (selected && !light) Modifier.ring(Color(0x4DAD46FF), 1.dp, 15.dp) else Modifier)
+                .box(bg, border, 15.dp).tap(onClick).semantics { contentDescription = title }.testTag("statement-picker-group").padding(11.25.dp),
+            horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(9.375.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(37.5.dp).box(iconBg, iconBorder, 11.25.dp), contentAlignment = Alignment.Center) { WebText("📊", 16.875f, titleColor, lineHeight = 26.25f) }
+                WebText(title, 11.25f, titleColor, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
             }
-        }
-        Spacer(Modifier.height(7.5.dp))
-        s.options.forEach { o ->
-            Row(
-                Modifier.padding(start = if (o.child) 22.5.dp else 0.dp, bottom = 5.625.dp).fillMaxWidth()
-                    .box(if (o.active) p.EmeraldBg else p.Card, if (o.active) p.EmeraldBorder else p.Line, 15.dp)
-                    .tap { if (o.id.startsWith("group:")) onQuick(o.id) else onAccount(o.id) }.padding(9.375.dp),
-                horizontalArrangement = Arrangement.spacedBy(9.375.dp), verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(Modifier.size(33.dp).box(p.Button, p.CardBorder, 11.25.dp), contentAlignment = Alignment.Center) { Logo(o.logo, 24.dp, o.icon, 15f) }
-                Column {
-                    WebText(o.name, 11.25f, p.Title, FontWeight.Black, lineHeight = 15f)
-                    WebText(o.sub, 9f, p.Muted, lineHeight = 13.5f, mono = true)
+            Row(horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.height(20.8.dp).box(badgeBg, badgeBorder, 7.5.dp).padding(horizontal = 7.5.dp), contentAlignment = Alignment.Center) {
+                    WebText("کل گروه", 10f, badgeText, FontWeight.Bold, lineHeight = 15f)
                 }
+                LucideIcon(Lucide.ChevronLeft, 16.dp, if (light) Color(0xFF8796A3) else Color(0xFF64748B))
             }
         }
     }

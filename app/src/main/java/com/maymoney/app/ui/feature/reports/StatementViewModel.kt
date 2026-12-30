@@ -4,6 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.domain.model.Account
+import com.maymoney.app.domain.model.AccountPickerView
+import com.maymoney.app.domain.model.LegacyId
+import com.maymoney.app.domain.model.PickerAccount
 import com.maymoney.app.domain.model.ExportStamp
 import com.maymoney.app.domain.model.StatementExportItem
 import com.maymoney.app.domain.model.StatementExportTotals
@@ -17,6 +20,12 @@ import com.maymoney.app.domain.usecase.reports.advanced.StatementRules
 import com.maymoney.app.domain.usecase.exports.EditExportedFilesUseCase
 import com.maymoney.app.domain.usecase.exports.ExportFileRules
 import com.maymoney.app.domain.usecase.exports.StatementExportRules
+import com.maymoney.app.domain.usecase.transactions.AccountPickerRules
+import com.maymoney.app.core.format.Numbers
+import com.maymoney.app.ui.feature.addtransaction.AccountPickerUiState
+import com.maymoney.app.ui.feature.addtransaction.PickerItemUi
+import com.maymoney.app.ui.feature.addtransaction.PickerParentUi
+import com.maymoney.app.ui.feature.addtransaction.PickerTabUi
 import com.maymoney.app.ui.feature.exported.ExportClock
 import com.maymoney.app.ui.feature.exported.ExportMoment
 import com.maymoney.app.ui.feature.home.HomeFormatter
@@ -36,6 +45,9 @@ import kotlinx.coroutines.launch
  * ردیف‌های دیده‌شده (جست‌وجو و چیدمان، مثل `$e`): رکورد در `hesabno:exported_files` پایگاه پیش‌نمایش، فایل در
  * [StatementUiState.download] و متن خلاصه در [StatementUiState.clipboard] برای میزبان، پیام بالای صفحه ([StatementUiState.toast]، ۳٫۵ ثانیه).
  * اصلاح‌های Native: B139/B140 و B143–B145 (`StatementExportRules`).
+ * B158 (گزارش گوشی مالک ۲۰۲۶-۱۲-۳۰): برگهٔ انتخاب همان انتخابگر مشترک `Mr` است (`allowGroupSelection`، `hidePinned`، بی «افزودن»):
+ * تمام‌صفحه، زبانه‌های گروه، جست‌وجو، درخت هزینه/درآمد، ردیف «کل <گروه>» (`onSelectGroup` ⇒ `group_<id>`/«کل <برچسب>») و انتخاب حساب
+ * با [pickerChoose]؛ عنوان و متن ردیف گروه با اسکریپت‌های 175/173 («گزارش صورتحساب»، «کل <گروه>»).
  */
 class StatementViewModel(
     private val getReport: GetBalancesReportUseCase,
@@ -43,6 +55,8 @@ class StatementViewModel(
     private val today: () -> JalaliDate,
     private val edit: EditExportedFilesUseCase? = null,
     private val clock: () -> ExportMoment = ExportClock::now,
+    /** B158: حساب‌های انتخابگر `Mr` (لوگوی بانک، ریشهٔ صریح)؛ null ⇒ از همان حساب‌های گزارش (آزمون‌ها). */
+    private val pickerAccounts: (suspend () -> List<PickerAccount>)? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(StatementUiState())
     val state: StateFlow<StatementUiState> = _state.asStateFlow()
@@ -54,7 +68,12 @@ class StatementViewModel(
     private var kind = "month"
     private var search = ""
     private var desc = true
-    private var picker: String? = null
+    private var pickerOpen = false
+    private var pickerTab = "expense"
+    private var pickerQuery = ""
+    private var pickerExpanded: List<LegacyId> = emptyList()
+    private var pickerItems: List<PickerAccount> = emptyList()
+    private var pickerKeys: Map<PickerAccount, Int> = emptyMap()
     private var settings = false
     private var family = "all"
     private var project = "all"
@@ -74,7 +93,7 @@ class StatementViewModel(
     }
 
     fun open() {
-        selection = null; kind = "month"; search = ""; desc = true; picker = null; settings = false
+        selection = null; kind = "month"; search = ""; desc = true; pickerOpen = false; settings = false
         family = "all"; project = "all"; showNotes = true; showMeta = true; showOpening = true
         accounts = null; docs = null
         render(reloadDisplay = true)
@@ -83,24 +102,68 @@ class StatementViewModel(
     /** کاشی «انتخاب سریع» یا گزینهٔ گروه در برگه. */
     fun selectGroup(id: String) {
         StatementRules.GROUPS.firstOrNull { it.id == id }?.let { selection = StatementRules.groupSelection(it) }
-        picker = null
+        pickerOpen = false
         render()
     }
 
-    /** «تغییر انتخاب» / «انتخاب حساب»: گروه برگه = گروه انتخاب، برای انتخاب گروهی «همه گروه‌ها». */
+    /**
+     * «تغییر انتخاب» / «مشاهده و انتخاب از ساختار کامل …» ⇒ `Mr`: زبانهٔ اول = گروه حساب انتخاب‌شده، وگرنه `f.group || "expense"`
+     * (`defaultGroupId`)؛ سرگروه حساب انتخاب‌شده باز؛ جست‌وجوی خالی.
+     */
     fun openPicker() {
-        picker = selection?.let { if (it.isGroup) "all_groups" else it.group } ?: "all_groups"
+        viewModelScope.launch {
+            if (pickerItems.isEmpty()) {
+                pickerItems = pickerAccounts?.invoke() ?: (accounts ?: getReport.accounts().also { accounts = it })
+                    .map { PickerAccount(it, it.parentId == null, null, null) }
+                pickerKeys = pickerItems.withIndex().associate { it.value to it.index }
+            }
+            val sel = selection
+            val selectedId = if (sel != null && !sel.isGroup) sel.account?.id else null
+            pickerTab = AccountPickerRules.initialGroup(pickerItems, AccountPickerRules.GROUPS, selectedId, sel?.group?.takeIf { it.isNotEmpty() } ?: "expense")
+            pickerExpanded = AccountPickerRules.initialExpanded(pickerItems, selectedId)
+            pickerQuery = ""
+            pickerOpen = true
+            render()
+        }
+    }
+
+    fun closePicker() { pickerOpen = false; render() }
+
+    /** زبانهٔ گروه (`E(id), ee([]), X("")`). */
+    fun pickerGroup(group: String) {
+        pickerTab = group; pickerExpanded = emptyList(); pickerQuery = ""
         render()
     }
 
-    fun closePicker() { picker = null; render() }
+    fun pickerSearch(text: String) { pickerQuery = text; render() }
 
-    fun pickerGroup(group: String) { picker = group; render() }
+    /** سرگروه: فقط یکی باز. */
+    fun pickerToggle(key: Int) {
+        pickerExpanded = AccountPickerRules.toggle(pickerExpanded, pickerItems.getOrNull(key)?.account?.id)
+        render()
+    }
+
+    /** ردیف حساب (`onSelect` ⇒ `m({type: "account", …})`، بستن). */
+    fun pickerChoose(key: Int) {
+        val a = pickerItems.getOrNull(key)?.account ?: return
+        val match = accounts?.firstOrNull { it.id == a.id && it.name == a.name } ?: accounts?.firstOrNull { it.id == a.id } ?: a
+        selection = StatementRules.accountSelection(match)
+        pickerOpen = false
+        render()
+    }
+
+    /** ردیف «کل <گروه>» (`onSelectGroup(U, re.label)` ⇒ `{type: "group", id: "group_"+U, name: "کل "+label, picture: "📊"}`). */
+    fun pickerSelectGroup() {
+        val g = AccountPickerRules.GROUPS.firstOrNull { it.id == pickerTab } ?: return
+        selection = StatementRules.pickerGroupSelection(g.id, g.label)
+        pickerOpen = false
+        render()
+    }
 
     fun pickAccount(id: String) {
         val a = accounts?.firstOrNull { it.id?.text == id } ?: return
         selection = StatementRules.accountSelection(a)
-        picker = null
+        pickerOpen = false
         render()
     }
 
@@ -194,10 +257,43 @@ class StatementViewModel(
             }
             val prev = _state.value
             _state.value = state(
-                list, all, sel, kind, today().toStorageString(), search, desc, picker, settings, family, project, showNotes, showMeta, showOpening,
+                list, all, sel, kind, today().toStorageString(), search, desc, if (pickerOpen) pickerUi(sel) else null, settings, family, project, showNotes, showMeta, showOpening,
                 display, extra, logoKeys, logos,
             ).copy(download = prev.download, clipboard = prev.clipboard, toast = prev.toast)
         }
+    }
+
+    /** B158: برگهٔ `Mr` (`hidePinned`؛ ردیف گروه فقط بی متن جست‌وجو `j && !V`). */
+    private fun pickerUi(sel: com.maymoney.app.domain.model.StatementSelection?): StatementPickerUi {
+        val groups = AccountPickerRules.GROUPS
+        val view: AccountPickerView = AccountPickerRules.view(pickerItems, groups, pickerTab, pickerQuery, pickerExpanded, null, hidePinned = true)
+        val selectedId = if (sel != null && !sel.isGroup) sel.account?.id else null
+        fun item(p: PickerAccount) = PickerItemUi(
+            key = pickerKeys[p] ?: -1,
+            name = p.account.name.orEmpty(),
+            picture = p.account.picture.orEmpty(),
+            description = p.description,
+            // `Ce = ce === xe.id || c === xe.name` (c = نام انتخاب، حتی گروهی).
+            selected = (selectedId != null && p.account.id == selectedId) || (sel != null && p.account.name == sel.name),
+            pinned = p.account.pinned == true,
+            bankBackground = p.bankLogo?.background,
+            bankLogo = p.bankLogo?.image,
+        )
+        val sheet = AccountPickerUiState(
+            title = "گزارش صورتحساب",
+            tabs = view.groups.map { PickerTabUi(it.id, it.label, it.iconName, it.id == pickerTab) },
+            query = pickerQuery,
+            countText = Numbers.toPersianDigits(view.total.toString()) + " سرفصل/حساب",
+            pinnedCountText = Numbers.toPersianDigits(view.pinned.size.toString()) + " / ۱۵",
+            pinned = view.pinned.map(::item),
+            hierarchical = view.hierarchical,
+            parents = view.parents.map { PickerParentUi(item(it.item), it.childCount, it.expanded, it.children.map(::item), pickerQuery.isNotEmpty()) },
+            flat = view.flat.map(::item),
+            groupLabel = view.group.label,
+        )
+        // 175: «گردش تجمیعی کل سرفصل‌های «X»» ⇒ «کل X» (X = زبانهٔ فعال)؛ شرح زیر آن پنهان.
+        val groupSelected = sel != null && sel.isGroup && (sel.id == "group_$pickerTab" || sel.id == pickerTab)
+        return StatementPickerUi(pickerTab, sheet, "کل " + view.group.label, groupSelected, pickerQuery.isEmpty())
     }
 
     companion object {
@@ -223,7 +319,7 @@ class StatementViewModel(
             today: String,
             search: String,
             desc: Boolean,
-            picker: String?,
+            pickerUi: StatementPickerUi?,
             settings: Boolean,
             family: String,
             project: String,
@@ -239,23 +335,6 @@ class StatementViewModel(
             fun logo(a: Account?): ByteArray? = a?.takeIf { it.group == "bank" || !extra.text(it, "bankName").isNullOrEmpty() }
                 ?.let { ExpenseIncomeRules.logoKey(extra.text(it, "bankName") ?: it.name ?: "", logoKeys) }?.let { logos[it] }
             val range = StatementRules.period(kind, today)
-            val pickerUi = picker?.let { g ->
-                val chips = listOf("all_groups" to "همه گروه‌ها") + listOf("bank", "cash", "person", "expense", "income", "asset", "liability", "equity").map { it to StatementRules.groupLabel(it) }
-                val options = if (g == "all_groups") StatementRules.GROUPS.map {
-                    StatementOptionUi(it.id, it.name, "گردش تجمیعی کل", it.picture, null, false, selection?.id == it.id)
-                } else {
-                    val members = accounts.filter { it.active == true && it.group == g }
-                    val roots = members.filter { m -> m.parentId == null || members.none { it.id == m.parentId } }
-                    val quick = StatementRules.GROUPS.firstOrNull { it.group == g }
-                    listOfNotNull(quick?.let { StatementOptionUi(it.id, it.name, "گردش تجمیعی کل", it.picture, null, false, selection?.id == it.id) }) +
-                        roots.flatMap { r ->
-                            listOf(r) + members.filter { it.parentId == r.id }
-                        }.map { a ->
-                            StatementOptionUi(a.id?.text ?: "", a.name ?: "", a.code ?: StatementRules.groupLabel(a.group), a.picture?.takeIf { it.isNotEmpty() } ?: "🏦", logo(a), a.parentId != null, selection?.account?.id == a.id)
-                        }
-                }
-                StatementPickerUi(g, chips, options)
-            }
             val settingsUi = if (settings) StatementSettingsUi(StatementRules.familyMembers(docs), StatementRules.projects(docs), family, project, showNotes, showMeta, showOpening) else null
             if (selection == null) return StatementUiState(true, display.themeRaw, null, kind, range.label, search, desc, picker = pickerUi, settings = settingsUi)
             val r = StatementRules.report(selection, docs, accounts, range, family, project)
