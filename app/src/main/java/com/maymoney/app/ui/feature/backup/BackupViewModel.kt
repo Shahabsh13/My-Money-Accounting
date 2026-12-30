@@ -35,8 +35,8 @@ class BackupViewModel(
     /** برش پشتیبان‌گیری (نسخهٔ نصبی): نوشتن‌ها؛ null = پنجرهٔ فقط‌خواندنی بند ۷ (آزمون‌های قدیمی). */
     private val writes: BackupWriteRepository? = null,
     private val clock: () -> BackupStamp = { stampAt(System.currentTimeMillis()) },
-    /** لوگوی رسمی بانک با نام کوتاه (`hesabno-bank-mark` ردیف‌های معادل‌سازی). */
-    private val bankLogo: suspend (String) -> ByteArray? = { null },
+    /** B163: لوگوی ردیف‌های معادل‌سازی (حذف‌شده)؛ برای سازگاری سازندهٔ میزبان می‌ماند و خوانده نمی‌شود. */
+    @Suppress("unused") private val bankLogo: suspend (String) -> ByteArray? = { null },
 ) : ViewModel() {
     private val _state = MutableStateFlow(BackupUiState())
     val state: StateFlow<BackupUiState> = _state.asStateFlow()
@@ -188,14 +188,10 @@ class BackupViewModel(
                 analyzing = false, rejected = preview.analysis.errorMessage ?: BackupWriteRules.TOAST_NO_DOCUMENTS,
             )
             else -> {
-                val logos = preview.newAccounts.mapNotNull { acc ->
-                    val name = acc.name.trim()
-                    com.maymoney.app.domain.usecase.cheques.ChequePageRules.bankLogoKey(name)?.let { key -> bankLogo(key)?.let { name to it } }
-                }.toMap()
                 _state.value = _state.value.copy(
                     analyzing = false,
                     preview = BackupPreviewUi(
-                        preview, text, preview.analysis.restoreMode, preview.newAccounts.map { it.name }.toSet(), logos = logos,
+                        preview, text, preview.analysis.restoreMode, preview.newAccounts.map { it.name }.toSet(),
                         dateFromLabel = rangeLabel(preview.analysis.dateFrom), dateToLabel = rangeLabel(preview.analysis.dateTo),
                     ),
                 )
@@ -216,31 +212,6 @@ class BackupViewModel(
     fun setMode(mode: BackupRestoreMode) = editPreview { it.copy(mode = mode) }
 
     fun toggleSamples() = editPreview { it.copy(samplesOpen = !it.samplesOpen) }
-
-    /** انتخاب «+ ایجاد به‌عنوان حساب جدید» ([target] null) یا «معادل با: …». */
-    fun mapAccount(name: String, target: String?) = editPreview {
-        if (target == null) it.copy(map = it.map - name, create = it.create + name) else it.copy(map = it.map + (name to target), create = it.create - name)
-    }
-
-    fun setGroup(name: String, group: String) = editPreview { it.copy(groups = it.groups + (name to group)) }
-
-    /** «ساخت همه» (`R`). */
-    fun createAll() = editPreview { it.copy(create = it.preview.newAccounts.map { a -> a.name }.toSet(), map = emptyMap()) }
-
-    /** «معادل‌سازی هوشمند حساب‌های مشابه» (`J`). */
-    fun smartMap() = editPreview { p ->
-        val map = p.map.toMutableMap()
-        val create = p.create.toMutableSet()
-        p.preview.newAccounts.forEach { acc ->
-            val pe = acc.name.trim().lowercase()
-            p.preview.existingNames.firstOrNull { BackupWriteRules.similarAccount(pe, it.trim().lowercase()) }?.let { found ->
-                map[acc.name.trim()] = found
-                create -= acc.name.trim()
-            }
-        }
-        post(toastText = "معادل‌سازی هوشمند حساب‌های مشابه انجام شد.")
-        p.copy(map = map, create = create)
-    }
 
     /** «کپی گزارش آنالیز» (`oe`). */
     fun copyReport() {

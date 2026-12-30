@@ -80,10 +80,6 @@ internal fun BackupHost(vm: BackupViewModel, onClose: () -> Unit, onOpenExported
         actions = BackupActionCallbacks(
             onCopyReport = vm::copyReport,
             onMode = vm::setMode,
-            onMapAccount = vm::mapAccount,
-            onGroup = vm::setGroup,
-            onSmartMap = vm::smartMap,
-            onCreateAll = vm::createAll,
             onToggleSamples = vm::toggleSamples,
             onApply = vm::apply,
             onPinInput = vm::pinInput,

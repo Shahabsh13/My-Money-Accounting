@@ -70,10 +70,6 @@ import com.maymoney.app.ui.feature.fiscal.fiscalTap
 data class BackupActionCallbacks(
     val onCopyReport: () -> Unit = {},
     val onMode: (BackupRestoreMode) -> Unit = {},
-    val onMapAccount: (name: String, target: String?) -> Unit = { _, _ -> },
-    val onGroup: (name: String, group: String) -> Unit = { _, _ -> },
-    val onSmartMap: () -> Unit = {},
-    val onCreateAll: () -> Unit = {},
     val onToggleSamples: () -> Unit = {},
     val onApply: () -> Unit = {},
     val onPinInput: (String) -> Unit = {},
@@ -178,7 +174,6 @@ internal fun BackupRejectedAlert(message: String, a: BackupActionsPalette) {
     }
 }
 
-private val GROUPS = listOf("bank" to "بانک", "cash" to "صندوق", "expense" to "هزینه", "income" to "درآمد")
 
 /** پنل `data-hesabno-backup-analysis-panel` پس از تحلیل موفق. */
 @Composable
@@ -229,10 +224,8 @@ internal fun BackupAnalysisPanel(ui: BackupPreviewUi, a: BackupActionsPalette, c
             Spacer(Modifier.width(7.5.dp))
             ModeButton("ادغام با اطلاعات فعلی", ui.mode == BackupRestoreMode.MERGE, Modifier.weight(1f), a) { cb.onMode(BackupRestoreMode.MERGE) }
         }
-        if (ui.preview.newAccounts.isNotEmpty()) {
-            Spacer(Modifier.height(13.125.dp))
-            MappingBox(ui, a, cb)
-        }
+        // B163 (تصمیم مالک ۲۰۲۶-۱۲-۳۰ ساعت ۰۵:۵۵، B149 کنار گذاشته شد): بخش «معادل‌سازی حساب‌های فایل» (معادل‌سازی هوشمند، «ساخت همه»،
+        // انتخاب «معادل با …» و «نوع حساب جدید») حذف شد؛ سرفصل‌های تازهٔ فایل مثل پیش‌فرض WebView با نوع خودشان ساخته می‌شوند.
         if (ui.preview.samples.isNotEmpty()) {
             Spacer(Modifier.height(13.125.dp))
             Row(
@@ -276,115 +269,6 @@ private fun ModeButton(label: String, active: Boolean, modifier: Modifier, a: Ba
             .fiscalTap(onClick).padding(horizontal = 11.25.dp),
         Alignment.Center,
     ) { FT(label, 11.25f, if (active) a.ModeActiveText else a.ModeText, FontWeight.Bold, 15f, align = TextAlign.Center) }
-}
-
-@Composable
-private fun MappingBox(ui: BackupPreviewUi, a: BackupActionsPalette, cb: BackupActionCallbacks) {
-    val te = { n: Int -> Numbers.toPersianDigits(n.toString()) }
-    Column(Modifier.fillMaxWidth().fiscalBox(a.MapBg, a.MapBorder, RoundedCornerShape(11.25.dp)).padding(12.25.dp)) {
-        FT("معادل‌سازی حساب‌های فایل (${te(ui.preview.newAccounts.size)} حساب):", 11f, a.MapTitle, FontWeight.Bold, 16.5f, mono = true)
-        Spacer(Modifier.height(7.5.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier.height(25.3.dp).fiscalBox(a.SmartBg, a.SmartBorder, RoundedCornerShape(7.5.dp)).fiscalTap(cb.onSmartMap).padding(horizontal = 9.375.dp),
-                Alignment.Center,
-            ) { FT("معادل‌سازی هوشمند حساب‌های مشابه", 10.5f, a.SmartText, FontWeight.Bold, 15.75f) }
-            Spacer(Modifier.width(5.625.dp))
-            Box(
-                Modifier.height(22.5.dp).fiscalBox(a.AllBg, null, RoundedCornerShape(7.5.dp)).fiscalTap(cb.onCreateAll).padding(horizontal = 7.5.dp),
-                Alignment.Center,
-            ) { FT("ساخت همه", 10f, a.AllText, FontWeight.Bold, 15f) }
-        }
-        Spacer(Modifier.height(9.375.dp))
-        // پشتهٔ کسری (درس ۳ A-1): ارتفاع CSS هر ردیف (۷۷٫۶۲۵ / ۴۸٫۵) و `space-y-2` ۷٫۵، وگرنه گرد کردن px هر جزء در ۳x
-        // هر ردیف را ~۰٫۹dp بلندتر می‌کرد.
-        WebFracColumn(Modifier.fillMaxWidth().heightIn(max = 180.dp).verticalScroll(rememberScrollState()).padding(start = 1.875.dp)) {
-            ui.preview.newAccounts.forEachIndexed { i, acc ->
-                if (i > 0) CssGap(7.5f)
-                val name = acc.name.trim()
-                MapRow(ui, name, acc.group, a, cb, Modifier.cssHeight(mapRowHeight(ui.map[name].orEmpty().isEmpty())))
-            }
-        }
-    }
-}
-
-@Composable
-private fun mapRowHeight(withTypes: Boolean): Float = 8.5f + 31.5f + (if (withTypes) 5.625f + 23.5f else 0f) + 8.5f
-
-@Composable
-private fun MapRow(ui: BackupPreviewUi, name: String, fileGroup: String?, a: BackupActionsPalette, cb: BackupActionCallbacks, modifier: Modifier = Modifier) {
-    val target = ui.map[name].orEmpty()
-    val group = ui.groups[name] ?: fileGroup?.takeIf { it.isNotEmpty() } ?: "expense"
-    WebFracColumn(
-        modifier.fillMaxWidth().height(mapRowHeight(target.isEmpty()).dp).fiscalBox(a.RowBg, a.RowBorder, RoundedCornerShape(11.25.dp))
-            .padding(horizontal = 8.5.dp),
-    ) {
-        CssGap(8.5f)
-        Row(Modifier.fillMaxWidth().height(31.5.dp).cssHeight(31.5f), verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                FT(name, 11f, a.RowName, FontWeight.Bold, 16.5f, modifier = Modifier.weight(1f, fill = false))
-                ui.logos[name]?.let { logo ->
-                    Spacer(Modifier.width(4.dp))
-                    BankMark(logo, name, a)
-                }
-            }
-            Spacer(Modifier.width(7.5.dp))
-            AccountSelect(name, target, ui.preview.existingNames, a, cb, Modifier.width(168.1.dp))
-        }
-        if (target.isEmpty()) {
-            CssGap(5.625f)
-            Row(Modifier.fillMaxWidth().height(23.5.dp).cssHeight(23.5f).topRule(a.RowLine).padding(top = 4.75.dp), verticalAlignment = Alignment.CenterVertically) {
-                FT("نوع حساب جدید:", 10f, a.TypeLabel, a.Normal, 15f, modifier = Modifier.weight(1f))
-                GROUPS.forEachIndexed { i, (id, label) ->
-                    if (i > 0) Spacer(Modifier.width(3.75.dp))
-                    val on = group == id
-                    Box(
-                        Modifier.height(18.8.dp).fiscalBox(if (on) a.ChipOn else a.ChipOffBg, null, RoundedCornerShape(5.625.dp))
-                            .fiscalTap { cb.onGroup(name, id) }.padding(horizontal = 7.5.dp),
-                        Alignment.Center,
-                    ) { FT(label, 10f, if (on) Color.White else a.ChipOffText, FontWeight.Bold, 15f) }
-                }
-            }
-        }
-    }
-}
-
-/** `<select>` معادل‌سازی: بسته مثل کنترل WebView (کادر ۳۱٫۵، متن ۱۳، پیکان پایین در چپ)؛ لمس فهرست گزینه‌ها را باز می‌کند. */
-@Composable
-private fun AccountSelect(name: String, target: String, options: List<String>, a: BackupActionsPalette, cb: BackupActionCallbacks, modifier: Modifier) {
-    var open by remember { mutableStateOf(false) }
-    val label = if (target.isEmpty()) "+ ایجاد به‌عنوان حساب جدید" else "معادل با: $target"
-    Box(modifier) {
-        Row(
-            Modifier.fillMaxWidth().height(31.5.dp).fiscalBox(a.SelectBg, a.SelectBorder, RoundedCornerShape(7.5.dp))
-                .semantics { contentDescription = "معادل‌سازی $name" }.fiscalTap { open = true }.padding(horizontal = 8.5.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                label,
-                modifier = Modifier.weight(1f),
-                maxLines = 1,
-                softWrap = false,
-                overflow = TextOverflow.Clip,
-                style = fiscalStyle(13f, a.SelectText, FontWeight.Normal, 19.5f),
-            )
-            Spacer(Modifier.width(4.dp))
-            com.maymoney.app.ui.components.LucideIcon(com.maymoney.app.ui.components.Lucide.ChevronDown, 14.dp, a.SelectText)
-        }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(text = { Text("+ ایجاد به‌عنوان حساب جدید") }, onClick = { open = false; cb.onMapAccount(name, null) })
-            options.forEach { o -> DropdownMenuItem(text = { Text("معادل با: $o") }, onClick = { open = false; cb.onMapAccount(name, o) }) }
-        }
-    }
-}
-
-@Composable
-private fun BankMark(logo: ByteArray, label: String, a: BackupActionsPalette) {
-    val bitmap = remember(logo) { BitmapFactory.decodeByteArray(logo, 0, logo.size)?.asImageBitmap() }
-    val shape = RoundedCornerShape(6.dp)
-    Box(Modifier.size(18.dp).clip(shape).background(a.MarkBg).border(1.dp, a.MarkBorder, shape).padding(3.dp)) {
-        if (bitmap != null) Image(bitmap, label, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-    }
 }
 
 @Composable

@@ -72,12 +72,6 @@ object BackupWriteRules {
         documents + accounts,
     )
 
-    private val BANKS = listOf("سامان", "ملت", "ملی", "صادرات", "تجارت", "سپه", "پاسارگاد", "پارسیان", "کشاورزی", "مسکن", "آینده", "بلوبانک", "بلو", "رسالت", "رفاه")
-
-    /** شرط «معادل‌سازی هوشمند» (`J`) برای نام‌های trim/کوچک‌شده: برابر، شامل یکدیگر، یا هر دو نام یک بانک را دارند. */
-    fun similarAccount(fileName: String, existing: String): Boolean =
-        existing == fileName || existing.contains(fileName) || fileName.contains(existing) || BANKS.any { fileName.contains(it) && existing.contains(it) }
-
     /** `normalizePin` 108: رقم فارسی/عربی ⇒ لاتین، فقط رقم، حداکثر ۴. */
     fun normalizePin(value: String): String = buildString {
         for (c in value) when (c) {
