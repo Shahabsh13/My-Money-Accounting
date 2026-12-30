@@ -448,6 +448,26 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
     val devicePermissionRepository: DevicePermissionRepository by lazy { DevicePermissionRepositoryImpl(appContext) }
     val getSettingsPage: GetSettingsPageUseCase by lazy { GetSettingsPageUseCase(settingsPageRepository) }
 
+    /**
+     * گام ۷ (۲۰۲۶-۱۲-۳۰): «پیامک گوشی» در «پیامبانک» (صندوق گوشی، دریافت زنده، اعلان پیامک تازه)؛ همان صندوق `bank_sms` و
+     * «مرکز اعلان‌ها». شناسهٔ تازهٔ پیامک مثل `result` در 005c، شناسهٔ اعلان سیستمی تصادفی.
+     */
+    val deviceSmsRepository: com.maymoney.app.domain.repository.DeviceSmsRepository by lazy {
+        com.maymoney.app.data.repository.DeviceSmsRepositoryImpl(appContext)
+    }
+    val deviceSms: com.maymoney.app.domain.usecase.payambank.DeviceSmsUseCase by lazy {
+        com.maymoney.app.domain.usecase.payambank.DeviceSmsUseCase(
+            inbox = bankSmsRepository,
+            patterns = smsPatternRepository,
+            device = deviceSmsRepository,
+            settings = settingsPageRepository,
+            permissionsWrite = permissionsWriteRepository,
+            center = notificationCenter,
+            newSmsId = { editBankSms.newId() },
+            newNoticeId = { java.util.UUID.randomUUID().toString() },
+        )
+    }
+
     /** فاز C (C-8): نوشتن پنجره‌های «تنظیمات پایه» فقط در `stored_values` پایگاه پیش‌نمایش. */
     val settingsWriteRepository: com.maymoney.app.domain.repository.SettingsWriteRepository by lazy {
         com.maymoney.app.data.repository.SettingsWriteRepositoryImpl(database.storedValueDao())

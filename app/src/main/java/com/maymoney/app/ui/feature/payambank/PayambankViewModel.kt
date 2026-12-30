@@ -8,14 +8,17 @@ import com.maymoney.app.domain.model.BankSmsPageSource
 import com.maymoney.app.domain.model.BankSmsRecord
 import com.maymoney.app.domain.model.BankSmsRegistration
 import com.maymoney.app.domain.model.ParsedSms
+import com.maymoney.app.domain.model.SmsFetch
 import com.maymoney.app.domain.model.SmsPattern
 import com.maymoney.app.domain.model.SmsPatternDraft
 import com.maymoney.app.domain.repository.BankLogoRepository
 import com.maymoney.app.domain.repository.StoredValueRepository
 import com.maymoney.app.domain.usecase.cheques.ChequePageRules
 import com.maymoney.app.domain.usecase.home.BankCatalog
+import com.maymoney.app.domain.usecase.payambank.BankSmsIngestRules
 import com.maymoney.app.domain.usecase.payambank.BankSmsPageRules
 import com.maymoney.app.domain.usecase.payambank.BankSmsWriteRules
+import com.maymoney.app.domain.usecase.payambank.DeviceSmsUseCase
 import com.maymoney.app.domain.usecase.payambank.EditBankSmsUseCase
 import com.maymoney.app.domain.usecase.payambank.GetBankSmsPageUseCase
 import com.maymoney.app.domain.usecase.payambank.SmsBankCatalog
@@ -32,7 +35,8 @@ import java.util.Locale
 /**
  * صفحهٔ «پیامبانک هوشمند» (۵l، `zq`). خواندن با [GetBankSmsPageUseCase] و نما با [BankSmsPageRules]؛ فاز C (C-4b): نوشتن‌ها با
  * [EditBankSmsUseCase] فقط در پایگاه پیش‌نمایش Native (null ⇒ صفحه مثل ۵l فقط‌خواندنی می‌ماند و دکمه‌ها کاری نمی‌کنند).
- * «دریافت از گوشی» (خواندن پیامک گوشی، گام ۷ نقشهٔ راه) وصل نیست. فیلتر، جست‌وجو، متن زبانهٔ تحلیل و فرم الگو فقط در حافظه‌اند.
+ * گام ۷ (۲۰۲۶-۱۲-۳۰): «دریافت از گوشی» با [deviceSms] (صندوق پیامک گوشی، پنجرهٔ مجوز، اعلان پیامک تازه) و باز کردن فرم سند از
+ * اعلان پیامک ([openFromNotification]). فیلتر، جست‌وجو، متن زبانهٔ تحلیل و فرم الگو فقط در حافظه‌اند.
  * [today] امروز تهران (`yyyy/MM/dd`).
  *
  * **B86 (فقط Native):** WebView شناسهٔ پیامک «ثبت تراکنش» (`ee(Le)` = `B`) را فقط پس از ثبت موفق پاک می‌کند؛ اگر کاربر فرم را
@@ -45,6 +49,8 @@ class PayambankViewModel(
     private val editBankSms: EditBankSmsUseCase? = null,
     private val logos: BankLogoRepository? = null,
     private val today: () -> String,
+    /** گام ۷: «پیامک گوشی»؛ null ⇒ «دریافت از گوشی» کاری نمی‌کند (آزمون‌های قدیمی). */
+    private val deviceSms: DeviceSmsUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(PayambankUiState())
     val state: StateFlow<PayambankUiState> = _state.asStateFlow()
@@ -180,6 +186,58 @@ class PayambankViewModel(
         viewModelScope.launch {
             if (saved) edit.markRegistered(p.second, p.first)
             reload(null)
+        }
+    }
+
+    // ── گام ۷: پیامک گوشی ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+    private var permissionSeq = 0
+
+    private suspend fun applyFetch(r: SmsFetch) {
+        if (r.added > 0 && _state.value.loaded) reload(null)
+        _state.update { s ->
+            s.copy(
+                toast = r.toast?.let(::toastOf) ?: s.toast,
+                smsPermissionRequest = if (r.requestPermission) ++permissionSeq else s.smsPermissionRequest,
+                smsNotices = s.smsNotices + r.notices,
+            )
+        }
+    }
+
+    /** «دریافت از گوشی» (`__hesabnoSyncDeviceBankSms`). */
+    fun fetchFromPhone() {
+        val use = deviceSms ?: return
+        viewModelScope.launch { applyFetch(use.fetchFromPhone()) }
+    }
+
+    /** پنجرهٔ مجوز «دریافت از گوشی» پاسخ داد (کد ۱۰۰۳). */
+    fun smsPermissionResult() {
+        _state.update { it.copy(smsPermissionRequest = null) }
+        val use = deviceSms ?: return
+        viewModelScope.launch { applyFetch(use.permissionResult()) }
+    }
+
+    /** نتیجهٔ کار پیامک گوشی بیرون از صفحه (پیامک رسیدهٔ زنده یا پس از دادن مجوز در «مدیریت دسترسی‌ها»). */
+    fun deviceResult(r: SmsFetch) {
+        viewModelScope.launch { applyFetch(r) }
+    }
+
+    /** میزبان اعلان‌ها را فرستاد. */
+    fun consumeSmsNotices() = _state.update { it.copy(smsNotices = emptyList()) }
+
+    /**
+     * لمس اعلان پیامک (`sms:<id>`، `__hesabnoOpenSmsFromNotification` ⇒ `__hesabnoOpenAddFromSms`): فرم سند تازهٔ آن پیامک بی پیام
+     * کوتاه ([BankSmsIngestRules.notificationForm]، B174) و پیامک در انتظار ثبت تا ثبت موفق (B86)؛ پیامک نبود ⇒ هیچ.
+     */
+    fun openFromNotification(target: String, onOpen: (BankSmsRegistration.Open) -> Unit) {
+        if (editBankSms == null) return
+        viewModelScope.launch {
+            val src = getBankSmsPage(today())
+            source = src
+            val record = BankSmsIngestRules.findForNotification(src.messages, target) ?: return@launch
+            val open = BankSmsIngestRules.notificationForm(record, src.accounts)
+            pending = open.key to open.position
+            onOpen(open)
         }
     }
 

@@ -1,5 +1,7 @@
 package com.maymoney.app.nativepreview
 
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -187,6 +189,25 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
     protected open fun onContainerReady(container: AppContainer) {}
 
     /**
+     * گام ۷ (پیامک گوشی): نتیجه‌های بیرون از صفحهٔ «پیامبانک» (پس از دادن مجوز پیامک، پیامک رسیدهٔ زنده در نسخهٔ نصبی) که
+     * [DeviceSmsEffects] به صفحه و خانه می‌دهد.
+     */
+    protected val deviceSmsResults = kotlinx.coroutines.flow.MutableSharedFlow<com.maymoney.app.domain.model.SmsFetch>(extraBufferCapacity = 16)
+
+    /**
+     * اعلان سیستمی پیامک‌های بانکی تازه (ردیف «مرکز اعلان‌ها» با همان [com.maymoney.app.domain.model.SmsNotice.nativeId] ثبت شده).
+     * پیش‌نمایش debug هیچ اعلان سیستمی نمی‌فرستد (مثل یادآورها)؛ نسخهٔ نصبی می‌فرستد.
+     */
+    protected open fun postSmsNotices(notices: List<com.maymoney.app.domain.model.SmsNotice>) {}
+
+    /** «پیامک‌ها» در «مدیریت دسترسی‌ها» یا گام دسترسی‌های اجرای اول تازه مجاز شد ⇒ صندوق گوشی بی‌صدا (کد ۱۰۰۳ ⇒ `deliverSmsBatchToWeb`). */
+    private fun importDeviceSmsAfterGrant(container: AppContainer) {
+        lifecycleScope.launch {
+            runCatching { container.deviceSms.importAfterGrant() }.getOrNull()?.let { deviceSmsResults.emit(it) }
+        }
+    }
+
+    /**
      * نسخهٔ نصبی: دادهٔ اجرای اول را هم‌زمان (main منتظر می‌ماند؛ نوشتن روی IO) پیش از هر ViewModel می‌نویسد. شکست ثبت و
      * بلعیده نمی‌شود بی‌صدا: در Logcat ثبت می‌شود و چون نشانگری نوشته نشده، اجرای بعد دوباره تلاش می‌کند (تراکنش یک‌جا برمی‌گردد).
      */
@@ -243,6 +264,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     breakdown = container.getHomeBreakdown,
                     // «PDF / اشتراک» صورتحساب تمام‌صفحه: رکورد در hesabno:exported_files (همان C-9b).
                     exports = container.editExportedFiles,
+                    // گام ۷: مقصد `sms:<id>` فقط با پیامک موجود (000b `navigate && read`).
+                    smsTargetOpenable = container.deviceSms::notificationOpenable,
                     // سربرگ: صندوق «مرکز اعلان‌ها و یادآوری‌ها» (`hesabno:notification-center:v1`، 000b).
                     notifications = container.notificationCenter,
                 )
@@ -395,6 +418,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     // فاز C (C-4b): نوشتن‌های صندوق و الگوها فقط در پایگاه پیش‌نمایش Native.
                     editBankSms = container.editBankSms,
                     logos = container.bankLogoRepository,
+                    // گام ۷: «دریافت از گوشی»، پنجرهٔ مجوز و اعلان پیامک تازه.
+                    deviceSms = container.deviceSms,
                 )
             }
             // بند ۳: «دوره‌ای و میانبرهای سریع»؛ فاز C (C-7): قاعده‌ها (فرم، توقف، حذف، «ثبت نوبت جاری») و میانبرها (فرم، کلید،
@@ -436,6 +461,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     storedValues = container.storedValueRepository,
                     today = { PersianToday.current().toStorageString() },
                     permissions = container.editPermissions,
+                    // گام ۷: «پیامک بانکی» تازه مجاز ⇒ صندوق پیامک گوشی به پیامبانک.
+                    onSmsGranted = { importDeviceSmsAfterGrant(container) },
                     // برش پشتیبان‌گیری: بازیابی JSON اجرای اول (B147 جایگزین شد).
                     restoreBackup = { text -> container.backupWriteRepository.onboardingRestore(text) },
                     restoredProfile = {
@@ -456,6 +483,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     storedValues = container.storedValueRepository,
                     // فاز C (C-8c): کلیدها، «بازنشانی پیش‌فرض» و «اعطای همه» فقط در stored_values.
                     edit = container.editPermissions,
+                    // گام ۷: «پیامک‌ها» تازه مجاز ⇒ صندوق پیامک گوشی به پیامبانک (بی پیام، مثل `deliverSmsBatchToWeb`).
+                    onSmsGranted = { importDeviceSmsAfterGrant(container) },
                 )
             }
             // بند ۶-۲: «سال مالی و دوره‌ها» (فقط-خواندنی؛ جزئیات/تراز/آرشیو و جست‌وجو فقط در حافظه؛ هیچ نوشتن).
@@ -701,7 +730,11 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                         payambankViewModel.formClosed(addViewModel.state.value.saved)
                         screen = SCREEN_PAYAMBANK
                     }
-                    else -> openHome()
+                    // گام ۷: فرم باز شده از اعلان پیامک (`__hesabnoOpenAddFromSms`) روی خانه؛ پیامک فقط با ثبت موفق «ثبت شده» (B86).
+                    else -> {
+                        payambankViewModel.formClosed(addViewModel.state.value.saved)
+                        openHome()
+                    }
                 }
                 Unit
             }
@@ -904,8 +937,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 )
             } else if (screen == SCREEN_PAYAMBANK) {
                 val payambankState by payambankViewModel.state.collectAsState()
-                // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-4b): نوشتن‌ها وصل‌اند (فقط
-                // «دریافت از گوشی» نه، گام ۷)؛ Back اول پنجرهٔ تأیید، برگهٔ بانک و فرم الگو را می‌بندد.
+                // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-4b): نوشتن‌ها وصل‌اند و گام ۷
+                // «دریافت از گوشی»؛ Back اول پنجرهٔ تأیید، برگهٔ بانک و فرم الگو را می‌بندد.
                 BackHandler { backFromPage() }
                 PayambankHost(payambankViewModel, payambankState, openMore) { open ->
                     addViewModel.open(open.type, open.template)
@@ -1428,8 +1461,16 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 openHome = { openHome() },
                 openChecks = { openCheques(); pageReturn = SCREEN_HOME },
                 openLoans = { openLoans(); pageReturn = SCREEN_HOME },
-                openPayambank = { openPayambank(); pageReturn = SCREEN_HOME },
+                openSms = { target ->
+                    // `__hesabnoOpenSmsFromNotification`: فرم سند تازهٔ همان پیامک (WebView صفحهٔ پیامبانک را باز نمی‌کند).
+                    payambankViewModel.openFromNotification(target) { open ->
+                        addViewModel.open(open.type, open.template)
+                        addReturn = SCREEN_HOME
+                        screen = SCREEN_ADD
+                    }
+                },
             )
+            DeviceSmsEffects(payambankViewModel, homeViewModel, deviceSmsResults, ::postSmsNotices)
             // اجرای اول روی همهٔ صفحه‌ها (پس از بقیه تا Back آن مقدم باشد). پایان ⇒ خانه دوباره خوانده می‌شود.
             OnboardingRestoreEffects(onboardingViewModel)
             OnboardingHost(onboardingViewModel, onExit = { if (installedAppEntry) finish() else onboardingViewModel.closePreview() }) {
@@ -1488,6 +1529,8 @@ private fun PayambankHost(
         onBack = onBack,
         onFilter = viewModel::selectFilter,
         onQuery = viewModel::setQuery,
+        // گام ۷: «دریافت از گوشی» (`__hesabnoSyncDeviceBankSms`)؛ پنجرهٔ مجوز در [DeviceSmsEffects].
+        onUnwired = { if (it == com.maymoney.app.ui.feature.payambank.PayambankUnwiredAction.FETCH_FROM_PHONE) viewModel.fetchFromPhone() },
         actions = com.maymoney.app.ui.feature.payambank.PayambankActions(
             onTab = viewModel::selectTab,
             onType = viewModel::setType,

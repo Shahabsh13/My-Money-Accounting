@@ -29,6 +29,11 @@ class PermissionsViewModel(
     private val getPermissionsPage: GetPermissionsPageUseCase,
     private val storedValues: StoredValueRepository,
     private val edit: EditPermissionsUseCase? = null,
+    /**
+     * گام ۷ (پیامک گوشی): «پیامک‌ها» پس از یک کنش این صفحه تازه مجاز شد (کد ۱۰۰۳ ⇒ `deliverSmsBatchToWeb` در WebView)؛ میزبان
+     * صندوق پیامک گوشی را بی‌صدا به «پیامبانک» می‌افزاید.
+     */
+    private val onSmsGranted: (() -> Unit)? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(
         PermissionsUiState(
@@ -98,8 +103,10 @@ class PermissionsViewModel(
         val e = edit ?: return
         viewModelScope.launch {
             lock.withLock {
+                val smsBefore = _state.value.view?.cards?.firstOrNull { it.key == PermissionKey.SMS }?.granted == true
                 val outcome = block(e)
                 val view = e.view()
+                if (!smsBefore && view.cards.firstOrNull { it.key == PermissionKey.SMS }?.granted == true) onSmsGranted?.invoke()
                 var next = _state.value.copy(view = view)
                 outcome.toast?.let { next = next.copy(toast = TransactionToastUi(TransactionToastUi.nextId(), TransactionToastUi.clean(it))) }
                 outcome.request?.let { next = next.copy(deviceRequest = DeviceRequestUi(++requestSeq, it)) }

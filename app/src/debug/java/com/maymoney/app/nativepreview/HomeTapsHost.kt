@@ -41,11 +41,12 @@ internal fun homeTaps(vm: HomeViewModel, openEdit: (Int) -> Unit) = HomeTaps(
 )
 
 /**
- * مقصد اعلانِ لمس‌شده (پنجرهٔ زنگ یا اعلان سیستمی): `home` ⇒ خانه، `checks` ⇒ چک‌ها، `loans` ⇒ وام‌ها، `sms:<id>` ⇒ پیامبانک
- * (همان `navigate(target)` در 000b)؛ Back از آن صفحه‌ها به خانه برمی‌گردد.
+ * مقصد اعلانِ لمس‌شده (پنجرهٔ زنگ یا اعلان سیستمی): `home` ⇒ خانه، `checks` ⇒ چک‌ها، `loans` ⇒ وام‌ها، `sms:<id>` ⇒ فرم سند تازهٔ
+ * همان پیامک (`__hesabnoOpenSmsFromNotification`، گام ۷؛ پیش‌تر به اشتباه صفحهٔ پیامبانک) — همان `navigate(target)` در 000b؛ Back از
+ * آن صفحه‌ها به خانه برمی‌گردد.
  */
 @Composable
-internal fun NotificationTargetEffect(vm: HomeViewModel, openHome: () -> Unit, openChecks: () -> Unit, openLoans: () -> Unit, openPayambank: () -> Unit) {
+internal fun NotificationTargetEffect(vm: HomeViewModel, openHome: () -> Unit, openChecks: () -> Unit, openLoans: () -> Unit, openSms: (String) -> Unit) {
     val state by vm.state.collectAsState()
     LaunchedEffect(state.notificationTarget) {
         val target = state.notificationTarget ?: return@LaunchedEffect
@@ -53,7 +54,7 @@ internal fun NotificationTargetEffect(vm: HomeViewModel, openHome: () -> Unit, o
         when {
             target == "checks" -> openChecks()
             target == "loans" -> openLoans()
-            target.startsWith("sms:") -> openPayambank()
+            target.startsWith("sms:") -> openSms(target)
             else -> openHome()
         }
     }

@@ -1,0 +1,1167 @@
+{
+ "now": 1767100000000,
+ "zone": "Asia/Tehran",
+ "stored": [
+  {
+   "id": "native-sms-7",
+   "rawText": "بانک ملت\nبرداشت از حساب: ۴۹۲۱\nمبلغ: ۱,۴۵۰,۰۰۰ ریال\nمانده: ۲۵,۸۰۰,۰۰۰ ریال",
+   "type": "expense",
+   "amount": 1450000,
+   "bankName": "بانک ملت",
+   "balance": 25800000,
+   "accountNumber": "۴۹۲۱",
+   "description": "بانک ملت - برداشت",
+   "receivedAt": "۱۴۰۴/۱۰/۸",
+   "isRegistered": false
+  },
+  {
+   "id": "sms-old-1",
+   "rawText": "بانک رفاه\nواریز: ۱۰۰ ریال\nمانده: ۲۰۰ ریال",
+   "type": "income",
+   "amount": 100,
+   "bankName": "بانک رفاه کارگران",
+   "isRegistered": true
+  }
+ ],
+ "accounts": [
+  {
+   "id": 1,
+   "group": "bank",
+   "name": "ملت جاری",
+   "bankName": "بانک ملت"
+  },
+  {
+   "id": 2,
+   "group": "bank",
+   "name": "ملی",
+   "bankName": "بانک ملی"
+  },
+  {
+   "id": 3,
+   "group": "bank",
+   "name": "صادرات ۱",
+   "bankName": "بانک صادرات"
+  },
+  {
+   "id": 4,
+   "group": "bank",
+   "name": "صادرات ۲",
+   "bankName": "بانک صادرات"
+  }
+ ],
+ "openInbox": [
+  {
+   "id": "native-sms-70",
+   "rawText": "بانک ملی ایران\nواریز به حساب: ۶۰۳۷\nمبلغ: ۶۵,۰۰۰,۰۰۰ ریال\nمانده: ۸۴,۰۰۰,۰۰۰ ریال",
+   "type": "income",
+   "amount": 65000000,
+   "bankName": "بانک ملی",
+   "isRegistered": true
+  },
+  {
+   "id": 71,
+   "rawText": "بانک ملت\nبرداشت از حساب: ۴۹۲۱\nمبلغ: ۱,۴۵۰,۰۰۰ ریال\nمانده: ۲۵,۸۰۰,۰۰۰ ریال",
+   "type": "expense",
+   "amount": 1450000,
+   "bankName": "بانک ملت",
+   "isRegistered": false
+  },
+  {
+   "id": "native-sms-72",
+   "rawText": "بانک صادرات\nبرداشت: ۲۵۰,۰۰۰ تومان\nمانده: ۱,۰۰۰,۰۰۰ تومان",
+   "type": "transfer",
+   "amount": 2500000,
+   "bankName": "بانک صادرات",
+   "isRegistered": false
+  },
+  {
+   "rawText": "+۴٬۵۰۰٬۲۸۰ ریال — بلو کارت **** موجودی: ۱۲۵٬۰۰۰٬۰۰۰ ریال",
+   "type": "income",
+   "amount": 4500280.6,
+   "bankName": "بلوبانک",
+   "isRegistered": false
+  },
+  {
+   "id": "native-sms-74",
+   "rawText": "بانک آینده\nواریز: ۹٬۵۰۰٬۰۰۰ ریال\nکارت: ****\nموجودی: ۱۹۵٬۰۰۰٬۰۰۰ ریال",
+   "type": "income",
+   "bankName": "",
+   "isRegistered": false
+  }
+ ],
+ "ingest": [
+  {
+   "name": "new-and-duplicates",
+   "inbox": [
+    {
+     "id": "native-sms-7",
+     "rawText": "بانک ملت\nبرداشت از حساب: ۴۹۲۱\nمبلغ: ۱,۴۵۰,۰۰۰ ریال\nمانده: ۲۵,۸۰۰,۰۰۰ ریال",
+     "type": "expense",
+     "amount": 1450000,
+     "bankName": "بانک ملت",
+     "balance": 25800000,
+     "accountNumber": "۴۹۲۱",
+     "description": "بانک ملت - برداشت",
+     "receivedAt": "۱۴۰۴/۱۰/۸",
+     "isRegistered": false
+    },
+    {
+     "id": "sms-old-1",
+     "rawText": "بانک رفاه\nواریز: ۱۰۰ ریال\nمانده: ۲۰۰ ریال",
+     "type": "income",
+     "amount": 100,
+     "bankName": "بانک رفاه کارگران",
+     "isRegistered": true
+    }
+   ],
+   "patterns": [],
+   "items": [
+    {
+     "id": "native-sms-9",
+     "address": "+98700717",
+     "body": "بانک ملی ایران\nواریز به حساب: ۶۰۳۷\nمبلغ: ۶۵,۰۰۰,۰۰۰ ریال\nمانده: ۸۴,۰۰۰,۰۰۰ ریال",
+     "date": 1767096400000
+    },
+    {
+     "id": "native-sms-7",
+     "address": "Mellat",
+     "body": "متن دیگر با همان شناسه بانک ملت واریز مبلغ ۵ ریال مانده ۶",
+     "date": 1767100000000
+    },
+    {
+     "id": "native-sms-8",
+     "address": "Mellat",
+     "body": "بانک ملت\nبرداشت از حساب: ۴۹۲۱\nمبلغ: ۱,۴۵۰,۰۰۰ ریال\nمانده: ۲۵,۸۰۰,۰۰۰ ریال",
+     "date": 1767100000000
+    },
+    {
+     "id": "native-sms-10",
+     "address": "BLUBANK",
+     "body": "+۴٬۵۰۰٬۲۸۰ ریال — بلو کارت **** موجودی: ۱۲۵٬۰۰۰٬۰۰۰ ریال",
+     "date": 1766927200000
+    },
+    {
+     "id": "native-sms-11",
+     "address": "BLUBANK",
+     "body": "+۴٬۵۰۰٬۲۸۰ ریال — بلو کارت **** موجودی: ۱۲۵٬۰۰۰٬۰۰۰ ریال",
+     "date": 1767100000000
+    }
+   ],
+   "raw": null,
+   "notify": true,
+   "result": {
+    "count": 2,
+    "inbox": [
+     {
+      "id": "native-sms-9",
+      "rawText": "بانک ملی ایران\nواریز به حساب: ۶۰۳۷\nمبلغ: ۶۵,۰۰۰,۰۰۰ ریال\nمانده: ۸۴,۰۰۰,۰۰۰ ریال",
+      "bankName": "بانک ملی ایران",
+      "description": "بانک ملی ایران - واریز",
+      "isCustomPattern": false,
+      "matchedPatternId": "builtin-melli",
+      "receivedAt": "۱۴۰۴/۱۰/۹",
+      "isRegistered": false,
+      "type": "income",
+      "amount": 65000000,
+      "balance": 84000000,
+      "accountNumber": "6037"
+     },
+     {
+      "id": "native-sms-10",
+      "rawText": "+۴٬۵۰۰٬۲۸۰ ریال — بلو کارت **** موجودی: ۱۲۵٬۰۰۰٬۰۰۰ ریال",
+      "bankName": "بلوبانک",
+      "description": "بلوبانک - واریز",
+      "isCustomPattern": false,
+      "matchedPatternId": "builtin-blu",
+      "receivedAt": "۱۴۰۴/۱۰/۷",
+      "isRegistered": false,
+      "type": "income",
+      "amount": 4500280,
+      "balance": 125000000,
+      "cardNumber": "****"
+     },
+     {
+      "id": "native-sms-7",
+      "rawText": "بانک ملت\nبرداشت از حساب: ۴۹۲۱\nمبلغ: ۱,۴۵۰,۰۰۰ ریال\nمانده: ۲۵,۸۰۰,۰۰۰ ریال",
+      "type": "expense",
+      "amount": 1450000,
+      "bankName": "بانک ملت",
+      "balance": 25800000,
+      "accountNumber": "۴۹۲۱",
+      "description": "بانک ملت - برداشت",
+      "receivedAt": "۱۴۰۴/۱۰/۸",
+      "isRegistered": false
+     },
+     {
+      "id": "sms-old-1",
+      "rawText": "بانک رفاه\nواریز: ۱۰۰ ریال\nمانده: ۲۰۰ ریال",
+      "type": "income",
+      "amount": 100,
+      "bankName": "بانک رفاه کارگران",
+      "isRegistered": true
+     }
+    ],
+    "center": [
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک ملی ایران",
+      "target": "sms:native-sms-9"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بلوبانک",
+      "target": "sms:native-sms-10"
+     }
+    ],
+    "native": [
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک ملی ایران",
+      "target": "sms:native-sms-9"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بلوبانک",
+      "target": "sms:native-sms-10"
+     }
+    ]
+   }
+  },
+  {
+   "name": "unparseable-zero-otp",
+   "inbox": [],
+   "patterns": [],
+   "items": [
+    {
+     "id": "native-sms-1",
+     "address": "Mellat",
+     "body": "رمز یکبار مصرف شما ۱۲۳۴۵۶ است. بانک ملت",
+     "date": 1767100000000
+    },
+    {
+     "id": "native-sms-2",
+     "address": "Mellat",
+     "body": "بانک ملت\nواریز به حساب: ۱۲۳\nمبلغ: ۰ ریال\nمانده: ۱۰ ریال",
+     "date": 1767100000000
+    },
+    {
+     "id": "native-sms-3",
+     "address": "",
+     "body": "سلام",
+     "date": 1767100000000
+    },
+    {
+     "id": "native-sms-4",
+     "address": "",
+     "date": 1767100000000
+    },
+    null,
+    {
+     "id": "native-sms-5",
+     "address": "",
+     "body": "واریز ۵۰۰,۰۰۰ ریال به حساب ۱۲۳۴ مانده ۹۰۰,۰۰۰",
+     "date": 1767100000000
+    }
+   ],
+   "raw": null,
+   "notify": true,
+   "result": {
+    "count": 1,
+    "inbox": [
+     {
+      "id": "native-sms-5",
+      "rawText": "واریز ۵۰۰,۰۰۰ ریال به حساب ۱۲۳۴ مانده ۹۰۰,۰۰۰",
+      "bankName": "سایر بانک‌ها",
+      "description": "سایر بانک‌ها - واریز",
+      "isCustomPattern": false,
+      "matchedPatternId": "builtin-generic",
+      "receivedAt": "۱۴۰۴/۱۰/۹",
+      "isRegistered": false,
+      "type": "income",
+      "amount": 500000,
+      "balance": 900000,
+      "accountNumber": "1234"
+     }
+    ],
+    "center": [
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "سایر بانک‌ها",
+      "target": "sms:native-sms-5"
+     }
+    ],
+    "native": [
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "سایر بانک‌ها",
+      "target": "sms:native-sms-5"
+     }
+    ]
+   }
+  },
+  {
+   "name": "toman-sender-custom-nodate",
+   "inbox": [],
+   "patterns": [
+    {
+     "id": "pat-sepah",
+     "bankName": "بانک سپه",
+     "bankKeyword": "سپه",
+     "typeRule": "auto",
+     "incomeKeywords": "بستانکار",
+     "expenseKeywords": "بدهکار",
+     "amountPrefix": "مبلغ"
+    }
+   ],
+   "items": [
+    {
+     "id": "native-sms-20",
+     "address": "Saderat",
+     "body": "بانک صادرات\nبرداشت: ۲۵۰,۰۰۰ تومان\nمانده: ۱,۰۰۰,۰۰۰ تومان",
+     "date": 1767100000000
+    },
+    {
+     "id": "native-sms-21",
+     "address": "AYANDEH",
+     "body": "واریز: ۳۰۰,۰۰۰ ریال\nموجودی: ۱,۳۰۰,۰۰۰ ریال",
+     "date": 1767100000000
+    },
+    {
+     "id": "native-sms-22",
+     "address": "",
+     "body": "واریز: ۳۰۰,۰۰۰ ریال\nموجودی: ۱,۳۰۰,۰۰۰ ریال",
+     "date": 1767100000000
+    },
+    {
+     "id": "native-sms-23",
+     "address": "",
+     "body": "سپه: مبلغ ۷۰۰,۰۰۰ ریال بستانکار شد. مانده ۸۰۰,۰۰۰"
+    },
+    {
+     "id": "",
+     "address": "AYANDEH",
+     "body": "بانک آینده\nواریز: ۹٬۵۰۰٬۰۰۰ ریال\nکارت: ****\nموجودی: ۱۹۵٬۰۰۰٬۰۰۰ ریال",
+     "date": 0
+    }
+   ],
+   "raw": null,
+   "notify": true,
+   "result": {
+    "count": 4,
+    "inbox": [
+     {
+      "id": "native-sms-20",
+      "rawText": "بانک صادرات\nبرداشت: ۲۵۰,۰۰۰ تومان\nمانده: ۱,۰۰۰,۰۰۰ تومان",
+      "bankName": "بانک صادرات ایران",
+      "description": "بانک صادرات ایران - برداشت",
+      "isCustomPattern": false,
+      "matchedPatternId": "builtin-saderat",
+      "receivedAt": "۱۴۰۴/۱۰/۹",
+      "isRegistered": false,
+      "type": "expense",
+      "amount": 2500000,
+      "balance": 10000000
+     },
+     {
+      "id": "native-sms-21",
+      "rawText": "واریز: ۳۰۰,۰۰۰ ریال\nموجودی: ۱,۳۰۰,۰۰۰ ریال",
+      "bankName": "بانک آینده",
+      "description": "بانک آینده - واریز",
+      "isCustomPattern": false,
+      "matchedPatternId": "builtin-ayandeh",
+      "receivedAt": "۱۴۰۴/۱۰/۹",
+      "isRegistered": false,
+      "type": "income",
+      "amount": 300000,
+      "balance": 1300000
+     },
+     {
+      "id": "native-sms-23",
+      "rawText": "سپه: مبلغ ۷۰۰,۰۰۰ ریال بستانکار شد. مانده ۸۰۰,۰۰۰",
+      "bankName": "بانک سپه",
+      "description": "بانک سپه - واریز",
+      "isCustomPattern": true,
+      "matchedPatternId": "pat-sepah",
+      "receivedAt": "امروز",
+      "isRegistered": false,
+      "type": "income",
+      "amount": 700000,
+      "balance": 800000
+     },
+     {
+      "id": "<generated>",
+      "rawText": "بانک آینده\nواریز: ۹٬۵۰۰٬۰۰۰ ریال\nکارت: ****\nموجودی: ۱۹۵٬۰۰۰٬۰۰۰ ریال",
+      "bankName": "بانک آینده",
+      "description": "بانک آینده - واریز",
+      "isCustomPattern": false,
+      "matchedPatternId": "builtin-ayandeh",
+      "receivedAt": "امروز",
+      "isRegistered": false,
+      "type": "income",
+      "amount": 9500000,
+      "balance": 195000000,
+      "cardNumber": "****"
+     }
+    ],
+    "center": [
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک صادرات ایران",
+      "target": "sms:native-sms-20"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک آینده",
+      "target": "sms:native-sms-21"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک سپه",
+      "target": "sms:native-sms-23"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک آینده",
+      "target": "sms:<generated>"
+     }
+    ],
+    "native": [
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک صادرات ایران",
+      "target": "sms:native-sms-20"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک آینده",
+      "target": "sms:native-sms-21"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک سپه",
+      "target": "sms:native-sms-23"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک آینده",
+      "target": "sms:<generated>"
+     }
+    ]
+   }
+  },
+  {
+   "name": "six-new-notify-five",
+   "inbox": [],
+   "patterns": [],
+   "items": [
+    {
+     "id": "native-sms-30",
+     "address": "",
+     "body": "بانک ملت\nبرداشت از حساب: ۴۹۲۱\nمبلغ: ۱,۴۵۰,۰۰۰ ریال\nمانده: ۲۵,۸۰۰,۰۰۰ ریال",
+     "date": 1767100000000
+    },
+    {
+     "id": "native-sms-31",
+     "address": "",
+     "body": "بانک ملی ایران\nواریز به حساب: ۶۰۳۷\nمبلغ: ۶۵,۰۰۰,۰۰۰ ریال\nمانده: ۸۴,۰۰۰,۰۰۰ ریال",
+     "date": 1767099940000
+    },
+    {
+     "id": "native-sms-32",
+     "address": "",
+     "body": "+۴٬۵۰۰٬۲۸۰ ریال — بلو کارت **** موجودی: ۱۲۵٬۰۰۰٬۰۰۰ ریال",
+     "date": 1767099880000
+    },
+    {
+     "id": "native-sms-33",
+     "address": "",
+     "body": "بانک آینده\nواریز: ۹٬۵۰۰٬۰۰۰ ریال\nکارت: ****\nموجودی: ۱۹۵٬۰۰۰٬۰۰۰ ریال",
+     "date": 1767099820000
+    },
+    {
+     "id": "native-sms-34",
+     "address": "",
+     "body": "بانک صادرات\nبرداشت: ۲۵۰,۰۰۰ تومان\nمانده: ۱,۰۰۰,۰۰۰ تومان",
+     "date": 1767099760000
+    },
+    {
+     "id": "native-sms-35",
+     "address": "",
+     "body": "واریز ۵۰۰,۰۰۰ ریال به حساب ۱۲۳۴ مانده ۹۰۰,۰۰۰",
+     "date": 1767099700000
+    }
+   ],
+   "raw": null,
+   "notify": true,
+   "result": {
+    "count": 6,
+    "inbox": [
+     {
+      "id": "native-sms-30",
+      "rawText": "بانک ملت\nبرداشت از حساب: ۴۹۲۱\nمبلغ: ۱,۴۵۰,۰۰۰ ریال\nمانده: ۲۵,۸۰۰,۰۰۰ ریال",
+      "bankName": "بانک ملت",
+      "description": "بانک ملت - برداشت",
+      "isCustomPattern": false,
+      "matchedPatternId": "builtin-mellat",
+      "receivedAt": "۱۴۰۴/۱۰/۹",
+      "isRegistered": false,
+      "type": "expense",
+      "amount": 1450000,
+      "balance": 25800000,
+      "accountNumber": "4921"
+     },
+     {
+      "id": "native-sms-31",
+      "rawText": "بانک ملی ایران\nواریز به حساب: ۶۰۳۷\nمبلغ: ۶۵,۰۰۰,۰۰۰ ریال\nمانده: ۸۴,۰۰۰,۰۰۰ ریال",
+      "bankName": "بانک ملی ایران",
+      "description": "بانک ملی ایران - واریز",
+      "isCustomPattern": false,
+      "matchedPatternId": "builtin-melli",
+      "receivedAt": "۱۴۰۴/۱۰/۹",
+      "isRegistered": false,
+      "type": "income",
+      "amount": 65000000,
+      "balance": 84000000,
+      "accountNumber": "6037"
+     },
+     {
+      "id": "native-sms-32",
+      "rawText": "+۴٬۵۰۰٬۲۸۰ ریال — بلو کارت **** موجودی: ۱۲۵٬۰۰۰٬۰۰۰ ریال",
+      "bankName": "بلوبانک",
+      "description": "بلوبانک - واریز",
+      "isCustomPattern": false,
+      "matchedPatternId": "builtin-blu",
+      "receivedAt": "۱۴۰۴/۱۰/۹",
+      "isRegistered": false,
+      "type": "income",
+      "amount": 4500280,
+      "balance": 125000000,
+      "cardNumber": "****"
+     },
+     {
+      "id": "native-sms-33",
+      "rawText": "بانک آینده\nواریز: ۹٬۵۰۰٬۰۰۰ ریال\nکارت: ****\nموجودی: ۱۹۵٬۰۰۰٬۰۰۰ ریال",
+      "bankName": "بانک آینده",
+      "description": "بانک آینده - واریز",
+      "isCustomPattern": false,
+      "matchedPatternId": "builtin-ayandeh",
+      "receivedAt": "۱۴۰۴/۱۰/۹",
+      "isRegistered": false,
+      "type": "income",
+      "amount": 9500000,
+      "balance": 195000000,
+      "cardNumber": "****"
+     },
+     {
+      "id": "native-sms-34",
+      "rawText": "بانک صادرات\nبرداشت: ۲۵۰,۰۰۰ تومان\nمانده: ۱,۰۰۰,۰۰۰ تومان",
+      "bankName": "سایر بانک‌ها",
+      "description": "سایر بانک‌ها - برداشت",
+      "isCustomPattern": false,
+      "matchedPatternId": "builtin-generic",
+      "receivedAt": "۱۴۰۴/۱۰/۹",
+      "isRegistered": false,
+      "type": "expense",
+      "amount": 2500000,
+      "balance": 10000000
+     },
+     {
+      "id": "native-sms-35",
+      "rawText": "واریز ۵۰۰,۰۰۰ ریال به حساب ۱۲۳۴ مانده ۹۰۰,۰۰۰",
+      "bankName": "سایر بانک‌ها",
+      "description": "سایر بانک‌ها - واریز",
+      "isCustomPattern": false,
+      "matchedPatternId": "builtin-generic",
+      "receivedAt": "۱۴۰۴/۱۰/۹",
+      "isRegistered": false,
+      "type": "income",
+      "amount": 500000,
+      "balance": 900000,
+      "accountNumber": "1234"
+     }
+    ],
+    "center": [
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک ملت",
+      "target": "sms:native-sms-30"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک ملی ایران",
+      "target": "sms:native-sms-31"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بلوبانک",
+      "target": "sms:native-sms-32"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک آینده",
+      "target": "sms:native-sms-33"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "سایر بانک‌ها",
+      "target": "sms:native-sms-34"
+     }
+    ],
+    "native": [
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک ملت",
+      "target": "sms:native-sms-30"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک ملی ایران",
+      "target": "sms:native-sms-31"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بلوبانک",
+      "target": "sms:native-sms-32"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک آینده",
+      "target": "sms:native-sms-33"
+     },
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "سایر بانک‌ها",
+      "target": "sms:native-sms-34"
+     }
+    ]
+   }
+  },
+  {
+   "name": "no-notify",
+   "inbox": [],
+   "patterns": [],
+   "items": [
+    {
+     "id": "native-sms-40",
+     "address": "",
+     "body": "بانک ملی ایران\nواریز به حساب: ۶۰۳۷\nمبلغ: ۶۵,۰۰۰,۰۰۰ ریال\nمانده: ۸۴,۰۰۰,۰۰۰ ریال",
+     "date": 1767100000000
+    }
+   ],
+   "raw": null,
+   "notify": false,
+   "result": {
+    "count": 1,
+    "inbox": [
+     {
+      "id": "native-sms-40",
+      "rawText": "بانک ملی ایران\nواریز به حساب: ۶۰۳۷\nمبلغ: ۶۵,۰۰۰,۰۰۰ ریال\nمانده: ۸۴,۰۰۰,۰۰۰ ریال",
+      "bankName": "بانک ملی ایران",
+      "description": "بانک ملی ایران - واریز",
+      "isCustomPattern": false,
+      "matchedPatternId": "builtin-melli",
+      "receivedAt": "۱۴۰۴/۱۰/۹",
+      "isRegistered": false,
+      "type": "income",
+      "amount": 65000000,
+      "balance": 84000000,
+      "accountNumber": "6037"
+     }
+    ],
+    "center": [],
+    "native": []
+   }
+  },
+  {
+   "name": "string-json",
+   "inbox": [
+    {
+     "id": "native-sms-7",
+     "rawText": "بانک ملت\nبرداشت از حساب: ۴۹۲۱\nمبلغ: ۱,۴۵۰,۰۰۰ ریال\nمانده: ۲۵,۸۰۰,۰۰۰ ریال",
+     "type": "expense",
+     "amount": 1450000,
+     "bankName": "بانک ملت",
+     "balance": 25800000,
+     "accountNumber": "۴۹۲۱",
+     "description": "بانک ملت - برداشت",
+     "receivedAt": "۱۴۰۴/۱۰/۸",
+     "isRegistered": false
+    },
+    {
+     "id": "sms-old-1",
+     "rawText": "بانک رفاه\nواریز: ۱۰۰ ریال\nمانده: ۲۰۰ ریال",
+     "type": "income",
+     "amount": 100,
+     "bankName": "بانک رفاه کارگران",
+     "isRegistered": true
+    }
+   ],
+   "patterns": [],
+   "items": null,
+   "raw": "[{\"id\":\"native-sms-41\",\"address\":\"\",\"body\":\"بانک آینده\\nواریز: ۹٬۵۰۰٬۰۰۰ ریال\\nکارت: ****\\nموجودی: ۱۹۵٬۰۰۰٬۰۰۰ ریال\",\"date\":1767100000000}]",
+   "notify": true,
+   "result": {
+    "count": 1,
+    "inbox": [
+     {
+      "id": "native-sms-41",
+      "rawText": "بانک آینده\nواریز: ۹٬۵۰۰٬۰۰۰ ریال\nکارت: ****\nموجودی: ۱۹۵٬۰۰۰٬۰۰۰ ریال",
+      "bankName": "بانک آینده",
+      "description": "بانک آینده - واریز",
+      "isCustomPattern": false,
+      "matchedPatternId": "builtin-ayandeh",
+      "receivedAt": "۱۴۰۴/۱۰/۹",
+      "isRegistered": false,
+      "type": "income",
+      "amount": 9500000,
+      "balance": 195000000,
+      "cardNumber": "****"
+     },
+     {
+      "id": "native-sms-7",
+      "rawText": "بانک ملت\nبرداشت از حساب: ۴۹۲۱\nمبلغ: ۱,۴۵۰,۰۰۰ ریال\nمانده: ۲۵,۸۰۰,۰۰۰ ریال",
+      "type": "expense",
+      "amount": 1450000,
+      "bankName": "بانک ملت",
+      "balance": 25800000,
+      "accountNumber": "۴۹۲۱",
+      "description": "بانک ملت - برداشت",
+      "receivedAt": "۱۴۰۴/۱۰/۸",
+      "isRegistered": false
+     },
+     {
+      "id": "sms-old-1",
+      "rawText": "بانک رفاه\nواریز: ۱۰۰ ریال\nمانده: ۲۰۰ ریال",
+      "type": "income",
+      "amount": 100,
+      "bankName": "بانک رفاه کارگران",
+      "isRegistered": true
+     }
+    ],
+    "center": [
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک آینده",
+      "target": "sms:native-sms-41"
+     }
+    ],
+    "native": [
+     {
+      "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+      "body": "بانک آینده",
+      "target": "sms:native-sms-41"
+     }
+    ]
+   }
+  },
+  {
+   "name": "bad-json",
+   "inbox": [
+    {
+     "id": "native-sms-7",
+     "rawText": "بانک ملت\nبرداشت از حساب: ۴۹۲۱\nمبلغ: ۱,۴۵۰,۰۰۰ ریال\nمانده: ۲۵,۸۰۰,۰۰۰ ریال",
+     "type": "expense",
+     "amount": 1450000,
+     "bankName": "بانک ملت",
+     "balance": 25800000,
+     "accountNumber": "۴۹۲۱",
+     "description": "بانک ملت - برداشت",
+     "receivedAt": "۱۴۰۴/۱۰/۸",
+     "isRegistered": false
+    },
+    {
+     "id": "sms-old-1",
+     "rawText": "بانک رفاه\nواریز: ۱۰۰ ریال\nمانده: ۲۰۰ ریال",
+     "type": "income",
+     "amount": 100,
+     "bankName": "بانک رفاه کارگران",
+     "isRegistered": true
+    }
+   ],
+   "patterns": [],
+   "items": null,
+   "raw": "not json",
+   "notify": true,
+   "result": {
+    "count": 0,
+    "inbox": null,
+    "center": [],
+    "native": []
+   }
+  },
+  {
+   "name": "empty",
+   "inbox": [
+    {
+     "id": "native-sms-7",
+     "rawText": "بانک ملت\nبرداشت از حساب: ۴۹۲۱\nمبلغ: ۱,۴۵۰,۰۰۰ ریال\nمانده: ۲۵,۸۰۰,۰۰۰ ریال",
+     "type": "expense",
+     "amount": 1450000,
+     "bankName": "بانک ملت",
+     "balance": 25800000,
+     "accountNumber": "۴۹۲۱",
+     "description": "بانک ملت - برداشت",
+     "receivedAt": "۱۴۰۴/۱۰/۸",
+     "isRegistered": false
+    },
+    {
+     "id": "sms-old-1",
+     "rawText": "بانک رفاه\nواریز: ۱۰۰ ریال\nمانده: ۲۰۰ ریال",
+     "type": "income",
+     "amount": 100,
+     "bankName": "بانک رفاه کارگران",
+     "isRegistered": true
+    }
+   ],
+   "patterns": [],
+   "items": [],
+   "raw": null,
+   "notify": true,
+   "result": {
+    "count": 0,
+    "inbox": null,
+    "center": [],
+    "native": []
+   }
+  }
+ ],
+ "notifications": {
+  "cases": [
+   {
+    "name": "first",
+    "input": {
+     "id": "native-sms-50",
+     "amount": 10,
+     "bankName": "بانک ملت"
+    },
+    "info": {
+     "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+     "body": "بانک ملت",
+     "target": "sms:native-sms-50",
+     "smsId": "native-sms-50",
+     "sms": {
+      "id": "native-sms-50",
+      "amount": 10,
+      "bankName": "بانک ملت"
+     }
+    }
+   },
+   {
+    "name": "repeat",
+    "input": {
+     "id": "native-sms-50",
+     "amount": 10,
+     "bankName": "بانک ملت"
+    },
+    "info": {
+     "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+     "body": "بانک ملت",
+     "target": "sms:native-sms-50",
+     "smsId": "native-sms-50",
+     "sms": {
+      "id": "native-sms-50",
+      "amount": 10,
+      "bankName": "بانک ملت"
+     }
+    }
+   },
+   {
+    "name": "blank-bank",
+    "input": {
+     "id": "native-sms-51",
+     "amount": 10,
+     "bankName": "  "
+    },
+    "info": {
+     "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+     "body": "بانک شتاب",
+     "target": "sms:native-sms-51",
+     "smsId": "native-sms-51",
+     "sms": {
+      "id": "native-sms-51",
+      "amount": 10,
+      "bankName": "  "
+     }
+    }
+   },
+   {
+    "name": "no-amount",
+    "input": {
+     "id": "x",
+     "amount": 0,
+     "bankName": "بانک ملت"
+    },
+    "info": null
+   }
+  ],
+  "center": [
+   {
+    "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+    "body": "بانک ملت",
+    "target": "sms:native-sms-50"
+   }
+  ],
+  "native": [
+   {
+    "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+    "body": "بانک ملت",
+    "target": "sms:native-sms-50"
+   }
+  ]
+ },
+ "sync": [
+  {
+   "name": "new",
+   "count": 1,
+   "toasts": [
+    "۱ پیامک بانکی جدید از گوشی دریافت شد ✓"
+   ]
+  },
+  {
+   "name": "already",
+   "count": 0,
+   "toasts": [
+    "همه پیامک‌های بانکی گوشی قبلاً دریافت شده‌اند ✓"
+   ]
+  },
+  {
+   "name": "empty-granted",
+   "count": 0,
+   "toasts": [
+    "پیامک بانکی جدیدی در گوشی یافت نشد."
+   ]
+  },
+  {
+   "name": "empty-no-permission",
+   "count": 0,
+   "toasts": [
+    "لطفاً مجوز دسترسی به پیامک را در پنجره اندروید تأیید کنید."
+   ]
+  },
+  {
+   "name": "web",
+   "count": 0,
+   "toasts": [
+    "در نسخه وب، متن پیامک را در تب پردازش الصاق کنید (خواندن خودکار ویژه نسخه اندروید است)."
+   ]
+  }
+ ],
+ "fetched": [
+  {
+   "name": "new",
+   "toasts": [
+    "۱ پیامک بانکی جدید از گوشی دریافت شد ✓"
+   ]
+  },
+  {
+   "name": "empty",
+   "toasts": [
+    "پیامک بانکی جدیدی در صندوق گوشی یافت نشد."
+   ]
+  }
+ ],
+ "received": {
+  "inbox": [
+   {
+    "id": "native-sms-1767100000000",
+    "rawText": "بانک ملی ایران\nواریز به حساب: ۶۰۳۷\nمبلغ: ۶۵,۰۰۰,۰۰۰ ریال\nمانده: ۸۴,۰۰۰,۰۰۰ ریال",
+    "bankName": "بانک ملی ایران",
+    "description": "بانک ملی ایران - واریز",
+    "isCustomPattern": false,
+    "matchedPatternId": "builtin-melli",
+    "receivedAt": "۱۴۰۴/۱۰/۹",
+    "isRegistered": false,
+    "type": "income",
+    "amount": 65000000,
+    "balance": 84000000,
+    "accountNumber": "6037"
+   },
+   {
+    "id": "native-sms-7",
+    "rawText": "بانک ملت\nبرداشت از حساب: ۴۹۲۱\nمبلغ: ۱,۴۵۰,۰۰۰ ریال\nمانده: ۲۵,۸۰۰,۰۰۰ ریال",
+    "type": "expense",
+    "amount": 1450000,
+    "bankName": "بانک ملت",
+    "balance": 25800000,
+    "accountNumber": "۴۹۲۱",
+    "description": "بانک ملت - برداشت",
+    "receivedAt": "۱۴۰۴/۱۰/۸",
+    "isRegistered": false
+   },
+   {
+    "id": "sms-old-1",
+    "rawText": "بانک رفاه\nواریز: ۱۰۰ ریال\nمانده: ۲۰۰ ریال",
+    "type": "income",
+    "amount": 100,
+    "bankName": "بانک رفاه کارگران",
+    "isRegistered": true
+   }
+  ],
+  "center": [
+   {
+    "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+    "body": "بانک ملی ایران",
+    "target": "sms:native-sms-1767100000000"
+   }
+  ],
+  "native": [
+   {
+    "title": "پیامکش اومد؛ ثبتش نمیکنی؟",
+    "body": "بانک ملی ایران",
+    "target": "sms:native-sms-1767100000000"
+   }
+  ]
+ },
+ "open": [
+  {
+   "target": "native-sms-70",
+   "ok": true,
+   "pending": "native-sms-70",
+   "opened": {
+    "type": "income",
+    "tpl": {
+     "id": "<next-id>",
+     "name": "",
+     "type": "income",
+     "amount": "65000000",
+     "description": "",
+     "to": "",
+     "from": "ملی",
+     "enabled": true
+    }
+   }
+  },
+  {
+   "target": "71",
+   "ok": true,
+   "pending": 71,
+   "opened": {
+    "type": "expense",
+    "tpl": {
+     "id": "<next-id>",
+     "name": "",
+     "type": "expense",
+     "amount": "1450000",
+     "description": "",
+     "to": "",
+     "from": "ملت جاری",
+     "enabled": true
+    }
+   }
+  },
+  {
+   "target": "native-sms-72",
+   "ok": true,
+   "pending": "native-sms-72",
+   "opened": {
+    "type": "expense",
+    "tpl": {
+     "id": "<next-id>",
+     "name": "",
+     "type": "expense",
+     "amount": "2500000",
+     "description": "",
+     "to": "",
+     "from": "بانک صادرات",
+     "enabled": true
+    }
+   }
+  },
+  {
+   "target": "+۴٬۵۰۰٬۲۸۰ ریال — بلو کارت **** موجودی: ۱۲۵٬۰۰۰٬۰۰۰ ریال",
+   "ok": true,
+   "pending": "+۴٬۵۰۰٬۲۸۰ ریال — بلو کارت **** موجودی: ۱۲۵٬۰۰۰٬۰۰۰ ریال",
+   "opened": {
+    "type": "income",
+    "tpl": {
+     "id": "<next-id>",
+     "name": "",
+     "type": "income",
+     "amount": "4500280.6",
+     "description": "",
+     "to": "",
+     "from": "بلوبانک",
+     "enabled": true
+    }
+   }
+  },
+  {
+   "target": "native-sms-74",
+   "ok": true,
+   "pending": "native-sms-74",
+   "opened": {
+    "type": "income",
+    "tpl": {
+     "id": "<next-id>",
+     "name": "",
+     "type": "income",
+     "amount": "",
+     "description": "",
+     "to": "",
+     "from": "",
+     "enabled": true
+    }
+   }
+  },
+  {
+   "target": "missing",
+   "ok": false,
+   "pending": null,
+   "opened": null
+  },
+  {
+   "target": "",
+   "ok": true,
+   "pending": 71,
+   "opened": {
+    "type": "expense",
+    "tpl": {
+     "id": "<next-id>",
+     "name": "",
+     "type": "expense",
+     "amount": "1450000",
+     "description": "",
+     "to": "",
+     "from": "ملت جاری",
+     "enabled": true
+    }
+   }
+  },
+  {
+   "target": "sms:native-sms-70",
+   "ok": true,
+   "pending": "native-sms-70",
+   "opened": {
+    "type": "income",
+    "tpl": {
+     "id": "<next-id>",
+     "name": "",
+     "type": "income",
+     "amount": "65000000",
+     "description": "",
+     "to": "",
+     "from": "ملی",
+     "enabled": true
+    }
+   }
+  },
+  {
+   "target": "<all-registered-empty>",
+   "ok": true,
+   "pending": "native-sms-70",
+   "opened": {
+    "type": "income",
+    "tpl": {
+     "id": "<next-id>",
+     "name": "",
+     "type": "income",
+     "amount": "65000000",
+     "description": "",
+     "to": "",
+     "from": "ملی",
+     "enabled": true
+    }
+   }
+  }
+ ]
+}

@@ -43,6 +43,8 @@ class OnboardingViewModel(
     private val restoreBackup: (suspend (String) -> com.maymoney.app.domain.model.BackupWriteResult)? = null,
     /** پروفایل پس از بازیابی: نام، نام خانوادگی، موبایل (`firstName || fullName` …). */
     private val restoredProfile: suspend () -> Triple<String, String, String>? = { null },
+    /** گام ۷ (پیامک گوشی): «پیامک بانکی» در گام دسترسی‌ها تازه مجاز شد ⇒ میزبان صندوق پیامک گوشی را بی‌صدا می‌افزاید. */
+    private val onSmsGranted: (() -> Unit)? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(OnboardingUiState())
     val state: StateFlow<OnboardingUiState> = _state.asStateFlow()
@@ -183,8 +185,10 @@ class OnboardingViewModel(
     /** کلید یک دسترسی (`toggleOrRequestPerm`). */
     fun togglePermission(key: PermissionKey) = act {
         val p = permissions ?: return@act
+        val before = smsGranted(_state.value.permissions)
         val outcome = p.toggle(key)
         var next = _state.value.copy(permissions = readPermissions())
+        if (!before && smsGranted(next.permissions)) onSmsGranted?.invoke()
         outcome.request?.let { next = next.copy(deviceRequest = DeviceRequestUi(++requestSeq, it)) }
         _state.value = next
     }
@@ -194,8 +198,10 @@ class OnboardingViewModel(
         val pending = _state.value.deviceRequest ?: return
         _state.value = _state.value.copy(deviceRequest = null)
         act {
+            val before = smsGranted(_state.value.permissions)
             permissions?.deviceResult(pending.request.keys)
             _state.value = _state.value.copy(permissions = readPermissions())
+            if (!before && smsGranted(_state.value.permissions)) onSmsGranted?.invoke()
         }
     }
 
@@ -245,6 +251,8 @@ class OnboardingViewModel(
     fun closePreview() {
         _state.value = _state.value.copy(visible = false)
     }
+
+    private fun smsGranted(list: List<OnboardingPermissionUi>): Boolean = list.any { it.key == PermissionKey.SMS && it.granted }
 
     private suspend fun readPermissions(): List<OnboardingPermissionUi> {
         val granted = permissions?.granted().orEmpty()

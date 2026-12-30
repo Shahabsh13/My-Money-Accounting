@@ -2,6 +2,7 @@ package com.maymoney.app.ui.feature.payambank
 
 import com.maymoney.app.domain.model.BankSmsFilter
 import com.maymoney.app.domain.model.BankSmsPageView
+import com.maymoney.app.domain.model.SmsNotice
 import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 
 /**
@@ -27,4 +28,11 @@ data class PayambankUiState(
     val patternForm: SmsPatternFormUi = SmsPatternFormUi(),
     /** «بانک‌های دارای نمونهٔ داخلی:» (`HnBankSmsLibrary.names().join("، ")`). */
     val libraryNames: String = "",
+    /**
+     * گام ۷ (پیامک گوشی): شناسهٔ درخواست پنجرهٔ مجوز اندروید پیامک (READ_SMS + RECEIVE_SMS) برای «دریافت از گوشی»؛ null = هیچ.
+     * پاسخ با `PayambankViewModel.smsPermissionResult`.
+     */
+    val smsPermissionRequest: Int? = null,
+    /** اعلان‌های پیامک‌های تازه که میزبان باید به‌صورت اعلان سیستمی بفرستد (ردیف «مرکز اعلان‌ها» ثبت شده است). */
+    val smsNotices: List<SmsNotice> = emptyList(),
 )

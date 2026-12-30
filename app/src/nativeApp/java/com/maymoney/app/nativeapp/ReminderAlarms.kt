@@ -124,32 +124,40 @@ internal object ReminderAlarms {
 
     /** `postStaticNotification`: اعلان سیستمی و ثبت در صندوق؛ false ⇒ فرستاده نشد (بی مجوز یا خطا). */
     suspend fun post(context: Context, notice: ReminderRules.Notice): Boolean {
+        val id = UUID.randomUUID().toString()
+        val ok = show(context, notice.title, notice.body, notice.target, id)
+        if (ok) runCatching { container(context).reminders.record(notice, System.currentTimeMillis(), id) }
+        return ok
+    }
+
+    /**
+     * فقط اعلان سیستمی با شناسهٔ [id] (لمس ⇒ launcher با مقصد [target] و همان شناسه). ردیف صندوق را فرستنده ثبت می‌کند (یادآورها
+     * پس از فرستادن، پیامک بانکی پیش از آن مثل `HnNotificationCenter.add` در WebView). اندروید ۱۳+ بی `POST_NOTIFICATIONS` ⇒ false.
+     */
+    fun show(context: Context, title: String, body: String, target: String, id: String): Boolean {
         if (Build.VERSION.SDK_INT >= 33 && context.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) return false
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return false
-        val id = UUID.randomUUID().toString()
-        val ok = runCatching {
+        return runCatching {
             ensureChannel(nm)
             val open = (context.packageManager.getLaunchIntentForPackage(context.packageName) ?: Intent()).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                putExtra(NotificationExtras.TARGET, notice.target)
+                putExtra(NotificationExtras.TARGET, target)
                 putExtra(NotificationExtras.ID, id)
                 data = Uri.parse("maymoney://notification/$id")
             }
-            val request = when (notice.target) { ReminderRules.TARGET_CHECKS -> 1002; ReminderRules.TARGET_LOANS -> 1003; else -> 1001 }
+            val request = when (target) { ReminderRules.TARGET_CHECKS -> 1002; ReminderRules.TARGET_LOANS -> 1003; else -> 1001 }
             val pi = PendingIntent.getActivity(context, request, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             @Suppress("DEPRECATION")
             val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) Notification.Builder(context, CHANNEL_ID) else Notification.Builder(context)
             val n = builder
                 .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle(notice.title)
-                .setContentText(notice.body)
-                .setStyle(Notification.BigTextStyle().bigText(notice.body))
+                .setContentTitle(title)
+                .setContentText(body)
+                .setStyle(Notification.BigTextStyle().bigText(body))
                 .setAutoCancel(true)
                 .setContentIntent(pi)
                 .build()
-            nm.notify((System.currentTimeMillis() and 0x7FFFFFFF).toInt(), n)
+            nm.notify(id.hashCode() and 0x7FFFFFFF, n)
         }.isSuccess
-        if (ok) runCatching { container(context).reminders.record(notice, System.currentTimeMillis(), id) }
-        return ok
     }
 }

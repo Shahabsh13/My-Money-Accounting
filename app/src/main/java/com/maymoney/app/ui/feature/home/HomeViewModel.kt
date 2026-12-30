@@ -97,6 +97,11 @@ class HomeViewModel(
     private val notifications: NotificationCenterUseCase? = null,
     /** زمان نمایشی اعلان (`toLocaleString("fa-IR")` در منطقهٔ زمانی دستگاه). */
     private val notificationClock: (Long) -> ExportMoment = ExportClock::at,
+    /**
+     * گام ۷ (پیامک گوشی): مقصد `sms:<id>` فقط وقتی باز می‌شود (و اعلان خوانده می‌شود) که پیامک در صندوق باشد
+     * (`navigate(target) && read(id)` در 000b)؛ null ⇒ همیشه (آزمون‌های قدیمی).
+     */
+    private val smsTargetOpenable: (suspend (String) -> Boolean)? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(HomeUiState(hidden = visibility.hidden.value))
     private var summary: HomeSummary? = null
@@ -208,12 +213,16 @@ class HomeViewModel(
 
     /**
      * لمس یک اعلان (`open(item)` = `navigate(target) && read(id)`، سپس `x(!1)`): مقصد برای میزبان ([HomeUiState.notificationTarget])،
-     * اعلان خوانده و پنجره بسته می‌شود. همهٔ مقصدها (`home`/`checks`/`loans`/`sms:`) در Native صفحه دارند، پس ناوبری همیشه موفق است.
+     * اعلان خوانده و پنجره بسته می‌شود. `home`/`checks`/`loans` همیشه باز می‌شوند؛ `sms:<id>` فقط با پیامک موجود ([smsTargetOpenable]، وگرنه فقط پنجره بسته می‌شود).
      */
     fun openNotification(id: String) {
         val use = notifications ?: return
         viewModelScope.launch {
             val item = use.list().firstOrNull { it.id == id } ?: return@launch
+            if (item.target.startsWith("sms:") && smsTargetOpenable?.invoke(item.target) == false) {
+                _state.update { it.copy(notificationPanel = null) }
+                return@launch
+            }
             use.read(item.id)
             _state.update { it.copy(notificationPanel = null, notificationTarget = item.target) }
             reloadNotifications()
@@ -225,10 +234,15 @@ class HomeViewModel(
      * [nativeId] خوانده می‌شود و میزبان به [target] می‌رود. مقصد خالی ⇒ خانه.
      */
     fun openSystemNotification(nativeId: String?, target: String?) {
-        _state.update { it.copy(notificationPanel = null, calendar = null, notificationTarget = target?.ifBlank { null } ?: "home") }
+        val goal = target?.ifBlank { null } ?: "home"
+        _state.update { it.copy(notificationPanel = null, calendar = null, notificationTarget = goal) }
         val use = notifications ?: return
         if (nativeId.isNullOrBlank()) return
-        viewModelScope.launch { use.readNative(nativeId); reloadNotifications() }
+        viewModelScope.launch {
+            if (goal.startsWith("sms:") && smsTargetOpenable?.invoke(goal) == false) return@launch
+            use.readNative(nativeId)
+            reloadNotifications()
+        }
     }
 
     /** میزبان به مقصد اعلان رفت. */
