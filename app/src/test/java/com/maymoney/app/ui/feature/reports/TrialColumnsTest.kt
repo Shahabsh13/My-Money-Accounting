@@ -13,11 +13,17 @@ class TrialColumnsTest {
     @Test
     fun mainTableNeverNarrowsAMoneyColumnBelowItsContent() {
         // گوشی مالک: ستون اول کوتاه (۸۰)، یک ستون مبلغ بلند (۱۳۰). WebView: اول = ۴۰٪ × ۳۶۱ = ۱۴۴٫۴ و هر ستون (۳۶۱ − ۱۴۴٫۴) / ۴ = ۵۴٫۱.
-        val content = listOf(60f, 60f, 130f, 60f)
+        // (داده باید در ۳۶۱ جا شود: ۸۰ + ۲۸۰ = ۳۶۰ ≤ ۳۶۱؛ دادهٔ پیشین ۸۰ + ۳۱۰ = ۳۹۰ شاخهٔ اسکرول را می‌آزمود که پایین‌تر آزموده می‌شود.)
+        val content = listOf(50f, 50f, 130f, 50f)
         val cols = trialColumns(361f, 80f, content, 0.4f)
         content.forEachIndexed { i, c -> assertTrue("ستون $i: ${cols.numbers[i]} < $c", cols.numbers[i] >= c - 0.001f) }
         assertEquals(361f, cols.first + cols.numbersTotal, 0.01f)
         assertTrue(cols.first >= 80f)
+        assertTrue("ستون بلند از سهم برابر WebView (۵۴٫۱) پهن‌تر است", cols.numbers[2] >= 130f - 0.001f && (361f - 361f * 0.4f) / 4 < 130f)
+        // یک ستون اضافه که دیگر جا نمی‌شود ⇒ پهنای محتوا (اسکرول)، نه فشردن.
+        val over = trialColumns(361f, 80f, listOf(60f, 60f, 130f, 60f), 0.4f)
+        assertEquals(listOf(60f, 60f, 130f, 60f), over.numbers)
+        assertEquals(80f, over.first, 0.0f)
         // جای کافی: همان سهم ۴۰٪ و ستون‌های برابر (بی تغییر نسبت به پیش).
         val roomy = trialColumns(361f, 80f, listOf(40f, 40f), 0.4f)
         assertEquals(361f * 0.4f, roomy.first, 0.01f)
