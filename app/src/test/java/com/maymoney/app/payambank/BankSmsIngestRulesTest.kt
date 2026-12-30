@@ -60,7 +60,7 @@ class BankSmsIngestRulesTest {
                 runCatching { LegacyJson.parseToJsonElement(raw) }.getOrNull()
             }
             val list = itemsJson?.let(::items).orEmpty() // «bad-json»: WebView `JSON.parse` می‌شکند ⇒ ۰ (Native فهرست خالی)
-            val patterns = c["patterns"]!!.jsonArray.mapIndexed { i, p -> SmsPatternJsonMapper.fromJson(p.jsonObject, i) }
+            val patterns = c["patterns"]!!.jsonArray.map { SmsPatternJsonMapper.fromJson(it.jsonObject) }
             val native = BankSmsIngestRules.ingest(smsList(c["inbox"]), list, BankSmsWriteRules.visiblePatterns(patterns), zone) { "<generated>" }
             assertEquals(name, result["count"]!!.jsonPrimitive.int, native.added.size)
             val jsInbox = result["inbox"]?.takeUnless { it is JsonNull }

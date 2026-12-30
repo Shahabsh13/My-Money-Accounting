@@ -81,7 +81,7 @@ object PayambankWriteTestData {
         val patterns = Patterns(if (withPatterns) extra["patterns"]!!.jsonArray.map { SmsPatternJsonMapper.fromJson(it.jsonObject) } else emptyList())
         var counter = 0
         val edit = EditBankSmsUseCase(inbox, patterns, now = { now }, randomSuffix = { "r" + (counter++).toString().padStart(5, '0') })
-        val vm = PayambankViewModel(GetBankSmsPageUseCase(Page(inbox, accounts())), stored, edit, logos) { PayambankTestData.today }
+        val vm = PayambankViewModel(GetBankSmsPageUseCase(Page(inbox, accounts())), stored, edit, logos, today = { PayambankTestData.today })
         return Fixture(vm, inbox, patterns, stored)
     }
 }

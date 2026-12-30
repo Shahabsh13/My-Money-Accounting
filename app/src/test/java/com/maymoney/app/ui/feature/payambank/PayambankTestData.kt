@@ -54,7 +54,7 @@ object PayambankTestData {
         if (theme != null) values["hesabno:theme"] = theme
         val stored = Stored(values)
         val repo = Repo(view)
-        val vm = PayambankViewModel(GetBankSmsPageUseCase(repo), stored) { today }
+        val vm = PayambankViewModel(GetBankSmsPageUseCase(repo), stored, today = { today })
         return Fixture(vm, repo, stored)
     }
 }
