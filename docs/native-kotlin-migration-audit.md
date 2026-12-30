@@ -2907,3 +2907,19 @@ Downloads، متن خلاصه در کلیپ‌بورد، بی پیام در صف
 | `native-backup-slice` «host wires every backup button…» | `"hesabno_cloud_prefs"` در میزبان ⇒ `DevicePreferenceKey.CLOUD_DRIVE_URI` و همان سه نام کلید `MainActivity` در `DevicePreferenceKey`؛ آرگومان تازهٔ `OnboardingRestoreEffects` | D-1: جای ذخیرهٔ اتصال درایو (همان کلیدها) |
 | آزمون‌های JDBC (`JdbcLedgerDao`، `JdbcTransactionDao`، `LoanWriteRepositoryImplTest`، `RecurringWriteRepositoryImplTest`، `ProjectFamilySqlTest`) | `3.json` ⇒ `4.json` | قاعدهٔ «جدول‌ها از آخرین شِما» (جدول‌های مشترک عیناً یکی‌اند؛ آزمون) |
 | بقیهٔ آزمون‌های Node/JVM که فایل مرجع می‌خوانند | فقط مسیر `app/src/main/assets` ⇒ `webview-reference/assets` و `MainActivity.java` ⇒ `webview-reference/` | جابه‌جایی |
+
+### D-4 — پایان فاز D (۲۰۲۶-۱۲-۳۰)
+- **CI:** D-1 + D-2: `6e1a263` (run 52716597636 روی `ci/phase-d1` قرمز در «Accounting»: آزمون `native-backup-slice` هنوز کلید SharedPreferences
+  را می‌جست) ⇒ اصلاح آزمون `64d6db3` (بی سست‌کردن؛ همان کلیدها در `device_preferences`)، run 52718676500 هر سه job سبز. D-3: `93a2460` (run
+  52720897040 لغو شد) + اصلاح آزمون `35ae015` (`onboarding-compact` گیرندهٔ بومی را می‌پاید)، پیش‌بررسی `ci/phase-d3` run 52721569545 سبز، سپس
+  fast-forward `kotlin` ⇒ `35ae015` run 52723343943 هر سه job سبز؛ شاخهٔ `ci/phase-d3` پاک شد.
+- **build `release`:** `assembleRelease` محلی روی `35ae015` (`--max-workers=1`) موفق: `com.maymoney.app`، launcher
+  `com.maymoney.app.nativeapp.NativeAppActivity`، «My Money»، غیر debuggable، بی `assets/index.html`/`src/`/`assets/` WebView، بی
+  `MainActivity`/`androidx.webkit` در dex و manifest، با `assets/native/bank-logos.json`. بی `keystore.properties` ⇒ unsigned. APK به کسی داده
+  نشد و پاک شد. به CI اضافه نشد (کامپایل کامل variant سوم)؛ job «Build native app APK» همان منبع/manifest را با lintVital می‌سازد.
+- **آزمون‌ها:** هیچ آزمونی حذف، Skip یا سست نشد؛ فهرست آزمون‌های تغییریافته با دلیل در جدول بالا کامل است.
+- **تصمیم مالک — بی ارتقای درجای WebView ⇒ Native:** ردیف «معوق» GUIDE §۷ بسته شد. هیچ مسیری `kv_store`/localStorage یک نصب WebView را در
+  `maymoney.db` نمی‌خواند (و `hesabno:currency` هیچ گوشی‌ای خوانده نمی‌شود). برنامهٔ مالک: تنها کاربر WebView پشتیبان JSON می‌گیرد، WebView را
+  حذف می‌کند، نسخهٔ بومی را نصب و پشتیبان را بازیابی می‌کند. **مسیر پشتیبانی‌شده = بازیابی پشتیبان JSON** (قالب WebView؛ B148: ارز نوشته
+  نمی‌شود، مبلغ تبدیل نمی‌شود؛ شناسه‌های پیوند B155/B156 از نام‌ها ساخته می‌شوند). منوی «مهاجرت از WebView» پیش‌نمایش debug فقط ابزار توسعه است.
+- **باقی‌مانده:** آزمودن پشتیبان واقعی کاربر دوم (پیش از آن فیلد `currency` پاکت بررسی شود؛ «toman» ⇒ پرسش از مالک) و بررسی‌های گوشی.
