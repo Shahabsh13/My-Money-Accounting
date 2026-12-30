@@ -119,6 +119,18 @@ class ReportsScreenScreenshotTest {
         )
     }
 
+    /** B162: در نمای «مقایسه» لمس ستون دورهٔ قبل/بعد (دکمه‌های `H`/`ke` WebView) همان دورهٔ قبل/بعد را انتخاب می‌کند. */
+    @Test
+    fun compareSideBarsSelectThePreviousAndNextPeriod() {
+        val events = mutableListOf<String>()
+        val st = state(null, ReportChartMode.COMPARE, ReportBreakdownView.LIST)
+        show(st, events)
+        if (st.previousHeight != null) compose.onNodeWithContentDescription("مشاهده دوره قبل").performSemanticsAction(SemanticsActions.OnClick)
+        if (st.nextHeight != null) compose.onNodeWithContentDescription("مشاهده دوره بعد").performSemanticsAction(SemanticsActions.OnClick)
+        assertTrue("نمودار مقایسه دست‌کم یک ستون کناری دارد", st.previousHeight != null || st.nextHeight != null)
+        assertEquals(listOfNotNull(st.previousHeight?.let { "previous" }, st.nextHeight?.let { "next" }), events)
+    }
+
     /**
      * تصمیم صاحب پروژه (سؤال ۷): روز ۱۶ آذر، درآمد با جمع منفی (فقط «حقوق» −۱۳۰٬۰۰۰) در نمای «نمودار تفکیکی»: Native نه
      * دایره رسم می‌کند نه نشان درصد و نوار سهم؛ فقط ردیف با نام و مبلغ (`reports-negative-dark.png`).

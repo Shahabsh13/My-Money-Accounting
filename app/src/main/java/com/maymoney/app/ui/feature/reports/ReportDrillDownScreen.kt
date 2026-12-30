@@ -80,7 +80,7 @@ fun ReportDrillDownScreen(
         Spacer(Modifier.height(15.dp))
         DrillSummary(chart, palette)
         Spacer(Modifier.height(15.dp))
-        ChartCard(chart, palette, extras, onChartMode, onDay)
+        ChartCard(chart, palette, extras, onChartMode, onDay, onPrevious, onNext)
         Spacer(Modifier.height(15.dp))
         DocumentsCard(drill, palette, extras, onDocument)
     }

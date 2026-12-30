@@ -146,7 +146,7 @@ fun ReportsScreen(
                         Spacer(Modifier.height(15.dp))
                         Summary(state, palette)
                         Spacer(Modifier.height(15.dp))
-                        ChartCard(state, palette, extras, onChartMode, onDay)
+                        ChartCard(state, palette, extras, onChartMode, onDay, onPrevious, onNext)
                         Spacer(Modifier.height(11.25.dp))
                         BreakdownCard(state, palette, onBreakdown, onCategory)
                     }

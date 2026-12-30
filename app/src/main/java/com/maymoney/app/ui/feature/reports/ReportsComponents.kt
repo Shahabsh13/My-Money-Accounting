@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -129,10 +130,13 @@ internal fun ChartCard(
     extras: ReportsExtrasPalette,
     onChartMode: (ReportChartMode) -> Unit,
     onDay: (String) -> Unit,
+    /** B162: ستون/برچسب دورهٔ قبل و بعد نمودار «مقایسه» (`H`/`ke` در WebView: «مشاهده دوره قبل/بعد»). */
+    onPrevious: () -> Unit = {},
+    onNext: () -> Unit = {},
 ) {
     Column(Modifier.fillMaxWidth().box(palette.Card, palette.CardBorder, 22.5.dp).padding(15.dp + 1.dp)) {
         Box(Modifier.fillMaxWidth().height(195.dp).clip(RoundedCornerShape(0.dp))) {
-            if (state.chartMode == ReportChartMode.COMPARE) CompareChart(state, palette) else DailyChart(state, palette, extras, onDay)
+            if (state.chartMode == ReportChartMode.COMPARE) CompareChart(state, palette, onPrevious, onNext) else DailyChart(state, palette, extras, onDay)
         }
         Spacer(Modifier.height(11.25.dp))
         Row(Modifier.fillMaxWidth().padding(top = 7.5.dp), horizontalArrangement = Arrangement.Center) {
@@ -171,7 +175,7 @@ internal fun ToggleButton(label: String, icon: Lucide, active: Boolean, disabled
 }
 
 @Composable
-internal fun CompareChart(state: ReportsUiState, palette: ReportsPalette) {
+internal fun CompareChart(state: ReportsUiState, palette: ReportsPalette, onPrevious: () -> Unit = {}, onNext: () -> Unit = {}) {
     val barArea = 161.25f
     val expense = state.side == ReportSide.EXPENSE
     Column(Modifier.fillMaxSize()) {
@@ -180,7 +184,7 @@ internal fun CompareChart(state: ReportsUiState, palette: ReportsPalette) {
             horizontalArrangement = Arrangement.spacedBy(11.25.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.Bottom,
         ) {
-            if (!state.yearly) SideBar(state.previousHeight, barArea, palette)
+            if (!state.yearly) SideBar(state.previousHeight, barArea, palette, "مشاهده دوره قبل", onPrevious)
             Box(
                 Modifier
                     .width(if (state.yearly) 120.dp else 92.dp)
@@ -188,7 +192,7 @@ internal fun CompareChart(state: ReportsUiState, palette: ReportsPalette) {
                     .ring(palette.CompareRing, 2.dp, 15.dp)
                     .box(if (expense) palette.CompareExpense else palette.CompareIncome, null, 15.dp),
             )
-            if (!state.yearly) SideBar(state.nextHeight, barArea, palette)
+            if (!state.yearly) SideBar(state.nextHeight, barArea, palette, "مشاهده دوره بعد", onNext)
         }
         // ردیف برچسب‌ها در WebView بلوکی می‌شود (اثر CSS اپ) و فقط سطر اول در جعبهٔ overflow-hidden دیده می‌شود.
         // برچسب کناری `<button>` درون‌خطی است و در خط ۲۲٫۵px پایین‌تر می‌نشیند (۷٫۸)؛ برچسب میانی `<div>` بلوکی است و
@@ -202,27 +206,34 @@ internal fun CompareChart(state: ReportsUiState, palette: ReportsPalette) {
                     )
                 }
             } else {
-                WebText(state.compareAxisLabel, 11.25f, palette.AxisSide, FontWeight.Bold, lineHeight = 15f, modifier = Modifier.padding(top = 7.8.dp).align(Alignment.TopStart))
+                // برچسب کناری (دورهٔ قبل، `<button onClick={H}>`).
+                WebText(state.compareAxisLabel, 11.25f, palette.AxisSide, FontWeight.Bold, lineHeight = 15f, modifier = Modifier.padding(top = 7.8.dp).align(Alignment.TopStart).tap(onPrevious))
             }
         }
     }
 }
 
 @Composable
-internal fun SideBar(height: Float?, barArea: Float, palette: ReportsPalette) {
+internal fun SideBar(height: Float?, barArea: Float, palette: ReportsPalette, label: String = "", onClick: () -> Unit = {}) {
     if (height == null) {
         Spacer(Modifier.width(76.dp))
         return
     }
     val shape = RoundedCornerShape(15.dp)
+    // B162: مثل WebView کل ستون (`h-full` دکمه) لمس‌پذیر است و دورهٔ قبل/بعد را انتخاب می‌کند.
     Box(
-        Modifier
-            .width(76.dp)
-            .height((height / 100f * barArea).dp)
-            .clip(shape)
-            .background(palette.CompareSide)
-            .border(1.dp, palette.CompareSideRing, shape),
-    )
+        Modifier.width(76.dp).fillMaxHeight().tap(onClick).semantics { contentDescription = label },
+        contentAlignment = Alignment.BottomCenter,
+    ) {
+        Box(
+            Modifier
+                .width(76.dp)
+                .height((height / 100f * barArea).dp)
+                .clip(shape)
+                .background(palette.CompareSide)
+                .border(1.dp, palette.CompareSideRing, shape),
+        )
+    }
 }
 
 /** تگ آزمون Canvas نمودار روزانه/ماهانه (لمس ستون با مختصات). */
