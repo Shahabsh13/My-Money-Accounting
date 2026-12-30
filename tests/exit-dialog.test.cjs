@@ -3,7 +3,7 @@ const {JSDOM}=require('jsdom');
 function setup(){
  const dom=new JSDOM('<!doctype html><html><body><button id="previous">previous</button></body></html>',{url:'https://app.test/',runScripts:'outside-only'});
  const w=dom.window;w.URL.createObjectURL=()=>'';w.URL.revokeObjectURL=()=>{};w.__hesabnoFlushAutoBackup=()=>true;
- w.eval(fs.readFileSync('app/src/main/assets/src/scripts/004-hesabno-apk-fixes.js','utf8'));return dom;
+ w.eval(fs.readFileSync('webview-reference/assets/src/scripts/004-hesabno-apk-fixes.js','utf8'));return dom;
 }
 test('exit cancel dismisses; yes exits once without replaying the previous click',()=>{
  const dom=setup();try{
@@ -33,7 +33,7 @@ test('hardware back dismisses exit confirmation before navigation and never exit
  const w=dom.window;let exits=0,handled=0,navigated=0;
  w.HnBridge={exitApp:()=>exits++,backHandled:()=>handled++};
  w.__hesabnoNavigateBack=()=>{navigated++;return true;};
- const java=fs.readFileSync('app/src/main/java/com/maymoney/app/MainActivity.java','utf8');
+ const java=fs.readFileSync('webview-reference/MainActivity.java','utf8');
  const start=java.indexOf('private static final String BACK_JS ='),end=java.indexOf('\n\n    private WebView',start);
  const code=[...java.slice(start,end).matchAll(/"(?:\\.|[^"\\])*"/g)].map(m=>JSON.parse(m[0])).join('');
  w.__hesabnoConfirmExit();assert.ok(w.document.querySelector('[data-hn-exit-dialog]'));
@@ -64,7 +64,7 @@ test('exit backup defaults on, saves before exit, stays open on failure and can 
  }finally{dom.window.close();}
 });
 test('exit backups use the app Downloads subfolder without changing ordinary export destinations',()=>{
- const java=fs.readFileSync('app/src/main/java/com/maymoney/app/MainActivity.java','utf8');
+ const java=fs.readFileSync('webview-reference/MainActivity.java','utf8');
  assert.ok(java.includes('jsonPayload.getBytes("UTF-8"), true)'));
  assert.ok(java.includes('return saveToDownloads(name, data, false);'));
  assert.ok(java.includes('Environment.DIRECTORY_DOWNLOADS + (exitBackup ? "/My Money/Backups" : "")'));

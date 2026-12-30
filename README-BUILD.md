@@ -3,8 +3,8 @@
 ## ریشه صحیح پروژه
 این مخزن خودش ریشه پروژه Android/Gradle است؛ پوشه‌ای جدا با نام `android-app` وجود ندارد. پوشه‌ای را در Android Studio باز کنید که فایل‌های `settings.gradle`، `build.gradle` و `gradlew.bat` را مستقیماً داخل خود دارد.
 
-- پوسته اندروید: `app/src/main/java/com/maymoney/app/MainActivity.java`
-- فایل‌های برنامه وب: `app/src/main/assets/`
+- پوسته اندروید: `webview-reference/MainActivity.java`
+- فایل‌های برنامه وب: `webview-reference/assets/`
 - نام بسته: `com.maymoney.app`
 - نسخه Gradle Wrapper: در `gradle/wrapper/gradle-wrapper.properties`
 - نسخه برنامه: `version.properties` و `app/build.gradle`
@@ -62,7 +62,7 @@ keytool -genkeypair -v -keystore maymoney-release.jks -keyalg RSA -keysize 2048 
 5. خروجی در `app/build/outputs/apk/release/app-release.apk` قرار می‌گیرد. بدون keystore، خروجی release امضای شخصی ندارد و برای نصب/انتشار مناسب نیست.
 
 ## نکات فنی
-- پوسته اندروید از WebView استفاده می‌کند و فایل‌های برنامه وب در `app/src/main/assets/` قرار دارند؛ تغییرات وب باید در همین پوشه نیز اعمال شوند.
+- پوسته اندروید از WebView استفاده می‌کند و فایل‌های برنامه وب در `webview-reference/assets/` قرار دارند؛ تغییرات وب باید در همین پوشه نیز اعمال شوند.
 - پل بومی `HnBridge` از جمله برای ذخیره نسخه پشتیبان و مدیریت دکمه برگشت استفاده می‌شود.
 - داده‌ها در فضای محلی WebView نگه‌داری می‌شوند. قبل از به‌روزرسانی یا حذف برنامه از اطلاعات پشتیبان بگیرید.
 - ساخت موفق APK به‌تنهایی صحت همه محاسبات حسابداری را ثابت نمی‌کند؛ آزمون‌های خودکار و بررسی دستی گزارش‌ها نیز لازم است.

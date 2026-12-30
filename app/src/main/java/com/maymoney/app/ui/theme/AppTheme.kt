@@ -18,7 +18,7 @@ import com.maymoney.app.R
 import androidx.compose.foundation.isSystemInDarkTheme
 
 /**
- * توکن‌های بصری استخراج‌شده از CSS فعلی برنامه (`app/src/main/assets/src/styles`).
+ * توکن‌های بصری استخراج‌شده از CSS فعلی برنامه (`webview-reference/assets/src/styles`).
  *
  * مقادیر از اعلان‌های واقعی همان فایل‌ها برداشته شده‌اند؛ منبع هر گروه در
  * `docs/design-tokens.md` ثبت شده است. اینجا هیچ رنگ «سلیقه‌ای» تعریف نشده است.

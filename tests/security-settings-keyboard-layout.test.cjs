@@ -3,14 +3,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const index = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
-const bundle = fs.readFileSync('app/src/main/assets/src/scripts/067-inline.js', 'utf8');
+const index = fs.readFileSync('webview-reference/assets/index.html', 'utf8');
+const bundle = fs.readFileSync('webview-reference/assets/src/scripts/067-inline.js', 'utf8');
 const viewportScript = fs.readFileSync(
-  'app/src/main/assets/src/scripts/239-hesabno-security-dialog-viewport.js',
+  'webview-reference/assets/src/scripts/239-hesabno-security-dialog-viewport.js',
   'utf8',
 );
 const styles = fs.readFileSync(
-  'app/src/main/assets/src/styles/235-hesabno-text-root-and-display-stability.css',
+  'webview-reference/assets/src/styles/235-hesabno-text-root-and-display-stability.css',
   'utf8',
 );
 

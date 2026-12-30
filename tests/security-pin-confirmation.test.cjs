@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { bootApp, closeApp, buttonByText, wait } = require('./helpers/app-boot.cjs');
 
-const bundle = fs.readFileSync('app/src/main/assets/src/scripts/067-inline.js', 'utf8');
+const bundle = fs.readFileSync('webview-reference/assets/src/scripts/067-inline.js', 'utf8');
 
 test('security settings show a second PIN field and normalize both entries to four digits', () => {
   const primary = bundle.indexOf('id:"hesabno-security-pin-input"');

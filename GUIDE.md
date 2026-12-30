@@ -18,9 +18,10 @@
 7. **ادعای موفقیت build بدون CI ممنوع.** محیط محلی معمولاً JDK/Android SDK ندارد؛ معیار، اجرای سبز GitHub Actions است.
 
 ## ۳. ساختار نسخهٔ فعلی (WebView روی main)
-- UI: `app/src/main/assets/index.html` + اسکریپت‌های `src/scripts/` (هستهٔ فشرده: `067-inline.js`) + استایل‌های `src/styles/`.
+> **از فاز D (D-3، ۲۰۲۶-۱۲-۳۰) روی `kotlin`:** این کد فقط **مرجع** است و در هیچ APK نیست: `webview-reference/assets/**` (رابط و دامنهٔ JS) و `webview-reference/MainActivity.java` (پل `HnBridge`). آزمون‌های Node، مولدهای fixture تفاضلی (`tools/js/*`) و عکس‌های مرجع (`tools/reference-capture`) از همین پوشه می‌خوانند.
+- UI: `webview-reference/assets/index.html` + اسکریپت‌های `src/scripts/` (هستهٔ فشرده: `067-inline.js`) + استایل‌های `src/styles/`.
 - منطق دامنهٔ JS خوانا: `src/domain/` (accounts، ledger، numbers، reporting، reports، backup، sync) و کلیدهای ذخیره در `src/storage/keys.js`.
-- `MainActivity.java`: میزبان WebView و پل `HnBridge` (پیامک بانکی، Google Drive، اثر انگشت، اعلان و یادآوری، پشتیبان، دوربین، Back).
+- `MainActivity.java` (از فاز D: `webview-reference/MainActivity.java`): میزبان WebView و پل `HnBridge` (پیامک بانکی، Google Drive، اثر انگشت، اعلان و یادآوری، پشتیبان، دوربین، Back).
 - ذخیره: localStorage که در SQLite بومی `hesabno_native_store.db` (جدول‌های `kv_store` و `attachments_store`) هم نوشته می‌شود.
 
 ## ۴. معماری Kotlin (Clean Architecture + MVVM)
@@ -185,7 +186,7 @@ SharedPreferences/`kv_store`/localStorage؛ WebView (رابط، assets، پل `H
 | D-0 | همین برنامه در GUIDE/HANDOFF/ممیزی | ✅ (با D-1) |
 | D-1 | تنظیم‌های همین دستگاه از SharedPreferences به Room: شِمای ۴ جدول `device_preferences` (`MIGRATION_3_4` فقط CREATE TABLE، هیچ سطر موجودی دست نمی‌خورد) + انتقال یک‌بارهٔ `hesabno_cloud_prefs` (اتصال درایو) و `maymoney_native_reminders` (آخرین ورود، اعلان‌های فرستادهٔ امروز) در نخستین دسترسی `AppContainer.devicePreferences` (فقط کلیدهای ناموجود در Room؛ پاک کردن فایل فقط پس از نوشتن موفق). بیرون از پشتیبان JSON مثل پیش. | ⏳ |
 | D-2 | لوگوی بانک‌ها از فایل بومی `assets/native/bank-logos.json` (ساخته از مرجع با `tools/js/native-bank-logos.cjs`، آزمون تازگی Node) تا زمان اجرا هیچ فایل WebView نخواند | ⏳ |
-| D-3 | WebView بیرون از اپ: `app/src/main/assets/**` و `MainActivity.java` ⇒ `webview-reference/` (فقط مرجع آزمون‌ها/ابزار/عکس‌های مرجع؛ در APK نیست)؛ مسیرها در آزمون‌ها، ابزار و اسناد؛ حذف `MainActivity` و دو گیرندهٔ آن از manifest و وابستگی `androidx.webkit`؛ debug = نسخهٔ توسعهٔ بومی (شناسهٔ `.native`، launcher «پیش‌نمایش Native»، پایگاه پیش‌نمایش، بی WebView)؛ release = همان منبع/manifest نسخهٔ نصبی؛ CI: گام «Verify APK contains the updated app assets» ⇒ «Verify APKs carry no WebView runtime» و همان بررسی‌های محتوای مرجع به آزمون Node | ⏳ |
+| D-3 | WebView بیرون از اپ: `webview-reference/assets/**` و `MainActivity.java` ⇒ `webview-reference/` (فقط مرجع آزمون‌ها/ابزار/عکس‌های مرجع؛ در APK نیست)؛ مسیرها در آزمون‌ها، ابزار و اسناد؛ حذف `MainActivity` و دو گیرندهٔ آن از manifest و وابستگی `androidx.webkit`؛ debug = نسخهٔ توسعهٔ بومی (شناسهٔ `.native`، launcher «پیش‌نمایش Native»، پایگاه پیش‌نمایش، بی WebView)؛ release = همان منبع/manifest نسخهٔ نصبی؛ CI: گام «Verify APK contains the updated app assets» ⇒ «Verify APKs carry no WebView runtime» و همان بررسی‌های محتوای مرجع به آزمون Node | ⏳ |
 | D-4 | پایان: ممیزی، فهرست آزمون‌های حذف/تغییر یافته با دلیل، بررسی‌های گوشی | ⏳ |
 | معوق (تصمیم مالک) | ارتقای درجای یک نصب WebView (همان شناسه و کلید) ⇒ خواندن `kv_store` همان گوشی در `maymoney.db`: HANDOFF می‌گوید ارز ذخیره‌شدهٔ کاربر دوم پیش از آن بررسی و در صورت «toman» از مالک پرسیده شود، ولی قاعدهٔ فعلی «`hesabno:currency` هرگز خوانده نمی‌شود» است؛ راه کاربران WebView = بازیابی پشتیبان JSON | ⬜ |
 
@@ -216,6 +217,7 @@ SharedPreferences/`kv_store`/localStorage؛ WebView (رابط، assets، پل `H
 ## ۸. CI و آزمون‌ها
 - workflow `.github/workflows/build-debug-apk.yml` روی شاخهٔ `kotlin`: `npm test` (آزمون‌های JS) + `testDebugUnitTest` (JVM) + `assembleDebug` و آپلود artifact با نام `my-money-debug-apk`.
 - **job سوم «Build native app APK» (۲۰۲۶-۱۲-۲۹، موازی):** `assembleNativeApp` (با lintVital) ⇒ بررسی badging (شناسهٔ `com.maymoney.app`، launcher `NativeAppActivity`، نام «My Money»، نبودِ debuggable)، وجود seed اجرای اول و نبودِ ارز در آن، `apksigner verify` ⇒ artifact `my-money-native-apk`. امضا با secretهای اختیاری `MYMONEY_KEYSTORE_BASE64`/`MYMONEY_KEYSTORE_PASSWORD`/`MYMONEY_KEY_ALIAS`/`MYMONEY_KEY_PASSWORD` (اکنون نیستند ⇒ کلید debug runner). هر سه job باید روی head سبز باشند. seed: `node tools/js/native-first-run-seed.cjs --check`.
+- **فاز D (D-3):** گام «Verify APK contains the updated app assets» (grepهای assets WebView در APK debug) با «Verify the debug APK carries no WebView runtime» جایگزین شد (نه `assets/index.html`/`src/`، نه کلاس `MainActivity`، نه `androidx.webkit`، manifest بی `MainActivity`، launcher = «پیش‌نمایش Native»، `assets/native/bank-logos.json` هست)؛ همان ۷۷ جفت (فایل، متن) عیناً در `tests/webview-reference-assets.test.cjs` روی `webview-reference/assets` اجرا می‌شوند. job «Build native app APK» هم همان بررسی‌های «بی WebView» را دارد. نام هر سه job عوض نشد.
 - اجرای محلی آزمون‌های JS: `npm ci && npm test`.
 - fixture تفاضلی دفترکل: `node tools/js/native-ledger-fixtures.cjs --write` (بخش ۵.۱)؛ آزمون JVM کوئری‌ها به `testImplementation 'org.xerial:sqlite-jdbc'` نیاز دارد.
 - artifact دوم `room-schema` محتوای `app/schemas` را از CI بیرون می‌دهد تا فایل شِما commit شود (محیط محلی JDK ندارد).

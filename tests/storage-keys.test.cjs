@@ -20,8 +20,8 @@ const { execFileSync } = require('node:child_process');
 const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
-const registry = require('../app/src/main/assets/src/storage/keys.js');
-const SCRIPTS = path.join(root, 'app/src/main/assets/src/scripts');
+const registry = require('../webview-reference/assets/src/storage/keys.js');
+const SCRIPTS = path.join(root, 'webview-reference/assets/src/scripts');
 
 function runInventory() {
   const output = execFileSync(process.execPath, [path.join(root, 'tools/storage/key-inventory.cjs')], {
@@ -174,12 +174,12 @@ test('the two backup paths agree on their contract', () => {
 });
 
 test('the registry is pure and is not loaded by index.html', () => {
-  const source = fs.readFileSync(path.join(root, 'app/src/main/assets/src/storage/keys.js'), 'utf8');
+  const source = fs.readFileSync(path.join(root, 'webview-reference/assets/src/storage/keys.js'), 'utf8');
   const stripped = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
   for (const forbidden of ['document.', 'window.', 'localStorage', 'sessionStorage', 'fetch(']) {
     assert.equal(stripped.includes(forbidden), false, `رجیستری نباید به ${forbidden} وابسته باشد`);
   }
-  const indexHtml = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
+  const indexHtml = fs.readFileSync(path.join(root, 'webview-reference/assets/index.html'), 'utf8');
   assert.equal(/src\/storage\/keys\.js/.test(indexHtml), false, 'رجیستری نباید در index.html بارگذاری شود (صفر بایت بوت)');
   /*
    * تنها ماژول storage که در بوت بارگذاری می‌شود نگهبان نوشتن است (مرحله ۶.۲) — و آن هم نه
@@ -192,7 +192,7 @@ test('the registry is pure and is not loaded by index.html', () => {
 });
 
 test('the registry module loads in a bare sandbox (browser-safe UMD)', () => {
-  const source = fs.readFileSync(path.join(root, 'app/src/main/assets/src/storage/keys.js'), 'utf8');
+  const source = fs.readFileSync(path.join(root, 'webview-reference/assets/src/storage/keys.js'), 'utf8');
   const context = { globalThis: {} };
   vm.runInNewContext(source, context);
   const api = context.globalThis.HesabnoStorage.keys;

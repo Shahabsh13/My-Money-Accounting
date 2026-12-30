@@ -47,8 +47,8 @@ class LegacyJsonMappersTest {
     @Test
     fun allDefaultAccountsFromTheWebViewSeedRoundTripWithoutExtraFields() {
         val script = listOf(
-            "src/main/assets/src/scripts/000-default-accounts.js",
-            "app/src/main/assets/src/scripts/000-default-accounts.js",
+            "../webview-reference/assets/src/scripts/000-default-accounts.js",
+            "webview-reference/assets/src/scripts/000-default-accounts.js",
         ).map(::File).first { it.exists() }.readText()
         val start = script.indexOf("var DEFAULTS = ") + "var DEFAULTS = ".length
         val end = script.indexOf("];", start) + 1

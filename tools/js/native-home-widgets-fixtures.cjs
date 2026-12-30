@@ -22,8 +22,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const SCRIPT = path.join(root, "app/src/main/assets/src/scripts/067-inline.js");
-const SCRIPT_095 = path.join(root, "app/src/main/assets/src/scripts/095-hesabno-remove-fixed-widgets.js");
+const SCRIPT = path.join(root, "webview-reference/assets/src/scripts/067-inline.js");
+const SCRIPT_095 = path.join(root, "webview-reference/assets/src/scripts/095-hesabno-remove-fixed-widgets.js");
 const OUTPUT = path.join(root, "app/src/test/resources/home/js-home-widgets-fixtures.json");
 
 const KEYS = ["hesabno:homeWidgets", "hesabno:theme"];

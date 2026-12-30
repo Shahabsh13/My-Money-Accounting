@@ -313,7 +313,7 @@ function slice(src, from, to) {
 }
 
 function periodFilters() {
-  const src = fs.readFileSync(path.join(REPO, 'app', 'src', 'main', 'assets', 'src', 'scripts', '067-inline.js'), 'utf8');
+  const src = fs.readFileSync(path.join(REPO, 'webview-reference', 'assets', 'src', 'scripts', '067-inline.js'), 'utf8');
   // The real core helpers of 067 (te, St, ci/us, f9, rn), cut out of the bundle and evaluated together.
   const def = (start, end) => slice(src, start, end).slice(0, -end.length);
   const core = ['var ' + def('te=t=>{if(t==null)', ',St='), 'var ' + def('St=t=>t==null?', ',uk='), 'var ' + def('ci=["فروردین"', ',u9='),

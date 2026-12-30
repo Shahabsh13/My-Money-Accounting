@@ -16,7 +16,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const SCRIPT = path.join(root, "app/src/main/assets/src/scripts/077-hesabno-project-family-management.js");
+const SCRIPT = path.join(root, "webview-reference/assets/src/scripts/077-hesabno-project-family-management.js");
 const OUTPUT = path.join(root, "app/src/test/resources/projects/js-project-family-write-fixtures.json");
 
 const KEYS = ["hesabno:projects", "hesabno:projectMeta", "hesabno:familyMembers", "hesabno:family_members", "hesabno:familyMemberMeta"];

@@ -21,7 +21,7 @@ object ExpenseIncomeTestData {
 
     /** `Object.keys(window.__HESABNO_OFFICIAL_BANK_LOGOS)` به ترتیب فایل (cwd آزمون Gradle = `app/`). */
     val logoKeys: List<String> by lazy {
-        val file = listOf("src/main/assets/src/scripts/066-inline.js", "main/assets/src/scripts/066-inline.js", "app/src/main/assets/src/scripts/066-inline.js")
+        val file = listOf("../webview-reference/assets/src/scripts/066-inline.js", "../webview-reference/assets/src/scripts/066-inline.js", "webview-reference/assets/src/scripts/066-inline.js")
             .map(::File).first { it.exists() }
         val script = file.readText()
         LegacyJson.parseToJsonElement(script.substring(script.indexOf('{'), script.lastIndexOf('}') + 1)).jsonObject.keys.toList()

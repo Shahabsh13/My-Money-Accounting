@@ -18,7 +18,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const sync = require(path.join(ROOT, "app/src/main/assets/src/domain/sync.js"));
+const sync = require(path.join(ROOT, "webview-reference/assets/src/domain/sync.js"));
 const { makeAccounts, makeTransactions, makeInstallments } = require(path.join(ROOT, "tests/helpers/reporting-corpus.cjs"));
 
 const scalesArg = (process.argv.find((value) => value.startsWith("--scales=")) || "").split("=")[1];

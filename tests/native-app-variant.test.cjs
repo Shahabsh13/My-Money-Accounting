@@ -23,14 +23,16 @@ test('nativeApp build type: main application id, not debuggable, shares the Nati
   assert.match(read('app/src/debug/AndroidManifest.xml'), /NativeMigrationPreviewActivity[\s\S]*android\.intent\.category\.LAUNCHER/);
 });
 
-test('nativeApp manifest: Native host is the launcher with the normal name/icon; WebView stays but is not the launcher', () => {
+// Phase D (D-3): the WebView host is removed from the app (it was kept but not the launcher until then); its code stays in the repo
+// only as the behaviour reference in webview-reference/ (outside the APK).
+test('nativeApp manifest: Native host is the launcher with the normal name/icon; no WebView in the app', () => {
   const manifest = read('app/src/nativeApp/AndroidManifest.xml');
   assert.match(manifest, /android:name="\.nativeapp\.NativeAppActivity"[\s\S]*?android:label="@string\/app_name"[\s\S]*?android\.intent\.category\.LAUNCHER/);
-  assert.match(manifest, /android:name="\.MainActivity"[\s\S]*?<intent-filter tools:node="remove">[\s\S]*?android\.intent\.category\.LAUNCHER/);
-  assert.match(manifest, /MainActivity\$DailyReminderReceiver" tools:node="remove"/);
-  assert.match(manifest, /MainActivity\$InactivityReminderReceiver" tools:node="remove"/);
+  const merged = [manifest, read('app/src/main/AndroidManifest.xml')].map((m) => m.replace(/<!--[\s\S]*?-->/g, '')).join('\n');
+  assert.doesNotMatch(merged, /MainActivity/, 'neither manifest declares the WebView host or its receivers');
   assert.doesNotMatch(manifest, /android:icon=/, 'the normal app icon comes from the main manifest');
-  assert.ok(fs.existsSync(path.join(root, 'app/src/main/java/com/maymoney/app/MainActivity.java')), 'WebView code stays in the repo');
+  assert.ok(!fs.existsSync(path.join(root, 'app/src/main/java/com/maymoney/app/MainActivity.java')), 'WebView host is not compiled into the app');
+  assert.ok(fs.existsSync(path.join(root, 'webview-reference/MainActivity.java')), 'WebView code stays in the repo as the reference');
 });
 
 test('nativeApp entry uses the permanent database, never the preview database or the debug menu', () => {

@@ -7,7 +7,7 @@
 
 | فایل | نقش |
 | --- | --- |
-| `app/src/main/assets/src/storage/keys.js` | رجیستری ۷۵ مدخل؛ فقط داده‌ی خالص، بدون DOM/storage |
+| `webview-reference/assets/src/storage/keys.js` | رجیستری ۷۵ مدخل؛ فقط داده‌ی خالص، بدون DOM/storage |
 | `tools/storage/key-inventory.cjs` | پویش ایستای همه‌ی اسکریپت‌ها + `--check` برای CI |
 | `tools/bench/storage-types-probe.cjs` | بوت واقعی در jsdom و گزارش مقدارهای واقعی ذخیره‌شده |
 | `tests/storage-keys.test.cjs` | ۱۱ آزمون قفل‌کننده |

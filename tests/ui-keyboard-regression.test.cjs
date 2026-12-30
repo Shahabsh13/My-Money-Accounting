@@ -6,9 +6,9 @@ const { installSharedDomObserver } = require('./helpers/production-slices.cjs');
 const { JSDOM } = require('jsdom');
 
 const root = path.resolve(__dirname, '..');
-const keypadSource = fs.readFileSync(path.join(root, 'app/src/main/assets/src/scripts/214-hesabno-numeric-keyboard.js'), 'utf8');
-const geometrySource = fs.readFileSync(path.join(root, 'app/src/main/assets/src/scripts/220-hesabno-stable-tab-geometry.js'), 'utf8');
-const keypadAppearance = fs.readFileSync(path.join(root, 'app/src/main/assets/src/styles/235-hesabno-text-root-and-display-stability.css'), 'utf8');
+const keypadSource = fs.readFileSync(path.join(root, 'webview-reference/assets/src/scripts/214-hesabno-numeric-keyboard.js'), 'utf8');
+const geometrySource = fs.readFileSync(path.join(root, 'webview-reference/assets/src/scripts/220-hesabno-stable-tab-geometry.js'), 'utf8');
+const keypadAppearance = fs.readFileSync(path.join(root, 'webview-reference/assets/src/styles/235-hesabno-text-root-and-display-stability.css'), 'utf8');
 
 async function settleAndClose(dom) { await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); }
 

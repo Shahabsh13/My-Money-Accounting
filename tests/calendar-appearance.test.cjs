@@ -12,7 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const appBundle = fs.readFileSync(path.join(root, 'app/src/main/assets/src/scripts/067-inline.js'), 'utf8');
+const appBundle = fs.readFileSync(path.join(root, 'webview-reference/assets/src/scripts/067-inline.js'), 'utf8');
 const { bootApp, closeApp, wait, normalize } = require('./helpers/app-boot.cjs');
 
 let hasJsdom = true;
@@ -422,7 +422,7 @@ test('dashboard widgets and transaction card icons use CSS appearance rules with
   const fs = require('node:fs');
   const path = require('node:path');
   const appearanceCss = fs.readFileSync(
-    path.join(__dirname, '..', 'app/src/main/assets/src/styles/235-hesabno-text-root-and-display-stability.css'),
+    path.join(__dirname, '..', 'webview-reference/assets/src/styles/235-hesabno-text-root-and-display-stability.css'),
     'utf8'
   );
   assert.doesNotMatch(appearanceCss,
@@ -1386,7 +1386,7 @@ test('dashboard widgets and transaction card icons use CSS appearance rules with
           'قفل باید با portal بیرون از اسکرولر داشبورد رندر شود تا تمام صفحه را بپوشاند');
         assert.ok(lockOverlay.classList.contains('z-[999]'),
           'قفل باید بالاتر از نوار پایین و دیگر لایه‌های برنامه نمایش داده شود');
-        const lockBaseCss = fs.readFileSync(path.join(root, 'app/src/main/assets/src/styles/010-core-base.css'), 'utf8');
+        const lockBaseCss = fs.readFileSync(path.join(root, 'webview-reference/assets/src/styles/010-core-base.css'), 'utf8');
         assert.ok(lockBaseCss.includes('.bg-stone-950{background-color:var(--color-stone-950)}'),
           'پس‌زمینهٔ قفل باید از کلاس CSS تولیدشده استفاده کند تا ناخواسته شفاف نشود');
         assert.ok(lockBaseCss.includes('z-index:999'),

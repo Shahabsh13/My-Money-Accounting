@@ -13,7 +13,7 @@
 
 ## کجا زندگی می‌کند
 
-انتهای فایل `app/src/main/assets/src/styles/235-hesabno-text-root-and-display-stability.css`،
+انتهای فایل `webview-reference/assets/src/styles/235-hesabno-text-root-and-display-stability.css`،
 بخش «لایهٔ ظاهر (Appearance layer)». این فایل یکی از دو استایل مستقلی است که در
 `index.html` جدا لینک می‌شود، پس همین فایلِ روی دیسک، همان چیزی است که برنامه
 اجرا می‌کند (واسط یا بستهٔ میانی در کار نیست).

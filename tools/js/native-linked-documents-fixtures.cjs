@@ -17,7 +17,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const SCRIPT = path.join(root, "app/src/main/assets/src/scripts/201-hesabno-linked-document-lock.js");
+const SCRIPT = path.join(root, "webview-reference/assets/src/scripts/201-hesabno-linked-document-lock.js");
 const OUTPUT = path.join(root, "app/src/test/resources/transactions/js-linked-documents-fixtures.json");
 
 /** توابع خالص 201 (از `var clean` تا پیش از `var actionLabel`)؛ `read`/`write` تعریف می‌شوند ولی صدا زده نمی‌شوند. */

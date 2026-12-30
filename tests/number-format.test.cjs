@@ -14,7 +14,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const BUNDLE = path.join(__dirname, '..', 'app/src/main/assets/src/scripts/067-inline.js');
+const BUNDLE = path.join(__dirname, '..', 'webview-reference/assets/src/scripts/067-inline.js');
 const source = fs.readFileSync(BUNDLE, 'utf8');
 
 const START = 'te=t=>';

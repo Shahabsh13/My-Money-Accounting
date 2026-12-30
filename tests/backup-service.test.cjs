@@ -14,8 +14,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const backup = require('../app/src/main/assets/src/domain/backup.js');
-const registry = require('../app/src/main/assets/src/storage/keys.js');
+const backup = require('../webview-reference/assets/src/domain/backup.js');
+const registry = require('../webview-reference/assets/src/storage/keys.js');
 
 const root = path.resolve(__dirname, '..');
 const KEYS = registry.backupKeys().map((entry) => entry.key).sort();
@@ -77,7 +77,7 @@ function sampleEnvelope(storageData) {
 
 /* برش واقعی ۱۰۸ — همان الگوی tests/backup-integrity.test.cjs */
 function loadResetFlow() {
-  const source = fs.readFileSync(path.join(root, 'app/src/main/assets/src/scripts/108-hesabno-complete-reset-flow.js'), 'utf8');
+  const source = fs.readFileSync(path.join(root, 'webview-reference/assets/src/scripts/108-hesabno-complete-reset-flow.js'), 'utf8');
   const START = 'var backupKeys = [';
   const END = 'window.__hesabnoRestoreResetData = restoreResetData;';
   const start = source.indexOf(START);
@@ -294,7 +294,7 @@ test('summarize reports counts and legacy status without touching data', () => {
 
 /* Manual JSON backup names use the Persian calendar and Tehran local time. */
 test('manual full JSON backup filename includes its Solar Hijri date and exact creation time', () => {
-  const inlinePath = path.join(root, 'app/src/main/assets/src/scripts/067-inline.js');
+  const inlinePath = path.join(root, 'webview-reference/assets/src/scripts/067-inline.js');
   const inlineSource = fs.readFileSync(inlinePath, 'utf8');
   const start = inlineSource.indexOf('function Q$(');
   const end = inlineSource.indexOf('function J$(', start);
@@ -326,7 +326,7 @@ test('manual full JSON backup filename includes its Solar Hijri date and exact c
 });
 
 test('manual JSON backup waits for the Android picker and records only a completed save', () => {
-  const source = fs.readFileSync(path.join(root, 'app/src/main/assets/src/scripts/067-inline.js'), 'utf8');
+  const source = fs.readFileSync(path.join(root, 'webview-reference/assets/src/scripts/067-inline.js'), 'utf8');
   const start = source.indexOf('function Q$('), end = source.indexOf('function J$(', start);
   assert.ok(start >= 0 && end > start);
   let request, records = [], downloads = 0, statuses = [];
@@ -356,7 +356,7 @@ test('manual JSON backup waits for the Android picker and records only a complet
 });
 
 test('manual Android backup picker is separate from automatic and reset backup paths', () => {
-  const java = fs.readFileSync(path.join(root, 'app/src/main/java/com/maymoney/app/MainActivity.java'), 'utf8');
+  const java = fs.readFileSync(path.join(root, 'webview-reference/MainActivity.java'), 'utf8');
   const start = java.indexOf('public boolean saveManualBackup('), end = java.indexOf('public boolean saveBackup(', start);
   const picker = java.slice(start, end);
   assert.ok(start > 0 && end > start);

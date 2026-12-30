@@ -22,7 +22,7 @@ test('installed host locks once after the seed and draws the lock above onboardi
   assert.match(host, /if \(installedAppEntry\) launchLockViewModel\.launchOnce\(\)/);
   assert.match(host, /onOpenLaunchLock = launchLockViewModel::previewLaunch/);
   assert.ok(host.indexOf('LaunchLockHost(launchLockViewModel') > host.indexOf('OnboardingHost(onboardingViewModel'), 'lock is drawn last (on top)');
-  const main = read('app/src/main/java/com/maymoney/app/MainActivity.java');
+  const main = read('webview-reference/MainActivity.java');
   const rules = read('app/src/main/java/com/maymoney/app/domain/usecase/lock/LaunchLockRules.kt');
   for (const text of ['بازگشایی قفل My Money', 'اثر انگشت خود را برای ورود لمس کنید', 'استفاده از رمز ۴ رقمی']) {
     assert.ok(main.includes(text) && rules.includes(text), text);

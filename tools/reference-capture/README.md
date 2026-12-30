@@ -1,6 +1,6 @@
 # Reference capture (WebView → Native visual comparison)
 
-Tools that photograph the real WebView app (`app/src/main/assets`) the way Android WebView draws it, so each Native Compose
+Tools that photograph the real WebView app (`webview-reference/assets`) the way Android WebView draws it, so each Native Compose
 screen can be compared with it (GUIDE §۲ rule 1, §۸ and the section «مقایسهٔ تصویری»). Moved here from the per-item work
 folders (owner decision 4, 2026-12-13). Nothing here runs in CI; `npm test` and Gradle never load it.
 

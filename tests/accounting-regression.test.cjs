@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
-const bundle = fs.readFileSync(path.join(root, 'app/src/main/assets/src/scripts/067-inline.js'), 'utf8');
+const bundle = fs.readFileSync(path.join(root, 'webview-reference/assets/src/scripts/067-inline.js'), 'utf8');
 
 function loadFromPrefix(prefix, endMarker, globals = {}) {
   const start = bundle.indexOf(prefix);

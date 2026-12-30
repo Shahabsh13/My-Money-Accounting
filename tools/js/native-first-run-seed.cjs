@@ -20,7 +20,7 @@ const path = require('node:path');
 const { JSDOM } = require('jsdom');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const SCRIPTS = path.join(ROOT, 'app', 'src', 'main', 'assets', 'src', 'scripts');
+const SCRIPTS = path.join(ROOT, 'webview-reference', 'assets', 'src', 'scripts');
 const OUT = path.join(ROOT, 'app', 'src', 'nativeApp', 'assets', 'native', 'first-run-seed.json');
 const FIRST_RUN_SCRIPTS = [
   '000a-hesabno-storage-write-guard.js',

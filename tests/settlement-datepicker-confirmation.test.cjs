@@ -6,7 +6,7 @@ const { JSDOM } = require('jsdom');
 
 const root = path.resolve(__dirname, '..');
 const script = fs.readFileSync(
-  path.join(root, 'app/src/main/assets/src/scripts/142-hesabno-check-settlement-date.js'),
+  path.join(root, 'webview-reference/assets/src/scripts/142-hesabno-check-settlement-date.js'),
   'utf8',
 );
 const wait = (ms = 25) => new Promise((resolve) => setTimeout(resolve, ms));

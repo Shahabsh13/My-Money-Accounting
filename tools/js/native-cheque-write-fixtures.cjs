@@ -1,7 +1,7 @@
 /*
  * تولید fixture آزمون تفاضلی Kotlin ⇄ JS برای دکمه‌های نوشتن «مدیریت چک‌ها» (فاز C، برش C-4).
  *
- * کد واقعی WebView بی‌تغییر اجرا می‌شود (فقط کپی متن در حافظه؛ فایل‌های `app/src/main/assets` دست نمی‌خورند):
+ * کد واقعی WebView بی‌تغییر اجرا می‌شود (فقط کپی متن در حافظه؛ فایل‌های `webview-reference/assets` دست نمی‌خورند):
  *  - `De` سطح App در `067-inline.js` (تغییر وضعیت چک، پیام‌های کوتاه، شرط «ابتدا حساب بانکی …»)؛
  *  - `142-hesabno-check-settlement-date.js`: `normalizeDate`، `clampSettlementDate` و `remember`/`forget` + بستهٔ `__safeSet`
  *    (`mergeStoredSettlements`) که `check.settlementDate` را فقط برای چک وصول‌شده نگه می‌دارد؛
@@ -22,7 +22,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const SCRIPTS = path.join(root, "app/src/main/assets/src/scripts");
+const SCRIPTS = path.join(root, "webview-reference/assets/src/scripts");
 const OUTPUT = path.join(root, "app/src/test/resources/cheques/js-cheque-write-fixtures.json");
 /** «امروز» ثابت: ۱۴۰۵/۰۹/۲۰ ساعت ۱۲:۰۰:۰۵ تهران. */
 const NOW = Date.UTC(2026, 11, 11, 8, 30, 5);

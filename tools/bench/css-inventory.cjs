@@ -17,7 +17,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = process.argv[2] || path.resolve(__dirname, '..', '..');
-const ASSETS = path.join(ROOT, 'app/src/main/assets');
+const ASSETS = path.join(ROOT, 'webview-reference/assets');
 const WANT_DOM = process.argv.includes('--dom');
 
 const GROUP_AT_RULES = new Set(['media', 'supports', 'layer', 'container', 'document', 'scope', 'starting-style']);

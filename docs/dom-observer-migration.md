@@ -6,7 +6,7 @@
 
 ## ۱) چه چیزی ساخته شد
 
-`app/src/main/assets/src/scripts/236-hesabno-shared-dom-observer.js` — یک لایه‌ی مشترک که به‌جای
+`webview-reference/assets/src/scripts/236-hesabno-shared-dom-observer.js` — یک لایه‌ی مشترک که به‌جای
 ساخت observer جداگانه برای هر اسکریپت، برای هر جفت «هدف + گزینه‌ی دقیق» **یک** observer می‌سازد و
 رخدادها را به همان callbackهای اصلی تحویل می‌دهد:
 

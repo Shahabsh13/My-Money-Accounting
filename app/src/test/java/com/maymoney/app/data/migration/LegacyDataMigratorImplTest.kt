@@ -98,8 +98,8 @@ class LegacyDataMigratorImplTest {
 
     private val defaultAccounts: String by lazy {
         val script = listOf(
-            "src/main/assets/src/scripts/000-default-accounts.js",
-            "app/src/main/assets/src/scripts/000-default-accounts.js",
+            "../webview-reference/assets/src/scripts/000-default-accounts.js",
+            "webview-reference/assets/src/scripts/000-default-accounts.js",
         ).map(::File).first { it.exists() }.readText()
         val start = script.indexOf("var DEFAULTS = ") + "var DEFAULTS = ".length
         script.substring(start, script.indexOf("];", start) + 1)

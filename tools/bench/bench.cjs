@@ -8,7 +8,7 @@ const { serve } = require('./local-server.cjs');
 const __rootArg = (process.argv.find((value) => value.startsWith('--root=')) || '').split('=')[1];
 
 const ROOT = __rootArg ? path.resolve(__rootArg) : (process.argv[2] && !process.argv[2].startsWith('--') ? path.resolve(process.argv[2]) : path.resolve(__dirname, '..', '..'));
-const ASSETS = path.join(ROOT, 'app/src/main/assets');
+const ASSETS = path.join(ROOT, 'webview-reference/assets');
 /* jsdom از node_modules خود پروژه بارگذاری می‌شود؛ اگر نبود، میزسنج بدون بخش راه‌اندازی ادامه می‌دهد. */
 let JSDOM = null;
 let VirtualConsole = null;

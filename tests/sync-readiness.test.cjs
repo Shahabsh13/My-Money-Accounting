@@ -16,8 +16,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const sync = require('../app/src/main/assets/src/domain/sync.js');
-const registry = require('../app/src/main/assets/src/storage/keys.js');
+const sync = require('../webview-reference/assets/src/domain/sync.js');
+const registry = require('../webview-reference/assets/src/storage/keys.js');
 const { makeAccounts, makeTransactions, makeInstallments } = require('./helpers/reporting-corpus.cjs');
 
 const root = path.resolve(__dirname, '..');
@@ -313,9 +313,9 @@ test('merge scales to 10k transactions with exact results', () => {
 });
 
 test('sync readiness adds no storage keys and is not loaded at boot', () => {
-  const indexHtml = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
+  const indexHtml = fs.readFileSync(path.join(root, 'webview-reference/assets/index.html'), 'utf8');
   assert.equal(/src\/domain\/sync\.js/.test(indexHtml), false, 'ماژول همگام‌سازی نباید در بوت بارگذاری شود');
-  const source = fs.readFileSync(path.join(root, 'app/src/main/assets/src/domain/sync.js'), 'utf8');
+  const source = fs.readFileSync(path.join(root, 'webview-reference/assets/src/domain/sync.js'), 'utf8');
   const stripped = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
   for (const forbidden of ['localStorage', 'sessionStorage', 'fetch(', 'XMLHttpRequest', 'window.', 'globalThis.document']) {
     assert.equal(stripped.includes(forbidden), false, `ماژول نباید به ${forbidden} وابسته باشد`);

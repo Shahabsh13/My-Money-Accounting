@@ -18,7 +18,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const SCRIPTS = path.join(__dirname, '..', 'app/src/main/assets/src/scripts');
+const SCRIPTS = path.join(__dirname, '..', 'webview-reference/assets/src/scripts');
 const read = (name) => fs.readFileSync(path.join(SCRIPTS, name), 'utf8');
 
 const loanDocumentMigration = read('006-hesabno-loan-document-number-migration.js');

@@ -5,7 +5,7 @@
 
 ## ۱. منبع
 
-همهٔ مقادیر از `app/src/main/assets/src/styles/*.css` استخراج شده‌اند (بدون حدس):
+همهٔ مقادیر از `webview-reference/assets/src/styles/*.css` استخراج شده‌اند (بدون حدس):
 
 | گروه | مقدار | منبع در CSS |
 |---|---|---|
@@ -37,7 +37,7 @@
   /tmp/fontenv/bin/python - <<'PY'
   from fontTools.ttLib import TTFont
   for src, dst in [("Vazirmatn-400", "regular"), ("Vazirmatn-500", "medium"), ("Vazirmatn-700", "bold")]:
-      f = TTFont(f"app/src/main/assets/assets/fonts/{src}.woff2")
+      f = TTFont(f"webview-reference/assets/assets/fonts/{src}.woff2")
       f.flavor = None
       f.save(f"app/src/main/res/font/vazirmatn_{dst}.ttf")
   PY

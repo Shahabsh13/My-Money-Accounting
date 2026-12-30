@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const source=fs.readFileSync('app/src/main/assets/src/scripts/067-inline.js','utf8');
+const source=fs.readFileSync('webview-reference/assets/src/scripts/067-inline.js','utf8');
 test('loan/installment header stays compact in create and edit, without subtitle or record-name expansion',()=>{
  const start=source.indexOf('children:m==="purchases"?p==="lottery"?"قرعه‌کشی و صندوق"');
  assert.ok(start>0);

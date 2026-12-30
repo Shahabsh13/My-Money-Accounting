@@ -20,7 +20,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..", "..");
-const ASSETS = path.join(root, "app/src/main/assets");
+const ASSETS = path.join(root, "webview-reference/assets");
 const SCRIPTS = path.join(ASSETS, "src/scripts");
 const OUTPUT = path.join(root, "app/src/test/resources/payambank/js-payambank-write-fixtures.json");
 const NOW = 1766400000000;

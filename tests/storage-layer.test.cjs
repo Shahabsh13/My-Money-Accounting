@@ -20,12 +20,12 @@ const path = require('node:path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const root = path.resolve(__dirname, '..');
-const readScript = (name) => fs.readFileSync(path.join(root, 'app/src/main/assets/src/scripts', name), 'utf8');
+const readScript = (name) => fs.readFileSync(path.join(root, 'webview-reference/assets/src/scripts', name), 'utf8');
 
 const safeStorageScript = readScript('029-inline.js');
 const capabilityScript = readScript('005-hesabno-storage-capability.js');
 const apkFixesScript = readScript('004-hesabno-apk-fixes.js');
-const writeGuardScript = fs.readFileSync(path.join(root, 'app/src/main/assets/src/storage/write-guard.js'), 'utf8');
+const writeGuardScript = fs.readFileSync(path.join(root, 'webview-reference/assets/src/storage/write-guard.js'), 'utf8');
 const writeGuardInstaller = readScript('000a-hesabno-storage-write-guard.js');
 
 /* ترتیب واقعی بوت: ماژول نگهبان → نصب‌کننده → ۰۰۴ (که window.alert را به پنجره‌ی داخلی تبدیل می‌کند) */
@@ -239,7 +239,7 @@ test('Android auto-backup layer mirrors localStorage to HnBridge and restores da
   const manifestXml = fs.readFileSync(path.join(root, 'app/src/main/AndroidManifest.xml'), 'utf8');
   const backupRulesXml = fs.readFileSync(path.join(root, 'app/src/main/res/xml/backup_rules.xml'), 'utf8');
   const extractionRulesXml = fs.readFileSync(path.join(root, 'app/src/main/res/xml/data_extraction_rules.xml'), 'utf8');
-  const mainActivityJava = fs.readFileSync(path.join(root, 'app/src/main/java/com/maymoney/app/MainActivity.java'), 'utf8');
+  const mainActivityJava = fs.readFileSync(path.join(root, 'webview-reference/MainActivity.java'), 'utf8');
 
   assert.match(manifestXml, /android:allowBackup="true"/);
   assert.match(manifestXml, /android:fullBackupContent="@xml\/backup_rules"/);

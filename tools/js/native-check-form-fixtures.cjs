@@ -18,7 +18,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const SCRIPTS = path.join(root, "app/src/main/assets/src/scripts");
+const SCRIPTS = path.join(root, "webview-reference/assets/src/scripts");
 const OUTPUT = path.join(root, "app/src/test/resources/transactions/js-check-form-fixtures.json");
 
 function between(text, from, to, includeEnd = false) {

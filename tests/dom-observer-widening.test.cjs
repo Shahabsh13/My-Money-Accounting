@@ -17,7 +17,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const registrySource = fs.readFileSync(
-  path.join(root, 'app/src/main/assets/src/scripts/236-hesabno-shared-dom-observer.js'), 'utf8');
+  path.join(root, 'webview-reference/assets/src/scripts/236-hesabno-shared-dom-observer.js'), 'utf8');
 
 let JSDOM;
 try { ({ JSDOM } = require('jsdom')); } catch (error) { JSDOM = null; }

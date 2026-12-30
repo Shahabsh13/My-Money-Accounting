@@ -15,8 +15,8 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const registrySource = fs.readFileSync(
-  path.join(root, 'app/src/main/assets/src/scripts/236-hesabno-shared-dom-observer.js'), 'utf8');
-const indexHtml = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
+  path.join(root, 'webview-reference/assets/src/scripts/236-hesabno-shared-dom-observer.js'), 'utf8');
+const indexHtml = fs.readFileSync(path.join(root, 'webview-reference/assets/index.html'), 'utf8');
 
 let JSDOM;
 try { ({ JSDOM } = require('jsdom')); } catch (error) { JSDOM = null; }
@@ -170,7 +170,7 @@ test('the registry script is wired before every consumer script in index.html', 
   const registryPosition = positions.get('236-hesabno-shared-dom-observer.js');
   assert.equal(typeof registryPosition, 'number', 'اسکریپت لایه‌ی مشترک باید در index.html لینک شده باشد');
 
-  const scriptsDir = path.join(root, 'app/src/main/assets/src/scripts');
+  const scriptsDir = path.join(root, 'webview-reference/assets/src/scripts');
   const consumers = fs.readdirSync(scriptsDir)
     .filter((file) => file.endsWith('.js'))
     .filter((file) => file !== '236-hesabno-shared-dom-observer.js')

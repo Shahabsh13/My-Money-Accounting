@@ -2,7 +2,7 @@
 
 Authorised by the owner on 2026-12-21. Every Native write goes **only** to the Native preview Room database
 (`maymoney_native.db`); `kv_store`/WebView storage is never written and `hesabno:currency` is never read or written (Native is
-rial only). WebView (`app/src/main/assets`, branch `main`) is the read-only behaviour reference; a WebView bug is fixed only in
+rial only). WebView (`webview-reference/assets`, branch `main`) is the read-only behaviour reference; a WebView bug is fixed only in
 Native and logged in the audit with the next B number. A slice is done only when both CI jobs are green on its final head.
 ~~The backup page («پشتیبان‌گیری و بازیابی») stays display-only until the owner review after all phases.~~ **Superseded (owner decisions 2026-12-29 15:48 / 17:14):** the backup page is wired for the installed build (see «Installed build — backup» at the end).
 

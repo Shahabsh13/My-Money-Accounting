@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {JSDOM}=require('jsdom');
-const base='app/src/main/assets/src/scripts/';
+const base='webview-reference/assets/src/scripts/';
 test('day line mirrors daily net only, never adds account opening balances and respects hidden amounts',async()=>{
  const dom=new JSDOM('<main><div><div class="sticky hesabno-transaction-day-header"><span class="hesabno-transaction-day-total">۰ ریال</span></div><article id="tx-card-1"></article></div></main>',{url:'https://app.test/',runScripts:'outside-only'});
  try{

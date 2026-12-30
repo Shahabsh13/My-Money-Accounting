@@ -6,23 +6,23 @@ const { JSDOM } = require('jsdom');
 
 const root = path.resolve(__dirname, '..');
 const motionScript = fs.readFileSync(
-  path.join(root, 'app/src/main/assets/src/scripts/074-hesabno-page-open-close-motion-script.js'),
+  path.join(root, 'webview-reference/assets/src/scripts/074-hesabno-page-open-close-motion-script.js'),
   'utf8',
 );
 const sideMotionScript = fs.readFileSync(
-  path.join(root, 'app/src/main/assets/src/scripts/079-hesabno-full-page-side-motion-script.js'),
+  path.join(root, 'webview-reference/assets/src/scripts/079-hesabno-full-page-side-motion-script.js'),
   'utf8',
 );
 const softMotionScript = fs.readFileSync(
-  path.join(root, 'app/src/main/assets/src/scripts/071-hesabno-soft-motion.js'),
+  path.join(root, 'webview-reference/assets/src/scripts/071-hesabno-soft-motion.js'),
   'utf8',
 );
 const motionCss = fs.readFileSync(
-  path.join(root, 'app/src/main/assets/src/styles/043-hesabno-page-open-close-motion.css'),
+  path.join(root, 'webview-reference/assets/src/styles/043-hesabno-page-open-close-motion.css'),
   'utf8',
 );
 const rootStabilityCss = fs.readFileSync(
-  path.join(root, 'app/src/main/assets/src/styles/235-hesabno-text-root-and-display-stability.css'),
+  path.join(root, 'webview-reference/assets/src/styles/235-hesabno-text-root-and-display-stability.css'),
   'utf8',
 );
 

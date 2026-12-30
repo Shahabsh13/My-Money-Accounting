@@ -2,7 +2,7 @@ const path=require('path');
 const {JSDOM,VirtualConsole}=require('jsdom');
 const { serve } = require('./local-server.cjs');
 const __rootArg = (process.argv.find((value) => value.startsWith('--root=')) || '').split('=')[1];
-const ASSETS=path.join(__rootArg?path.resolve(__rootArg):path.resolve(__dirname,'..','..'),'app/src/main/assets');
+const ASSETS=path.join(__rootArg?path.resolve(__rootArg):path.resolve(__dirname,'..','..'),'webview-reference/assets');
 (async()=>{
   const server=await serve(ASSETS);
   const dom=await JSDOM.fromFile(path.join(ASSETS,'index.html'),{runScripts:'dangerously',resources:'usable',pretendToBeVisual:true,virtualConsole:new VirtualConsole(),url:server.url+'/index.html'});

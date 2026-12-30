@@ -17,7 +17,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const SCRIPT = path.join(root, "app/src/main/assets/src/scripts/067-inline.js");
+const SCRIPT = path.join(root, "webview-reference/assets/src/scripts/067-inline.js");
 const OUTPUT = path.join(root, "app/src/test/resources/transactions/js-transaction-filter-fixtures.json");
 
 /** متن میان [from] (شامل) و [to] (نه شامل) که باید دقیقاً یک بار در اسکریپت باشد. */

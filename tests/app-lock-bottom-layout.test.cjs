@@ -2,8 +2,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
-const index = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
-const bundle = fs.readFileSync('app/src/main/assets/src/scripts/067-inline.js', 'utf8');
+const index = fs.readFileSync('webview-reference/assets/index.html', 'utf8');
+const bundle = fs.readFileSync('webview-reference/assets/src/scripts/067-inline.js', 'utf8');
 
 test('app-lock PIN keypad is pushed to the safe-area bottom', () => {
   assert.ok(index.includes('src/scripts/067-inline.js?v=2026103008'), 'the updated lock layout must use a fresh cache key');

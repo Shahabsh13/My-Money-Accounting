@@ -23,7 +23,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const SCRIPT = path.join(root, "app/src/main/assets/src/scripts/067-inline.js");
+const SCRIPT = path.join(root, "webview-reference/assets/src/scripts/067-inline.js");
 const OUTPUT = path.join(root, "app/src/test/resources/exports/js-export-fixtures.json");
 
 const NOW = 1767000000000; // 1404/10/08 13:50 تهران

@@ -14,7 +14,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const SCRIPTS = path.join(__dirname, '..', 'app/src/main/assets/src/scripts');
+const SCRIPTS = path.join(__dirname, '..', 'webview-reference/assets/src/scripts');
 const read = (name) => fs.readFileSync(path.join(SCRIPTS, name), 'utf8');
 
 const guardSource = read('005b-hesabno-migration-guard.js');
@@ -208,7 +208,7 @@ test('without the guard the five migrations keep their previous fallback behavio
 });
 
 test('the guard is wired before every protected migration in index.html', () => {
-  const indexHtml = fs.readFileSync(path.join(__dirname, '..', 'app/src/main/assets/index.html'), 'utf8');
+  const indexHtml = fs.readFileSync(path.join(__dirname, '..', 'webview-reference/assets/index.html'), 'utf8');
   const order = [...indexHtml.matchAll(/src="src\/scripts\/([^"?]+)[^"]*"/g)].map((match) => match[1]);
   const guardIndex = order.indexOf('005b-hesabno-migration-guard.js');
   assert.ok(guardIndex > -1, 'نگهبان باید در index.html باشد');

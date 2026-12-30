@@ -6,7 +6,7 @@ const { JSDOM } = require('jsdom');
 
 const root = path.resolve(__dirname, '..');
 const script = fs.readFileSync(
-  path.join(root, 'app/src/main/assets/src/scripts/238-hesabno-unified-number-font.js'),
+  path.join(root, 'webview-reference/assets/src/scripts/238-hesabno-unified-number-font.js'),
   'utf8',
 );
 const wait = (ms = 20) => new Promise((resolve) => setTimeout(resolve, ms));

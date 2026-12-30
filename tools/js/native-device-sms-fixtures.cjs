@@ -22,7 +22,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..", "..");
-const ASSETS = path.join(root, "app/src/main/assets");
+const ASSETS = path.join(root, "webview-reference/assets");
 const SCRIPTS = path.join(ASSETS, "src/scripts");
 const OUTPUT = path.join(root, "app/src/test/resources/payambank/js-device-sms-fixtures.json");
 const NOW = 1767100000000; // 2025-12-30 17:36:40 تهران

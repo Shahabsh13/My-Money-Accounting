@@ -17,7 +17,7 @@ try {
 }
 
 const root = path.resolve(__dirname, '..', '..');
-const assetsDir = path.join(root, 'app/src/main/assets');
+const assetsDir = path.join(root, 'webview-reference/assets');
 const indexHtml = path.join(assetsDir, 'index.html');
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

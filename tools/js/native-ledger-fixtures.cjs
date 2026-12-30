@@ -16,7 +16,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const domain = path.join(root, "app/src/main/assets/src/domain");
+const domain = path.join(root, "webview-reference/assets/src/domain");
 const ledger = require(path.join(domain, "ledger.js"));
 const reports = require(path.join(domain, "reports.js"));
 const reporting = require(path.join(domain, "reporting.js"));
@@ -25,7 +25,7 @@ const { mulberry32, makeAccounts, makeTransactions, expandAccounts } = require(p
 const OUTPUT = path.join(root, "app/src/test/resources/ledger/js-ledger-fixtures.json");
 
 function defaultAccounts() {
-  const script = fs.readFileSync(path.join(root, "app/src/main/assets/src/scripts/000-default-accounts.js"), "utf8");
+  const script = fs.readFileSync(path.join(root, "webview-reference/assets/src/scripts/000-default-accounts.js"), "utf8");
   const start = script.indexOf("var DEFAULTS = ") + "var DEFAULTS = ".length;
   return JSON.parse(script.substring(start, script.indexOf("];", start) + 1));
 }

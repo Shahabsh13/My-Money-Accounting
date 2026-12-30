@@ -45,7 +45,7 @@ function openDatePicker(window) {
 
 test('all non-dashboard calendars share the designed sheet and keypad-matched scrim', () => {
   const css = fs.readFileSync(path.join(__dirname, '..',
-    'app/src/main/assets/src/styles/235-hesabno-text-root-and-display-stability.css'), 'utf8');
+    'webview-reference/assets/src/styles/235-hesabno-text-root-and-display-stability.css'), 'utf8');
   assert.match(css, /html body #persian-datepicker-backdrop \{\s*background:\s*rgba\(2, 6, 23, \.36\) !important;\s*-webkit-backdrop-filter:\s*none !important;\s*backdrop-filter:\s*none !important;/,
     'تقویم تک‌تاریخ باید مانند کیبورد فقط پردهٔ تیره داشته باشد');
   assert.match(css, /html body #hesabno-return-datepicker-backdrop \{\s*background:\s*rgba\(2, 6, 23, \.36\) !important;\s*-webkit-backdrop-filter:\s*none !important;\s*backdrop-filter:\s*none !important;/,

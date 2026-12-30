@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const base='app/src/main/assets/';
+const base='webview-reference/assets/';
 function sms(){const c={window:{}};vm.createContext(c);for(const p of ['src/data/bank-sms-samples.js','src/scripts/005c-bank-sms-library.js'])vm.runInContext(fs.readFileSync(base+p,'utf8'),c);const s=fs.readFileSync(base+'src/scripts/067-inline.js','utf8');c.vk=()=>[];c.C9=[];vm.runInContext(s.slice(s.indexOf('function T1('),s.indexOf('function smsBankMatches'))+';this.custom=T1',c);return {parse:c.window.HnBankSmsLibrary.parse,custom:c.custom};}
 const user={id:'user',bankName:'بانک ملت',bankKeyword:'ملت',typeRule:'income',amountPrefix:'مبلغ'};
 test('SMS: explicit amount takes priority over earlier transfer/card numbers',()=>{assert.equal(sms().parse('بانک ملت\nانتقال:6104331234567890\nبرداشت\nمبلغ:250000 ریال\nمانده:800000').amount,250000);});
@@ -19,7 +19,7 @@ test('failed or unknown destinations never mark notifications read',()=>{const {
 test('native cold-start taps retry routing and read only after navigation succeeds',()=>{const {center,window,timers}=notifications();center.add({id:'native',title:'A',target:'checks'});assert.equal(typeof center.handleNativeClick,'function');center.handleNativeClick('native','checks');assert.equal(center.list()[0].read,false);window.__hesabnoOpenChecksFromNotification=()=>true;while(timers.length)timers.shift()();assert.equal(center.list()[0].read,true);});
 test('attachment identifiers include changes in bytes previously skipped by sampling',()=>{const s=fs.readFileSync(base+'src/scripts/000a-hesabno-storage-write-guard.js','utf8'),start=s.indexOf('    function computeAttachmentId('),end=s.indexOf('    function openAttIdb',start);const hash=vm.runInNewContext(s.slice(start,end)+';computeAttachmentId');const a='data:image/jpeg;base64,'+'A'.repeat(10000),chars=a.split('');chars[101]='B';assert.notEqual(hash(a),hash(chars.join('')));});
 test('backup rollback restores a key whose storage adapter mutates then throws',()=>{
- const backup=require('../app/src/main/assets/src/domain/backup.js');
+ const backup=require('../webview-reference/assets/src/domain/backup.js');
  for(const deletion of [false,true]){
   const store=new Map([['A','oldA'],['B','oldB']]);let fail=true;
   const storage={getItem:k=>store.get(k)??null,setItem(k,v){store.set(k,v);if(k==='B'&&fail){fail=false;throw Error('post-write failure');}},removeItem(k){store.delete(k);if(k==='B'&&fail){fail=false;throw Error('post-delete failure');}}};

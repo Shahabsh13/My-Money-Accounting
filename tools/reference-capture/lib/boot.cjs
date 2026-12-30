@@ -1,5 +1,5 @@
 /*
- * Boots the real WebView app (app/src/main/assets) in mobile Chromium for visual references.
+ * Boots the real WebView app (webview-reference/assets) in mobile Chromium for visual references.
  *
  * Official reference method (owner decision 2026-12-13): Playwright Chromium with `isMobile: true` + `hasTouch`
  * (overlay scrollbar like Android WebView ⇒ content width 363 like Native, not 358) and `--font-render-hinting=none`
@@ -13,7 +13,7 @@
 const path = require('node:path');
 
 const REPO = path.resolve(__dirname, '..', '..', '..');
-const ASSETS = path.join(REPO, 'app', 'src', 'main', 'assets');
+const ASSETS = path.join(REPO, 'webview-reference', 'assets');
 const { serve } = require(path.join(REPO, 'tools', 'bench', 'local-server.cjs'));
 
 function loadPlaywright() {

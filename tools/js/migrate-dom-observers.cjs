@@ -28,7 +28,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const SCRIPTS = path.join(ROOT, 'app/src/main/assets/src/scripts');
+const SCRIPTS = path.join(ROOT, 'webview-reference/assets/src/scripts');
 const APPLY = process.argv.includes('--apply');
 const profileArg = (process.argv.find((argument) => argument.startsWith('--profile=')) || '--profile=all').split('=')[1];
 

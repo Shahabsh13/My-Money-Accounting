@@ -14,7 +14,7 @@
 
 - ماژول Android فعلی یک `app` است؛ `app/build.gradle` از Android Gradle Plugin 8.9.2، Java 17، `minSdk 24` و `targetSdk 35` استفاده می‌کند.
 - `MainActivity.java` از `ComponentActivity` ارث می‌برد، WebView را با `WebViewAssetLoader` اجرا می‌کند و از پل JavaScript به نام `HnBridge` برای Back، ذخیرهٔ پشتیبان، مجوزها و قابلیت‌های Android استفاده می‌کند.
-- UI در `app/src/main/assets/index.html` و بسته‌های JavaScript/CSS اجرا می‌شود. هستهٔ رابط در `src/scripts/067-inline.js` (حدود 4.66 MB) یک باندل فشرده است؛ سورس مستقل React/کامپوننت‌ها، اسکریپت build وب و source map در مخزن پیدا نشد. این مورد پیش از بازسازی UI باید تعیین تکلیف شود: سورس اصلی بازیابی شود یا باندل به‌صورت کنترل‌شده به اجزای قابل‌ممیزی تفکیک گردد.
+- UI در `webview-reference/assets/index.html` و بسته‌های JavaScript/CSS اجرا می‌شود. هستهٔ رابط در `src/scripts/067-inline.js` (حدود 4.66 MB) یک باندل فشرده است؛ سورس مستقل React/کامپوننت‌ها، اسکریپت build وب و source map در مخزن پیدا نشد. این مورد پیش از بازسازی UI باید تعیین تکلیف شود: سورس اصلی بازیابی شود یا باندل به‌صورت کنترل‌شده به اجزای قابل‌ممیزی تفکیک گردد.
 - چند ماژول دامنهٔ JavaScript مستقل در `src/domain/` وجود دارد (حساب‌ها، دفترکل، اعداد، گزارش‌ها، پشتیبان و همگام‌سازی) و رجیستری کلیدهای ذخیره‌سازی در `src/storage/keys.js` است.
 - دادهٔ اصلی WebView از `localStorage` و نگهبان ذخیره‌سازی عبور می‌کند. Android نیز SQLite/فایل‌سیستم بومی برای key-value، پیوست‌ها و نسخه‌های پشتیبان دارد؛ بنابراین داده و پیوست‌ها از ابتدا در یک محل واحد نیستند.
 - قالب پشتیبان فعلی در دامنه نسخهٔ 5.1 است و قرارداد کلیدهای فعلی/قدیمی آزمون دارد؛ هر مهاجرت باید همین داده‌ها را بخواند و قابل‌بازیابی نگه دارد.
@@ -2875,3 +2875,34 @@ Downloads، متن خلاصه در کلیپ‌بورد، بی پیام در صف
 - `BankLogoRepositoryImpl.ASSET_PATH` = `native/bank-logos.json` (پیش‌تر اسکریپت WebView `src/scripts/066-inline.js`). فایل = همان شیء
   `__HESABNO_OFFICIAL_BANK_LOGOS` (۴۶ لوگو، همان کلیدها به همان ترتیب و همان data URLها) با `tools/js/native-bank-logos.cjs`؛ آزمون تازگی
   Node و `BankLogoRepositoryImplTest.nativeAssetEqualsTheWebViewLogoScript`. ظاهر بی تغییر (همان بایت‌های تصویر).
+
+### D-3 — WebView بیرون از اپ
+- **جابه‌جایی (بی تغییر محتوا، `git mv`):** `app/src/main/assets/{index.html, manifest.webmanifest, src/, assets/}` ⇒ `webview-reference/assets/`،
+  `app/src/main/java/com/maymoney/app/MainActivity.java` ⇒ `webview-reference/MainActivity.java`. این پوشه بیرون از ماژول `app` است، پس در
+  هیچ APK بسته نمی‌شود؛ آزمون‌های Node، مولدهای fixture تفاضلی (`tools/js/*`)، ابزار bench/css و عکس‌های مرجع (`tools/reference-capture`) از
+  آن می‌خوانند. همهٔ مسیرها در `tests/`، `tools/`، `app/src/test/` (cwd آزمون Gradle = `app/` ⇒ `../webview-reference/…`) و اسناد عوض شدند
+  (فقط مسیر؛ مسیرهای تاریخی ممیزی هم برای یکدستی به نشانی تازه اشاره می‌کنند). در `app/src/main/assets` فقط `native/` می‌ماند.
+- **manifest:** `MainActivity` و دو گیرندهٔ آن (`DailyReminderReceiver`، `InactivityReminderReceiver`) از manifest اصلی حذف شدند؛ manifest
+  `nativeApp` دیگر `tools:node="remove"` ندارد. مجوزها و `<queries>` درایو دست نخوردند (میزبان بومی همان پنجره‌ها را به کار می‌برد).
+- **build:** وابستگی `androidx.webkit:webkit` حذف شد. **debug** = نسخهٔ توسعهٔ بومی (شناسهٔ `.native`، launcher «پیش‌نمایش Native» با منوی
+  آزمایشی و پایگاه پیش‌نمایش؛ آزمون‌های واحد CI روی همین variant)؛ منوی «مهاجرت از WebView» پیش‌نمایش (`hesabno_native_store.db` فقط-خواندنی)
+  می‌ماند ولی در debug دیگر کسی آن فایل را نمی‌سازد. **release** که launcher WebView داشت اکنون همان منبع، manifest و assets نسخهٔ نصبی را
+  می‌گیرد (`sourceSets.release`). **nativeApp** بی تغییر (launcher `NativeAppActivity`، `com.maymoney.app`، `maymoney.db`).
+- **JS و آزمون‌های تفاضلی:** دامنهٔ JS (`webview-reference/assets/src/domain`، `067-inline.js` و …) و همهٔ fixtureهای تفاضلی سر جایشان در CI اجرا
+  می‌شوند؛ هیچ fixture یا آزمون هم‌ارزی حسابداری کنار نرفت.
+- **CI (نام jobها بی تغییر):** گام «Verify APK contains the updated app assets» ⇒ «Verify the debug APK carries no WebView runtime» (نه
+  `assets/index.html`/`manifest.webmanifest`/`src/`/`assets/`، نه `Lcom/maymoney/app/MainActivity;` و `Landroidx/webkit/` در dex، manifest بی
+  `MainActivity`، launcher = `NativeMigrationPreviewActivity`، `assets/native/bank-logos.json` با لوگوی «ملت»). همان بررسی‌ها در job «Build native
+  app APK». ۷۷ جفت (فایل، متن) گام قدیمی عیناً در `tests/webview-reference-assets.test.cjs` روی مرجع.
+
+### آزمون‌های تغییریافته در فاز D (هیچ آزمونی حذف یا Skip نشد)
+| آزمون | تغییر | دلیل |
+|---|---|---|
+| گام CI «Verify APK contains the updated app assets» | ۷۷ بررسی ⇒ `tests/webview-reference-assets.test.cjs` (همان جفت‌ها، روی مرجع)؛ گام ⇒ «بی WebView در APK» | assets WebView دیگر در APK نیست (لایهٔ حذف‌شده)؛ محتوای مرجعی که آزمون‌های هم‌ارزی رویش اجرا می‌شوند همچنان پاسبانی می‌شود |
+| `native-migration-scaffold` «the existing WebView launcher is preserved…» | ⇒ «the WebView launcher is gone from the app…»: manifest اصلی بی activity/receiver/LAUNCHER و بی `MainActivity.java` در app؛ بقیهٔ بندها (پیش‌نمایش فقط debug) بی تغییر | فقط وجود launcher WebView را می‌آزمود (لایهٔ حذف‌شده) |
+| `native-app-variant` «nativeApp manifest … WebView stays but is not the launcher» | بندهای `tools:node="remove"` ⇒ نبودِ `MainActivity` در هر دو manifest و در app، وجودش در `webview-reference/` | همان |
+| `release-audit-native` «privileged WebView trusts only…» | بند manifest گیرندهٔ `InactivityReminderReceiver` ⇒ کلاس در مرجع هست و manifest اپ آن را ندارد؛ بندهای کد Java بی تغییر روی مرجع | گیرندهٔ WebView از اپ حذف شد |
+| `native-room-data-layer` (۴ آزمون) | خواندن `MainActivity.java` از `webview-reference/` + بند تازهٔ «در app نیست» | فقط مسیر |
+| `native-backup-slice` «host wires every backup button…» | `"hesabno_cloud_prefs"` در میزبان ⇒ `DevicePreferenceKey.CLOUD_DRIVE_URI` و همان سه نام کلید `MainActivity` در `DevicePreferenceKey`؛ آرگومان تازهٔ `OnboardingRestoreEffects` | D-1: جای ذخیرهٔ اتصال درایو (همان کلیدها) |
+| آزمون‌های JDBC (`JdbcLedgerDao`، `JdbcTransactionDao`، `LoanWriteRepositoryImplTest`، `RecurringWriteRepositoryImplTest`، `ProjectFamilySqlTest`) | `3.json` ⇒ `4.json` | قاعدهٔ «جدول‌ها از آخرین شِما» (جدول‌های مشترک عیناً یکی‌اند؛ آزمون) |
+| بقیهٔ آزمون‌های Node/JVM که فایل مرجع می‌خوانند | فقط مسیر `app/src/main/assets` ⇒ `webview-reference/assets` و `MainActivity.java` ⇒ `webview-reference/` | جابه‌جایی |

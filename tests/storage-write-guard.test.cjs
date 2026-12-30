@@ -19,9 +19,9 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
-const guardModule = require('../app/src/main/assets/src/storage/write-guard.js');
-const registry = require('../app/src/main/assets/src/storage/keys.js');
-const SCRIPTS = path.join(root, 'app/src/main/assets/src/scripts');
+const guardModule = require('../webview-reference/assets/src/storage/write-guard.js');
+const registry = require('../webview-reference/assets/src/storage/keys.js');
+const SCRIPTS = path.join(root, 'webview-reference/assets/src/scripts');
 
 /* جانشین Storage.prototype با همان قرارداد: setItem اتمی است و روی خطا مقدار قبلی می‌ماند */
 function makeProto(options) {
@@ -240,7 +240,7 @@ test('the in-memory failure buffer is bounded', () => {
 });
 
 test('no storage key is written by the guard itself (zero new persistent keys)', () => {
-  const source = fs.readFileSync(path.join(root, 'app/src/main/assets/src/storage/write-guard.js'), 'utf8');
+  const source = fs.readFileSync(path.join(root, 'webview-reference/assets/src/storage/write-guard.js'), 'utf8');
   const stripped = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
   /* نگهبان فقط setItem را می‌پیچد؛ حق ندارد خودش کلید بنویسد */
   assert.equal(/\.setItem\s*\(\s*["']/.test(stripped), false,
@@ -265,7 +265,7 @@ test('the guard is the single setItem patcher; 145/148/154 subscribe instead', (
 });
 
 test('index.html loads the guard module and installer before every app script', () => {
-  const html = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'webview-reference/assets/index.html'), 'utf8');
   const moduleAt = html.indexOf('src/storage/write-guard.js');
   const installerAt = html.indexOf('000a-hesabno-storage-write-guard.js');
   const firstAppAt = html.indexOf('000-default-accounts.js');

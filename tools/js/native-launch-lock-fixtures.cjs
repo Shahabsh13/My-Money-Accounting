@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
  * Owner decision 2026-12-29 15:48: the installed Native build gets the WebView start-up lock. Differential fixture from the REAL
- * code of app/src/main/assets/src/scripts/067-inline.js (unchanged): the block from `const[hnLockOpen,setHnLockOpen]=M.useState(`
+ * code of webview-reference/assets/src/scripts/067-inline.js (unchanged): the block from `const[hnLockOpen,setHnLockOpen]=M.useState(`
  * up to `window.__hesabnoLockApp` (lock gating + PIN repair + hnHandlePinDigit) and `window.__hesabnoOnBiometricAuthResult`, run
  * with a tiny React-state stub (each render re-evaluates the block with the current state, like React) and a localStorage map.
  *   - start: which storage opens the lock and what the repair writes;
@@ -15,7 +15,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const SCRIPT = path.join(ROOT, 'app', 'src', 'main', 'assets', 'src', 'scripts', '067-inline.js');
+const SCRIPT = path.join(ROOT, 'webview-reference', 'assets', 'src', 'scripts', '067-inline.js');
 const OUT = path.join(ROOT, 'app', 'src', 'test', 'resources', 'lock', 'js-launch-lock-fixtures.json');
 
 function extract() {

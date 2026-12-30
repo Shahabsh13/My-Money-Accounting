@@ -20,8 +20,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const SCRIPT = path.join(root, "app/src/main/assets/src/scripts/067-inline.js");
-const SCRIPT_076 = path.join(root, "app/src/main/assets/src/scripts/076-hesabno-inline-check-alert-options-script.js");
+const SCRIPT = path.join(root, "webview-reference/assets/src/scripts/067-inline.js");
+const SCRIPT_076 = path.join(root, "webview-reference/assets/src/scripts/076-hesabno-inline-check-alert-options-script.js");
 const OUTPUT = path.join(root, "app/src/test/resources/settings/js-settings-write-fixtures.json");
 
 const KEYS = ["hesabno:lock", "hesabno:pin", "hesabno:biometric", "hesabno:permissions", "hesabno:reminder", "hesabno:reminderTime",

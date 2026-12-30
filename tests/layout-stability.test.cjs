@@ -86,7 +86,7 @@ async function waitForDateButton(document, timeout = 8000) {
 }
 
 test('switching icon categories keeps the emoji grid at a fixed height', () => {
-  const bundle = fs.readFileSync('app/src/main/assets/src/scripts/067-inline.js', 'utf8');
+  const bundle = fs.readFileSync('webview-reference/assets/src/scripts/067-inline.js', 'utf8');
   assert.ok(
     bundle.includes('grid grid-cols-8 gap-1.5 p-2 bg-stone-850 border border-stone-750 rounded-2xl h-36 max-h-36 overflow-y-auto no-scrollbar'),
     'the icon grid must reserve the same height for every category so the bottom-anchored form does not jump',
@@ -94,7 +94,7 @@ test('switching icon categories keeps the emoji grid at a fixed height', () => {
 });
 
 test('account icon category strip preserves horizontal touch scroll alongside the vertical emoji grid', () => {
-  const bundle = fs.readFileSync('app/src/main/assets/src/scripts/067-inline.js', 'utf8');
+  const bundle = fs.readFileSync('webview-reference/assets/src/scripts/067-inline.js', 'utf8');
   assert.ok(bundle.includes('overflow-y-auto no-scrollbar hesabno-icon-selector-grid'));
   assert.ok(
     bundle.includes('style:{touchAction:"pan-y",WebkitOverflowScrolling:"touch",overscrollBehaviorY:"contain"}'),

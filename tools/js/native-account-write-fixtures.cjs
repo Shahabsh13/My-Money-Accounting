@@ -16,8 +16,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const SCRIPT = path.join(root, "app/src/main/assets/src/scripts/067-inline.js");
-const DEFAULTS_SCRIPT = path.join(root, "app/src/main/assets/src/scripts/000-default-accounts.js");
+const SCRIPT = path.join(root, "webview-reference/assets/src/scripts/067-inline.js");
+const DEFAULTS_SCRIPT = path.join(root, "webview-reference/assets/src/scripts/000-default-accounts.js");
 const OUTPUT = path.join(root, "app/src/test/resources/accounts/js-account-write-fixtures.json");
 
 function between(text, start, end, from = 0) {
@@ -267,7 +267,7 @@ const pickerSaves = [
 });
 
 const output = JSON.stringify({
-  source: "app/src/main/assets/src/scripts/067-inline.js (I9 V/X/ee/C/W/ce, wk handlers + ce, Jd/yk/fs/te, Mr F/H/ke, App _e/Oe) + 000-default-accounts.js (__hesabnoIsLocked)",
+  source: "webview-reference/assets/src/scripts/067-inline.js (I9 V/X/ee/C/W/ce, wk handlers + ce, Jd/yk/fs/te, Mr F/H/ke, App _e/Oe) + 000-default-accounts.js (__hesabnoIsLocked)",
   groups: L.sl,
   lockedCodes: L.lockedCodes,
   accounts,

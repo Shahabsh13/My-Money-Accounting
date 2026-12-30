@@ -22,10 +22,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const ledger = require(path.join(ROOT, 'app/src/main/assets/src/domain/ledger.js'));
-const reporting = require(path.join(ROOT, 'app/src/main/assets/src/domain/reporting.js'));
-const reportsDomain = require(path.join(ROOT, 'app/src/main/assets/src/domain/reports.js'));
-const accountsDomain = require(path.join(ROOT, 'app/src/main/assets/src/domain/accounts.js'));
+const ledger = require(path.join(ROOT, 'webview-reference/assets/src/domain/ledger.js'));
+const reporting = require(path.join(ROOT, 'webview-reference/assets/src/domain/reporting.js'));
+const reportsDomain = require(path.join(ROOT, 'webview-reference/assets/src/domain/reports.js'));
+const accountsDomain = require(path.join(ROOT, 'webview-reference/assets/src/domain/accounts.js'));
 const { expandAccounts, makeTransactions, makeInstallments } = require(path.join(ROOT, 'tests/helpers/reporting-corpus.cjs'));
 
 const scalesArg = (process.argv.find((value) => value.startsWith('--scales=')) || '').split('=')[1];

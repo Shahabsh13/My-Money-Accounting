@@ -15,7 +15,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const SCRIPT = path.join(root, "app/src/main/assets/src/scripts/067-inline.js");
+const SCRIPT = path.join(root, "webview-reference/assets/src/scripts/067-inline.js");
 const OUTPUT = path.join(root, "app/src/test/resources/budgets/js-budget-write-fixtures.json");
 
 function between(text, start, end, from = 0) {
@@ -121,7 +121,7 @@ const deletes = [
 ];
 
 const output = JSON.stringify({
-  source: "app/src/main/assets/src/scripts/067-inline.js (Dq submit C, Mq K/Q/he)",
+  source: "webview-reference/assets/src/scripts/067-inline.js (Dq submit C, Mq K/Q/he)",
   today: TODAY,
   forms: forms.map(({ name, state, editing, today, record, closed }) => ({ name, state, editing: editing || null, today, record, closed })),
   models,

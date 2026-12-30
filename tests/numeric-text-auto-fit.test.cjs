@@ -6,11 +6,11 @@ const { JSDOM } = require('jsdom');
 
 const root = path.resolve(__dirname, '..');
 const unifiedNumbers = fs.readFileSync(
-  path.join(root, 'app/src/main/assets/src/scripts/238-hesabno-unified-number-font.js'),
+  path.join(root, 'webview-reference/assets/src/scripts/238-hesabno-unified-number-font.js'),
   'utf8',
 );
 const autoFit = fs.readFileSync(
-  path.join(root, 'app/src/main/assets/src/scripts/240-hesabno-numeric-text-auto-fit.js'),
+  path.join(root, 'webview-reference/assets/src/scripts/240-hesabno-numeric-text-auto-fit.js'),
   'utf8',
 );
 const wait = (ms = 40) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -71,7 +71,7 @@ test('long rendered numbers shrink to their box and grow back when space returns
 });
 
 test('auto-fit layer is wired into the Android asset entry point and uses the shared observer', () => {
-  const index = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
+  const index = fs.readFileSync(path.join(root, 'webview-reference/assets/index.html'), 'utf8');
   assert.ok(index.includes('src/scripts/240-hesabno-numeric-text-auto-fit.js?v=2'));
   assert.ok(autoFit.includes('window.__hesabnoDom.watch'));
   assert.ok(autoFit.includes('window.addEventListener("resize"'));

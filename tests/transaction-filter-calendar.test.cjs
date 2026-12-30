@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const source=fs.readFileSync('app/src/main/assets/src/scripts/067-inline.js','utf8');
+const source=fs.readFileSync('webview-reference/assets/src/scripts/067-inline.js','utf8');
 const start=source.indexOf('yb={types:'),end=source.indexOf('},lN=fs.map',start)+1;
 const component=source.slice(start,end);
 function setup(mode){

@@ -10,11 +10,11 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const reporting = require('../app/src/main/assets/src/domain/reporting.js');
-const ledger = require('../app/src/main/assets/src/domain/ledger.js');
-const reportsDomain = require('../app/src/main/assets/src/domain/reports.js');
-const accountsDomain = require('../app/src/main/assets/src/domain/accounts.js');
-const reportService = require('../app/src/main/assets/src/application/report-service.js');
+const reporting = require('../webview-reference/assets/src/domain/reporting.js');
+const ledger = require('../webview-reference/assets/src/domain/ledger.js');
+const reportsDomain = require('../webview-reference/assets/src/domain/reports.js');
+const accountsDomain = require('../webview-reference/assets/src/domain/accounts.js');
+const reportService = require('../webview-reference/assets/src/application/report-service.js');
 const { loadAccountingKernel } = require('./helpers/production-slices.cjs');
 const { makeAccounts, makeTransactions, makeInstallments } = require('./helpers/reporting-corpus.cjs');
 
@@ -220,7 +220,7 @@ test('the engine report is numerically and textually identical to the current re
 test('the reporting engine is not loaded by index.html (zero boot cost)', () => {
   const fs = require('node:fs');
   const path = require('node:path');
-  const html = fs.readFileSync(path.join(__dirname, '..', 'app/src/main/assets/index.html'), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, '..', 'webview-reference/assets/index.html'), "utf8");
   assert.equal(/src\/domain\/|src\/application\//.test(html), false,
     'هیچ ماژول دامنه/کاربرد نباید در بوت بارگذاری شود');
 });

@@ -11,8 +11,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const fixtures = require('../tools/js/native-ledger-fixtures.cjs');
-const ledger = require('../app/src/main/assets/src/domain/ledger.js');
-const accountsDomain = require('../app/src/main/assets/src/domain/accounts.js');
+const ledger = require('../webview-reference/assets/src/domain/ledger.js');
+const accountsDomain = require('../webview-reference/assets/src/domain/accounts.js');
 
 test('committed Kotlin ledger fixtures equal a fresh run of the real JS domain code', () => {
   const committed = fs.readFileSync(fixtures.OUTPUT, 'utf8');

@@ -1,6 +1,6 @@
 /* Static Android guards are NOT a substitute for an Android build/device test. */
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),{spawnSync}=require('node:child_process');
-const java=fs.readFileSync('app/src/main/java/com/maymoney/app/MainActivity.java','utf8');
+const java=fs.readFileSync('webview-reference/MainActivity.java','utf8');
 test('native notification routing is gated by page readiness, not a fixed startup delay',()=>{
  const block=java.slice(java.indexOf('private void handleNotificationDashboardIntent('),java.indexOf('private void launchCameraIntent('));
  assert.ok(block.includes('pendingOpenNotificationId = intent.getStringExtra'));
@@ -42,8 +42,10 @@ test('privileged WebView trusts only the packaged HTTPS entry point',()=>{
  assert.ok(java.includes('"https".equals(uri.getScheme())'));
  assert.ok(java.includes('uri.getUserInfo() == null'));
  assert.ok(!java.includes('|| "data".equals(scheme)'));
+ // Phase D (D-3): MainActivity and its receivers are no longer in the app manifest (WebView removed); the reference keeps the class.
+ assert.ok(java.includes('public static class InactivityReminderReceiver'));
  const manifest=fs.readFileSync('app/src/main/AndroidManifest.xml','utf8');
- assert.match(manifest,/<receiver\s+android:name="\.MainActivity\$InactivityReminderReceiver"\s+android:enabled="true"\s+android:exported="false"/);
+ assert.doesNotMatch(manifest,/MainActivity\$InactivityReminderReceiver/);
 });
 test('auto-backup never reports a stale primary as a successfully written replacement',()=>{
  const start=java.indexOf('private boolean writeAutoBackupFile(');
@@ -90,7 +92,7 @@ test('native biometric prompt declares the platform permissions it requires',()=
 });
 
 test('APK update uses fresh asset cache keys and increments the Android app version', () => {
- const index=fs.readFileSync('app/src/main/assets/index.html','utf8');
+ const index=fs.readFileSync('webview-reference/assets/index.html','utf8');
  const version=fs.readFileSync('version.properties','utf8');
  for(const asset of [
   'src/styles/235-hesabno-text-root-and-display-stability.css?v=2026103015',

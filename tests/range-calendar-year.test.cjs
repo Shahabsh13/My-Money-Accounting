@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {loadFromPrefix}=require('./helpers/production-slices.cjs');
-const source=fs.readFileSync('app/src/main/assets/src/scripts/067-inline.js','utf8');
+const source=fs.readFileSync('webview-reference/assets/src/scripts/067-inline.js','utf8');
 test('annual ranges include Esfand 30 in leap years across reports and fiscal-year defaults',()=>{
  const isJalaliLeapYear=loadFromPrefix('f9=t=>',',rn=');
  const monthLength=loadFromPrefix('rn=(t,s)=>',',x9=',{f9:isJalaliLeapYear});

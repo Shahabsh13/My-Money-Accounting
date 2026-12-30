@@ -16,8 +16,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const SCRIPT = path.join(root, "app/src/main/assets/src/scripts/067-inline.js");
-const LOCK = path.join(root, "app/src/main/assets/src/scripts/194-hesabno-loan-linked-transaction-actions.js");
+const SCRIPT = path.join(root, "webview-reference/assets/src/scripts/067-inline.js");
+const LOCK = path.join(root, "webview-reference/assets/src/scripts/194-hesabno-loan-linked-transaction-actions.js");
 const OUTPUT = path.join(root, "app/src/test/resources/loans/js-loan-write-fixtures.json");
 
 function between(text, start, end, from = 0) {
@@ -201,7 +201,7 @@ const locks = [
 ].map(([name, dataset, loan]) => ({ name, loanId: loan.id, installments: dataset.installments, transactions: dataset.transactions, locked: linkedOf(dataset)(loan) }));
 
 const output = JSON.stringify({
-  source: "app/src/main/assets/src/scripts/067-inline.js (Sq $t/Xt/Lt/zt/Et, wrapPaymentJsx onAddTransaction) + 194 hasLinkedTransactions",
+  source: "webview-reference/assets/src/scripts/067-inline.js (Sq $t/Xt/Lt/zt/Et, wrapPaymentJsx onAddTransaction) + 194 hasLinkedTransactions",
   today: TODAY,
   fiscalEnd: FISCAL_END,
   idStart: 1796977805000,

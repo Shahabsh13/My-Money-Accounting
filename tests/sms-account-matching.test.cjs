@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const source=fs.readFileSync('app/src/main/assets/src/scripts/067-inline.js','utf8');
+const source=fs.readFileSync('webview-reference/assets/src/scripts/067-inline.js','utf8');
 const start=source.indexOf('function _0('),end=source.indexOf('const _firedSmsNotifs',start);
 const match=vm.runInNewContext(source.slice(start,end)+';_0');
 test('SMS bank matching rejects unrelated, non-bank and ambiguous accounts',()=>{

@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { bootApp, closeApp, buttonByText, wait, normalize } = require('./helpers/app-boot.cjs');
 
-const source = fs.readFileSync(path.join(__dirname, '../app/src/main/assets/src/scripts/067-inline.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../webview-reference/assets/src/scripts/067-inline.js'), 'utf8');
 const rangeButton = (doc, name) => doc.querySelector(`[data-fiscal-date-range="${name}"]`);
 const rangePicker = doc => doc.querySelector('[data-hesabno-range-picker="true"]');
 const rangeDay = (doc, label) => [...rangePicker(doc).querySelectorAll('button')]

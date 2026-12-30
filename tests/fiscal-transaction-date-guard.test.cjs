@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const { bootApp, closeApp, buttonByText, wait, normalize } = require('./helpers/app-boot.cjs');
 
-const source = fs.readFileSync('app/src/main/assets/src/scripts/067-inline.js', 'utf8');
+const source = fs.readFileSync('webview-reference/assets/src/scripts/067-inline.js', 'utf8');
 const helperStart = source.indexOf('__hesabnoFiscalDateKey=');
 const helperEnd = source.indexOf('Vq=({open:', helperStart);
 assert.ok(helperStart >= 0 && helperEnd > helperStart, 'fiscal date helpers must remain before the transaction form');

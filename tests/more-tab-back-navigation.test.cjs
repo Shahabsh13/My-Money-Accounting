@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const { bootApp, closeApp, wait } = require('./helpers/app-boot.cjs');
 
 function extractBackScript() {
-  const java = fs.readFileSync('app/src/main/java/com/maymoney/app/MainActivity.java', 'utf8');
+  const java = fs.readFileSync('webview-reference/MainActivity.java', 'utf8');
   const start = java.indexOf('private static final String BACK_JS =');
   const end = java.indexOf('\n\n    private WebView', start);
   assert.ok(start >= 0 && end > start, 'کد JavaScript دکمهٔ Back بومی باید وجود داشته باشد');
@@ -170,7 +170,7 @@ test('Back on the idle dashboard opens the exit prompt; the next Back only dismi
 });
 
 test('native Back fallback searches the app root and recognizes descriptive Persian Back labels', () => {
-  const java = fs.readFileSync('app/src/main/java/com/maymoney/app/MainActivity.java', 'utf8');
+  const java = fs.readFileSync('webview-reference/MainActivity.java', 'utf8');
   assert.ok(java.includes("var b=findBackButton(document.querySelector('#root')||document);"),
     'جستجوی دکمهٔ بازگشت نباید فقط به main محدود شود');
   assert.ok(java.includes("label.indexOf('بازگشت')===0||label.indexOf('برگشت')===0"),

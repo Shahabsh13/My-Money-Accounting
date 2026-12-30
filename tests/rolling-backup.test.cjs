@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {JSDOM}=require('jsdom');
-const base='app/src/main/assets/src/scripts/';
+const base='webview-reference/assets/src/scripts/';
 test('rolling backup runs every minute only while visible, without stacked timers or UI',()=>{
  const dom=new JSDOM('',{url:'https://app.test/',runScripts:'outside-only'});
  try{
@@ -40,7 +40,7 @@ test('rolling snapshot contains real data and attachments even when internal bac
  bridge.saveRollingBackup=()=>false;assert.equal(context.flushAutoBackup('rolling'),false);
 });
 test('native rolling writer is silent, bounded and publishes the replacement before deleting the prior file',()=>{
- const source=fs.readFileSync('app/src/main/java/com/maymoney/app/MainActivity.java','utf8');
+ const source=fs.readFileSync('webview-reference/MainActivity.java','utf8');
  const queue=source.slice(source.indexOf('public boolean saveRollingBackup('),source.indexOf('public boolean saveExitBackup('));
  assert.ok(queue.includes('rollingBackupBusy.compareAndSet(false, true)'));
  assert.ok(queue.includes('!appInForeground'));

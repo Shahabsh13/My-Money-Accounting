@@ -19,7 +19,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const SCRIPT = path.join(root, "app/src/main/assets/src/scripts/067-inline.js");
+const SCRIPT = path.join(root, "webview-reference/assets/src/scripts/067-inline.js");
 const REFERENCE = path.join(root, "app/src/test/resources/fiscal/fiscal-reference.json");
 const OUTPUT = path.join(root, "app/src/test/resources/fiscal/js-fiscal-write-fixtures.json");
 const CLOSE_OUTPUT = path.join(root, "app/src/test/resources/fiscal/js-fiscal-close-fixtures.json");

@@ -23,7 +23,7 @@ try {
 }
 
 const root = path.resolve(__dirname, '..');
-const readAsset = (relative) => fs.readFileSync(path.join(root, 'app/src/main/assets', relative), 'utf8');
+const readAsset = (relative) => fs.readFileSync(path.join(root, 'webview-reference/assets', relative), 'utf8');
 const FIRST_RUN_DONE = {
   'hesabno:first_run_profile_done': 'true',
   'hesabno:first_run_intro_done': 'true',

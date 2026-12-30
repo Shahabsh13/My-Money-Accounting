@@ -17,7 +17,7 @@ const crypto = require('node:crypto');
 const { parseCss } = require('../tools/bench/css-parser.cjs');
 
 const root = path.resolve(__dirname, '..');
-const assets = path.join(root, 'app/src/main/assets');
+const assets = path.join(root, 'webview-reference/assets');
 const stylesDir = path.join(assets, 'src/styles');
 const html = fs.readFileSync(path.join(assets, 'index.html'), 'utf8');
 const verification = JSON.parse(fs.readFileSync(path.join(root, 'docs/css-bundle-verification.json'), 'utf8'));

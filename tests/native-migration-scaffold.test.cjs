@@ -27,12 +27,16 @@ test('Kotlin and Compose are configured alongside the existing Android app', () 
     'Kotlin/JVM unit tests must run before the APK build');
 });
 
-test('the existing WebView launcher is preserved and the Native preview is debug-only', () => {
+// Phase D (D-3, owner approval 2026-12-30 05:55): the WebView launcher (MainActivity) is removed from the app. The main manifest
+// declares no activity; each build type brings its own Native launcher (debug: the preview, nativeApp/release: NativeAppActivity).
+test('the WebView launcher is gone from the app and the Native preview is debug-only', () => {
   const productionManifest = read('app/src/main/AndroidManifest.xml');
   const debugManifest = read('app/src/debug/AndroidManifest.xml');
   const previewSource = read('app/src/debug/java/com/maymoney/app/nativepreview/NativeMigrationPreviewActivity.kt');
 
-  assert.match(productionManifest, /android:name="\.MainActivity"[\s\S]*?android:exported="true"[\s\S]*?android.intent.action.MAIN[\s\S]*?android.intent.category.LAUNCHER/);
+  assert.doesNotMatch(productionManifest.replace(/<!--[\s\S]*?-->/g, ''), /<activity|<receiver|MainActivity|android\.intent\.category\.LAUNCHER/);
+  assert.ok(!fs.existsSync(path.join(root, 'app/src/main/java/com/maymoney/app/MainActivity.java')));
+  assert.match(debugManifest, /NativeMigrationPreviewActivity[\s\S]*android\.intent\.category\.LAUNCHER/);
   assert.doesNotMatch(productionManifest, /NativeMigrationPreviewActivity/);
   assert.match(debugManifest, /android:name="\.nativepreview\.NativeMigrationPreviewActivity"/);
   assert.match(previewSource, /class NativeMigrationPreviewActivity\s*:\s*ComponentActivity/);
@@ -43,7 +47,7 @@ test('the existing WebView launcher is preserved and the Native preview is debug
 });
 
 test('the Compose date slice is single-date only and remains outside the production launcher', () => {
-  const mainActivity = read('app/src/main/java/com/maymoney/app/MainActivity.java');
+  const mainActivity = read('webview-reference/MainActivity.java');
   const picker = read('app/src/main/java/com/maymoney/app/ui/datepicker/JalaliDatePickerSheet.kt');
   const rules = read('app/src/main/java/com/maymoney/app/domain/JalaliDatePickerRules.kt');
   const pickerTests = read('app/src/test/java/com/maymoney/app/domain/JalaliDatePickerRulesTest.kt');

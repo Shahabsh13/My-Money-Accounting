@@ -15,7 +15,7 @@ const ROOT = path.resolve(__dirname, "..", "..");
 const { loadAccountingKernel } = require(path.join(ROOT, "tests/helpers/production-slices.cjs"));
 
 const kernel = loadAccountingKernel();
-const bundleSource = fs.readFileSync(path.join(ROOT, "app/src/main/assets/src/scripts/067-inline.js"), "utf8");
+const bundleSource = fs.readFileSync(path.join(ROOT, "webview-reference/assets/src/scripts/067-inline.js"), "utf8");
 const findings = [];
 function record(id, severity, title, detail, fixed) {
   findings.push({ id, severity, title, detail, status: fixed ? "اصلاح‌شده" : "باز" });
@@ -142,7 +142,7 @@ const checkDoc = (status, type) => ({
 /* ---------- یافته ۳: افزودن ماه در اسفند سال کبیسه یک روز کم می‌کند ---------- */
 
 {
-  const source = fs.readFileSync(path.join(ROOT, "app/src/main/assets/src/scripts/067-inline.js"), "utf8");
+  const source = fs.readFileSync(path.join(ROOT, "webview-reference/assets/src/scripts/067-inline.js"), "utf8");
   const start = source.indexOf("te=t=>");
   const end = source.indexOf("x9=(t,s,n)=>{", start);
   const storage = new Map();
@@ -180,7 +180,7 @@ const checkDoc = (status, type) => ({
 /* ---------- یافته ۴: نمایش «منفی صفر» ---------- */
 
 {
-  const source = fs.readFileSync(path.join(ROOT, "app/src/main/assets/src/scripts/067-inline.js"), "utf8");
+  const source = fs.readFileSync(path.join(ROOT, "webview-reference/assets/src/scripts/067-inline.js"), "utf8");
   const start = source.indexOf("te=t=>");
   const end = source.indexOf("x9=(t,s,n)=>{", start);
   const storage = new Map();
@@ -207,7 +207,7 @@ const checkDoc = (status, type) => ({
 /* ---------- یافته ۵: گذاشتن شناسه با Date.now ---------- */
 
 {
-  const source = fs.readFileSync(path.join(ROOT, "app/src/main/assets/src/scripts/067-inline.js"), "utf8");
+  const source = fs.readFileSync(path.join(ROOT, "webview-reference/assets/src/scripts/067-inline.js"), "utf8");
   const hits = (source.match(/id:\s*Date\.now\(\)/g) || []).length;
   const offsetHits = (source.match(/id:\s*Date\.now\(\)\s*\+\s*/g) || []).length;
   const idHelperPresent = bundleSource.includes("function __hesabnoNextId()")

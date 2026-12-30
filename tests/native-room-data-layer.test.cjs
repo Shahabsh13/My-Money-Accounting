@@ -28,18 +28,20 @@ test('Room data layer is configured additively with KSP', () => {
 test('Native Room database uses its own file and never the WebView SQLite store', () => {
   const database = read(`${appSrc}/data/local/db/AppDatabase.kt`);
   const container = read(`${appSrc}/di/AppContainer.kt`);
-  const mainActivity = read(`${appSrc}/MainActivity.java`);
+  const mainActivity = read('webview-reference/MainActivity.java');
   assert.match(database, /const val DATABASE_NAME = "maymoney_native\.db"/);
   assert.match(container, /AppDatabase\.DATABASE_NAME/);
   assert.doesNotMatch(container, /LEGACY_WEBVIEW_DATABASE_NAME|hesabno_native_store/);
   assert.match(mainActivity, /NATIVE_SQL_DB = "hesabno_native_store\.db"/);
+  // فاز D (D-3): MainActivity فقط مرجع بیرون از اپ است.
+  assert.ok(!fs.existsSync(path.join(root, `${appSrc}/MainActivity.java`)), 'the WebView host is no longer compiled into the app');
 });
 
 test('Room data layer is wired only into the debug preview, never the WebView launcher or the ui layer', () => {
   // مرحلهٔ ۵الف: فقط پیش‌نمایش debug ظرف وابستگی (AppContainer) را می‌سازد؛ MainActivity، manifest تولیدی و ui
   // همچنان هیچ ارجاعی به Room/data/di ندارند.
   const sources = [
-    `${appSrc}/MainActivity.java`,
+    'webview-reference/MainActivity.java',
     ...listKt(`${appSrc}/ui`),
   ];
   for (const file of sources) {
@@ -124,7 +126,7 @@ test('legacy migration reads the WebView store read-only and runs only from the 
   assert.match(read(`${appSrc}/domain/migration/LegacyDataMigrator.kt`), /^interface LegacyDataMigrator/m);
 
   // The WebView launcher never runs the migration.
-  assert.doesNotMatch(read(`${appSrc}/MainActivity.java`), /LegacyDataMigrator|SqliteLegacyKeyValueSource|RoomNativeSnapshotWriter|LegacyDataMigratorFactory/,
+  assert.doesNotMatch(read('webview-reference/MainActivity.java'), /LegacyDataMigrator|SqliteLegacyKeyValueSource|RoomNativeSnapshotWriter|LegacyDataMigratorFactory/,
     'MainActivity must not run the legacy migration');
 
   // The only place that knows the WebView file name builds the read-only source; DI uses the factory.
@@ -191,7 +193,7 @@ test('ledger use cases: pure domain calculators, SQL aggregates behind a reposit
 
   // مرحلهٔ ۵ب: WebView launcher هرگز؛ لایهٔ ui فقط از راه ViewModel و فقط use caseهای دامنه (نه مخزن/DAO دفترکل)؛
   // پیش‌نمایش debug فقط use case را از AppContainer به ViewModel می‌دهد.
-  assert.doesNotMatch(read(`${appSrc}/MainActivity.java`), /UseCase|LedgerRepository|LedgerDao|domain\.usecase/,
+  assert.doesNotMatch(read('webview-reference/MainActivity.java'), /UseCase|LedgerRepository|LedgerDao|domain\.usecase/,
     'MainActivity must not use the ledger use cases');
   for (const file of listKt(`${appSrc}/ui`)) {
     const text = read(file);

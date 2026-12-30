@@ -6,9 +6,9 @@ const { domObserverRegistrySource } = require('./helpers/production-slices.cjs')
 const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
-const lockScript = fs.readFileSync(path.join(root, 'app/src/main/assets/src/scripts/194-hesabno-loan-linked-transaction-actions.js'), 'utf8');
-const linkedDocumentScript = fs.readFileSync(path.join(root, 'app/src/main/assets/src/scripts/201-hesabno-linked-document-lock.js'), 'utf8');
-const correctionScript = fs.readFileSync(path.join(root, 'app/src/main/assets/src/scripts/218-hesabno-hide-compound-correction-action.js'), 'utf8');
+const lockScript = fs.readFileSync(path.join(root, 'webview-reference/assets/src/scripts/194-hesabno-loan-linked-transaction-actions.js'), 'utf8');
+const linkedDocumentScript = fs.readFileSync(path.join(root, 'webview-reference/assets/src/scripts/201-hesabno-linked-document-lock.js'), 'utf8');
+const correctionScript = fs.readFileSync(path.join(root, 'webview-reference/assets/src/scripts/218-hesabno-hide-compound-correction-action.js'), 'utf8');
 
 function setupLock({ loans, installments = [], transactions = [], heading = 'وام‌ها و تسهیلات', cardText = 'وام خودرو 100000', action = 'ویرایش' }) {
   const alerts = [];

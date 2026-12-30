@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const readScript = (name) => fs.readFileSync(path.join(root, 'app/src/main/assets/src/scripts', name), 'utf8');
+const readScript = (name) => fs.readFileSync(path.join(root, 'webview-reference/assets/src/scripts', name), 'utf8');
 let JSDOM;
 try { ({ JSDOM } = require('jsdom')); } catch (error) { JSDOM = null; }
 

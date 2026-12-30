@@ -19,7 +19,7 @@ const path = require('node:path');
 const { parseCss, specificity, propertiesInteract } = require('../bench/css-parser.cjs');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const ASSETS = path.join(ROOT, 'app/src/main/assets');
+const ASSETS = path.join(ROOT, 'webview-reference/assets');
 const STYLES = path.join(ASSETS, 'src/styles');
 const APPLY = process.argv.includes('--apply');
 

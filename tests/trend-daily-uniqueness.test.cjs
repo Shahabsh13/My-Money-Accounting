@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const source=fs.readFileSync('app/src/main/assets/src/scripts/067-inline.js','utf8');
+const source=fs.readFileSync('webview-reference/assets/src/scripts/067-inline.js','utf8');
 const start=source.indexOf('function bg('),end=source.indexOf('const gg=',start);
 function compute(transactions,period='7days'){
  const context={Rt:()=> '1405/07/29',us:()=> 'مهر',ns:(_,offset)=>`1405/07/${29+offset}`,

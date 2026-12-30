@@ -12,7 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const readAsset = (relative) => fs.readFileSync(path.join(root, 'app/src/main/assets', relative), 'utf8');
+const readAsset = (relative) => fs.readFileSync(path.join(root, 'webview-reference/assets', relative), 'utf8');
 
 const bundle = readAsset('src/scripts/067-inline.js');
 const indexHtml = readAsset('index.html');
@@ -49,7 +49,7 @@ test('the widget is gone from the manage-widgets list and from the layout order'
 });
 
 test('the old hide-only script is deleted and no longer loaded', () => {
-  assert.equal(fs.existsSync(path.join(root, 'app/src/main/assets/src/scripts/008-hesabno-hide-daily-trend-widget.js')), false,
+  assert.equal(fs.existsSync(path.join(root, 'webview-reference/assets/src/scripts/008-hesabno-hide-daily-trend-widget.js')), false,
     'اسکریپت ۰۰۸ که فقط ویجت را پنهان می‌کرد باید حذف شود');
   assert.equal(indexHtml.includes('008-hesabno-hide-daily-trend-widget'), false,
     'برچسب اسکریپت ۰۰۸ نباید در index.html باشد');

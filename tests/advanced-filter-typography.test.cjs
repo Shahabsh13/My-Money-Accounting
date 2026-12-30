@@ -40,7 +40,7 @@ const stubs = (window) => {
   };
 };
 
-const readAsset = (relative) => fs.readFileSync(path.join(root, 'app/src/main/assets', relative), 'utf8');
+const readAsset = (relative) => fs.readFileSync(path.join(root, 'webview-reference/assets', relative), 'utf8');
 
 async function openAdvancedFilter(t) {
   const dom = await bootApp({ storage: FIRST_RUN_DONE, stubs });
@@ -91,7 +91,7 @@ test('قاعده‌های اندازهٔ انتخابگر در لایهٔ ۲۳۵
 });
 
 test('تم روشن و تیره اندازهٔ متن‌های فشرده و مبلغ تراکنش را یکسان نگه می‌دارند', () => {
-  const index = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
+  const index = fs.readFileSync(path.join(root, 'webview-reference/assets/index.html'), 'utf8');
   const linkedStyles = [...index.matchAll(/rel="stylesheet"[^>]*href="([^"]+)"/g)]
     .map((match) => match[1].split('?')[0]);
   for (const relative of linkedStyles) {

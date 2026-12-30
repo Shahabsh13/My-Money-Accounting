@@ -22,7 +22,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const SCRIPTS = path.join(root, "app/src/main/assets/src/scripts");
+const SCRIPTS = path.join(root, "webview-reference/assets/src/scripts");
 const SCRIPT = path.join(SCRIPTS, "067-inline.js");
 const OUTPUT = path.join(root, "app/src/test/resources/settings/js-number-format-fixtures.json");
 

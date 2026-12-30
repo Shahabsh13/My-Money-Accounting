@@ -31,7 +31,7 @@ const crypto = require('node:crypto');
 const { serve } = require('./local-server.cjs');
 const rootArg = (process.argv.find((value) => value.startsWith('--root=')) || '').split('=')[1];
 const ROOT = rootArg ? path.resolve(rootArg) : path.resolve(__dirname, '..', '..');
-const ASSETS = path.join(ROOT, 'app/src/main/assets');
+const ASSETS = path.join(ROOT, 'webview-reference/assets');
 const outIndex = process.argv.indexOf('--out');
 const diffIndex = process.argv.indexOf('--diff');
 const OUT = outIndex > -1 ? process.argv[outIndex + 1] : null;

@@ -13,7 +13,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 
-const bundlePath = path.join(__dirname, '..', '..', 'app/src/main/assets/src/scripts/067-inline.js');
+const bundlePath = path.join(__dirname, '..', '..', 'webview-reference/assets/src/scripts/067-inline.js');
 const bundle = fs.readFileSync(bundlePath, 'utf8');
 
 function loadFromPrefix(prefix, endMarker, globals = {}) {
@@ -78,7 +78,7 @@ function loadAccountingKernel() {
  * بارگذاری می‌شود؛ هارنس آزمایش هم باید همان ترتیب را رعایت کند، وگرنه مصرف‌کننده‌ها با
  * «__hesabnoDom تعریف نشده» می‌شکنند (که همان چیزی است که این تابع جلوی آن را می‌گیرد).
  */
-const domObserverRegistryPath = path.join(__dirname, '..', '..', 'app/src/main/assets/src/scripts/236-hesabno-shared-dom-observer.js');
+const domObserverRegistryPath = path.join(__dirname, '..', '..', 'webview-reference/assets/src/scripts/236-hesabno-shared-dom-observer.js');
 const domObserverRegistrySource = fs.readFileSync(domObserverRegistryPath, 'utf8');
 
 function installSharedDomObserver(window) {

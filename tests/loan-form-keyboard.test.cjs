@@ -6,7 +6,7 @@ const { JSDOM } = require('jsdom');
 const { installSharedDomObserver } = require('./helpers/production-slices.cjs');
 
 const root = path.resolve(__dirname, '..');
-const read = name => fs.readFileSync(path.join(root, 'app/src/main/assets/src/scripts', name), 'utf8');
+const read = name => fs.readFileSync(path.join(root, 'webview-reference/assets/src/scripts', name), 'utf8');
 const accessibleSource = read('198-hesabno-accessible-form-fields.js');
 const keypadSource = read('214-hesabno-numeric-keyboard.js');
 const themeSource = read('225-hesabno-colorful-keypad.js');

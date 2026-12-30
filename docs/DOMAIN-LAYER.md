@@ -17,7 +17,7 @@
 ## ۲) ساختار
 
 ```
-app/src/main/assets/src/
+webview-reference/assets/src/
 ├── domain/                     ← حقیقت حسابداری (خالص، بدون DOM/storage)
 │   ├── numbers.js              ← te, St, uk, F0, Kr, mg, Ot, lr
 │   ├── accounts.js             ← gl, tl, k0, ch, rN, Nr

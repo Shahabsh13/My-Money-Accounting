@@ -52,7 +52,8 @@ android {
 
     buildTypes {
         // فاز B: نسخهٔ debug با شناسهٔ جدا کنار نسخهٔ اصلی (امضای release مالک) نصب می‌شود
-        // تا نصب آزمایشی هرگز به داده‌های برنامهٔ اصلی روی گوشی دست نزند.
+        // تا نصب آزمایشی هرگز به داده‌های برنامهٔ اصلی روی گوشی دست نزند. از فاز D (D-3): نسخهٔ توسعهٔ بومی (launcher «پیش‌نمایش
+        // Native» با منوی آزمایشی و پایگاه پیش‌نمایش maymoney_native.db)، بی WebView؛ آزمون‌های واحد CI روی همین variant اجرا می‌شوند.
         debug {
             applicationIdSuffix '.native'
             versionNameSuffix '-native-debug'
@@ -66,8 +67,8 @@ android {
             }
         }
         // نسخهٔ نصبی مالک (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۴۰): شناسهٔ اصلی com.maymoney.app، نام و آیکون عادی برنامه،
-        // launcher = میزبان Native (NativeAppActivity، src/nativeApp) با پایگاه دادهٔ دائمی maymoney.db. کد WebView می‌ماند
-        // ولی launcher نیست. این فاز D نیست (نه مهاجرت kv_store، نه حذف WebView). debuggable نیست (از release).
+        // launcher = میزبان Native (NativeAppActivity، src/nativeApp) با پایگاه دادهٔ دائمی maymoney.db. از فاز D (D-3) کد WebView
+        // در هیچ build type نیست (مرجع: webview-reference/، بیرون از APK). debuggable نیست (از release).
         // امضا: کلید release مالک اگر keystore.properties باشد (در CI از secretهای اختیاری MYMONEY_KEYSTORE_*)، وگرنه کلید debug.
         nativeApp {
             initWith release
@@ -77,9 +78,15 @@ android {
     }
 
     // nativeApp همان میزبان Native پیش‌نمایش debug (src/debug/java) را به کار می‌برد؛ manifest و منابع debug را نمی‌گیرد.
+    // فاز D (D-3): release دیگر launcher WebView ندارد، پس همان برنامهٔ نصبی است (همان منبع، manifest و assets nativeApp).
     sourceSets {
         nativeApp {
             java.srcDirs += 'src/debug/java'
+        }
+        release {
+            java.srcDirs += ['src/debug/java', 'src/nativeApp/java']
+            manifest.srcFile 'src/nativeApp/AndroidManifest.xml'
+            assets.srcDirs += 'src/nativeApp/assets'
         }
     }
 
@@ -115,7 +122,7 @@ ksp {
 }
 
 dependencies {
-    implementation 'androidx.webkit:webkit:1.11.0'
+    // فاز D (D-3): androidx.webkit (WebView) حذف شد.
     implementation 'androidx.activity:activity:1.9.3'
 
     implementation platform('androidx.compose:compose-bom:2024.12.01')
@@ -129,7 +136,7 @@ dependencies {
     implementation 'androidx.compose.material3:material3'
     debugImplementation 'androidx.compose.ui:ui-tooling'
 
-    // لایهٔ دادهٔ Native (Room)؛ additive؛ فقط پیش‌نمایش debug به آن وصل است (launcher تولیدی WebView می‌ماند).
+    // لایهٔ دادهٔ Native (Room)؛ از فاز D تنها منبع دادهٔ برنامه.
     implementation 'androidx.room:room-runtime:2.7.2'
     implementation 'androidx.room:room-ktx:2.7.2'
     ksp 'androidx.room:room-compiler:2.7.2'
@@ -148,7 +155,7 @@ dependencies {
     testImplementation 'androidx.paging:paging-testing:3.3.5'
 }
 
-// منبع‌های جاوااسکریپت/جاوا حاوی متن فارسی‌اند؛ کامپایل همیشه با UTF-8
+// منبع‌های جاوا حاوی متن فارسی‌اند؛ کامپایل همیشه با UTF-8
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 // رفع تداخل نسخه‌های kotlin-stdlib (jdk7/jdk8 قدیمی با نسخه‌ی جدید)

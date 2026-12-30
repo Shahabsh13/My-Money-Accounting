@@ -163,7 +163,7 @@ test('بک گوشی با کیبورد داخلی باز، فقط کیبورد ر
 });
 
 test('دکمه‌ی بک اندروید قلاب‌های کیبورد و لایه‌ی رویی را قبل از ناوبری صدا می‌زند', () => {
-  const java = fs.readFileSync(path.join(root, 'app/src/main/java/com/maymoney/app/MainActivity.java'), 'utf8');
+  const java = fs.readFileSync(path.join(root, 'webview-reference/MainActivity.java'), 'utf8');
   const keypadIdx = java.indexOf('__hesabnoCloseAmountKeyboard');
   const layerIdx = java.indexOf('__hesabnoCloseTopLayer');
   const navigateIdx = java.indexOf('window.__hesabnoNavigateBack');
@@ -172,12 +172,12 @@ test('دکمه‌ی بک اندروید قلاب‌های کیبورد و لای
   assert.ok(keypadIdx < navigateIdx, 'بستن کیبورد باید قبل از ناوبری باشد');
   assert.ok(layerIdx < navigateIdx, 'بستن لایه‌ی رویی باید قبل از ناوبری باشد');
 
-  const html = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'webview-reference/assets/index.html'), 'utf8');
   assert.ok(html.includes('237-hesabno-back-priority.js'), 'لایه‌ی اولویت بک باید در index.html بارگذاری شود');
 
-  const keypad = fs.readFileSync(path.join(root, 'app/src/main/assets/src/scripts/214-hesabno-numeric-keyboard.js'), 'utf8');
+  const keypad = fs.readFileSync(path.join(root, 'webview-reference/assets/src/scripts/214-hesabno-numeric-keyboard.js'), 'utf8');
   assert.match(keypad, /window\.__hesabnoCloseAmountKeyboard\s*=/, 'کیبورد داخلی باید تابع عمومی بستن داشته باشد');
 
-  const accessible = fs.readFileSync(path.join(root, 'app/src/main/assets/src/scripts/198-hesabno-accessible-form-fields.js'), 'utf8');
+  const accessible = fs.readFileSync(path.join(root, 'webview-reference/assets/src/scripts/198-hesabno-accessible-form-fields.js'), 'utf8');
   assert.match(accessible, /ثبت وام و زمان‌بندی اقساط/, 'فرم وام نباید قرمزکردن موازی داشته باشد');
 });

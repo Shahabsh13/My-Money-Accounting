@@ -23,7 +23,7 @@ const path = require('node:path');
 
 const rootArg = (process.argv.find((value) => value.startsWith('--root=')) || '').split('=')[1];
 const ROOT = rootArg ? path.resolve(rootArg) : path.resolve(__dirname, '..', '..');
-const SCRIPTS = path.join(ROOT, 'app/src/main/assets/src/scripts');
+const SCRIPTS = path.join(ROOT, 'webview-reference/assets/src/scripts');
 const CHECK = process.argv.includes('--check');
 
 /* حذف توضیحات بدون تغییر ساختار رشته‌ها و بدون بلعیدن «//» داخل رشته‌ها */
@@ -64,7 +64,7 @@ function stripComments(source) {
  * یا در src/storage/write-guard.js تعریف می‌کند؛ اگر آن پوشه پویش نشود، رجیستری «مدخل مرده»
  * به‌نظر می‌رسد.
  */
-const STORAGE = path.join(ROOT, 'app/src/main/assets/src/storage');
+const STORAGE = path.join(ROOT, 'webview-reference/assets/src/storage');
 const sources = [
   ...fs.readdirSync(SCRIPTS).filter((file) => file.endsWith('.js')).map((file) => ({ file, full: path.join(SCRIPTS, file) })),
   ...(fs.existsSync(STORAGE)
@@ -181,7 +181,7 @@ const inventory = [...findings.values()]
   .sort((a, b) => a.key.localeCompare(b.key));
 
 let registry = null;
-try { registry = require(path.join(ROOT, 'app/src/main/assets/src/storage/keys.js')); } catch (error) { registry = null; }
+try { registry = require(path.join(ROOT, 'webview-reference/assets/src/storage/keys.js')); } catch (error) { registry = null; }
 
 if (!CHECK) {
   process.stdout.write(JSON.stringify({

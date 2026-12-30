@@ -25,7 +25,7 @@
 
 ## ۱) دامنه، روش و محدودیت‌ها
 
-**دامنه:** کل دارایی‌های وب (`app/src/main/assets`)، پوسته‌ی اندروید (`MainActivity.java`)، آزمون‌ها (`tests/`)، پیکربندی بیلد، و ورکفلوی CI.
+**دامنه:** کل دارایی‌های وب (`webview-reference/assets`)، پوسته‌ی اندروید (`MainActivity.java`)، آزمون‌ها (`tests/`)، پیکربندی بیلد، و ورکفلوی CI.
 
 **روش (همه با شواهد قابل بازتولید):**
 - تحلیل ایستا با `python3`/`grep` روی ۱۳۵ اسکریپت و ۹۹ فایل CSS (شمارش کلیدها، توکن‌های DOM، انتخابگرها، `!important`، observerها).
@@ -366,10 +366,10 @@ state در React (کل آرایه‌ها) ──useEffect──▶ JSON.stringif
 
 ## پیوست ب) فایل‌های بررسی‌شده
 
-- `app/src/main/assets/index.html` (۱۳۵ ارجاع اسکریپت، ۹۹ ارجاع استایل)
-- ۱۳۵ اسکریپت در `app/src/main/assets/src/scripts/` (تحلیل کامل) و خواندن تفصیلی: `029`, `004`, `005`, `108`, `203`, `205`, `214`, `225`, `235`, `067-inline` (بخش‌های ذخیره‌سازی/بکاپ/مقیاس)
-- ۹۹ فایل CSS در `app/src/main/assets/src/styles/` (تحلیل کامل) + خواندن تفصیلی `011`, `042`, `051`, `052`, `012`, `210`
-- `app/src/main/java/com/maymoney/app/MainActivity.java` · `app/src/main/AndroidManifest.xml` · `app/build.gradle` · `settings.gradle` · `gradle.properties` · `version.properties` · `gradle/wrapper/*`
+- `webview-reference/assets/index.html` (۱۳۵ ارجاع اسکریپت، ۹۹ ارجاع استایل)
+- ۱۳۵ اسکریپت در `webview-reference/assets/src/scripts/` (تحلیل کامل) و خواندن تفصیلی: `029`, `004`, `005`, `108`, `203`, `205`, `214`, `225`, `235`, `067-inline` (بخش‌های ذخیره‌سازی/بکاپ/مقیاس)
+- ۹۹ فایل CSS در `webview-reference/assets/src/styles/` (تحلیل کامل) + خواندن تفصیلی `011`, `042`, `051`, `052`, `012`, `210`
+- `webview-reference/MainActivity.java` · `app/src/main/AndroidManifest.xml` · `app/build.gradle` · `settings.gradle` · `gradle.properties` · `version.properties` · `gradle/wrapper/*`
 - `tests/*.test.cjs` (۴ فایل، خواندن کامل) · `package.json` · `.github/workflows/build-debug-apk.yml` (روی شاخه‌ی هدف)
 - `src/MANIFEST.txt` (۲۱۱ ردیف) · `README-BUILD.md` · `keystore.properties.example` · `.gitignore`
 

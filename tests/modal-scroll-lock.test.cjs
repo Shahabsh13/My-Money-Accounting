@@ -7,7 +7,7 @@ function setup(){
  for(const el of [page,scroller]){Object.defineProperty(el,'scrollHeight',{value:500});Object.defineProperty(el,'clientHeight',{value:100});}
  Object.defineProperty(horizontal,'scrollWidth',{value:300});Object.defineProperty(horizontal,'clientWidth',{value:100});
  page.scrollTop=123;
- w.eval(fs.readFileSync('app/src/main/assets/src/scripts/227-modal-scroll-lock.js','utf8'));
+ w.eval(fs.readFileSync('webview-reference/assets/src/scripts/227-modal-scroll-lock.js','utf8'));
  const wheel=(el,deltaY,deltaX=0)=>{const e=new w.WheelEvent('wheel',{deltaX,deltaY,bubbles:true,cancelable:true});el.dispatchEvent(e);return e.defaultPrevented;};
  return{dom,w,page,scroller,horizontal,modal:w.document.getElementById('modal'),wheel};
 }

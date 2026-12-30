@@ -17,12 +17,12 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const { loadAccountingKernel } = require('./helpers/production-slices.cjs');
-const ledgerDomain = require('../app/src/main/assets/src/domain/ledger.js');
-const numbersDomain = require('../app/src/main/assets/src/domain/numbers.js');
+const ledgerDomain = require('../webview-reference/assets/src/domain/ledger.js');
+const numbersDomain = require('../webview-reference/assets/src/domain/numbers.js');
 const kernel = loadAccountingKernel();
 
 const root = path.resolve(__dirname, '..');
-const bundlePath = path.join(root, 'app/src/main/assets/src/scripts/067-inline.js');
+const bundlePath = path.join(root, 'webview-reference/assets/src/scripts/067-inline.js');
 const bundle = fs.readFileSync(bundlePath, 'utf8');
 
 const ACCOUNTS = [

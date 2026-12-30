@@ -14,8 +14,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const ledger = require('../app/src/main/assets/src/domain/ledger.js');
-const accountsDomain = require('../app/src/main/assets/src/domain/accounts.js');
+const ledger = require('../webview-reference/assets/src/domain/ledger.js');
+const accountsDomain = require('../webview-reference/assets/src/domain/accounts.js');
 const { loadAccountingKernel } = require('./helpers/production-slices.cjs');
 const { makeAccounts, makeTransactions, expandAccounts } = require('./helpers/reporting-corpus.cjs');
 

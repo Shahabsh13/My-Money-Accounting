@@ -1,7 +1,7 @@
 /*
  * آزمون‌های نسخه‌ی پشتیبان رمزگذاری‌شده (مرحله ۲)
  *
- * کد تحت آزمون: app/src/main/assets/src/scripts/203-hesabno-accessibility-and-encrypted-backup.js
+ * کد تحت آزمون: webview-reference/assets/src/scripts/203-hesabno-accessibility-and-encrypted-backup.js
  * (همان مسیری که کاربر از دکمه‌ی «پشتیبان رمزگذاری‌شده» استفاده می‌کند)
  *
  * آزمون خودِ UI واقعی را کلیک می‌کند: خروجی AES-GCM/PBKDF2 با WebCrypto نود رمزگشایی
@@ -20,7 +20,7 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 
 const root = path.resolve(__dirname, '..');
 const backupScript = fs.readFileSync(
-  path.join(root, 'app/src/main/assets/src/scripts/203-hesabno-accessibility-and-encrypted-backup.js'),
+  path.join(root, 'webview-reference/assets/src/scripts/203-hesabno-accessibility-and-encrypted-backup.js'),
   'utf8'
 );
 

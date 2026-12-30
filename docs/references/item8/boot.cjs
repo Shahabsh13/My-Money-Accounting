@@ -3,7 +3,7 @@ const {chromium}=require('/tmp/pwn/node_modules/playwright');
 const REPO='/workspace/projects/2f9d04e1-293c-4b50-81d7-f5374d2a7c14/work/item8-clone';
 const {serve}=require(REPO+'/tools/bench/local-server.cjs');
 async function boot(seed,{theme='dark',bridge=null,clock=null}={}){
-  const server=await serve(REPO+'/app/src/main/assets');
+  const server=await serve(REPO+'/webview-reference/assets');
   const browser=await chromium.launch({args:['--font-render-hinting=none']});
   const ctx=await browser.newContext({viewport:{width:393,height:873},deviceScaleFactor:+(process.env.DSF||1),isMobile:true,hasTouch:true,locale:'fa-IR',timezoneId:'Asia/Tehran'});
   const page=await ctx.newPage();

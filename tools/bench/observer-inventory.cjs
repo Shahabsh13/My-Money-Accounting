@@ -18,7 +18,7 @@ const path = require('node:path');
 const { serve } = require('./local-server.cjs');
 const rootArg = (process.argv.find((value) => value.startsWith('--root=')) || '').split('=')[1];
 const ROOT = rootArg ? path.resolve(rootArg) : (process.argv[2] && !process.argv[2].startsWith('--') ? path.resolve(process.argv[2]) : path.resolve(__dirname, '..', '..'));
-const ASSETS = path.join(ROOT, 'app/src/main/assets');
+const ASSETS = path.join(ROOT, 'webview-reference/assets');
 const SCRIPTS = path.join(ASSETS, 'src/scripts');
 
 /* ---------------- ۱) اسکن ایستا ---------------- */

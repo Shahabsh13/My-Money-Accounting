@@ -13,7 +13,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const SOURCE = path.join(ROOT, 'app', 'src', 'main', 'assets', 'src', 'scripts', '066-inline.js');
+const SOURCE = path.join(ROOT, 'webview-reference', 'assets', 'src', 'scripts', '066-inline.js');
 const OUT = path.join(ROOT, 'app', 'src', 'main', 'assets', 'native', 'bank-logos.json');
 
 function logos() {

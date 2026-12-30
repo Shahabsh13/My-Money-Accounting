@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { bootApp, closeApp, wait } = require('./helpers/app-boot.cjs');
 
-const java = fs.readFileSync('app/src/main/java/com/maymoney/app/MainActivity.java', 'utf8');
+const java = fs.readFileSync('webview-reference/MainActivity.java', 'utf8');
 
 function extractJavaString(startMarker, endMarker) {
   const start = java.indexOf(startMarker);

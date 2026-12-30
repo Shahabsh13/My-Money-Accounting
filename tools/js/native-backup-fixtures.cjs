@@ -17,7 +17,7 @@ const vm = require("vm");
 const crypto = require("crypto");
 
 const root = path.resolve(__dirname, "..", "..");
-const scripts = path.join(root, "app/src/main/assets/src/scripts");
+const scripts = path.join(root, "webview-reference/assets/src/scripts");
 const OUTPUT = path.join(root, "app/src/test/resources/backup/js-backup-fixtures.json");
 const TODAY = "1405/09/22";
 
@@ -49,7 +49,7 @@ function load067(validateResetData) {
   return context;
 }
 
-const backupJs = require(path.join(root, "app/src/main/assets/src/domain/backup.js"));
+const backupJs = require(path.join(root, "webview-reference/assets/src/domain/backup.js"));
 
 /* ---------- دادهٔ مصنوعی ---------- */
 const accounts = [

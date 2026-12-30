@@ -17,7 +17,7 @@ const path = require('node:path');
 const { JSDOM } = require('jsdom');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const SCRIPT = path.join(ROOT, 'app', 'src', 'main', 'assets', 'src', 'scripts', '217-hesabno-first-run-profile.js');
+const SCRIPT = path.join(ROOT, 'webview-reference', 'assets', 'src', 'scripts', '217-hesabno-first-run-profile.js');
 const OUT = path.join(ROOT, 'app', 'src', 'test', 'resources', 'onboarding', 'js-onboarding-fixtures.json');
 const NAV_GUARD_MS = 260; // > ONBOARDING_NAV_GUARD_MS (210) of 217
 

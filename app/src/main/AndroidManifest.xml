@@ -36,35 +36,11 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false">
-        <activity
-            android:name=".MainActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
-        <!-- گیرنده‌ی زمان‌سنج ۴ روز عدم ورود به برنامه و بازیابی زمان‌سنج پس از روشن شدن گوشی -->
-        <receiver android:name=".MainActivity$DailyReminderReceiver" android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.TIME_SET" />
-                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-            </intent-filter>
-        </receiver>
-        <receiver
-            android:name=".MainActivity$InactivityReminderReceiver"
-            android:enabled="true"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="com.maymoney.app.ACTION_INACTIVITY_REMINDER" />
-            </intent-filter>
-        </receiver>
+        <!--
+          فاز D (D-3، ۲۰۲۶-۱۲-۳۰): WebView (MainActivity، پل HnBridge، assets رابط و گیرنده‌های یادآور آن) از برنامه حذف شد؛ مرجع رفتار و
+          آزمون‌ها در webview-reference/ (بیرون از APK). launcher هر build type در manifest خودش است: nativeApp و release ⇒
+          nativeapp.NativeAppActivity (src/nativeApp)، debug ⇒ «پیش‌نمایش Native» (src/debug).
+        -->
     </application>
 
 </manifest>

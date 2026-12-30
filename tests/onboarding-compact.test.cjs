@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const {JSDOM}=require('jsdom');
-const root='app/src/main/assets/';
+const root='webview-reference/assets/';
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const waitForStepMotion=()=>wait(280);
 test('first-run intro offers Skip on all four slides while Next remains available',()=>{
@@ -223,7 +223,7 @@ test('Drive fallback explains website download instead of silently opening local
  }finally{dom.window.close();}
 });
 test('native Drive picker is visible to Android and uses an explained web fallback',()=>{
- const java=fs.readFileSync('app/src/main/java/com/maymoney/app/MainActivity.java','utf8');
+ const java=fs.readFileSync('webview-reference/MainActivity.java','utf8');
  const method=java.slice(java.indexOf('public boolean pickCloudBackupToRestore()'),java.indexOf('private void showCloudDriveWebsiteFallback()'));
  assert.ok(method.includes('driveIntent.setPackage("com.google.android.apps.docs")'));
  assert.ok(!method.includes('ACTION_OPEN_DOCUMENT'));
@@ -231,7 +231,7 @@ test('native Drive picker is visible to Android and uses an explained web fallba
  assert.match(fs.readFileSync('app/src/main/AndroidManifest.xml','utf8'),/<queries>[\s\S]*com.google.android.apps.docs[\s\S]*<\/queries>/);
 });
 test('daily reminders schedule natively on save, resume and after delivery, boot or clock changes',()=>{
- const java=fs.readFileSync('app/src/main/java/com/maymoney/app/MainActivity.java','utf8');
+ const java=fs.readFileSync('webview-reference/MainActivity.java','utf8');
  const save=java.slice(java.indexOf('public boolean saveDailyReminderConfig'),java.indexOf('public boolean scheduleInactivityReminder'));
  assert.ok(save.includes('scheduleDailyReminder(MainActivity.this)'));
  const scheduling=java.slice(java.indexOf('public static void scheduleDailyReminder'),java.indexOf('public static final String ACTION_INACTIVITY_REMINDER'));

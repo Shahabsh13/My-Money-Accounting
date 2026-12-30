@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const shell=fs.readFileSync('app/src/main/assets/src/scripts/067-inline.js','utf8');
+const shell=fs.readFileSync('webview-reference/assets/src/scripts/067-inline.js','utf8');
 test('account picker pins follow the selected group, active status and excluded account',()=>{
  const match=shell.match(/ne=M\.useMemo\(\(\)=>(a\.filter\(Ce=>Ce\.active&&Ce\.pinned[^;]+?)\),\[a,U,f\]\)/);
  assert.ok(match,'pins must recompute when the active group changes');

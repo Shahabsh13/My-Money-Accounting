@@ -22,8 +22,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..", "..");
-const SCRIPT = path.join(root, "app/src/main/assets/src/scripts/067-inline.js");
-const SCRIPT_142 = path.join(root, "app/src/main/assets/src/scripts/142-hesabno-check-settlement-date.js");
+const SCRIPT = path.join(root, "webview-reference/assets/src/scripts/067-inline.js");
+const SCRIPT_142 = path.join(root, "webview-reference/assets/src/scripts/142-hesabno-check-settlement-date.js");
 const OUTPUT = path.join(root, "app/src/test/resources/reports/js-reports-preferences-fixtures.json");
 
 const TODAY = "1405/09/19";

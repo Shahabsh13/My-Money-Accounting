@@ -34,7 +34,7 @@ class BankLogoRepositoryImplTest {
     /** فاز D (D-2): فایل بومی همان شیء اسکریپت مرجع WebView است (همان کلیدها به همان ترتیب و همان data URLها). */
     @Test
     fun nativeAssetEqualsTheWebViewLogoScript() {
-        val reference = listOf("src/main/assets/src/scripts/066-inline.js", "app/src/main/assets/src/scripts/066-inline.js")
+        val reference = listOf("../webview-reference/assets/src/scripts/066-inline.js", "webview-reference/assets/src/scripts/066-inline.js")
             .map(::File).first { it.exists() }
         val native = BankLogoRepositoryImpl.parse(asset.readText())
         val webView = BankLogoRepositoryImpl.parse(reference.readText())

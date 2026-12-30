@@ -2,7 +2,7 @@
  * آزمون‌های اعتبارسنجی و بازیابی نسخه‌ی پشتیبان (مرحله ۲)
  *
  * کد تحت آزمون: بخش هسته‌ی پشتیبان/ریست در
- *   app/src/main/assets/src/scripts/108-hesabno-complete-reset-flow.js
+ *   webview-reference/assets/src/scripts/108-hesabno-complete-reset-flow.js
  * یعنی `backupKeys` و توابع واقعی:
  *   window.__hesabnoCaptureResetData / __hesabnoValidateResetData / __hesabnoRestoreResetData
  *
@@ -17,7 +17,7 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 const resetFlowSource = fs.readFileSync(
-  path.join(root, 'app/src/main/assets/src/scripts/108-hesabno-complete-reset-flow.js'),
+  path.join(root, 'webview-reference/assets/src/scripts/108-hesabno-complete-reset-flow.js'),
   'utf8'
 );
 
@@ -233,7 +233,7 @@ test('backup restore refuses silently dropped writes and keeps the previous data
 });
 
 const coreBundle = fs.readFileSync(
-  path.join(root, 'app/src/main/assets/src/scripts/067-inline.js'),
+  path.join(root, 'webview-reference/assets/src/scripts/067-inline.js'),
   'utf8'
 );
 
@@ -325,10 +325,10 @@ test('local snapshots strip recursive local_snapshots/exported_files and restore
     'ge() باید از تو در تو شدن نقاط بازگشت و تاریخچه‌ی خروجی‌ها جلوگیری کند'
   );
   const storageStatusStyle = fs.readFileSync(
-    path.join(root, 'app/src/main/assets/src/styles/235-hesabno-text-root-and-display-stability.css'),
+    path.join(root, 'webview-reference/assets/src/styles/235-hesabno-text-root-and-display-stability.css'),
     'utf8'
   );
-  const index = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
+  const index = fs.readFileSync(path.join(root, 'webview-reference/assets/index.html'), 'utf8');
   assert.match(coreBundle, /id:"hesabno-storage-status-card"/, 'کارت قدیمی در bundle برای پشتیبان‌گیری باقی مانده است');
   assert.match(storageStatusStyle, /#hesabno-storage-status-card\s*\{\s*display:\s*none\s*!important;/,
     'کارت سنجش localStorage نباید به‌عنوان فضای کل برنامه نمایش داده شود');
@@ -343,11 +343,11 @@ test('local snapshots strip recursive local_snapshots/exported_files and restore
 
 test('external attachment offloading supports 10,000 transactions with attachments and persists across reinstall', () => {
   const writeGuardModuleSource = fs.readFileSync(
-    path.join(root, 'app/src/main/assets/src/storage/write-guard.js'),
+    path.join(root, 'webview-reference/assets/src/storage/write-guard.js'),
     'utf8'
   );
   const guardInstallerSource = fs.readFileSync(
-    path.join(root, 'app/src/main/assets/src/scripts/000a-hesabno-storage-write-guard.js'),
+    path.join(root, 'webview-reference/assets/src/scripts/000a-hesabno-storage-write-guard.js'),
     'utf8'
   );
 

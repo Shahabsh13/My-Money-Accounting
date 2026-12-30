@@ -30,7 +30,7 @@ const FIRST_RUN_DONE = {
   'hesabno:first_run_intro_done': 'true',
 };
 
-const scriptsDir = path.join(__dirname, '..', 'app', 'src', 'main', 'assets', 'src', 'scripts');
+const scriptsDir = path.join(__dirname, '..', 'webview-reference', 'assets', 'src', 'scripts');
 /* ۰۶۷ بستهٔ اصلی است و برچسب‌هایش را ۰۹۹ پنهان می‌کند؛ ۰۹۹ خودش قاعده را در regex دارد */
 const CODE_OWNER_LAYERS = new Set(['067-inline.js', '099-hesabno-hide-account-code-metadata.js']);
 

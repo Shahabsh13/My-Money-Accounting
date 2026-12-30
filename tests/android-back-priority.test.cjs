@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const activity = fs.readFileSync(path.join(root, 'app/src/main/java/com/maymoney/app/MainActivity.java'), 'utf8');
+const activity = fs.readFileSync(path.join(root, 'webview-reference/MainActivity.java'), 'utf8');
 
 function methodBody(signature, nextSignature) {
   const start = activity.indexOf(signature);

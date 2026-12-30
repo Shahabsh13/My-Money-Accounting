@@ -24,10 +24,10 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const { bundle, loadAccountingKernel } = require('./helpers/production-slices.cjs');
-const domainAccounts = require('../app/src/main/assets/src/domain/accounts.js');
-const domainReports = require('../app/src/main/assets/src/domain/reports.js');
-const domainNumbers = require('../app/src/main/assets/src/domain/numbers.js');
-const reportService = require('../app/src/main/assets/src/application/report-service.js');
+const domainAccounts = require('../webview-reference/assets/src/domain/accounts.js');
+const domainReports = require('../webview-reference/assets/src/domain/reports.js');
+const domainNumbers = require('../webview-reference/assets/src/domain/numbers.js');
+const reportService = require('../webview-reference/assets/src/application/report-service.js');
 
 const kernel = loadAccountingKernel();
 
@@ -372,19 +372,19 @@ test('application report service builds the same totals the core would produce',
 test('the domain layer is pure: no DOM, no storage, no global state', () => {
   const stripComments = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
   for (const file of ['numbers.js', 'accounts.js', 'reports.js']) {
-    const source = stripComments(fs.readFileSync(path.join(__dirname, '..', 'app/src/main/assets/src/domain', file), 'utf8'));
+    const source = stripComments(fs.readFileSync(path.join(__dirname, '..', 'webview-reference/assets/src/domain', file), 'utf8'));
     for (const forbidden of ['document.', 'window.', 'localStorage', 'sessionStorage', 'fetch(', 'XMLHttpRequest']) {
       assert.equal(source.includes(forbidden), false, `${file} نباید به ${forbidden} وابسته باشد`);
     }
   }
-  const service = stripComments(fs.readFileSync(path.join(__dirname, '..', 'app/src/main/assets/src/application/report-service.js'), 'utf8'));
+  const service = stripComments(fs.readFileSync(path.join(__dirname, '..', 'webview-reference/assets/src/application/report-service.js'), 'utf8'));
   for (const forbidden of ['document.', 'window.', 'localStorage', 'sessionStorage']) {
     assert.equal(service.includes(forbidden), false, `report-service نباید به ${forbidden} وابسته باشد`);
   }
 });
 
 test('the domain layer is not loaded by index.html yet (zero boot cost)', () => {
-  const indexHtml = fs.readFileSync(path.join(__dirname, '..', 'app/src/main/assets/index.html'), 'utf8');
+  const indexHtml = fs.readFileSync(path.join(__dirname, '..', 'webview-reference/assets/index.html'), 'utf8');
   assert.equal(/src\/domain\//.test(indexHtml), false, 'تا مرحله ۷ هیچ فایل دامنه‌ای در index.html بارگذاری نمی‌شود');
 });
 

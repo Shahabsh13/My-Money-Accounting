@@ -3,7 +3,7 @@ package com.maymoney.app.core.format
 import com.maymoney.app.domain.JalaliCalendar
 
 /**
- * یک‌به‌یک از `app/src/main/assets/src/domain/numbers.js` پورت شده است.
+ * یک‌به‌یک از `webview-reference/assets/src/domain/numbers.js` پورت شده است.
  *
  * قواعد این فایل رفتار فعلی برنامهٔ WebView است، نه یک پیاده‌سازی «بهتر»:
  * ارقام، جداکننده‌ها، گرد کردن و ناهمخوانی‌های شناخته‌شده باید عیناً حفظ شوند.

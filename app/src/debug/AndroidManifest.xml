@@ -6,7 +6,7 @@
             android:exported="true"
             android:label="پیش‌نمایش Native"
             android:theme="@style/AppTheme">
-            <!-- فقط نسخهٔ debug: آیکون جدای «پیش‌نمایش Native» برای تست روی گوشی بدون adb. launcher اصلی همان MainActivity است. -->
+            <!-- فقط نسخهٔ debug: launcher «پیش‌نمایش Native» (منوی آزمایشی، پایگاه پیش‌نمایش). از فاز D (D-3) WebView در هیچ build type نیست. -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
