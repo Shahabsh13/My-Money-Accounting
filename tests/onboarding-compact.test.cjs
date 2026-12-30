@@ -240,7 +240,11 @@ test('daily reminders schedule natively on save, resume and after delivery, boot
  assert.ok(scheduling.includes('alarms.setAndAllowWhileIdle'));
  assert.ok(scheduling.includes('postStaticNotification(context,'));
  for(const action of ['ACTION_BOOT_COMPLETED','ACTION_TIME_CHANGED','ACTION_TIMEZONE_CHANGED','ACTION_MY_PACKAGE_REPLACED'])assert.ok(scheduling.includes(action));
- assert.match(fs.readFileSync('app/src/main/AndroidManifest.xml','utf8'),/DailyReminderReceiver" android:exported="false"/);
+ // Phase D (D-3): the WebView receiver left the app manifest; the installed app's native receiver carries the same filters.
+ assert.doesNotMatch(fs.readFileSync('app/src/main/AndroidManifest.xml','utf8'),/DailyReminderReceiver/);
+ const nativeManifest=fs.readFileSync('app/src/nativeApp/AndroidManifest.xml','utf8');
+ assert.match(nativeManifest,/<receiver android:name="\.nativeapp\.ReminderReceiver" android:exported="false">/);
+ for(const action of ['BOOT_COMPLETED','TIME_SET','TIMEZONE_CHANGED','MY_PACKAGE_REPLACED'])assert.ok(nativeManifest.includes(`android.intent.action.${action}`),action);
 });
 test('account lists keep pinned quick-access panels but omit root-code labels',()=>{
  const shell=fs.readFileSync(root+'src/scripts/067-inline.js','utf8');
