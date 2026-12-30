@@ -72,6 +72,9 @@ class AccountLinkSqlTest {
         val store = version1()
         AppDatabaseMigrations.SCHEMA_1_2.forEach { store.exec(it) }
         val counts = AppDatabaseMigrations.backfill(store::rows, store::exec)
+        // B156: پایگاه زمان اجرا همیشه آخرین نسخه است (پیوند و تغییر نام جدول‌های نسخهٔ ۳ را هم می‌خوانند).
+        AppDatabaseMigrations.SCHEMA_2_3.forEach { store.exec(it) }
+        AppDatabaseMigrations.backfillSide(store::rows, store::exec)
         return store to counts
     }
 

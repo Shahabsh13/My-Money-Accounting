@@ -7,4 +7,6 @@ data class CompoundSignatureRow(
     val feeAccountRef: String,
     val positiveFeeSum: Long,
     val documentCount: Long,
+    val legAccountIds: String? = null,
+    val feeAccountRefId: String? = null,
 )

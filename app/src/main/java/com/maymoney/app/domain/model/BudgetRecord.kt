@@ -21,4 +21,6 @@ data class BudgetRecord(
     val rollover: Boolean,
     /** «آستانه هشدار مصرف» ذخیره‌شده (B59، تصمیم مالک 2026-12-22: رنگ کارت از همین درصد زرد می‌شود)؛ null یعنی نیست. */
     val alertThresholdPercent: Long? = null,
+    /** B156: شناسهٔ سرفصل پیوندخوردهٔ [category] (ستون `budgets.categoryId`)؛ null = تطبیق با نام. */
+    val categoryId: String? = null,
 )

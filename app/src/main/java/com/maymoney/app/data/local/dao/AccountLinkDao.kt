@@ -5,6 +5,8 @@ import androidx.room.Query
 import com.maymoney.app.data.local.entity.TransactionEntity
 import com.maymoney.app.data.local.entity.TransactionLegEntity
 import com.maymoney.app.data.local.query.AccountLinkSql
+import com.maymoney.app.data.local.query.ArchiveLinkRow
+import com.maymoney.app.data.local.query.SideLinkRow
 import com.maymoney.app.domain.model.AccountLinkTarget
 import com.maymoney.app.domain.model.DocumentAccountRefs
 import com.maymoney.app.domain.model.LegAccountRef
@@ -70,4 +72,75 @@ interface AccountLinkDao {
 
     @Query(AccountLinkSql.SET_COMPOUND_LABELS)
     suspend fun setCompoundLabels(rowId: Long, account: String?, destinationAccount: String?)
+
+    // ── B156 ──
+
+    @Query(AccountLinkSql.RENAME_AUTO_TITLE_CATEGORY)
+    suspend fun renameAutoTitleCategory(id: String, name: String)
+
+    @Query(AccountLinkSql.RENAME_AUTO_TITLE_TRANSFER)
+    suspend fun renameAutoTitleTransfer(id: String, name: String)
+
+    @Query(AccountLinkSql.SET_COMPOUND_LABELS_AND_TITLE)
+    suspend fun setCompoundLabelsAndTitle(rowId: Long, account: String?, destinationAccount: String?, title: String?)
+
+    @Query(AccountLinkSql.SIDE_LINKS)
+    suspend fun sideLinks(): List<SideLinkRow>
+
+    @Query(AccountLinkSql.SET_BUDGET_CATEGORY)
+    suspend fun setBudgetCategory(rowId: Long, id: String?)
+
+    @Query(AccountLinkSql.SET_RECURRING_CATEGORY)
+    suspend fun setRecurringCategory(rowId: Long, id: String?)
+
+    @Query(AccountLinkSql.SET_RECURRING_FROM)
+    suspend fun setRecurringFrom(rowId: Long, id: String?)
+
+    @Query(AccountLinkSql.SET_RECURRING_TO)
+    suspend fun setRecurringTo(rowId: Long, id: String?)
+
+    @Query(AccountLinkSql.SET_SHORTCUT_FROM)
+    suspend fun setShortcutFrom(rowId: Long, id: String?)
+
+    @Query(AccountLinkSql.SET_SHORTCUT_TO)
+    suspend fun setShortcutTo(rowId: Long, id: String?)
+
+    @Query(AccountLinkSql.SET_LOAN_DESTINATION)
+    suspend fun setLoanDestination(rowId: Long, id: String?)
+
+    @Query(AccountLinkSql.SET_LOAN_DOWN_PAYMENT)
+    suspend fun setLoanDownPayment(rowId: Long, id: String?)
+
+    @Query(AccountLinkSql.SET_LOAN_LOTTERY)
+    suspend fun setLoanLottery(rowId: Long, id: String?)
+
+    @Query(AccountLinkSql.SET_LOAN_UPFRONT_FEE)
+    suspend fun setLoanUpfrontFee(rowId: Long, id: String?)
+
+    @Query(AccountLinkSql.SET_INSTALLMENT_PAID_FROM)
+    suspend fun setInstallmentPaidFrom(rowId: Long, id: String?)
+
+    @Query(AccountLinkSql.RENAME_BUDGETS)
+    suspend fun renameBudgets(id: String, name: String)
+
+    @Query(AccountLinkSql.RENAME_RECURRING)
+    suspend fun renameRecurring(id: String, name: String)
+
+    @Query(AccountLinkSql.RENAME_SHORTCUTS)
+    suspend fun renameShortcuts(id: String, name: String)
+
+    @Query(AccountLinkSql.RENAME_LOANS)
+    suspend fun renameLoans(id: String, name: String)
+
+    @Query(AccountLinkSql.RENAME_INSTALLMENTS)
+    suspend fun renameInstallments(id: String, name: String)
+
+    @Query(AccountLinkSql.ARCHIVES)
+    suspend fun archives(): List<ArchiveLinkRow>
+
+    @Query(AccountLinkSql.SET_ARCHIVE_LINKS)
+    suspend fun setArchiveLinks(rowId: Long, linksJson: String?)
+
+    @Query(AccountLinkSql.SET_ARCHIVE)
+    suspend fun setArchive(rowId: Long, transactionsJson: String?, linksJson: String?)
 }

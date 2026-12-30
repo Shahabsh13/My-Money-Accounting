@@ -17,4 +17,6 @@ data class CompoundLegSum(
     val hasCheck: Boolean,
     val checkStatus: String?,
     val checkDebtCanceled: Boolean?,
+    /** شناسهٔ سرفصل پیوندخوردهٔ ردیف‌ها (B156)؛ null = تطبیق با [account]. */
+    val accountId: String? = null,
 )

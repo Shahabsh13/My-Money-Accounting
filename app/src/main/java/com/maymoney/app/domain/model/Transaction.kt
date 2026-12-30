@@ -41,4 +41,9 @@ data class Transaction(
     val check: EmbeddedCheck?,
     /** کلیدهای ناشناخته/قدیمی، null صریح یا مقادیر با نوع غیرمنتظره، به‌صورت JSON؛ برای حفظ بی‌اتلاف داده. */
     val extraJson: String?,
+    /**
+     * B156: شناسه‌های سرفصل پیوندخورده کنار نام‌ها (فقط از پایگاه Room پر می‌شود؛ JSON پشتیبان/WebView هرگز آن را ندارد و نمی‌نویسد).
+     * مانده‌ها و گزارش‌ها سند را با همین شناسه‌ها به سرفصل می‌بندند و فقط شناسهٔ null به نام برمی‌گردد.
+     */
+    val accountLinks: DocumentAccountLinks = DocumentAccountLinks.NONE,
 )

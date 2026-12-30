@@ -2,8 +2,20 @@ package com.maymoney.app.di
 
 import android.content.Context
 import androidx.room.Room
+import com.maymoney.app.data.local.dao.BudgetDao
+import com.maymoney.app.data.local.dao.FiscalYearDao
+import com.maymoney.app.data.local.dao.InstallmentDao
+import com.maymoney.app.data.local.dao.LinkingBudgetDao
+import com.maymoney.app.data.local.dao.LinkingFiscalYearDao
+import com.maymoney.app.data.local.dao.LinkingInstallmentDao
+import com.maymoney.app.data.local.dao.LinkingLoanDao
+import com.maymoney.app.data.local.dao.LinkingRecurringRuleDao
+import com.maymoney.app.data.local.dao.LinkingShortcutDao
 import com.maymoney.app.data.local.dao.LinkingTransactionDao
 import com.maymoney.app.data.local.dao.LinkingTransactionLegDao
+import com.maymoney.app.data.local.dao.LoanDao
+import com.maymoney.app.data.local.dao.RecurringRuleDao
+import com.maymoney.app.data.local.dao.ShortcutDao
 import com.maymoney.app.data.local.dao.TransactionDao
 import com.maymoney.app.data.local.dao.TransactionLegDao
 import com.maymoney.app.data.local.db.AccountLinker
@@ -26,8 +38,8 @@ import com.maymoney.app.data.repository.BudgetPageRepositoryImpl
 import com.maymoney.app.data.repository.BudgetRepositoryImpl
 import com.maymoney.app.data.repository.CatalogRepositoryImpl
 import com.maymoney.app.data.repository.ChequePageRepositoryImpl
-import com.maymoney.app.data.repository.ChequeWriteRepositoryImpl
 import com.maymoney.app.data.repository.ChequeRepositoryImpl
+import com.maymoney.app.data.repository.ChequeWriteRepositoryImpl
 import com.maymoney.app.data.repository.CloudDriveStatusRepositoryImpl
 import com.maymoney.app.data.repository.DevicePermissionRepositoryImpl
 import com.maymoney.app.data.repository.FiscalYearPageRepositoryImpl
@@ -146,15 +158,23 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
     private val linkedTransactionDao: TransactionDao by lazy { LinkingTransactionDao(database.transactionDao(), database.accountLinkDao(), accountLinker) }
     private val linkedTransactionLegDao: TransactionLegDao by lazy { LinkingTransactionLegDao(database.transactionLegDao(), accountLinker) }
 
+    // B156: نام‌های سرفصل بیرون از اسناد و اسناد بایگانی سال‌های بسته هم با شناسه پیوند می‌خورند (همهٔ نوشتن‌کننده‌ها از این DAOها).
+    private val linkedBudgetDao: BudgetDao by lazy { LinkingBudgetDao(database.budgetDao(), accountLinker) }
+    private val linkedRecurringRuleDao: RecurringRuleDao by lazy { LinkingRecurringRuleDao(database.recurringRuleDao(), accountLinker) }
+    private val linkedShortcutDao: ShortcutDao by lazy { LinkingShortcutDao(database.shortcutDao(), accountLinker) }
+    private val linkedLoanDao: LoanDao by lazy { LinkingLoanDao(database.loanDao(), accountLinker) }
+    private val linkedInstallmentDao: InstallmentDao by lazy { LinkingInstallmentDao(database.installmentDao(), accountLinker) }
+    private val linkedFiscalYearDao: FiscalYearDao by lazy { LinkingFiscalYearDao(database.fiscalYearDao(), accountLinker) }
+
     val accountRepository: AccountRepository by lazy { AccountRepositoryImpl(database.accountDao(), transactionRunner) }
     val transactionRepository: TransactionRepository by lazy { TransactionRepositoryImpl(linkedTransactionDao, linkedTransactionLegDao, transactionRunner) }
     val chequeRepository: ChequeRepository by lazy { ChequeRepositoryImpl(database.chequeDao(), transactionRunner) }
-    val loanRepository: LoanRepository by lazy { LoanRepositoryImpl(database.loanDao(), transactionRunner) }
-    val installmentRepository: InstallmentRepository by lazy { InstallmentRepositoryImpl(database.installmentDao(), transactionRunner) }
-    val budgetRepository: BudgetRepository by lazy { BudgetRepositoryImpl(database.budgetDao(), transactionRunner) }
-    val fiscalYearRepository: FiscalYearRepository by lazy { FiscalYearRepositoryImpl(database.fiscalYearDao(), transactionRunner) }
-    val shortcutRepository: ShortcutRepository by lazy { ShortcutRepositoryImpl(database.shortcutDao(), transactionRunner) }
-    val recurringRuleRepository: RecurringRuleRepository by lazy { RecurringRuleRepositoryImpl(database.recurringRuleDao(), transactionRunner) }
+    val loanRepository: LoanRepository by lazy { LoanRepositoryImpl(linkedLoanDao, transactionRunner) }
+    val installmentRepository: InstallmentRepository by lazy { InstallmentRepositoryImpl(linkedInstallmentDao, transactionRunner) }
+    val budgetRepository: BudgetRepository by lazy { BudgetRepositoryImpl(linkedBudgetDao, transactionRunner) }
+    val fiscalYearRepository: FiscalYearRepository by lazy { FiscalYearRepositoryImpl(linkedFiscalYearDao, transactionRunner) }
+    val shortcutRepository: ShortcutRepository by lazy { ShortcutRepositoryImpl(linkedShortcutDao, transactionRunner) }
+    val recurringRuleRepository: RecurringRuleRepository by lazy { RecurringRuleRepositoryImpl(linkedRecurringRuleDao, transactionRunner) }
     val bankSmsRepository: BankSmsRepository by lazy { BankSmsRepositoryImpl(database.bankSmsDao(), transactionRunner) }
     val userProfileRepository: UserProfileRepository by lazy { UserProfileRepositoryImpl(database.userProfileDao()) }
     val storedValueRepository: StoredValueRepository by lazy { StoredValueRepositoryImpl(database.storedValueDao()) }
@@ -229,7 +249,7 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
     val transactionAttachments: TransactionAttachmentRepository by lazy {
         TransactionAttachmentRepositoryImpl(java.io.File(appContext.filesDir, "native_attachments"), java.io.File(appContext.filesDir, "hesabno_attachments"))
     }
-    private val shortcutWriter: ShortcutWriteRepository by lazy { ShortcutWriteRepositoryImpl(database.shortcutDao()) }
+    private val shortcutWriter: ShortcutWriteRepository by lazy { ShortcutWriteRepositoryImpl(linkedShortcutDao) }
     val transactionWriteRepository: TransactionWriteRepository get() = transactionWriter
     private val timeOfDay: () -> String = {
         val now = java.util.Calendar.getInstance()
@@ -336,19 +356,19 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
     // فاز C (C-5): دکمه‌های نوشتن صفحهٔ وام‌ها (پرداخت/لغو پرداخت قسط، دریافت وجه قرعه، حذف با قفل 194)؛ فقط پایگاه پیش‌نمایش Native.
     val editLoans: com.maymoney.app.domain.usecase.loans.EditLoansUseCase by lazy {
         com.maymoney.app.domain.usecase.loans.EditLoansUseCase(
-            com.maymoney.app.data.repository.LoanWriteRepositoryImpl(database.loanDao(), database.installmentDao(), linkedTransactionDao, transactionRunner),
+            com.maymoney.app.data.repository.LoanWriteRepositoryImpl(linkedLoanDao, linkedInstallmentDao, linkedTransactionDao, transactionRunner),
             fiscalEnd = { getTransactionDateLimit.fiscalEnd(com.maymoney.app.ui.datepicker.PersianToday.current()) },
             clock = System::currentTimeMillis,
         )
     }
-    val loanPageRepository: LoanPageRepository by lazy { LoanPageRepositoryImpl(database.loanDao(), database.installmentDao()) }
+    val loanPageRepository: LoanPageRepository by lazy { LoanPageRepositoryImpl(linkedLoanDao, linkedInstallmentDao) }
     val getLoanPage: GetLoanPageUseCase by lazy { GetLoanPageUseCase(loanPageRepository) }
-    val budgetPageRepository: BudgetPageRepository by lazy { BudgetPageRepositoryImpl(database.budgetDao(), transactionRepository) }
+    val budgetPageRepository: BudgetPageRepository by lazy { BudgetPageRepositoryImpl(linkedBudgetDao, transactionRepository) }
     val getBudgetPage: GetBudgetPageUseCase by lazy { GetBudgetPageUseCase(budgetPageRepository, ledgerAccounts, ledgerRepository) }
 
     // فاز C (C-6): دکمه‌های نوشتن «بودجه‌بندی هوشمند» (افزودن/ویرایش/حذف، مدل ۵۰-۳۰-۲۰)؛ فقط پایگاه پیش‌نمایش Native.
     val budgetWriteRepository: com.maymoney.app.domain.repository.BudgetWriteRepository by lazy {
-        com.maymoney.app.data.repository.BudgetWriteRepositoryImpl(database.budgetDao(), transactionRunner)
+        com.maymoney.app.data.repository.BudgetWriteRepositoryImpl(linkedBudgetDao, transactionRunner)
     }
     val editBudget: com.maymoney.app.domain.usecase.budgets.EditBudgetUseCase by lazy {
         com.maymoney.app.domain.usecase.budgets.EditBudgetUseCase(budgetWriteRepository, System::currentTimeMillis)
@@ -376,14 +396,14 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
 
     /** بند ۳: صفحهٔ فقط-خواندنی «دوره‌ای و میانبرهای سریع» (قواعد دوره‌ای و میانبرها؛ لوگوی بانک). */
     val recurringPageRepository: RecurringPageRepository by lazy {
-        RecurringPageRepositoryImpl(database.recurringRuleDao(), database.shortcutDao())
+        RecurringPageRepositoryImpl(linkedRecurringRuleDao, linkedShortcutDao)
     }
     val getRecurringPage: GetRecurringPageUseCase by lazy { GetRecurringPageUseCase(recurringPageRepository, bankLogos) }
     // فاز C (C-7): فرم «تعریف/ویرایش تراکنش دوره‌ای»، توقف/فعال‌سازی، حذف و «ثبت نوبت جاری» (سند در `transactions`)؛ فقط پایگاه
     // پیش‌نمایش Native.
     val editRecurring: com.maymoney.app.domain.usecase.recurring.EditRecurringUseCase by lazy {
         com.maymoney.app.domain.usecase.recurring.EditRecurringUseCase(
-            com.maymoney.app.data.repository.RecurringWriteRepositoryImpl(database.recurringRuleDao(), linkedTransactionDao, transactionRunner),
+            com.maymoney.app.data.repository.RecurringWriteRepositoryImpl(linkedRecurringRuleDao, linkedTransactionDao, transactionRunner),
             transactionListRepository,
             accounts = { getPickerAccounts().map { it.account } },
             clock = System::currentTimeMillis,
@@ -394,7 +414,7 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
     // فاز C (C-7): نوشتن‌های «مدیریت میانبرها» (فرم، کلید، جابه‌جایی، حذف)؛ فقط جدول `shortcuts` پایگاه پیش‌نمایش Native.
     val editShortcuts: com.maymoney.app.domain.usecase.recurring.EditShortcutsUseCase by lazy {
         com.maymoney.app.domain.usecase.recurring.EditShortcutsUseCase(
-            ShortcutWriteRepositoryImpl(database.shortcutDao(), transactionRunner),
+            ShortcutWriteRepositoryImpl(linkedShortcutDao, transactionRunner),
             clock = System::currentTimeMillis,
         )
     }
@@ -457,7 +477,7 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
 
     // بند ۶: «سال مالی و دوره‌ها» (فقط-خواندنی؛ پیش‌نمایش بستن سال با مانده‌های SQL؛ دورهٔ پیش‌فرض هرگز ذخیره نمی‌شود).
     val fiscalYearPageRepository: FiscalYearPageRepository by lazy {
-        FiscalYearPageRepositoryImpl(database.fiscalYearDao(), database.storedValueDao(), database.transactionDao())
+        FiscalYearPageRepositoryImpl(linkedFiscalYearDao, database.storedValueDao(), database.transactionDao())
     }
     val getFiscalYearPage: GetFiscalYearPageUseCase by lazy {
         GetFiscalYearPageUseCase(
@@ -469,7 +489,7 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
     // بستن/بازگشایی سال مالی (سرفصل‌های hesabno:accounts_v5 و transactions/transaction_legs همان پایگاه، یک تراکنش).
     val fiscalYearWriteRepository: com.maymoney.app.domain.repository.FiscalYearWriteRepository by lazy {
         com.maymoney.app.data.repository.FiscalYearWriteRepositoryImpl(
-            database.fiscalYearDao(), database.storedValueDao(), transactionRunner, closeDao = database.fiscalCloseDao(), linker = accountLinker,
+            linkedFiscalYearDao, database.storedValueDao(), transactionRunner, closeDao = database.fiscalCloseDao(), linker = accountLinker,
         )
     }
     val editFiscalYears: com.maymoney.app.domain.usecase.fiscal.EditFiscalYearsUseCase by lazy {

@@ -14,7 +14,8 @@ import kotlinx.serialization.json.JsonPrimitive
  * «دورهٔ عددی» (`BudgetPageRules.visible`) آن را ببیند؛ WebView با `===` رشته‌ای آن را هرگز نشان نمی‌داد.
  */
 object BudgetPageMapper {
-    fun record(entity: BudgetEntity): BudgetRecord = record(entity.toDomain())
+    /** B156: با شناسهٔ پیوند سرفصل دسته (`categoryId`) برای شمردن مصرف با شناسه. */
+    fun record(entity: BudgetEntity): BudgetRecord = record(entity.toDomain()).copy(categoryId = entity.categoryId)
 
     fun record(budget: Budget): BudgetRecord {
         val extra = budget.extraJson?.takeIf { it.isNotBlank() }

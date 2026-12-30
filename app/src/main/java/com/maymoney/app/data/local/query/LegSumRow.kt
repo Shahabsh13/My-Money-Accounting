@@ -11,4 +11,5 @@ data class LegSumRow(
     val hasCheck: Boolean,
     val checkStatus: String?,
     val checkDebtCanceled: Boolean?,
+    val accountId: String? = null,
 )

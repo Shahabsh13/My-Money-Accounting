@@ -17,4 +17,9 @@ data class BalanceBucketRow(
     val missingAmountCount: Long,
     val feeSum: Long,
     val documentCount: Long,
+    val accountId: String? = null,
+    val categoryId: String? = null,
+    val destinationAccountId: String? = null,
+    val feeAccountId: String? = null,
+    val checkLinkedBankId: String? = null,
 )

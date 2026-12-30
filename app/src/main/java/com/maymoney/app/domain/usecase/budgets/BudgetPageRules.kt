@@ -11,6 +11,7 @@ import com.maymoney.app.domain.model.BudgetRecord
 import com.maymoney.app.domain.model.BudgetStatusLevel
 import com.maymoney.app.domain.model.LedgerDocument
 import com.maymoney.app.domain.model.LegacyId
+import com.maymoney.app.domain.usecase.ledger.AccountTree
 import com.maymoney.app.domain.usecase.ledger.JsText
 import com.maymoney.app.domain.usecase.ledger.TransactionSplitter
 import com.maymoney.app.domain.usecase.reports.ReportCalendar
@@ -129,7 +130,35 @@ object BudgetPageRules {
             (docCategory?.contains(budgetCategory) ?: false)
     }
 
-    /** `I(c)`: هزینهٔ سرفصل [category] در دوره. */
+    /**
+     * B156 — تطبیق Native با شناسه: سند با شناسهٔ پیوند معتبر دسته فقط وقتی شمرده می‌شود که آن شناسه سرفصل بودجه یا از زیرحساب‌های آن
+     * باشد. سرفصل بودجه = شناسهٔ پیوند بودجه ([categoryId]) اگر معتبر است، وگرنه همهٔ سرفصل‌هایی که قاعدهٔ نام ([categoryMatches]) به
+     * آن‌ها می‌رسد. سند بی‌شناسه با همان قاعدهٔ نام (با زیرحساب‌های سرفصل پیوندخوردهٔ بودجه اگر پیوند دارد). پس «مسکن» هزینه و درآمد
+     * دیگر قاطی نمی‌شوند.
+     */
+    fun categoryMatcher(
+        budgetCategory: String?,
+        categoryId: String?,
+        tree: AccountTree,
+        descendants: Map<String, Set<String>>,
+    ): (LedgerDocument) -> Boolean {
+        if (budgetCategory == ALL_EXPENSES) return { true }
+        if (budgetCategory.isNullOrEmpty()) return { false }
+        val linked = tree.linked(budgetCategory, categoryId)
+        val names = if (linked != null) tree.keysOf(linked).names else null
+        val ids: Set<String> = if (linked != null) tree.keysOf(linked).ids
+        else tree.linkById.filterValues { categoryMatches(it.name, budgetCategory, descendants) }.keys
+        return { t ->
+            val ref = tree.ref(t.category, t.categoryId)
+            when {
+                ref.id != null -> ref.id in ids
+                names != null -> t.category == budgetCategory || (ref.nameKey.isNotEmpty() && ref.nameKey in names)
+                else -> categoryMatches(t.category, budgetCategory, descendants)
+            }
+        }
+    }
+
+    /** `I(c)`: هزینهٔ سرفصل [category] در دوره ([categoryId]: شناسهٔ پیوند بودجه، B156؛ فقط Native). */
     fun spent(
         category: String?,
         documents: List<LedgerDocument>,
@@ -138,8 +167,11 @@ object BudgetPageRules {
         descendants: Map<String, Set<String>>,
         refundCategories: Map<String, String?> = emptyMap(),
         ownerDecisions: Boolean = true,
-    ): Long = spentMatching(documents, period, splitter, refundCategories, ownerDecisions) { docCategory ->
-        if (ownerDecisions) categoryMatches(docCategory, category, descendants) else webViewCategoryMatches(docCategory, category, descendants)
+        categoryId: String? = null,
+    ): Long {
+        val matcher = if (ownerDecisions) categoryMatcher(category, categoryId, splitter.tree, descendants)
+        else { t: LedgerDocument -> webViewCategoryMatches(t.category, category, descendants) }
+        return spentMatching(documents, period, splitter, refundCategories, ownerDecisions, matcher)
     }
 
     /** جمع `Cs(t).expense` مثبت اسناد دوره که دسته‌شان [matches] را برآورده می‌کند (هر سند یک‌بار). */
@@ -149,14 +181,14 @@ object BudgetPageRules {
         splitter: TransactionSplitter,
         refundCategories: Map<String, String?>,
         ownerDecisions: Boolean,
-        matches: (String?) -> Boolean,
+        matches: (LedgerDocument) -> Boolean,
     ): Long {
         var sum = 0L
         for (t in documents) {
             if (!ReportCalendar.dateKey(t.date).startsWith(period.prefix)) continue
             val expense = (if (ownerDecisions) splitter.split(t, false) { refundCategories[it] } else splitter.split(t, false) { null }).expense
             if (expense <= 0L) continue
-            if (!matches(t.category)) continue
+            if (!matches(t)) continue
             sum += expense
         }
         return sum
@@ -232,9 +264,8 @@ object BudgetPageRules {
         val categoryBudgets = budgets.filter { it.category != ALL_EXPENSES }
         val spent = if (ownerDecisions && total == null && categoryBudgets.isNotEmpty()) {
             // تصمیم سؤال ۹: سقف = جمع سقف سرفصل‌ها ⇒ مخارج فقط سرفصل‌های بودجه‌دار.
-            spentMatching(source.documents, period, splitter, source.refundCategories, true) { docCategory ->
-                categoryBudgets.any { categoryMatches(docCategory, it.category, descendants) }
-            }
+            val matchers = categoryBudgets.map { categoryMatcher(it.category, it.categoryId, splitter.tree, descendants) }
+            spentMatching(source.documents, period, splitter, source.refundCategories, true) { t -> matchers.any { it(t) } }
         } else {
             spent(ALL_EXPENSES, source.documents, period, splitter, descendants, source.refundCategories, ownerDecisions)
         }
@@ -249,7 +280,7 @@ object BudgetPageRules {
         )
         val cards = budgets.map { b ->
             val cardLimit = b.limitAmount ?: 0L
-            val cardSpent = spent(b.category, source.documents, period, splitter, descendants, source.refundCategories, ownerDecisions)
+            val cardSpent = spent(b.category, source.documents, period, splitter, descendants, source.refundCategories, ownerDecisions, b.categoryId)
             val cardPercent = percent(cardSpent, cardLimit)
             BudgetCard(
                 id = b.id,

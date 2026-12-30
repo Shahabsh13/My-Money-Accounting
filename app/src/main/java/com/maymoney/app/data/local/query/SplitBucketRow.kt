@@ -18,4 +18,5 @@ data class SplitBucketRow(
     val missingAmountCount: Long,
     val feeSum: Long,
     val documentCount: Long,
+    val categoryId: String? = null,
 )

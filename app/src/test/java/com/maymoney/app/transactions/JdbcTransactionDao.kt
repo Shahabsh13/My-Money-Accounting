@@ -33,7 +33,7 @@ class JdbcTransactionDao(
 
     init {
         val schema = listOf("schemas", "app/schemas")
-            .map { File(it, "com.maymoney.app.data.local.db.AppDatabase/2.json") }.first { it.exists() }.readText()
+            .map { File(it, "com.maymoney.app.data.local.db.AppDatabase/3.json") }.first { it.exists() }.readText()
         val entities = LegacyJson.parseToJsonElement(schema).jsonObject["database"]!!.jsonObject["entities"]!!.jsonArray
         connection.createStatement().use { st ->
             for (entity in entities) {

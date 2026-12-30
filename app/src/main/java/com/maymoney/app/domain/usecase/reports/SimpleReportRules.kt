@@ -190,7 +190,7 @@ object SimpleReportRules {
                 val account = leg.account
                 val amount = leg.amount
                 if (account.isNullOrEmpty() || amount == null || amount == 0L) continue
-                val group = splitter.groupOf(account)
+                val group = splitter.groupOf(account, leg.accountId)
                 if (group != side && group != "") continue
                 val signed = amount * sign
                 add(account, signed)

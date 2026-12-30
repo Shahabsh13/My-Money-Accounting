@@ -4,6 +4,7 @@ import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.CategoryBarItem
 import com.maymoney.app.domain.model.LedgerDocument
 import com.maymoney.app.domain.model.Transaction
+import com.maymoney.app.domain.usecase.ledger.JsText
 import com.maymoney.app.domain.usecase.ledger.LedgerStep
 import java.util.Locale
 
@@ -42,8 +43,20 @@ object CategoryScriptRules {
         }
     }
 
-    private fun groupOf(reference: String?, accounts: List<Account>): String =
-        accountFor(reference, accounts)?.let { clean(it.group).lowercase(Locale.ROOT) }.orEmpty()
+    /**
+     * B156: سرفصل فیلد سند با شناسهٔ پیوند [linkId] اگر معتبر است (سرفصلی با همین شناسه و همان نام)، وگرنه [accountFor] با نام (اولین
+     * هم‌نام). پس «مسکن» هزینه و «مسکن» درآمد دیگر گروه هم را نمی‌گیرند.
+     */
+    private fun linkedAccount(reference: String?, linkId: String?, accounts: List<Account>): Account? {
+        if (linkId != null) {
+            val linked = accounts.filter { it.id?.text == linkId }
+            if (linked.size == 1 && JsText.nameKey(linked[0].name) == JsText.nameKey(reference)) return linked[0]
+        }
+        return accountFor(reference, accounts)
+    }
+
+    private fun groupOf(reference: String?, accounts: List<Account>, linkId: String? = null): String =
+        linkedAccount(reference, linkId, accounts)?.let { clean(it.group).lowercase(Locale.ROOT) }.orEmpty()
 
     private fun categoryName(reference: String?, accounts: List<Account>, fallback: String): String {
         val accountName = accountFor(reference, accounts)?.name
@@ -75,15 +88,15 @@ object CategoryScriptRules {
         var expense = (t.feeAmount ?: 0L) * direction
         if (t.isCompound) {
             t.sources.forEach { leg ->
-                if (!leg.account.isNullOrEmpty() && groupOf(leg.account, accounts) == "income") income += (leg.amount ?: 0L) * direction
+                if (!leg.account.isNullOrEmpty() && groupOf(leg.account, accounts, leg.accountId) == "income") income += (leg.amount ?: 0L) * direction
             }
             t.destinations.forEach { leg ->
-                if (!leg.account.isNullOrEmpty() && groupOf(leg.account, accounts) == "expense") expense += (leg.amount ?: 0L) * direction
+                if (!leg.account.isNullOrEmpty() && groupOf(leg.account, accounts, leg.accountId) == "expense") expense += (leg.amount ?: 0L) * direction
             }
             return income to expense
         }
-        val group = groupOf(t.category, accounts)
-        val isPerson = accountFor(t.category, accounts)?.group == "person"
+        val group = groupOf(t.category, accounts, t.categoryId)
+        val isPerson = linkedAccount(t.category, t.categoryId, accounts)?.group == "person"
         val bounced = t.hasCheck && t.checkStatus == "bounced"
         val amount = t.amount ?: 0L
         if (t.type == "income") {
@@ -129,7 +142,7 @@ object CategoryScriptRules {
                 val legs = if (expense) basis.destinations else basis.sources
                 var distributed = 0L
                 legs.forEach { leg ->
-                    if (leg.account.isNullOrEmpty() || groupOf(leg.account, accounts) != mode) return@forEach
+                    if (leg.account.isNullOrEmpty() || groupOf(leg.account, accounts, leg.accountId) != mode) return@forEach
                     val amount = (leg.amount ?: 0L) * sign
                     add(otherCategory(categoryName(leg.account, accounts, ""), expense), amount)
                     distributed += amount

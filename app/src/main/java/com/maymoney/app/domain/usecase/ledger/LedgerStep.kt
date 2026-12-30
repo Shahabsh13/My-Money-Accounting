@@ -1,5 +1,6 @@
 package com.maymoney.app.domain.usecase.ledger
 
+import com.maymoney.app.domain.model.AccountRef
 import com.maymoney.app.domain.model.LedgerDocument
 
 /**
@@ -43,10 +44,20 @@ object LedgerStep {
         }
     }
 
-    /** کارمزد سند مرکب: فقط bank/cash/asset و وقتی `nameKey(feeAccount || account)` در مجموعه باشد. */
-    fun applyCompoundFee(state: LedgerState, context: AccountContext, isReversal: Boolean, feeAccountRef: String, fee: Long): Boolean {
+    /**
+     * کارمزد سند مرکب: فقط bank/cash/asset و وقتی `feeAccount || account` به حساب برسد (B156: با شناسهٔ [feeAccountRefId] اگر معتبر
+     * است، وگرنه `nameKey` در مجموعه).
+     */
+    fun applyCompoundFee(
+        state: LedgerState,
+        context: AccountContext,
+        isReversal: Boolean,
+        feeAccountRef: String,
+        fee: Long,
+        feeAccountRefId: String? = null,
+    ): Boolean {
         if (!context.isLiquid || fee <= 0L) return false
-        if (!context.names.contains(JsText.nameKey(feeAccountRef))) return false
+        if (!context.has(feeAccountRef, feeAccountRefId)) return false
         state.balance -= (if (isReversal) -1 else 1) * fee
         if (isReversal) state.debits += fee else state.credits += fee
         return true
@@ -56,35 +67,44 @@ object LedgerStep {
     fun compoundFeeRef(document: LedgerDocument): String =
         document.feeAccount?.takeIf { it.isNotEmpty() } ?: document.account?.takeIf { it.isNotEmpty() } ?: ""
 
+    /** B156: شناسهٔ پیوند همان فیلدی که [compoundFeeRef] برمی‌دارد. */
+    fun compoundFeeRefId(document: LedgerDocument): String? = when {
+        !document.feeAccount.isNullOrEmpty() -> document.feeAccountId
+        !document.account.isNullOrEmpty() -> document.accountId
+        else -> null
+    }
+
     /**
      * گام یک سند (یا یک سطل هم‌امضا) روی یک حساب. [amountMissing] یعنی دست‌کم یک مبلغ غیرعددی در سند/سطل بود.
      * خروجی: آیا حساب لمس شد؟
      */
     fun apply(state: LedgerState, context: AccountContext, t: LedgerDocument, amountMissing: Boolean = t.amount == null): Boolean {
         var touched = false
-        val names = context.names
         val group = context.group
 
         if (t.isCompound) {
             for (source in t.sources) {
-                if (source.account.isNullOrEmpty() || !names.contains(JsText.nameKey(source.account))) continue
+                if (source.account.isNullOrEmpty() || !context.has(source.account, source.accountId)) continue
                 touched = true
                 applySourceLeg(state, group, t.isReversal, source.amount)
             }
             for (destination in t.destinations) {
-                if (destination.account.isNullOrEmpty() || !names.contains(JsText.nameKey(destination.account))) continue
+                if (destination.account.isNullOrEmpty() || !context.has(destination.account, destination.accountId)) continue
                 touched = true
                 applyDestinationLeg(state, group, t.isReversal, destination.amount)
             }
-            if (applyCompoundFee(state, context, t.isReversal, compoundFeeRef(t), t.feeAmount ?: 0L)) touched = true
+            if (applyCompoundFee(state, context, t.isReversal, compoundFeeRef(t), t.feeAmount ?: 0L, compoundFeeRefId(t))) touched = true
             return touched
         }
 
-        val accountName = JsText.nameKey(t.account)
-        val categoryName = JsText.nameKey(t.category)
-        val destinationName = JsText.nameKey(t.destinationAccount)
-        val feeAccountName = JsText.nameKey(t.feeAccount)
-        val linkedBankName = if (t.hasCheck) JsText.nameKey(t.checkLinkedBank) else ""
+        // B156: هر فیلد با شناسهٔ پیوند معتبرش به حساب می‌رسد، فیلد بی‌شناسه با نام (`names.contains(nameKey)` مثل ledger.js).
+        val keys = context.keys
+        val accountName = context.ref(t.account, t.accountId)
+        val categoryName = context.ref(t.category, t.categoryId)
+        val destinationName = context.ref(t.destinationAccount, t.destinationAccountId)
+        val feeAccountName = context.ref(t.feeAccount, t.feeAccountId)
+        val linkedBankName = if (t.hasCheck) context.ref(t.checkLinkedBank, t.checkLinkedBankId) else AccountRef.EMPTY
+        fun hit(ref: AccountRef): Boolean = keys.has(ref)
         val canceled = isCanceledCheck(t.hasCheck, t.checkStatus, t.checkDebtCanceled)
         val cleared = t.hasCheck && t.checkStatus == "cleared"
         val fee = t.feeAmount ?: 0L
@@ -99,20 +119,20 @@ object LedgerStep {
                     }
                 } else {
                     when (t.type) {
-                        "income" -> if (names.contains(accountName) && (!t.hasCheck || cleared)) {
+                        "income" -> if (hit(accountName) && (!t.hasCheck || cleared)) {
                             val a = amount(); state.balance += a; state.debits += a; touched = true
                         }
-                        "expense" -> if (names.contains(accountName) && (!t.hasCheck || cleared)) {
+                        "expense" -> if (hit(accountName) && (!t.hasCheck || cleared)) {
                             val a = amount(); state.balance -= a; state.credits += a; touched = true
                         }
                         "transfer" -> {
-                            if (names.contains(accountName)) {
+                            if (hit(accountName)) {
                                 val a = amount()
                                 state.balance += (if (t.isReversal) 1 else -1) * a
                                 if (t.isReversal) state.debits += a else state.credits += a
                                 touched = true
                             }
-                            if (names.contains(destinationName)) {
+                            if (hit(destinationName)) {
                                 val a = amount()
                                 state.balance += (if (t.isReversal) -1 else 1) * a
                                 if (t.isReversal) state.credits += a else state.debits += a
@@ -120,17 +140,17 @@ object LedgerStep {
                             }
                         }
                     }
-                    if (cleared && linkedBankName.isNotEmpty() && names.contains(linkedBankName)) {
-                        if (t.type == "expense" && !names.contains(accountName)) {
+                    if (cleared && !linkedBankName.isEmpty && hit(linkedBankName)) {
+                        if (t.type == "expense" && !hit(accountName)) {
                             val a = amount(); state.balance -= a; state.credits += a; touched = true
-                        } else if (t.type == "income" && !names.contains(accountName)) {
+                        } else if (t.type == "income" && !hit(accountName)) {
                             val a = amount(); state.balance += a; state.debits += a; touched = true
                         }
                     }
                 }
                 if (fee > 0L) {
-                    val feeApplies = if (t.isReversal) names.contains(feeAccountName)
-                    else names.contains(accountName) || (linkedBankName.isNotEmpty() && names.contains(linkedBankName))
+                    val feeApplies = if (t.isReversal) hit(feeAccountName)
+                    else hit(accountName) || (!linkedBankName.isEmpty && hit(linkedBankName))
                     if (feeApplies) {
                         state.balance -= (if (t.isReversal) -1 else 1) * fee
                         if (t.isReversal) state.debits += fee else state.credits += fee
@@ -139,23 +159,23 @@ object LedgerStep {
                 }
             }
             "person" -> {
-                if (t.type == "expense" && !canceled && names.contains(categoryName)) {
+                if (t.type == "expense" && !canceled && hit(categoryName)) {
                     val a = amount(); state.balance += a; state.debits += a; touched = true
-                } else if (t.type == "income" && !canceled && names.contains(categoryName)) {
+                } else if (t.type == "income" && !canceled && hit(categoryName)) {
                     val a = amount(); state.balance -= a; state.credits += a; touched = true
                 } else if (t.type == "transfer") {
-                    if (names.contains(accountName)) { val a = amount(); state.balance -= a; state.credits += a; touched = true }
-                    if (names.contains(destinationName)) { val a = amount(); state.balance += a; state.debits += a; touched = true }
+                    if (hit(accountName)) { val a = amount(); state.balance -= a; state.credits += a; touched = true }
+                    if (hit(destinationName)) { val a = amount(); state.balance += a; state.debits += a; touched = true }
                 }
             }
             "expense" -> {
-                val matches = names.contains(categoryName) || names.contains(accountName)
+                val matches = hit(categoryName) || hit(accountName)
                 if (t.type == "expense" && !canceled && matches) {
                     val a = amount(); state.balance += a; state.debits += a; touched = true
                 } else if (t.type == "income" && !canceled && matches) {
                     val a = amount(); state.balance -= a; state.credits += a; touched = true
                 }
-                val feeAccountTouched = (feeAccountName.isNotEmpty() && names.contains(feeAccountName)) || context.feeAccountTouched
+                val feeAccountTouched = (!feeAccountName.isEmpty && hit(feeAccountName)) || context.feeAccountTouched
                 if (fee > 0L && feeAccountTouched) {
                     state.balance += (if (t.isReversal) -1 else 1) * fee
                     if (t.isReversal) state.credits += fee else state.debits += fee
@@ -163,7 +183,7 @@ object LedgerStep {
                 }
             }
             "income" -> {
-                val matches = names.contains(categoryName) || names.contains(accountName)
+                val matches = hit(categoryName) || hit(accountName)
                 if (t.type == "income" && !canceled && matches) {
                     val a = amount(); state.balance += a; state.credits += a; touched = true
                 } else if (t.type == "expense" && !canceled && matches) {
@@ -174,13 +194,13 @@ object LedgerStep {
                 if (context.payableDocuments && t.method == "check" && t.type == "expense" && t.hasCheck) {
                     if (!canceled) { val a = amount(); state.balance += a; state.credits += a; touched = true }
                     if (!canceled && cleared) { val a = amount(); state.balance -= a; state.debits += a; touched = true }
-                } else if (names.contains(categoryName) || names.contains(accountName) || names.contains(destinationName)) {
+                } else if (hit(categoryName) || hit(accountName) || hit(destinationName)) {
                     if (t.type == "expense") { val a = amount(); state.balance -= a; state.debits += a; touched = true }
                     else if (t.type == "income") { val a = amount(); state.balance += a; state.credits += a; touched = true }
                 }
             }
             "equity" -> {
-                if (names.contains(categoryName) || names.contains(accountName)) {
+                if (hit(categoryName) || hit(accountName)) {
                     if (t.type == "income") { val a = amount(); state.balance += a; state.credits += a; touched = true }
                     else if (t.type == "expense") { val a = amount(); state.balance -= a; state.debits += a; touched = true }
                 }

@@ -18,20 +18,20 @@ import kotlinx.serialization.json.longOrNull
  * `account` فقط رشته و `amount` فقط عدد صحیح (وگرنه null).
  */
 object LedgerDocumentMapper {
-    /** ردیف‌های یک طرف سند از JSON خام. */
-    fun legsFromJson(json: String?): List<LedgerLeg> {
+    /** ردیف‌های یک طرف سند از JSON خام؛ B156: [ids] شناسهٔ پیوند هر قلم شیء به همان ترتیب (خالی = بی پیوند). */
+    fun legsFromJson(json: String?, ids: List<String?> = emptyList()): List<LedgerLeg> {
         if (json == null) return emptyList()
         val array = runCatching { LegacyJson.parseToJsonElement(json) }.getOrNull() as? JsonArray ?: return emptyList()
-        return array.filterIsInstance<JsonObject>().map { item ->
+        return array.filterIsInstance<JsonObject>().mapIndexed { index, item ->
             val account = (item["account"] as? JsonPrimitive)?.takeIf { it !is JsonNull && it.isString }?.content
             val amount = (item["amount"] as? JsonPrimitive)?.takeIf { it !is JsonNull && !it.isString && INTEGRAL.matches(it.content) }?.longOrNull
-            LedgerLeg(account, amount)
+            LedgerLeg(account, amount, ids.getOrNull(index))
         }
     }
 
     private val INTEGRAL = Regex("-?\\d+")
 
-    /** از سند دامنه (ردیف‌ها از JSON بازسازی‌شده). */
+    /** از سند دامنه (ردیف‌ها از JSON بازسازی‌شده؛ B156: شناسه‌های پیوند از [Transaction.accountLinks]). */
     fun fromTransaction(t: Transaction): LedgerDocument = LedgerDocument(
         position = t.position,
         id = t.id,
@@ -56,15 +56,20 @@ object LedgerDocumentMapper {
         checkStatus = t.check?.status,
         checkLinkedBank = t.check?.linkedBank,
         checkDebtCanceled = t.check?.debtCanceled,
-        sources = legsFromJson(t.compoundSourcesJson),
-        destinations = legsFromJson(t.compoundDestinationsJson),
+        sources = legsFromJson(t.compoundSourcesJson, t.accountLinks.sourceLegIds),
+        destinations = legsFromJson(t.compoundDestinationsJson, t.accountLinks.destinationLegIds),
+        accountId = t.accountLinks.accountId,
+        destinationAccountId = t.accountLinks.destinationAccountId,
+        categoryId = t.accountLinks.categoryId,
+        feeAccountId = t.accountLinks.feeAccountId,
+        checkLinkedBankId = if (t.check != null) t.accountLinks.checkLinkedBankId else null,
     )
 
     /** از سطر Room و ردیف‌های تفکیک‌شده‌اش (یا JSON خام سند نامنظم). */
     fun fromEntity(e: TransactionEntity, legs: List<TransactionLegEntity>): LedgerDocument {
         fun side(json: String?, count: Int?, name: String): List<LedgerLeg> = when {
             json != null -> legsFromJson(json)
-            count != null -> legs.filter { it.side == name }.sortedBy { it.position }.map { LedgerLeg(it.account, it.amount) }
+            count != null -> legs.filter { it.side == name }.sortedBy { it.position }.map { LedgerLeg(it.account, it.amount, it.accountId) }
             else -> emptyList()
         }
         return LedgerDocument(
@@ -93,6 +98,11 @@ object LedgerDocumentMapper {
             checkDebtCanceled = e.checkDebtCanceled,
             sources = side(e.compoundSourcesJson, e.compoundSourcesLegCount, TransactionLegEntity.SIDE_SOURCE),
             destinations = side(e.compoundDestinationsJson, e.compoundDestinationsLegCount, TransactionLegEntity.SIDE_DESTINATION),
+            accountId = e.accountId,
+            destinationAccountId = e.destinationAccountId,
+            categoryId = e.categoryId,
+            feeAccountId = e.feeAccountId,
+            checkLinkedBankId = if (e.hasCheck) e.checkLinkedBankId else null,
         )
     }
 }

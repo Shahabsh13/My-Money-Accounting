@@ -56,6 +56,9 @@ class RoomNativeSnapshotWriter(
         database.catalogItemDao().insertAll(snapshot.catalogItems.map { it.toEntity() })
         database.catalogMetaDao().insertAll(snapshot.catalogMeta.map { it.toEntity() })
         database.storedValueDao().upsertAll(snapshot.storedValues.map { it.toEntity() })
+        // B156: نام‌های سرفصل بیرون از اسناد (بودجه، دوره‌ای، میانبر، وام، قسط) و اسناد بایگانی سال‌های بسته هم با شناسه.
+        linker.relinkSideTables()
+        linker.relinkArchives()
     }
 
     override suspend fun countAll(): Map<String, Int> = linkedMapOf(

@@ -191,26 +191,27 @@ object FinancialSummaryRules {
 
     /**
      * گردش علامت‌دار [t] روی [contexts] (تصمیم مالک ۲۰۲۶-۱۲-۱۷): سند ساده یک سهم (دستهٔ سند)، سند مرکب یک سهم برای هر قلم
-     * منطبق و یکی برای کارمزد؛ مبلغ هر سهم تغییر مانده‌ای است که [LedgerStep] به آن حساب می‌دهد.
+     * منطبق و یکی برای کارمزد؛ مبلغ هر سهم تغییر مانده‌ای است که [LedgerStep] به آن حساب می‌دهد. B156: قلم با شناسهٔ پیوند معتبر فقط
+     * به همان سرفصل می‌رسد.
      */
     fun movementParts(t: LedgerDocument, contexts: List<AccountContext>): List<Part> {
         val out = ArrayList<Part>()
         if (t.isCompound) {
             for (context in contexts) {
                 for (leg in t.sources) {
-                    if (leg.account.isNullOrEmpty() || !context.names.contains(key(leg.account))) continue
+                    if (leg.account.isNullOrEmpty() || !context.has(leg.account, leg.accountId)) continue
                     val state = LedgerState(0L)
                     LedgerStep.applySourceLeg(state, context.group, t.isReversal, leg.amount)
                     out += Part(leg.account, state.balance, state.invalid, true)
                 }
                 for (leg in t.destinations) {
-                    if (leg.account.isNullOrEmpty() || !context.names.contains(key(leg.account))) continue
+                    if (leg.account.isNullOrEmpty() || !context.has(leg.account, leg.accountId)) continue
                     val state = LedgerState(0L)
                     LedgerStep.applyDestinationLeg(state, context.group, t.isReversal, leg.amount)
                     out += Part(leg.account, state.balance, state.invalid, true)
                 }
                 val state = LedgerState(0L)
-                if (LedgerStep.applyCompoundFee(state, context, t.isReversal, LedgerStep.compoundFeeRef(t), t.feeAmount ?: 0L)) {
+                if (LedgerStep.applyCompoundFee(state, context, t.isReversal, LedgerStep.compoundFeeRef(t), t.feeAmount ?: 0L, LedgerStep.compoundFeeRefId(t))) {
                     out += Part(LedgerStep.compoundFeeRef(t), state.balance, false, true)
                 }
             }

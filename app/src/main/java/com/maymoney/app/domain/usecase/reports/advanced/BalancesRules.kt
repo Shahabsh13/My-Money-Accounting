@@ -205,12 +205,16 @@ object BalancesRules {
         allDocs: List<LedgerDocument>,
         extra: ExpenseIncomeRules.AccountText = ExpenseIncomeRules.AccountText { _, _ -> null },
     ): List<BalanceOverlayRow> {
-        val names = AccountTree(accounts).descendantsById[account.id] ?: setOf(low(account.name))
-        fun has(v: String?) = low(v).let { it.isNotEmpty() && it in names }
+        val tree = AccountTree(accounts)
+        val names = tree.descendantsById[account.id] ?: setOf(low(account.name))
+        // B156: سند با شناسهٔ پیوند معتبر فقط به همان سرفصل (و نیاکانش) می‌رسد؛ فیلد بی‌شناسه با نام مثل پیش.
+        val keys = tree.keysOf(account, names)
+        fun has(v: String?, id: String?) = keys.has(tree.ref(v, id, ::low))
         val touching = periodDocs.filter { d ->
             val t = d.document
-            if (t.isCompound) t.sources.any { has(it.account) } || t.destinations.any { has(it.account) }
-            else has(t.account) || has(t.category) || has(t.destinationAccount) || (t.hasCheck && has(t.checkLinkedBank))
+            if (t.isCompound) t.sources.any { has(it.account, it.accountId) } || t.destinations.any { has(it.account, it.accountId) }
+            else has(t.account, t.accountId) || has(t.category, t.categoryId) || has(t.destinationAccount, t.destinationAccountId) ||
+                (t.hasCheck && has(t.checkLinkedBank, t.checkLinkedBankId))
         }
         val sorted = JsArraySort.sorted(touching) { a, b -> TodayTransactionRules.compareKeysDesc(a.sortKey, b.sortKey) }
         return sorted.map { d ->

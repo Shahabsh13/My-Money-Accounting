@@ -10,4 +10,8 @@ data class CompoundDocumentSignature(
     val feeAccountRef: String,
     val positiveFeeSum: Long,
     val documentCount: Long,
+    /** شناسهٔ سرفصل هر قلم هم‌ردیف [legAccounts] (B156؛ null = تطبیق با نام). خالی = همه null. */
+    val legAccountIds: List<String?> = emptyList(),
+    /** شناسهٔ سرفصل [feeAccountRef] (B156؛ null = تطبیق با نام). */
+    val feeAccountRefId: String? = null,
 )

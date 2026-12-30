@@ -8,6 +8,9 @@ package com.maymoney.app.domain.model
  * @property position ترتیب سند در آرایهٔ اصلی JS (همان `index` صورت‌حساب).
  * @property amount مبلغ؛ null یعنی عدد صحیح نبود (در JS به NaN یا رشتهٔ چسبیده می‌رسد).
  * @property hasCheck true یعنی سند شیء `check` داشت.
+ * @property accountId شناسهٔ سرفصل پیوندخورده به [account] (B155/B156)؛ null = پیوند ندارد (مبهم/قدیمی/بی سرفصل) و تطبیق با نام است.
+ *   [destinationAccountId]، [categoryId]، [feeAccountId] و [checkLinkedBankId] همین معنا را برای فیلد هم‌نامشان دارند. از B156 مانده‌ها و
+ *   گزارش‌ها سند را با همین شناسه به سرفصل می‌بندند (نام فقط وقتی شناسه null است).
  */
 data class LedgerDocument(
     val position: Int,
@@ -35,4 +38,9 @@ data class LedgerDocument(
     val checkDebtCanceled: Boolean?,
     val sources: List<LedgerLeg>,
     val destinations: List<LedgerLeg>,
+    val accountId: String? = null,
+    val destinationAccountId: String? = null,
+    val categoryId: String? = null,
+    val feeAccountId: String? = null,
+    val checkLinkedBankId: String? = null,
 )

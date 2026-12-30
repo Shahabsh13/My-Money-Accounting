@@ -26,4 +26,10 @@ data class InstallmentEntity(
     val transactionIdIsNumber: Boolean?,
     val notes: String?,
     val extraJson: String?,
+    /**
+     * B156 (نسخهٔ ۳ پایگاه): شناسهٔ پایدار سرفصل (متن `id` آن در `hesabno:accounts_v5`) کنار نام سرفصل این سطر؛ نام کپی نمایشی/سازگاری با
+     * قالب WebView است که با تغییر نام سرفصل **از راه شناسه** به‌روز می‌شود. null = پیوند ندارد (نام مبهم، سرفصل ناموجود یا متن آزاد) و
+     * رفتار مثل پیش با نام است. هرگز در پشتیبان/خروجی JSON نوشته نمی‌شود.
+     */
+    val paidFromAccountId: String? = null,
 )

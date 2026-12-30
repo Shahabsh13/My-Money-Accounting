@@ -217,9 +217,15 @@ object TrialBalanceRules {
 
     /** «ریز صورتحساب [account]» (`xe`). */
     fun statement(account: Account, accounts: List<Account>, periodDocs: List<StatementDocument>, allDocs: List<LedgerDocument>): List<TrialStatementRow> {
-        val names = AccountTree(accounts).descendantsById[account.id] ?: setOf(low(account.name))
-        fun has(v: String?) = low(v).let { it.isNotEmpty() && it in names }
-        val touching = periodDocs.filter { d -> val t = d.report.document; has(t.account) || has(t.category) || has(t.destinationAccount) || has(t.feeAccount) }
+        val tree = AccountTree(accounts)
+        val names = tree.descendantsById[account.id] ?: setOf(low(account.name))
+        // B156: شناسهٔ پیوند معتبر فقط همان سرفصل؛ بی‌شناسه با نام.
+        val keys = tree.keysOf(account, names)
+        fun has(v: String?, id: String?) = keys.has(tree.ref(v, id, ::low))
+        val touching = periodDocs.filter { d ->
+            val t = d.report.document
+            has(t.account, t.accountId) || has(t.category, t.categoryId) || has(t.destinationAccount, t.destinationAccountId) || has(t.feeAccount, t.feeAccountId)
+        }
         val sorted = JsArraySort.sorted(touching) { a, b -> TodayTransactionRules.compareKeysDesc(a.report.sortKey, b.report.sortKey) }
         return sorted.map { d ->
             val t = d.report.document

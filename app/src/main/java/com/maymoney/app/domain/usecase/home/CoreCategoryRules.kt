@@ -62,10 +62,10 @@ object CoreCategoryRules {
                     continue
                 }
                 t.sources.forEach { leg ->
-                    if (!leg.account.isNullOrEmpty() && splitter.groupOf(leg.account) == "income") add(incomeMap, leg.account, (leg.amount ?: 0L) * reverse)
+                    if (!leg.account.isNullOrEmpty() && splitter.groupOf(leg.account, leg.accountId) == "income") add(incomeMap, leg.account, (leg.amount ?: 0L) * reverse)
                 }
                 t.destinations.forEach { leg ->
-                    if (!leg.account.isNullOrEmpty() && splitter.groupOf(leg.account) == "expense") add(expenseMap, leg.account, (leg.amount ?: 0L) * reverse)
+                    if (!leg.account.isNullOrEmpty() && splitter.groupOf(leg.account, leg.accountId) == "expense") add(expenseMap, leg.account, (leg.amount ?: 0L) * reverse)
                 }
                 if (fee != 0L) add(expenseMap, feeName, fee)
                 continue

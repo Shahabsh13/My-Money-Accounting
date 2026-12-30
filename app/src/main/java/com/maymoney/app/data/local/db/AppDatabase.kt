@@ -48,7 +48,9 @@ import com.maymoney.app.data.local.entity.UserProfileEntity
  *
  * نسخهٔ ۱ = شِمای مرحلهٔ ۳ (جدول `transaction_legs` و ایندکس‌ها) که نسخهٔ نصبی `nativeApp` (`maymoney.db`) با آن ساخته شد. هر تغییر
  * شِما نسخه را بالا می‌برد و `Migration` صریح در [AppDatabaseMigrations] دارد (هرگز مهاجرت ویرانگر). **نسخهٔ ۲ (B155):** شناسهٔ
- * سرفصل کنار نام‌ها در `transactions`/`transaction_legs`، پرشده از نام‌ها با [AppDatabaseMigrations.MIGRATION_1_2].
+ * سرفصل کنار نام‌ها در `transactions`/`transaction_legs`، پرشده از نام‌ها با [AppDatabaseMigrations.MIGRATION_1_2]. **نسخهٔ ۳ (B156):**
+ * شناسهٔ سرفصل کنار نام‌های بودجه، دوره‌ای، میانبر، وام و قسط و شناسه‌های اسناد بایگانی سال‌های بسته
+ * ([AppDatabaseMigrations.MIGRATION_2_3]).
  */
 @Database(
     entities = [
@@ -68,7 +70,7 @@ import com.maymoney.app.data.local.entity.UserProfileEntity
         UserProfileEntity::class,
         StoredValueEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {

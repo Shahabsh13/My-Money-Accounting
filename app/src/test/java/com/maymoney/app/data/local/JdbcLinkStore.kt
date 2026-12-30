@@ -9,6 +9,8 @@ import com.maymoney.app.data.local.entity.AccountEntity
 import com.maymoney.app.data.local.entity.TransactionEntity
 import com.maymoney.app.data.local.entity.TransactionLegEntity
 import com.maymoney.app.data.local.query.AccountLinkSql
+import com.maymoney.app.data.local.query.ArchiveLinkRow
+import com.maymoney.app.data.local.query.SideLinkRow
 import com.maymoney.app.data.local.query.TransactionFilterRow
 import com.maymoney.app.data.local.query.TransactionListKeyRow
 import com.maymoney.app.data.local.query.TransactionSortKeyRow
@@ -37,7 +39,8 @@ class JdbcLinkStore(val version: Int) {
     init {
         Class.forName("org.sqlite.JDBC")
         val db = schema(version)
-        for (table in listOf("accounts", "transactions", "transaction_legs")) {
+        // B156: همهٔ جدول‌های شِما (نام‌های سرفصل بیرون از اسناد و بایگانی سال‌های بسته هم پیوند می‌خورند).
+        for (table in db["entities"]!!.jsonArray.map { it.jsonObject["tableName"]!!.jsonPrimitive.content }) {
             val e = entity(db, table)
             exec(e["createSql"]!!.jsonPrimitive.content.replace("\${TABLE_NAME}", table))
             for (i in e["indices"]?.jsonArray.orEmpty()) exec(i.jsonObject["createSql"]!!.jsonPrimitive.content.replace("\${TABLE_NAME}", table))
@@ -170,6 +173,42 @@ class JdbcLinkStore(val version: Int) {
         override suspend fun legsOf(transactionId: Long) = query(AccountLinkSql.LEGS_OF, mapOf("transactionId" to transactionId)) { read(it, TransactionLegEntity::class.java) }
         override suspend fun setCompoundLabels(rowId: Long, account: String?, destinationAccount: String?) =
             update(AccountLinkSql.SET_COMPOUND_LABELS, mapOf("rowId" to rowId, "account" to account, "destinationAccount" to destinationAccount))
+
+        // ── B156: همان متن AccountLinkSql ──
+        private fun rename(sql: String, id: String, name: String) = update(sql, mapOf("id" to id, "name" to name))
+        private fun set(sql: String, rowId: Long, id: String?) = update(sql, mapOf("rowId" to rowId, "id" to id))
+        override suspend fun renameAutoTitleCategory(id: String, name: String) = rename(AccountLinkSql.RENAME_AUTO_TITLE_CATEGORY, id, name)
+        override suspend fun renameAutoTitleTransfer(id: String, name: String) = rename(AccountLinkSql.RENAME_AUTO_TITLE_TRANSFER, id, name)
+        override suspend fun setCompoundLabelsAndTitle(rowId: Long, account: String?, destinationAccount: String?, title: String?) = update(
+            AccountLinkSql.SET_COMPOUND_LABELS_AND_TITLE,
+            mapOf("rowId" to rowId, "account" to account, "destinationAccount" to destinationAccount, "title" to title),
+        )
+        override suspend fun sideLinks() = query(AccountLinkSql.SIDE_LINKS, emptyMap()) {
+            SideLinkRow(it.getLong("rowId"), it.getString("slot"), it.str("type"), it.str("name"), it.str("id"))
+        }
+        override suspend fun setBudgetCategory(rowId: Long, id: String?) = set(AccountLinkSql.SET_BUDGET_CATEGORY, rowId, id)
+        override suspend fun setRecurringCategory(rowId: Long, id: String?) = set(AccountLinkSql.SET_RECURRING_CATEGORY, rowId, id)
+        override suspend fun setRecurringFrom(rowId: Long, id: String?) = set(AccountLinkSql.SET_RECURRING_FROM, rowId, id)
+        override suspend fun setRecurringTo(rowId: Long, id: String?) = set(AccountLinkSql.SET_RECURRING_TO, rowId, id)
+        override suspend fun setShortcutFrom(rowId: Long, id: String?) = set(AccountLinkSql.SET_SHORTCUT_FROM, rowId, id)
+        override suspend fun setShortcutTo(rowId: Long, id: String?) = set(AccountLinkSql.SET_SHORTCUT_TO, rowId, id)
+        override suspend fun setLoanDestination(rowId: Long, id: String?) = set(AccountLinkSql.SET_LOAN_DESTINATION, rowId, id)
+        override suspend fun setLoanDownPayment(rowId: Long, id: String?) = set(AccountLinkSql.SET_LOAN_DOWN_PAYMENT, rowId, id)
+        override suspend fun setLoanLottery(rowId: Long, id: String?) = set(AccountLinkSql.SET_LOAN_LOTTERY, rowId, id)
+        override suspend fun setLoanUpfrontFee(rowId: Long, id: String?) = set(AccountLinkSql.SET_LOAN_UPFRONT_FEE, rowId, id)
+        override suspend fun setInstallmentPaidFrom(rowId: Long, id: String?) = set(AccountLinkSql.SET_INSTALLMENT_PAID_FROM, rowId, id)
+        override suspend fun renameBudgets(id: String, name: String) = rename(AccountLinkSql.RENAME_BUDGETS, id, name)
+        override suspend fun renameRecurring(id: String, name: String) = rename(AccountLinkSql.RENAME_RECURRING, id, name)
+        override suspend fun renameShortcuts(id: String, name: String) = rename(AccountLinkSql.RENAME_SHORTCUTS, id, name)
+        override suspend fun renameLoans(id: String, name: String) = rename(AccountLinkSql.RENAME_LOANS, id, name)
+        override suspend fun renameInstallments(id: String, name: String) = rename(AccountLinkSql.RENAME_INSTALLMENTS, id, name)
+        override suspend fun archives() = query(AccountLinkSql.ARCHIVES, emptyMap()) {
+            ArchiveLinkRow(it.getLong("rowId"), it.str("transactionsJson"), it.str("linksJson"))
+        }
+        override suspend fun setArchiveLinks(rowId: Long, linksJson: String?) =
+            update(AccountLinkSql.SET_ARCHIVE_LINKS, mapOf("rowId" to rowId, "linksJson" to linksJson))
+        override suspend fun setArchive(rowId: Long, transactionsJson: String?, linksJson: String?) =
+            update(AccountLinkSql.SET_ARCHIVE, mapOf("rowId" to rowId, "transactionsJson" to transactionsJson, "linksJson" to linksJson))
     }
 
     val transactionDao: TransactionDao = object : TransactionDao {

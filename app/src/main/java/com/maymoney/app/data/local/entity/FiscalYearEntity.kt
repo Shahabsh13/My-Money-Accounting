@@ -24,4 +24,9 @@ data class FiscalYearEntity(
     val summaryJson: String?,
     val archivedTransactionsJson: String?,
     val extraJson: String?,
+    /**
+     * B156 (نسخهٔ ۳ پایگاه): شناسه‌های سرفصل اسناد بایگانی [archivedTransactionsJson] (همان ترتیب؛ JSON داخلی Native، هرگز در پشتیبان)،
+     * تا تغییر نام سرفصل نام‌های اسناد سال بسته را هم **از راه شناسه** به‌روز کند. null = هنوز پیوند نخورده یا بایگانی ندارد.
+     */
+    val archivedAccountLinksJson: String? = null,
 )

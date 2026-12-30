@@ -14,13 +14,16 @@ import com.maymoney.app.domain.model.LedgerDocumentBucket
  * - [fromAggregates] با سطل‌های SQL ([LedgerBalanceAggregates]): مسیر تولیدی بدون لود همهٔ اسناد.
  *
  * نمایهٔ «نام → حساب‌ها» فقط برای کارایی است؛ برای هر سند همان حساب‌هایی بررسی می‌شوند که ledger.js
- * بررسی می‌کند و گام هر حساب دقیقاً [LedgerStep.apply] است. جمع‌ها Long و دقیق‌اند (JS تا 2^53 دقیق است).
+ * بررسی می‌کند و گام هر حساب دقیقاً [LedgerStep.apply] است. B156: فیلدهای دارای شناسهٔ پیوند معتبر با نمایهٔ «شناسه → حساب‌ها» (خود
+ * و نیاکان) و فیلدهای بی‌شناسه با نام. جمع‌ها Long و دقیق‌اند (JS تا 2^53 دقیق است).
  */
 object LedgerBalanceCalculator {
     private class Engine(accounts: List<Account>) {
         val contexts = AccountContext.buildAll(accounts)
         val states = contexts.map { LedgerState(balance = it.initialBalance) }
         val byKey = HashMap<String, MutableList<Int>>()
+        val byId = HashMap<String, MutableList<Int>>()
+        val tree = contexts.firstOrNull()?.tree
         val receivable = ArrayList<Int>()
         val payable = ArrayList<Int>()
         private val stamp = IntArray(contexts.size)
@@ -29,6 +32,7 @@ object LedgerBalanceCalculator {
         init {
             contexts.forEachIndexed { index, context ->
                 context.names.forEach { key -> byKey.getOrPut(key) { mutableListOf() }.add(index) }
+                context.keys.ids.forEach { id -> byId.getOrPut(id) { mutableListOf() }.add(index) }
             }
             contexts.forEachIndexed { index, context ->
                 if (context.isLiquid && context.receivableDocuments) receivable.add(index)
@@ -36,7 +40,13 @@ object LedgerBalanceCalculator {
             }
         }
 
-        /** حساب‌هایی که سند ممکن است لمس کند (همان روند کاندیداهای ledger.js). */
+        /** B156: حساب‌هایی که مرجع ([name]، شناسهٔ [id]) به آن‌ها می‌رسد: شناسهٔ معتبر با [byId]، وگرنه نام با [byKey]. */
+        fun targets(name: String?, id: String?): List<Int>? {
+            val ref = tree?.ref(name, id) ?: return byKey[JsText.nameKey(name)]
+            return if (ref.id != null) byId[ref.id] else ref.nameKey.takeIf { it.isNotEmpty() }?.let { byKey[it] }
+        }
+
+        /** حساب‌هایی که سند ممکن است لمس کند (همان روند کاندیداهای ledger.js؛ B156: با شناسه‌ها). */
         fun candidates(t: LedgerDocument): List<Int> {
             currentStamp += 1
             val out = ArrayList<Int>()
@@ -45,19 +55,18 @@ object LedgerBalanceCalculator {
                 stamp[index] = currentStamp
                 out.add(index)
             }
-            fun markKey(raw: String?) {
-                val key = JsText.nameKey(raw)
-                if (key.isEmpty()) return
-                byKey[key]?.forEach(::mark)
+            fun markKey(raw: String?, id: String?) {
+                if (JsText.nameKey(raw).isEmpty()) return
+                targets(raw, id)?.forEach(::mark)
             }
-            markKey(t.account)
-            markKey(t.category)
-            markKey(t.destinationAccount)
-            markKey(t.feeAccount)
-            if (t.hasCheck) markKey(t.checkLinkedBank)
+            markKey(t.account, t.accountId)
+            markKey(t.category, t.categoryId)
+            markKey(t.destinationAccount, t.destinationAccountId)
+            markKey(t.feeAccount, t.feeAccountId)
+            if (t.hasCheck) markKey(t.checkLinkedBank, t.checkLinkedBankId)
             if (t.isCompound) {
-                t.sources.forEach { markKey(it.account) }
-                t.destinations.forEach { markKey(it.account) }
+                t.sources.forEach { markKey(it.account, it.accountId) }
+                t.destinations.forEach { markKey(it.account, it.accountId) }
             }
             if (t.method == "check" && t.hasCheck) {
                 when (t.type) {
@@ -111,7 +120,7 @@ object LedgerBalanceCalculator {
         for (document in aggregates.irregularDocuments) engine.applyDocument(document, 1L, document.amount == null)
         for (sum in aggregates.compoundLegSums) {
             if (sum.account.isNullOrEmpty()) continue
-            val targets = engine.byKey[JsText.nameKey(sum.account)] ?: continue
+            val targets = engine.targets(sum.account, sum.accountId) ?: continue
             for (index in targets) {
                 val state = engine.states[index]
                 val group = engine.contexts[index].group
@@ -122,14 +131,17 @@ object LedgerBalanceCalculator {
         }
         for (signature in aggregates.compoundSignatures) {
             val touched = LinkedHashSet<Int>()
-            for (raw in signature.legAccounts) {
-                if (raw.isEmpty()) continue
-                engine.byKey[JsText.nameKey(raw)]?.let(touched::addAll)
+            signature.legAccounts.forEachIndexed { i, raw ->
+                if (raw.isEmpty()) return@forEachIndexed
+                engine.targets(raw, signature.legAccountIds.getOrNull(i))?.let(touched::addAll)
             }
             if (signature.positiveFeeSum > 0L) {
-                engine.byKey[JsText.nameKey(signature.feeAccountRef)]?.forEach { index ->
+                engine.targets(signature.feeAccountRef, signature.feeAccountRefId)?.forEach { index ->
                     val context = engine.contexts[index]
-                    if (LedgerStep.applyCompoundFee(engine.states[index], context, signature.isReversal, signature.feeAccountRef, signature.positiveFeeSum)) {
+                    if (LedgerStep.applyCompoundFee(
+                            engine.states[index], context, signature.isReversal, signature.feeAccountRef, signature.positiveFeeSum, signature.feeAccountRefId,
+                        )
+                    ) {
                         touched.add(index)
                     }
                 }

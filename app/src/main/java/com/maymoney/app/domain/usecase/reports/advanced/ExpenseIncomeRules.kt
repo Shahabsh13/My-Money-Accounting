@@ -259,7 +259,7 @@ object ExpenseIncomeRules {
             for (leg in t.destinations) {
                 val name = accountName(leg.account, accounts, extra)
                 // B30 / تصمیم مالک ۲۰۲۶-۱۲-۱۸: قلم بانک/صندوق سند درآمد مرکب پول ورودی است (سبز «+»)؛ WebView آن را هزینه «-» نشان می‌دهد.
-                val moneyIn = !webView && t.type == "income" && splitter.groupOf(leg.account ?: "") in MONEY_GROUPS
+                val moneyIn = !webView && t.type == "income" && splitter.groupOf(leg.account ?: "", leg.accountId) in MONEY_GROUPS
                 val (ic, label) = icon(name, if (moneyIn) "💰" else "💸")
                 out += ExpenseIncomeDayRow(
                     t.position, ic, label, name, opposite(t.sources, name, t.type, accounts, extra), kotlin.math.abs(leg.amount ?: 0L),
@@ -267,7 +267,7 @@ object ExpenseIncomeRules {
                 )
             }
             for (leg in t.sources) {
-                if (splitter.groupOf(leg.account ?: "") != "income") continue
+                if (splitter.groupOf(leg.account ?: "", leg.accountId) != "income") continue
                 val name = accountName(leg.account, accounts, extra)
                 val (ic, label) = icon(name, "💰")
                 out += ExpenseIncomeDayRow(

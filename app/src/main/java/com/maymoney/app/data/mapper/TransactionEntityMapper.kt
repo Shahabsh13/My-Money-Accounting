@@ -2,12 +2,15 @@ package com.maymoney.app.data.mapper
 
 import com.maymoney.app.data.local.entity.TransactionEntity
 import com.maymoney.app.data.local.entity.TransactionLegEntity
+import com.maymoney.app.domain.model.DocumentAccountLinks
 import com.maymoney.app.domain.model.EmbeddedCheck
 import com.maymoney.app.domain.model.Transaction
 
 /**
  * تبدیل سطر Room به مدل دامنه. [legs] ردیف‌های همین سند در `transaction_legs` است؛ وقتی شمارندهٔ ردیف یک طرف
- * غیر null باشد، آرایهٔ JSON آن طرف از همین سطرها بازسازی می‌شود.
+ * غیر null باشد، آرایهٔ JSON آن طرف از همین سطرها بازسازی می‌شود. B156: شناسه‌های پیوند سرفصل در [Transaction.accountLinks] (بی هیچ
+ * شناسه ⇒ [DocumentAccountLinks.NONE] تا سطر بی‌پیوند همان مدل پیشین بماند). [toEntity] شناسه‌ها را نمی‌نویسد؛ `LinkingTransactionDao`
+ * آن‌ها را از نام‌ها می‌سازد/نگه می‌دارد.
  */
 fun TransactionEntity.toDomain(legs: List<TransactionLegEntity> = emptyList()): Transaction = Transaction(
     position = position,
@@ -61,7 +64,23 @@ fun TransactionEntity.toDomain(legs: List<TransactionLegEntity> = emptyList()): 
         null
     },
     extraJson = extraJson,
+    accountLinks = DocumentAccountLinks(
+        accountId = accountId,
+        destinationAccountId = destinationAccountId,
+        categoryId = categoryId,
+        feeAccountId = feeAccountId,
+        checkLinkedBankId = checkLinkedBankId,
+        sourceLegIds = if (compoundSourcesLegCount != null) legIds(legs, TransactionLegEntity.SIDE_SOURCE) else emptyList(),
+        destinationLegIds = if (compoundDestinationsLegCount != null) legIds(legs, TransactionLegEntity.SIDE_DESTINATION) else emptyList(),
+    ).takeIf { it.hasAnyId() } ?: DocumentAccountLinks.NONE,
 )
+
+private fun legIds(legs: List<TransactionLegEntity>, side: String): List<String?> =
+    legs.filter { it.side == side }.sortedBy { it.position }.map { it.accountId }
+
+private fun DocumentAccountLinks.hasAnyId(): Boolean =
+    listOf(accountId, destinationAccountId, categoryId, feeAccountId, checkLinkedBankId).any { it != null } ||
+        sourceLegIds.any { it != null } || destinationLegIds.any { it != null }
 
 /**
  * تبدیل مدل دامنه به سطر Room (rowId تازه؛ برای جایگزینی کامل جدول). آرایه‌های تفکیک‌پذیر سند مرکب در این سطر

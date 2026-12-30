@@ -1,5 +1,6 @@
 package com.maymoney.app.data.mapper
 
+import com.maymoney.app.data.local.db.ArchivedDocumentLinks
 import com.maymoney.app.data.local.entity.FiscalYearEntity
 import com.maymoney.app.data.mapper.json.JsObjectReader
 import com.maymoney.app.data.mapper.json.JsObjectWriter
@@ -70,7 +71,10 @@ object FiscalCloseMapper {
             summaryJson = summaryJson,
             archivedTransactionsJson = archivedJson,
             extraJson = if (extra.isEmpty()) null else JsonObject(extra).toString(),
-        ).toEntity()
+        ).toEntity().copy(
+            // B156: شناسه‌های سرفصل اسناد بایگانی همان سطرهای زنده (سند بستن تازه بی پیوند؛ `LinkingFiscalYearDao` بقیه را می‌سنجد).
+            archivedAccountLinksJson = write.archivedTransactions?.let(ArchivedDocumentLinks::fromTransactions),
+        )
     }
 
     /** بایگانی سال بسته از سطر [year] (کلید نبود ⇒ null همان بخش). */

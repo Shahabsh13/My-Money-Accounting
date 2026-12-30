@@ -1,6 +1,7 @@
 package com.maymoney.app.ledger
 
 import com.maymoney.app.data.local.dao.LedgerDao
+import com.maymoney.app.data.local.db.AppDatabaseMigrations
 import com.maymoney.app.data.local.entity.TransactionEntity
 import com.maymoney.app.data.local.entity.TransactionLegEntity
 import com.maymoney.app.data.local.query.BalanceBucketRow
@@ -11,6 +12,7 @@ import com.maymoney.app.data.local.query.SplitBucketRow
 import com.maymoney.app.data.mapper.toEntity
 import com.maymoney.app.data.mapper.toLegEntities
 import com.maymoney.app.data.mapper.json.LegacyJson
+import com.maymoney.app.domain.model.Account
 import com.maymoney.app.domain.model.Transaction
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -23,25 +25,26 @@ import java.sql.ResultSet
 
 /**
  * [LedgerDao] روی SQLite واقعی (sqlite-jdbc) با جدول‌های ساخته‌شده از شِمای exportشدهٔ Room
- * (`app/schemas/.../2.json (آخرین نسخه)`) و **همان متن کوئری‌های [LedgerSql]**؛ تا SQL تجمیعی بدون دستگاه اندروید آزموده شود.
+ * (`app/schemas/.../3.json (آخرین نسخه)`) و **همان متن کوئری‌های [LedgerSql]**؛ تا SQL تجمیعی بدون دستگاه اندروید آزموده شود.
  * نگاشت ستون⇄فیلد این‌جا دستی است؛ نگاشت خود Room را KSP در زمان کامپایل بررسی می‌کند.
  */
-class JdbcLedgerDao(transactions: List<Transaction>) : LedgerDao {
+class JdbcLedgerDao(transactions: List<Transaction>, accounts: List<Account> = emptyList()) : LedgerDao {
     private val connection: Connection = DriverManager.getConnection("jdbc:sqlite::memory:")
 
     init {
         val schema = listOf("schemas", "app/schemas")
-            .map { File(it, "com.maymoney.app.data.local.db.AppDatabase/2.json") }.first { it.exists() }.readText()
+            .map { File(it, "com.maymoney.app.data.local.db.AppDatabase/3.json") }.first { it.exists() }.readText()
         val entities = LegacyJson.parseToJsonElement(schema).jsonObject["database"]!!.jsonObject["entities"]!!.jsonArray
         connection.createStatement().use { st ->
             for (entity in entities) {
                 val o = entity.jsonObject
                 val table = o["tableName"]!!.jsonPrimitive.content
-                if (table != "transactions" && table != "transaction_legs") continue
+                if (table != "transactions" && table != "transaction_legs" && table != "accounts") continue
                 st.execute(o["createSql"]!!.jsonPrimitive.content.replace("\${TABLE_NAME}", table))
                 o["indices"]?.jsonArray?.forEach { st.execute(it.jsonObject["createSql"]!!.jsonPrimitive.content.replace("\${TABLE_NAME}", table)) }
             }
         }
+        accounts.forEachIndexed { index, a -> insert("accounts", a.toEntity().copy(rowId = index + 1L)) }
         transactions.forEachIndexed { index, t ->
             val rowId = index + 1L
             insert("transactions", t.toEntity().copy(rowId = rowId))
@@ -53,7 +56,8 @@ class JdbcLedgerDao(transactions: List<Transaction>) : LedgerDao {
 
     private fun insert(table: String, row: Any) {
         val fs = fields(row.javaClass).filter { !(table == "transaction_legs" && it.name == "rowId") }
-        val sql = "INSERT INTO $table (${fs.joinToString { "`${it.name}`" }}) VALUES (${fs.joinToString { "?" }})"
+        fun column(name: String) = if (table == "accounts" && name == "group") "accountGroup" else name
+        val sql = "INSERT INTO $table (${fs.joinToString { "`${column(it.name)}`" }}) VALUES (${fs.joinToString { "?" }})"
         connection.prepareStatement(sql).use { ps ->
             fs.forEachIndexed { i, f -> ps.setObject(i + 1, f.get(row)) }
             ps.executeUpdate()
@@ -102,14 +106,14 @@ class JdbcLedgerDao(transactions: List<Transaction>) : LedgerDao {
 
     private fun legRow(rs: ResultSet) = LegSumRow(
         rs.str("account"), rs.str("side")!!, rs.bool("reversalFlag")!!, rs.lng("amountSum"), rs.lng("missingAmountCount")!!,
-        rs.str("date"), rs.bool("hasCheck") ?: false, rs.str("checkStatus"), rs.bool("checkDebtCanceled"),
+        rs.str("date"), rs.bool("hasCheck") ?: false, rs.str("checkStatus"), rs.bool("checkDebtCanceled"), rs.str("accountId"),
     )
 
     private fun splitRow(rs: ResultSet) = SplitBucketRow(
         rs.str("date"), rs.str("type"), rs.str("category"), rs.bool("compoundFlag")!!, rs.bool("reversalFlag")!!,
         rs.bool("hasCheck")!!, rs.str("checkStatus"), rs.bool("checkDebtCanceled"), rs.bool("refundFlag")!!,
         rs.str("refundCategoryGroup"), rs.str("reversalOfDocNumber"), rs.bool("reversalOfDocNumberIsNumber"),
-        rs.lng("amountSum"), rs.lng("missingAmountCount")!!, rs.lng("feeSum")!!, rs.lng("documentCount")!!,
+        rs.lng("amountSum"), rs.lng("missingAmountCount")!!, rs.lng("feeSum")!!, rs.lng("documentCount")!!, rs.str("categoryId"),
     )
 
     private fun tx(rs: ResultSet) = entities(TransactionEntity::class.java, rs)
@@ -119,14 +123,18 @@ class JdbcLedgerDao(transactions: List<Transaction>) : LedgerDao {
             rs.str("account"), rs.str("category"), rs.str("destinationAccount"), rs.str("feeAccount"), rs.str("type"),
             rs.str("method"), rs.bool("hasCheck")!!, rs.str("checkStatus"), rs.str("checkLinkedBank"),
             rs.bool("checkDebtCanceled"), rs.bool("reversalFlag")!!, rs.lng("amountSum"), rs.lng("missingAmountCount")!!,
-            rs.lng("feeSum")!!, rs.lng("documentCount")!!,
+            rs.lng("feeSum")!!, rs.lng("documentCount")!!, rs.str("accountId"), rs.str("categoryId"), rs.str("destinationAccountId"),
+            rs.str("feeAccountId"), rs.str("checkLinkedBankId"),
         )
     }
 
     override suspend fun balanceLegSums() = query(LedgerSql.BALANCE_LEG_SUMS, emptyMap(), ::legRow)
 
     override suspend fun compoundSignatures() = query(LedgerSql.COMPOUND_SIGNATURES, emptyMap()) { rs ->
-        CompoundSignatureRow(rs.str("legAccounts"), rs.bool("reversalFlag")!!, rs.str("feeAccountRef")!!, rs.lng("positiveFeeSum")!!, rs.lng("documentCount")!!)
+        CompoundSignatureRow(
+            rs.str("legAccounts"), rs.bool("reversalFlag")!!, rs.str("feeAccountRef")!!, rs.lng("positiveFeeSum")!!, rs.lng("documentCount")!!,
+            rs.str("legAccountIds"), rs.str("feeAccountRefId"),
+        )
     }
 
     override suspend fun splitBuckets() = query(LedgerSql.SPLIT_BUCKETS, emptyMap(), ::splitRow)
@@ -148,5 +156,24 @@ class JdbcLedgerDao(transactions: List<Transaction>) : LedgerDao {
         query(LedgerSql.REFUND_SOURCE_CATEGORY, mapOf("documentNumber" to documentNumber)) { it.getString(1) }.firstOrNull()
 
     /** شمار سطرهای جدول (برای اطمینان از اینکه آزمون واقعاً داده دارد). */
+    /** B156: پیوند اسناد به سرفصل‌های [accounts] با همان کد مهاجرت (`AppDatabaseMigrations.backfill`، قاعدهٔ `AccountLinkResolver`). */
+    fun linkByName() = AppDatabaseMigrations.backfill(
+        query = { sql ->
+            connection.prepareStatement(sql).use { ps ->
+                ps.executeQuery().use { rs ->
+                    val out = ArrayList<Array<Any?>>()
+                    while (rs.next()) out += Array(rs.metaData.columnCount) { rs.getObject(it + 1) }
+                    out
+                }
+            }
+        },
+        exec = { sql, args ->
+            connection.prepareStatement(sql).use { ps ->
+                args.forEachIndexed { i, v -> ps.setObject(i + 1, v) }
+                ps.executeUpdate()
+            }
+        },
+    )
+
     fun count(table: String): Int = connection.createStatement().use { st -> st.executeQuery("SELECT COUNT(*) FROM $table").use { it.next(); it.getInt(1) } }
 }

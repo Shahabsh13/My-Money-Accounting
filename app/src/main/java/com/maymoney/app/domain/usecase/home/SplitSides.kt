@@ -18,8 +18,8 @@ data class SplitSides(val split: TransactionSplit, val incomeNaN: Boolean, val e
         }
 
         private fun nanLandsInExpense(t: LedgerDocument, splitter: TransactionSplitter): Boolean {
-            val group = if (!t.category.isNullOrEmpty()) splitter.groupOf(t.category) else null
-            val person = splitter.groupOf(t.category ?: "") == "person"
+            val group = if (!t.category.isNullOrEmpty()) splitter.groupOf(t.category, t.categoryId) else null
+            val person = splitter.groupOf(t.category ?: "", t.categoryId) == "person"
             return when (t.type) {
                 "income" -> !(group == "income" || (group.isNullOrEmpty() && !person && !t.isReversal))
                 "expense" -> group == "expense" || (group.isNullOrEmpty() && !person && !t.isReversal)

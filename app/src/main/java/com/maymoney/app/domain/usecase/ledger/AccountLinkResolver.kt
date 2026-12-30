@@ -6,6 +6,8 @@ import com.maymoney.app.domain.model.AccountLinkPlan
 import com.maymoney.app.domain.model.AccountLinkTarget
 import com.maymoney.app.domain.model.DocumentAccountRefs
 import com.maymoney.app.domain.model.LegAccountRef
+import com.maymoney.app.domain.model.LinkFieldPlan
+import com.maymoney.app.domain.model.LinkFieldRef
 
 /**
  * B155 — پیوند سند به سرفصل با شناسهٔ پایدار به‌جای نام.
@@ -102,6 +104,28 @@ class AccountLinkResolver(targets: List<AccountLinkTarget>) {
             next.takeIf { it != l }
         }
         return AccountLinkPlan(changedDocuments, changedLegs, AccountLinkCounts(linked, ambiguous, unmatched, ambiguousNames.toList()))
+    }
+
+    /**
+     * B156: گذر پیوند روی نام‌های بیرون از اسناد ([LinkFieldRef]: بودجه، دوره‌ای، میانبر، وام، قسط و …) با همان قاعده؛ خروجی فقط مرجع‌های
+     * تغییرکرده و شمارش همهٔ نام‌ها.
+     */
+    fun relinkFields(refs: List<LinkFieldRef>): LinkFieldPlan {
+        var linked = 0
+        var ambiguous = 0
+        var unmatched = 0
+        val ambiguousNames = sortedSetOf<String>()
+        val changed = refs.mapNotNull { r ->
+            val (id, status) = match(r.name, r.id, r.field, r.type)
+            when (status) {
+                Status.LINKED -> linked++
+                Status.AMBIGUOUS -> { ambiguous++; ambiguousNames += JsText.trim(r.name.orEmpty()) }
+                Status.UNMATCHED -> unmatched++
+                Status.EMPTY -> Unit
+            }
+            r.copy(id = id).takeIf { it != r }
+        }
+        return LinkFieldPlan(changed, AccountLinkCounts(linked, ambiguous, unmatched, ambiguousNames.toList()))
     }
 
     private companion object {
