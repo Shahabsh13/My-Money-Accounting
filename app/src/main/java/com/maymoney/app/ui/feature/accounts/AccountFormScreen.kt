@@ -1,5 +1,8 @@
 package com.maymoney.app.ui.feature.accounts
 
+import com.maymoney.app.ui.components.AppButton
+import com.maymoney.app.ui.components.AppButtonKind
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
@@ -566,7 +569,7 @@ fun AccountDeleteDialog(name: String, p: AccountFormPalette, actions: AccountAct
     Box(Modifier.fillMaxSize().background(p.DialogScrim).tapOnly(actions.onDialogDismiss).padding(15.dp), contentAlignment = Alignment.Center) {
         val shape = RoundedCornerShape(22.5.dp)
         Column(
-            Modifier.width(360.dp).clip(shape).background(p.DialogBg).border(1.dp, p.DialogBorder, shape).tapOnly {}.padding(19.75.dp),
+            Modifier.width(360.dp).softCard(p.isLight, shape, p.DialogBg).tapOnly {}.padding(19.75.dp),
         ) {
             WebText("حذف «$name»؟", 13.125f, p.Title, FontWeight.Black, lineHeight = 18.75f)
             Spacer(Modifier.height(11.25.dp))
@@ -606,16 +609,16 @@ fun AccountHnDialog(message: String, confirm: Boolean, p: AccountFormPalette, ac
     }
 }
 
+/** UI-M5: دکمه‌های پنجرهٔ تأیید هم‌سبک دکمهٔ ثبت UI-M1 (اصلی پُر با سایهٔ نرم، انصراف «تُنال»)؛ اندازه همان ۴۴dp. */
 @Composable
 private fun HnButton(label: String, primary: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(12.dp)
-    Box(
-        modifier
-            .height(44.dp)
-            .clip(shape)
-            .background(if (primary) Color(0xFF2563EB) else Color.White)
-            .then(if (primary) Modifier else Modifier.border(1.dp, Color(0xFFD1D5DB), shape))
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) { WebText(label, 16f, if (primary) Color.White else Color(0xFF374151), lineHeight = 30.4f) }
+    AppButton(
+        label,
+        onClick,
+        modifier,
+        kind = if (primary) AppButtonKind.Primary else AppButtonKind.Secondary,
+        primary = Color(0xFF2563EB),
+        height = 44.dp,
+        textSize = 16f,
+    )
 }

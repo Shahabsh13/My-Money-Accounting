@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.accounts
 
+import com.maymoney.app.ui.feature.home.softCard
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -461,8 +462,7 @@ private fun FlatCard(item: AccountRowUi, menuOpen: Boolean, onMenu: (Int) -> Uni
         modifier
             .fillMaxWidth()
             .dimmed(item.dimmed)
-            .background(AccountsColors.Card, shape)
-            .border(1.dp, AccountsColors.CardBorder, shape)
+            .softCard(AccountsColors.isLight, shape, AccountsColors.Card)
             .padding(12.25.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(11.25.dp),
@@ -495,8 +495,7 @@ private fun ParentCard(
         modifier
             .fillMaxWidth()
             .dimmed(item.dimmed)
-            .background(AccountsColors.Card, shape)
-            .border(1.dp, AccountsColors.CardBorder, shape)
+            .softCard(AccountsColors.isLight, shape, AccountsColors.Card)
             .padding(1.dp),
     ) {
         Row(
