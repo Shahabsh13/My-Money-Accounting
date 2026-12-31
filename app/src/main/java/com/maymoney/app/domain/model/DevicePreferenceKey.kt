@@ -42,6 +42,23 @@ object DevicePreferenceKey {
      */
     const val LOCK_AUTO = "launch_lock_auto"
 
+    /**
+     * N20 همگام‌سازی گوگل (۲۰۲۶-۱۲-۳۱): ایمیل حساب پیوندشده، زمان آخرین بارگذاری موفق، شمارهٔ آخرین تغییر داده و شمارهٔ تغییری که آخرین
+     * بارگذاری موفق پوشاند (صف آفلاین)، اثر انگشت آخرین دادهٔ بارگذاری‌شده، گذرواژهٔ رمزگذاری اختیاری و نتیجهٔ آخرین تلاش ناموفق. فقط همین
+     * دستگاه؛ هرگز در پشتیبان JSON (پیوند حساب جزو محتوای پشتیبان نیست).
+     */
+    const val CLOUD_EMAIL = "cloud_google_email"
+    const val CLOUD_LAST_SYNC_TS = "cloud_google_last_sync_ts"
+    const val CLOUD_CHANGE_MARK = "cloud_google_change_mark"
+    const val CLOUD_SYNCED_MARK = "cloud_google_synced_mark"
+    const val CLOUD_FINGERPRINT = "cloud_google_fingerprint"
+    const val CLOUD_PASSPHRASE = "cloud_google_passphrase"
+    const val CLOUD_LAST_OUTCOME = "cloud_google_last_outcome"
+
+    val CLOUD_KEYS: List<String> = listOf(
+        CLOUD_EMAIL, CLOUD_LAST_SYNC_TS, CLOUD_CHANGE_MARK, CLOUD_SYNCED_MARK, CLOUD_FINGERPRINT, CLOUD_PASSPHRASE, CLOUD_LAST_OUTCOME,
+    )
+
     /** مجموعهٔ رشته ⇒ متن (مرتب، هر عضو یک سطر). */
     fun joinSet(values: Set<String>): String = values.filter { it.isNotEmpty() }.sorted().joinToString("\n")
 

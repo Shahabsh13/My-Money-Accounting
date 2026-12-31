@@ -25,7 +25,10 @@ object EncryptedBackupDecoder {
 
     class DecodeException(message: String) : Exception(message)
 
-    fun decode(text: String, passphrase: String): List<Pair<String, String>> {
+    fun decode(text: String, passphrase: String): List<Pair<String, String>> = entriesOf(decodePayload(text, passphrase))
+
+    /** N20: شیء رمزگشایی‌شده (`{version, createdAt, entries, …}`) تا فیلدهای افزودهٔ پشتیبان ابری (`myMoney`) هم خوانده شوند. */
+    fun decodePayload(text: String, passphrase: String): JsonObject {
         val root = runCatching { LegacyJson.parseToJsonElement(text) as JsonObject }.getOrNull() ?: throw DecodeException("not-json")
         val kdf = root["kdf"] as? JsonObject
         val cipher = root["cipher"] as? JsonObject
@@ -49,8 +52,12 @@ object EncryptedBackupDecoder {
         } catch (e: Exception) {
             throw DecodeException("decrypt")
         }
-        val snapshot = runCatching { LegacyJson.parseToJsonElement(plain.toString(Charsets.UTF_8)) as JsonObject }.getOrNull()
+        return runCatching { LegacyJson.parseToJsonElement(plain.toString(Charsets.UTF_8)) as JsonObject }.getOrNull()
             ?: throw DecodeException("payload")
+    }
+
+    /** بررسی‌های 203 روی `entries`. */
+    fun entriesOf(snapshot: JsonObject): List<Pair<String, String>> {
         val entries = snapshot["entries"] as? JsonArray
         if ((snapshot["version"] as? JsonPrimitive)?.intOrNull != 1 || entries == null || entries.size > 10_000) throw DecodeException("payload")
         return entries.map { entry ->
