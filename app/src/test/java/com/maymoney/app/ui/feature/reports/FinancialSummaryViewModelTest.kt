@@ -49,7 +49,7 @@ class FinancialSummaryViewModelTest {
         assertEquals("گزارش تجمیعی کل هزینه‌ها", picker.topTitle)
         assertEquals("سرفصل‌های معین و حساب‌های تفصیلی هزینه‌ها:", picker.heading)
         assertEquals(listOf("خوراک", "حمل و نقل", "اجاره خانه", "پزشکی و دارو", "کارمزد بانکی", "لوازم التحریر", "قبض برق"), picker.rows.map { it.name })
-        assertEquals(listOf("تفصیلی ۱", "کد • ۰ زیرمجموعه"), picker.rows.take(2).map { it.subtitle })
+        assertEquals(listOf("تفصیلی ۱", ""), picker.rows.take(2).map { it.subtitle })
         assertEquals(listOf(false, true), picker.rows.take(2).map { it.moeinBadge })
         assertEquals("هیچ حسابی انتخاب نشده", picker.footerName)
         assertFalse(picker.canConfirm)
@@ -197,7 +197,7 @@ class FinancialSummaryViewModelTest {
         vm.openPicker()
         vm.pickerTab("bank")
         val mellat = vm.state.value.picker!!.rows.first { it.name == "ملت" }
-        assertEquals("کد ۱۱۰۱", mellat.subtitle)
+        assertEquals("", mellat.subtitle) // B197
         vm.pickerSelect(mellat.key, parent = false)
         vm.pickerConfirm()
         val s = vm.state.value

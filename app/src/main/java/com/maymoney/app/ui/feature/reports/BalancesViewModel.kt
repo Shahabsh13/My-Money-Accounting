@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.core.format.AccountCodeDisplay
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.maymoney.app.domain.JalaliDate
@@ -201,7 +202,7 @@ class BalancesViewModel(
         ): BalancesUiState {
             fun money(v: Long) = if (v == 0L) "۰" else HomeFormatter.money(v, settings)
             val groups = BalancesRules.groups(accounts, balances, loans, installments)
-            val cards = groups.map { BalanceCardUi(it.key, it.title, "کد ${ReportCalendar.fa(it.code)}", money(it.amount), tone(it.key, it.amount), it.invalidAmount) }
+            val cards = groups.map { BalanceCardUi(it.key, it.title, money(it.amount), tone(it.key, it.amount), it.invalidAmount) }
             fun logo(a: Account): ByteArray? = if (a.group == "bank" || !extra.text(a, "bankName").isNullOrEmpty())
                 ExpenseIncomeRules.logoKey(extra.text(a, "bankName") ?: a.name ?: "", logoKeys)?.let { logos[it] } else null
             fun rowTone(amount: Long, child: Boolean) = when {
@@ -221,14 +222,15 @@ class BalancesViewModel(
                     if (target != null) rows = rows.map { if (it === target) it.copy(amount = g.amount) else it }
                 }
                 fun ui(r: BalanceAccountRow, child: Boolean): BalanceRowUi = BalanceRowUi(
-                    id = r.account.id?.text ?: "", name = r.account.name ?: "", code = r.account.code ?: "", picture = r.account.picture?.takeIf { it.isNotEmpty() } ?: "📁",
+                    id = r.account.id?.text ?: "", name = r.account.name ?: "", picture = r.account.picture?.takeIf { it.isNotEmpty() } ?: "📁",
                     logo = logo(r.account), amountText = money(r.amount), tone = rowTone(r.amount, child),
-                    subText = if (r.hasChildren) "${ReportCalendar.fa(r.children.size)} زیرمجموعه" else null,
+                    // 099: «N زیرمجموعه» ⇒ «تفصیلی N» (N ≥ ۱)
+                    subText = if (r.hasChildren) AccountCodeDisplay.visible("${ReportCalendar.fa(r.children.size)} زیرمجموعه") else null,
                     expanded = r.hasChildren && expanded == r.account.id?.text, children = r.children.map { ui(it, true) },
                     childrenEmptyText = if (r.hasChildren && r.children.isEmpty()) "هیچ زیرمجموعه‌ای با شرایط انتخابی یافت نشد." else null,
                 )
                 BalanceDrillUi(
-                    key, g.title, "کدینگ سرفصل: ${ReportCalendar.fa(g.code)}", money(g.amount), "${ReportCalendar.fa(rows.size)} حساب کل", search, noZero,
+                    key, g.title, money(g.amount), "${ReportCalendar.fa(rows.size)} حساب کل", search, noZero,
                     rows.map { ui(it, false) }, if (rows.isEmpty()) "هیچ حسابی در این سرفصل با شرایط انتخابی یافت نشد." else null,
                 )
             }
@@ -239,7 +241,7 @@ class BalancesViewModel(
                 val rows = BalancesRules.overlay(account, accounts, reports, ledger, extra)
                 val balance = balances[accounts.indexOf(account)].balance
                 BalanceOverlayUi(
-                    account.name ?: "", account.code ?: "", account.picture?.takeIf { it.isNotEmpty() } ?: "📁", "ریز اسناد و صورتحساب در بازه: $periodLabel",
+                    account.name ?: "", account.picture?.takeIf { it.isNotEmpty() } ?: "📁", "ریز اسناد و صورتحساب در بازه: $periodLabel",
                     HomeFormatter.money(balance, settings), balance >= 0,
                     rows.map { r ->
                         BalanceOverlayRowUi(

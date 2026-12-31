@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.core.format.AccountCodeDisplay
 import com.maymoney.app.core.format.NumberFormatPreference
 import android.util.Base64
 import androidx.compose.ui.graphics.Color
@@ -465,7 +466,8 @@ class FinancialSummaryViewModel(
                     key = key,
                     picture = r.picture,
                     name = r.account.name ?: "",
-                    subtitle = r.subtitle,
+                    // B197: «کد X» / «کد X • ۰ زیرمجموعه» پنهان (کد حساب هیچ‌جا دیده نمی‌شود)
+                    subtitle = AccountCodeDisplay.visible(r.subtitle).orEmpty(),
                     moeinBadge = r.moeinBadge,
                     selected = FinancialSummaryPickerRules.isSelected(
                         pending, if (side) FinancialSummarySelectionKind.PARENT_CATEGORY else FinancialSummarySelectionKind.TAFSILI_ACCOUNT, r.account,
@@ -474,7 +476,7 @@ class FinancialSummaryViewModel(
                     expanded = open,
                     children = if (!open) emptyList() else r.children.map { c ->
                         FinancialSummaryPickerRowUi(
-                            key = keyOf(c.account), picture = c.picture, name = c.account.name ?: "", subtitle = c.subtitle, moeinBadge = false,
+                            key = keyOf(c.account), picture = c.picture, name = c.account.name ?: "", subtitle = AccountCodeDisplay.visible(c.subtitle).orEmpty(), moeinBadge = false,
                             selected = FinancialSummaryPickerRules.isSelected(pending, FinancialSummarySelectionKind.TAFSILI_ACCOUNT, c.account),
                             expandable = false, expanded = false, children = emptyList(),
                         )

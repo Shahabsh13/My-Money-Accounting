@@ -156,7 +156,7 @@ class ExpenseIncomeViewModelTest {
         assertEquals("خوراک", st.drillName)
         assertEquals("سهم تفصیلی‌های خوراک", st.donutTitle)
         // B27: شمار تازه (WebView «تفصیلی ۵»)؛ B31: سهم‌های مستقیم «مستقیم (خوراک)» (۳ سند).
-        assertEquals("۲ حساب تفصیلی", st.donutCount)
+        assertEquals("تفصیلی ۲", st.donutCount) // 099، مثل WebView
         assertEquals("سرفصل", st.donutCenter)
         assertEquals("ریز اقلام تفصیلی سرفصل خوراک", st.listTitle)
         assertEquals(listOf("مستقیم (خوراک)", "نان و لبنیات"), st.categories.map { it.name })

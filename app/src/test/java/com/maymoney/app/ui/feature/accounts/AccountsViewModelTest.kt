@@ -78,7 +78,7 @@ class AccountsViewModelTest {
         assertEquals("۲ / ۱۵", s.pinnedCountText)
         assertEquals("اغذیه", s.parents.first().item.name)
         assertEquals("تفصیلی ۵", s.parents.first().item.detail)
-        assertEquals("کد 520", s.parents.first { it.item.name == "تست بی‌فرزند" }.item.detail)
+        assertNull("B197: «کد 520» نشان داده نمی‌شود", s.parents.first { it.item.name == "تست بی‌فرزند" }.item.detail)
         assertTrue(s.parents.first { it.item.name == "مسکن" }.item.dimmed)
         assertTrue(s.parents.none { it.expanded })
 
@@ -108,7 +108,7 @@ class AccountsViewModelTest {
         s = vm.state.value
         assertEquals("", s.query)
         assertFalse(s.hierarchical)
-        assertEquals("کد 1401", s.flat.first().detail)
+        assertNull("B197", s.flat.first().detail)
         assertNull(s.flat[1].detail)
         assertTrue(s.flat[1].dimmed)
         assertEquals(listOf("مسکن", "خودرو شخصی"), s.pinned.map { it.name })
@@ -129,7 +129,7 @@ class AccountsViewModelTest {
         val s = vm.state.value
         assertNull(s.themeRaw)
         assertEquals(listOf("علی رضایی", "Sara"), s.flat.map { it.name })
-        assertEquals("کد 13001", s.flat[0].detail)
+        assertNull("B197", s.flat[0].detail)
         assertEquals("دوست", s.flat[0].description)
         assertTrue(s.flat[1].dimmed)
         assertEquals("افزودن حساب جدید به «اشخاص» +", "افزودن حساب جدید به «${s.groupLabel}» +")

@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.core.format.AccountCodeDisplay
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.maymoney.app.domain.JalaliDate
@@ -324,7 +325,8 @@ class ExpenseIncomeViewModel(
                 incomeChip = "درآمدها (${money(c.income)})",
                 drillName = drill,
                 donutTitle = if (drilled) "سهم تفصیلی‌های $drill" else "سهم سرفصل‌ها از کل",
-                donutCount = "${ReportCalendar.fa(b.rows.size)} ${if (drilled) "حساب تفصیلی" else "سرفصل"}",
+                // 099: «N حساب تفصیلی» ⇒ «تفصیلی N» (مثل WebView؛ B197)
+                donutCount = AccountCodeDisplay.visible("${ReportCalendar.fa(b.rows.size)} ${if (drilled) "حساب تفصیلی" else "سرفصل"}").orEmpty(),
                 donutCenter = if (drilled) "سرفصل" else "کل ماه",
                 slices = slices,
                 legend = if (drawable) legend else emptyList(),

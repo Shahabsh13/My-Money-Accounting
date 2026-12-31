@@ -42,7 +42,7 @@ class AccountsViewModel(
     private val _state = MutableStateFlow(AccountsUiState())
     val state: StateFlow<AccountsUiState> = _state.asStateFlow()
 
-    private val formatter = AccountsFormatter(AccountsPageRules::showsCode, AccountsPageRules::isDimmed)
+    private val formatter = AccountsFormatter(AccountsPageRules::isDimmed)
     private var items: List<PickerAccount> = emptyList()
     private var keys: IdentityHashMap<PickerAccount, Int> = IdentityHashMap()
     private var group: String = AccountsPageRules.INITIAL_GROUP
@@ -496,7 +496,6 @@ class AccountsViewModel(
             bank = state.bank,
             groupLabel = pageGroup.label,
             parentName = parentName,
-            codeText = "کد: " + d.code.orEmpty(),
             nameLabel = if (state.hierarchical && d.parentId == null) "نام سرفصل اصلی / گروه" else "نام حساب / تفضیلی",
             namePlaceholder = when {
                 !state.hierarchical -> "مثلاً صندوق مرکزی یا علی محمدی"

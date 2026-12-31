@@ -59,7 +59,7 @@ class AccountActionsViewModelTest {
         var form = vm.state.value.form!!
         assertEquals("تعریف تفضیلی جدید", form.title)
         assertEquals("اغذیه", form.parentName)
-        assertEquals("کد: 50107", form.codeText)
+        assertFalse("B197: فرم کد حساب را نشان نمی‌دهد", form.toString().contains("50107"))
         assertEquals("۰/۲۵", form.nameCount)
         vm.submit()
         form = vm.state.value.form!!

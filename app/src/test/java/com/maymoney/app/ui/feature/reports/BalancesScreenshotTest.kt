@@ -106,7 +106,7 @@ class BalancesScreenshotTest {
         compose.onNodeWithText("گزارش مانده ها").assertExists()
         compose.onNodeWithText("۵۸,۸۶۸,۰۰۰ ریال").assertExists()
         compose.onNodeWithText("-۳,۰۸۰,۰۰۰ ریال").assertExists()
-        compose.onNodeWithText("کد ۱۲۰").assertExists()
+        compose.onNodeWithText("کد ۱۲۰").assertDoesNotExist() // B197
         compose.onNodeWithText("تمام تراکنش‌ها").assertExists()
         assertEquals(9, compose.onAllNodesWithText("مبلغ").fetchSemanticsNodes().size)
         val bitmap = capture("reports-balances-${suffix(dark)}")

@@ -47,7 +47,7 @@ class DocumentFormScreenshotTest {
     private val date = "(امروز) سه\u200cشنبه ۱۷ آذر ۱۴۰۵"
 
     private fun leg(id: String, name: String?, amount: String, placeholder: String, removable: Boolean) =
-        CompoundLegUi(id, name, null, name?.let { "51" }, amount, placeholder, removable)
+        CompoundLegUi(id, name, null, amount, placeholder, removable)
 
     @Test
     fun compoundForm() {

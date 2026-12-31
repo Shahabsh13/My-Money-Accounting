@@ -17,12 +17,11 @@ data class BalancesUiState(
 )
 
 /** کارت سرفصل: [tone] رنگ مبلغ (`rose` | `emerald` | `sky` | `plain` | `zero` | `purple` | `orange` | `teal`). */
-data class BalanceCardUi(val key: String, val title: String, val codeText: String, val amountText: String, val tone: String, val invalidAmount: Boolean)
+data class BalanceCardUi(val key: String, val title: String, val amountText: String, val tone: String, val invalidAmount: Boolean)
 
 data class BalanceDrillUi(
     val key: String,
     val title: String,
-    val codeText: String,
     val totalText: String,
     val countText: String,
     val search: String,
@@ -31,11 +30,10 @@ data class BalanceDrillUi(
     val emptyText: String?,
 )
 
-/** ردیف حساب: [subText] «N زیرمجموعه» وقتی زیرحساب دارد، [logo] لوگوی رسمی بانک. */
+/** ردیف حساب (بی کد حساب، B197): [subText] «تفصیلی N» وقتی زیرحساب دارد، [logo] لوگوی رسمی بانک. */
 data class BalanceRowUi(
     val id: String,
     val name: String,
-    val code: String,
     val picture: String,
     val logo: ByteArray?,
     val amountText: String,
@@ -48,7 +46,6 @@ data class BalanceRowUi(
 
 data class BalanceOverlayUi(
     val name: String,
-    val code: String,
     val picture: String,
     val subText: String,
     val balanceText: String,

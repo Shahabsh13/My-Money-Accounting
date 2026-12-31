@@ -34,7 +34,7 @@ data class TrialCellUi(val text: String, val positive: Boolean, val strong: Bool
 
 /**
  * سطر جدول: [kind] `group` (سرفصل جدول اصلی)، `row` (ردیف پنجره)، `child` (زیرحساب باز)، `childEmpty` و `end` («پایان زیرحساب‌های X»).
- * [count] شمار زیرحساب (ردیف بازشدنی)، [code] کد ردیف بی حساب در پرانتز، [accountId] حساب پشت ردیف (ریز صورتحساب).
+ * [count] شمار زیرحساب (ردیف بازشدنی)، [code] همیشه null (B197: کد حساب/ردیف هیچ‌جا نشان داده نمی‌شود؛ WebView کد ردیف بی حساب را در پرانتز می‌کشید)، [accountId] حساب پشت ردیف (ریز صورتحساب).
  */
 data class TrialLineUi(
     val kind: String,

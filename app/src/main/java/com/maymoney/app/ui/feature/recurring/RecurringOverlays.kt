@@ -523,7 +523,7 @@ private fun TextInput(
     )
 }
 
-/** جعبهٔ `Oo`: برچسب، شکلک ۳۰، نام (با لوگوی بانک) و «کد N»، فلش. */
+/** جعبهٔ `Oo`: برچسب، شکلک ۳۰، نام (با لوگوی بانک) و فلش؛ «کد N» برداشته شد (B197). */
 @Composable
 private fun AccountBox(label: String, account: FormAccountUi, p: RecurringFormPalette, invalid: Boolean = false, onClick: () -> Unit) {
     Column {
@@ -531,9 +531,8 @@ private fun AccountBox(label: String, account: FormAccountUi, p: RecurringFormPa
             WebText(label, 11.25f, p.Label, FontWeight.Medium, lineHeight = 15f)
         }
         Spacer(Modifier.height(3.75.dp))
-        val tall = account.name != null && account.code != null
         Row(
-            Modifier.fillMaxWidth().height(if (tall) 61.3.dp else 50.8.dp).ring(invalid, p.Ring, 15.dp)
+            Modifier.fillMaxWidth().height(50.8.dp).ring(invalid, p.Ring, 15.dp)
                 .boxed(p.SelectBg, p.SelectBorder, 15.dp).tap(onClick).padding(horizontal = 13.125.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -554,10 +553,6 @@ private fun AccountBox(label: String, account: FormAccountUi, p: RecurringFormPa
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         WebText(name, 11.25f, p.Title, FontWeight.Bold, lineHeight = 15f)
                         account.logo?.let { logo -> BankMark(logo, account.logoBackground, p) }
-                    }
-                    account.code?.let {
-                        Spacer(Modifier.height(1.875.dp))
-                        WebText("کد $it", 10f, p.Code, lineHeight = 15f, mono = true)
                     }
                 } else {
                     WebText(account.placeholder, 11.25f, p.Placeholder, lineHeight = 15f)

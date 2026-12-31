@@ -988,7 +988,7 @@ private fun GroupRow(row: FinancialSummaryPickerRowUi, p: FinancialSummaryPalett
                         }
                     }
                     Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                        WebText(row.subtitle, 10f, p.GroupSub, FontWeight.Normal, lineHeight = 15f)
+                        if (row.subtitle.isNotEmpty()) WebText(row.subtitle, 10f, p.GroupSub, FontWeight.Normal, lineHeight = 15f)
                     }
                 }
             }
@@ -1015,7 +1015,7 @@ private fun GroupRow(row: FinancialSummaryPickerRowUi, p: FinancialSummaryPalett
                         WebText(c.picture, 13.125f, p.ChildText, p.w(FontWeight.Normal), lineHeight = 18.75f)
                         Column {
                             WebText(c.name, 11.25f, if (c.selected) p.ChildSelectedText else p.ChildText, FontWeight.Bold, lineHeight = 15f)
-                            WebText(c.subtitle, 9f, p.GroupSub, FontWeight.Normal, lineHeight = 13.5f)
+                            if (c.subtitle.isNotEmpty()) WebText(c.subtitle, 9f, p.GroupSub, FontWeight.Normal, lineHeight = 13.5f)
                         }
                     }
                 }
@@ -1036,7 +1036,7 @@ private fun LeafRow(row: FinancialSummaryPickerRowUi, p: FinancialSummaryPalette
         WebText(row.picture, 15f, p.LeafText, p.w(FontWeight.Normal), lineHeight = 22.5f)
         Column {
             WebText(row.name, 11.25f, if (row.selected) p.ChildSelectedText else p.LeafText, FontWeight.Bold, lineHeight = 15f)
-            WebText(row.subtitle, 10f, p.GroupSub, FontWeight.Normal, lineHeight = 15f)
+            if (row.subtitle.isNotEmpty()) WebText(row.subtitle, 10f, p.GroupSub, FontWeight.Normal, lineHeight = 15f)
         }
     }
 }

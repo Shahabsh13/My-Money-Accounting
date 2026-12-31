@@ -888,7 +888,6 @@ class AddTransactionViewModel(
             id = l.id,
             name = l.account?.name,
             picture = l.account?.picture,
-            code = l.account?.code,
             amountText = if (l.amount > 0) AddTransactionFormatter.amount(l.amount.toString(), numberFormat) else "",
             placeholder = AddTransactionFormatter.legPlaceholder(type, source),
             removable = removable,

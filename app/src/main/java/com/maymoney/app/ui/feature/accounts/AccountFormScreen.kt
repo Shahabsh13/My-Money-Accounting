@@ -158,10 +158,7 @@ private fun FormHeader(form: AccountFormUiState, p: AccountFormPalette, onClose:
                             WebText(it, 11f, p.ChipParent, FontWeight.Bold, lineHeight = 16.5f)
                         }
                     }
-                    Box(
-                        Modifier.height(20.75.dp).background(p.CodeBg, chip).border(1.dp, p.CodeBorder, chip).padding(horizontal = 8.5.dp),
-                        contentAlignment = Alignment.Center,
-                    ) { WebText(form.codeText, 10f, p.CodeText, lineHeight = 15f, mono = true) }
+                    // B197: نشان «کد: X» برداشته شد — کد حساب هیچ‌جا به کاربر نشان داده نمی‌شود.
                 }
             }
             Box(

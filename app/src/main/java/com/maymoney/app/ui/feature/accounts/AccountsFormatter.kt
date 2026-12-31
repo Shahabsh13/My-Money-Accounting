@@ -1,28 +1,26 @@
 package com.maymoney.app.ui.feature.accounts
 
+import com.maymoney.app.core.format.AccountCodeDisplay
 import com.maymoney.app.core.format.Numbers
 import com.maymoney.app.domain.model.AccountsPageView
 import com.maymoney.app.domain.model.PickerAccount
 import com.maymoney.app.ui.feature.addtransaction.PickerTabUi
 
 /**
- * نگاشت خالص [AccountsPageView] به متن‌های صفحه، همان‌طور که `I9` (با 099/182) نمایش می‌دهد. قاعدهٔ «کد X» دیدنی
- * ([showsCode]) و کم‌رنگی ([dimmed]) را ViewModel از قواعد دامنه می‌دهد (لایهٔ ui جز ViewModel به use case وابسته نیست).
+ * نگاشت خالص [AccountsPageView] به متن‌های صفحه، همان‌طور که `I9` (با 099/182) نمایش می‌دهد؛ کد حساب هرگز (B197).
+ * کم‌رنگی ([dimmed]) را ViewModel از قواعد دامنه می‌دهد (لایهٔ ui جز ViewModel به use case وابسته نیست).
  */
 class AccountsFormatter(
-    private val showsCode: (PickerAccount) -> Boolean,
     private val dimmed: (PickerAccount) -> Boolean,
 ) {
     fun count(total: Int): String = Numbers.toPersianDigits(total.toString()) + " سرفصل/حساب"
 
     fun pinnedCount(size: Int): String = Numbers.toPersianDigits(size.toString()) + " / ۱۵"
 
-    /** «تفصیلی N» (099 از «کد X · N زیرمجموعه»)، وگرنه «کد X» برای سرفصل بی‌والد (182 بقیه را پنهان می‌کند). */
-    fun detail(item: PickerAccount, childCount: Int): String? = when {
-        childCount > 0 -> "تفصیلی " + Numbers.toPersianDigits(childCount.toString())
-        showsCode(item) -> "کد " + item.account.code
-        else -> null
-    }
+    /** «تفصیلی N» (099 از «کد X · N زیرمجموعه»)؛ کد حساب هیچ‌جا دیده نمی‌شود (B197: WebView «کد X» سرفصل بی‌والد را نشان می‌داد). */
+    @Suppress("UNUSED_PARAMETER")
+    fun detail(item: PickerAccount, childCount: Int): String? =
+        if (childCount > 0) AccountCodeDisplay.detailCount(childCount) else null
 
     fun row(item: PickerAccount, key: Int, childCount: Int = 0, withDescription: Boolean = true) = AccountRowUi(
         key = key,

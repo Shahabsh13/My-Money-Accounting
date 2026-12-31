@@ -109,7 +109,7 @@ class PickerAccountActionsViewModelTest {
         val form = accounts.state.value.form!!
         assertEquals("تعریف تفضیلی جدید", form.title)
         assertEquals("اغذیه", form.parentName)
-        assertEquals("کد: 50107", form.codeText)
+        assertFalse("B197: فرم کد حساب را نشان نمی‌دهد", form.toString().contains("50107"))
         accounts.submit()
         assertTrue(accounts.state.value.form!!.nameInvalid)
         assertEquals(before, store.accounts().size)

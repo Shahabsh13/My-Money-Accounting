@@ -98,7 +98,7 @@ class RecurringActionsScreenshotTest {
         click("تعریف جدید")
         compose.onNodeWithText("تعریف تراکنش دوره‌ای جدید").assertExists()
         compose.onNodeWithText("(امروز) جمعه ۲۰ آذر ۱۴۰۵").assertExists()
-        compose.onNodeWithText("کد 1101").assertExists()
+        compose.onNodeWithText("کد 1101").assertDoesNotExist() // B197
         capture("recurring-form-new-${suffix(theme)}.png")
         click("ثبت و فعال‌سازی تراکنش دوره‌ای")
         capture("recurring-form-invalid-${suffix(theme)}.png")

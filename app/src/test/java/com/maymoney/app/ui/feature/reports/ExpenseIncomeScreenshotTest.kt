@@ -253,7 +253,7 @@ class ExpenseIncomeScreenshotTest {
         show(setup.viewModel)
         compose.onNodeWithText("سهم تفصیلی‌های خوراک").assertExists()
         // B31: «مستقیم (خوراک)» در راهنما و فهرست؛ شمار تازه (B27).
-        compose.onNodeWithText("۲ حساب تفصیلی").assertExists()
+        compose.onNodeWithText("تفصیلی ۲").assertExists() // 099
         assertEquals(2, compose.onAllNodesWithText("مستقیم (خوراک)").fetchSemanticsNodes().size)
         compose.onNodeWithText("ریز اقلام تفصیلی سرفصل خوراک").assertExists()
         capture("reports-pnl-drill-dark")

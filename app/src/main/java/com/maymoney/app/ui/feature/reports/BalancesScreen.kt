@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -175,14 +174,6 @@ private fun groupIcon(p: LedgerReportsPalette, key: String): IconSpec = when (ke
     else -> IconSpec(Lucide.BadgeDollarSign, p.TealIcon, p.TealBg, p.TealBorder)
 }
 
-@Composable
-private fun CodeBadge(text: String, p: LedgerReportsPalette) {
-    // وقتی flex-shrink نشان را باریک می‌کند متن از لبهٔ راست (آغاز RTL) بیرون می‌زند، مثل span وب.
-    Box(Modifier.height(15.5.dp).box(p.CodeBg, p.CodeBorder, 3.75.dp).padding(horizontal = 5.625.dp + 1.dp), contentAlignment = Alignment.CenterEnd) {
-        WebText(text, 9f, p.Muted, lineHeight = 13.5f, mono = true, modifier = Modifier.wrapContentWidth(Alignment.End, unbounded = true))
-    }
-}
-
 /** عنوان h3 کارت (`text-sm font-black`، سطر ۱۸٫۷۵) که مثل وب در جای تنگ دو سطری می‌شود (WebText یک‌سطری است). */
 @Composable
 private fun WrapTitle(text: String, color: Color) {
@@ -201,31 +192,6 @@ private fun WrapTitle(text: String, color: Color) {
     )
 }
 
-/**
- * ردیف flex با `flex-shrink: 1` برای هر دو فرزند (عنوان h3 و نشان کد): اگر جمع عرض ذاتی بیشتر از جا باشد،
- * کمبود به نسبت عرض پایهٔ هر فرزند از آن کم می‌شود (الگوریتم flexbox)؛ ارتفاع ردیف = بلندترین فرزند، وسط‌چین عمودی.
- */
-@Composable
-private fun FlexShrinkRow(gap: Dp, content: @Composable () -> Unit) {
-    androidx.compose.ui.layout.Layout(content) { measurables, constraints ->
-        val gapPx = gap.roundToPx()
-        val bases = measurables.map { it.maxIntrinsicWidth(Int.MAX_VALUE) }
-        val avail = (constraints.maxWidth - gapPx * (measurables.size - 1)).coerceAtLeast(0)
-        val total = bases.sum()
-        val widths = if (constraints.hasBoundedWidth && total > avail && total > 0) {
-            val deficit = total - avail
-            bases.map { b -> (b - deficit.toFloat() * b / total).toInt().coerceAtLeast(0) }
-        } else bases
-        val placeables = measurables.mapIndexed { i, m -> m.measure(androidx.compose.ui.unit.Constraints(minWidth = widths[i], maxWidth = widths[i])) }
-        val h = placeables.maxOf { it.height }
-        val w = placeables.sumOf { it.width } + gapPx * (placeables.size - 1)
-        layout(w, h) {
-            var x = 0
-            placeables.forEach { pl -> pl.placeRelative(x, (h - pl.height) / 2); x += pl.width + gapPx }
-        }
-    }
-}
-
 @Composable
 private fun GroupCard(card: BalanceCardUi, p: LedgerReportsPalette, onClick: () -> Unit) {
     val spec = groupIcon(p, card.key)
@@ -237,10 +203,8 @@ private fun GroupCard(card: BalanceCardUi, p: LedgerReportsPalette, onClick: () 
         // («بدهی‌ها و تعهدات» دو خطی می‌شود و مبلغ کامل می‌ماند).
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(13.125.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(41.3.dp).box(spec.bg, spec.border, 15.dp), contentAlignment = Alignment.Center) { LucideIcon(spec.icon, 22.dp, spec.color) }
-            FlexShrinkRow(gap = 7.5.dp) {
-                WrapTitle(card.title, p.Title)
-                CodeBadge(card.codeText, p)
-            }
+            // B197: نشان «کد X» برداشته شد؛ عنوان همهٔ جا را می‌گیرد.
+            WrapTitle(card.title, p.Title)
         }
         // ستون `space-y-0.5` مرجع ۳۹٫۴ بلند است: «مبلغ» در ۰، سطر مبلغ در ۱۸٫۹ (نه ۱۶٫۸۷۵)؛ وسط کارت ۴۱٫۳.
         Column(Modifier.height(39.4.dp).padding(start = 3.75.dp), horizontalAlignment = Alignment.End) {
@@ -337,7 +301,7 @@ private fun DrillPage(
                 WebText(d.countText, 10f, p.SkyLight, lineHeight = 15f, mono = true)
             }
         }
-    }, "بازگشت به سرفصل‌های اصلی", onBack, onExport, onExportPdf, sub = d.codeText, crumb = d.title)
+    }, "بازگشت به سرفصل‌های اصلی", onBack, onExport, onExportPdf, crumb = d.title)
     Spacer(Modifier.height(11.25.dp))
     Row(Modifier.padding(horizontal = 15.dp), horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
         Row(Modifier.weight(1f).height(33.dp).box(p.Box850, p.Line, 15.dp).padding(horizontal = 13.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -373,7 +337,6 @@ private fun DrillPage(
                     Box(Modifier.size(30.dp).softCard(p.isLight, RoundedCornerShape(11.25.dp), p.Button), contentAlignment = Alignment.Center) { Logo(row.logo, 22.dp, row.picture, 15f) }
                     Column {
                         Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
-                            if (row.code.isNotEmpty()) CodeBadge(row.code, p)
                             WebText(row.name, 11.25f, p.Title, FontWeight.Bold, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
                         }
                         if (row.subText != null) WebText(row.subText, 9f, p.Muted500, lineHeight = 13.5f)
@@ -390,7 +353,6 @@ private fun DrillPage(
                         ) {
                             Row(horizontalArrangement = Arrangement.spacedBy(9.375.dp), verticalAlignment = Alignment.CenterVertically) {
                                 if (c.logo != null) Logo(c.logo, 15.dp, "", 10f) else Box(Modifier.size(5.625.dp).clip(CircleShape).background(p.Muted500))
-                                if (c.code.isNotEmpty()) CodeBadge(c.code, p)
                                 WebText(c.name, 11.25f, p.Text300, FontWeight.Medium, lineHeight = 15f)
                             }
                             WebText(c.amountText, 10.3f, toneColor(p, c.tone), FontWeight.Bold, lineHeight = 15f, mono = true)
@@ -417,7 +379,6 @@ private fun OverlayPage(o: BalanceOverlayUi, p: LedgerReportsPalette, onClose: (
                 Box(Modifier.size(37.5.dp).softCard(p.isLight, RoundedCornerShape(15.dp), p.Button), contentAlignment = Alignment.Center) { WebText(o.picture, 18f, Color.Unspecified, lineHeight = 24f) }
                 Column {
                     Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (o.code.isNotEmpty()) CodeBadge(o.code, p)
                         WebText(o.name, 13.125f, p.Title, FontWeight.Black, lineHeight = 18.75f)
                     }
                     WebText(o.subText, 10f, p.Muted, lineHeight = 15f)

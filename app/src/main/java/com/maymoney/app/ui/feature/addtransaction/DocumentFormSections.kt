@@ -182,7 +182,6 @@ private fun LegRow(source: Boolean, index: Int, leg: CompoundLegUi, p: DocumentF
             if (leg.name != null) {
                 leg.picture?.takeIf { it.isNotEmpty() }?.let { WebText(it, 13.125f, AddTransactionColors.Title, lineHeight = 18.75f) }
                 WebText(leg.name, 11.25f, AddTransactionColors.Title, FontWeight.Bold, lineHeight = 15f, modifier = Modifier.weight(1f), overflow = TextOverflow.Ellipsis)
-                leg.code?.takeIf { it.isNotEmpty() }?.let { WebText(it, 9f, AddTransactionColors.Muted, lineHeight = 13.5f, mono = true) }
             } else {
                 WebText(leg.placeholder, 11.25f, AddTransactionColors.Muted, FontWeight.Medium, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
             }

@@ -12,6 +12,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -45,7 +46,7 @@ class BalancesViewModelTest {
         assertEquals("۵۵,۰۰۰,۰۰۰ ریال", s(all["cards"]!!.jsonArray[8].jsonObject, "amount"))
         assertEquals("۵۳,۰۰۰,۰۰۰ ریال", st.cards[8].amountText)
         assertEquals(all["cards"]!!.jsonArray.map { s(it.jsonObject, "code").let { c -> c } }, all["cards"]!!.jsonArray.map { s(it.jsonObject, "code") })
-        assertEquals(listOf("کد ۵", "کد ۴", "کد ۱۲۰", "کد ۱۱۰", "کد ۱۳۱", "کد ۱۳۲", "کد ۱۴۰", "کد ۲۰۰", "کد ۳۰۰"), st.cards.map { it.codeText })
+        assertTrue("B197: کارت‌ها کد سرفصل را نشان نمی‌دهند", st.cards.none { it.toString().contains("کد") })
         assertEquals(listOf("rose", "emerald", "sky", "rose", "emerald", "rose", "zero", "orange", "teal"), st.cards.map { it.tone })
         assertEquals("تمام تراکنش‌ها", st.periodLabel)
         vm.openPeriodSheet()
@@ -76,9 +77,9 @@ class BalancesViewModelTest {
         val webDrill = web["drills"]!!.jsonObject["هزینه‌ها"]!!.jsonObject
         assertEquals(s(webDrill, "total"), d.totalText)
         assertEquals(s(webDrill, "count"), d.countText)
-        assertEquals("کدینگ سرفصل: ۵", d.codeText)
+        assertFalse("B197: «کدینگ سرفصل: ۵» نشان داده نمی‌شود", d.toString().contains("کدینگ"))
         assertEquals(webDrill["rows"]!!.jsonArray.map { s(it.jsonObject, "name") to s(it.jsonObject, "amount") }, d.rows.map { it.name to it.amountText })
-        assertEquals("۱ زیرمجموعه", d.rows[0].subText)
+        assertEquals("تفصیلی ۱", d.rows[0].subText) // 099
         vm.tapRow(d.rows[0].id)
         d = vm.state.value.drill!!
         assertTrue(d.rows[0].expanded)

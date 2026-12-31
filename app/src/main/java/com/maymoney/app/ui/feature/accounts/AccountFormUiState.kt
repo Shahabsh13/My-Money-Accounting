@@ -1,7 +1,7 @@
 package com.maymoney.app.ui.feature.accounts
 
 /**
- * فرم «تعریف/ویرایش حساب» (`wk`) برای Compose: عنوان، نشان گروه › سرگروه و «کد: X»، و کادرهای فرم ساده یا بانکی با حلقه‌های
+ * فرم «تعریف/ویرایش حساب» (`wk`) برای Compose: عنوان، نشان گروه › سرگروه (بی کد حساب، B197)، و کادرهای فرم ساده یا بانکی با حلقه‌های
  * خطا (`_as`) و کادر صورتی خطای بانک. متن‌ها آمادهٔ نمایش‌اند (ارقام فارسی شمارنده‌ها؛ مانده با جداکنندهٔ `en-US`).
  */
 data class AccountFormUiState(
@@ -9,7 +9,6 @@ data class AccountFormUiState(
     val bank: Boolean,
     val groupLabel: String,
     val parentName: String?,
-    val codeText: String,
     val nameLabel: String,
     val namePlaceholder: String,
     val name: String,

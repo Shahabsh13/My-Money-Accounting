@@ -168,9 +168,9 @@ class FamilyTrialViewModelTest {
         assertEquals(listOf("row", "child", "end"), vm.state.value.group!!.lines.map { it.kind })
         vm.closeGroup()
         assertNull(vm.state.value.group)
-        // بدهی‌ها: ردیف وام کد ۲۰۰۳ را نشان می‌دهد.
+        // بدهی‌ها: ردیف وام کد ۲۰۰۳ را دیگر نشان نمی‌دهد (B197؛ WebView «(۲۰۰۳)»).
         vm.openGroup(vm.state.value.rows.first { it.name == "بدهی‌ها" }.id)
-        assertEquals("۲۰۰۳", vm.state.value.group!!.lines.first { it.name == "وام مسکن" }.code)
+        assertNull(vm.state.value.group!!.lines.first { it.name == "وام مسکن" }.code)
         vm.closeGroup()
         // ریز صورتحساب «ملت».
         val mellat = AdvancedIds.account("ملت")

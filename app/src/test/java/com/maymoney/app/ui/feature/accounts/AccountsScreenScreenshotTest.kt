@@ -51,7 +51,7 @@ class AccountsScreenScreenshotTest {
         val food = items.first { it.account.name == "اغذیه" && it.explicitRoot }.account.id!!
         val view = AccountsPageRules.view(items, group, "", if (group == "expense") listOf(food) else emptyList())
         val menu = items.indexOfFirst { it.account.group == group && it.account.name == menuName }
-        val formatter = AccountsFormatter(AccountsPageRules::showsCode, AccountsPageRules::isDimmed)
+        val formatter = AccountsFormatter(AccountsPageRules::isDimmed)
         return formatter.state(view, { keys.getValue(it) }, "", menu, theme)
     }
 
@@ -123,7 +123,7 @@ class AccountsScreenScreenshotTest {
     fun assetListDarkMatchesTheWebViewReference() {
         val events = mutableListOf<String>()
         show(state("asset", "ویلا و باغ", null), events)
-        compose.onNodeWithText("کد 1401").assertExists()
+        compose.onNodeWithText("کد 1401").assertDoesNotExist() // B197
         capture("accounts-asset-dark.png")
         compose.onNodeWithText("حذف").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(listOf("close"), events)
@@ -133,7 +133,7 @@ class AccountsScreenScreenshotTest {
     fun assetListLightMatchesTheWebViewReference() {
         val events = mutableListOf<String>()
         show(state("asset", "ویلا و باغ", "light"), events)
-        compose.onNodeWithText("کد 1401").assertExists()
+        compose.onNodeWithText("کد 1401").assertDoesNotExist() // B197
         val bitmap = capture("accounts-asset-light.png")
         assertPixel(bitmap, 5, 5, 0xFFDFE8EE)
     }

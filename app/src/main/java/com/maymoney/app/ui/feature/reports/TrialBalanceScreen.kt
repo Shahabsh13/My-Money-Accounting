@@ -676,7 +676,6 @@ private fun GroupLine(line: TrialLineUi, cols: TrialColumns, scroll: ScrollState
                         WebText("تفصیلی", 8f, p.Sky300, lineHeight = 12f)
                     }
                     Spacer(Modifier.width(7.5.dp))
-                    line.code?.let { WebText("($it)", 8.5f, p.Muted500, lineHeight = 12.75f) }
                 }
             },
         ) { NumberCells(line.cells, cols, p, pad = 7.5f) } // `[group/child] > td:not(:first-child) { padding-inline: .5rem }`
@@ -692,7 +691,6 @@ private fun GroupLine(line: TrialLineUi, cols: TrialColumns, scroll: ScrollState
                                 Box(Modifier.size(17.8.dp), contentAlignment = Alignment.Center) { LucideIcon(if (open) Lucide.ChevronDown else Lucide.ChevronLeft, 14.dp, p.Sky) }
                             } else Spacer(Modifier.width(13.1.dp))
                             WebText(line.name, 11.25f, if (open) p.OpenText else p.Title, FontWeight.Bold, lineHeight = 15f)
-                            line.code?.let { WebText("($it)", 9f, p.Muted, lineHeight = 13.5f) }
                             line.count?.let {
                                 Box(Modifier.height(19.3.dp).widthIn(min = 19.2.dp).box(p.Badge, p.BadgeBorder, 999.dp).padding(horizontal = 6.625.dp), contentAlignment = Alignment.Center) {
                                     WebText(it, 9f, p.Muted, lineHeight = 13.5f)

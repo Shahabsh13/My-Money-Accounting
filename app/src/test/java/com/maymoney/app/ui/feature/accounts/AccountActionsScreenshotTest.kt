@@ -86,7 +86,8 @@ class AccountActionsScreenshotTest {
         if (invalid) vm.submit()
         compose.waitForIdle()
         compose.onNodeWithText("تعریف تفضیلی جدید").assertExists()
-        compose.onNodeWithText("کد: 50107").assertExists()
+        compose.onNodeWithText("کد: 50107").assertDoesNotExist() // B197: کد حساب هیچ‌جا دیده نمی‌شود
+        compose.onNodeWithText("50107", substring = true).assertDoesNotExist()
         val bitmap = capture(if (invalid) "account-form-invalid-${suffix(theme)}.png" else "account-form-detail-${suffix(theme)}.png")
         assertPixel(bitmap, 5f, 300f, if (theme == "light") 0xFFEEF3F6 else 0xFF181B20)
     }

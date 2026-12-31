@@ -196,7 +196,7 @@ class TrialBalanceViewModel(
 
         private fun line(kind: String, r: TrialBalanceRow, four: Boolean, sep: String, expanded: Boolean = false) = TrialLineUi(
             kind, r.id, r.name, if (kind != "child" && r.hasChildren) ReportCalendar.fa(r.children.size) else null,
-            TrialBalanceRules.shownCode(r)?.takeIf { kind == "child" || !r.hasChildren }?.let { ReportCalendar.fa(it) },
+            null, // B197: کد ردیف (وام‌ها ۲۰۰۳، سرمایهٔ افتتاحیه ۳۰۰۲، …) دیگر در پرانتز نشان داده نمی‌شود.
             cells(r, four, sep), kind != "child" && r.hasChildren, expanded, r.account?.id?.text, r.invalidAmount,
         )
 
