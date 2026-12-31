@@ -250,6 +250,9 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
      */
     protected open fun googleAccountGateway(): com.maymoney.app.domain.repository.GoogleAccountGateway? = null
 
+    /** N30: به‌روزرسان درون برنامه (فقط نسخهٔ نصبی؛ پیش‌نمایش debug ⇒ null و هیچ کارتی). */
+    protected open fun updateGateway(): com.maymoney.app.domain.repository.UpdateGateway? = null
+
     /**
      * گام ۷ (پیامک گوشی): نتیجه‌های بیرون از صفحهٔ «پیامبانک» (پس از دادن مجوز پیامک، پیامک رسیدهٔ زنده در نسخهٔ نصبی) که
      * [DeviceSmsEffects] به صفحه و خانه می‌دهد.
@@ -493,6 +496,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     balances = { container.getAccountBalances().associate { (it.accountId?.text ?: "") to it.balance } },
                 )
             }
+            // N30: کارت «نسخهٔ X آماده است» (فقط نسخهٔ نصبی).
+            initializer { com.maymoney.app.ui.feature.update.UpdateViewModel(updateGateway(), container.notificationCenter, container.storedValueRepository) }
             // B179: «آموزش پیامک بانک» (نمونهٔ پیامک نامفهوم / شمارهٔ فرستنده).
             initializer { com.maymoney.app.ui.feature.permissions.SmsSampleViewModel(container.smsCapture, container.storedValueRepository) }
             // بند ۳: «دوره‌ای و میانبرهای سریع»؛ فاز C (C-7): قاعده‌ها (فرم، توقف، حذف، «ثبت نوبت جاری») و میانبرها (فرم، کلید،
@@ -654,6 +659,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         val homeWidgetsViewModel = provider[HomeWidgetsViewModel::class.java]
         val permissionsViewModel = provider[PermissionsViewModel::class.java]
         val smsSampleViewModel = provider[com.maymoney.app.ui.feature.permissions.SmsSampleViewModel::class.java]
+        val updateViewModel = provider[com.maymoney.app.ui.feature.update.UpdateViewModel::class.java]
         val onboardingViewModel = provider[OnboardingViewModel::class.java]
         onResumeRefresh = {
             permissionsViewModel.refresh()
@@ -1578,6 +1584,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 openChecks = { openCheques(); pageReturn = SCREEN_HOME },
                 openLoans = { openLoans(); pageReturn = SCREEN_HOME },
                 openSmsSample = smsSampleViewModel::open,
+                openUpdate = updateViewModel::openFromTarget,
                 openSms = { target ->
                     // `__hesabnoOpenSmsFromNotification`: فرم سند تازهٔ همان پیامک (WebView صفحهٔ پیامبانک را باز نمی‌کند).
                     payambankViewModel.openFromNotification(target) { open ->
@@ -1592,6 +1599,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             SmsSampleRoute(smsSampleViewModel, payambankViewModel, homeViewModel) { toast = it }
             // N29/B215: برگهٔ «کدوم حساب؟» روی هر صفحه (کارت پیامبانک یا لمس اعلان پیامک از خانه).
             SmsAccountSheetRoute(payambankViewModel)
+            // N30: کارت به‌روزرسانی (بررسی هنگام باز شدن با فاصلهٔ کمینه؛ لمس اعلان/زنگولهٔ «update:…»).
+            UpdateHost(updateViewModel)
             // اجرای اول روی همهٔ صفحه‌ها (پس از بقیه تا Back آن مقدم باشد). پایان ⇒ خانه دوباره خوانده می‌شود.
             OnboardingRestoreEffects(onboardingViewModel, container.devicePreferences)
             OnboardingCloudEffects(onboardingViewModel)

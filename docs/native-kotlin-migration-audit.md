@@ -3386,3 +3386,29 @@ Credential Manager (`GoogleAccountLink`) `ExternalFlow.mark()` می‌زند؛ `
 توقف از همان باز کردن بود؛ `onResume` علامتِ بی‌توقف (پنجرهٔ شفاف مجوز، شکست) را پاک می‌کند. `AutoLockRules.shouldRelock(…, appOpened)`: گزینهٔ
 «هر بار خروج» با `appOpened` قفل نمی‌کند؛ گزینه‌های زمان‌دار همچنان با مدت (ماندن بیش از N دقیقه در انتخابگر فایل قفل می‌کند)؛ «فقط با بستن
 کامل» بی تغییر. **آزمون‌ها:** `AutoLockRulesTest.returningFromAnAppOpenedSystemScreenDoesNotRelockOnExit`، `tests/native-b216-autolock-app-screens.test.cjs`.
+
+## به‌روزرسان درون برنامه N30 (تأیید مالک ۲۰۲۶-۱۲-۳۱؛ فقط نسخهٔ نصبی nativeApp/release)
+
+**منبع:** `GET https://api.github.com/repos/Shahabsh13/My-Money-Accounting/releases/latest` (`UpdateRules.API_URL`، User-Agent، ۱۵ ثانیه؛ خواندن JSON در `data/mapper/UpdateReleaseJsonMapper`). پیش‌نویس و
+پیش‌انتشار نادیده. **قرارداد انتشار (الزامی برای انتشار بعدی):** برچسب `v<versionName>` (مثلاً `v2.0.0`) و فایل APK امضاشده با کلید release مالک به
+نام `MyMoney-<versionName>-<versionCode>.apk` (مثلاً `MyMoney-2.0.0-15.apk`)؛ متن انتشار (body) فارسی = یادداشت‌های کارت. بی فایل هم‌قرارداد ⇒ نخستین
+`.apk` و مقایسه با نام نسخه. **تازه‌تر:** کد نسخه بزرگ‌تر (نام نسخه فقط وقتی کد نیست).
+
+**زمان بررسی:** هنگام باز شدن برنامه حداکثر هر ۶ ساعت (`UpdateRules.due`) + کار روزانهٔ WorkManager با شبکه (`UpdateWorker`، KEEP). پاسخ سالم در
+`device_preferences` (`update_latest_json`، بیرون از پشتیبان)؛ خطای شبکه/VPN بی‌صدا (نسخهٔ ذخیره‌شده).
+
+**رابط:** نسخهٔ تازه ⇒ اعلان سیستمی «نسخهٔ X آماده است» (کار روزانه، یک بار برای هر نسخه، کانال «به‌روزرسانی برنامه»، لمس ⇒ کارت) و کارت درون
+برنامه (`UpdateCard`، هر دو تم) با یادداشت‌های فارسی، «دانلود و نصب» و «بعداً». «بعداً» (و Back/لمس پرده) ⇒ ردیف «مرکز اعلان‌ها» (زنگوله) با مقصد
+`update:<کد>` (یک بار) و کارت تا نسخهٔ بعد خودکار باز نمی‌شود؛ لمس ردیف ⇒ همان کارت. **دانلود درون برنامه:** `cacheDir/updates/<نام>.part` با نوار
+پیشرفت «x از y مگابایت»، «لغو» (فایل نیمه می‌ماند)، «ادامهٔ دانلود» با `Range` (۲۰۶ ⇒ افزودن، ۲۰۰ ⇒ از نو)، بررسی اندازه با `size` انتشار. **نصب:**
+`PackageInstaller` (MODE_FULL_INSTALL، `setRequireUserAction(USER_ACTION_NOT_REQUIRED)` روی API 31+؛ مجوزهای `REQUEST_INSTALL_PACKAGES` و
+`UPDATE_PACKAGES_WITHOUT_USER_ACTION`). بار اول: بی اجازهٔ «نصب برنامه‌های ناشناس» ⇒ صفحهٔ سیستمی همان اجازه، سپس «نصب»؛ نشست
+`STATUS_PENDING_USER_ACTION` ⇒ صفحهٔ تأیید سیستم (`UpdateInstallReceiver`) و کاربر «نصب» را می‌زند. اندروید فقط وقتی بی‌پرسش نصب می‌کند که خود
+برنامه «نصب‌کنندهٔ ثبت‌شده» باشد — پس نخستین به‌روزرسانی (برنامه با مدیر فایل نصب شده بود) تأیید می‌خواهد و بعدی‌ها روی API 31+ بی‌پرسش‌اند.
+**پس از نصب:** `MY_PACKAGE_REPLACED` (`PackageReplacedReceiver`) ⇒ اعلان «به‌روزرسانی شد — باز کنید» (لمس ⇒ برنامه) و پاک شدن فایل دانلود.
+صفحه‌های سیستمی (اجازهٔ نصب، تأیید) با `ExternalFlow` علامت می‌خورند (B216: قفل «هر بار خروج» در برگشت از آن‌ها نمی‌آید).
+
+**آزمون‌ها (JVM):** `update/UpdateRulesTest` (JSON نمونه با فایل هم‌قرارداد/ناهم‌قرارداد، پیش‌نویس/پیش‌انتشار/بی APK/http/JSON خراب/پاسخ rate limit،
+مقایسهٔ کد و نام نسخه، فاصلهٔ ۶ ساعت و ساعت عقب‌رفته، اندازه، متن پیشرفت)، `update/UpdateViewModelTest` (کارت هنگام باز شدن، «بعداً» ⇒ زنگولهٔ یک‌باره
+و نه کارت خودکار، باز شدن از زنگوله، اجازهٔ نصب سپس نصب، خطای نرم + «ادامهٔ دانلود»، لغو، بی gateway/بی نسخهٔ تازه). Node:
+`tests/native-n30-updater.test.cjs` (کد فقط در `src/nativeApp`، مجوزها فقط manifest نصبی، قرارداد نام، USER_ACTION_NOT_REQUIRED، Range).

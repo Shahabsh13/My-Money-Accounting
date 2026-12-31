@@ -53,6 +53,8 @@ internal fun NotificationTargetEffect(
     openLoans: () -> Unit,
     openSms: (String) -> Unit,
     openSmsSample: (String?) -> Unit = { openHome() },
+    /** N30: اعلان/ردیف زنگولهٔ «نسخهٔ X آماده است» ⇒ کارت به‌روزرسانی. */
+    openUpdate: (String) -> Unit = { openHome() },
 ) {
     val state by vm.state.collectAsState()
     LaunchedEffect(state.notificationTarget) {
@@ -64,6 +66,7 @@ internal fun NotificationTargetEffect(
             target.startsWith("sms:") -> openSms(target)
             // B179: اعلان کم‌صدای «پیامک … خوانده نشد» ⇒ «آموزش پیامک بانک».
             target.startsWith("sms-sample:") -> openSmsSample(target)
+            target.startsWith("update:") -> openUpdate(target)
             else -> openHome()
         }
     }

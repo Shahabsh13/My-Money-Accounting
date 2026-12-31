@@ -30,6 +30,11 @@ object DevicePreferenceKey {
     /** N29: پسوندهای آموخته‌شده (آرایهٔ JSON `{bank, suffix, ref}`) و نادیده‌ها (شیء JSON `{suffixes:[…], banks:[…]}`). */
     const val SMS_LEARNED = "sms_capture_learned"
     const val SMS_IGNORED = "sms_capture_ignored"
+    /** N30 به‌روزرسان (فقط نسخهٔ نصبی): آخرین بررسی، آخرین پاسخ سالم `releases/latest`، نسخهٔ اعلان‌شده و «بعداً»ی نسخه. */
+    const val UPDATE_LAST_CHECK = "update_last_check_ts"
+    const val UPDATE_LATEST_JSON = "update_latest_json"
+    const val UPDATE_NOTIFIED = "update_notified_key"
+    const val UPDATE_POSTPONED = "update_postponed_key"
 
     /**
      * پشتیبان خودکار روزانه (B199، ۲۰۲۶-۱۲-۳۱): کلید روشن/خاموش ("0" = خاموش، نبود = روشن)، زمان (میلی‌ثانیه) و برچسب `Zn()` آخرین پشتیبان

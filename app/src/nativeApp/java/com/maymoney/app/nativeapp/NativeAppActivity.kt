@@ -29,6 +29,9 @@ class NativeAppActivity : NativeMigrationPreviewActivity() {
     /** N20: «ورود با گوگل» (پنجرهٔ حساب/رضایت به همین Activity وصل است). */
     override fun googleAccountGateway() = GoogleAccountLink.get(this).also { it.attach(this) }
 
+    /** N30: به‌روزرسان درون برنامه (GitHub Releases + PackageInstaller). */
+    override fun updateGateway(): com.maymoney.app.domain.repository.UpdateGateway = AppUpdater.get(this)
+
     override fun onDestroy() {
         GoogleAccountLink.get(this).detach(this)
         super.onDestroy()
@@ -42,6 +45,8 @@ class NativeAppActivity : NativeMigrationPreviewActivity() {
         AutoBackupWorker.schedule(applicationContext)
         // N20: بارگذاری خودکار پشتیبان ابری چند ثانیه پس از هر تغییر (فقط با حساب گوگل پیوندشده).
         CloudAutoSync.install(applicationContext, container)
+        // N30: بررسی روزانهٔ نسخهٔ تازه (WorkManager، با شبکه؛ KEEP).
+        UpdateWorker.schedule(applicationContext)
         collectSmsCaptureEvents()
     }
 

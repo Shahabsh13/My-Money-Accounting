@@ -3,6 +3,9 @@
     <!-- N20 (تأیید مالک ۲۰۲۶-۱۲-۳۱): همگام‌سازی پشتیبان با گوگل درایو (Drive REST، فقط نسخهٔ نصبی). -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- N30 (تأیید مالک ۲۰۲۶-۱۲-۳۱): به‌روزرسان درون برنامه (نصب نسخهٔ تازه از GitHub Releases با PackageInstaller). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <!--
       نسخهٔ نصبی مالک (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۴۰، build type nativeApp، شناسهٔ com.maymoney.app):
       launcher = میزبان Native (NativeAppActivity) با نام و آیکون عادی برنامه. از فاز D (D-3) WebView (MainActivity و گیرنده‌هایش) در
@@ -51,5 +54,13 @@
 
         <!-- B178: کنش «بعداً» اعلان پیامک بانکی (فقط بستن اعلان؛ داخلی). -->
         <receiver android:name=".nativeapp.SmsNotificationActionReceiver" android:exported="false" />
+
+        <!-- N30: نتیجهٔ نشست PackageInstaller (داخلی) و اعلان «به‌روزرسانی شد — باز کنید» پس از نصب نسخهٔ تازه. -->
+        <receiver android:name=".nativeapp.UpdateInstallReceiver" android:exported="false" />
+        <receiver android:name=".nativeapp.PackageReplacedReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>
