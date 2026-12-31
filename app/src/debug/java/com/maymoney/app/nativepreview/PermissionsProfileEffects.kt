@@ -65,10 +65,10 @@ internal fun PermissionsHost(vm: PermissionsViewModel, onClose: () -> Unit, smsS
         onToggleDetails = vm::toggleDetails,
         onToggle = vm::toggle,
         onAction = vm::onAction,
-        // B180: راهنمای HyperOS فقط روی گوشی شیائومی/ردمی/پوکو؛ «تنظیمات برنامه» صفحهٔ جزئیات برنامه در تنظیمات اندروید.
-        smsGuide = com.maymoney.app.ui.feature.permissions.SmsGuideText.isXiaomiFamily(android.os.Build.MANUFACTURER, android.os.Build.BRAND),
+        // B210 (UI-M8): راهنما روی همهٔ گوشی‌ها؛ زبانهٔ آغازین «سامسونگ» یا «شیائومی / پوکو» از سازنده. «تنظیمات برنامه» صفحهٔ جزئیات برنامه.
+        // «شمارهٔ فرستندهٔ بانک» از این کارت به «پیام بانک» رفت (A6).
+        smsGuideBrand = com.maymoney.app.ui.feature.permissions.SmsGuideText.initialBrand(android.os.Build.MANUFACTURER, android.os.Build.BRAND),
         onSmsAppSettings = { openAppDetails(context) },
-        onSmsSender = { smsSample?.open(null) },
     )
 }
 

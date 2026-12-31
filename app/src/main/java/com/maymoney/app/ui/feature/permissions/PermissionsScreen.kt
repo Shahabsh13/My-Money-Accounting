@@ -3,6 +3,9 @@ package com.maymoney.app.ui.feature.permissions
 import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -90,12 +93,11 @@ fun PermissionsScreen(
     onToggle: (PermissionKey) -> Unit = {},
     onAction: (PermissionsAction) -> Unit = {},
     /**
-     * B180 (دریافت پیامک با برنامهٔ بسته، رفتار تازه): راهنمای کوتاه HyperOS (شیائومی/پوکو) زیر کارت «پیامک‌ها»: «شروع خودکار» و «پیامک
-     * سرویس». میزبان فقط روی گوشی شیائومی/ردمی/پوکو true می‌دهد؛ false ⇒ صفحه دقیقاً مثل پیش.
+     * B180 ⇒ B210 (UI-M8): راهنمای «دریافت پیامک با برنامهٔ بسته» زیر کارت «پیامک‌ها» روی همهٔ گوشی‌ها، با زبانه‌های «شیائومی / پوکو» و
+     * «سامسونگ»؛ [smsGuideBrand] زبانهٔ آغازین (میزبان از `Build.MANUFACTURER`). «تنظیمات برنامه» صفحهٔ جزئیات برنامه را باز می‌کند.
      */
-    smsGuide: Boolean = false,
+    smsGuideBrand: SmsGuideBrand = SmsGuideBrand.XIAOMI,
     onSmsAppSettings: () -> Unit = {},
-    onSmsSender: () -> Unit = {},
 ) {
     val density = LocalDensity.current
     val p = PermissionsPalette.forTheme(state.themeRaw)
@@ -129,9 +131,9 @@ fun PermissionsScreen(
                             view.cards.forEachIndexed { index, card ->
                                 if (index > 0) CssGap(9.375f)
                                 Card(card, state, p, onToggleDetails, onToggle)
-                                if (smsGuide && card.key == PermissionKey.SMS) {
+                                if (card.key == PermissionKey.SMS) {
                                     CssGap(7.5f)
-                                    SmsHyperOsGuide(p, onSmsAppSettings, onSmsSender)
+                                    SmsBackgroundGuide(p, smsGuideBrand, onSmsAppSettings)
                                 }
                             }
                         }
@@ -349,38 +351,61 @@ private fun Card(
     }
 }
 
-/** B180: متن راهنمای HyperOS و دو پیوند «تنظیمات برنامه» و «شمارهٔ فرستندهٔ بانک». */
+/**
+ * B210: جعبهٔ راهنما با دو زبانه («شیائومی / پوکو»، «سامسونگ»)؛ جابه‌جایی زبانه با لغزش/محو ([Motion.stepTransform]) و ارتفاع نرم.
+ * هر زبانه سه گام و دکمهٔ «تنظیمات برنامه» دارد. زبانهٔ انتخابی فقط حالت نمایش است (ذخیره نمی‌شود).
+ */
 @Composable
-private fun SmsHyperOsGuide(p: PermissionsPalette, onAppSettings: () -> Unit, onSender: () -> Unit) {
+private fun SmsBackgroundGuide(p: PermissionsPalette, initial: SmsGuideBrand, onAppSettings: () -> Unit) {
+    var brand by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(initial) }
+    val haptics = com.maymoney.app.ui.motion.rememberHaptics()
     Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(11.25.dp), p.BoxBg).padding(10.375.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             LucideIcon(Lucide.Info, 14.dp, p.WhyLabel)
             Spacer(Modifier.width(5.625.dp))
             T(SmsGuideText.TITLE, 11.25f, p.CardTitle, FontWeight.Bold, lineHeight = 15f)
         }
-        Spacer(Modifier.height(5.625.dp))
-        SmsGuideText.STEPS.forEach { step ->
-            Paragraph(AnnotatedString(step), 10.5f, p.WhyText, p.BodyWeight, 17.0625f)
+        Spacer(Modifier.height(7.5.dp))
+        // زبانه‌ها: قرص فعال سطح کارت (روشن سفید با سایه) روی ریل نرم؛ هم‌سبک برگه‌های فیلتر تأییدشده (B202).
+        Row(
+            Modifier.fillMaxWidth().height(32.dp).clip(RoundedCornerShape(11.25.dp)).background(p.Line.copy(alpha = 0.55f)).padding(3.dp),
+            horizontalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+            SmsGuideBrand.values().forEach { b ->
+                val on = b == brand
+                Box(
+                    Modifier.weight(1f).fillMaxHeight()
+                        .then(if (on) Modifier.softCard(p.isLight, RoundedCornerShape(9.dp), p.Panel) else Modifier.clip(RoundedCornerShape(9.dp)))
+                        .semantics(mergeDescendants = true) { role = Role.Tab; selected = on }
+                        .tap { if (!on) { haptics.tick(); brand = b } },
+                    contentAlignment = Alignment.Center,
+                ) { T(b.label, 10.5f, if (on) p.CardTitle else p.DetailsOffText, if (on) FontWeight.Bold else FontWeight.Medium, lineHeight = 15f) }
+            }
         }
         Spacer(Modifier.height(7.5.dp))
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Row(
-                Modifier.height(28.dp).box(PermissionsPalette.GrantBg, PermissionsPalette.GrantBorder, RoundedCornerShape(11.25.dp))
-                    .tap(onAppSettings).padding(horizontal = 11.25.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                LucideIcon(Lucide.ExternalLink, 13.dp, PermissionsPalette.GrantIcon)
-                Spacer(Modifier.width(3.75.dp))
-                T(SmsGuideText.APP_SETTINGS, 10.5f, p.GrantText, p.ButtonWeight, lineHeight = 15f)
-            }
-            Spacer(Modifier.width(7.5.dp))
-            Row(
-                Modifier.height(28.dp).box(p.ResetBg, null, RoundedCornerShape(11.25.dp)).tap(onSender).padding(horizontal = 11.25.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                LucideIcon(Lucide.MessageSquareText, 13.dp, p.ResetIcon)
-                Spacer(Modifier.width(3.75.dp))
-                T(SmsGuideText.SENDER, 10.5f, p.ResetText, p.ButtonWeight, lineHeight = 15f)
+        androidx.compose.animation.AnimatedContent(
+            targetState = brand,
+            transitionSpec = {
+                com.maymoney.app.ui.motion.Motion.stepTransform(initialState.ordinal, targetState.ordinal)
+                    .using(androidx.compose.animation.SizeTransform(clip = true))
+            },
+            modifier = Modifier.fillMaxWidth().clipToBounds(),
+            label = "sms-guide-tab",
+        ) { shown ->
+            Column(Modifier.fillMaxWidth()) {
+                SmsGuideText.steps(shown).forEach { step ->
+                    Paragraph(AnnotatedString(step), 10.5f, p.WhyText, p.BodyWeight, 17.0625f)
+                }
+                Spacer(Modifier.height(7.5.dp))
+                Row(
+                    Modifier.height(28.dp).box(PermissionsPalette.GrantBg, PermissionsPalette.GrantBorder, RoundedCornerShape(11.25.dp))
+                        .tap(onAppSettings).padding(horizontal = 11.25.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    LucideIcon(Lucide.ExternalLink, 13.dp, PermissionsPalette.GrantIcon)
+                    Spacer(Modifier.width(3.75.dp))
+                    T(SmsGuideText.APP_SETTINGS, 10.5f, p.GrantText, p.ButtonWeight, lineHeight = 15f)
+                }
             }
         }
     }

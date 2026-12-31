@@ -107,30 +107,51 @@ class SmsSampleScreenScreenshotTest {
         capture("sms-sample-sender-dark.png")
     }
 
-    @Test
-    fun permissionsSmsGuideOnlyWhenRequested() {
-        val f = PermissionsUiTestData.viewModel()
+    /**
+     * B210 (UI-M8): راهنمای کارت «پیامک‌ها» روی همهٔ گوشی‌ها با دو زبانه؛ زبانهٔ آغازین از میزبان، لمس زبانه گام‌ها را عوض می‌کند،
+     * «تنظیمات برنامه» در هر دو زبانه؛ «شمارهٔ فرستندهٔ بانک» دیگر این‌جا نیست (A6: به «پیام بانک» رفت).
+     */
+    private fun guide(theme: String?, initial: SmsGuideBrand, suffix: String) {
+        val f = PermissionsUiTestData.viewModel(theme)
         val events = mutableListOf<String>()
-        val guide = mutableStateOf(false)
         compose.setContent {
             PermissionsScreen(
                 state = f.vm.state.value.copy(expanded = null),
                 onBack = {},
-                smsGuide = guide.value,
+                smsGuideBrand = initial,
                 onSmsAppSettings = { events += "settings" },
-                onSmsSender = { events += "sender" },
             )
         }
         compose.waitForIdle()
-        compose.onNodeWithText(SmsGuideText.TITLE).assertDoesNotExist()
-        compose.runOnUiThread { guide.value = true }
-        compose.waitForIdle()
         compose.onNodeWithText(SmsGuideText.TITLE).assertExists()
+        compose.onNodeWithText(SmsGuideText.SENDER).assertDoesNotExist()
+        compose.onNodeWithText(SmsGuideText.steps(initial).first()).assertExists()
+        capture("permissions-sms-guide-$suffix.png")
+        val other = if (initial == SmsGuideBrand.XIAOMI) SmsGuideBrand.SAMSUNG else SmsGuideBrand.XIAOMI
+        compose.onNodeWithText(other.label).performSemanticsAction(SemanticsActions.OnClick)
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.onNodeWithText(SmsGuideText.steps(other).first()).assertExists()
+        compose.onNodeWithText(SmsGuideText.steps(initial).first()).assertDoesNotExist()
         compose.onNodeWithText(SmsGuideText.APP_SETTINGS).performSemanticsAction(SemanticsActions.OnClick)
-        compose.onNodeWithText(SmsGuideText.SENDER).performSemanticsAction(SemanticsActions.OnClick)
-        assertEquals(listOf("settings", "sender"), events)
+        assertEquals(listOf("settings"), events)
         assertEquals(true, f.vm.state.value.view?.cards?.any { it.key == PermissionKey.SMS })
-        capture("permissions-sms-guide-dark.png")
+        capture("permissions-sms-guide-$suffix-switched.png")
+    }
+
+    @Test fun permissionsSmsGuideXiaomiDark() = guide(null, SmsGuideBrand.XIAOMI, "dark")
+
+    @Test fun permissionsSmsGuideSamsungLight() = guide("light", SmsGuideBrand.SAMSUNG, "light")
+
+    @Test
+    fun guideTabPreselectedByManufacturer() {
+        assertEquals(SmsGuideBrand.SAMSUNG, SmsGuideText.initialBrand("samsung", "samsung"))
+        assertEquals(SmsGuideBrand.XIAOMI, SmsGuideText.initialBrand("Xiaomi", "POCO"))
+        assertEquals(SmsGuideBrand.XIAOMI, SmsGuideText.initialBrand("Google", "google"))
+        assertEquals(SmsGuideBrand.XIAOMI, SmsGuideText.initialBrand(null, null))
+        assertEquals(listOf("شیائومی / پوکو", "سامسونگ"), SmsGuideBrand.values().map { it.label })
+        assertEquals(3, SmsGuideText.SAMSUNG_STEPS.size)
+        assertEquals(true, SmsGuideText.SAMSUNG_STEPS[1].contains("برنامه‌های هرگز خواب‌نرفته"))
     }
 
     @Test
