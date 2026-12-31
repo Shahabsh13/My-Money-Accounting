@@ -88,8 +88,10 @@ internal fun CardText(
     modifier: Modifier = Modifier,
     maxLines: Int = 1,
 ) {
+    // UI-M7: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ مثل مبلغ مشترک (WebText خانه).
+    val (amountText, amountColor) = com.maymoney.app.ui.feature.home.amountStyled(text, size, color)
     Text(
-        text,
+        amountText,
         modifier = modifier.webLineBox(size, lineHeight),
         maxLines = maxLines,
         softWrap = maxLines > 1,
@@ -99,7 +101,7 @@ internal fun CardText(
             fontSize = size.sp,
             lineHeight = lineHeight.sp,
             fontWeight = weight,
-            color = color,
+            color = amountColor,
             textDirection = TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             textMotion = WebMetrics.Motion,

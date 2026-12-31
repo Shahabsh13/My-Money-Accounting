@@ -609,6 +609,24 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
         com.maymoney.app.data.backup.BackupWriteRepositoryFactory.create(database, transactionRunner, exportedFilesWriteRepository) { resetDefaults }
     }
 
+    /**
+     * پشتیبان خودکار روزانه (قابلیت تازهٔ مالک ۲۰۲۶-۱۲-۳۱، B199): همان JSON دستی در حافظهٔ خصوصی برنامه (`filesDir/auto-backups` برنامهٔ
+     * نصبی، `filesDir/auto-backups-preview` پیش‌نمایش debug تا دو پایگاه هرگز پشتیبان هم را نبینند)؛ حالت در `device_preferences`.
+     */
+    val autoBackup: com.maymoney.app.domain.usecase.backup.AutoBackupUseCase by lazy {
+        val dir = if (databaseName == AppDatabase.APP_DATABASE_NAME) {
+            com.maymoney.app.domain.usecase.backup.AutoBackupRules.DIRECTORY
+        } else {
+            com.maymoney.app.domain.usecase.backup.AutoBackupRules.DIRECTORY + "-preview"
+        }
+        com.maymoney.app.domain.usecase.backup.AutoBackupUseCase(
+            backupWriteRepository,
+            com.maymoney.app.data.repository.AutoBackupFileRepositoryImpl(java.io.File(appContext.filesDir, dir)),
+            devicePreferences,
+            com.maymoney.app.data.repository.OnboardingRepositoryImpl(database.storedValueDao(), database.userProfileDao()),
+        )
+    }
+
     /** مقدارهای ریست (`native/reset-defaults.json`، ساختهٔ `tools/js/native-backup-write-fixtures.cjs` از کد واقعی 108 و پیش‌فرض‌های React). */
     private val resetDefaults: Map<String, String> by lazy {
         val text = AppContainer::class.java.getResourceAsStream("/native/reset-defaults.json")!!.bufferedReader(Charsets.UTF_8).use { it.readText() }

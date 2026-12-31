@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.ui.components.appButtonTonal
+import com.maymoney.app.ui.components.appButtonSurface
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.foundation.background
@@ -105,11 +107,11 @@ fun ReportRangePickerSheet(
                 horizontalArrangement = Arrangement.spacedBy(7.5.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.height(33.8.dp).box(extras.CancelBg, null, 11.25.dp).tap(onCancel).padding(horizontal = 15.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.height(33.8.dp).appButtonTonal(extras.CancelText, RoundedCornerShape(11.25.dp)).tap(onCancel).padding(horizontal = 15.dp), contentAlignment = Alignment.Center) {
                     WebText("انصراف", 11.25f, extras.CancelText, FontWeight.Bold, lineHeight = 15f)
                 }
                 Row(
-                    Modifier.weight(1f).height(34.8.dp).box(extras.Confirm, null, 11.25.dp).tap(onConfirm),
+                    Modifier.weight(1f).height(34.8.dp).appButtonSurface(extras.Confirm, RoundedCornerShape(11.25.dp)).tap(onConfirm),
                     horizontalArrangement = Arrangement.spacedBy(5.625.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

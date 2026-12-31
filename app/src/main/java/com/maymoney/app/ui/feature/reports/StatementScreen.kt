@@ -1,5 +1,8 @@
 package com.maymoney.app.ui.feature.reports
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.maymoney.app.ui.feature.home.softCard
+import com.maymoney.app.ui.components.appButtonSurface
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
@@ -408,7 +411,8 @@ private fun androidx.compose.foundation.lazy.LazyListScope.rows(state: Statement
 @Composable
 private fun SheetFrame(title: String, sub: String?, p: LedgerReportsPalette, tag: String, onClose: () -> Unit, content: @Composable () -> Unit) {
     Box(Modifier.fillMaxSize().background(Color(0xB3000000)).tap(onClose).testTag(tag), contentAlignment = Alignment.BottomCenter) {
-        Column(Modifier.fillMaxWidth().heightIn(max = 640.dp).box(p.Box900, p.CardBorder, 22.5.dp).tap {}) {
+        // UI-M7: سبک برگهٔ تأییدشده — سطح نرم با سایه (بی حاشیهٔ سنگین)، خط نرم، تراشه‌ها و دکمه‌ها مثل برگه‌های دیگر.
+        Column(Modifier.fillMaxWidth().heightIn(max = 640.dp).softCard(p.isLight, RoundedCornerShape(22.5.dp), p.Box900).tap {}) {
             Row(Modifier.fillMaxWidth().padding(15.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Column {
                     WebText(title, 13.125f, p.Title, FontWeight.Black, lineHeight = 18.75f)
@@ -416,7 +420,7 @@ private fun SheetFrame(title: String, sub: String?, p: LedgerReportsPalette, tag
                 }
                 Box(Modifier.tap(onClose).semantics { contentDescription = "بستن" }) { LucideIcon(Lucide.X, 18.dp, p.Muted) }
             }
-            Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line))
+            Box(Modifier.fillMaxWidth().height(1.dp).background(com.maymoney.app.ui.feature.home.softOutline(p.isLight)))
             Column(Modifier.verticalScroll(rememberScrollState()).padding(15.dp)) { content() }
         }
     }
@@ -504,7 +508,7 @@ private fun Settings(
                 Row(Modifier.fillMaxWidth().padding(bottom = 5.625.dp), horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
                     row.forEach { (id, text) ->
                         val on = current == id
-                        Box(Modifier.weight(1f).height(28.dp).box(if (on) p.ChipActive else p.Box850, if (on) p.ChipActiveBorder else p.Line, 11.25.dp).tap { onPick(id) }, contentAlignment = Alignment.Center) {
+                        Box(Modifier.weight(1f).height(28.dp).box(if (on) p.ChipActive else p.Box850, if (on) null else com.maymoney.app.ui.feature.home.softOutline(p.isLight), 11.25.dp).tap { onPick(id) }, contentAlignment = Alignment.Center) {
                             WebText(text, 10f, if (on) p.White else p.Muted, FontWeight.Bold, lineHeight = 15f)
                         }
                     }
@@ -518,16 +522,16 @@ private fun Settings(
         listOf(Triple("نمایش سطر شرح / توضیحات", s.showNotes, onNotes), Triple("نمایش برچسب عضو، پروژه، چک", s.showMeta, onMeta), Triple("نمایش مانده از قبل", s.showOpening, onOpening))
             .forEach { (label, on, toggle) ->
                 Row(
-                    Modifier.fillMaxWidth().padding(bottom = 7.5.dp).box(p.Card, p.Line, 15.dp).tap(toggle).padding(11.25.dp),
+                    Modifier.fillMaxWidth().padding(bottom = 7.5.dp).softCard(p.isLight, RoundedCornerShape(15.dp), p.Card, elevationScale = 0.5f).tap(toggle).padding(11.25.dp),
                     horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
                 ) {
                     WebText(label, 11.25f, p.Text200, FontWeight.Bold, lineHeight = 15f)
-                    Box(Modifier.size(width = 34.dp, height = 18.dp).box(if (on) p.ChipActive else p.Box850, p.Line, 9.dp), contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart) {
+                    Box(Modifier.size(width = 34.dp, height = 18.dp).box(if (on) p.ChipActive else p.Box850, com.maymoney.app.ui.feature.home.softOutline(p.isLight), 9.dp), contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart) {
                         Box(Modifier.padding(2.dp).size(14.dp).clip(CircleShape).background(p.White))
                     }
                 }
             }
-        Box(Modifier.fillMaxWidth().height(40.dp).box(p.ChipActive, null, 15.dp).tap(onClose), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxWidth().height(40.dp).appButtonSurface(p.ChipActive, RoundedCornerShape(15.dp)).tap(onClose), contentAlignment = Alignment.Center) {
             WebText("تایید و مشاهده", 11.25f, p.White, FontWeight.Black, lineHeight = 15f)
         }
     }

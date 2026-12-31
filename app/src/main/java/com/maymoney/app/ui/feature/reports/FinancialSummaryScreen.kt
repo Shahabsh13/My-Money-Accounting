@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.ui.components.appButtonTonal
 import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
@@ -204,13 +205,15 @@ private fun Para(
     align: TextAlign = TextAlign.Center,
     maxLines: Int = Int.MAX_VALUE,
 ) {
+    // UI-M7: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ مثل مبلغ مشترک (WebText خانه).
+    val (amountText, amountColor) = com.maymoney.app.ui.feature.home.amountStyled(text, sizePx, color)
     Text(
-        text = text,
+        text = amountText,
         modifier = modifier.webLineBox(sizePx, lineHeight),
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
         style = TextStyle(
-            fontFamily = Vazirmatn, fontWeight = weight, fontSize = sizePx.sp, lineHeight = lineHeight.sp, color = color,
+            fontFamily = Vazirmatn, fontWeight = weight, fontSize = sizePx.sp, lineHeight = lineHeight.sp, color = amountColor,
             textAlign = align, textDirection = TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             textMotion = WebMetrics.Motion, fontFeatureSettings = PROPORTIONAL_DIGITS,
@@ -937,7 +940,7 @@ private fun PickerSheet(
                 }
                 Spacer(Modifier.height(11.25.dp))
                 Row(Modifier.fillMaxWidth().height(36.8.dp), horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
-                    Box(Modifier.weight(1f).fillMaxHeight().box(p.CancelBg, p.CancelBorder, 11.25.dp).tap(onClose), contentAlignment = Alignment.Center) {
+                    Box(Modifier.weight(1f).fillMaxHeight().appButtonTonal(p.CancelText, RoundedCornerShape(11.25.dp)).tap(onClose), contentAlignment = Alignment.Center) {
                         WebText("انصراف", 11.25f, p.CancelText, FontWeight.Bold, lineHeight = 15f)
                     }
                     val on = picker.canConfirm

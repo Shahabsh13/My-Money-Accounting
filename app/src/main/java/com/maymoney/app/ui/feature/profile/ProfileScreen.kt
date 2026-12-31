@@ -102,6 +102,8 @@ fun ProfileScreen(
     val p = ProfilePalette.forTheme(state.isLight)
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(p.isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
     ) {
         Box(modifier = modifier.fillMaxSize().background(p.Page).windowInsetsPadding(WindowInsets.statusBars)) {

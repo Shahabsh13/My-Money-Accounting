@@ -17,7 +17,11 @@ fun OnboardingScreen(
     actions: OnboardingWizardActions,
 ) {
     if (!state.visible) return
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+    CompositionLocalProvider(
+        LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: قفل و اجرای اول رنگ و متن خودشان را نگه می‌دارند (بی سبک مبلغ مشترک).
+        com.maymoney.app.ui.feature.home.LocalAmountStyling provides false,
+    ) {
         if (state.step == OnboardingStep.INTRO) {
             val t = state.texts
             IntroTourScreen(

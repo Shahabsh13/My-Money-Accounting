@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.transactions
 
+import com.maymoney.app.ui.components.appButtonTonal
 import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.drawBehind
@@ -67,9 +68,11 @@ private fun dialogStyle(size: Float, color: Color, weight: FontWeight, lineHeigh
 
 @Composable
 private fun DialogText(text: String, size: Float, color: Color, weight: FontWeight, lineHeight: Float, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) {
+    // UI-M7: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ مثل مبلغ مشترک (WebText خانه).
+    val (amountText, amountColor) = com.maymoney.app.ui.feature.home.amountStyled(text, size, color)
     // یک‌خطی: جعبهٔ سطر CSS (`webLineBox`) مثل بقیهٔ صفحه‌های سنجیده؛ چندخطی: line-height همان CSS.
     val box = if (maxLines == 1) modifier.webLineBox(size, lineHeight) else modifier
-    Text(text, modifier = box, maxLines = maxLines, softWrap = maxLines != 1, overflow = TextOverflow.Ellipsis, style = dialogStyle(size, color, weight, lineHeight))
+    Text(amountText, modifier = box, maxLines = maxLines, softWrap = maxLines != 1, overflow = TextOverflow.Ellipsis, style = dialogStyle(size, amountColor, weight, lineHeight))
 }
 
 /** پس‌زمینهٔ تمام‌صفحه با پنل وسط؛ راست‌به‌چپ و بی بزرگ‌نمایی متن سیستم (مثل بقیهٔ صفحه‌های بومی). */
@@ -148,7 +151,7 @@ private fun ConfirmButton(p: TransactionCardPalette, label: String, color: Color
 @Composable
 private fun SecondaryButton(label: String, bg: Color, text: Color, onClick: () -> Unit) {
     Box(
-        Modifier.clip(RoundedCornerShape(11.25.dp)).background(bg).clickable(onClick = onClick).padding(horizontal = 15.dp, vertical = 9.375.dp)
+        Modifier.appButtonTonal(text, RoundedCornerShape(11.25.dp)).clickable(onClick = onClick).padding(horizontal = 15.dp, vertical = 9.375.dp)
             .semantics { contentDescription = label },
     ) { DialogText(label, 11.25f, text, FontWeight.Bold, 15f, maxLines = 1) }
 }

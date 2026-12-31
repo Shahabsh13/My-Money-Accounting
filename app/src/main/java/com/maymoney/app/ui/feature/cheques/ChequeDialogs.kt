@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.cheques
 
+import com.maymoney.app.ui.components.appButtonTonal
 import com.maymoney.app.ui.components.appButtonSurface
 import com.maymoney.app.ui.feature.home.softCard
 import androidx.activity.compose.BackHandler
@@ -147,6 +148,8 @@ fun BoxScope.ChequeOverlays(state: ChequesUiState, actions: ChequeDialogActions)
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(p.isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalWebTextMetrics provides true,
     ) {
@@ -231,13 +234,17 @@ private fun textStyle(size: Float, color: Color, weight: FontWeight, lineHeight:
 /** متن چندخطی. */
 @Composable
 private fun Para(text: String, size: Float, color: Color, weight: FontWeight, lineHeight: Float, modifier: Modifier = Modifier, align: TextAlign = TextAlign.Start) {
-    Text(text, modifier, style = textStyle(size, color, weight, lineHeight, align))
+    // UI-M7: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ مثل مبلغ مشترک (WebText خانه).
+    val (amountText, amountColor) = com.maymoney.app.ui.feature.home.amountStyled(text, size, color)
+    Text(amountText, modifier, style = textStyle(size, amountColor, weight, lineHeight, align))
 }
 
 /** [Para] با جعبهٔ سطر CSS ([webLineBox]): صفحهٔ «پیگیری برگشت چک» و فرم پرداخت جایگزین (۱۱٫۲۵/۱۵ ⇒ ۱۵ نه ۱۷٫۶۷). */
 @Composable
 private fun LinePara(text: String, size: Float, color: Color, weight: FontWeight, lineHeight: Float) {
-    Text(text, Modifier.webLineBox(size, lineHeight), style = textStyle(size, color, weight, lineHeight))
+    // UI-M7: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ مثل مبلغ مشترک (WebText خانه).
+    val (amountText, amountColor) = com.maymoney.app.ui.feature.home.amountStyled(text, size, color)
+    Text(amountText, Modifier.webLineBox(size, lineHeight), style = textStyle(size, amountColor, weight, lineHeight))
 }
 
 /** دکمهٔ بستن ۲۳٫۵dp (`p-1 rounded-lg`، آیکون X). */
@@ -293,7 +300,7 @@ private fun PassDialog(pass: ChequePassUi, settlement: ChequeSettlementUi?, p: C
                     LucideIcon(Lucide.Check, 16.dp, p.ConfirmText)
                     WebText("تایید و کسر از حساب", 11.25f, p.ConfirmText, p.strong, lineHeight = 15f)
                 }
-                Box(Modifier.height(33.8.dp).boxed(p.CancelBg, null, 11.25f).clickable(onClick = actions.closePass).padding(horizontal = 15.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.height(33.8.dp).appButtonTonal(p.CancelText, RoundedCornerShape(11.25.dp)).clickable(onClick = actions.closePass).padding(horizontal = 15.dp), contentAlignment = Alignment.Center) {
                     WebText("انصراف", 11.25f, p.CancelText, p.strong, lineHeight = 15f)
                 }
             }
@@ -561,7 +568,7 @@ private fun PaymentForm(f: ChequePaymentUi, p: ChequeDialogPalette, actions: Che
                 Modifier.weight(1f).height(33.8.dp).appButtonSurface(p.SaveBg, RoundedCornerShape(11.25.dp), f.canSave).clickable(enabled = f.canSave, onClick = actions.paymentSave),
                 contentAlignment = Alignment.Center,
             ) { WebText("ثبت پرداخت جایگزین", 11.25f, Color.White, p.strong, lineHeight = 15f) }
-            Box(Modifier.height(33.8.dp).boxed(p.CancelBg, null, 11.25f).clickable(onClick = actions.paymentBack).padding(horizontal = 11.25.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.height(33.8.dp).appButtonTonal(p.RemainingText, RoundedCornerShape(11.25.dp)).clickable(onClick = actions.paymentBack).padding(horizontal = 11.25.dp), contentAlignment = Alignment.Center) {
                 WebText("بازگشت", 11.25f, p.RemainingText, FontWeight.Normal, lineHeight = 15f)
             }
         }

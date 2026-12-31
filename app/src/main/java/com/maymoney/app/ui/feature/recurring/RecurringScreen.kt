@@ -100,6 +100,8 @@ fun RecurringScreen(
     val p = RecurringPalette.forTheme(state.themeRaw)
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(p.isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
         // هم‌ترازی A-1 (تصمیم مالک ۲۰۲۶-۱۲-۱۳، تقسیم تأییدشدهٔ ۲۰۲۶-۱۲-۱۹): advanceهای خطی Blink و جعبهٔ سطر CSS.
         LocalWebTextMetrics provides true,
@@ -182,13 +184,15 @@ private fun T(
     modifier: Modifier = Modifier,
     overflow: TextOverflow = TextOverflow.Clip,
 ) {
+    // UI-M7: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ مثل مبلغ مشترک (WebText خانه).
+    val (amountText, amountColor) = com.maymoney.app.ui.feature.home.amountStyled(text, size, color)
     Text(
-        text = text,
+        text = amountText,
         modifier = modifier.webLineBox(size, lineHeight, LocalWebTextMetrics.current),
         maxLines = maxLines,
         softWrap = maxLines > 1,
         overflow = overflow,
-        style = style(size, color, weight, lineHeight, mono).copy(textAlign = align),
+        style = style(size, amountColor, weight, lineHeight, mono).copy(textAlign = align),
     )
 }
 

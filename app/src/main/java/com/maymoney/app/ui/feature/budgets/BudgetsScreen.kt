@@ -82,6 +82,8 @@ fun BudgetsScreen(
     val p = BudgetsPalette.forTheme(state.themeRaw)
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(p.isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
         // A-3: Motion + `webLineBox` (مرجع موبایل). همهٔ ارقام این صفحه در WebView داخل `font-mono` هستند (دوره، «۵۰-۳۰-۲۰»،
         // سقف/مانده/مصرف، درصدها، «۱۱ روز»، سقف روزانه، «N مورد»؛ کاوش dump مرجع) ⇒ tnum صفحه‌ای.
@@ -380,7 +382,9 @@ private fun cardTextStyle(size: Float, lineHeight: Float, color: Color, weight: 
 /** متن سربرگ کارت که مثل WebView در پهنای کم می‌شکند (هر سطر جعبهٔ [lineHeight] با `webLineBox`). */
 @Composable
 private fun CardText(text: String, size: Float, lineHeight: Float, color: Color, weight: FontWeight, align: TextAlign = TextAlign.Start) {
-    Text(text = text, modifier = Modifier.webLineBox(size, lineHeight), style = cardTextStyle(size, lineHeight, color, weight, align))
+    // UI-M7: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ مثل مبلغ مشترک (WebText خانه).
+    val (amountText, amountColor) = com.maymoney.app.ui.feature.home.amountStyled(text, size, color)
+    Text(text = amountText, modifier = Modifier.webLineBox(size, lineHeight), style = cardTextStyle(size, lineHeight, amountColor, weight, align))
 }
 
 /** نشان گرد `px-* py-0.5 rounded-full text-[9px] border` که در پهنای کم دو سطر می‌شود (۱۹٫۳ ⇒ ۳۲٫۸ مثل مرجع). */

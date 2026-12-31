@@ -108,6 +108,8 @@ fun AccountsScreen(
         LocalAccountsPalette provides AccountsPalette.forTheme(state.themeRaw),
         // راست‌به‌چپ مثل بقیهٔ صفحه‌ها (بی آن، با زبان دستگاه/آزمون انگلیسی، ردیف‌ها، زبانه‌ها و منو آینه می‌شدند؛ مرجع موبایل گذر میانی).
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(AccountsPalette.forTheme(state.themeRaw).isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
         // گذر میانی: سرفصل حساب‌ها با مرجع موبایل سنجیده شده است.
         LocalWebTextMetrics provides true,
@@ -639,6 +641,8 @@ fun AccountFormOverlay(state: AccountsUiState, actions: AccountActions) {
     CompositionLocalProvider(
         LocalAccountsPalette provides AccountsPalette.forTheme(state.themeRaw),
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(AccountsPalette.forTheme(state.themeRaw).isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalWebTextMetrics provides true,
         LocalWebTabularDigits provides true,

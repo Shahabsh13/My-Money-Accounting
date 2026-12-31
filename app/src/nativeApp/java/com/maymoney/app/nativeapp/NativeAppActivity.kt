@@ -30,6 +30,8 @@ class NativeAppActivity : NativeMigrationPreviewActivity() {
     override fun onContainerReady(container: AppContainer) {
         this.container = container
         ReminderAlarms.register(container)
+        // B199: پشتیبان خودکار روزانه (کار دوره‌ای WorkManager؛ KEEP).
+        AutoBackupWorker.schedule(applicationContext)
         collectSmsCaptureEvents()
     }
 
@@ -51,6 +53,8 @@ class NativeAppActivity : NativeMigrationPreviewActivity() {
     override fun onResume() {
         super.onResume()
         reminderScope.launch { runCatching { ReminderAlarms.onAppOpened(applicationContext) }.onFailure { logFailure("onAppOpened", it) } }
+        // B199: پشتیبان جایگزین هنگام باز شدن اگر ۲۴ ساعت از آخرین پشتیبان خودکار گذشته (کار روزانه اجرا نشده)؛ هرگز روی رشتهٔ اصلی.
+        reminderScope.launch { AutoBackupWorker.onAppOpened(applicationContext) }
     }
 
     /** ترک برنامه: هشدار روزانه از آخرین دادهٔ ثبت‌شده (WebView هر بار ذخیرهٔ برنامهٔ مالی را دوباره زمان‌بندی می‌کرد). */

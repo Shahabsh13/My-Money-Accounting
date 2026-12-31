@@ -144,6 +144,8 @@ fun LoanFormPage(form: LoanFormUi, themeRaw: String?, actions: LoanFormActions, 
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(p.isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalWebTextMetrics provides true,
     ) {

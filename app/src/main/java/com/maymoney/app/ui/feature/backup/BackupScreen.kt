@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.backup
 
+import com.maymoney.app.ui.components.appButtonTonal
 import com.maymoney.app.ui.components.appButtonSurface
 import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.foundation.ScrollState
@@ -79,6 +80,8 @@ fun BackupScreen(
     val a = BackupActionsPalette.forTheme(state.themeRaw)
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(p.isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
     ) {
         Box(modifier.fillMaxSize().background(p.Page).windowInsetsPadding(WindowInsets.statusBars)) {
@@ -263,13 +266,13 @@ private fun BackupTabContent(
                 WideButton("همگام‌سازی فوری با گوگل درایو", Lucide.Download, p.SkyButton, Modifier.weight(1f)) { onUnwired(BackupUnwiredAction.DRIVE_SYNC) }
                 Spacer(Modifier.width(7.5.dp))
                 Box(
-                    Modifier.height(35.25.dp).fiscalBox(p.ChangeBg, null, RoundedCornerShape(11.25.dp))
+                    Modifier.height(35.25.dp).appButtonTonal(p.ChangeText, RoundedCornerShape(11.25.dp))
                         .fiscalTap { onUnwired(BackupUnwiredAction.DRIVE_CHANGE) }.padding(horizontal = 11.25.dp),
                     Alignment.Center,
                 ) { FT("تغییر مسیر", 11f, p.ChangeText, FontWeight.Bold, 16.5f) }
                 Spacer(Modifier.width(7.5.dp))
                 Box(
-                    Modifier.height(37.25.dp).fiscalBox(p.CutBg, p.CutBorder, RoundedCornerShape(11.25.dp))
+                    Modifier.height(37.25.dp).appButtonTonal(p.CutText, RoundedCornerShape(11.25.dp))
                         .fiscalTap { onUnwired(BackupUnwiredAction.DRIVE_DISCONNECT) }.padding(horizontal = 10.375.dp),
                     Alignment.Center,
                 ) { FT("قطع", 11f, p.CutText, FontWeight.Bold, 16.5f) }
@@ -321,6 +324,76 @@ private fun BackupTabContent(
         if (state.safetyAvailable) BackupSafetyButton(a, actions.onRestoreSafety)
       }
     }
+    // B199 (قابلیت تازهٔ مالک ۲۰۲۶-۱۲-۳۱): «پشتیبان خودکار» در پایان صفحه؛ بخش‌های بالا و ترتیبشان دست نخوردند.
+    if (state.autoAvailable) {
+        Spacer(Modifier.height(15.dp))
+        AutoBackupSection(state, p, actions)
+    }
+}
+
+/**
+ * B199: کلید روشن/خاموش (پیش‌فرض روشن)، زمان آخرین پشتیبان خودکار و فایل‌های نگه‌داشته (۷ روز آخر) با «بازگردانی» (همان مسیر
+ * آنالیز و پرسش تأیید بازیابی) و «ذخیره / اشتراک» (همان پنجرهٔ ذخیرهٔ سیستم). سبک کارت‌های همین صفحه (UI-M5/M7).
+ */
+@Composable
+private fun AutoBackupSection(state: BackupUiState, p: BackupPalette, actions: BackupActionCallbacks) {
+    Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.CardBg).padding(16.dp)) {
+        Row(verticalAlignment = Alignment.Top) {
+            IconBox(Lucide.HardDrive, 37.5f, 20f, p.EmBoxBg, null, p.EmIcon)
+            Spacer(Modifier.width(11.25.dp))
+            CardTexts(
+                "پشتیبان خودکار",
+                { FT("هر روز یک نسخهٔ کامل JSON در حافظهٔ گوشی ذخیره می‌شود؛ ۷ نسخهٔ آخر نگه داشته می‌شوند.", 10.5f, p.Desc, p.Normal, 17.0625f, maxLines = 3) },
+                p,
+                Modifier.weight(1f),
+            )
+            Spacer(Modifier.width(7.5.dp))
+            AutoSwitch(state.autoEnabled, p, actions.onAutoToggle)
+        }
+        Spacer(Modifier.height(11.25.dp))
+        FT(state.autoLastText, 10.5f, p.Label, p.Normal, 16.5f, maxLines = 2)
+        state.autoFiles.forEach { file ->
+            Spacer(Modifier.height(7.5.dp))
+            Row(
+                Modifier.fillMaxWidth().fiscalBox(p.EmBoxBg.copy(alpha = 0.5f), null, RoundedCornerShape(11.25.dp)).padding(horizontal = 11.25.dp, vertical = 7.5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    FT(file.dateText, 11f, p.CardTitle, FontWeight.Bold, 16.5f)
+                    FT(file.sizeText, 10f, p.Desc, p.Normal, 15f, mono = true)
+                }
+                AutoAction("بازگردانی", Lucide.Upload, p.PurpleButton) { actions.onAutoRestore(file.name) }
+                Spacer(Modifier.width(5.625.dp))
+                AutoAction("ذخیره / اشتراک", Lucide.Download, p.SkyButton) { actions.onAutoSave(file.name) }
+            }
+        }
+    }
+}
+
+/** دکمهٔ ثانویهٔ کوچک ردیف فایل (تُنال هم‌رنگ، بی حاشیه). */
+@Composable
+private fun AutoAction(label: String, icon: Lucide, color: Color, onClick: () -> Unit) {
+    Row(
+        Modifier.height(28.dp).appButtonTonal(color, RoundedCornerShape(9.375.dp)).semantics { contentDescription = label }
+            .fiscalTap(onClick).padding(horizontal = 8.5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        LucideIcon(icon, 12.dp, color)
+        Spacer(Modifier.width(4.dp))
+        FT(label, 10f, color, FontWeight.Bold, 15f)
+    }
+}
+
+/** کلید روشن/خاموش ۳۸×۲۲ (روشن = سبز دکمهٔ اکسل). */
+@Composable
+private fun AutoSwitch(on: Boolean, p: BackupPalette, onClick: () -> Unit) {
+    Box(
+        Modifier.size(width = 38.dp, height = 22.dp)
+            .fiscalBox(if (on) p.EmButton else p.Desc.copy(alpha = 0.35f), null, RoundedCornerShape(11.dp))
+            .semantics { contentDescription = if (on) "پشتیبان خودکار روشن" else "پشتیبان خودکار خاموش" }
+            .fiscalTap(onClick).padding(3.dp),
+        contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart,
+    ) { Box(Modifier.size(16.dp).fiscalBox(Color.White, null, RoundedCornerShape(8.dp))) }
 }
 
 @Composable
@@ -479,7 +552,7 @@ private fun ResetDialog(p: BackupPalette, onClose: () -> Unit, onUnwired: (Backu
             )
             Spacer(Modifier.height(22.5.dp))
             Row(Modifier.fillMaxWidth().height(48.75.dp)) {
-                DialogButton("انصراف", p.CancelBg, p.CancelText, Modifier.weight(1f), onClose)
+                DialogButton("انصراف", p.CancelBg, p.CancelText, Modifier.weight(1f), tonal = true, onClick = onClose)
                 Spacer(Modifier.width(7.5.dp))
                 DialogButton("پشتیبان‌گیری و ریست برنامه", p.Amber, Color.White, Modifier.weight(1f)) { onUnwired(BackupUnwiredAction.BACKUP_AND_RESET) }
                 Spacer(Modifier.width(7.5.dp))
@@ -490,8 +563,9 @@ private fun ResetDialog(p: BackupPalette, onClose: () -> Unit, onUnwired: (Backu
 }
 
 @Composable
-private fun RowScope.DialogButton(label: String, bg: Color, color: Color, modifier: Modifier, onClick: () -> Unit) {
-    Box(modifier.fillMaxHeight().fiscalBox(bg, null, RoundedCornerShape(11.25.dp)).fiscalTap(onClick), Alignment.Center) { // مرجع: padding 9.375px 0 (بی‌فاصلهٔ افقی)
+private fun RowScope.DialogButton(label: String, bg: Color, color: Color, modifier: Modifier, tonal: Boolean = false, onClick: () -> Unit) {
+    // UI-M7: «انصراف» به سبک دکمهٔ ثانویهٔ تأییدشده (تُنال هم‌رنگ متن، بی حاشیه).
+    Box(modifier.fillMaxHeight().then(if (tonal) Modifier.appButtonTonal(color, RoundedCornerShape(11.25.dp)) else Modifier.fiscalBox(bg, null, RoundedCornerShape(11.25.dp))).fiscalTap(onClick), Alignment.Center) { // مرجع: padding 9.375px 0 (بی‌فاصلهٔ افقی)
         FT(label, 11.25f, color, FontWeight.Bold, 15f, maxLines = 2, align = TextAlign.Center)
     }
 }

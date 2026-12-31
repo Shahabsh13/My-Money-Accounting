@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.backup
 
+import com.maymoney.app.ui.components.appButtonTonal
 import com.maymoney.app.ui.feature.home.softCard
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
@@ -78,6 +79,10 @@ data class BackupActionCallbacks(
     val onPinSubmit: () -> Unit = {},
     val onRestoreSafety: () -> Unit = {},
     val onSafeRepair: ((key: String, name: String) -> Unit)? = null,
+    /** B199 پشتیبان خودکار: کلید روشن/خاموش، «بازگردانی» و «ذخیره / اشتراک» یک فایل (نام فایل). */
+    val onAutoToggle: () -> Unit = {},
+    val onAutoRestore: (String) -> Unit = {},
+    val onAutoSave: (String) -> Unit = {},
 )
 
 /**
@@ -344,7 +349,7 @@ internal fun BackupPinDialog(pin: BackupPinState, a: BackupActionsPalette, cb: B
             }
             Row(Modifier.fillMaxWidth().height(41.3.dp)) {
                 Box(
-                    Modifier.weight(1f).fillMaxSize().fiscalBox(a.PinCancelBg, null, RoundedCornerShape(11.25.dp)).fiscalTap(cb.onPinCancel),
+                    Modifier.weight(1f).fillMaxSize().appButtonTonal(a.PinCancelText, RoundedCornerShape(11.25.dp)).fiscalTap(cb.onPinCancel),
                     Alignment.Center,
                 ) { FT("انصراف", 13.125f, a.PinCancelText, FontWeight.Bold, 18.75f) }
                 Spacer(Modifier.width(7.5.dp))

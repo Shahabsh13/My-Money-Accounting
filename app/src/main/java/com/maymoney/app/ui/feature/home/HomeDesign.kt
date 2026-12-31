@@ -68,6 +68,35 @@ internal fun styledAmount(text: String, sizePx: Float, color: Color, muted: Colo
     return builder.toAnnotatedString() to base
 }
 
+/**
+ * UI-M7 (نمونهٔ طراحی ۷): همان سبک [styledAmount] برای کمک‌کننده‌های متن هر صفحه (`CardText`، `WrapText`، `FT`، …) که پیش‌تر «ریال» را هم‌وزن
+ * عدد می‌کشیدند. هر «ریال» پس از رقم (حتی وسط متن، مثل «۱۰۰ ریال از ۲۰۰ ریال») ۸۲٪ اندازه، وزن ۵۰۰ و کدری ۷۲٪ می‌گیرد؛ متنی که فقط مبلغ صفر
+ * است ([styledAmount]) رنگ [muted] می‌گیرد. متن بی «ریال» دست‌نخورده برمی‌گردد. متن همیشه همان متن ViewModel است.
+ */
+internal fun styledAmounts(text: String, sizePx: Float, color: Color, muted: Color): Pair<AnnotatedString, Color> {
+    val whole = styledAmount(text, sizePx, color, muted)
+    val base = whole?.second ?: color
+    val units = RIAL_AFTER_DIGIT.findAll(text).toList()
+    if (units.isEmpty()) return (whole?.first ?: AnnotatedString(text)) to base
+    val builder = AnnotatedString.Builder(text)
+    for (m in units) {
+        val unit = m.groups[1]!!.range
+        builder.addStyle(SpanStyle(fontSize = (sizePx * 0.82f).sp, fontWeight = FontWeight.Medium, color = base.copy(alpha = base.alpha * 0.72f)), unit.first, unit.last + 1)
+    }
+    return builder.toAnnotatedString() to base
+}
+
+/** «ریال» پس از رقم و یک فاصله (جداکننده‌های هزارگان مجاز)؛ «ریالی» یا «ریال‌ها» نه. */
+private val RIAL_AFTER_DIGIT = Regex("[0-9۰-۹][0-9۰-۹,٬،.]*\\s(ریال)(?![\\u0600-\\u06FF\\u200C])")
+
+/** UI-M7: متن [styledAmounts] با رنگ صفر تم فعلی ([LocalHomePalette])؛ [LocalAmountStyling] خاموش ⇒ متن ساده. */
+@Composable
+internal fun amountStyled(text: String, sizePx: Float, color: Color): Pair<AnnotatedString, Color> =
+    if (LocalAmountStyling.current) styledAmounts(text, sizePx, color, HomeColors.AmountMuted) else AnnotatedString(text) to color
+
+/** UI-M7: پالت خانه برای تم [isLight] (ریشهٔ هر صفحه آن را فراهم می‌کند تا رنگ صفر/«ریال» در تم روشن، تیره نماند). */
+fun homePaletteFor(isLight: Boolean): HomePalette = if (isLight) HomePalette.Light else HomePalette.Dark
+
 /** آیا متن مبلغ صفر است («۰»، «۰ ریال»، «0»)؛ برای کم‌رنگ کردن مبلغ‌های hero (D4). */
 internal fun isZeroAmount(text: String): Boolean {
     val digits = text.filter { it in '0'..'9' || it in '۰'..'۹' }

@@ -68,6 +68,8 @@ fun SmsSampleScreen(
     val p = PermissionsPalette.forTheme(state.themeRaw)
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(p.isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
     ) {
         Column(modifier.fillMaxSize().background(p.Panel).padding(15.dp)) {

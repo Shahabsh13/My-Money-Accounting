@@ -177,11 +177,13 @@ private fun groupIcon(p: LedgerReportsPalette, key: String): IconSpec = when (ke
 /** عنوان h3 کارت (`text-sm font-black`، سطر ۱۸٫۷۵) که مثل وب در جای تنگ دو سطری می‌شود (WebText یک‌سطری است). */
 @Composable
 private fun WrapTitle(text: String, color: Color) {
+    // UI-M7: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ مثل مبلغ مشترک (WebText خانه).
+    val (amountText, amountColor) = com.maymoney.app.ui.feature.home.amountStyled(text, 13.125f, color)
     androidx.compose.material3.Text(
-        text,
+        amountText,
         Modifier.webLineBox(13.125f, 18.75f, LocalWebTextMetrics.current),
         style = TextStyle(
-            fontFamily = Vazirmatn, fontWeight = FontWeight.Black, fontSize = 13.125.sp, lineHeight = 18.75.sp, color = color,
+            fontFamily = Vazirmatn, fontWeight = FontWeight.Black, fontSize = 13.125.sp, lineHeight = 18.75.sp, color = amountColor,
             textDirection = androidx.compose.ui.text.style.TextDirection.Rtl,
             lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(
                 androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None,

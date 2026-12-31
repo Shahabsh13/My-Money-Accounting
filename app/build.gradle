@@ -142,6 +142,9 @@ dependencies {
     ksp 'androidx.room:room-compiler:2.7.2'
     implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+    // B199 (۲۰۲۶-۱۲-۳۱): پشتیبان خودکار روزانه فقط در برنامهٔ نصبی (src/nativeApp؛ release همان منبع). debug/آزمون‌ها بی WorkManager.
+    nativeAppImplementation 'androidx.work:work-runtime-ktx:2.9.1'
+    releaseImplementation 'androidx.work:work-runtime-ktx:2.9.1'
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2'

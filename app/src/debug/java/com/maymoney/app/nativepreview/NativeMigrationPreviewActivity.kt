@@ -524,6 +524,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     today = PersianToday::current,
                     // برش پشتیبان‌گیری (نسخهٔ نصبی): همهٔ نوشتن‌ها روی همین پایگاه (هرگز kv_store، هرگز hesabno:currency).
                     writes = container.backupWriteRepository,
+                    // B199: پشتیبان خودکار روزانه (بخش پایان صفحه؛ اجرای زمان‌بندی‌شده فقط در نسخهٔ نصبی).
+                    autoBackup = container.autoBackup,
                 )
             }
             initializer {

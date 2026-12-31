@@ -38,6 +38,8 @@ import com.maymoney.app.domain.model.TransactionAdvancedFilter
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.feature.home.WebText
+import com.maymoney.app.ui.components.appButtonSurface
+import com.maymoney.app.ui.components.appButtonTonal
 
 /**
  * برگهٔ پایین «فیلتر تراکنش» (`F9` حالت `basic`، فاز C برش C-1c) با ابعاد computed مرجع موبایل (`tx-filter-sheet`،
@@ -100,16 +102,18 @@ internal fun TransactionFilterSheet(panel: TransactionFilterPanelUi, palette: Tr
         ) {
             val shape = RoundedCornerShape(11.25.dp)
             Row(
-                Modifier.height(35.75.dp).clip(shape).background(palette.AdvancedBg).border(1.dp, palette.AdvancedBorder, shape)
+                // UI-M7: دکمهٔ ثانویهٔ تأییدشده (تُنال هم‌رنگ آیکون، بی حاشیه)؛ اندازه همان.
+                Modifier.height(35.75.dp).appButtonTonal(palette.AdvancedIcon, shape)
                     .clickable { actions.onMode(true) }.padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(5.625.dp),
             ) {
                 LucideIcon(Lucide.SlidersHorizontal, 14.dp, palette.AdvancedIcon)
-                WebText("فیلتر پیشرفته", 11.25f, palette.AdvancedText, FontWeight.Bold, lineHeight = 15f)
+                WebText("فیلتر پیشرفته", 11.25f, palette.AdvancedIcon, FontWeight.Bold, lineHeight = 15f)
             }
             Box(
-                Modifier.weight(1f).height(33.75.dp).clip(shape).background(palette.Apply).clickable(onClick = actions.onApply),
+                // UI-M7: دکمهٔ اصلی به سبک دکمهٔ ثبت (گرادیان ملایم + سایهٔ نرم هم‌رنگ)؛ اندازه همان.
+                Modifier.weight(1f).height(33.75.dp).appButtonSurface(palette.Apply, shape).clickable(onClick = actions.onApply),
                 contentAlignment = Alignment.Center,
             ) { WebText("اعمال فیلتر", 11.25f, palette.ApplyText, FontWeight.Bold, lineHeight = 15f) }
         }

@@ -35,6 +35,8 @@ class BackupViewModel(
     /** برش پشتیبان‌گیری (نسخهٔ نصبی): نوشتن‌ها؛ null = پنجرهٔ فقط‌خواندنی بند ۷ (آزمون‌های قدیمی). */
     private val writes: BackupWriteRepository? = null,
     private val clock: () -> BackupStamp = { stampAt(System.currentTimeMillis()) },
+    /** B199: پشتیبان خودکار روزانه (null = بخش دیده نمی‌شود؛ آزمون‌های قدیمی). */
+    private val autoBackup: com.maymoney.app.domain.usecase.backup.AutoBackupUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(BackupUiState())
     val state: StateFlow<BackupUiState> = _state.asStateFlow()
@@ -73,6 +75,62 @@ class BackupViewModel(
                 driveSyncTime = if (view.driveConnected && sync.isNotEmpty()) Numbers.toPersianDigits(timePart) else "",
                 safetyAvailable = writes?.hasResetSafety() == true,
             )
+            refreshAuto()
+        }
+    }
+
+    // ———————————————— B199: پشتیبان خودکار روزانه ————————————————
+
+    private suspend fun refreshAuto() {
+        val auto = autoBackup ?: return
+        val status = auto.status()
+        val today = today().toStorageString()
+        _state.value = _state.value.copy(
+            autoAvailable = writes != null,
+            autoEnabled = status.enabled,
+            autoLastText = status.lastCreatedAt?.let { AUTO_LAST_PREFIX + Numbers.toPersianDigits(it) } ?: AUTO_NONE,
+            autoFiles = status.files.map { f ->
+                val date = com.maymoney.app.domain.usecase.backup.AutoBackupRules.dateOf(f.name).orEmpty()
+                AutoBackupFileUi(
+                    f.name,
+                    if (date.isEmpty()) f.name else com.maymoney.app.domain.usecase.loans.LoanPageRules.dateLabel(date, today),
+                    sizeText(f.sizeBytes),
+                )
+            },
+        )
+    }
+
+    /** کلید «پشتیبان خودکار»: روشن کردن، اگر موعد است، همان لحظه پشتیبان امروز را می‌نویسد. */
+    fun toggleAuto() {
+        val auto = autoBackup ?: return
+        if (writes == null) return
+        viewModelScope.launch {
+            val on = !auto.enabled()
+            auto.setEnabled(on)
+            if (on) runCatching { auto.runIfDue(com.maymoney.app.domain.model.AutoBackupTrigger.APP_OPEN, clock()) }
+            refreshAuto()
+        }
+    }
+
+    /** «بازگردانی» یک فایل پشتیبان خودکار: همان مسیر «انتخاب فایل پشتیبان از دستگاه» (آنالیز ⇒ انتخاب حالت ⇒ پرسش تأیید ⇒ بازیابی). */
+    fun restoreAuto(name: String) {
+        val auto = autoBackup ?: return
+        if (writes == null) return
+        viewModelScope.launch { analyze(auto.read(name)) }
+    }
+
+    private var pendingAutoSave: String? = null
+
+    /** «ذخیره / اشتراک» یک فایل پشتیبان خودکار: همان پنجرهٔ ذخیرهٔ سیستم دکمهٔ JSON (درایو، Downloads، …)، بی ثبت «آخرین پشتیبان‌گیری». */
+    fun saveAuto(name: String) {
+        val auto = autoBackup ?: return
+        if (writes == null) return
+        viewModelScope.launch {
+            val text = auto.read(name)
+            if (text == null) { post(toastText = AUTO_READ_FAILED); refreshAuto(); return@launch }
+            pendingJson = null
+            pendingAutoSave = name
+            post(BackupRequest.SaveJson(name, text))
         }
     }
 
@@ -126,6 +184,13 @@ class BackupViewModel(
 
     /** نتیجهٔ پنجرهٔ ذخیره: [savedName] null = لغو؛ [ok] false = خطا. */
     fun jsonSaved(ok: Boolean, savedName: String?) = launchWrite { repo ->
+        if (pendingAutoSave != null) {
+            // B199: رونوشت پشتیبان خودکار — نه رکورد بایگانی، نه «آخرین پشتیبان‌گیری کامل» (تاریخ داده همان روز فایل است).
+            pendingAutoSave = null
+            if (savedName == null && ok) return@launchWrite
+            post(toastText = if (ok) BackupWriteRules.TOAST_JSON_SAVED else BackupWriteRules.TOAST_JSON_FAILED)
+            return@launchWrite
+        }
         val (stamp, export) = pendingJson ?: return@launchWrite
         pendingJson = null
         if (savedName == null && ok) return@launchWrite
@@ -331,6 +396,13 @@ class BackupViewModel(
         /** `new Date().toISOString()`. */
         fun iso(millis: Long): String = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.US)
             .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.format(java.util.Date(millis))
+
+        const val AUTO_LAST_PREFIX = "آخرین پشتیبان خودکار: "
+        const val AUTO_NONE = "هنوز پشتیبان خودکاری گرفته نشده است"
+        const val AUTO_READ_FAILED = "فایل پشتیبان خودکار خوانده نشد."
+
+        /** «۴۲ کیلوبایت» (کمتر از ۱ ⇒ ۱). */
+        fun sizeText(bytes: Long): String = Numbers.toPersianDigits(((bytes + 1023) / 1024).coerceAtLeast(1).toString()) + " کیلوبایت"
 
         const val DRIVE_DESCRIPTION =
             "ذخیره مستقیم در حساب جیمیل (گوگل درایو)؛ با تعویض گوشی یا نصب مجدد، تمام اطلاعات از فضای ابری برمی‌گردد."

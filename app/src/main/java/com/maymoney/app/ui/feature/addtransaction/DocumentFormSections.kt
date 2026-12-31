@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.addtransaction
 
+import com.maymoney.app.ui.components.appButtonTonal
 import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.animation.animateContentSize
 import android.graphics.BitmapFactory
@@ -474,7 +475,7 @@ internal fun AttachmentViewer(att: AttachmentUi, themeRaw: String?, onClose: () 
             Box(Modifier.fillMaxWidth().height(1.dp).background(p.Divider))
             Row(Modifier.fillMaxWidth().padding(11.25.dp), verticalAlignment = Alignment.CenterVertically) {
                 WebText("تصویر بارگذاری شده در سند جاری", 11f, AddTransactionColors.Muted, lineHeight = 16.5f, modifier = Modifier.weight(1f))
-                Box(Modifier.panel(AddTransactionColors.ButtonBg, AddTransactionColors.ButtonBg, 11.25.dp).tap(onClick = onClose).padding(horizontal = 15.dp, vertical = 5.625.dp)) {
+                Box(Modifier.appButtonTonal(AddTransactionColors.Label, RoundedCornerShape(11.25.dp)).tap(onClick = onClose).padding(horizontal = 15.dp, vertical = 5.625.dp)) {
                     WebText("بستن", 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f)
                 }
             }

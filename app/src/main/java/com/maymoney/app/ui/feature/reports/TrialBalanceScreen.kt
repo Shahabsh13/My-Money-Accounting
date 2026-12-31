@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.reports
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -554,9 +556,10 @@ private fun Fab(p: TrialPalette, modifier: Modifier, onClick: () -> Unit) {
 @Composable
 private fun PeriodSheet(state: TrialBalanceUiState, p: TrialPalette, actions: TrialBalanceActions) {
     Box(Modifier.fillMaxSize().background(p.SheetScrim).tap(actions.onClosePeriodSheet), contentAlignment = Alignment.Center) {
-        Column(Modifier.width(300.dp).box(p.Card, p.Line, 15.dp).tap {}.padding(16.dp)) {
+        // UI-M7: سبک برگهٔ تأییدشده — سطح نرم با سایه، خط نرم و تراشه‌های بی حاشیهٔ سنگین.
+        Column(Modifier.width(300.dp).softCard(p.light, RoundedCornerShape(15.dp), p.Card).tap {}.padding(16.dp)) {
             Row(
-                Modifier.fillMaxWidth().height(31.dp).line(p.Line, top = false).padding(bottom = 8.5.dp),
+                Modifier.fillMaxWidth().height(31.dp).line(com.maymoney.app.ui.feature.home.softOutline(p.light), top = false).padding(bottom = 8.5.dp),
                 horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -574,7 +577,7 @@ private fun PeriodSheet(state: TrialBalanceUiState, p: TrialPalette, actions: Tr
                         pair.forEach { (key, label) ->
                             val active = key == state.periodKind
                             Box(
-                                Modifier.weight(1f).fillMaxHeight().box(if (active) p.SegActive else p.Chip, if (active) p.ChipActiveBorder else p.Line, 11.25.dp)
+                                Modifier.weight(1f).fillMaxHeight().box(if (active) p.SegActive else p.Chip, if (active) null else com.maymoney.app.ui.feature.home.softOutline(p.light), 11.25.dp)
                                     .tap { actions.onPeriod(key) }.testTag("trial-period-$key"),
                                 contentAlignment = Alignment.Center,
                             ) { WebText(label, 11f, if (active) Color.White else p.Text300, if (active) FontWeight.Black else FontWeight.Bold, lineHeight = 16.5f) }
@@ -788,8 +791,10 @@ private fun StatementRow(r: TrialStatementRowUi, p: TrialPalette, onDocument: (I
 
 @Composable
 private fun Text1(text: String, color: Color, struck: Boolean, weight: FontWeight = FontWeight.Bold) {
+    // UI-M7: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ مثل مبلغ مشترک (WebText خانه).
+    val (amountText, amountColor) = com.maymoney.app.ui.feature.home.amountStyled(text, 11.25f, color)
     androidx.compose.material3.Text(
-        text, maxLines = 1, overflow = TextOverflow.Ellipsis,
-        style = TextStyle(fontFamily = Vazirmatn, fontWeight = weight, fontSize = 11.25.sp, lineHeight = 15.sp, color = color, textDecoration = if (struck) TextDecoration.LineThrough else null),
+        amountText, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        style = TextStyle(fontFamily = Vazirmatn, fontWeight = weight, fontSize = 11.25.sp, lineHeight = 15.sp, color = amountColor, textDecoration = if (struck) TextDecoration.LineThrough else null),
     )
 }

@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.recurring
 
+import com.maymoney.app.ui.components.appButtonTonal
 import androidx.compose.ui.draw.shadow
 import com.maymoney.app.ui.components.appButtonSurface
 import com.maymoney.app.ui.feature.home.softCard
@@ -268,6 +269,8 @@ fun BoxScope.RecurringOverlays(state: RecurringUiState, actions: RecurringDialog
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(p.isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalWebTextMetrics provides true,
     ) {
@@ -818,7 +821,7 @@ private fun ShortcutFormPage(form: ShortcutFormUi, p: RecurringFormPalette, acti
             }.padding(top = 12.25.dp, bottom = 15.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.height(33.8.dp).boxed(p.ScCancelBg, null, 11.25.dp).tap(actions.closeShortcut).padding(horizontal = 15.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.height(33.8.dp).appButtonTonal(p.Sub, RoundedCornerShape(11.25.dp)).tap(actions.closeShortcut).padding(horizontal = 15.dp), contentAlignment = Alignment.Center) {
                 WebText("انصراف", 11.25f, p.Sub, FontWeight.Bold, lineHeight = 15f)
             }
             Spacer(Modifier.width(7.5.dp))
@@ -920,7 +923,7 @@ private fun DeleteDialog(p: RecurringFormPalette, actions: RecurringDialogAction
             Box(Modifier.fillMaxWidth().height(1.dp).background(p.BoxBorder))
             Spacer(Modifier.height(11.25.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                Box(Modifier.height(30.dp).clip(RoundedCornerShape(11.25.dp)).clickable(onClick = actions.cancelDelete).padding(horizontal = 15.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.height(30.dp).appButtonTonal(p.Sub, RoundedCornerShape(11.25.dp)).clickable(onClick = actions.cancelDelete).padding(horizontal = 15.dp), contentAlignment = Alignment.Center) {
                     WebText("انصراف", 11.25f, p.Sub, FontWeight.Bold, lineHeight = 15f)
                 }
                 Spacer(Modifier.width(7.5.dp))

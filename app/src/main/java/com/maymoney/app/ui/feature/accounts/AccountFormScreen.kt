@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.accounts
 
+import com.maymoney.app.ui.components.appButtonTonal
 import com.maymoney.app.ui.components.AppButton
 import com.maymoney.app.ui.components.AppButtonKind
 import com.maymoney.app.ui.feature.home.softCard
@@ -578,7 +579,7 @@ fun AccountDeleteDialog(name: String, p: AccountFormPalette, actions: AccountAct
             Box(Modifier.fillMaxWidth().height(1.dp).background(p.DialogDivider))
             Spacer(Modifier.height(11.25.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.height(30.dp).clip(RoundedCornerShape(11.25.dp)).clickable(onClick = actions.onDialogDismiss).padding(horizontal = 15.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.height(30.dp).appButtonTonal(p.DialogText, RoundedCornerShape(11.25.dp)).clickable(onClick = actions.onDialogDismiss).padding(horizontal = 15.dp), contentAlignment = Alignment.Center) {
                     WebText("انصراف", 11.25f, p.DialogText, FontWeight.Bold, lineHeight = 15f)
                 }
                 Box(

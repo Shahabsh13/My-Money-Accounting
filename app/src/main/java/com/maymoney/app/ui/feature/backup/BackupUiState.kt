@@ -31,6 +31,11 @@ data class BackupUiState(
     val safetyAvailable: Boolean = false,
     /** پیام «تعمیر ایمن» هر کلید خراب (078). */
     val repairMessages: Map<String, String> = emptyMap(),
+    /** B199 پشتیبان خودکار: بخش فقط وقتی نوشتن‌ها وصل‌اند ([autoAvailable])؛ کلید (پیش‌فرض روشن)، «آخرین …» و فایل‌های نگه‌داشته. */
+    val autoAvailable: Boolean = false,
+    val autoEnabled: Boolean = true,
+    val autoLastText: String = "",
+    val autoFiles: List<AutoBackupFileUi> = emptyList(),
     val request: BackupRequest? = null,
     val toast: com.maymoney.app.ui.feature.transactions.TransactionToastUi? = null,
 )

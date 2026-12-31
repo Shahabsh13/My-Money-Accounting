@@ -67,13 +67,15 @@ internal fun FT(
     tracking: Float = 0f,
     align: TextAlign = TextAlign.Start,
 ) {
+    // UI-M7: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ مثل مبلغ مشترک (WebText خانه).
+    val (amountText, amountColor) = com.maymoney.app.ui.feature.home.amountStyled(text, size, color)
     Text(
-        text = text,
+        text = amountText,
         modifier = modifier.webLineBox(size, lineHeight),
         maxLines = maxLines,
         softWrap = maxLines > 1,
         overflow = if (maxLines > 1) TextOverflow.Ellipsis else TextOverflow.Clip,
-        style = fiscalStyle(size, color, weight, lineHeight, mono, tracking, align),
+        style = fiscalStyle(size, amountColor, weight, lineHeight, mono, tracking, align),
     )
 }
 

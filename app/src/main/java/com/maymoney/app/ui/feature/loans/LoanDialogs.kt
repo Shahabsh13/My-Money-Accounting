@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.loans
 
+import com.maymoney.app.ui.components.appButtonTonal
 import com.maymoney.app.ui.feature.home.softCard
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -215,6 +216,8 @@ fun BoxScope.LoanOverlays(state: LoansUiState, actions: LoanDialogActions) {
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(p.isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalWebTextMetrics provides true,
     ) {
@@ -517,7 +520,7 @@ private fun ConfirmDialog(c: LoanConfirmUi, p: LoanDialogPalette, actions: LoanD
             Text(c.message, Modifier.fillMaxWidth(), style = textStyle(11.25f, p.CardText, p.textWeight, 18.28f, TextAlign.Center))
             Spacer(Modifier.height(22.5.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
-                Box(Modifier.weight(1f).height(33.8.dp).boxed(p.CancelBg, null, 11.25f).clickable(onClick = actions.confirmNo), contentAlignment = Alignment.Center) {
+                Box(Modifier.weight(1f).height(33.8.dp).appButtonTonal(p.CancelText, RoundedCornerShape(11.25.dp)).clickable(onClick = actions.confirmNo), contentAlignment = Alignment.Center) {
                     WebText("انصراف", 11.25f, p.CancelText, FontWeight.Bold, lineHeight = 15f)
                 }
                 Box(

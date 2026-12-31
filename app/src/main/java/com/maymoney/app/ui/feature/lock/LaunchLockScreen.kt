@@ -59,7 +59,11 @@ fun LaunchLockScreen(
     if (!state.visible) return
     val p = LaunchLockPalette.forTheme(state.isLight)
     val t = state.texts
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+    CompositionLocalProvider(
+        LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: قفل و اجرای اول رنگ و متن خودشان را نگه می‌دارند (بی سبک مبلغ مشترک).
+        com.maymoney.app.ui.feature.home.LocalAmountStyling provides false,
+    ) {
         Column(
             // لایهٔ modal: لمس‌ها به صفحه‌های زیر نمی‌رسند (`inert` روی #root در 237).
             Modifier.fillMaxSize().background(p.Page)

@@ -204,14 +204,16 @@ private fun Txt(
     modifier: Modifier = Modifier,
     struck: Boolean = false,
 ) {
+    // UI-M7: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ مثل مبلغ مشترک (WebText خانه).
+    val (amountText, amountColor) = com.maymoney.app.ui.feature.home.amountStyled(text, sizePx, color)
     Text(
-        text,
+        amountText,
         maxLines = 1,
         softWrap = false,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier.webLineBox(sizePx, lineHeight),
         style = TextStyle(
-            fontFamily = Vazirmatn, fontWeight = weight, fontSize = sizePx.sp, lineHeight = lineHeight.sp, color = color,
+            fontFamily = Vazirmatn, fontWeight = weight, fontSize = sizePx.sp, lineHeight = lineHeight.sp, color = amountColor,
             textDecoration = if (struck) TextDecoration.LineThrough else null, textDirection = TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             textMotion = WebMetrics.Motion, fontFeatureSettings = PROPORTIONAL_DIGITS,

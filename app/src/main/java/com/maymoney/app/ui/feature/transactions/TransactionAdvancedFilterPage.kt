@@ -48,6 +48,7 @@ import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.components.WebText as WebMetrics
 import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.home.WebText
+import com.maymoney.app.ui.components.appButtonSurface
 import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
@@ -129,7 +130,7 @@ internal fun TransactionAdvancedFilterPage(panel: TransactionFilterPanelUi, pale
             FilterDivider(palette.PageFooterBorder)
             Box(
                 Modifier.padding(start = 16.dp, end = 16.dp, top = 25.8.dp).fillMaxWidth().height(41.25.dp)
-                    .clip(RoundedCornerShape(11.25.dp)).background(palette.Apply).clickable(onClick = actions.onApply),
+                    .appButtonSurface(palette.Apply, RoundedCornerShape(11.25.dp)).clickable(onClick = actions.onApply),
                 contentAlignment = Alignment.Center,
             ) { WebText("اعمال فیلتر", 13.125f, palette.ApplyText, FontWeight.Bold, lineHeight = 18.75f) }
         }

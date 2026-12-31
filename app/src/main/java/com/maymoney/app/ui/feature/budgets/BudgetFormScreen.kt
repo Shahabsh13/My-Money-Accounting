@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.budgets
 
+import com.maymoney.app.ui.components.appButtonTonal
+import com.maymoney.app.ui.components.appButtonSurface
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -162,6 +164,8 @@ private fun BudgetForm(form: BudgetFormUiState, p: BudgetFormPalette, actions: B
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(p.isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalWebTextMetrics provides true,
     ) {
@@ -572,6 +576,8 @@ private fun BudgetModelDialog(p: BudgetFormPalette, actions: BudgetActions) {
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(p.isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalWebTextMetrics provides true,
     ) {
@@ -599,11 +605,11 @@ private fun BudgetModelDialog(p: BudgetFormPalette, actions: BudgetActions) {
                 Spacer(Modifier.height(15.dp + 7.5.dp))
                 Row(Modifier.fillMaxWidth().height(30.dp), horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.End)) {
                     Box(
-                        Modifier.fillMaxHeight().clip(RoundedCornerShape(11.25.dp)).background(p.CancelBg).tapOnly(actions.onCloseModel).padding(horizontal = 15.dp),
+                        Modifier.fillMaxHeight().appButtonTonal(p.CancelText, RoundedCornerShape(11.25.dp)).tapOnly(actions.onCloseModel).padding(horizontal = 15.dp),
                         contentAlignment = Alignment.Center,
                     ) { WebText("انصراف", 11.25f, p.CancelText, FontWeight.Bold, lineHeight = 15f) }
                     Box(
-                        Modifier.fillMaxHeight().clip(RoundedCornerShape(11.25.dp)).background(p.ApplyBg).tapOnly(actions.onApplyModel).padding(horizontal = 15.dp),
+                        Modifier.fillMaxHeight().appButtonSurface(p.ApplyBg, RoundedCornerShape(11.25.dp)).tapOnly(actions.onApplyModel).padding(horizontal = 15.dp),
                         contentAlignment = Alignment.Center,
                     ) { WebText("تولید و اعمال خودکار", 11.25f, Color.White, FontWeight.Black, lineHeight = 15f) }
                 }

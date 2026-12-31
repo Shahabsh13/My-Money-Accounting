@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.payambank
 
+import com.maymoney.app.ui.components.appButtonTonal
 import com.maymoney.app.ui.components.appButtonSurface
 import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
@@ -107,7 +108,9 @@ private fun paraStyle(size: Float, lineHeight: Float, color: Color, weight: Font
 /** بند چندخطی (`<p>`). */
 @Composable
 private fun Para(text: String, size: Float, color: Color, weight: FontWeight, lineHeight: Float, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) {
-    Text(text, modifier.webLineBox(size, lineHeight), style = paraStyle(size, lineHeight, color, weight), maxLines = maxLines, overflow = TextOverflow.Ellipsis)
+    // UI-M7: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ مثل مبلغ مشترک (WebText خانه).
+    val (amountText, amountColor) = com.maymoney.app.ui.feature.home.amountStyled(text, size, color)
+    Text(amountText, modifier.webLineBox(size, lineHeight), style = paraStyle(size, lineHeight, amountColor, weight), maxLines = maxLines, overflow = TextOverflow.Ellipsis)
 }
 
 @Composable
@@ -546,7 +549,7 @@ private fun PatternForm(form: SmsPatternFormUi, w: PayambankWritePalette, action
             Modifier.fillMaxWidth().topRule(w.CardBorder).padding(top = 8.5.dp),
             horizontalArrangement = Arrangement.spacedBy(7.5.dp, Alignment.End),
         ) {
-            Box(Modifier.height(30.dp).boxed(w.NeutralButtonBg, null, 11.25.dp).tap { actions.onPatternForm(false) }.padding(horizontal = 15.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.height(30.dp).appButtonTonal(w.Label, RoundedCornerShape(11.25.dp)).tap { actions.onPatternForm(false) }.padding(horizontal = 15.dp), contentAlignment = Alignment.Center) {
                 WebText("انصراف", 11.25f, w.Label, if (w.light) FontWeight.Medium else FontWeight.Bold, lineHeight = 15f)
             }
             Row(

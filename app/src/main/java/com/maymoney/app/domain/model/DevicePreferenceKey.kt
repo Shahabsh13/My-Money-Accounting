@@ -28,6 +28,14 @@ object DevicePreferenceKey {
     const val SMS_SENDERS = "sms_capture_senders"
     const val SMS_SUSPICIOUS = "sms_capture_suspicious"
 
+    /**
+     * پشتیبان خودکار روزانه (B199، ۲۰۲۶-۱۲-۳۱): کلید روشن/خاموش ("0" = خاموش، نبود = روشن)، زمان (میلی‌ثانیه) و برچسب `Zn()` آخرین پشتیبان
+     * خودکار. فقط همین دستگاه؛ هرگز در پشتیبان JSON (پشتیبان بازیابی‌شده زمان پشتیبان خودکار را عوض نمی‌کند).
+     */
+    const val AUTO_BACKUP_ENABLED = "auto_backup_enabled"
+    const val AUTO_BACKUP_LAST_TS = "auto_backup_last_ts"
+    const val AUTO_BACKUP_LAST_LABEL = "auto_backup_last_label"
+
     /** مجموعهٔ رشته ⇒ متن (مرتب، هر عضو یک سطر). */
     fun joinSet(values: Set<String>): String = values.filter { it.isNotEmpty() }.sorted().joinToString("\n")
 

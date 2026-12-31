@@ -109,6 +109,8 @@ fun LoansScreen(
     val purchase = state.tab == LoanPageTab.PURCHASES
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(p.isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
         // A-3: هم‌ترازی متن با مرجع موبایل (Motion + `webLineBox`)؛ مثل A-1/A-2.
         LocalWebTextMetrics provides true,
@@ -212,16 +214,18 @@ private fun WrapText(
     strike: Boolean = false,
     mono: Boolean = false,
 ) {
+    // UI-M7: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ مثل مبلغ مشترک (WebText خانه).
+    val (amountText, amountColor) = com.maymoney.app.ui.feature.home.amountStyled(text, sizePx, color)
     val metrics = LocalWebTextMetrics.current
     Text(
-        text = text,
+        text = amountText,
         modifier = modifier.webLineBox(sizePx, lineHeight, metrics),
         style = TextStyle(
             fontFamily = Vazirmatn,
             fontWeight = weight,
             fontSize = sizePx.sp,
             lineHeight = lineHeight.sp,
-            color = color,
+            color = amountColor,
             textAlign = align,
             textDirection = TextDirection.Rtl,
             textDecoration = if (strike) TextDecoration.LineThrough else null,

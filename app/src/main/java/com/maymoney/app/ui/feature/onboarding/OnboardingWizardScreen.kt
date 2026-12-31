@@ -91,7 +91,11 @@ data class OnboardingWizardActions(
 internal fun OnboardingWizardScreen(state: OnboardingUiState, actions: OnboardingWizardActions) {
     val p = OnboardingPalette.forTheme(state.isLight)
     val t = state.texts
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+    CompositionLocalProvider(
+        LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: قفل و اجرای اول رنگ و متن خودشان را نگه می‌دارند (بی سبک مبلغ مشترک).
+        com.maymoney.app.ui.feature.home.LocalAmountStyling provides false,
+    ) {
         BoxWithConstraints(
             Modifier.fillMaxSize().drawWithCache {
                 val base = OnboardingDraw.linear(145f, size, 0f to p.PageFrom, 0.52f to p.PageMid, 1f to p.PageTo)

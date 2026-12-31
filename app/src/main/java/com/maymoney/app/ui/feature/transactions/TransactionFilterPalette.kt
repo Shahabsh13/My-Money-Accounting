@@ -14,9 +14,10 @@ class TransactionFilterPalette private constructor(val isLight: Boolean) {
     private fun weight(dark: FontWeight, light: FontWeight) = if (isLight) light else dark
 
     // برگهٔ پایین.
-    val Sheet = pick(0xFF181B20, 0xFFEEF3F6)
-    val Handle = pick(0xFF44403B, 0xFFF8FAFC)
-    val Divider = pick(0xFF39414D, 0xFFC8D5DE)
+    // UI-M7 (نمونهٔ طراحی ۷): سبک برگهٔ تأییدشده — سطح روشن سفید (مثل انتخابگر تاریخ)، دستگیره و خطوط نرم ۹٪/۱۲٪.
+    val Sheet = pick(0xFF181B20, 0xFFFFFFFF)
+    val Handle = pick(0x33FFFFFF, 0x2E0F2A3A)
+    val Divider = pick(0x17FFFFFF, 0x1F0F2A3A)
     val SheetTitle = pick(0xFFF8FAFC, 0xFF26343E)
     val CloseBg = pick(0xFF252A32, 0xFFF1F5F9)
     val CloseIcon = pick(0xFF94A3B8, 0xFF475569)
@@ -26,28 +27,29 @@ class TransactionFilterPalette private constructor(val isLight: Boolean) {
     // کادر انتخاب `z`.
     val CheckOnBg = pick(0xFF00BC7D, 0xFF2B8A73)
     val CheckOnBorder = Color(0xFF00BC7D)
-    val CheckOffBg = pick(0xFF252A32, 0xFFE1E8ED)
+    val CheckOffBg = pick(0xFF252A32, 0xFFF3F6F9)
     val CheckOffBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
 
     // کادرهای تاریخ و مبلغ (همان کادر جست‌وجو).
-    val InputBg = pick(0xFF181B20, 0xFFF8FAFB)
+    val InputBg = pick(0xFF1E242D, 0xFFF3F6F9)
     val InputBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val InputText = pick(0xFFF8FAFC, 0xFF17212B)
     val Placeholder = pick(0xFF64748B, 0xFF8796A3)
     val InputIcon = pick(0xFF94A3B8, 0xFF475569)
 
     // «فقط تراکنش‌های دارای پیوست» (کادر بومی `input[type=checkbox]` کرومیوم).
-    val AttachBg = pick(0xFF252A32, 0xFFE1E8ED)
+    val AttachBg = pick(0xFF1E242D, 0xFFF3F6F9)
     val AttachBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val AttachIcon = pick(0xFF00D492, 0xFF007B40)
     val AttachText = pick(0xFFE5E7EB, 0xFF253441)
-    val NativeCheckBg = pick(0xFF3B3B3B, 0xFFFFFFFF)
-    val NativeCheckBorder = pick(0xFF858585, 0xFF767676)
-    val NativeCheckOn = pick(0xFF99C8FF, 0xFF0075FF)
-    val NativeCheckMark = pick(0xFF3B3B3B, 0xFFFFFFFF)
+    // UI-M7: کادر «فقط دارای پیوست» همان کادر انتخاب برگه (پیش‌تر کادر آبی کرومیوم).
+    val NativeCheckBg = CheckOffBg
+    val NativeCheckBorder = CheckOffBorder
+    val NativeCheckOn = CheckOnBg
+    val NativeCheckMark = Color(0xFFFFFFFF)
 
     // پایین برگه.
-    val Footer = pick(0xFF181B20, 0xFFEEF3F6)
+    val Footer = pick(0xFF181B20, 0xFFFFFFFF)
     val AdvancedBg = pick(0xFF2C323B, 0xFFE1E8ED)
     val AdvancedBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val AdvancedIcon = pick(0xFFC27AFF, 0xFF695085)
@@ -56,22 +58,22 @@ class TransactionFilterPalette private constructor(val isLight: Boolean) {
     val ApplyText = Color(0xFFFFFFFF)
 
     // نمای کامل «فیلتر پیشرفته».
-    val Page = pick(0xFF121519, 0xFFEEF3F6)
+    val Page = pick(0xFF121519, 0xFFFFFFFF)
     val HeaderText = pick(0xFFF8FAFC, 0xFF0F172A)
-    val FieldBg = pick(0xFF252A32, 0xFFE1E8ED)
+    val FieldBg = pick(0xFF1E242D, 0xFFF3F6F9)
     val FieldBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val ReceiveIcon = pick(0xFF00D492, 0xFF007B40)
     val PayIcon = pick(0xFFFF637E, 0xFFC91C36)
     val FieldLabel = pick(0xFF94A3B8, 0xFF475569)
     val TextAreaText = pick(0xFFF8FAFC, 0xFF26343E)
-    val RowDivider = pick(0xFF39414D, 0xFFC8D5DE)
+    val RowDivider = pick(0x17FFFFFF, 0x1F0F2A3A)
     val ProjectIcon = pick(0xFFC27AFF, 0xFF695085)
     val MemberIcon = pick(0xFF00BCFF, 0xFF2E6786)
-    val SelectBg = pick(0xFF252A32, 0xFFE1E8ED)
+    val SelectBg = pick(0xFF1E242D, 0xFFF3F6F9)
     val SelectBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val SelectText = pick(0xFFE5E7EB, 0xFF475569)
-    val PageFooter = pick(0xFF1C1917, 0xFFEEF3F6)
-    val PageFooterBorder = pick(0xFF44403C, 0x1F0F2A3A)
+    val PageFooter = pick(0xFF121519, 0xFFFFFFFF)
+    val PageFooterBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
 
     // دکمهٔ فیلتر سرصفحه در حالت فعال (`he > 0`) و نوار بنفش.
     val ActiveButtonBg = pick(0x33FE9A00, 0xFFF5EFE0)

@@ -82,6 +82,8 @@ fun HomeWidgetsDialog(ui: HomeWidgetsDialogUi, themeRaw: String?, actions: HomeW
     val rows = remember { mutableStateMapOf<String, Rect>() }
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(p.isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
     ) {
         Column(modifier.fillMaxSize().background(p.Card).pointerInput(Unit) { detectTapGestures { } }.padding(15.dp)) {

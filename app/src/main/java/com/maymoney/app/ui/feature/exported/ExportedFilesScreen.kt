@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.exported
 
+import com.maymoney.app.ui.components.appButtonTonal
 import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -84,6 +85,8 @@ fun ExportedFilesScreen(
     val p = ExportedFilesPalette.forTheme(state.themeRaw)
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
+        // UI-M7: پالت خانهٔ همین تم (رنگ صفر/«ریال» مبلغ‌ها؛ پیش‌فرض تیره بود).
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.homePaletteFor(p.isLight),
         LocalDensity provides Density(density.density, fontScale = 1f),
     ) {
         Box(modifier.fillMaxSize().background(p.Main).windowInsetsPadding(WindowInsets.statusBars)) {
@@ -370,7 +373,7 @@ private fun ClearDialog(p: ExportedFilesPalette, onCancel: () -> Unit, onConfirm
             )
             Spacer(Modifier.height(22.5.dp))
             Row(Modifier.fillMaxWidth().height(33.75.dp)) {
-                Box(Modifier.weight(1f).fillMaxHeight().fiscalBox(p.CancelBg, null, RoundedCornerShape(11.25.dp)).fiscalTap(onCancel), Alignment.Center) {
+                Box(Modifier.weight(1f).fillMaxHeight().appButtonTonal(p.CancelText, RoundedCornerShape(11.25.dp)).fiscalTap(onCancel), Alignment.Center) {
                     FT("انصراف", 11.25f, p.CancelText, FontWeight.Bold, 15f)
                 }
                 Spacer(Modifier.width(7.5.dp))

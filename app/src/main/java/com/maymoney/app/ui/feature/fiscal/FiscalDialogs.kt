@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.fiscal
 
+import com.maymoney.app.ui.components.appButtonTonal
 import com.maymoney.app.ui.components.appButtonSurface
 import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
@@ -77,7 +78,7 @@ internal fun FiscalNewPeriodDialog(form: FiscalNewPeriodUi, p: FiscalDialogPalet
         Spacer(Modifier.height(8.55.dp))
         Spacer(Modifier.height(15.dp))
         ButtonRow {
-            DialogButton("انصراف", p.CancelBg, p.CancelText, FontWeight.Bold, onClick = actions.onCloseNewPeriod)
+            DialogButton("انصراف", p.CancelBg, p.CancelText, FontWeight.Bold, tonal = true, onClick = actions.onCloseNewPeriod)
             DialogButton("ثبت دوره مالی", p.SubmitBg, FiscalDialogPalette.White, FontWeight.Black, onClick = actions.onSubmitNewPeriod)
         }
     }
@@ -118,7 +119,7 @@ internal fun FiscalAutoCloseDialog(ui: FiscalAutoCloseUi, p: FiscalDialogPalette
         }
         Spacer(Modifier.height(15.dp))
         ButtonRow {
-            DialogButton("انصراف", p.CancelBg, p.CancelText, FontWeight.Bold, onClick = actions.onCloseAutoClose)
+            DialogButton("انصراف", p.CancelBg, p.CancelText, FontWeight.Bold, tonal = true, onClick = actions.onCloseAutoClose)
             DialogButton(
                 "بستن و ایجاد دوره جدید", p.SubmitBg, FiscalDialogPalette.White, FontWeight.Black,
                 enabled = ui.confirmed, onClick = onConfirm,
@@ -143,7 +144,7 @@ internal fun FiscalReopenDialog(ui: FiscalReopenUi, p: FiscalDialogPalette, acti
         )
         Spacer(Modifier.height(15.dp))
         ButtonRow {
-            DialogButton("انصراف", p.CancelBg, p.CancelText, FontWeight.Bold, onClick = actions.onCloseReopen)
+            DialogButton("انصراف", p.CancelBg, p.CancelText, FontWeight.Bold, tonal = true, onClick = actions.onCloseReopen)
             DialogButton("تایید بازگشایی", p.AmberBg, p.AmberText, FontWeight.Black, onClick = onConfirm)
         }
     }
@@ -313,10 +314,13 @@ private fun RowScope.DialogButton(
     color: Color,
     weight: FontWeight,
     enabled: Boolean = true,
+    tonal: Boolean = false,
     onClick: () -> Unit,
 ) {
     Box(
-        Modifier.weight(1f).height(33.75.dp).alpha(if (enabled) 1f else 0.4f).appButtonSurface(bg, RoundedCornerShape(11.25.dp), enabled)
+        // UI-M7: «انصراف» به سبک دکمهٔ ثانویهٔ تأییدشده (تُنال هم‌رنگ متن، بی حاشیه و بی سایه).
+        Modifier.weight(1f).height(33.75.dp).alpha(if (enabled) 1f else 0.4f)
+            .then(if (tonal) Modifier.appButtonTonal(color, RoundedCornerShape(11.25.dp)) else Modifier.appButtonSurface(bg, RoundedCornerShape(11.25.dp), enabled))
             .then(if (enabled) Modifier.fiscalTap(onClick) else Modifier)
             .semantics { role = Role.Button },
         contentAlignment = Alignment.Center,

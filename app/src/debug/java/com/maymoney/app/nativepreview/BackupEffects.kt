@@ -95,6 +95,10 @@ internal fun BackupHost(
             onPinSubmit = vm::pinSubmit,
             onRestoreSafety = vm::restoreSafety,
             onSafeRepair = vm::safeRepair,
+            // B199 پشتیبان خودکار روزانه.
+            onAutoToggle = vm::toggleAuto,
+            onAutoRestore = vm::restoreAuto,
+            onAutoSave = vm::saveAuto,
         ),
     )
 }
