@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.profile
 
+import androidx.compose.ui.graphics.toArgb
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
@@ -114,6 +115,19 @@ class ProfileScreenScreenshotTest {
 
     private fun top(node: androidx.compose.ui.test.SemanticsNodeInteraction): Float = node.getUnclippedBoundsInRoot().top.value
 
+    /**
+     * UI-M5: «ذخیره و تأیید» با سطح [com.maymoney.app.ui.components.appButtonSurface] — گرادیان عمودی از ۱۰٪ روشن‌تر [color] در بالا تا خود
+     * [color] در پایین؛ پیکسل وسط-افقی سطر ۸۴۱ با همان کسر ارتفاع دکمه سنجیده می‌شود (همان رواداری ۲).
+     */
+    private fun assertSavePixel(bitmap: Bitmap, color: Long) {
+        val b = compose.onNodeWithContentDescription("ذخیره و تأیید").getUnclippedBoundsInRoot()
+        val f = ((841f - b.top.value) / (b.bottom.value - b.top.value)).coerceIn(0f, 1f)
+        val c = androidx.compose.ui.graphics.Color(color)
+        val top = androidx.compose.ui.graphics.lerp(c, androidx.compose.ui.graphics.Color.White, 0.10f)
+        val expected = androidx.compose.ui.graphics.lerp(top, c, f).toArgb().toLong() and 0xFFFFFFFFL
+        assertPixel(bitmap, 60f, 841f, expected)
+    }
+
     private fun filled(dark: Boolean, name: String = "filled") {
         val events = mutableListOf<String>()
         val f = fixture("filled", dark)
@@ -129,12 +143,13 @@ class ProfileScreenScreenshotTest {
             assertPixel(bitmap, 200f, 30f, 0xFF181B20) // سربرگ
             assertPixel(bitmap, 200f, 120f, 0xFF20242B) // کارت هویت
             assertPixel(bitmap, 100f, 300f, 0xFF20242B) // کارت مشخصات
-            assertPixel(bitmap, 60f, 841f, 0xFF00BC7D) // ذخیره
+            assertSavePixel(bitmap, 0xFF00BC7D) // ذخیره (UI-M5: گرادیان دکمهٔ ثبت UI-M1)
         } else {
             assertPixel(bitmap, 200f, 30f, 0xFFEEF3F6)
-            assertPixel(bitmap, 200f, 120f, 0xFFE6EDF1)
-            assertPixel(bitmap, 100f, 300f, 0xFFE6EDF1)
-            assertPixel(bitmap, 60f, 841f, 0xFF2B8A73)
+            // UI-M5: کارت‌ها در روشن سطح سفید با سایهٔ نرم (به‌جای #E6EDF1 با حاشیه).
+            assertPixel(bitmap, 200f, 120f, 0xFFFFFFFF)
+            assertPixel(bitmap, 100f, 300f, 0xFFFFFFFF)
+            assertSavePixel(bitmap, 0xFF2B8A73)
         }
         compose.onNodeWithContentDescription("ذخیره و تأیید").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithContentDescription("بازگشت").performSemanticsAction(SemanticsActions.OnClick)

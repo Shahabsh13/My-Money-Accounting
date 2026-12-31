@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.projects
 
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -101,7 +102,7 @@ fun ProjectFamilyScreen(
                     val view = state.view
                     if (view != null) {
                         Spacer(Modifier.height(14.dp))
-                        Column(Modifier.fillMaxWidth().box(p.PanelBg, p.PanelBorder, 20.dp).padding(15.dp)) {
+                        Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(20.dp), p.PanelBg).padding(15.dp)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth().height(19.5.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -268,7 +269,7 @@ private fun EmptyBox(text: String, p: ProjectFamilyPalette) {
 @Composable
 private fun ItemRow(row: ProjectFamilyRow, state: ProjectFamilyUiState, p: ProjectFamilyPalette, onAction: (ProjectFamilyAction) -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().box(p.ItemBg, p.ItemBorder, 15.dp).padding(12.dp),
+        modifier = Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.ItemBg).padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(35.dp).box(p.IconBg, null, 12.dp), contentAlignment = Alignment.Center) {

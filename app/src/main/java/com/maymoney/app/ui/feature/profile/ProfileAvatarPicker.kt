@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.profile
 
+import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -56,7 +57,7 @@ internal fun ProfileAvatarPicker(
     onEmoji: (String) -> Unit,
     onColor: (String) -> Unit,
 ) {
-    Column(Modifier.fillMaxWidth().fiscalBox(p.CardBg, p.CardBorder, RoundedCornerShape(15.dp)).padding(14.125.dp)) {
+    Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.CardBg).padding(14.125.dp)) {
         Row(Modifier.fillMaxWidth().height(16.5.dp), verticalAlignment = Alignment.CenterVertically) {
             FT("انتخاب آواتار و نماد کاربری:", 11.25f, p.PickerTitle, FontWeight.Bold, 15f)
             Spacer(Modifier.weight(1f))

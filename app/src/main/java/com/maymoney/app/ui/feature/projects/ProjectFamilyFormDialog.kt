@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.projects
 
+import com.maymoney.app.ui.components.appButtonSurface
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -105,7 +106,7 @@ fun ProjectFamilyFormDialog(
             }
             Spacer(Modifier.height(10.dp))
             Box(
-                modifier = Modifier.fillMaxWidth().height(42.dp).clip(RoundedCornerShape(13.dp)).background(p.SubmitBg).tap(onSave),
+                modifier = Modifier.fillMaxWidth().height(42.dp).appButtonSurface(p.SubmitBg, RoundedCornerShape(13.dp)).tap(onSave),
                 contentAlignment = Alignment.Center,
             ) {
                 FT(form.submit, 12f, p.SubmitText, FontWeight.Black, lineHeight = 18f)

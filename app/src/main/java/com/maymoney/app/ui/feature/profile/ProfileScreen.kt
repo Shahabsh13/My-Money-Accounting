@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.profile
 
+import com.maymoney.app.ui.components.appButtonSurface
+import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -154,7 +156,7 @@ private fun Header(title: String, p: ProfilePalette, onBack: () -> Unit) {
 @Composable
 private fun IdentityCard(state: ProfileUiState, p: ProfilePalette, onTogglePicker: () -> Unit, onCopy: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().fiscalBox(p.CardBg, p.CardBorder, RoundedCornerShape(22.5.dp)).padding(16.dp),
+        Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.CardBg).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AvatarButton(state.avatarEmoji, state.avatarColorId, state.isLight, p, onTogglePicker)
@@ -211,7 +213,7 @@ private fun DetailsCard(
     onMobile: (String) -> Unit,
     onEmail: (String) -> Unit,
 ) {
-    Column(Modifier.fillMaxWidth().fiscalBox(p.CardBg, p.CardBorder, RoundedCornerShape(22.5.dp)).padding(16.dp)) {
+    Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.CardBg).padding(16.dp)) {
         Row(Modifier.height(15.dp), verticalAlignment = Alignment.CenterVertically) {
             LucideIcon(Lucide.User, 15.dp, p.Emerald)
             Spacer(Modifier.width(7.5.dp))
@@ -248,7 +250,7 @@ private fun BoxScope.SaveButton(p: ProfilePalette, onSave: () -> Unit) {
     val focus = LocalFocusManager.current
     Row(
         Modifier.align(Alignment.BottomCenter).imePadding().padding(bottom = 12.dp).width(361.dp).height(38.5.dp)
-            .fiscalBox(p.SaveBg, null, RoundedCornerShape(15.dp))
+            .appButtonSurface(p.SaveBg, RoundedCornerShape(15.dp))
             .fiscalTap {
                 focus.clearFocus()
                 onSave()
