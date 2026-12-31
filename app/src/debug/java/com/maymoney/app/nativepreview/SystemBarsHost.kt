@@ -38,7 +38,7 @@ internal object SystemBarChoice {
         bottom: androidx.compose.ui.graphics.Color? = null,
     ): SystemBarStyle {
         if (splash) return SystemBarStyle.Default
-        if (lock) LaunchLockPalette.forTheme(lockLight).Page.let { return SystemBarStyle(it, it) }
+        if (lock) LaunchLockPalette.forTheme(lockLight).let { return SystemBarStyle(it.PageTop, it.PageBottom) }
         if (onboarding) {
             val p = OnboardingPalette.forTheme(onboardingLight)
             return if (onboardingIntro) SystemBarStyle(p.IntroPage, p.IntroPage) else SystemBarStyle(p.PageFrom, p.PageTo)

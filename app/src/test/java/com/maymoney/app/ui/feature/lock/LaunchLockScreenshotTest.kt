@@ -7,7 +7,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.height
+import androidx.compose.ui.unit.width
 import androidx.compose.ui.test.performSemanticsAction
 import com.maymoney.app.ui.components.SemanticsBoundsDump
 import java.io.File
@@ -80,7 +85,14 @@ class LaunchLockScreenshotTest {
         show(LaunchLockTestStore.LOCKED, theme)
         compose.onNodeWithText("قفل امنیتی برنامه").assertExists()
         val pin = capture("lock-pin-$theme")
-        assertPixel(pin, 200f, 400f, if (theme == "light") 0xFFEEF3F6 else 0xFF0C0A09)
+        // B211 (UI-M8): زمینهٔ گرادیان زبان طراحی خانه (بالا = رنگ سربرگ خانهٔ همان تم).
+        assertPixel(pin, 5f, 5f, if (theme == "light") 0xFFEEF3F6 else 0xFF181B20)
+        // کلیدها حاشیهٔ کناری دارند (به لبهٔ ۳۹۳dp نمی‌چسبند) و گردند (پهنا = بلندی).
+        val one = compose.onNodeWithText("۱").getUnclippedBoundsInRoot()
+        val three = compose.onNodeWithText("۳").getUnclippedBoundsInRoot()
+        assertTrue("left ${one.left}", one.left >= 36.dp)
+        assertTrue("right ${three.right}", three.right <= 357.dp)
+        assertEquals(one.width.value, one.height.value, 0.5f)
         tap("۱")
         tap("۲")
         capture("lock-typing-$theme")
@@ -106,7 +118,16 @@ class LaunchLockScreenshotTest {
     private fun biometricStates(theme: String) {
         val f = show(LaunchLockTestStore.BIOMETRIC, theme)
         capture("lock-biometric-$theme")
-        tap("بازگشایی با اثر انگشت")
+        // B211: اثر انگشت در ردیف پایین کنار «۰» (هم‌ردیف، سمت چپ)، نه نوار تمام‌عرض.
+        val bio = compose.onNodeWithContentDescription("بازگشایی با اثر انگشت").getUnclippedBoundsInRoot()
+        val zero = compose.onNodeWithText("۰").getUnclippedBoundsInRoot()
+        val back = compose.onNodeWithContentDescription("⌫").getUnclippedBoundsInRoot()
+        assertEquals(zero.top.value, bio.top.value, 0.5f)
+        assertEquals(zero.top.value, back.top.value, 0.5f)
+        assertTrue(bio.right <= zero.left && back.left >= zero.right)
+        assertTrue("bio width ${bio.width}", bio.width < 100.dp)
+        compose.onNodeWithContentDescription("بازگشایی با اثر انگشت").performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
         assertEquals(1L, f.vm.state.value.biometricRequest)
         // بی پنجرهٔ سیستم در آزمون: همان نتیجهٔ ناموفق مرجع (`__hesabnoOnBiometricAuthResult(false)`).
         f.vm.biometricResult(false)

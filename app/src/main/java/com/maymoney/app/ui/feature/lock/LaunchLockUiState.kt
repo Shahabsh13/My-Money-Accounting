@@ -14,4 +14,6 @@ data class LaunchLockUiState(
     val pristine: Boolean = true,
     val biometricRequest: Long = 0,
     val texts: LaunchLockTexts = LaunchLockViewModel.TEXTS,
+    /** B213: قفل با دکمهٔ سربرگ خانه باز شد ⇒ ورود نرم (محو + بزرگ‌نمایی کوچک)؛ قفل هنگام باز شدن برنامه همیشه بی‌درنگ. */
+    val animatedEntry: Boolean = false,
 )

@@ -3,32 +3,25 @@ package com.maymoney.app.ui.feature.lock
 import androidx.compose.ui.graphics.Color
 
 /**
- * رنگ‌های قفل شروع از computed style مرجع موبایل (`tools/reference-capture/screens/launch-lock.cjs`، ۲۰۲۶-۱۲-۲۹؛ oklch/oklab تیلویند ۴
- * به sRGB). تم روشن همان قواعد سراسری روشن WebView است.
+ * رنگ‌های صفحهٔ قفل (B211، بازطراحی تأییدشدهٔ مالک ۲۰۲۶-۱۲-۳۱ که قاعدهٔ «قفل رنگ خودش را نگه می‌دارد» UI-M5 را برای قفل کنار
+ * گذاشت): زبان طراحی خانه در هر دو تم — زمینهٔ گرادیان ملایم سربرگ ⇒ بدنهٔ خانه، کلیدهای گرد روی سطح کارت (روشن سفید با سایهٔ نرم)،
+ * نقطه‌های پر فیروزه‌ای برنامه، خطا صورتی خانه و اثر انگشت زمردی.
  */
 internal class LaunchLockPalette private constructor(light: Boolean) {
-    val Page = if (light) Color(0xFFEEF3F6) else Color(0xFF0C0A09)
-    val IconBg = if (light) Color(0xFFEEEAF4) else Color(0x26AD46FF) // purple-500/15
-    val IconBorder = if (light) Color(0xFFC9BADB) else Color(0x4DAD46FF) // purple-500/30
-    val Icon = if (light) Color(0xFF695085) else Color(0xFFC27AFF)
+    val light: Boolean = light
+    val PageTop = if (light) Color(0xFFEEF3F6) else Color(0xFF181B20)
+    val PageBottom = if (light) Color(0xFFDFE8EE) else Color(0xFF0B111A)
     val Title = if (light) Color(0xFF26343E) else Color(0xFFF8FAFC)
-    val Sub = if (light) Color(0xFF435060) else Color(0xFF94A3B8)
-    val DotOn = Color(0xFFC27AFF)
-    val DotOff = if (light) Color(0xFFE1E8ED) else Color(0xFF252A32)
-    val DotOffBorder = if (light) Color(0xFFC8D5DE) else Color(0xFF39414D)
-    val DotErr = if (light) Color(0xFFF7E8E9) else Color(0x66FF2056) // rose-500/40
-    val DotErrBorder = if (light) Color(0xFFE2B4BA) else Color(0xFFFF2056)
+    val Sub = if (light) Color(0xFF475569) else Color(0xFF94A3B8)
+    val DotOn = if (light) Color(0xFF2B806B) else Color(0xFF10B981)
+    val DotOff = if (light) Color(0xFFC8D5DE) else Color(0xFF3A424E)
+    val DotErr = if (light) Color(0xFFC91C36) else Color(0xFFFF637E)
     val Error = if (light) Color(0xFF9B1B33) else Color(0xFFFF637E)
-    val Key = if (light) Color(0xFFE6EDF1) else Color(0xFF252A32)
-    val KeyBorder = if (light) Color(0xFFC8D5DE) else Color(0xFF39414D)
+    val Key = if (light) Color(0xFFFFFFFF) else Color(0xFF232830)
     val KeyText = if (light) Color(0xFF26343E) else Color(0xFFF8FAFC)
-    val BackKeyText = if (light) Color(0xFF3F4D5C) else Color(0xFFCBD5E1)
-    val BioBg = if (light) Color(0xFFE3F1EB) else Color(0x2600BC7D) // emerald-500/15
-    val BioBorder = if (light) Color(0xFF9BCFBA) else Color(0x4D00BC7D) // emerald-500/30
-    val BioText = if (light) Color(0xFF167257) else Color(0xFF5EE9B5)
-    /** حلقهٔ فوکوس پیش‌فرض Chromium: ۲px درون لبه و ۱px بیرون. */
-    val FocusInner = if (light) Color(0xFF101010) else Color(0xFFEEEEEE)
-    val FocusOuter = if (light) Color(0xFFFFFFFF) else Color(0xFF101010)
+    val KeyIcon = if (light) Color(0xFF475569) else Color(0xFFCBD5E1)
+    val Bio = if (light) Color(0xFF167257) else Color(0xFF5EE9B5)
+    val BioBg = if (light) Color(0xFFE3F1EB) else Color(0x2600BC7D)
 
     companion object {
         private val DARK = LaunchLockPalette(light = false)
