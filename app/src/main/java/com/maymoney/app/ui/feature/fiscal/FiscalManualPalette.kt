@@ -39,13 +39,16 @@ class FiscalManualPalette(
     /** light: ردیف‌ها حاشیهٔ بالا دارند (۲…n)؛ dark: حاشیهٔ پایین `divide-y` (۱…n−۱). */
     val dividerOnTop: Boolean,
 ) {
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+    val isLight: Boolean get() = this === Light
+
     companion object {
         val TabLine = Color(0xFFAD46FF)
         val White = Color(0xFFFFFFFF)
 
         val Dark = FiscalManualPalette(
             Bg = Color(0xFF181B20),
-            Border = Color(0xFF39414D),
+            Border = Color(0x17FFFFFF),
             HeaderIcon = Color(0xFFC27AFF),
             Title = Color(0xFFF8FAFC),
             Close = Color(0xFF94A3B8),
@@ -54,10 +57,10 @@ class FiscalManualPalette(
             TabIdle = Color(0xFF64748B),
             Label = Color(0xFFCBD5E1),
             InputBg = Color(0xFF181B20),
-            InputBorder = Color(0xFF39414D),
+            InputBorder = Color(0x17FFFFFF),
             InputText = Color(0xFFF8FAFC),
             FieldBg = Color(0xFF252A32),
-            FieldBorder = Color(0xFF39414D),
+            FieldBorder = Color(0x17FFFFFF),
             FieldText = Color(0xFFF8FAFC),
             FieldSmall = Color(0xFF94A3B8),
             BoxBg = Color(0xFF101214),
@@ -78,7 +81,7 @@ class FiscalManualPalette(
 
         val Light = FiscalManualPalette(
             Bg = Color(0xFFEEF3F6),
-            Border = Color(0xFFC8D5DE),
+            Border = Color(0x1F0F2A3A),
             HeaderIcon = Color(0xFF695085),
             Title = Color(0xFF26343E),
             Close = Color(0xFF667684),
@@ -87,10 +90,10 @@ class FiscalManualPalette(
             TabIdle = Color(0xFF3F4A5A),
             Label = Color(0xFF455362),
             InputBg = Color(0xFFF8FAFB),
-            InputBorder = Color(0xFFC3D1DB),
+            InputBorder = Color(0x1F0F2A3A),
             InputText = Color(0xFF17212B),
             FieldBg = Color(0xFFE1E8ED),
-            FieldBorder = Color(0xFFC8D5DE),
+            FieldBorder = Color(0x1F0F2A3A),
             FieldText = Color(0xFF26343E),
             FieldSmall = Color(0xFF3F4B5C),
             BoxBg = Color(0xFFD9E3E9),

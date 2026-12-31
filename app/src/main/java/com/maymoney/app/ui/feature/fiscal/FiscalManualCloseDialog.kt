@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.fiscal
 
+import com.maymoney.app.ui.components.appButtonSurface
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -261,7 +262,7 @@ private fun SumRow(label: String, value: String, labelColor: Color, valueColor: 
 @Composable
 private fun FooterButton(text: String, bg: Color, color: Color, weight: FontWeight, enabled: Boolean = true, onClick: () -> Unit) {
     Box(
-        Modifier.height(30.dp).alpha(if (enabled) 1f else 0.4f).box(bg, null)
+        Modifier.height(30.dp).alpha(if (enabled) 1f else 0.4f).appButtonSurface(bg, RoundedCornerShape(11.25.dp), enabled)
             .then(if (enabled) Modifier.fiscalTap(onClick) else Modifier)
             .semantics { role = Role.Button }
             .padding(horizontal = 15.dp),

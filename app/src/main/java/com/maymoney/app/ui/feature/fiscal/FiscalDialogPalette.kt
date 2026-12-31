@@ -45,6 +45,9 @@ class FiscalDialogPalette(
     val AmberBg: Color,
     val AmberText: Color,
 ) {
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+    val isLight: Boolean get() = this === Light
+
     companion object {
         val ErrorRing = Color(0x59F43F5E)
         val White = Color(0xFFFFFFFF)
@@ -52,17 +55,17 @@ class FiscalDialogPalette(
         val Dark = FiscalDialogPalette(
             Scrim = Color(0x73020817),
             CardBg = Color(0xFF181B20),
-            CardBorder = Color(0xFF39414D),
+            CardBorder = Color(0x17FFFFFF),
             HeaderIcon = Color(0xFF00D492),
             Title = Color(0xFFF8FAFC),
             Close = Color(0xFF94A3B8),
             Label = Color(0xFFCBD5E1),
             InputBg = Color(0xFF181B20),
-            InputBorder = Color(0xFF39414D),
+            InputBorder = Color(0x17FFFFFF),
             InputText = Color(0xFFF8FAFC),
             Placeholder = Color(0xFF64748B),
             FieldBg = Color(0xFF252A32),
-            FieldBorder = Color(0xFF39414D),
+            FieldBorder = Color(0x17FFFFFF),
             FieldSmall = Color(0xFF94A3B8),
             FieldText = Color(0xFFF8FAFC),
             CancelBg = Color(0xFF2C323B),
@@ -76,7 +79,7 @@ class FiscalDialogPalette(
             Negative = Color(0xFFFF637E),
             Count = Color(0xFFE5E7EB),
             CheckRowBg = Color(0xFF252A32),
-            CheckRowBorder = Color(0xFF46515F),
+            CheckRowBorder = Color(0x17FFFFFF),
             CheckRowText = Color(0xFFE5E7EB),
             CheckFill = Color(0xFF3B3B3B),
             CheckBorder = Color(0xFF858585),
@@ -91,17 +94,17 @@ class FiscalDialogPalette(
         val Light = FiscalDialogPalette(
             Scrim = Color(0x990F172A),
             CardBg = Color(0xFFEEF3F6),
-            CardBorder = Color(0xFFC8D5DE),
+            CardBorder = Color(0x1F0F2A3A),
             HeaderIcon = Color(0xFF007B40),
             Title = Color(0xFF26343E),
             Close = Color(0xFF667684),
             Label = Color(0xFF455362),
             InputBg = Color(0xFFF8FAFB),
-            InputBorder = Color(0xFFC3D1DB),
+            InputBorder = Color(0x1F0F2A3A),
             InputText = Color(0xFF17212B),
             Placeholder = Color(0xFF8696A2),
             FieldBg = Color(0xFFE1E8ED),
-            FieldBorder = Color(0xFFC8D5DE),
+            FieldBorder = Color(0x1F0F2A3A),
             FieldSmall = Color(0xFF3F4B5C),
             FieldText = Color(0xFF26343E),
             CancelBg = Color(0xFFE1E8ED),
@@ -115,7 +118,7 @@ class FiscalDialogPalette(
             Negative = Color(0xFF911B32),
             Count = Color(0xFF374650),
             CheckRowBg = Color(0xFFE1E8ED),
-            CheckRowBorder = Color(0xFFC8D5DE),
+            CheckRowBorder = Color(0x1F0F2A3A),
             CheckRowText = Color(0xFF374650),
             CheckFill = Color(0xFFFFFFFF),
             CheckBorder = Color(0xFF767676),

@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.fiscal
 
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -208,7 +209,7 @@ private fun InfoPill(p: FiscalYearsPalette, modifier: Modifier = Modifier) {
 private fun PeriodCard(ui: FiscalCardUi, p: FiscalYearsPalette, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val card = ui.card
     val shape = RoundedCornerShape(15.dp)
-    Box(modifier.fillMaxWidth().fiscalBox(p.CardBg, p.CardBorder, shape).fiscalTap(onClick)) {
+    Box(modifier.fillMaxWidth().softCard(p.isLight, shape, p.CardBg).fiscalTap(onClick)) {
         Box(Modifier.matchParentSize().padding(1.dp)) {
             Box(
                 Modifier.align(AbsoluteAlignment.TopLeft).width(5.625.dp).fillMaxHeight()

@@ -109,7 +109,7 @@ class FiscalYearsScreenScreenshotTest {
             assertPixel(bitmap, 200f, 850f, 0xFF251B3E) // نوار پایین
         } else {
             assertPixel(bitmap, 200f, 30f, 0xFFEEF3F6)
-            assertPixel(bitmap, 200f, 140f, 0xFFE1E8ED)
+            assertPixel(bitmap, 200f, 140f, 0xFFFFFFFF) // UI-M5: کارت روشن سفید با سایهٔ نرم
             assertPixel(bitmap, 200f, 850f, 0xFF251B3E)
         }
         compose.onNodeWithContentDescription("تعریف دوره مالی جدید").performSemanticsAction(SemanticsActions.OnClick)

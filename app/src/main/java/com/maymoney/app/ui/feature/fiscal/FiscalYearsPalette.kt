@@ -110,6 +110,9 @@ class FiscalYearsPalette(
     val BankMarkBg: Color,
     val BankMarkBorder: Color,
 ) {
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+    val isLight: Boolean get() = this === Light
+
     companion object {
         /** `bg-purple-600/70` نوار کارت بسته و نقطهٔ `bg-purple-400/80` (هر دو تم). */
         val StripeClosed = Color(0xB29810FA)
@@ -130,10 +133,10 @@ class FiscalYearsPalette(
             Title = Color(0xFFF8FAFC),
             Count = Color(0xFF94A3B8),
             InfoBg = Color(0xFF20242B),
-            InfoBorder = Color(0xFF39414D),
+            InfoBorder = Color(0x17FFFFFF),
             Emerald = Color(0xFF00D492),
             CardBg = Color(0xFF252A32),
-            CardBorder = Color(0xFF46515F),
+            CardBorder = Color(0x17FFFFFF),
             StripeOpen = Color(0xFF00BC7D),
             Label = Color(0xFF94A3B8),
             CardTitle = Color(0xFFF8FAFC),
@@ -201,7 +204,7 @@ class FiscalYearsPalette(
             PermChipBg = Color(0x4C00BC7D),
             PermChipText = Color(0xFFA4F4CF),
             InputBg = Color(0xFF181B20),
-            InputBorder = Color(0xFF39414D),
+            InputBorder = Color(0x17FFFFFF),
             Placeholder = Color(0xFF64748B),
             RowBg = Color(0x00000000),
             RowDivider = Color(0x99292524),
@@ -231,10 +234,10 @@ class FiscalYearsPalette(
             Title = Color(0xFF26343E),
             Count = Color(0xFF435060),
             InfoBg = Color(0xFFE6EDF1),
-            InfoBorder = Color(0xFFC8D5DE),
+            InfoBorder = Color(0x1F0F2A3A),
             Emerald = Color(0xFF007B40),
             CardBg = Color(0xFFE1E8ED),
-            CardBorder = Color(0xFFC8D5DE),
+            CardBorder = Color(0x1F0F2A3A),
             StripeOpen = Color(0xFF2B8A73),
             Label = Color(0xFF475569),
             CardTitle = Color(0xFF26343E),
@@ -302,7 +305,7 @@ class FiscalYearsPalette(
             PermChipBg = Color(0xFFE3F1EB),
             PermChipText = Color(0xFF14574A),
             InputBg = Color(0xFFF8FAFB),
-            InputBorder = Color(0xFFC3D1DB),
+            InputBorder = Color(0x1F0F2A3A),
             Placeholder = Color(0xFF8796A3),
             RowBg = Color(0xFFF8FBFD),
             RowDivider = Color(0xFFD5E0EA),

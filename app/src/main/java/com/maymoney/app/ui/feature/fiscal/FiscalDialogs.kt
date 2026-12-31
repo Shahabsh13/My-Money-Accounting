@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.fiscal
 
+import com.maymoney.app.ui.components.appButtonSurface
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -90,7 +92,7 @@ internal fun FiscalAutoCloseDialog(ui: FiscalAutoCloseUi, p: FiscalDialogPalette
         Paragraph("با تایید این مرحله، عملیات بستن اتوماتیک دوره مالی ", ui.yearTitle, " به شرح زیر انجام می‌شود:", p.Body, p.Strong)
         Spacer(Modifier.height(15.dp))
         Column(
-            Modifier.fillMaxWidth().box(p.BoxBg, p.CardBorder, 15f).padding(14.125.dp),
+            Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.BoxBg).padding(14.125.dp),
         ) {
             SummaryRow("سود (زیان) خالص دوره:", ui.netText, if (ui.netPositive) p.Positive else p.Negative, p, mono = true)
             Spacer(Modifier.height(7.5.dp))
@@ -158,7 +160,7 @@ private fun DialogFrame(p: FiscalDialogPalette, outer: Float, maxWidth: Float, c
     ) {
         // حاشیهٔ ۱ + `p-5` (۱۸٫۷۵) = ۱۹٫۷۵. لمس جای خالی کارت به لایه می‌رسد و آن هم هیچ نمی‌کند (کارت گره لمس‌پذیر نیست تا متن دکمهٔ
         // غیرفعال در آن ادغام نشود).
-        Column(Modifier.widthIn(max = maxWidth.dp).fillMaxWidth().box(p.CardBg, p.CardBorder, 22.5f).padding(19.75.dp)) {
+        Column(Modifier.widthIn(max = maxWidth.dp).fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.CardBg).padding(19.75.dp)) {
             content()
         }
     }
@@ -314,7 +316,7 @@ private fun RowScope.DialogButton(
     onClick: () -> Unit,
 ) {
     Box(
-        Modifier.weight(1f).height(33.75.dp).alpha(if (enabled) 1f else 0.4f).box(bg, null, 11.25f)
+        Modifier.weight(1f).height(33.75.dp).alpha(if (enabled) 1f else 0.4f).appButtonSurface(bg, RoundedCornerShape(11.25.dp), enabled)
             .then(if (enabled) Modifier.fiscalTap(onClick) else Modifier)
             .semantics { role = Role.Button },
         contentAlignment = Alignment.Center,
