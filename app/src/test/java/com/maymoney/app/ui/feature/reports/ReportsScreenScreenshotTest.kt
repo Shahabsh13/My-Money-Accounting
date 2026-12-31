@@ -162,7 +162,7 @@ class ReportsScreenScreenshotTest {
         compose.onNodeWithText("۲۰,۹۲۴,۰۰۰ ریال").assertExists()
         val bitmap = capture("reports-light.png")
         assertPixel(bitmap, 5, 5, 0xFFDFE8EE)
-        assertPixel(bitmap, 365, 300, 0xFFE6EDF1)
+        assertPixel(bitmap, 365, 300, 0xFFFFFFFF) // UI-M5: کارت نرم روشن سفید (قبلاً #E6EDF1)
     }
 
     @Test

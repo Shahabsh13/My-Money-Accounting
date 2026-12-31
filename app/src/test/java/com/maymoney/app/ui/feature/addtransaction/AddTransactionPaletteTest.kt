@@ -31,7 +31,7 @@ class AddTransactionPaletteTest {
         assertEquals(Color(0xFFEEF3F6), light.Header)
         assertEquals(Color(0xFF26343E), light.Title)
         assertEquals(Color(0xFFE1E8ED), light.Panel)
-        assertEquals(Color(0xFFC8D5DE), light.PanelBorder)
+        assertEquals(Color(0x1F0F2A3A), light.PanelBorder)  // UI-M5: حاشیهٔ نرم
         assertEquals(Color(0xFFEEF3F6), light.FieldBg)
         assertEquals(Color(0xFFF8FAFB), light.InputBg)
         assertEquals(Color(0xFF0F172A), light.MethodActive)

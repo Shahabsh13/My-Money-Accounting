@@ -21,13 +21,13 @@ class AccountPickerPaletteTest {
         assertEquals(Color(0xFF00BC7D), dark.TabActiveBg)
         assertEquals(Color(0xFF0C0A09), dark.TabActiveText)
         assertEquals(Color(0xFF252A32), dark.Card)
-        assertEquals(Color(0xFF46515F), dark.CardBorder)
+        assertEquals(Color(0x17FFFFFF), dark.CardBorder)
         assertEquals(Color(0xFF5EE9B5), dark.SelectedName)
         assertEquals(Color(0xCCFFB900), dark.Amber)
-        // اصلاح‌های ۵ه-۳د که با WebView تیره هم‌خوان شدند.
-        assertEquals(Color(0xFF39414D), dark.ChipBorder)
-        assertEquals(Color(0xFF46515F), dark.EmptyParentBorder)
-        assertEquals(Color(0xFF39414D), dark.BankLogoBorder)
+        // اصلاح‌های ۵ه-۳د؛ UI-M5 (تأیید مالک ۲۰۲۶-۱۲-۳۱ ۰۹:۴۸): نقش‌های حاشیه نرم (تیره `0x17FFFFFF`، روشن `0x1F0F2A3A`).
+        assertEquals(Color(0x17FFFFFF), dark.ChipBorder)
+        assertEquals(Color(0x17FFFFFF), dark.EmptyParentBorder)
+        assertEquals(Color(0x17FFFFFF), dark.BankLogoBorder)
         // شفافیت‌های قبلی (`Emerald500.copy(alpha)`) بدون تغییر.
         assertEquals(Color(0xFF00BC7D).copy(alpha = 0.2f).toArgbHex(), dark.ChipSelectedBg.toArgbHex())
         assertEquals(Color(0xFF00BC7D).copy(alpha = 0.1f).toArgbHex(), dark.PinActiveBg.toArgbHex())
@@ -50,7 +50,7 @@ class AccountPickerPaletteTest {
         assertEquals(Color(0xFF475569), light.TabIcon)
         assertEquals(Color(0xFF3F4C60), light.TabLabel)
         assertEquals(Color(0xFFF8FAFB), light.SearchBg)
-        assertEquals(Color(0xFFC3D1DB), light.SearchBorder)
+        assertEquals(Color(0x1F0F2A3A), light.SearchBorder)
         assertEquals(Color(0xFFE1E8ED), light.Card)
         assertEquals(Color(0xFFD5E0E6), light.FlatCard)
         assertEquals(Color(0xFFE2E8F0), light.PictureBox)

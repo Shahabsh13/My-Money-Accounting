@@ -124,7 +124,14 @@ class ProfileScreenScreenshotTest {
         val f = ((841f - b.top.value) / (b.bottom.value - b.top.value)).coerceIn(0f, 1f)
         val c = androidx.compose.ui.graphics.Color(color)
         val top = androidx.compose.ui.graphics.lerp(c, androidx.compose.ui.graphics.Color.White, 0.10f)
-        val expected = androidx.compose.ui.graphics.lerp(top, c, f).toArgb().toLong() and 0xFFFFFFFFL
+        // رنگ بالا با `lerp` کامپوز (فضای Oklab) مثل خود دکمه؛ ولی `Brush.verticalGradient` (LinearGradient) میان دو رنگ کانال‌به‌کانال در sRGB درون‌یابی می‌کند.
+        val t = top.toArgb()
+        val e = c.toArgb()
+        val expected = listOf(16, 8, 0).fold(0xFF000000L) { acc, s ->
+            val a = (t shr s) and 0xFF
+            val z = (e shr s) and 0xFF
+            acc or (Math.round(a + (z - a) * f).toLong() shl s)
+        }
         assertPixel(bitmap, 60f, 841f, expected)
     }
 

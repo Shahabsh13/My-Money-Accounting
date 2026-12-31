@@ -18,11 +18,11 @@ class CompoundStripTest {
     @Test
     fun unbalancedShowsDifferenceAndLargerSide() {
         assertEquals(
-            "اختلاف ۱۵۰,۰۰۰ ریال" to "سرفصل‌ها بیشتر",
+            "اختلاف ۱۵۰،۰۰۰ ریال" to "سرفصل‌ها بیشتر",
             AddTransactionFormatter.compoundStrip(false, 250_000, 100_000, money),
         )
         assertEquals(
-            "اختلاف ۱۵۰,۰۰۰ ریال" to "بانک/صندوق بیشتر",
+            "اختلاف ۱۵۰،۰۰۰ ریال" to "بانک/صندوق بیشتر",
             AddTransactionFormatter.compoundStrip(false, 100_000, 250_000, money),
         )
     }

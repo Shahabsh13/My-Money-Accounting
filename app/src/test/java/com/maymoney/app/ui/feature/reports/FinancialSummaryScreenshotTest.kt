@@ -115,7 +115,7 @@ class FinancialSummaryScreenshotTest {
         val bitmap = capture("reports-summary-empty-${if (dark) "dark" else "light"}")
         assertPixel(bitmap, 5f, 5f, if (dark) 0xFF0B111A else 0xFFDFE8EE)
         assertPixel(bitmap, 20f, 600f, if (dark) 0xFF181B20 else 0xFFEEF3F6)
-        assertPixel(bitmap, 35f, 245f, if (dark) 0xFF20242B else 0xFFE6EDF1)
+        assertPixel(bitmap, 35f, 245f, if (dark) 0xFF20242B else 0xFFFFFFFF) // UI-M5: کارت نرم روشن سفید (قبلاً #E6EDF1)
         if (dark) {
             compose.onNodeWithContentDescription("بازگشت").performSemanticsAction(SemanticsActions.OnClick)
             compose.onNodeWithText("انتخاب حساب از ساختار کدینگ").performSemanticsAction(SemanticsActions.OnClick)
@@ -181,7 +181,7 @@ class FinancialSummaryScreenshotTest {
         assertTrue("axis spans the bars area", axis.last() - axis.first() > 150f * density)
         val bitmap = capture("reports-summary-${if (dark) "dark" else "light"}")
         assertPixel(bitmap, 5f, 5f, if (dark) 0xFF0B111A else 0xFFDFE8EE)
-        assertPixel(bitmap, 35f, 240f, if (dark) 0xFF20242B else 0xFFE6EDF1)
+        assertPixel(bitmap, 35f, 240f, if (dark) 0xFF20242B else 0xFFFFFFFF) // UI-M5: کارت نرم روشن سفید (قبلاً #E6EDF1)
         // ستون «اجاره خانه» نارنجی (#f97316) و ۱۸۰dp
         if (dark) {
             compose.onNodeWithText("تغییر حساب").performSemanticsAction(SemanticsActions.OnClick)
