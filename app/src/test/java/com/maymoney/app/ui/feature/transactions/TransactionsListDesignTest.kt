@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -134,8 +135,9 @@ class TransactionsListDesignTest {
             // B192 (N17): چیپ پروژه و عضو خانواده با متن کامل در توضیح دسترس‌پذیری.
             compose.onNode(hasContentDescription("پروژه: بازسازی آشپزخانهٔ خانهٔ پدری"), useUnmergedTree = true).assertExists()
             compose.onNode(hasContentDescription("عضو خانواده: سارا محمدی"), useUnmergedTree = true).assertExists()
-            compose.onNodeWithText("+کارمزد", useUnmergedTree = true).assertExists()
-            compose.onNodeWithText("سند مرکب", useUnmergedTree = true).assertExists()
+            // چیپ معنای متن خودش را دارد (clearAndSetSemantics)؛ در درخت ادغام‌شده (همان که دسترس‌پذیری می‌بیند) دقیقاً یک گره.
+            compose.onNodeWithText("+کارمزد").assertExists()
+            compose.onNodeWithText("سند مرکب").assertExists()
         }
         // لمس «اصلاح در # ۵ ↗» همان کار قبلی را می‌کند (سند اصلاحی را باز و نمایان می‌کند).
         compose.onNodeWithText("اصلاح در # ۵ ↗").performSemanticsAction(SemanticsActions.OnClick)
@@ -196,7 +198,13 @@ class TransactionsListDesignTest {
         assertTrue(details().isEmpty())
 
         compose.mainClock.autoAdvance = false
-        state = TransactionsUiState(expanded = 7, card = card(7))
+        // ساعت ایستاده: تغییر حالت را صریح به Recomposer برسان (اعلان snapshot) و سپس فقط با فریم‌های ساعت جلو برو تا زمان‌بندی قطعی باشد.
+        fun change(next: TransactionsUiState) {
+            compose.runOnUiThread { state = next }
+            Snapshot.sendApplyNotifications()
+            compose.waitForIdle()
+        }
+        change(TransactionsUiState(expanded = 7, card = card(7)))
         compose.mainClock.advanceTimeByFrame()
         compose.mainClock.advanceTimeBy(64)
         // در میانهٔ باز شدن: جزئیات هست ولی هنوز کوتاه‌تر از اندازهٔ نهایی؛ ردیف بعد کمی پایین رفته، نه یک‌باره.
@@ -211,7 +219,7 @@ class TransactionsListDesignTest {
         assertEquals(titleBefore, titleTop(), 0.5f)
 
         // بسته شدن: جزئیات با همان محتوا جمع می‌شود (نه یک‌باره خالی) و ردیف بعد نرم بالا می‌آید.
-        state = TransactionsUiState()
+        change(TransactionsUiState())
         compose.mainClock.advanceTimeByFrame()
         compose.mainClock.advanceTimeBy(64)
         val closing = details()
