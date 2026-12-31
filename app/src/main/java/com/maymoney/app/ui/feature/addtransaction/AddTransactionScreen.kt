@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.addtransaction
 
+import com.maymoney.app.ui.components.KeypadImeGuard
+import com.maymoney.app.ui.components.closeKeypadOnTextFocus
 import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import com.maymoney.app.ui.components.AppButton
@@ -121,10 +123,12 @@ fun AddTransactionScreen(
         com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.HomePalette.forTheme(state.themeRaw),
         com.maymoney.app.ui.feature.home.LocalAmountStyling provides true,
     ) {
+        // B198: صفحه‌کلید مبلغ باز ⇒ صفحه‌کلید سیستم بسته؛ فوکوس فیلد متنی ⇒ صفحه‌کلید مبلغ بسته (فقط یک صفحه‌کلید، مثل 214).
+        KeypadImeGuard(state.keypad != null)
         Box(modifier = modifier.fillMaxSize().background(AddTransactionColors.Main)) {
           // گذر میانی: فرم ثبت و صفحه‌کلید مبلغ با مرجع موبایل سنجیده شده‌اند (انتخابگر حساب و تقویم جدا، صفحه‌به‌صفحه).
           CompositionLocalProvider(LocalWebTextMetrics provides true, LocalWebTabularDigits provides true) {
-            Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
+            Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).closeKeypadOnTextFocus(state.keypad != null, onKeypadClose)) {
                 Header(state, onClose, onOpenDelete)
                 val cssCompound = state.correction == null && state.compoundOn && state.compound != null
                 Column(

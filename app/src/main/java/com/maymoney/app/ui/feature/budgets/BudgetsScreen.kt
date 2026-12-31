@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.budgets
 
+import com.maymoney.app.ui.components.KeypadImeGuard
+import com.maymoney.app.ui.components.closeKeypadOnTextFocus
 import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
@@ -86,7 +88,9 @@ fun BudgetsScreen(
         LocalWebTextMetrics provides true,
         LocalWebTabularDigits provides true,
     ) {
-        Box(modifier = modifier.fillMaxSize().background(p.Page)) {
+        // B198: فقط یک صفحه‌کلید (مبلغ برنامه یا سیستم)، مثل 214.
+        KeypadImeGuard(state.keypad != null)
+        Box(modifier = modifier.fillMaxSize().background(p.Page).closeKeypadOnTextFocus(state.keypad != null, actions.onKeypadClose)) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()

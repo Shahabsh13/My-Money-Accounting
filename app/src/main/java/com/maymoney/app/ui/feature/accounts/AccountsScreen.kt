@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.accounts
 
+import com.maymoney.app.ui.components.KeypadImeGuard
+import com.maymoney.app.ui.components.closeKeypadOnTextFocus
 import com.maymoney.app.ui.feature.home.softCard
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
@@ -650,7 +652,9 @@ fun AccountFormOverlay(state: AccountsUiState, actions: AccountActions) {
 @Composable
 private fun AccountOverlays(state: AccountsUiState, actions: AccountActions) {
     val p = AccountFormPalette.forTheme(state.themeRaw)
-    Box(Modifier.fillMaxSize()) {
+    // B198: فقط یک صفحه‌کلید (مبلغ برنامه یا سیستم)، مثل 214.
+    KeypadImeGuard(state.keypad != null)
+    Box(Modifier.fillMaxSize().closeKeypadOnTextFocus(state.keypad != null, actions.onKeypadClose)) {
         state.form?.let { AccountFormLayer(it, p, actions) }
         state.bankPicker?.let { AccountBankPickerLayer(it, p, actions) }
         state.keypad?.let { keypad ->

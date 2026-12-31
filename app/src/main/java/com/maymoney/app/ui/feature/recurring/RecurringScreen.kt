@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.recurring
 
+import com.maymoney.app.ui.components.KeypadImeGuard
+import com.maymoney.app.ui.components.closeKeypadOnTextFocus
 import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
@@ -102,7 +104,9 @@ fun RecurringScreen(
         // هم‌ترازی A-1 (تصمیم مالک ۲۰۲۶-۱۲-۱۳، تقسیم تأییدشدهٔ ۲۰۲۶-۱۲-۱۹): advanceهای خطی Blink و جعبهٔ سطر CSS.
         LocalWebTextMetrics provides true,
     ) {
-        Box(modifier = modifier.fillMaxSize().background(p.Page)) {
+        // B198: فقط یک صفحه‌کلید (مبلغ برنامه یا سیستم)، مثل 214.
+        KeypadImeGuard(state.keypad != null)
+        Box(modifier = modifier.fillMaxSize().background(p.Page).closeKeypadOnTextFocus(state.keypad != null) { dialogs?.keypadClose?.invoke() }) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
