@@ -125,7 +125,7 @@ class PermissionsScreenScreenshotTest {
         val bitmap = capture("permissions-light.png")
         SemanticsBoundsDump.write(compose, compose.activity.resources.displayMetrics.density, "permissions-light")
         assertPixel(bitmap, 100, 40, 0xFFEEF3F6)
-        assertPixel(bitmap, 100, 90, 0xFFE6EDF1)
+        assertPixel(bitmap, 100, 90, 0xFFFFFFFF) // UI-M5: کارت وضعیت کلی روشن سفید با سایهٔ نرم
     }
 
     @Test

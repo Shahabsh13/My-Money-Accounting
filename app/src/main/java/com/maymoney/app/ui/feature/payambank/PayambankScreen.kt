@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.payambank
 
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -173,7 +174,7 @@ private val OvalShape = GenericShape { size, _ -> addOval(Rect(0f, 0f, size.widt
 private fun Header(state: PayambankUiState, p: PayambankPalette, onBack: () -> Unit) {
     Row(
         // A-1: حاشیهٔ Compose داخل جعبه رسم می‌شود و حاشیهٔ CSS بیرون padding؛ padding = CSS + ۱dp (سربرگ ۶۷ مثل WebView).
-        modifier = Modifier.fillMaxWidth().box(p.HeaderBg, p.Border, 22.5.dp).padding(16.dp).height(35.dp),
+        modifier = Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.HeaderBg).padding(16.dp).height(35.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(35.dp).box(p.BackBg, null, 15.dp).tap(onBack), contentAlignment = Alignment.Center) {
@@ -201,7 +202,7 @@ private fun Header(state: PayambankUiState, p: PayambankPalette, onBack: () -> U
 @Composable
 private fun Tabs(state: PayambankUiState, p: PayambankPalette, actions: PayambankActions) {
     Row(
-        modifier = Modifier.fillMaxWidth().box(p.HeaderBg, p.Border, 15.dp).padding(6.625.dp), // A-1: CSS ۵٫۶۲۵ + حاشیه
+        modifier = Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.HeaderBg).padding(6.625.dp), // A-1: CSS ۵٫۶۲۵ + حاشیه
         horizontalArrangement = Arrangement.spacedBy(7.5.dp),
     ) {
         val pending = state.pendingText.isNotEmpty()
@@ -275,7 +276,7 @@ private fun Tools(
     Column(verticalArrangement = Arrangement.spacedBy(9.375.dp)) {
         SearchField(state.query, p, onQuery)
         Row(
-            modifier = Modifier.fillMaxWidth().height(33.5.dp).box(p.HeaderBg, p.Border, 15.dp).padding(3.75.dp),
+            modifier = Modifier.fillMaxWidth().height(33.5.dp).softCard(p.isLight, RoundedCornerShape(15.dp), p.HeaderBg).padding(3.75.dp),
             horizontalArrangement = Arrangement.spacedBy(3.75.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -345,7 +346,7 @@ private fun SmsCard(card: BankSmsCard, raw: RawFit, currency: String, p: Payamba
     FracStack(
         11.25.dp,
         modifier = Modifier.fillMaxWidth().alpha(if (card.registered) 0.8f else 1f)
-            .box(p.HeaderBg, p.Border, 22.5.dp).padding(horizontal = 16.dp),
+            .softCard(p.isLight, RoundedCornerShape(22.5.dp), p.HeaderBg).padding(horizontal = 16.dp),
         top = 16.dp,
         bottom = 16.dp,
         heights = listOf(HEAD_HEIGHT, raw.cssHeight, FOOT_HEIGHT),
@@ -533,7 +534,7 @@ private fun RawText(text: String, fit: RawFit, p: PayambankPalette) {
         Box(
             (if (fit.fits) Modifier.wrapContentWidth(Alignment.Start) else Modifier.fillMaxWidth())
                 .height((24.5f + fit.lines * fit.size * 1.625f).dp)
-                .box(p.RawBg, p.Border, 15.dp).padding(horizontal = 11.25.dp, vertical = 11.25.dp)
+                .softCard(p.isLight, RoundedCornerShape(15.dp), p.RawBg).padding(horizontal = 11.25.dp, vertical = 11.25.dp)
                 .padding(1.dp).clipToBounds(),
         ) {
             // در WebView (`dir=rtl`، `nowrap` + `overflow: hidden`) آغاز متن در سمت راست می‌ماند و انتهای آن از چپ بریده
@@ -584,7 +585,7 @@ private fun FracStack(
 @Composable
 private fun EmptyBox(p: PayambankPalette, actions: PayambankActions) {
     Column(
-        modifier = Modifier.fillMaxWidth().box(p.HeaderBg, p.Border, 22.5.dp).padding(31.dp), // A-1: CSS ۳۰ + حاشیه
+        modifier = Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.HeaderBg).padding(31.dp), // A-1: CSS ۳۰ + حاشیه
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(11.25.dp),
     ) {

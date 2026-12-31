@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.payambank
 
+import com.maymoney.app.ui.components.appButtonSurface
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
@@ -130,7 +132,7 @@ internal fun AnalyzerTab(state: PayambankUiState, actions: PayambankActions) {
     val w = PayambankWritePalette.forTheme(state.themeRaw)
     val a = state.analyzer
     Column(
-        Modifier.fillMaxWidth().boxed(w.Card, w.CardBorder, 22.5.dp).padding(19.75.dp),
+        Modifier.fillMaxWidth().softCard(w.isLight, RoundedCornerShape(22.5.dp), w.Card).padding(19.75.dp),
         verticalArrangement = Arrangement.spacedBy(15.dp),
     ) {
         Row(Modifier.fillMaxWidth().height(50.6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -230,7 +232,7 @@ private fun AnalysisCard(r: SmsAnalysisUi, currency: String, w: PayambankWritePa
           Row(Modifier.height(30.3.dp), verticalAlignment = Alignment.CenterVertically) {
             WebText(r.bankName, 13.125f, w.Title, if (w.light) FontWeight.Medium else FontWeight.Black, lineHeight = 18.75f)
             Spacer(Modifier.width(7.5.dp))
-            Row(Modifier.height(30.3.dp).boxed(w.ToggleBg, w.CardBorder, 11.25.dp).padding(2.875.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.height(30.3.dp).softCard(w.isLight, RoundedCornerShape(11.25.dp), w.ToggleBg).padding(2.875.dp), verticalAlignment = Alignment.CenterVertically) {
                 TypeButton("واریز", r.incomeSelected, w.IncomeBg, w.IncomeBorder, w.IncomeText, w) { actions.onAnalysisType("income") }
                 TypeButton("پرداخت", r.expenseSelected, w.ExpenseBg, w.ExpenseBorder, w.ExpenseText, w) { actions.onAnalysisType("expense") }
             }
@@ -289,7 +291,7 @@ private fun AnalysisCard(r: SmsAnalysisUi, currency: String, w: PayambankWritePa
                 contentAlignment = Alignment.Center,
             ) { Text("افزودن به صندوق پیامبانک", style = paraStyle(11.25f, 15f, w.NeutralButtonText, if (w.light) FontWeight.Medium else FontWeight.Bold, TextAlign.Center)) }
             Row(
-                Modifier.weight(1f).height(45.dp).boxed(w.Primary, null, 11.25.dp).tap(actions.onRegisterAnalysis).padding(horizontal = 15.dp),
+                Modifier.weight(1f).height(45.dp).appButtonSurface(w.Primary, RoundedCornerShape(11.25.dp)).tap(actions.onRegisterAnalysis).padding(horizontal = 15.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center,
             ) {
@@ -333,7 +335,7 @@ internal fun PatternsTab(state: PayambankUiState, actions: PayambankActions) {
     val form = state.patternForm
     Column(verticalArrangement = Arrangement.spacedBy(15.dp)) {
         Row(
-            Modifier.fillMaxWidth().boxed(w.Card, w.CardBorder, 22.5.dp).padding(19.75.dp).height(33.8.dp),
+            Modifier.fillMaxWidth().softCard(w.isLight, RoundedCornerShape(22.5.dp), w.Card).padding(19.75.dp).height(33.8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.size(33.8.dp).boxed(w.PurpleIconBg, null, 15.dp), contentAlignment = Alignment.Center) {
@@ -344,7 +346,7 @@ internal fun PatternsTab(state: PayambankUiState, actions: PayambankActions) {
             Spacer(Modifier.weight(1f))
             if (!form.open) {
                 Row(
-                    Modifier.height(30.dp).boxed(w.PurpleButton, null, 11.25.dp).tap { actions.onPatternForm(true) }.padding(horizontal = 13.125.dp),
+                    Modifier.height(30.dp).appButtonSurface(w.PurpleButton, RoundedCornerShape(11.25.dp)).tap { actions.onPatternForm(true) }.padding(horizontal = 13.125.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     LucideIcon(Lucide.Plus, 14.dp, Color.White)
@@ -357,7 +359,7 @@ internal fun PatternsTab(state: PayambankUiState, actions: PayambankActions) {
         Column(verticalArrangement = Arrangement.spacedBy(11.25.dp)) {
             WebText("الگوهای تعریف‌شده توسط شما:", 11.25f, w.Label, FontWeight.Bold, lineHeight = 15f, modifier = Modifier.padding(horizontal = 3.75.dp))
             if (state.patterns.isEmpty()) {
-                Box(Modifier.fillMaxWidth().boxed(w.Card, w.CardBorder, 15.dp).padding(16.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxWidth().softCard(w.isLight, RoundedCornerShape(15.dp), w.Card).padding(16.dp), contentAlignment = Alignment.Center) {
                     Text(
                         "هنوز الگوی سفارشی تعریف نکرده‌اید. با دکمه «ارسال الگوی جدید» می‌توانید فرمت هر بانکی را به برنامه یاد دهید.",
                         modifier = Modifier.webLineBox(11.25f, 15f),
@@ -368,7 +370,7 @@ internal fun PatternsTab(state: PayambankUiState, actions: PayambankActions) {
             state.patterns.forEachIndexed { i, c -> PatternCard(c, w) { actions.onDeletePattern(i) } }
         }
         Column(
-            Modifier.fillMaxWidth().boxed(w.Card, w.CardBorder, 15.dp).padding(16.dp),
+            Modifier.fillMaxWidth().softCard(w.isLight, RoundedCornerShape(15.dp), w.Card).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(7.5.dp),
         ) {
             WebText("بانک‌های دارای نمونهٔ داخلی:", 11.25f, w.Label, FontWeight.Bold, lineHeight = 15f)
@@ -383,7 +385,7 @@ internal fun PatternsTab(state: PayambankUiState, actions: PayambankActions) {
 
 @Composable
 private fun PatternCard(c: SmsPatternCardUi, w: PayambankWritePalette, onDelete: () -> Unit) {
-    Column(Modifier.fillMaxWidth().boxed(w.Card, w.CardBorder, 15.dp).padding(16.dp), verticalArrangement = Arrangement.spacedBy(7.5.dp)) {
+    Column(Modifier.fillMaxWidth().softCard(w.isLight, RoundedCornerShape(15.dp), w.Card).padding(16.dp), verticalArrangement = Arrangement.spacedBy(7.5.dp)) {
         Row(Modifier.fillMaxWidth().height(21.5.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(7.5.dp).clip(CircleShape).background(w.PurpleDot))
             Spacer(Modifier.width(5.625.dp))
@@ -416,7 +418,7 @@ private fun PatternCard(c: SmsPatternCardUi, w: PayambankWritePalette, onDelete:
             )
         }
         if (c.sample != null) {
-            Box(Modifier.fillMaxWidth().boxed(w.SampleBg, w.CardBorder, 11.25.dp).padding(8.5.dp)) {
+            Box(Modifier.fillMaxWidth().softCard(w.isLight, RoundedCornerShape(11.25.dp), w.SampleBg).padding(8.5.dp)) {
                 // `<p class="line-clamp-2">`: CSS فاصله‌ها و سطرهای تازه را یکی می‌کند.
                 Text(c.sample.replace(Regex("\\s+"), " ").trim(), Modifier.webLineBox(10f, 15f), maxLines = 2, overflow = TextOverflow.Ellipsis, style = paraStyle(10f, 15f, w.SampleText, FontWeight.Normal, mono = true))
             }
@@ -548,7 +550,7 @@ private fun PatternForm(form: SmsPatternFormUi, w: PayambankWritePalette, action
                 WebText("انصراف", 11.25f, w.Label, if (w.light) FontWeight.Medium else FontWeight.Bold, lineHeight = 15f)
             }
             Row(
-                Modifier.height(30.dp).boxed(w.PurpleButton, null, 11.25.dp).tap(actions.onSubmitPattern).padding(horizontal = 18.75.dp),
+                Modifier.height(30.dp).appButtonSurface(w.PurpleButton, RoundedCornerShape(11.25.dp)).tap(actions.onSubmitPattern).padding(horizontal = 18.75.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 LucideIcon(Lucide.Check, 15.dp, Color.White)
@@ -655,10 +657,16 @@ internal fun ClearConfirm(state: PayambankUiState, actions: PayambankActions) {
     }
 }
 
+/** UI-M5: دکمه‌های پنجرهٔ تأیید هم‌سبک دکمهٔ ثبت UI-M1 (اصلی پُر با سایهٔ نرم، انصراف «تُنال»)؛ اندازه همان ۴۴dp. */
 @Composable
 private fun HnButton(label: String, primary: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    Box(
-        modifier.height(44.dp).boxed(if (primary) Color(0xFF2563EB) else Color.White, if (primary) null else Color(0xFFD1D5DB), 12.dp).tap(onClick),
-        contentAlignment = Alignment.Center,
-    ) { WebText(label, 16f, if (primary) Color.White else Color(0xFF374151), lineHeight = 30.4f) }
+    com.maymoney.app.ui.components.AppButton(
+        label,
+        onClick,
+        modifier,
+        kind = if (primary) com.maymoney.app.ui.components.AppButtonKind.Primary else com.maymoney.app.ui.components.AppButtonKind.Secondary,
+        primary = Color(0xFF2563EB),
+        height = 44.dp,
+        textSize = 16f,
+    )
 }

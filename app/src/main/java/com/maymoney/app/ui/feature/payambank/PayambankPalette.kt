@@ -84,21 +84,26 @@ class PayambankPalette(
     val TabActiveBg: Color get() = Color(0xFF0084D1)
     val TabBadgeText: Color get() = Color(0xFF0069A8)
 
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+
+    val isLight: Boolean get() = this === Light
+
+
     companion object {
         val Dark = PayambankPalette(
-            Page = Color(0xFF181B20), HeaderBg = Color(0xFF181B20), Border = Color(0xFF39414D),
+            Page = Color(0xFF181B20), HeaderBg = Color(0xFF181B20), Border = Color(0x17FFFFFF),
             BackBg = Color(0xFF2C323B), BackIcon = Color(0xFFCBD5E1), Title = Color(0xFFF8FAFC), TitleIcon = Color(0xFF00BCFF),
             BadgeBg = Color(0x2600BC7D), BadgeBorder = Color(0x4000BC7D), BadgeText = Color(0xFF5EE9B5),
             TabIdleBg = Color(0xFF252A32), TabIdleText = Color(0xFF94A3B8),
-            InputBg = Color(0xFF181B20), InputBorder = Color(0xFF39414D), InputText = Color(0xFFF8FAFC),
+            InputBg = Color(0xFF181B20), InputBorder = Color(0x17FFFFFF), InputText = Color(0xFFF8FAFC),
             Placeholder = Color(0xFF64748B), SearchIcon = Color(0xFF64748B),
             FilterActiveBg = Color(0xFF2C323B), FilterActiveText = Color(0xFF00BCFF), FilterIdleText = Color(0xFF94A3B8),
             FetchBg = Color(0x2600A6F4), FetchBorder = Color(0x4D00A6F4), FetchText = Color(0xFF74D4FF), FetchIcon = Color(0xFF74D4FF),
-            ClearBg = Color(0xFF181B20), ClearBorder = Color(0xFF39414D), ClearIcon = Color(0xFF94A3B8),
+            ClearBg = Color(0xFF181B20), ClearBorder = Color(0x17FFFFFF), ClearIcon = Color(0xFF94A3B8),
             Bank = Color(0xFFF8FAFC), Received = Color(0xFF94A3B8),
             ToggleBg = Color(0xFF101214), ToggleIdle = Color(0xFF94A3B8), Muted = Color(0xFF94A3B8),
             RawBg = Color(0xFF101214), RawText = Color(0xFFE5E7EB),
-            PendingBg = Color(0xFF252A32), PendingBorder = Color(0xFF46515F), PendingText = Color(0xFF94A3B8), PendingIcon = Color(0xFF94A3B8),
+            PendingBg = Color(0xFF252A32), PendingBorder = Color(0x17FFFFFF), PendingText = Color(0xFF94A3B8), PendingIcon = Color(0xFF94A3B8),
             Account = Color(0xFF00BCFF), TrashBg = Color(0xFF252A32), TrashIcon = Color(0xFF94A3B8),
             ReActionBg = Color(0xFF252A32), ReActionText = Color(0xFFCBD5E1), ReActionIcon = Color(0xFFCBD5E1),
             EmptyIconBg = Color(0xFF252A32), EmptyIcon = Color(0xFF64748B), EmptyTitle = Color(0xFFCBD5E1), EmptyBody = Color(0xFF94A3B8),
@@ -114,27 +119,27 @@ class PayambankPalette(
                 amount = Color(0xFFFF637E), action = Color(0xFFEC003F),
             ),
             Neutral = Tone(
-                iconBg = Color(0xFF252A32), iconBorder = Color(0xFF46515F), icon = Color(0xFF94A3B8),
-                activeBg = Color(0xFF2C323B), activeBorder = Color(0xFF46515F), activeText = Color(0xFFCBD5E1), check = Color(0xFFCBD5E1),
+                iconBg = Color(0xFF252A32), iconBorder = Color(0x17FFFFFF), icon = Color(0xFF94A3B8),
+                activeBg = Color(0xFF2C323B), activeBorder = Color(0x17FFFFFF), activeText = Color(0xFFCBD5E1), check = Color(0xFFCBD5E1),
                 amount = Color(0xFFCBD5E1), action = Color(0xFF475569),
             ),
             done = Done(Color(0x1A00BC7D), Color(0x4D00BC7D), Color(0xFF00D492), Color(0xFF00D492)),
         )
 
         val Light = PayambankPalette(
-            Page = Color(0xFFDFE8EE), HeaderBg = Color(0xFFEEF3F6), Border = Color(0xFFC8D5DE),
+            Page = Color(0xFFDFE8EE), HeaderBg = Color(0xFFEEF3F6), Border = Color(0x1F0F2A3A),
             BackBg = Color(0xFFE1E8ED), BackIcon = Color(0xFF475569), Title = Color(0xFF26343E), TitleIcon = Color(0xFF2E6786),
             BadgeBg = Color(0xFFE3F1EB), BadgeBorder = Color(0xFF9BCFBA), BadgeText = Color(0xFF14574A),
             TabIdleBg = Color(0xFFE1E8ED), TabIdleText = Color(0xFF3F4C60),
-            InputBg = Color(0xFFF8FAFB), InputBorder = Color(0xFFC3D1DB), InputText = Color(0xFF17212B),
+            InputBg = Color(0xFFF8FAFB), InputBorder = Color(0x1F0F2A3A), InputText = Color(0xFF17212B),
             Placeholder = Color(0xFF8796A3), SearchIcon = Color(0xFF8796A3),
             FilterActiveBg = Color(0xFFD5E0E6), FilterActiveText = Color(0xFF224761), FilterIdleText = Color(0xFF475569),
             FetchBg = Color(0xFFE8F1F6), FetchBorder = Color(0xFFB6CCD9), FetchText = Color(0xFF26536F), FetchIcon = Color(0xFF2E6786),
-            ClearBg = Color(0xFFF1F5F9), ClearBorder = Color(0xFFE2E8F0), ClearIcon = Color(0xFF475569),
+            ClearBg = Color(0xFFF1F5F9), ClearBorder = Color(0x1F0F2A3A), ClearIcon = Color(0xFF475569),
             Bank = Color(0xFF26343E), Received = Color(0xFF475569),
             ToggleBg = Color(0xFFD9E3E9), ToggleIdle = Color(0xFF3C495C), Muted = Color(0xFF475569),
             RawBg = Color(0xFFF1F5F9), RawText = Color(0xFF475569),
-            PendingBg = Color(0xFFF1F5F9), PendingBorder = Color(0xFFE2E8F0), PendingText = Color(0xFF445266), PendingIcon = Color(0xFF475569),
+            PendingBg = Color(0xFFF1F5F9), PendingBorder = Color(0x1F0F2A3A), PendingText = Color(0xFF445266), PendingIcon = Color(0xFF475569),
             Account = Color(0xFF26536F), TrashBg = Color(0xFFF1F5F9), TrashIcon = Color(0xFF475569),
             ReActionBg = Color(0xFFE1E8ED), ReActionText = Color(0xFF3F4C60), ReActionIcon = Color(0xFF475569),
             EmptyIconBg = Color(0xFFE1E8ED), EmptyIcon = Color(0xFF8796A3), EmptyTitle = Color(0xFF475569), EmptyBody = Color(0xFF475569),
@@ -150,8 +155,8 @@ class PayambankPalette(
                 amount = Color(0xFFC91C36), action = Color(0xFFEC003F),
             ),
             Neutral = Tone(
-                iconBg = Color(0xFFF1F5F9), iconBorder = Color(0xFFC8D5DE), icon = Color(0xFF475569),
-                activeBg = Color(0xFFE1E8ED), activeBorder = Color(0xFFC8D5DE), activeText = Color(0xFF3F4C60), check = Color(0xFF475569),
+                iconBg = Color(0xFFF1F5F9), iconBorder = Color(0x1F0F2A3A), icon = Color(0xFF475569),
+                activeBg = Color(0xFFE1E8ED), activeBorder = Color(0x1F0F2A3A), activeText = Color(0xFF3F4C60), check = Color(0xFF475569),
                 amount = Color(0xFF26343E), action = Color(0xFF64748B),
             ),
             done = Done(Color(0xFFE3F1EB), Color(0xFF9BCFBA), Color(0xFF14574A), Color(0xFF007B40)),

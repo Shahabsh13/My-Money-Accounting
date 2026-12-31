@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.permissions
 
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.background
@@ -236,7 +237,7 @@ private fun Header(title: String, p: PermissionsPalette, onBack: () -> Unit, mod
 /** کارت `bg-stone-850/90 p-3.5`: سطر برچسب/شمار/درصد، نوار ۷٫۵ و جعبهٔ «امنیت و حریم خصوصی». */
 @Composable
 private fun Summary(view: PermissionsPageView, p: PermissionsPalette) {
-    WebFracColumn(Modifier.fillMaxWidth().box(p.SummaryBg, p.SummaryBorder, RoundedCornerShape(15.dp)).padding(14.125.dp)) {
+    WebFracColumn(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.SummaryBg).padding(14.125.dp)) {
         Row(Modifier.fillMaxWidth().height(16.5.dp).cssHeight(16.5f), verticalAlignment = Alignment.CenterVertically) {
             T(view.summaryLabel, 11.25f, p.SummaryLabel, FontWeight.Bold, lineHeight = 15f)
             Spacer(Modifier.width(7.5.dp))
@@ -334,7 +335,7 @@ private fun Card(
         }
         if (open) {
             CssGap(7.5f)
-            Column(Modifier.fillMaxWidth().box(p.BoxBg, p.BoxBorder, RoundedCornerShape(11.25.dp)).padding(10.375.dp)) {
+            Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(11.25.dp), p.BoxBg).padding(10.375.dp)) {
                 Paragraph(labeled(state.whyLabel, p.WhyLabel, card.whyNeeded, p.WhyText, p.BodyWeight), 10.5f, p.WhyText, p.BodyWeight, 17.0625f)
                 Spacer(Modifier.height(5.625.dp))
                 Box(Modifier.fillMaxWidth().height(1.dp).background(p.Line))
@@ -349,7 +350,7 @@ private fun Card(
 /** B180: متن راهنمای HyperOS و دو پیوند «تنظیمات برنامه» و «شمارهٔ فرستندهٔ بانک». */
 @Composable
 private fun SmsHyperOsGuide(p: PermissionsPalette, onAppSettings: () -> Unit, onSender: () -> Unit) {
-    Column(Modifier.fillMaxWidth().box(p.BoxBg, p.BoxBorder, RoundedCornerShape(11.25.dp)).padding(10.375.dp)) {
+    Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(11.25.dp), p.BoxBg).padding(10.375.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             LucideIcon(Lucide.Info, 14.dp, p.WhyLabel)
             Spacer(Modifier.width(5.625.dp))
