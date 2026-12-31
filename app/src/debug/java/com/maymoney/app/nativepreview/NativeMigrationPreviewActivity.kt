@@ -250,6 +250,9 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
      */
     protected open fun googleAccountGateway(): com.maymoney.app.domain.repository.GoogleAccountGateway? = null
 
+    /** N24: حرکت تغییر تم (تصویر پنجره + دایرهٔ باز شونده). */
+    private val themeReveal by lazy { ThemeReveal(this) }
+
     /** N30: به‌روزرسان درون برنامه (فقط نسخهٔ نصبی؛ پیش‌نمایش debug ⇒ null و هیچ کارتی). */
     protected open fun updateGateway(): com.maymoney.app.domain.repository.UpdateGateway? = null
 
@@ -1498,6 +1501,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 ChequeTransactionOverlayHost(chequesViewModel, transactionsViewModel::refresh)
             } else if (shown == SCREEN_HOME) {
                 val homeState by homeViewModel.state.collectAsState()
+                // N24: تم تازهٔ خانه رسید ⇒ دایرهٔ آشکارسازی (اگر در جریان است).
+                LaunchedEffect(homeState.themeRaw) { themeReveal.onThemeApplied() }
                 // نسخهٔ نصبی: Back از خانه برنامه را می‌بندد (مثل خروج از صفحهٔ اصلی)؛ پیش‌نمایش: برگشت به منوی آزمایشی.
                 BackHandler { if (installedAppEntry) finish() else { screen = SCREEN_MENU } }
                 // فاز C (C-8b): Back اول منوی «…» باز را می‌بندد.
@@ -1545,7 +1550,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                             // بند ۸-۲: آواتار سربرگ (`i9`، «مشاهده و ویرایش پروفایل کاربری») ← «ویرایش پروفایل».
                             HomeAction.Profile -> openProfile(SCREEN_HOME)
                             // فاز C (C-8b): دکمهٔ تم سربرگ (`N`) ⇒ `hesabno:theme` و پیام سراسری.
-                            HomeAction.Theme -> homeViewModel.toggleTheme()
+                            // N24: دایرهٔ آشکارسازی تم تازه از دکمهٔ تم (۴۰۰ms، هر دو جهت، بی چشمک).
+                            HomeAction.Theme -> themeReveal.start { homeViewModel.toggleTheme() }
                             // B213: دکمهٔ قفل سربرگ (فقط با قفل روشن) ⇒ صفحهٔ قفل با ورود نرم.
                             HomeAction.LockNow -> launchLockViewModel.lockNow()
                             // ۲۰۲۶-۱۲-۳۰ (4e): کارت‌های ثابت «چک‌ها»/«پیامبانک» و ویجت «کارت اقساط و وام‌های بانکی» صفحه‌های بومی را باز می‌کنند.

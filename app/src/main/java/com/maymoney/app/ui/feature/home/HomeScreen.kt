@@ -43,6 +43,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
@@ -245,7 +247,11 @@ private fun HomeHeader(state: HomeUiState, onToggleHidden: () -> Unit, onAction:
             // B213 (UI-M8): دکمهٔ قفل فقط وقتی قفل روشن است، کنار دکمهٔ تم با همان اندازه/سبک؛ لمس ⇒ قلاب بسته می‌شود و صفحهٔ قفل.
             if (state.lockAvailable) HeaderLockButton { onAction(HomeAction.LockNow) }
             // در تم روشن WebView آیکون ماه نشان داده می‌شود (رفتن به تیره).
-            HeaderButton(if (HomeColors.isLight) Lucide.Moon else Lucide.Sun, HomeColors.ThemeIcon) { onAction(HomeAction.Theme) }
+            // N24: مرکز دکمهٔ تم برای دایرهٔ آشکارسازی تم تازه (میزبان).
+            HeaderButton(
+                if (HomeColors.isLight) Lucide.Moon else Lucide.Sun, HomeColors.ThemeIcon,
+                modifier = Modifier.onGloballyPositioned { com.maymoney.app.ui.motion.ThemeRevealOrigin.center = it.boundsInWindow().center },
+            ) { onAction(HomeAction.Theme) }
             HeaderButton(if (hidden) Lucide.EyeOff else Lucide.Eye, HomeColors.HeaderButtonIcon, onClick = onToggleHidden)
             // نقطهٔ `absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-stone-900 animate-pulse` با هر اعلان خوانده‌نشده.
             HeaderButton(Lucide.Bell, HomeColors.HeaderButtonIcon, unreadDot = state.notificationsUnread, description = "مرکز اعلان‌ها و یادآوری‌ها") { onAction(HomeAction.Notifications) }
@@ -254,10 +260,10 @@ private fun HomeHeader(state: HomeUiState, onToggleHidden: () -> Unit, onAction:
 }
 
 @Composable
-private fun HeaderButton(icon: Lucide, tint: Color, unreadDot: Boolean = false, description: String? = null, onClick: () -> Unit) {
+private fun HeaderButton(icon: Lucide, tint: Color, unreadDot: Boolean = false, description: String? = null, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val source = rememberPressSource()
     Box(
-        modifier = Modifier
+        modifier = modifier
             .pressScale(source, 0.92f)
             .size(33.75.dp)
             .clip(RoundedCornerShape(11.25.dp))

@@ -3412,3 +3412,19 @@ Credential Manager (`GoogleAccountLink`) `ExternalFlow.mark()` می‌زند؛ `
 مقایسهٔ کد و نام نسخه، فاصلهٔ ۶ ساعت و ساعت عقب‌رفته، اندازه، متن پیشرفت)، `update/UpdateViewModelTest` (کارت هنگام باز شدن، «بعداً» ⇒ زنگولهٔ یک‌باره
 و نه کارت خودکار، باز شدن از زنگوله، اجازهٔ نصب سپس نصب، خطای نرم + «ادامهٔ دانلود»، لغو، بی gateway/بی نسخهٔ تازه). Node:
 `tests/native-n30-updater.test.cjs` (کد فقط در `src/nativeApp`، مجوزها فقط manifest نصبی، قرارداد نام، USER_ACTION_NOT_REQUIRED، Range).
+
+## حرکت تغییر تم N24 (تأیید مالک ۲۰۲۶-۱۲-۳۱؛ فقط ظاهری، بیرون از هم‌ارزی WebView)
+
+**رفتار:** لمس دکمهٔ تم سربرگ خانه (`HomeAction.Theme`) ⇒ `ThemeReveal.start { homeViewModel.toggleTheme() }`: تصویر کل `decorView` (پیش از تغییر)
+روی یک `RevealView` تمام‌صفحه (لمس‌ناپذیر برای صفحهٔ زیر) می‌نشیند، تم در قاب بعد عوض می‌شود و `LaunchedEffect(homeState.themeRaw)` پس از رسیدن
+تم تازه `onThemeApplied()` را می‌زند؛ یک قاب بعد (`postOnAnimation`) دایره‌ای از مرکز دکمهٔ تم (`ThemeRevealOrigin.center`، مختصات پنجره از
+`onGloballyPositioned`) تا دورترین گوشه در **۴۰۰ میلی‌ثانیه** (`ThemeRevealOrigin.DURATION_MS`، `PathInterpolator(0.4,0,0.2,1)`) باز می‌شود و تم تازه را
+زیر تصویر کهنه آشکار می‌کند (`clipOutPath`؛ API<26 `Region.Op.DIFFERENCE`). هر دو جهت (تیره⇄روشن) یکسان. چون تصویر کهنه تا شروع دایره کامل روی
+صفحه است چشمکی نیست؛ اگر تم تازه تا ۹۰۰ms نرسید دایره به‌هرحال باز می‌شود؛ اگر تصویر گرفته نشد (پنجرهٔ بی اندازه/خطا) تم بی حرکت عوض می‌شود.
+لمس دوباره در مدت حرکت نادیده.
+
+**نسخهٔ نصبی:** `ThemeReveal` و `NativeMigrationPreviewActivity` در `src/debug/java` هستند؛ `app/build.gradle` این پوشه را به sourceSet‌های `nativeApp` و
+`release` می‌افزاید و `NativeAppActivity : NativeMigrationPreviewActivity()` ⇒ همان حرکت در برنامهٔ نصبی (کامپایل `compileNativeAppKotlin` بررسی شد).
+
+**آزمون‌ها:** Node `tests/native-n24-theme-reveal.test.cjs` (۴۰۰ms، تصویر پیش از تغییر، دایره پس از تم تازه، جایگزین زمانی، مرکز دکمه، سیم‌کشی sourceSet).
+منطق حسابداری، داده، پشتیبان، Room و `hesabno:currency` دست نخوردند.
