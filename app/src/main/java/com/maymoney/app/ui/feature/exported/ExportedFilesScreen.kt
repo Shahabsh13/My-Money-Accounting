@@ -30,6 +30,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -195,18 +196,30 @@ private fun Controls(state: ExportedFilesUiState, p: ExportedFilesPalette, onTab
             }
         }
         CssGap(11.25f)
-        Row(
-            Modifier.fillMaxWidth().fiscalBox(p.InfoBg, p.InfoBorder, RoundedCornerShape(15.dp)).padding(12.25.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            // در WebView آیکون ۱۵px با flex-shrink به جعبهٔ ۸×۱۵ فشرده و ۸×۸ رسم می‌شود و متن (۲۸۴٫۳) بی‌فاصله کنار شمارنده (۴۶٫۳) است.
-            LucideIcon(Lucide.HardDrive, 8.dp, p.TitleIcon)
-            Spacer(Modifier.width(7.5.dp))
-            FT(
-                "تمامی خروجی‌های تهیه‌شده به صورت دائمی در این بخش ذخیره می‌شوند تا در هر زمان بتوانید آن‌ها را مشاهده یا ذخیره کنید.",
-                11f, p.InfoText, p.Normal, 16.5f, modifier = Modifier.weight(1f), maxLines = 3,
-            )
-            FT(state.savedLabel, 11f, p.InfoCount, FontWeight.Bold, 16.5f, modifier = Modifier.width(46.25.dp), maxLines = 2, mono = true)
+        // B214 (N28، UI-M8): آیکون اندازهٔ درست در کاشی ته‌رنگ، متن کوتاه دوسطری بی بریدن کنار شمارنده، و شمار فایل‌ها در تراشهٔ خودش
+        // (هرگز بریده نمی‌شود). پیش‌تر آیکون ۸dp، متن سه‌سطری فشرده و «۰ فایل ذخیره‌ش…» در ستون ۴۶dp.
+        Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.InfoBg).padding(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(34.dp).clip(RoundedCornerShape(11.dp)).background(p.TitleIcon.copy(alpha = if (p.isLight) 0.12f else 0.16f)),
+                    Alignment.Center,
+                ) { LucideIcon(Lucide.HardDrive, 18.dp, p.TitleIcon) }
+                Spacer(Modifier.width(10.dp))
+                FT(
+                    "خروجی‌های گزارش‌ها این‌جا ماندگار می‌مانند؛ هر وقت خواستید ببینید یا ذخیره کنید.",
+                    11.25f, p.InfoText, FontWeight.Medium, 17f, modifier = Modifier.weight(1f), maxLines = 2,
+                )
+            }
+            Spacer(Modifier.height(9.dp))
+            Row(
+                Modifier.height(26.dp).clip(RoundedCornerShape(13.dp)).background(p.InfoCount.copy(alpha = if (p.isLight) 0.10f else 0.12f))
+                    .padding(horizontal = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                LucideIcon(Lucide.FileText, 13.dp, p.InfoCount)
+                Spacer(Modifier.width(5.dp))
+                FT(state.savedLabel, 11.25f, p.InfoCount, FontWeight.Bold, 16f)
+            }
         }
     }
 }
