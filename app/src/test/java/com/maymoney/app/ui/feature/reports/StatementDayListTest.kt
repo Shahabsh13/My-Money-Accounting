@@ -109,6 +109,8 @@ class StatementDayListTest {
         assertTrue(StatementDays.group(emptyList()).isEmpty())
     }
 
+    // صفحهٔ صورتحساب کل خود را `clickable` (بی‌اثر، برای نگه داشتن لمس) می‌کند و فرزندان بی لمسِ خود در درخت ادغام‌شده در آن ادغام
+    // می‌شوند؛ سربرگ روزها و متن مبلغ‌ها در درخت ادغام‌نشده خوانده می‌شوند (ردیف‌ها و توضیحات لمس خود را دارند).
     @Test
     fun dayHeadersOnceCompactRowsNotesExpandAndSummaryAmountsNeverClip() {
         var ui by mutableStateOf(page(null, sample))
@@ -118,10 +120,10 @@ class StatementDayListTest {
             ui = page(if (theme == "light") "light" else null, sample)
             capture("home-account-statement-days-$theme")
             // تاریخ هر روز یک بار، در سربرگ روز (نه در هر ردیف).
-            assertEquals(2, compose.onAllNodesWithTag(DAY_HEADER_TAG).fetchSemanticsNodes().size)
-            compose.onNode(hasContentDescription("تاریخ ۱۴۰۵/۰۶/۱۵")).assertExists()
+            assertEquals(2, compose.onAllNodesWithTag(DAY_HEADER_TAG, useUnmergedTree = true).fetchSemanticsNodes().size)
+            compose.onNode(hasContentDescription("تاریخ ۱۴۰۵/۰۶/۱۵"), useUnmergedTree = true).assertExists()
             // B191: سه مبلغ سطر جمع کامل دیده می‌شوند (بی سرریز افقی).
-            val fits = compose.onAllNodesWithTag(FIT_AMOUNT_TAG).fetchSemanticsNodes()
+            val fits = compose.onAllNodesWithTag(FIT_AMOUNT_TAG, useUnmergedTree = true).fetchSemanticsNodes()
             assertEquals(3, fits.size)
             fits.forEach { node ->
                 val results = mutableListOf<TextLayoutResult>()
@@ -157,18 +159,18 @@ class StatementDayListTest {
         val many = (0 until 40).map { i -> row(100 - i, if (i < 25) "۱۴۰۵/۰۶/۲۰" else "۱۴۰۵/۰۶/۱۹", "- ${i + 1},000 ریال", "rose", "${500 - i},000 ریال", "ردیف $i") }
         compose.setContent { frame { AccountStatementPage(page(null, many), onClose = {}, onSort = {}, onSummary = {}, onRow = {}) } }
         compose.waitForIdle()
-        val list = compose.onNodeWithTag("home-account-statement-list")
+        val list = compose.onNodeWithTag("home-account-statement-list", useUnmergedTree = true)
         val listTop = list.fetchSemanticsNode().boundsInRoot.top
         // فهرست: [سربرگ ۲۰، کارت ۲۰، سربرگ ۱۹، کارت ۱۹، ابتدای دوره]. کارت روز ۲۰ بالای فهرست ⇒ سربرگش هنوز همان‌جا چسبیده است.
         list.performScrollToIndex(1)
         compose.waitForIdle()
-        val pinned = compose.onNode(hasContentDescription("تاریخ ۱۴۰۵/۰۶/۲۰")).fetchSemanticsNode().boundsInRoot
+        val pinned = compose.onNode(hasContentDescription("تاریخ ۱۴۰۵/۰۶/۲۰"), useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
         assertEquals(listTop, pinned.top, 1.5f)
         capture("home-account-statement-sticky-dark")
         // روز بعد به بالا رسید ⇒ سربرگ آن جای سربرگ قبلی را می‌گیرد.
         list.performScrollToIndex(3)
         compose.waitForIdle()
-        val next = compose.onNode(hasContentDescription("تاریخ ۱۴۰۵/۰۶/۱۹")).fetchSemanticsNode().boundsInRoot
+        val next = compose.onNode(hasContentDescription("تاریخ ۱۴۰۵/۰۶/۱۹"), useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
         assertEquals(listTop, next.top, 1.5f)
     }
 
