@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.transactions
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -155,7 +156,7 @@ private fun inputStyle(color: Color, lineHeight: Float, mono: Boolean = false) =
     textDirection = TextDirection.Rtl,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
     textMotion = WebMetrics.Motion,
-    fontFeatureSettings = if (mono) "tnum" else null,
+    fontFeatureSettings = PROPORTIONAL_DIGITS,
 )
 
 /** «دریافت از:»/«پرداخت به:» (`p-3 rounded-xl`): آیکون ۱۸، برچسب، کادر متن و ✕ پاک کردن وقتی مقدار دارد. */

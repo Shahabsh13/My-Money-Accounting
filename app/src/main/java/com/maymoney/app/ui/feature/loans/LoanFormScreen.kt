@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.loans
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -127,7 +128,7 @@ private fun style(size: Float, line: Float, color: Color, weight: FontWeight = F
         fontFamily = Vazirmatn, fontSize = size.sp, lineHeight = line.sp, fontWeight = weight, color = color, textAlign = align,
         textDirection = if (ltr) TextDirection.Ltr else TextDirection.Rtl,
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-        textMotion = WebMetrics.Motion, fontFeatureSettings = if (mono) "tnum" else null,
+        textMotion = WebMetrics.Motion, fontFeatureSettings = PROPORTIONAL_DIGITS,
     )
 
 /**

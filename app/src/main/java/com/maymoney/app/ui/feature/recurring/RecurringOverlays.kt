@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.recurring
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
@@ -252,7 +253,7 @@ private fun style(size: Float, color: Color, weight: FontWeight, lineHeight: Flo
     lineHeight = lineHeight.sp,
     color = color,
     textAlign = align,
-    fontFeatureSettings = if (mono) "tnum" else null,
+    fontFeatureSettings = PROPORTIONAL_DIGITS,
     textDirection = TextDirection.Rtl,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
     textMotion = WebMotion.Motion,

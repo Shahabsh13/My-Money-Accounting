@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.payambank
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -374,13 +375,13 @@ private fun SmsCard(card: BankSmsCard, raw: RawFit, currency: String, p: Payamba
                     modifier = Modifier.alignByBaseline(),
                     maxLines = 1,
                     // `font-mono tracking-tight` = وزیرمتن + tnum (A-1؛ بی tnum مبلغ حدود ۲۰dp باریک‌تر بود).
-                    style = numberStyle(15f, 22.5f, tone.amount, FontWeight.Black).copy(letterSpacing = (-0.375).sp, fontFeatureSettings = "tnum"),
+                    style = numberStyle(15f, 22.5f, tone.amount, FontWeight.Black).copy(letterSpacing = (-0.375).sp, fontFeatureSettings = PROPORTIONAL_DIGITS),
                 )
                 Spacer(Modifier.width(3.75.dp))
                 Text(currency, Modifier.alignByBaseline(), maxLines = 1, style = numberStyle(10f, 15f, p.Muted, FontWeight.Normal))
                 val balance = card.balanceText
                 if (balance != null) {
-                    Text(balance, Modifier.alignByBaseline(), maxLines = 1, style = numberStyle(10f, 15f, p.Muted, FontWeight.Normal).copy(fontFeatureSettings = "tnum"))
+                    Text(balance, Modifier.alignByBaseline(), maxLines = 1, style = numberStyle(10f, 15f, p.Muted, FontWeight.Normal).copy(fontFeatureSettings = PROPORTIONAL_DIGITS))
                 }
             }
         }
@@ -460,7 +461,7 @@ private fun ToggleButton(label: String, active: Boolean, tone: PayambankPalette.
  * (رقم‌های هم‌پهنا). اسکریپت 240 عرض را با همین قلم می‌سنجد؛ پس Native هم با همین می‌سنجد و رسم می‌کند (۵l-2).
  */
 private fun rawStyle(size: Float, color: Color) =
-    numberStyle(size, size * 1.625f, color, FontWeight.Normal).copy(fontFeatureSettings = "tnum")
+    numberStyle(size, size * 1.625f, color, FontWeight.Normal).copy(fontFeatureSettings = PROPORTIONAL_DIGITS)
 
 private fun numberStyle(size: Float, lineHeight: Float, color: Color, weight: FontWeight) = TextStyle(
     fontFamily = Vazirmatn, fontWeight = weight, fontSize = size.sp, lineHeight = lineHeight.sp, color = color,

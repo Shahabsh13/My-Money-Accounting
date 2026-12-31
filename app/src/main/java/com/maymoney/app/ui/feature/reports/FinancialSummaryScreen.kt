@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -211,7 +212,7 @@ private fun Para(
             fontFamily = Vazirmatn, fontWeight = weight, fontSize = sizePx.sp, lineHeight = lineHeight.sp, color = color,
             textAlign = align, textDirection = TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-            textMotion = WebMetrics.Motion, fontFeatureSettings = "tnum",
+            textMotion = WebMetrics.Motion, fontFeatureSettings = PROPORTIONAL_DIGITS,
         ),
     )
 }
@@ -484,7 +485,7 @@ private fun StatementRow(row: FinancialSummaryRowUi, p: FinancialSummaryPalette,
                             fontFamily = Vazirmatn, fontWeight = p.w(FontWeight.Bold), fontSize = 11.sp, lineHeight = 14.6667.sp, color = titleColor,
                             textDecoration = if (row.reversed) TextDecoration.LineThrough else null,
                             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-                            textMotion = WebMetrics.Motion, fontFeatureSettings = "tnum",
+                            textMotion = WebMetrics.Motion, fontFeatureSettings = PROPORTIONAL_DIGITS,
                         ),
                     )
                 }

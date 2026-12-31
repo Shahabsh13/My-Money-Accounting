@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.budgets
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -279,7 +280,7 @@ private fun Hero(state: BudgetsUiState, p: BudgetsPalette) {
                         textDirection = TextDirection.Rtl,
                         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
                         textMotion = WebMetrics.Motion,
-                        fontFeatureSettings = "tnum",
+                        fontFeatureSettings = PROPORTIONAL_DIGITS,
                     ),
                 )
             }
@@ -368,7 +369,7 @@ private fun cardTextStyle(size: Float, lineHeight: Float, color: Color, weight: 
     textDirection = TextDirection.Rtl,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
     textMotion = WebMetrics.Motion,
-    fontFeatureSettings = "tnum",
+    fontFeatureSettings = PROPORTIONAL_DIGITS,
 )
 
 /** متن سربرگ کارت که مثل WebView در پهنای کم می‌شکند (هر سطر جعبهٔ [lineHeight] با `webLineBox`). */

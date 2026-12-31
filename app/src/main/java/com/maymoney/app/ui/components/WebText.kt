@@ -81,6 +81,17 @@ val LocalWebTextMetrics = staticCompositionLocalOf { false }
  */
 val LocalWebTabularDigits = staticCompositionLocalOf { false }
 
+/**
+ * UI-M3 (تأیید مالک ۲۰۲۶-۱۲-۳۱ ۰۴:۲۹؛ تغییر دیداری تأییدشده، سراسری): ارقام فارسی وزیرمتن با `tnum` (جدول‌وار) حدود ۴۰٪ پهن‌تر از «۰/۱»
+ * طبیعی‌اند و میان رقم‌ها فاصله می‌اندازند؛ پس همهٔ مبلغ‌ها و عددها (ردیف، کارت، جمع، فرم، نمایشگر صفحه‌کلید، خانه، صورتحساب…) ارقام
+ * **متناسب** دارند: `fontFeatureSettings` = این مقدار (null). [LocalWebTabularDigits] و پارامترهای `mono` دیگر رقم را جدول‌وار
+ * نمی‌کنند. فقط جدول‌های ستونی واقعی که هم‌ترازی عمودی رقم‌ها لازم است [TABLE_DIGITS] می‌گیرند (ترازنامهٔ آزمایشی چهارستونه).
+ */
+val PROPORTIONAL_DIGITS: String? = null
+
+/** UI-M3: `tnum` فقط برای جدول‌های ستونی عددی واقعی (ترازنامهٔ آزمایشی). */
+const val TABLE_DIGITS: String = "tnum"
+
 /** [webLineBox] فقط وقتی [enabled]. */
 fun Modifier.webLineBox(fontSizeSp: Float, lineHeightSp: Float, enabled: Boolean): Modifier =
     if (enabled) webLineBox(fontSizeSp, lineHeightSp) else this

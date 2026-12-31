@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.addtransaction
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import com.maymoney.app.ui.components.AppButton
 import com.maymoney.app.ui.motion.MotionSheetHost
 import androidx.compose.foundation.background
@@ -230,7 +231,7 @@ internal fun webStyle(size: Float, color: Color, weight: FontWeight = FontWeight
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
     textMotion = WebMetrics.Motion,
     // فرم ثبت فقط با مرجع موبایل سنجیده می‌شود؛ هر متن رقم‌دار آن در WebView `tabular-nums` دارد.
-    fontFeatureSettings = "tnum",
+    fontFeatureSettings = PROPORTIONAL_DIGITS,
 )
 
 internal fun Modifier.panel(background: Color, border: Color, radius: Dp): Modifier {

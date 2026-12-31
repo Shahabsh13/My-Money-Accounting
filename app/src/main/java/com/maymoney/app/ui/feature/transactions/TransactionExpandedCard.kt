@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.transactions
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -102,7 +103,7 @@ internal fun CardText(
             textDirection = TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             textMotion = WebMetrics.Motion,
-            fontFeatureSettings = "tnum",
+            fontFeatureSettings = PROPORTIONAL_DIGITS,
         ),
     )
 }

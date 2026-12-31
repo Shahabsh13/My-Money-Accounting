@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.fiscal
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -263,7 +264,7 @@ private fun NotesInput(value: String, p: FiscalDialogPalette, onChange: (String)
 private fun Paragraph(before: String, strong: String, after: String, color: Color, strongColor: Color) {
     val text = buildAnnotatedString {
         append(before)
-        withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = strongColor, fontFeatureSettings = "tnum")) { append(strong) }
+        withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = strongColor, fontFeatureSettings = PROPORTIONAL_DIGITS)) { append(strong) }
         append(after)
     }
     Text(

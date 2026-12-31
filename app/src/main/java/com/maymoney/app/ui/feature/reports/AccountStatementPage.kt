@@ -22,9 +22,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -45,8 +45,9 @@ import com.maymoney.app.ui.feature.home.WebText
 
 /**
  * صورتحساب تمام‌صفحهٔ بانک/صندوق (`A9` در 067 + لایه‌های 098 سربرگ، 156 کارت ردیف، 210 قاب تمام‌صفحه) تیره/روشن: سربرگ با لوگو،
- * نام بانک و «حساب بانکی»/«شماره حساب: …»/«صندوق نقدینگی»، دکمه‌های چیدمان، «PDF / اشتراک» و بستن؛ سطر جمع گردش باز/بسته؛
- * سرستون‌ها؛ کارت ردیف‌ها و ماندهٔ ابتدای دوره همان کارت‌های «گزارش صورتحساب». ابعاد از مرجع
+ * نام بانک و «حساب بانکی»/«شماره حساب: …»/«صندوق نقدینگی»، دکمه‌های چیدمان، «PDF / اشتراک» و بستن؛ سطر جمع گردش باز/بسته
+ * (مبلغ‌های بلند کوچک می‌شوند، B191)؛ راهنمای ستون‌ها؛ UI-M3: روزها با سربرگ چسبان و کارت ردیف‌های فشرده و ماندهٔ ابتدای دوره همان
+ * فهرست «گزارش صورتحساب» ([statementDays]). ابعاد از مرجع
  * `docs/references/phaseC/home-account-statement{,-collapsed}-*`. «PDF / اشتراک» ([onPdf]) = `__hesabnoShareOrExportStatement` (خروجی C-9b، `StatementExportRules.accountStatementShare`).
  */
 @Composable
@@ -68,25 +69,22 @@ internal fun AccountStatementPage(
     ) {
         Header(ui, s, onClose, onSort, onPdf)
         if (ui.expanded) Summary(ui, s, onSummary) else Collapsed(ui, s, onSummary)
-        Row(
+        // UI-M3: به‌جای سه ستون «تاریخ / مبلغ گردش / مانده لحظه‌ای» راهنمای کوتاه؛ تاریخ در سربرگ چسبان هر روز است.
+        Box(
             Modifier.padding(horizontal = 7.5.dp).fillMaxWidth().height(28.8.dp)
                 .clip(RoundedCornerShape(bottomStart = 11.25.dp, bottomEnd = 11.25.dp)).background(p.ColumnsBg).padding(horizontal = 9.375.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            listOf("تاریخ" to Alignment.CenterStart, "مبلغ گردش" to Alignment.Center, "مانده لحظه‌ای" to Alignment.CenterEnd).forEach { (t, a) ->
-                Box(Modifier.weight(1f), contentAlignment = a) { WebText(t, 11f, s.columns, FontWeight.Bold, lineHeight = 16.5f) }
-            }
-        }
+            contentAlignment = Alignment.Center,
+        ) { StatementColumnsLegend(ui.themeRaw) }
         val opening = ui.opening
-        val items = buildList<Pair<Float, @Composable () -> Unit>> {
-            if (opening != null && !ui.desc) add(OPENING_HEIGHT to { OpeningCard(opening, p) })
-            ui.rows.forEach { r -> add(rowHeight(r, compact = true) to { RowCard(r, p, compact = true) { onRow(r.position) } }) }
-            if (opening != null && ui.desc) add(OPENING_HEIGHT to { OpeningCard(opening, p) })
-        }
-        Box(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState())) {
-            EiStack(5.625.dp, Modifier.padding(horizontal = 7.5.dp), top = 7.5.dp, bottom = 7.5.dp, heights = items.map { it.first.dp }) {
-                items.forEach { (h, content) -> Box(Modifier.fillMaxWidth().height(h.dp)) { content() } }
-            }
+        val days = remember(ui.rows) { StatementDays.group(ui.rows) }
+        // UI-M3: ردیف‌ها گروه‌بندی‌شده بر پایهٔ روز با سربرگ چسبان زیر سطر جمع/راهنما (LazyColumn، فقط ردیف‌های دیدنی ساخته می‌شوند).
+        LazyColumn(
+            Modifier.fillMaxWidth().weight(1f).testTag("home-account-statement-list"),
+            contentPadding = PaddingValues(bottom = 7.5.dp),
+        ) {
+            if (opening != null && !ui.desc) item(key = "opening", contentType = "opening") { OpeningRowCard(opening, ui.themeRaw, 7.5.dp) }
+            statementDays(days, ui.themeRaw, s.page, 7.5.dp, onRow)
+            if (opening != null && ui.desc) item(key = "opening", contentType = "opening") { OpeningRowCard(opening, ui.themeRaw, 7.5.dp) }
         }
     }
 }
@@ -163,7 +161,8 @@ private fun androidx.compose.foundation.layout.RowScope.SummaryCell(label: Strin
         Column(Modifier.weight(1f).padding(horizontal = 3.75.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             WebText(label, 10f, s.muted, lineHeight = 13.3333f)
             Spacer(Modifier.height(2.25.dp))
-            WebText(value, 11.25f, color, weight, lineHeight = 15f, mono = true)
+            // B191 (UI-M3): مبلغ بلند (مثلاً «۱,۹۳۶,۷۱۸,۵۴۰ ریال») کوچک می‌شود تا کامل دیده شود، نه بریده.
+            FitAmountText(value, 11.25f, color, weight, lineHeight = 15f)
         }
         if (divider) Box(Modifier.width(1.dp).fillMaxHeight().background(s.line))
     }

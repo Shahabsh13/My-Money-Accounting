@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -212,7 +213,7 @@ private fun Txt(
             fontFamily = Vazirmatn, fontWeight = weight, fontSize = sizePx.sp, lineHeight = lineHeight.sp, color = color,
             textDecoration = if (struck) TextDecoration.LineThrough else null, textDirection = TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-            textMotion = WebMetrics.Motion, fontFeatureSettings = "tnum",
+            textMotion = WebMetrics.Motion, fontFeatureSettings = PROPORTIONAL_DIGITS,
         ),
     )
 }
@@ -235,7 +236,7 @@ private fun Para(
             fontFamily = Vazirmatn, fontWeight = weight, fontSize = sizePx.sp, lineHeight = lineHeight.sp, color = color,
             textAlign = align, textDirection = TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-            textMotion = WebMetrics.Motion, fontFeatureSettings = "tnum",
+            textMotion = WebMetrics.Motion, fontFeatureSettings = PROPORTIONAL_DIGITS,
         ),
     )
 }
@@ -373,7 +374,7 @@ private fun fitSize(text: String, available: Dp): Float {
         var s = 13.125f
         fun width(v: Float) = measurer.measure(
             text,
-            TextStyle(fontFamily = Vazirmatn, fontWeight = FontWeight.Black, fontSize = v.sp, fontFeatureSettings = "tnum", textDirection = TextDirection.Rtl),
+            TextStyle(fontFamily = Vazirmatn, fontWeight = FontWeight.Black, fontSize = v.sp, fontFeatureSettings = PROPORTIONAL_DIGITS, textDirection = TextDirection.Rtl),
             softWrap = false,
         ).size.width
         while (s > 7f && width(s) > max + 0.5f) s = maxOf(7f, s - 0.5f)

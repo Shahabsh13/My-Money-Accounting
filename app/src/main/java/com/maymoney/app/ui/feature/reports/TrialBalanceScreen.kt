@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.ui.components.TABLE_DIGITS
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -374,7 +375,7 @@ private fun textWidth(text: String, size: Float, weight: FontWeight, mono: Boole
             text,
             TextStyle(
                 // همان advanceهای خطی متن رسم‌شده (WebMetrics.Motion)؛ بی آن Compose متن را ~۲٪ باریک‌تر می‌سنجد و ستون‌ها تنگ می‌شوند.
-                fontFamily = Vazirmatn, fontWeight = weight, fontSize = size.sp, fontFeatureSettings = "tnum", textMotion = WebMetrics.Motion,
+                fontFamily = Vazirmatn, fontWeight = weight, fontSize = size.sp, fontFeatureSettings = TABLE_DIGITS, textMotion = WebMetrics.Motion,
                 letterSpacing = if (mono) MONO_TRACKING.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
             ),
             softWrap = false, maxLines = 1,
@@ -508,9 +509,9 @@ private fun NumberCells(cells: List<TrialCellUi>, cols: TrialColumns, p: TrialPa
             if (cell.invalid) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     WebText("⚠", 11.25f, p.Amber, FontWeight.Black, lineHeight = 15f, modifier = Modifier.semantics { contentDescription = INVALID_AMOUNT_LABEL })
-                    WebText(cell.text, 11.25f, color, weight, lineHeight = 18f, letterSpacingPx = MONO_TRACKING)
+                    WebText(cell.text, 11.25f, color, weight, lineHeight = 18f, letterSpacingPx = MONO_TRACKING, tabular = true)
                 }
-            } else WebText(cell.text, 11.25f, color, weight, lineHeight = 18f, letterSpacingPx = MONO_TRACKING)
+            } else WebText(cell.text, 11.25f, color, weight, lineHeight = 18f, letterSpacingPx = MONO_TRACKING, tabular = true)
         }
     }
 }

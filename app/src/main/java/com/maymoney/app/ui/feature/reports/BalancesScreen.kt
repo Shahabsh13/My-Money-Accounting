@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -194,7 +195,7 @@ private fun WrapTitle(text: String, color: Color) {
                 androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None,
             ),
             textMotion = if (LocalWebTextMetrics.current) com.maymoney.app.ui.components.WebText.Motion else null,
-            fontFeatureSettings = if (LocalWebTabularDigits.current) "tnum" else null,
+            fontFeatureSettings = PROPORTIONAL_DIGITS,
         ),
     )
 }

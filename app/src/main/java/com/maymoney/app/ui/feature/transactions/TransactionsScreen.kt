@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.transactions
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -411,7 +412,7 @@ private fun DayHeader(row: TransactionListRowUi.Day) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
             LucideIcon(Lucide.Calendar, 13.dp, palette.DayIcon)
             // رقم‌های تاریخ `font-mono` (`tabular-nums`) دارند.
-            StyledText(digitStyled(row.label, SpanStyle(color = palette.DayDateDigits, fontFeatureSettings = "tnum")), 13f, palette.DayDate, FontWeight.Bold, lineHeight = 17.3f)
+            StyledText(digitStyled(row.label, SpanStyle(color = palette.DayDateDigits, fontFeatureSettings = PROPORTIONAL_DIGITS)), 13f, palette.DayDate, FontWeight.Bold, lineHeight = 17.3f)
         }
         Box(Modifier.weight(1f).widthIn(min = 20.dp).height(1.dp).background(palette.DayRule))
         WebText(row.balanceText, 12f, palette.DayBalance, palette.DayBalanceWeight, lineHeight = 18f, mono = true)
@@ -653,7 +654,7 @@ private fun StyledText(
             textDirection = TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             textMotion = WebMetrics.Motion,
-            fontFeatureSettings = if (mono || LocalWebTabularDigits.current) "tnum" else null,
+            fontFeatureSettings = PROPORTIONAL_DIGITS,
         ),
     )
 }

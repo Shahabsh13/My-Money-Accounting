@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.projects
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -188,7 +189,7 @@ private fun T(
             fontSize = size.sp,
             lineHeight = lineHeight.sp,
             color = color,
-            fontFeatureSettings = if (mono) "tnum" else null,
+            fontFeatureSettings = PROPORTIONAL_DIGITS,
             textDirection = TextDirection.Rtl,
             textAlign = align,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),

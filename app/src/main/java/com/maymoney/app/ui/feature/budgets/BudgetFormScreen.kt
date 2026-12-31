@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.budgets
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -152,7 +153,7 @@ private fun textStyle(size: Float, lineHeight: Float, color: Color, weight: Font
         textDirection = if (ltr) TextDirection.Ltr else TextDirection.Rtl,
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
         textMotion = WebMetrics.Motion,
-        fontFeatureSettings = if (mono) "tnum" else null,
+        fontFeatureSettings = PROPORTIONAL_DIGITS,
     )
 
 /** فرم تمام‌صفحه (`fixed inset-0 z-50 … hesabno-fullpage-layer`)؛ ابعاد از dump مرجع `budget-form-*`. */
@@ -435,7 +436,7 @@ private fun ThresholdBox(form: BudgetFormUiState, p: BudgetFormPalette, onThresh
         Text(
             text = buildAnnotatedString {
                 append("هنگامی که مخارج به ")
-                withStyle(SpanStyle(color = p.DescriptionNumber, fontFeatureSettings = "tnum")) { append(form.thresholdNumber) }
+                withStyle(SpanStyle(color = p.DescriptionNumber, fontFeatureSettings = PROPORTIONAL_DIGITS)) { append(form.thresholdNumber) }
                 append(" درصد سقف تعیین‌شده برسد، رنگ کارت به هشدار زرد تغییر می‌یابد.")
             },
             modifier = Modifier.fillMaxWidth().webLineBox(10f, 15f),

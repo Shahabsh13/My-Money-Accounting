@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.more
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -229,7 +230,7 @@ private fun VersionLine(state: MoreUiState, palette: MorePalette) {
         // span `font-mono` با `unicode-bidi: isolate` (CSS 235).
         append('\u2068')
         // `font-mono` = وزیرمتن + tnum.
-        withStyle(SpanStyle(color = palette.VersionDigits, fontFeatureSettings = "tnum")) { append(state.versionNumber) }
+        withStyle(SpanStyle(color = palette.VersionDigits, fontFeatureSettings = PROPORTIONAL_DIGITS)) { append(state.versionNumber) }
         append('\u2069')
     }
     Text(

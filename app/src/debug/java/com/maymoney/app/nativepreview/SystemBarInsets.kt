@@ -8,7 +8,6 @@ import android.graphics.drawable.Drawable
 import android.os.Build
 import android.view.View
 import android.view.Window
-import android.widget.FrameLayout
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -21,7 +20,7 @@ import com.maymoney.app.ui.components.SystemBarStyle
  *
  * D1 (نمونهٔ طراحی ۲، UI-M2؛ تأیید مالک ۲۰۲۶-۱۲-۳۰ ۲۲:۴۰): نوارهای سیستم هم‌رنگ برنامه، بی نوار سیاه. padding ریشه (B160/B182) همان
  * است؛ فقط رنگ‌های ناحیهٔ padding عوض می‌شوند: نوار پایین (ناوبری) = زمینهٔ ریشه ([applyStyle] ⇒ رنگ نوار زبانه‌ها یا صفحه) و نوار
- * بالا (وضعیت) = نوار رنگی [TopBand] به بلندی inset بالا (رنگ سربرگ)، با آیکون تیره روی رنگ روشن و آیکون روشن روی رنگ تیره.
+ * بالا (وضعیت) = نوار بالایی زمینهٔ ریشه ([Bars]) به بلندی inset بالا (رنگ سربرگ)، با آیکون تیره روی رنگ روشن و آیکون روشن روی رنگ تیره.
  */
 object SystemBarInsets {
     const val BACKGROUND: Int = 0xFF0C1F1D.toInt()
@@ -31,13 +30,16 @@ object SystemBarInsets {
     fun of(insets: WindowInsetsCompat): Insets = insets.getInsets(TYPES)
 
     fun install(root: View) {
-        root.setBackgroundColor(BACKGROUND)
-        val band = TopBand(BACKGROUND)
-        (root as? FrameLayout)?.foreground = band
+        // N13/B190: هر دو رنگ در زمینهٔ ریشه کشیده می‌شوند. پیش‌تر نوار بالا foreground ریشه بود؛ اما `android.R.id.content` در
+        // `screen_simple` سیستم `foregroundInsidePadding=false` و `foregroundGravity=fill_horizontal|top` دارد، پس foreground از زیر
+        // padding بالا (یعنی از y = inset بالا) شروع می‌شد: ناحیهٔ نوار وضعیت رنگ پایین می‌گرفت و نوار رنگی دوم، به همان بلندی، روی سربرگ
+        // صفحه‌ها می‌افتاد (inset بالا دوبار دیده می‌شد). مرز زمینه همیشه کل نما (0,0,w,h) است، پس نوار دقیقاً روی ناحیهٔ padding بالاست.
+        val bars = Bars(BACKGROUND, BACKGROUND)
+        root.background = bars
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val i = of(insets)
             v.setPadding(i.left, i.top, i.right, i.bottom)
-            band.height = i.top
+            bars.topHeight = i.top
             WindowInsetsCompat.CONSUMED
         }
     }
@@ -59,8 +61,9 @@ object SystemBarInsets {
 
     /** D1: رنگ نوار وضعیت (بالا) و ناوبری (پایین) و رنگ آیکون‌های سیستم. */
     fun applyStyle(root: View, window: Window?, style: SystemBarStyle) {
-        root.setBackgroundColor(style.bottomArgb)
-        ((root as? FrameLayout)?.foreground as? TopBand)?.color = style.topArgb
+        val bars = root.background as? Bars ?: Bars(style.topArgb, style.bottomArgb).also { root.background = it }
+        bars.topColor = style.topArgb
+        bars.bottomColor = style.bottomArgb
         if (window != null) {
             val controller = WindowCompat.getInsetsController(window, window.decorView)
             controller.isAppearanceLightStatusBars = style.darkStatusIcons
@@ -68,18 +71,31 @@ object SystemBarInsets {
         }
     }
 
-    /** نوار رنگی بالای ریشه به بلندی inset نوار وضعیت؛ روی فرزندان نمی‌افتد چون آن‌ها زیر padding بالا چیده می‌شوند. */
-    class TopBand(initial: Int) : Drawable() {
-        private val paint = Paint().apply { color = initial }
-        var color: Int
-            get() = paint.color
+    /**
+     * زمینهٔ ریشه (D1، N13/B190): کل نما به رنگ [bottomColor] (ناحیهٔ نوار ناوبری و زیر صفحه‌ها) و نوار بالایی به بلندی [topHeight]
+     * (inset بالا، ناحیهٔ نوار وضعیت) به رنگ [topColor]. زمینه زیر فرزندان کشیده می‌شود و فرزندان (ComposeView) زیر padding بالا
+     * چیده می‌شوند، پس نوار بالا هیچ‌وقت روی محتوا نمی‌افتد.
+     */
+    class Bars(top: Int, bottom: Int) : Drawable() {
+        private val topPaint = Paint().apply { color = top }
+        private val bottomPaint = Paint().apply { color = bottom }
+        var topColor: Int
+            get() = topPaint.color
             set(value) {
-                if (paint.color != value) {
-                    paint.color = value
+                if (topPaint.color != value) {
+                    topPaint.color = value
                     invalidateSelf()
                 }
             }
-        var height: Int = 0
+        var bottomColor: Int
+            get() = bottomPaint.color
+            set(value) {
+                if (bottomPaint.color != value) {
+                    bottomPaint.color = value
+                    invalidateSelf()
+                }
+            }
+        var topHeight: Int = 0
             set(value) {
                 if (field != value) {
                     field = value
@@ -87,16 +103,23 @@ object SystemBarInsets {
                 }
             }
 
+        /** ناحیهٔ نوار بالا در مختصات نمای ریشه (از لبهٔ بالای نما، نه از زیر padding). */
+        fun topBandRect(): android.graphics.Rect =
+            android.graphics.Rect(bounds.left, bounds.top, bounds.right, bounds.top + topHeight.coerceAtMost(bounds.height()))
+
         override fun draw(canvas: Canvas) {
-            if (height > 0) canvas.drawRect(bounds.left.toFloat(), bounds.top.toFloat(), bounds.right.toFloat(), (bounds.top + height).toFloat(), paint)
+            canvas.drawRect(bounds, bottomPaint)
+            if (topHeight > 0) canvas.drawRect(topBandRect(), topPaint)
         }
 
         override fun setAlpha(alpha: Int) {
-            paint.alpha = alpha
+            topPaint.alpha = alpha
+            bottomPaint.alpha = alpha
         }
 
         override fun setColorFilter(colorFilter: ColorFilter?) {
-            paint.colorFilter = colorFilter
+            topPaint.colorFilter = colorFilter
+            bottomPaint.colorFilter = colorFilter
         }
 
         @Deprecated("Deprecated in Java")

@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.loans
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -222,7 +223,7 @@ private fun WrapText(
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             textMotion = if (metrics) WebMetrics.Motion else null,
             // `font-mono` WebView = وزیرمتن + tnum (درس ۲ A-1).
-            fontFeatureSettings = if (mono) "tnum" else null,
+            fontFeatureSettings = PROPORTIONAL_DIGITS,
         ),
     )
 }
@@ -490,7 +491,7 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
                             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
                             textMotion = if (metrics) WebMetrics.Motion else null,
                             // تاریخ و شمار اقساط `font-mono` هستند؛ tnum فقط روی ارقام اثر دارد.
-                            fontFeatureSettings = "tnum",
+                            fontFeatureSettings = PROPORTIONAL_DIGITS,
                         ),
                     )
                 }

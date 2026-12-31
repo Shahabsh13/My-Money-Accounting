@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.fiscal
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,7 +46,7 @@ internal fun fiscalStyle(
     lineHeight = lineHeight.sp,
     letterSpacing = if (tracking != 0f) tracking.em else TextStyle.Default.letterSpacing,
     color = color,
-    fontFeatureSettings = if (mono) "tnum" else null,
+    fontFeatureSettings = PROPORTIONAL_DIGITS,
     textDirection = TextDirection.Rtl,
     textAlign = align,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),

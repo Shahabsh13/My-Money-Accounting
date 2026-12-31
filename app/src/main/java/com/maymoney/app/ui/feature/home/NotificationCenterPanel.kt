@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.home
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -144,7 +145,7 @@ private fun Paragraph(text: String, size: Float, lineHeight: Float, color: Color
             lineHeight = lineHeight.sp,
             color = color,
             textDirection = TextDirection.Rtl,
-            fontFeatureSettings = "tnum",
+            fontFeatureSettings = PROPORTIONAL_DIGITS,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
         ),
     )

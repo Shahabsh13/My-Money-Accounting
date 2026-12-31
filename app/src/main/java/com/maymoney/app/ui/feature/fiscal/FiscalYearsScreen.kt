@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.fiscal
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -222,7 +223,7 @@ private fun PeriodCard(ui: FiscalCardUi, p: FiscalYearsPalette, modifier: Modifi
                     FT("عنوان", 11.25f, p.Label, FontWeight.Medium, 15f, modifier = Modifier.cssHeight(15f))
                     CssGap(1.875f)
                     Row(Modifier.cssHeight(26.25f)) {
-                        FT(card.titleText, 16.875f, p.CardTitle, FontWeight.Black, 26.25f, mono = true, tracking = 0.025f, modifier = Modifier.alignByBaseline())
+                        FT(card.titleText, 16.875f, p.CardTitle, FontWeight.Black, 26.25f, mono = true, modifier = Modifier.alignByBaseline())
                         if (card.showsYearBadge) {
                             Spacer(Modifier.width(5.625.dp))
                             FT("سال مالی", 11f, p.Label, FontWeight.Normal, 16.5f, modifier = Modifier.alignByBaseline())
@@ -300,7 +301,7 @@ private fun Footer(ui: FiscalCardUi, p: FiscalYearsPalette) {
         val text = buildAnnotatedString {
             append(card.footerLabel)
             append(" ")
-            withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum", color = if (open) color else p.ClosedAmount)) {
+            withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontFeatureSettings = PROPORTIONAL_DIGITS, color = if (open) color else p.ClosedAmount)) {
                 append(ui.footerAmountText)
             }
         }

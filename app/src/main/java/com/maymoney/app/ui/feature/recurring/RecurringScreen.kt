@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.recurring
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -192,7 +193,7 @@ private fun style(size: Float, color: Color, weight: FontWeight, lineHeight: Flo
     fontSize = size.sp,
     lineHeight = lineHeight.sp,
     color = color,
-    fontFeatureSettings = if (mono) "tnum" else null,
+    fontFeatureSettings = PROPORTIONAL_DIGITS,
     textDirection = TextDirection.Rtl,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
     // این صفحه همیشه LocalWebTextMetrics را روشن می‌دهد (A-1)؛ advanceهای خطی مثل Blink.
@@ -291,7 +292,7 @@ private fun RecurringBody(
             Text(
                 text = buildAnnotatedString {
                     withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                        withStyle(SpanStyle(fontFeatureSettings = "tnum")) { append(state.dueText) }
+                        withStyle(SpanStyle(fontFeatureSettings = PROPORTIONAL_DIGITS)) { append(state.dueText) }
                         append(" تراکنش دوره‌ای")
                     }
                     append(" آماده ثبت یا سررسید شده‌اند.")

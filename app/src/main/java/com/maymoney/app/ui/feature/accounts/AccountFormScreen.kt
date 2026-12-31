@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.accounts
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -189,7 +190,7 @@ private fun fieldStyle(size: Float, lineHeight: Float, color: Color, weight: Fon
     textDirection = if (ltr) TextDirection.Ltr else TextDirection.Rtl,
     textAlign = if (ltr) TextAlign.Left else TextAlign.Start,
     textMotion = WebMetrics.Motion,
-    fontFeatureSettings = if (mono) "tnum" else null,
+    fontFeatureSettings = PROPORTIONAL_DIGITS,
     letterSpacing = if (mono && ltr) (size * 0.05f).sp else 0.sp,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
 )

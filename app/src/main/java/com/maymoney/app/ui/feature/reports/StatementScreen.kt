@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -18,6 +19,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
@@ -29,7 +32,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
@@ -67,8 +69,8 @@ import com.maymoney.app.ui.theme.Vazirmatn
 
 /**
  * «گزارش صورتحساب» (`mS` + لایهٔ 156، بند 9-5) تیره/روشن: نوار بالا، کارت انتخاب و «مانده کل فعلی»، بازه و پنج گزینهٔ سریع،
- * جست‌وجو و چیدمان، حالت خالی با «انتخاب سریع گروه‌های اصلی»، ستون‌ها، کارت ردیف‌ها (طرف حساب، توضیحات، برچسب‌ها) و ماندهٔ ابتدای
- * دوره، برگهٔ انتخاب حساب و «تنظیمات پیشرفته صورتحساب». ابعاد از مرجع `reports-statement{,-empty}-*`؛ فقط-خواندنی.
+ * جست‌وجو و چیدمان، حالت خالی با «انتخاب سریع گروه‌های اصلی»، راهنمای ستون‌ها، روزها با سربرگ چسبان و کارت ردیف‌های فشرده
+ * (UI-M3، [statementDays]: طرف حساب، توضیحات، برچسب‌ها، مبلغ و مانده) و ماندهٔ ابتدای دوره، برگهٔ انتخاب حساب و «تنظیمات پیشرفته صورتحساب». ابعاد از مرجع `reports-statement{,-empty}-*`؛ فقط-خواندنی.
  */
 @Composable
 fun StatementScreen(
@@ -111,21 +113,26 @@ fun StatementScreen(
         Box(modifier.fillMaxSize().background(p.Page)) {
             // چیدمان کسری (درس 9-4): سربرگ ۴۶ (مرز پایین درون آن)، کارت انتخاب ۵۸٫۳، بلوک بازه ۸۰٫۱۲۵، هر بخش mb-2 (۷٫۵)؛
             // حالت خالی my-4 (۱۵) هم دارد که در ستون flex روی هم جمع می‌شود (۲۲٫۵).
-            Box(
-                Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).verticalScroll(rememberScrollState())
-                    .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp + 90.dp),
+            // UI-M3: صفحه یک LazyColumn است تا سربرگ روزهای ردیف‌ها چسبان باشد (`stickyHeader`) و فقط ردیف‌های دیدنی ساخته شوند؛
+            // بخش‌های بالا (نوار، کارت انتخاب، بازه) همان چیدمان کسری و فاصله‌های قبل را دارند.
+            LazyColumn(
+                Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).testTag("statement-list"),
+                contentPadding = PaddingValues(top = 15.dp, bottom = 105.dp + 90.dp),
             ) {
                 if (state.loaded) {
                     val empty = state.head == null
-                    EiStack(0.dp, heights = listOf(46.dp, 7.5.dp, 58.3.dp, 7.5.dp, PERIOD_HEIGHT.dp, if (empty) 22.5.dp else 7.5.dp, null)) {
-                        TopBar(p, onBack, onOpenSettings, onExport, onExportPdf)
-                        Spacer(Modifier.height(7.5.dp))
-                        SelectionCard(state, p, onOpenPicker)
-                        Spacer(Modifier.height(7.5.dp))
-                        PeriodBlock(state, p, onPeriod, onSearch, onSort)
-                        Spacer(Modifier.height(if (empty) 22.5.dp else 7.5.dp))
-                        if (empty) EmptyState(p, onGroup, onOpenPicker) else Rows(state, p, onDocument)
+                    item(key = "top", contentType = "top") {
+                        EiStack(0.dp, Modifier.padding(horizontal = 15.dp), heights = listOf(46.dp, 7.5.dp, 58.3.dp, 7.5.dp, PERIOD_HEIGHT.dp, if (empty) 22.5.dp else 7.5.dp)) {
+                            TopBar(p, onBack, onOpenSettings, onExport, onExportPdf)
+                            Spacer(Modifier.height(7.5.dp))
+                            SelectionCard(state, p, onOpenPicker)
+                            Spacer(Modifier.height(7.5.dp))
+                            PeriodBlock(state, p, onPeriod, onSearch, onSort)
+                            Spacer(Modifier.height(if (empty) 22.5.dp else 7.5.dp))
+                        }
                     }
+                    if (empty) item(key = "empty", contentType = "empty") { Box(Modifier.padding(horizontal = 15.dp)) { EmptyState(p, onGroup, onOpenPicker) } }
+                    else rows(state, p, onDocument)
                 }
             }
             HomeBottomNav(modifier = Modifier.align(Alignment.BottomCenter), onAction = onAction, activeIndex = 2, onHome = onHome)
@@ -194,7 +201,7 @@ private fun ExportToast(text: String, p: LedgerReportsPalette, light: Boolean) {
                     textDirection = TextDirection.Rtl,
                     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
                     textMotion = if (metrics) WebMetrics.Motion else null,
-                    fontFeatureSettings = if (LocalWebTabularDigits.current) "tnum" else null,
+                    fontFeatureSettings = PROPORTIONAL_DIGITS,
                 ),
             )
         }
@@ -212,19 +219,6 @@ private fun Logo(bytes: ByteArray?, size: Dp, fallback: String, fallbackSize: Fl
 private fun NatureBadge(text: String, tone: String, p: LedgerReportsPalette, size: Float = 9f) {
     val (bg, fg) = when (tone) { "bed" -> p.EmeraldBg to p.Emerald; "bes" -> p.RoseBg to p.Rose; else -> p.Box850 to p.Muted }
     Box(Modifier.box(bg, null, 3.75.dp).padding(horizontal = 3.75.dp), contentAlignment = Alignment.Center) { WebText(text, size, fg, FontWeight.Bold, lineHeight = size * 1.5f) }
-}
-
-/** نشان «بد/بس» ردیف‌ها و ابتدای دوره: `text-[8.5px] px-1 py-0.2 border` (۱۶٫۷ × ۱۶ در مرجع). */
-@Composable
-private fun RowNatureBadge(text: String, tone: String, p: LedgerReportsPalette) {
-    val (bg, fg, border) = when (tone) {
-        "bed" -> Triple(p.NatureBedBg, p.NatureBedText, p.NatureBedBorder)
-        "bes" -> Triple(p.RoseBg, p.Rose, p.RoseBorder)
-        else -> Triple(p.Box850, p.Muted, p.Line)
-    }
-    Box(Modifier.height(16.dp).box(bg, border, 3.75.dp).padding(horizontal = 3.75.dp + 1.dp), contentAlignment = Alignment.Center) {
-        WebText(text, 8.5f, fg, FontWeight.Bold, lineHeight = 11.3333f)
-    }
 }
 
 @Composable
@@ -382,172 +376,33 @@ private fun QuickRow(items: List<Triple<String, String, Lucide>>, p: LedgerRepor
     }
 }
 
-/** ارتفاع کارت ردیف: p-2 با مرز (۸٫۵ × ۲) + سطر بالا ۲۱٫۲۵ + mb ۳٫۷۵ + طرف حساب ۳۵٫۲۵ = ۷۷٫۲۵؛ توضیحات ۳٫۷۵ + ۲۶٫۲۲۵؛ برچسب‌ها ۳٫۷۵ + (۲۳ یا ۲۵٫۲ با برچسب پروژه/عضو). */
-private fun rowHeights(r: StatementRowUi, compact: Boolean = false): List<Dp> = buildList {
-    add(21.25.dp); add(3.75.dp); add(35.25.dp)
-    if (r.notes != null) { add(3.75.dp); add(26.225.dp) }
-    if (r.chips.isNotEmpty()) { add(3.75.dp); add(chipsHeight(r, compact).dp) }
-}
-
-/** [compact]: برچسب‌های صورتحساب تمام‌صفحه (`A9`: `flex-wrap gap-1 pt-0.5`) = ۱٫۸۷۵ + ۱۵٫۵؛ گزارش (`py-1`) ۲۳ / ۲۵٫۲. */
-private fun chipsHeight(r: StatementRowUi, compact: Boolean = false): Float =
-    if (compact) (if (r.chips.any { it.kind == "project" }) 19.575f else 17.375f)
-    else if (r.chips.any { it.kind == "project" || it.kind == "family" }) 25.2f else 23f
-
-internal fun rowHeight(r: StatementRowUi, compact: Boolean = false): Float = 17f + rowHeights(r, compact).sumOf { it.value.toDouble() }.toFloat()
-
-@Composable
-private fun Rows(state: StatementUiState, p: LedgerReportsPalette, onDocument: (Int) -> Unit) {
-    // `space-y-2`: سرستون‌ها (pt-1 + ۲۹٫۸ + mb-2) و ردیف‌ها با `space-y-1.5` (کارت‌ها mb ۵٫۶۲۵ که روی هم می‌افتند)؛ چیدمان کسری.
-    val opening = state.opening
-    val items = buildList<Pair<Float, @Composable () -> Unit>> {
-        if (opening != null && opening.onTop) add(OPENING_HEIGHT to { OpeningCard(opening, p) })
-        state.rows.forEach { r -> add(rowHeight(r) to { RowCard(r, p) { onDocument(r.position) } }) }
-        state.emptyText?.let { t ->
-            add(-1f to {
-                Column(Modifier.fillMaxWidth().box(p.Box850, p.Line, 15.dp).padding(22.5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    WebText(t, 11.25f, p.Muted, lineHeight = 15f)
-                    WebText("می‌توانید با دکمه‌های بازه زمانی بالا یا دکمه تنظیمات، بازه تاریخ را تغییر دهید.", 10f, p.Muted500, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
-                }
-            })
-        }
-        if (opening != null && !opening.onTop) add(OPENING_HEIGHT to { OpeningCard(opening, p) })
-    }
-    EiStack(
-        5.625.dp, Modifier.padding(horizontal = 11.25.dp), top = 3.75.dp,
-        heights = listOf<Dp?>(29.8.dp + 7.5.dp - 5.625.dp) + items.map { (h, _) -> if (h < 0) null else h.dp },
-    ) {
-        Row(Modifier.fillMaxWidth().height(29.8.dp).box(p.ColumnsBg, p.ColumnsBorder, 11.25.dp).padding(horizontal = 10.375.dp), verticalAlignment = Alignment.CenterVertically) {
-            listOf("تاریخ" to Alignment.CenterStart, "مبلغ گردش" to Alignment.Center, "مانده لحظه‌ای" to Alignment.CenterEnd).forEach { (t, a) ->
-                Box(Modifier.weight(1f), contentAlignment = a) { WebText(t, 11f, p.ColumnsText, FontWeight.Bold, lineHeight = 16.5f) }
-            }
-        }
-        items.forEach { (h, content) -> Box(if (h < 0) Modifier.fillMaxWidth() else Modifier.fillMaxWidth().height(h.dp)) { content() } }
-    }
-}
-
-@Composable
-internal fun RowCard(r: StatementRowUi, p: LedgerReportsPalette, compact: Boolean = false, onClick: () -> Unit) {
-    EiStack(
-        0.dp,
-        Modifier.fillMaxSize().box(Color.Transparent, if (r.reversal) p.AmberBorder else p.RowBorder, 11.25.dp)
-            .background(Brush.linearGradient(listOf(p.RowStart, p.RowEnd))).tap(onClick).padding(horizontal = 8.5.dp).testTag("statement-row"),
-        top = 8.5.dp, bottom = 8.5.dp, heights = rowHeights(r, compact),
-    ) {
-        Column(Modifier.fillMaxWidth().height(21.25.dp)) {
-            Row(Modifier.fillMaxWidth().height(15.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) { WebText(r.dateText, 11.25f, p.RowDate, lineHeight = 15f, mono = true) }
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (r.invalidAmount) WebText("⚠", 11.25f, p.Amber, FontWeight.Black, lineHeight = 15f, modifier = Modifier.semantics { contentDescription = INVALID_AMOUNT_LABEL })
-                        WebText(r.amountText, 11.25f, when (r.amountTone) { "emerald" -> p.Emerald; "rose" -> p.Rose; else -> p.Muted }, p.w(FontWeight.Bold), lineHeight = 15f, mono = true)
-                    }
-                }
-                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                    // مرجع: نشان درست کنار مبلغ (۳۴٫۸…۵۱٫۵ و ۵۱٫۵…۱۴۰٫۴)، بی فاصله؛ با gap ۳٫۷۵ جمع از ستون ۱۰۷٫۸ بیشتر می‌شد.
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        WebText(r.runningText, 11.25f, p.RunText, FontWeight.Bold, lineHeight = 15f, mono = true)
-                        r.natureText?.let { RowNatureBadge(it, r.natureTone, p) }
-                    }
-                }
-            }
-            Spacer(Modifier.height(5.25.dp))
-            Box(Modifier.fillMaxWidth().height(1.dp).background(p.RowDivider))
-        }
-        Spacer(Modifier.height(3.75.dp))
-        Row(Modifier.fillMaxWidth().height(35.25.dp).padding(start = 3.75.dp, end = 3.75.dp, top = 4.5.dp, bottom = 0.75.dp), horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(30.dp).box(p.PartyBg, p.PartyBorder, 11.25.dp), contentAlignment = Alignment.Center) { Logo(r.partyLogo, 22.dp, r.partyIcon, 14.25f) }
-            WebText(r.partyName, 10.5f, p.PartyName, p.w(FontWeight.ExtraBold), lineHeight = 15.75f, overflow = TextOverflow.Ellipsis)
-        }
-        r.notes?.let {
-            Spacer(Modifier.height(3.75.dp))
-            Row(
-                Modifier.fillMaxWidth().height(26.225.dp).box(p.NotesBg, p.NotesBorder, 8.25.dp).padding(horizontal = 9.25.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically,
-            ) {
-                WebText("توضیحات:", 9.75f, p.NotesLabel, p.w(FontWeight.ExtraBold), lineHeight = 14.625f)
-                WebText(it, 9.75f, p.NotesValue, p.w(FontWeight.SemiBold), lineHeight = 14.625f, overflow = TextOverflow.Ellipsis)
-            }
-        }
-        if (r.chips.isNotEmpty()) {
-            Spacer(Modifier.height(3.75.dp))
-            RowChips(r, p, compact)
-        }
-    }
-}
+/** فاصلهٔ افقی کارت‌های ردیف از لبهٔ صفحه: px-4 صفحه + mx-3 بخش‌ها. */
+private val ROWS_INSET = 15.dp + 11.25.dp
 
 /**
- * برچسب‌های ردیف (`flex-wrap gap-1 py-1`): پروژه/عضو خانواده به شکل `meta-chip` (۱۷٫۷، آیکن ۱۰، px ۳٫۹ + مرز، فاصلهٔ ۴٫۱) با
- * جداکنندهٔ ۱ × ۸٫۳ بعد از هر کدام؛ چک/اصلاحیه کهربایی (۱۵٫۵، آیکن ۹، px-1.5 + مرز، «چک» و شماره با فاصلهٔ ۱٫۸۷۵).
+ * UI-M3: سرستون (به شکل راهنمای کوتاه)، ابتدای دوره، روزها با سربرگ چسبان و کارت ردیف‌های فشرده ([statementDays])، پیام «سندی نیست».
+ * ترتیب همان ترتیب قبلی است (ابتدای دوره بالا/پایین بر پایهٔ [StatementOpeningUi.onTop]).
  */
-@Composable
-private fun RowChips(r: StatementRowUi, p: LedgerReportsPalette, compact: Boolean = false) {
-    Row(
-        Modifier.fillMaxWidth().height(chipsHeight(r, compact).dp).padding(top = if (compact) 1.875.dp else 3.75.dp, bottom = if (compact) 0.dp else 3.75.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        r.chips.forEachIndexed { i, c ->
-            val meta = c.kind == "project" || c.kind == "family"
-            if (meta) {
-                Row(
-                    Modifier.height(17.7.dp).box(p.MetaChipBg, p.MetaChipBorder, 5.625.dp).padding(horizontal = 4.9.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.1.dp), verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    LucideIcon(if (c.kind == "project") Lucide.FolderKanban else Lucide.Users, 10.dp, p.MetaChipIcon)
-                    WebText(c.text, 9f, p.MetaChipText, p.w(FontWeight.Bold), lineHeight = 11.7f)
-                }
-                // جداکننده با فاصلهٔ ۲٫۸ در هر سو (اندازه‌گیری مرجع: ۲۸۴٫۳ → ۲۸۱٫۵ و ۲۸۰٫۵ → ۲۷۷٫۸).
-                Spacer(Modifier.width(2.8.dp))
-                Box(Modifier.width(1.dp).height(8.3.dp).clip(CircleShape).background(p.RowDivider))
-                Spacer(Modifier.width(2.8.dp))
-            } else {
-                val (icon, color, bg) = if (c.kind == "reversal") Triple(Lucide.RotateCcw, p.Amber, p.AmberBg) else Triple(Lucide.FileCheck2, p.Amber, p.AmberBg)
-                Row(
-                    Modifier.height(15.5.dp).box(bg, p.AmberBorder, 3.75.dp).padding(horizontal = 6.625.dp),
-                    horizontalArrangement = Arrangement.spacedBy(1.875.dp), verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    LucideIcon(icon, 9.dp, color)
-                    val sp = c.text.indexOf(' ')
-                    if (c.kind == "check" && sp > 0) {
-                        WebText(c.text.substring(0, sp), 9f, color, FontWeight.Bold, lineHeight = 13.5f)
-                        WebText(c.text.substring(sp + 1), 9f, color, FontWeight.Bold, lineHeight = 13.5f, mono = true)
-                    } else WebText(c.text, 9f, color, FontWeight.Bold, lineHeight = 13.5f)
-                }
-                if (i < r.chips.lastIndex) Spacer(Modifier.width(3.75.dp))
+private fun androidx.compose.foundation.lazy.LazyListScope.rows(state: StatementUiState, p: LedgerReportsPalette, onDocument: (Int) -> Unit) {
+    val opening = state.opening
+    item(key = "columns", contentType = "columns") {
+        Box(
+            Modifier.padding(horizontal = ROWS_INSET).padding(top = 3.75.dp, bottom = 2.dp).fillMaxWidth().height(29.8.dp)
+                .box(p.ColumnsBg, p.ColumnsBorder, 11.25.dp).padding(horizontal = 10.375.dp),
+            contentAlignment = Alignment.Center,
+        ) { StatementColumnsLegend(state.themeRaw) }
+    }
+    if (opening != null && opening.onTop) item(key = "opening", contentType = "opening") { OpeningRowCard(opening, state.themeRaw, ROWS_INSET) }
+    statementDays(StatementDays.group(state.rows), state.themeRaw, p.Page, ROWS_INSET, onDocument)
+    state.emptyText?.let { t ->
+        item(key = "empty-text", contentType = "empty-text") {
+            Column(Modifier.padding(horizontal = ROWS_INSET).padding(top = 5.625.dp).fillMaxWidth().box(p.Box850, p.Line, 15.dp).padding(22.5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                WebText(t, 11.25f, p.Muted, lineHeight = 15f)
+                WebText("می‌توانید با دکمه‌های بازه زمانی بالا یا دکمه تنظیمات، بازه تاریخ را تغییر دهید.", 10f, p.Muted500, lineHeight = 15f, overflow = TextOverflow.Ellipsis)
             }
         }
     }
-}
-
-/** ابتدای دوره: p-2 با مرز + شبکهٔ سه ستونه ۱۵٫۷ + mb ۳٫۷۵ + خط بالا (۱ + pt ۱٫۸۷۵ + ۱۵) = ۵۴٫۳. */
-internal const val OPENING_HEIGHT = 54.325f
-
-@Composable
-internal fun OpeningCard(o: StatementOpeningUi, p: LedgerReportsPalette) {
-    EiStack(
-        0.dp,
-        Modifier.fillMaxSize().box(p.Opening, p.OpeningBorder, 11.25.dp).padding(horizontal = 8.5.dp).semantics { contentDescription = "مانده اولیه و افتتاحیه حساب" },
-        top = 8.5.dp, bottom = 8.5.dp, heights = listOf(15.7.dp, 3.75.dp, 17.875.dp),
-    ) {
-        Row(Modifier.fillMaxWidth().height(15.7.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) { WebText("ابتدای دوره", 11f, p.Text300, FontWeight.Bold, lineHeight = 14.6667f) }
-            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                WebText(o.amountText, 11.25f, when (o.amountTone) { "emerald" -> p.Emerald; "rose" -> p.Rose; else -> p.Muted }, p.w(FontWeight.Bold), lineHeight = 15f, mono = true)
-            }
-            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    WebText(o.runningText, 11.25f, p.RunText, FontWeight.Bold, lineHeight = 15f, mono = true)
-                    o.natureText?.let { RowNatureBadge(it, o.natureTone, p) }
-                }
-            }
-        }
-        Spacer(Modifier.height(3.75.dp))
-        Column(Modifier.fillMaxWidth().height(17.875.dp)) {
-            Box(Modifier.fillMaxWidth().height(1.dp).background(p.OpeningLine))
-            Spacer(Modifier.height(1.875.dp))
-            WebText("انتقال از دوره قبل", 10f, p.OpeningNote, lineHeight = 15f, mono = true)
-        }
-    }
+    if (opening != null && !opening.onTop) item(key = "opening", contentType = "opening") { OpeningRowCard(opening, state.themeRaw, ROWS_INSET) }
 }
 
 @Composable

@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.payambank
 
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -98,7 +99,7 @@ private fun paraStyle(size: Float, lineHeight: Float, color: Color, weight: Font
     fontFamily = Vazirmatn, fontWeight = weight, fontSize = size.sp, lineHeight = lineHeight.sp, color = color, textAlign = align,
     textDirection = TextDirection.Rtl, textMotion = WebMetrics.Motion,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-    fontFeatureSettings = if (mono) "tnum" else null,
+    fontFeatureSettings = PROPORTIONAL_DIGITS,
 )
 
 /** بند چندخطی (`<p>`). */
@@ -237,7 +238,7 @@ private fun AnalysisCard(r: SmsAnalysisUi, currency: String, w: PayambankWritePa
             // 240 مبلغ را در WebView تا ۷–۸px کوچک می‌کند؛ Native آن را خوانا (۱۵px) می‌کشد، در همان جعبهٔ سطر ۱۵px (ممیزی C-4b).
             Text(
                 buildAnnotatedString {
-                    withStyle(SpanStyle(fontWeight = FontWeight.Black, fontFeatureSettings = "tnum")) { append(r.amountText) }
+                    withStyle(SpanStyle(fontWeight = FontWeight.Black, fontFeatureSettings = PROPORTIONAL_DIGITS)) { append(r.amountText) }
                     append(" ")
                     withStyle(SpanStyle(fontSize = 11.25.sp, color = w.Muted, fontWeight = FontWeight.Normal)) { append(currency) }
                 },
@@ -398,7 +399,7 @@ private fun PatternCard(c: SmsPatternCardUi, w: PayambankWritePalette, onDelete:
             Text(
                 buildAnnotatedString {
                     append("کلمه کلیدی بانک: ")
-                    withStyle(SpanStyle(color = w.Keyword, fontFeatureSettings = "tnum")) { append(c.keyword) }
+                    withStyle(SpanStyle(color = w.Keyword, fontFeatureSettings = PROPORTIONAL_DIGITS)) { append(c.keyword) }
                 },
                 modifier = Modifier.webLineBox(11f, 16.5f),
                 style = paraStyle(11f, 16.5f, w.Muted, w.normal()),
