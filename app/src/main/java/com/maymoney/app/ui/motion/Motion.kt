@@ -101,6 +101,36 @@ object Motion {
     /** D7: یک گذر درخشش اسکلت بارگذاری خانه. */
     const val SHIMMER_MS: Int = 1300
 
+    /** UI-M8 (قفل، B211): لرزش افقی نقطه‌های PIN پس از رمز نادرست (dp، سه رفت‌وبرگشت میرا). */
+    const val LOCK_SHAKE_MS: Int = 380
+
+    fun lockShake(): FiniteAnimationSpec<Float> = androidx.compose.animation.core.keyframes {
+        durationMillis = LOCK_SHAKE_MS
+        0f at 0
+        -12f at 55
+        11f at 115
+        -8f at 175
+        6f at 240
+        -3f at 305
+        0f at LOCK_SHAKE_MS
+    }
+
+    /** UI-M8 (B211): پر شدن نقطهٔ PIN (کمی بیش‌جهش ملایم). */
+    fun <T> lockDot(): FiniteAnimationSpec<T> = spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMedium)
+
+    /** UI-M8 (B213): بسته شدن قلاب قفل سربرگ خانه با جهش کوچک؛ پس از [LOCK_SHACKLE_MS] صفحهٔ قفل می‌آید. */
+    fun <T> lockShackle(): FiniteAnimationSpec<T> = spring(dampingRatio = 0.42f, stiffness = 520f)
+    const val LOCK_SHACKLE_MS: Long = 420
+
+    /** UI-M8 (B213): ورود نرم صفحهٔ قفل پس از دکمهٔ قفل خانه (محو + بزرگ‌نمایی ۰٫۹۶ ⇒ ۱). */
+    const val LOCK_ENTER_MS: Int = 260
+    const val LOCK_ENTER_SCALE: Float = 0.96f
+
+    fun <T> lockEnter(): FiniteAnimationSpec<T> = tween(LOCK_ENTER_MS, easing = FastOutSlowInEasing)
+
+    /** UI-M8: باز/بسته شدن چِورون «متن پیامک» و جابه‌جایی زبانه‌های راهنما. */
+    fun <T> chevron(): FiniteAnimationSpec<T> = spring(dampingRatio = DAMPING, stiffness = STIFFNESS_PRESS)
+
     fun <T> soft(): FiniteAnimationSpec<T> = spring(dampingRatio = DAMPING, stiffness = STIFFNESS_SCREEN)
 
     fun <T> press(): FiniteAnimationSpec<T> = spring(dampingRatio = 0.85f, stiffness = STIFFNESS_PRESS)
@@ -253,6 +283,11 @@ class AppHaptics internal constructor(private val view: View) {
     /** حذف. */
     fun delete() {
         view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+    }
+
+    /** UI-M8 (B211): رمز نادرست قفل — لرزش کوتاه و سبک. */
+    fun reject() {
+        view.performHapticFeedback(if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.REJECT else HapticFeedbackConstants.KEYBOARD_TAP)
     }
 }
 
