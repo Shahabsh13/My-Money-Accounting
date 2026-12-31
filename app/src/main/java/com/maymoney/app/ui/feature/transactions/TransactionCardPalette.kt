@@ -22,7 +22,7 @@ class TransactionCardPalette private constructor(val isLight: Boolean) {
 
     // جعبهٔ «از: … | به: …».
     val FlowBg = pick(0xFF181B20, 0xFFEEF3F6)
-    val FlowBorder = pick(0xFF46515F, 0xFFC8D5DE)
+    val FlowBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val Label = pick(0xFF94A3B8, 0xFF475569)
     val LabelWeight = weight(FontWeight.Normal, FontWeight.Medium)
     val Name = pick(0xFFF8FAFC, 0xFF26343E)
@@ -35,7 +35,7 @@ class TransactionCardPalette private constructor(val isLight: Boolean) {
 
     // جعبهٔ «شماره سند / روش / کارمزد / پروژه / عضو».
     val MetaBg = pick(0xFF181B20, 0xFFEEF3F6)
-    val MetaBorder = pick(0xFF3F4A57, 0xFFC8D5DE)
+    val MetaBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val DocNumber = pick(0xFFFFD230, 0xFF614C1D)
     val MetaValue = pick(0xFFCBD5E1, 0xFF26343E)
 
@@ -48,7 +48,7 @@ class TransactionCardPalette private constructor(val isLight: Boolean) {
 
     // شرح، ردیف‌های مرکب و پیوست (در seed9 نیستند؛ از کلاس‌های تیل‌ویند R9 و پالت روشن هم‌نقش).
     val NoteBg = pick(Color(0xFF181B20).copy(alpha = 0.6f), Color(0xFFEEF3F6))
-    val NoteBorder = pick(Color(0xFF46515F).copy(alpha = 0.4f), Color(0xFFC8D5DE))
+    val NoteBorder = pick(Color(0x17FFFFFF), Color(0x1F0F2A3A))
     val NoteInnerBg = pick(Color(0xFF0B111A).copy(alpha = 0.4f), Color(0xFFF8FAFB))
     val NoteText = pick(0xFFCBD5E1, 0xFF334155)
     val Attachment = pick(0xFF00D492, 0xFF14574A)
@@ -73,7 +73,7 @@ class TransactionCardPalette private constructor(val isLight: Boolean) {
     val CheckTitle = pick(0xFFFFB900, 0xFF614C1D)
     val CheckIcon = pick(0xFFFFB900, 0xFF986F14)
     val CheckGridBg = pick(0xFF181B20, 0xFFEEF3F6)
-    val CheckGridBorder = pick(0xFF39414D, 0xFFC8D5DE)
+    val CheckGridBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val CheckDue = pick(0xFFFFD230, 0xFF614C1D)
     val CheckBank = pick(0xFFE5E7EB, 0xFF475569)
     val CheckLinked = pick(0xFF00D492, 0xFF055D39)
@@ -95,7 +95,7 @@ class TransactionCardPalette private constructor(val isLight: Boolean) {
     val Scrim = pick(Color(0xFF020817).copy(alpha = 0.45f), Color(0xFF0F172A).copy(alpha = 0.6f))
     val DialogBg = pick(0xFF181B20, 0xFFFFFFFF)
     val FormDialogBg = pick(0xFF181B20, 0xFFEEF3F6)
-    val DialogBorder = pick(0xFF39414D, 0xFFE2E8F0)
+    val DialogBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val DialogTitle = pick(0xFFF8FAFC, 0xFF26343E)
     val DialogMuted = pick(0xFF94A3B8, 0xFF475569)
     val DialogMutedWeight = weight(FontWeight.Normal, FontWeight.Medium)
@@ -103,7 +103,7 @@ class TransactionCardPalette private constructor(val isLight: Boolean) {
     val DialogIconBorder = pick(Rose500.copy(alpha = 0.3f), Color(0xFFE2B4BA))
     val DialogIcon = pick(0xFFFF637E, 0xFFB23A4B)
     val DialogBoxBg = pick(0xFF101214, 0xFFF1F5F9)
-    val DialogBoxBorder = pick(0xFF39414D, 0xFFC8D5DE)
+    val DialogBoxBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val DialogAmount = pick(0xFFE5E7EB, 0xFF475569)
     val DialogDate = pick(0xFFB9CBD4, 0xFF475569)
     val DialogWarning = pick(Color(0xFFFFA1AD).copy(alpha = 0.9f), Color(0xFF6F4E5E))
@@ -121,7 +121,7 @@ class TransactionCardPalette private constructor(val isLight: Boolean) {
     val NoticeTitle = pick(0xFFFEE685, 0xFF575545)
     val NoticeText = pick(0xFFCBD5E1, 0xFF4B5A68)
     val NoticeListBg = pick(0xFF101214, 0xFFF1F5F9)
-    val NoticeListBorder = pick(0xFF39414D, 0xFFC8D5DE)
+    val NoticeListBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val NoticeListText = pick(0xFFCBD5E1, 0xFF455362)
     val NoticeButtonBg = pick(0xFF44403B, 0xFF0F172A)
     val NoticeButtonText = pick(0xFFF8FAFC, 0xFFFFFFFF)
@@ -132,7 +132,7 @@ class TransactionCardPalette private constructor(val isLight: Boolean) {
     val CancelTitle = pick(0xFFFECDD3, 0xFFB23A4B)
     val CancelDesc = pick(0xFFD6D3D1, 0xFF526675)
     val CancelRefBg = pick(0xFF0C0A09, 0xFFEDF2F5)
-    val CancelRefBorder = pick(0xFF57534E, 0xFFC8D5DE)
+    val CancelRefBorder = pick(0xFF57534E, 0x1F0F2A3A)
     val CancelRefText = pick(0xFFE7E5E4, 0xFF334155)
     val CancelError = pick(0xFFFDA4AF, 0xFFB23A4B)
     val CancelConfirm = pick(0xFFEC003F, 0xFFC75C6C)

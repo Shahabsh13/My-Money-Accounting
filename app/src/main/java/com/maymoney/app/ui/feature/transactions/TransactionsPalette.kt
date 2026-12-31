@@ -22,17 +22,17 @@ class TransactionsPalette private constructor(val isLight: Boolean) {
     val CountDigits = pick(0xFF94A3B8, 0xFF414F63)
     val CountWeight = weight(FontWeight.Normal, FontWeight.Medium)
     val ButtonBg = pick(0xFF2C323B, 0xFFE1E8ED)
-    val ButtonBorder = pick(0xFF46515F, 0xFFC8D5DE)
+    val ButtonBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
 
     // جست‌وجو و زبانه‌ها.
     val Panel = pick(0xFF202833, 0xFFEDF4F7)
-    val PanelBorder = pick(0xFF46515F, 0xFFAEBFC9)
+    val PanelBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val InputBg = pick(0xFF181B20, 0xFFF8FAFB)
-    val InputBorder = pick(0xFF46515F, 0xFFC3D1DB)
+    val InputBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val InputText = pick(0xFFF8FAFC, 0xFF17212B)
     val Placeholder = pick(0xFF64748B, 0xFF8796A3)
     val ChipsBg = pick(0xFF252A32, 0xFFF1F6F9)
-    val ChipsBorder = pick(0xFF46515F, 0xFFC5D3DE)
+    val ChipsBorder = pick(0x17FFFFFF, 0xFFC5D3DE)
     val ChipText = pick(0xFF94A3B8, 0xFF475569)
     val ReversalChipLabel = pick(0xFF94A3B8, 0xFF445266)
     val ReversalChipWeight = weight(FontWeight.Bold, FontWeight.Medium)
@@ -60,7 +60,7 @@ class TransactionsPalette private constructor(val isLight: Boolean) {
 
     // سرتیتر روز (اسکریپت 207).
     val DayBg = pick(0xFF202833, 0xFFEDF4F7)
-    val DayBorder = pick(0xFF46515F, 0xFFCBD8E2)
+    val DayBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val DayRadius = if (isLight) 15f else 16f
     val DayPaddingH = if (isLight) 11.25f else 12f
     val DayIcon = pick(0xFFFFB900, 0xFF986F14)
@@ -72,7 +72,7 @@ class TransactionsPalette private constructor(val isLight: Boolean) {
 
     // کارت سند.
     val CardBg = pick(0xFF252A32, 0xFFE1E8ED)
-    val CardBorder = pick(0xFF46515F, 0xFFC8D5DE)
+    val CardBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val Chevron = pick(0xFF94A3B8, 0xFF475569)
     val IconBoxBg = pick(0xFF35291F, 0xFFFFF4E4)
     val IconBoxBorder = pick(0xFFD9954A, 0xFFD6AA65)

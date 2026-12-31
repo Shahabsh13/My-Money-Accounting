@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.transactions
 
+import com.maymoney.app.ui.components.appButtonSurface
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -111,7 +112,7 @@ fun RefundReceiptDialog(ui: RefundReceiptDialogUi, themeRaw: String?, onAmount: 
                 }
                 ui.error?.let { WebText(it, 11f, p.Rose, lineHeight = 16.5f) }
                 Box(
-                    Modifier.fillMaxWidth().height(39.dp).clip(RoundedCornerShape(11.25.dp)).background(p.EmeraldSolid).clickable(onClick = onSave),
+                    Modifier.fillMaxWidth().height(39.dp).appButtonSurface(p.EmeraldSolid, RoundedCornerShape(11.25.dp)).clickable(onClick = onSave),
                     contentAlignment = Alignment.Center,
                 ) { WebText("ثبت واریزی برگشت وجه", 11.25f, p.OnEmerald, FontWeight.Black, lineHeight = 15f) }
             }

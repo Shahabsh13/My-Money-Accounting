@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.homewidgets
 
+import com.maymoney.app.ui.components.appButtonSurface
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -116,7 +117,7 @@ fun HomeWidgetsDialog(ui: HomeWidgetsDialogUi, themeRaw: String?, actions: HomeW
             Box(Modifier.fillMaxWidth().height(1.dp).background(p.Border))
             Spacer(Modifier.height(7.5.dp))
             Row(
-                Modifier.fillMaxWidth().height(34.75.dp).settingsBox(p.SaveBg, null, 15.dp).settingsTap(onClick = actions.onSave),
+                Modifier.fillMaxWidth().height(34.75.dp).appButtonSurface(p.SaveBg, RoundedCornerShape(15.dp)).settingsTap(onClick = actions.onSave),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {

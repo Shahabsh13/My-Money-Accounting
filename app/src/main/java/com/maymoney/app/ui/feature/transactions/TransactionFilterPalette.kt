@@ -27,18 +27,18 @@ class TransactionFilterPalette private constructor(val isLight: Boolean) {
     val CheckOnBg = pick(0xFF00BC7D, 0xFF2B8A73)
     val CheckOnBorder = Color(0xFF00BC7D)
     val CheckOffBg = pick(0xFF252A32, 0xFFE1E8ED)
-    val CheckOffBorder = pick(0xFF39414D, 0xFFC8D5DE)
+    val CheckOffBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
 
     // کادرهای تاریخ و مبلغ (همان کادر جست‌وجو).
     val InputBg = pick(0xFF181B20, 0xFFF8FAFB)
-    val InputBorder = pick(0xFF46515F, 0xFFC3D1DB)
+    val InputBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val InputText = pick(0xFFF8FAFC, 0xFF17212B)
     val Placeholder = pick(0xFF64748B, 0xFF8796A3)
     val InputIcon = pick(0xFF94A3B8, 0xFF475569)
 
     // «فقط تراکنش‌های دارای پیوست» (کادر بومی `input[type=checkbox]` کرومیوم).
     val AttachBg = pick(0xFF252A32, 0xFFE1E8ED)
-    val AttachBorder = pick(0xFF39414D, 0xFFC8D5DE)
+    val AttachBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val AttachIcon = pick(0xFF00D492, 0xFF007B40)
     val AttachText = pick(0xFFE5E7EB, 0xFF253441)
     val NativeCheckBg = pick(0xFF3B3B3B, 0xFFFFFFFF)
@@ -49,7 +49,7 @@ class TransactionFilterPalette private constructor(val isLight: Boolean) {
     // پایین برگه.
     val Footer = pick(0xFF181B20, 0xFFEEF3F6)
     val AdvancedBg = pick(0xFF2C323B, 0xFFE1E8ED)
-    val AdvancedBorder = pick(0xFF39414D, 0xFFC8D5DE)
+    val AdvancedBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val AdvancedIcon = pick(0xFFC27AFF, 0xFF695085)
     val AdvancedText = pick(0xFFCBD5E1, 0xFF3F4C60)
     val Apply = Color(0xFF8200DB)
@@ -59,7 +59,7 @@ class TransactionFilterPalette private constructor(val isLight: Boolean) {
     val Page = pick(0xFF121519, 0xFFEEF3F6)
     val HeaderText = pick(0xFFF8FAFC, 0xFF0F172A)
     val FieldBg = pick(0xFF252A32, 0xFFE1E8ED)
-    val FieldBorder = pick(0xFF46515F, 0xFFC8D5DE)
+    val FieldBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val ReceiveIcon = pick(0xFF00D492, 0xFF007B40)
     val PayIcon = pick(0xFFFF637E, 0xFFC91C36)
     val FieldLabel = pick(0xFF94A3B8, 0xFF475569)
@@ -68,10 +68,10 @@ class TransactionFilterPalette private constructor(val isLight: Boolean) {
     val ProjectIcon = pick(0xFFC27AFF, 0xFF695085)
     val MemberIcon = pick(0xFF00BCFF, 0xFF2E6786)
     val SelectBg = pick(0xFF252A32, 0xFFE1E8ED)
-    val SelectBorder = pick(0xFF39414D, 0xFFC8D5DE)
+    val SelectBorder = pick(0x17FFFFFF, 0x1F0F2A3A)
     val SelectText = pick(0xFFE5E7EB, 0xFF475569)
     val PageFooter = pick(0xFF1C1917, 0xFFEEF3F6)
-    val PageFooterBorder = pick(0xFF44403C, 0xFFCBD5E1)
+    val PageFooterBorder = pick(0xFF44403C, 0x1F0F2A3A)
 
     // دکمهٔ فیلتر سرصفحه در حالت فعال (`he > 0`) و نوار بنفش.
     val ActiveButtonBg = pick(0x33FE9A00, 0xFFF5EFE0)

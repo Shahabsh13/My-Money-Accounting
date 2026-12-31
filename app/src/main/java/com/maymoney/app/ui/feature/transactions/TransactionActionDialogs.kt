@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.transactions
 
+import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.background
@@ -161,7 +162,7 @@ fun TransactionListDeleteDialog(ui: TransactionListDeleteUi, palette: Transactio
     val p = palette
     ActionOverlay(p.Scrim, onDismiss) {
         Column(
-            Modifier.widthIn(max = 360.dp).fillMaxWidth().panel(p.DialogBg, p.DialogBorder, 15.dp).swallow().padding(19.75.dp),
+            Modifier.widthIn(max = 360.dp).fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.DialogBg).swallow().padding(19.75.dp),
             verticalArrangement = Arrangement.spacedBy(15.dp),
         ) {
             DeleteHeader(p, ui.title, ui.subtitle, onDismiss)
@@ -199,7 +200,7 @@ fun FormDeleteConfirmDialog(title: String, subtitle: String, palette: Transactio
     val p = palette
     ActionOverlay(p.Scrim, onDismiss) {
         Column(
-            Modifier.widthIn(max = 360.dp).fillMaxWidth().panel(p.FormDialogBg, p.DialogBorder, 15.dp).swallow().padding(19.75.dp),
+            Modifier.widthIn(max = 360.dp).fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.FormDialogBg).swallow().padding(19.75.dp),
             verticalArrangement = Arrangement.spacedBy(15.dp),
         ) {
             DeleteHeader(p, title, subtitle, onDismiss)

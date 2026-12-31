@@ -53,10 +53,13 @@ class HomeWidgetsPalette(
     val DragBorder: Color,
     val TargetBorder: Color,
 ) {
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+    val isLight: Boolean get() = this === Light
+
     companion object {
         val Dark = HomeWidgetsPalette(
             Card = Color(0xFF181B20),
-            Border = Color(0xFF39414D),
+            Border = Color(0x17FFFFFF),
             IconBoxBg = Color(0x26AD46FF),
             Purple = Color(0xFFC27AFF),
             Title = Color(0xFFF8FAFC),
@@ -69,11 +72,11 @@ class HomeWidgetsPalette(
             ActiveChipBg = Color(0x2600BC7D),
             ActiveChipText = Color(0xFF00D492),
             RowBg = Color(0xFF252A32),
-            RowBorder = Color(0xFF46515F),
+            RowBorder = Color(0x17FFFFFF),
             HandleBg = Color(0xFF181B20),
-            HandleBorder = Color(0xFF596575),
+            HandleBorder = Color(0x17FFFFFF),
             HandleIcon = Color(0xFF94A3B8),
-            NumberBorder = Color(0xFF46515F),
+            NumberBorder = Color(0x17FFFFFF),
             NumberText = Color(0xFF00D492),
             ArrowBg = Color(0x9944403B),
             ArrowIcon = Color(0xFFCBD5E1),
@@ -87,7 +90,7 @@ class HomeWidgetsPalette(
             InactiveTitle = Color(0xFFCBD5E1),
             InactiveChipBg = Color(0xFF252A32),
             InactiveChipText = Color(0xFF94A3B8),
-            InactiveRowBorder = Color(0xFF39414D),
+            InactiveRowBorder = Color(0x17FFFFFF),
             InactiveLabel = Color(0xFFCBD5E1),
             InactiveDesc = Color(0xFF64748B),
             AddBg = Color(0x269810FA),
@@ -102,7 +105,7 @@ class HomeWidgetsPalette(
         )
         val Light = HomeWidgetsPalette(
             Card = Color(0xFFEEF3F6),
-            Border = Color(0xFFC8D5DE),
+            Border = Color(0x1F0F2A3A),
             IconBoxBg = Color(0xFFEEEAF4),
             Purple = Color(0xFF695085),
             Title = Color(0xFF26343E),
@@ -115,11 +118,11 @@ class HomeWidgetsPalette(
             ActiveChipBg = Color(0xFFE3F1EB),
             ActiveChipText = Color(0xFF14574A),
             RowBg = Color(0xFFE1E8ED),
-            RowBorder = Color(0xFFC8D5DE),
+            RowBorder = Color(0x1F0F2A3A),
             HandleBg = Color(0xFFEEF3F6),
-            HandleBorder = Color(0xFFC8D5DE),
+            HandleBorder = Color(0x1F0F2A3A),
             HandleIcon = Color(0xFF667684),
-            NumberBorder = Color(0xFFC8D5DE),
+            NumberBorder = Color(0x1F0F2A3A),
             NumberText = Color(0xFF055D39),
             ArrowBg = Color(0xFFE2E8F0),
             ArrowIcon = Color(0xFF4B5A68),
@@ -133,7 +136,7 @@ class HomeWidgetsPalette(
             InactiveTitle = Color(0xFF455362),
             InactiveChipBg = Color(0xFFF1F5F9),
             InactiveChipText = Color(0xFF475569),
-            InactiveRowBorder = Color(0xFFC8D5DE),
+            InactiveRowBorder = Color(0x1F0F2A3A),
             InactiveLabel = Color(0xFF3C4959),
             InactiveDesc = Color(0xFF3F4A5A),
             AddBg = Color(0x269810FA),
