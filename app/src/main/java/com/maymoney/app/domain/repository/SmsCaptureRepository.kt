@@ -1,5 +1,7 @@
 package com.maymoney.app.domain.repository
 
+import com.maymoney.app.domain.model.SmsIgnoreState
+import com.maymoney.app.domain.model.SmsLearnedAccount
 import com.maymoney.app.domain.model.SuspiciousSms
 
 /**
@@ -24,4 +26,14 @@ interface SmsCaptureRepository {
     fun suspicious(): List<SuspiciousSms>
 
     fun saveSuspicious(items: List<SuspiciousSms>)
+
+    /** N29: پسوندهای آموخته‌شده (پسوند حساب/کارت پیامک ⇒ حساب)؛ همین گوشی، بیرون از پشتیبان. */
+    fun learned(): List<SmsLearnedAccount> = emptyList()
+
+    fun saveLearned(items: List<SmsLearnedAccount>) = Unit
+
+    /** N29: پسوندها و بانک‌های نادیده. */
+    fun ignored(): SmsIgnoreState = SmsIgnoreState()
+
+    fun saveIgnored(state: SmsIgnoreState) = Unit
 }

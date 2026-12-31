@@ -181,7 +181,7 @@ object SmsCaptureRules {
         val template = TransactionTemplate(
             type = type, amount = BankSmsWriteRules.prefillAmount(record.amountText), to = "", from = account?.name.orEmpty(),
             description = record.description?.trim().orEmpty(), name = "",
-            date = dateFromReceived(record.receivedAt), time = timeFromId(record.key, zone),
+            date = dateFromReceived(record.receivedAt), time = timeFromId(record.key, zone), fromId = account?.id,
         )
         return BankSmsRegistration.Open(type, template, record.key, record.position, "")
     }

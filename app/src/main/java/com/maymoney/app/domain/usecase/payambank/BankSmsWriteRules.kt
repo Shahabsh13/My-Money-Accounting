@@ -121,12 +121,15 @@ object BankSmsWriteRules {
         record: BankSmsRecord,
         accounts: List<BankSmsBankAccount>,
         position: Int = record.position,
+        /** N29: حساب از تطبیق پیامک (آموخته/انتخاب برگهٔ «کدوم حساب؟»)؛ null ⇒ قاعدهٔ ۱۰. */
+        chosen: BankSmsBankAccount? = null,
     ): BankSmsRegistration {
-        val account = BankSmsPageRules.matchAccount(record.bankName, accounts)
+        val account = chosen ?: BankSmsPageRules.matchAccount(record.bankName, accounts)
             ?: return BankSmsRegistration.NoAccount(TOAST_NO_ACCOUNT)
         val type = record.type ?: "expense"
         val template = TransactionTemplate(
             type = type, amount = prefillAmount(record.amountText), to = "", from = account.name.orEmpty(), description = "", name = "",
+            fromId = account.id,
         )
         return BankSmsRegistration.Open(type, template, record.key, position, registerToast(record.bankName))
     }

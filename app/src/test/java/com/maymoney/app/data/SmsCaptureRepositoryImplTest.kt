@@ -53,4 +53,29 @@ class SmsCaptureRepositoryImplTest {
         assertTrue(repo.senders().isEmpty())
         assertEquals(listOf(SuspiciousSms("a", "", "x", 0L, "")), repo.suspicious())
     }
+
+    /** N29: پسوندهای آموخته و نادیده‌ها هم فقط در `device_preferences`؛ خالی ⇒ کلید پاک؛ متن خراب ⇒ خالی. */
+    @Test
+    fun learnedAndIgnoredRoundTrip() {
+        val prefs = Prefs()
+        val repo = SmsCaptureRepositoryImpl(prefs)
+        assertTrue(repo.learned().isEmpty())
+        val learned = listOf(
+            com.maymoney.app.domain.model.SmsLearnedAccount("ملی", "45004", "id:2"),
+            com.maymoney.app.domain.model.SmsLearnedAccount("ملی", "10000", "name:ملی شهاب"),
+        )
+        repo.saveLearned(learned)
+        assertEquals(learned, SmsCaptureRepositoryImpl(prefs).learned())
+        val ignored = com.maymoney.app.domain.model.SmsIgnoreState(setOf("ملی#45004"), setOf("کشاورزی"))
+        repo.saveIgnored(ignored)
+        assertEquals(ignored, SmsCaptureRepositoryImpl(prefs).ignored())
+        repo.saveLearned(emptyList())
+        repo.saveIgnored(com.maymoney.app.domain.model.SmsIgnoreState())
+        assertFalse(prefs.map.containsKey(DevicePreferenceKey.SMS_LEARNED))
+        assertFalse(prefs.map.containsKey(DevicePreferenceKey.SMS_IGNORED))
+        prefs.map[DevicePreferenceKey.SMS_LEARNED] = "{bad"
+        prefs.map[DevicePreferenceKey.SMS_IGNORED] = "[1]"
+        assertTrue(repo.learned().isEmpty())
+        assertEquals(com.maymoney.app.domain.model.SmsIgnoreState(), repo.ignored())
+    }
 }

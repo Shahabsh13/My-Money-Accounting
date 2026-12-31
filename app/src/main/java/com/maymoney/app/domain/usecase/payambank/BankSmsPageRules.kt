@@ -6,6 +6,7 @@ import com.maymoney.app.domain.model.BankSmsFilter
 import com.maymoney.app.domain.model.BankSmsPageSource
 import com.maymoney.app.domain.model.BankSmsPageView
 import com.maymoney.app.domain.model.BankSmsRecord
+import com.maymoney.app.domain.model.SmsAccountMatch
 import com.maymoney.app.domain.usecase.loans.LoanPageRules
 import java.util.Locale
 
@@ -42,7 +43,8 @@ object BankSmsPageRules {
         query: String = "",
         separator: String = "،",
     ): BankSmsPageView {
-        val all = source.messages
+        // N29: پیامک بانک/پسوند نادیده در صندوق دیده و شمرده نمی‌شود.
+        val all = source.messages.filter { source.matches[it.key] != SmsAccountMatch.Ignored }
         val shown = all.filter { matches(it, filter, query) }
         return BankSmsPageView(
             pendingCount = all.count { !it.registered },
@@ -86,8 +88,14 @@ object BankSmsPageRules {
             balanceText = if (balance.isNotEmpty()) "مانده: $balance" else null,
             rawText = r.rawText.orEmpty(),
             registered = r.registered,
-            accountName = matchAccount(r.bankName, source.accounts)?.name,
+            accountName = when (val m = source.matches[r.key]) {
+                null -> matchAccount(r.bankName, source.accounts)?.name
+                is SmsAccountMatch.Resolved -> m.account.name
+                else -> null
+            },
             position = r.position,
+            accountChip = (source.matches[r.key] as? SmsAccountMatch.Ambiguous)?.let { SmsAccountLearning.chipLabel(it.suffix) },
+            accountLearned = (source.matches[r.key] as? SmsAccountMatch.Resolved)?.learned == true,
         )
     }
 

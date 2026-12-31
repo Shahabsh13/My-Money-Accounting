@@ -463,6 +463,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     deviceSms = container.deviceSms,
                     // B177/B178: فرم پیش‌پر اعلان پیامک و به خاطر سپردن حساب بانک.
                     capture = container.smsCapture,
+                    // N29: ماندهٔ کوچک حساب‌ها در برگهٔ «کدوم حساب؟».
+                    balances = { container.getAccountBalances().associate { (it.accountId?.text ?: "") to it.balance } },
                 )
             }
             // B179: «آموزش پیامک بانک» (نمونهٔ پیامک نامفهوم / شمارهٔ فرستنده).
@@ -1562,6 +1564,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             DeviceSmsEffects(payambankViewModel, homeViewModel, deviceSmsResults, ::postSmsNotices)
             // B179: «آموزش پیامک بانک» تمام‌صفحه روی صفحهٔ فعلی (از اعلان کم‌صدا یا «مدیریت دسترسی‌ها»؛ بیرون از زنجیرهٔ صفحه‌ها، سقف متد).
             SmsSampleRoute(smsSampleViewModel, payambankViewModel, homeViewModel) { toast = it }
+            // N29/B215: برگهٔ «کدوم حساب؟» روی هر صفحه (کارت پیامبانک یا لمس اعلان پیامک از خانه).
+            SmsAccountSheetRoute(payambankViewModel)
             // اجرای اول روی همهٔ صفحه‌ها (پس از بقیه تا Back آن مقدم باشد). پایان ⇒ خانه دوباره خوانده می‌شود.
             OnboardingRestoreEffects(onboardingViewModel, container.devicePreferences)
             OnboardingCloudEffects(onboardingViewModel)
@@ -1683,6 +1687,10 @@ private fun PayambankHost(
             onChooseBank = viewModel::chooseBank,
             onSubmitPattern = viewModel::submitPattern,
             onDeletePattern = viewModel::deletePattern,
+            onPickAccount = viewModel::pickAccount,
+            onForgetLearned = viewModel::forgetLearned,
+            onUnignoreSuffix = viewModel::unignoreSuffix,
+            onBankIgnored = viewModel::setBankIgnored,
         ),
     )
 }

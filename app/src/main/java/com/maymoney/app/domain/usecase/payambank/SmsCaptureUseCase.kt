@@ -1,6 +1,11 @@
 package com.maymoney.app.domain.usecase.payambank
 
 import com.maymoney.app.domain.model.Account
+import com.maymoney.app.domain.model.BankSmsBankAccount
+import com.maymoney.app.domain.model.BankSmsRecord
+import com.maymoney.app.domain.model.SmsAccountMatch
+import com.maymoney.app.domain.model.SmsBankSettings
+import com.maymoney.app.domain.model.SmsLearnedAccount
 import com.maymoney.app.domain.model.BankSmsRegistration
 import com.maymoney.app.domain.model.DeviceSms
 import com.maymoney.app.domain.model.SmsAmountChoice
@@ -65,6 +70,8 @@ class SmsCaptureUseCase(
         val accounts = page.getAccounts()
         if (SmsCaptureRules.definedAccounts(key, accounts).isEmpty()) return SmsFetch(null)
         val ts = if (timestamp > 0) timestamp else now()
+        // N29: پیامک بانک یا پسوند نادیده ⇒ نه ذخیره، نه اعلان.
+        if (SmsAccountLearning.isIgnored(key, SmsAccountLearning.suffix(body, parsed), store.ignored())) return SmsFetch(null)
         if (parsed == null || parsed.amount == 0L) {
             if (!SmsCaptureRules.looksLikeTransaction(body)) return SmsFetch(null)
             return suspicious(sender.orEmpty(), body, ts, bankName.orEmpty())
@@ -76,7 +83,8 @@ class SmsCaptureUseCase(
         val sms = result.added.firstOrNull() ?: return SmsFetch(null)
         if (!notificationsOn()) return SmsFetch(null, added = 1)
         val smsKey = BankSmsWriteRules.key(sms)
-        val account = SmsCaptureRules.resolveAccount(key, SmsCaptureRules.tail(parsed.cardNumber, parsed.accountNumber), accounts, store::rememberedAccount)
+        // N29: حساب آموخته‌شده/یکتا در متن اعلان؛ چندحسابی بی آموخته ⇒ «حساب را یک بار انتخاب کنید».
+        val account = (matchParsed(sms.bankName, body, parsed, accounts) as? SmsAccountMatch.Resolved)?.account
         val notice = SmsNotice(
             title = SmsCaptureRules.noticeTitle(sms.bankName, sms.type, sms.amount),
             body = SmsCaptureRules.noticeBody(account),
@@ -100,14 +108,104 @@ class SmsCaptureUseCase(
         return SmsFetch(null, notices = listOf(notice))
     }
 
-    /** B178: فرم پیش‌پر پیامک مقصد `sms:<id>` (لمس اعلان یا ردیف «مرکز اعلان‌ها»)؛ پیامک نبود ⇒ null. */
+    /**
+     * B178: فرم پیش‌پر پیامک مقصد `sms:<id>` (لمس اعلان یا ردیف «مرکز اعلان‌ها»)؛ پیامک نبود ⇒ null. B215: حساب همان تطبیق N29
+     * ([matchRecord]) است؛ چندحسابی بی آموخته ⇒ ردیف دوم خالی (صفحه پیش از فرم برگهٔ «کدوم حساب؟» را نشان می‌دهد، [notificationMatch]).
+     */
     suspend fun form(target: String): BankSmsRegistration.Open? {
         val record = BankSmsIngestRules.findForNotification(page.getMessages(), target) ?: return null
-        val accounts = page.getAccounts()
-        val key = SmsCaptureRules.bankKey(record.bankName)
-        val account = key?.let { SmsCaptureRules.resolveAccount(it, tailOf(record.rawText), accounts, store::rememberedAccount) }
-            ?: BankSmsPageRules.matchAccount(record.bankName, accounts)
+        val account = (matchRecord(record, page.getAccounts()) as? SmsAccountMatch.Resolved)?.account
         return SmsCaptureRules.prefill(record, account, zone())
+    }
+
+    /** B215: پیامک مقصد [target] و تطبیق حسابش (برای برگهٔ «کدوم حساب؟» پیش از فرم)؛ پیامک نبود ⇒ null. */
+    suspend fun notificationMatch(target: String): Pair<BankSmsRecord, SmsAccountMatch>? {
+        val record = BankSmsIngestRules.findForNotification(page.getMessages(), target) ?: return null
+        return record to matchRecord(record, page.getAccounts())
+    }
+
+    /** فرم پیش‌پر پیامک [record] با حساب انتخاب‌شده [account] (برگهٔ «کدوم حساب؟»). */
+    fun prefill(record: BankSmsRecord, account: BankSmsBankAccount?): BankSmsRegistration.Open = SmsCaptureRules.prefill(record, account, zone())
+
+    // ── N29: یادگیری حساب پیامک ───────────────────────────────────────────────────────────────────────────────────────────
+
+    private fun matchParsed(bankName: String?, raw: String?, parsed: com.maymoney.app.domain.model.ParsedSms?, accounts: List<BankSmsBankAccount>): SmsAccountMatch =
+        SmsAccountLearning.match(
+            bankName, SmsAccountLearning.suffix(raw, parsed), parsed?.let { SmsCaptureRules.tail(it.cardNumber, it.accountNumber) },
+            accounts, store.learned(), store.ignored(), store::rememberedAccount,
+        )
+
+    private suspend fun parse(raw: String?) =
+        raw?.takeIf { it.isNotEmpty() }?.let { BankSmsParser.analyze(it, visiblePatterns(), null, banks()) }
+
+    /** تطبیق حساب یک پیامک صندوق. */
+    suspend fun matchRecord(record: BankSmsRecord, accounts: List<BankSmsBankAccount>): SmsAccountMatch =
+        matchParsed(record.bankName, record.rawText, parse(record.rawText), accounts)
+
+    /** تطبیق همهٔ پیامک‌های صندوق (کلید پیامک ⇒ تطبیق) برای کارت‌ها؛ پردازش هر متن یک بار. */
+    suspend fun matches(messages: List<BankSmsRecord>, accounts: List<BankSmsBankAccount>): Map<String, SmsAccountMatch> {
+        val visible = visiblePatterns()
+        val banks = banks()
+        val learned = store.learned()
+        val ignored = store.ignored()
+        return messages.associate { r ->
+            val parsed = r.rawText?.takeIf { it.isNotEmpty() }?.let { BankSmsParser.analyze(it, visible, null, banks) }
+            r.key to SmsAccountLearning.match(
+                r.bankName, SmsAccountLearning.suffix(r.rawText, parsed), parsed?.let { SmsCaptureRules.tail(it.cardNumber, it.accountNumber) },
+                accounts, learned, ignored, store::rememberedAccount,
+            )
+        }
+    }
+
+    /** «پیامک‌های بعدی با …پسوند هم همین حساب». */
+    fun learn(bankKey: String, suffix: String, account: BankSmsBankAccount) {
+        val ref = SmsCaptureRules.ref(account.id, account.name) ?: return
+        store.saveLearned(SmsAccountLearning.learn(store.learned(), SmsLearnedAccount(bankKey, suffix, ref)))
+    }
+
+    /** حذف آموختهٔ «بانک#پسوند» (دکمهٔ حذف در زبانهٔ الگوها). */
+    fun forget(bankKey: String, suffix: String) {
+        val list = store.learned()
+        if (list.any { it.bankKey == bankKey && it.suffix == suffix }) store.saveLearned(list.filterNot { it.bankKey == bankKey && it.suffix == suffix })
+    }
+
+    /** «نادیده گرفتن پیامک‌های …پسوند» / برگرداندن. */
+    fun setSuffixIgnored(bankKey: String, suffix: String, ignored: Boolean) {
+        val s = store.ignored()
+        val k = SmsAccountLearning.ignoreKey(bankKey, suffix)
+        store.saveIgnored(s.copy(suffixes = if (ignored) s.suffixes + k else s.suffixes - k))
+    }
+
+    /** «نادیده گرفتن همه پیامک‌های این بانک» / برگرداندن. */
+    fun setBankIgnored(bankKey: String, ignored: Boolean) {
+        val s = store.ignored()
+        store.saveIgnored(s.copy(banks = if (ignored) s.banks + bankKey else s.banks - bankKey))
+    }
+
+    /**
+     * بخش «بانک‌های شناخته‌شده» زبانهٔ «الگوهای پیامک»: بانک‌های کتابخانه که کاربر حساب بانکی‌شان را دارد (و هر بانک نادیده/آموخته‌ای)،
+     * با شماره‌های فرستنده، پسوندهای آموخته‌شده (نام حساب) و نادیده‌ها.
+     */
+    suspend fun bankSettings(): List<SmsBankSettings> {
+        val accounts = page.getAccounts()
+        val learned = store.learned()
+        val ignored = store.ignored()
+        val catalog = banks()
+        val ignoredSuffixBanks = ignored.suffixes.map { it.substringBefore('#') }.toSet()
+        val keys = (SmsCaptureRules.sampleBanks(accounts, catalog).map { it.key } + learned.map { it.bankKey } + ignored.banks + ignoredSuffixBanks).distinct()
+        return keys.mapNotNull { key ->
+            val profile = catalog.firstOrNull { SmsCaptureRules.bankKey(it.name) == key } ?: return@mapNotNull null
+            SmsBankSettings(
+                bankKey = key,
+                name = profile.name,
+                logoKey = SmsBankLogos.BY_ID[profile.id],
+                senders = profile.senders,
+                learned = learned.filter { it.bankKey == key }.map { l -> l.suffix to (SmsCaptureRules.findRef(l.ref, accounts)?.name ?: "—") },
+                ignoredSuffixes = ignored.suffixes.filter { it.substringBefore('#') == key }.map { it.substringAfter('#') },
+                ignored = key in ignored.banks,
+                accountCount = SmsCaptureRules.definedAccounts(key, accounts).size,
+            )
+        }
     }
 
     private suspend fun tailOf(raw: String?): String? {
@@ -125,7 +223,9 @@ class SmsCaptureUseCase(
         val record = page.getMessages().firstOrNull { it.key == smsKey } ?: return
         val key = SmsCaptureRules.bankKey(record.bankName) ?: return
         val ref = SmsCaptureRules.ref(account.id?.text?.takeIf { it.isNotEmpty() }, account.name) ?: return
-        store.rememberAccount(SmsCaptureRules.rememberKeys(key, tailOf(record.rawText)), ref)
+        // N29: در بانک چندحسابی چهار رقم آخر دیگر بی‌صدا به خاطر سپرده نمی‌شود (کاربر در برگهٔ «کدوم حساب؟» خودش می‌آموزد).
+        val single = SmsCaptureRules.definedAccounts(key, page.getAccounts()).size <= 1
+        store.rememberAccount(SmsCaptureRules.rememberKeys(key, if (single) tailOf(record.rawText) else null), ref)
     }
 
     /** دادهٔ صفحهٔ «آموزش پیامک بانک» برای پیامک نامفهوم [id] (null یا ناموجود ⇒ فقط شمارهٔ فرستنده). */

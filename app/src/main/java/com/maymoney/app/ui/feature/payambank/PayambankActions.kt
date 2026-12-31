@@ -30,4 +30,10 @@ data class PayambankActions(
     val onChooseBank: (name: String, shortName: String) -> Unit = { _, _ -> },
     val onSubmitPattern: () -> Unit = {},
     val onDeletePattern: (index: Int) -> Unit = {},
+    /** N29: لمس تراشهٔ «کدوم حساب؟» کارت. */
+    val onPickAccount: (position: Int) -> Unit = {},
+    /** N29: بخش «بانک‌های شناخته‌شده» زبانهٔ الگوها: حذف پسوند آموخته، برگرداندن پسوند نادیده، کلید نادیده گرفتن بانک. */
+    val onForgetLearned: (bankKey: String, suffix: String) -> Unit = { _, _ -> },
+    val onUnignoreSuffix: (bankKey: String, suffix: String) -> Unit = { _, _ -> },
+    val onBankIgnored: (bankKey: String, ignored: Boolean) -> Unit = { _, _ -> },
 )

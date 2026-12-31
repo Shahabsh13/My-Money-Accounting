@@ -372,6 +372,8 @@ internal fun PatternsTab(state: PayambankUiState, actions: PayambankActions) {
             }
             state.patterns.forEachIndexed { i, c -> PatternCard(c, w) { actions.onDeletePattern(i) } }
         }
+        // N29: بانک‌های شناخته‌شده، شماره‌های فرستنده، پسوندهای آموخته و نادیده (بی صفحهٔ تازه).
+        SmsBankSettingsSection(state.bankSettings, w, actions)
         Column(
             Modifier.fillMaxWidth().softCard(w.isLight, RoundedCornerShape(15.dp), w.Card).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(7.5.dp),

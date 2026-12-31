@@ -20,4 +20,6 @@ data class TransactionTemplate(
      */
     val date: String? = null,
     val time: String? = null,
+    /** B215/N29: شناسهٔ حساب ردیف دوم (پیامک بانک)؛ حساب‌های هم‌نام با شناسه جدا می‌شوند. null ⇒ فقط نام [from]. */
+    val fromId: String? = null,
 )

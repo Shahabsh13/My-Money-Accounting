@@ -163,6 +163,7 @@ object AddTransactionRules {
      */
     fun templateWallet(template: TransactionTemplate, accounts: List<PickerAccount>): Account? {
         val from = template.from
+        template.fromId?.takeIf { it.isNotEmpty() }?.let { id -> accounts.firstOrNull { it.account.id?.text == id }?.let { return it.account } }
         if (from != null) accounts.firstOrNull { it.account.name == from }?.let { return it.account }
         matchBank(from, accounts)?.let { return it }
         if (from.isNullOrEmpty()) return null

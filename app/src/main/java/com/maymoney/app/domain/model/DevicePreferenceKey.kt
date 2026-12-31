@@ -27,6 +27,9 @@ object DevicePreferenceKey {
     const val SMS_ACCOUNT_PREFIX = "sms_capture_account:"
     const val SMS_SENDERS = "sms_capture_senders"
     const val SMS_SUSPICIOUS = "sms_capture_suspicious"
+    /** N29: پسوندهای آموخته‌شده (آرایهٔ JSON `{bank, suffix, ref}`) و نادیده‌ها (شیء JSON `{suffixes:[…], banks:[…]}`). */
+    const val SMS_LEARNED = "sms_capture_learned"
+    const val SMS_IGNORED = "sms_capture_ignored"
 
     /**
      * پشتیبان خودکار روزانه (B199، ۲۰۲۶-۱۲-۳۱): کلید روشن/خاموش ("0" = خاموش، نبود = روشن)، زمان (میلی‌ثانیه) و برچسب `Zn()` آخرین پشتیبان

@@ -3,7 +3,9 @@ package com.maymoney.app.ui.feature.payambank
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.maymoney.app.core.format.Numbers
+import com.maymoney.app.domain.model.BankSmsBankAccount
 import com.maymoney.app.domain.model.BankSmsFilter
+import com.maymoney.app.domain.model.SmsAccountMatch
 import com.maymoney.app.domain.model.BankSmsPageSource
 import com.maymoney.app.domain.model.BankSmsRecord
 import com.maymoney.app.domain.model.BankSmsRegistration
@@ -21,7 +23,9 @@ import com.maymoney.app.domain.usecase.payambank.BankSmsWriteRules
 import com.maymoney.app.domain.usecase.payambank.DeviceSmsUseCase
 import com.maymoney.app.domain.usecase.payambank.EditBankSmsUseCase
 import com.maymoney.app.domain.usecase.payambank.GetBankSmsPageUseCase
+import com.maymoney.app.domain.usecase.payambank.SmsAccountLearning
 import com.maymoney.app.domain.usecase.payambank.SmsBankCatalog
+import com.maymoney.app.domain.usecase.payambank.SmsCaptureRules
 import com.maymoney.app.domain.usecase.reports.ReportCalendar
 import com.maymoney.app.ui.feature.home.HomeSettings
 import com.maymoney.app.ui.feature.transactions.TransactionToastUi
@@ -58,6 +62,8 @@ class PayambankViewModel(
      * سپردن حساب پس از ثبت؛ null ⇒ همان فرم گام ۷ (آزمون‌های قدیمی).
      */
     private val capture: com.maymoney.app.domain.usecase.payambank.SmsCaptureUseCase? = null,
+    /** N29: مانده‌ها (شناسهٔ حساب ⇒ مانده) برای ماندهٔ کوچک برگهٔ «کدوم حساب؟»؛ null ⇒ بی مانده. */
+    private val balances: (suspend () -> Map<String, Long>)? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(PayambankUiState())
     val state: StateFlow<PayambankUiState> = _state.asStateFlow()
@@ -71,6 +77,16 @@ class PayambankViewModel(
     private var patterns: List<SmsPattern> = emptyList()
     private var submitted = false
     private val logoCache = mutableMapOf<String, ByteArray?>()
+
+    /** N29: زمینهٔ برگهٔ «کدوم حساب؟» باز: پیامک، تطبیق مبهم و (برای فرم) سازندهٔ فرم و [onOpen]. */
+    private class SheetContext(
+        val record: BankSmsRecord,
+        val match: SmsAccountMatch.Ambiguous,
+        val build: ((BankSmsBankAccount) -> BankSmsRegistration.Open)?,
+        val onOpen: ((BankSmsRegistration.Open) -> Unit)?,
+    )
+
+    private var sheet: SheetContext? = null
 
     /** پیامکی که فرم ثبت سند برای آن باز است (`B`): کلید و جایگاه. */
     private var pending: Pair<String, Int>? = null
@@ -93,12 +109,13 @@ class PayambankViewModel(
                 "standard" -> ","
                 else -> "،"
             }
-            source = getBankSmsPage(today())
+            source = withMatches(getBankSmsPage(today()))
             patterns = editBankSms?.patterns().orEmpty()
             render(
                 PayambankUiState(
                     loaded = true, themeRaw = theme, currencyLabel = Numbers.CURRENCY_LABEL,
                     patterns = patternCards(), libraryNames = SmsBankCatalog.names.joinToString("، "),
+                    bankSettings = bankSettings(),
                 ),
             )
         }
@@ -106,9 +123,9 @@ class PayambankViewModel(
 
     /** دوباره خواندن پس از نوشتن؛ زبانه، فیلتر، جست‌وجو، تحلیل و فرم می‌مانند (مثل `x(R)` در React). */
     private suspend fun reload(toast: String?) {
-        source = getBankSmsPage(today())
+        source = withMatches(getBankSmsPage(today()))
         patterns = editBankSms?.patterns().orEmpty()
-        val base = _state.value.copy(patterns = patternCards())
+        val base = _state.value.copy(patterns = patternCards(), bankSettings = bankSettings())
         render(if (toast != null) base.copy(toast = toastOf(toast)) else base)
     }
 
@@ -171,7 +188,12 @@ class PayambankViewModel(
         if (editBankSms == null) return
         val src = source ?: return
         val r = record(position) ?: return
-        open(BankSmsWriteRules.register(r, src.accounts), onOpen)
+        // N29: حساب آموخته/یکتا ⇒ همان؛ بانک چندحسابی بی آموخته ⇒ اول برگهٔ «کدوم حساب؟»، سپس فرم.
+        when (val m = src.matches[r.key]) {
+            is SmsAccountMatch.Resolved -> open(BankSmsWriteRules.register(r, src.accounts, chosen = m.account), onOpen)
+            is SmsAccountMatch.Ambiguous -> showSheet(r, m, { a -> BankSmsWriteRules.register(r, src.accounts, chosen = a) as BankSmsRegistration.Open }, onOpen)
+            else -> open(BankSmsWriteRules.register(r, src.accounts), onOpen)
+        }
     }
 
     private fun open(result: BankSmsRegistration, onOpen: (BankSmsRegistration.Open) -> Unit) {
@@ -241,13 +263,156 @@ class PayambankViewModel(
     fun openFromNotification(target: String, onOpen: (BankSmsRegistration.Open) -> Unit) {
         if (editBankSms == null) return
         viewModelScope.launch {
-            val src = getBankSmsPage(today())
+            val src = withMatches(getBankSmsPage(today()))
             source = src
             val record = BankSmsIngestRules.findForNotification(src.messages, target) ?: return@launch
-            // B178: با [capture] فرم پیش‌پر کامل (حساب به خاطر سپرده/چهار رقم آخر، تاریخ و ساعت، شرح)؛ وگرنه فرم گام ۷.
-            val open = capture?.let { c -> runCatching { c.form(target) }.getOrNull() } ?: BankSmsIngestRules.notificationForm(record, src.accounts)
+            // B215: بانک چندحسابی بی آموخته ⇒ اول برگهٔ «کدوم حساب؟» و سپس فرم با همان حساب در «به حساب/از حساب».
+            val c = capture
+            val m = src.matches[record.key]
+            if (c != null && m is SmsAccountMatch.Ambiguous) {
+                showSheet(record, m, { a -> c.prefill(record, a) }, onOpen)
+                return@launch
+            }
+            // B178: با [capture] فرم پیش‌پر کامل (حساب آموخته/یکتا، تاریخ و ساعت، شرح)؛ وگرنه فرم گام ۷.
+            val open = c?.let { runCatching { it.form(target) }.getOrNull() } ?: BankSmsIngestRules.notificationForm(record, src.accounts)
             pending = open.key to open.position
             onOpen(open)
+        }
+    }
+
+    // ── N29: «کدوم حساب؟» و بانک‌های شناخته‌شده ───────────────────────────────────────────────────────────────────────────
+
+    private suspend fun withMatches(src: BankSmsPageSource): BankSmsPageSource {
+        val c = capture ?: return src
+        val m = runCatching { c.matches(src.messages, src.accounts) }.getOrNull() ?: return src
+        return src.copy(matches = m)
+    }
+
+    /** لمس تراشهٔ «کدوم حساب؟» کارت: فقط آموختن (بی فرم). */
+    fun pickAccount(position: Int) {
+        val src = source ?: return
+        val r = record(position) ?: return
+        val m = src.matches[r.key] as? SmsAccountMatch.Ambiguous ?: return
+        showSheet(r, m, null, null)
+    }
+
+    private fun showSheet(
+        record: BankSmsRecord,
+        match: SmsAccountMatch.Ambiguous,
+        build: ((BankSmsBankAccount) -> BankSmsRegistration.Open)?,
+        onOpen: ((BankSmsRegistration.Open) -> Unit)?,
+    ) {
+        sheet = SheetContext(record, match, build, onOpen)
+        viewModelScope.launch {
+            val bal = balances?.let { b -> runCatching { b() }.getOrNull() }.orEmpty()
+            val bank = SmsCaptureRules.displayBank(record.bankName)
+            val options = match.candidates.mapIndexed { i, a ->
+                val digits = Numbers.normalizeDigits(a.cardNumber?.takeIf { it.isNotBlank() } ?: a.accountNumber).filter { it in '0'..'9' }
+                SmsAccountOptionUi(
+                    index = i,
+                    name = a.name.orEmpty(),
+                    balanceText = a.id?.let { bal[it] }?.let { Numbers.formatMoney(it.toDouble(), "standard") },
+                    numberText = digits.takeIf { it.length >= 4 }?.let { Numbers.toPersianDigits("…" + it.takeLast(4)) },
+                )
+            }
+            val suffix = match.suffix
+            _state.update {
+                it.copy(
+                    accountSheet = SmsAccountSheetUi(
+                        title = SmsAccountLearning.chipLabel(suffix),
+                        subtitle = "پیامک $bank با ${Numbers.toPersianDigits(options.size.toString())} حساب شما می‌خورد؛ کدام است؟",
+                        options = options,
+                        suffixLabel = suffix?.let(SmsAccountLearning::suffixLabel),
+                        forForm = build != null,
+                        bankName = bank,
+                    ),
+                )
+            }
+        }
+    }
+
+    fun setSheetLearn(on: Boolean) = _state.update { s -> s.copy(accountSheet = s.accountSheet?.copy(learn = on)) }
+
+    fun dismissSheet() {
+        sheet = null
+        _state.update { it.copy(accountSheet = null) }
+    }
+
+    /** انتخاب حساب [index] برگه: با کلید روشن پسوند آموخته می‌شود؛ برای فرم، فرم با همان حساب باز می‌شود. */
+    fun chooseSheetAccount(index: Int) {
+        val ctx = sheet ?: return
+        val account = ctx.match.candidates.getOrNull(index) ?: return
+        val learn = _state.value.accountSheet?.learn != false
+        dismissSheet()
+        viewModelScope.launch {
+            val suffix = ctx.match.suffix
+            if (learn && suffix != null) runCatching { capture?.learn(ctx.match.bankKey, suffix, account) }
+            val toastText = if (learn && suffix != null) SmsAccountLearning.TOAST_LEARNED.format(SmsAccountLearning.suffixLabel(suffix).removePrefix("…")) else null
+            if (ctx.build != null && ctx.onOpen != null) {
+                val open = ctx.build.invoke(account)
+                pending = open.key to open.position
+                ctx.onOpen.invoke(open)
+            }
+            reload(if (ctx.build == null) toastText else null)
+        }
+    }
+
+    /** «نادیده گرفتن پیامک‌های …پسوند». */
+    fun ignoreSheetSuffix() {
+        val ctx = sheet ?: return
+        val suffix = ctx.match.suffix ?: return
+        dismissSheet()
+        viewModelScope.launch {
+            runCatching { capture?.setSuffixIgnored(ctx.match.bankKey, suffix, true) }
+            reload(SmsAccountLearning.TOAST_IGNORED_SUFFIX.format(SmsAccountLearning.suffixLabel(suffix).removePrefix("…")))
+        }
+    }
+
+    /** «نادیده گرفتن همه پیامک‌های این بانک». */
+    fun ignoreSheetBank() {
+        val ctx = sheet ?: return
+        dismissSheet()
+        viewModelScope.launch {
+            runCatching { capture?.setBankIgnored(ctx.match.bankKey, true) }
+            reload(SmsAccountLearning.TOAST_IGNORED_BANK.format(SmsCaptureRules.displayBank(ctx.record.bankName)))
+        }
+    }
+
+    /** زبانهٔ الگوها: حذف پسوند آموخته‌شده. */
+    fun forgetLearned(bankKey: String, suffix: String) {
+        val c = capture ?: return
+        viewModelScope.launch {
+            c.forget(bankKey, suffix)
+            reload(SmsAccountLearning.TOAST_FORGOT.format(SmsAccountLearning.suffixLabel(suffix).removePrefix("…")))
+        }
+    }
+
+    /** زبانهٔ الگوها: برگرداندن پسوند نادیده. */
+    fun unignoreSuffix(bankKey: String, suffix: String) {
+        val c = capture ?: return
+        viewModelScope.launch { c.setSuffixIgnored(bankKey, suffix, false); reload(null) }
+    }
+
+    /** زبانهٔ الگوها: کلید «نادیده گرفتن همه پیامک‌های این بانک». */
+    fun setBankIgnored(bankKey: String, ignored: Boolean) {
+        val c = capture ?: return
+        viewModelScope.launch { c.setBankIgnored(bankKey, ignored); reload(null) }
+    }
+
+    private suspend fun bankSettings(): List<SmsBankSettingsUi> {
+        val c = capture ?: return emptyList()
+        val list = runCatching { c.bankSettings() }.getOrNull().orEmpty()
+        return list.map { b ->
+            SmsBankSettingsUi(
+                bankKey = b.bankKey,
+                name = b.name,
+                logo = logo(b.logoKey),
+                senders = b.senders.joinToString("، "),
+                learned = b.learned.map { (suffix, name) -> SmsLearnedRowUi(suffix, SmsAccountLearning.suffixLabel(suffix), name) },
+                ignoredSuffixes = b.ignoredSuffixes.map { SmsLearnedRowUi(it, SmsAccountLearning.suffixLabel(it), null) },
+                ignored = b.ignored,
+                accountsText = Numbers.toPersianDigits(b.accountCount.toString()) + " حساب",
+            )
         }
     }
 

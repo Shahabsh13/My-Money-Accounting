@@ -73,6 +73,12 @@ class SmsCaptureUseCaseTest {
         override fun setSender(sender: String, bankId: String) { senders = senders + (sender to bankId) }
         override fun suspicious() = suspicious
         override fun saveSuspicious(items: List<SuspiciousSms>) { suspicious = items }
+        var learnedList = listOf<com.maymoney.app.domain.model.SmsLearnedAccount>()
+        var ignoredState = com.maymoney.app.domain.model.SmsIgnoreState()
+        override fun learned() = learnedList
+        override fun saveLearned(items: List<com.maymoney.app.domain.model.SmsLearnedAccount>) { learnedList = items }
+        override fun ignored() = ignoredState
+        override fun saveIgnored(state: com.maymoney.app.domain.model.SmsIgnoreState) { ignoredState = state }
     }
 
     private class Page(private val inbox: Inbox, var accounts: List<BankSmsBankAccount>) : BankSmsPageRepository {
@@ -227,5 +233,44 @@ class SmsCaptureUseCaseTest {
         use.dismiss(id)
         assertTrue(store.suspicious.isEmpty())
         assertNull(use.sample(id).item)
+    }
+
+    /** N29/B215: بانک چندحسابی ⇒ «کدوم حساب؟» با پسوند؛ پس از آموختن، اعلان و فرم حساب را دارند؛ نادیده ⇒ نه ذخیره نه اعلان. */
+    @Test
+    fun multiAccountBankAsksLearnsAndIgnoresN29() = runBlocking {
+        val m1 = BankSmsBankAccount("ملی شهاب", "bank", "بانک ملی ایران", id = "m1", active = true)
+        val m2 = BankSmsBankAccount("ملی حقوق", "bank", "بانک ملی ایران", id = "m2", active = true)
+        page.accounts = listOf(m1, m2, blu1)
+        val melli = "بانك ملي ايران\nبرداشت:500,000-\nحساب:45004\nمانده:23,488,359\n0705-20:46"
+        val r = use.receive("BMI", melli, ts)
+        assertEquals(1, r.added)
+        assertEquals(SmsCaptureRules.NOTICE_BODY_PICK, r.notices.single().body)
+        val (record, match) = use.notificationMatch("sms:native-sms-$ts")!!
+        match as com.maymoney.app.domain.model.SmsAccountMatch.Ambiguous
+        assertEquals("45004", match.suffix)
+        assertEquals(listOf("ملی شهاب", "ملی حقوق"), match.candidates.map { it.name })
+        assertEquals("", use.form("sms:native-sms-$ts")!!.template.from)
+        // برگه: «ملی حقوق» + «پیامک‌های بعدی با …45004 هم همین حساب».
+        val chosen = use.prefill(record, m2)
+        assertEquals("ملی حقوق", chosen.template.from)
+        assertEquals("m2", chosen.template.fromId)
+        use.learn(match.bankKey, "45004", m2)
+        assertEquals("ملی حقوق", use.form("sms:native-sms-$ts")!!.template.from)
+        val cards = use.matches(page.getMessages(), page.accounts)
+        assertTrue((cards["native-sms-$ts"] as com.maymoney.app.domain.model.SmsAccountMatch.Resolved).learned)
+        val next = use.receive("BMI", melli.replace("500,000", "700,000"), ts + 60_000)
+        assertEquals("حساب: ملی حقوق", next.notices.single().body)
+        val settingsRow = use.bankSettings().first { it.bankKey == match.bankKey }
+        assertEquals(listOf("45004" to "ملی حقوق"), settingsRow.learned)
+        assertTrue(settingsRow.senders.contains("BMI"))
+        // نادیده گرفتن پسوند ⇒ پیامک تازهٔ همان پسوند ذخیره و اعلان نمی‌شود؛ صندوق آن‌ها را «Ignored» می‌بیند.
+        use.setSuffixIgnored(match.bankKey, "45004", true)
+        assertEquals(0, use.receive("BMI", melli.replace("500,000", "900,000"), ts + 120_000).added)
+        assertEquals(com.maymoney.app.domain.model.SmsAccountMatch.Ignored, use.matches(page.getMessages(), page.accounts)["native-sms-$ts"])
+        use.setSuffixIgnored(match.bankKey, "45004", false)
+        use.setBankIgnored(match.bankKey, true)
+        assertEquals(0, use.receive("BMI", melli.replace("حساب:45004", "حساب:10000"), ts + 180_000).added)
+        use.forget(match.bankKey, "45004")
+        assertTrue(store.learnedList.isEmpty())
     }
 }

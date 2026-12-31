@@ -437,7 +437,22 @@ private fun SmsCard(
             Text(balance, maxLines = 1, overflow = TextOverflow.Ellipsis, style = cardStyle(10.5f, 16f, p.Muted, FontWeight.Normal).copy(fontFeatureSettings = PROPORTIONAL_DIGITS))
         }
         val account = card.accountName
-        if (account != null) {
+        val chip = card.accountChip
+        if (chip != null) {
+            // N29: بانک چندحسابی بی آموخته ⇒ تراشهٔ «کدوم حساب؟ (…پسوند)»؛ لمس ⇒ برگهٔ انتخاب حساب.
+            Spacer(Modifier.height(9.dp))
+            Row(
+                Modifier.fillMaxWidth().height(30.dp).clip(RoundedCornerShape(10.dp)).background(p.PendingBg)
+                    .border(1.dp, p.PendingBorder, RoundedCornerShape(10.dp))
+                    .semantics { role = Role.Button }.clickable { actions.onPickAccount(card.position) }.padding(horizontal = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                LucideIcon(Lucide.CircleQuestionMark, 13.dp, p.PendingIcon)
+                Spacer(Modifier.width(6.dp))
+                WebText(chip, 11.25f, p.PendingText, FontWeight.Bold, lineHeight = 16.5f, modifier = Modifier.weight(1f), overflow = TextOverflow.Ellipsis)
+                LucideIcon(Lucide.ChevronLeft, 13.dp, p.PendingIcon)
+            }
+        } else if (account != null) {
             Spacer(Modifier.height(9.dp))
             Row(
                 Modifier.fillMaxWidth().height(30.dp).clip(RoundedCornerShape(10.dp)).background(p.RawBg).padding(horizontal = 10.dp),

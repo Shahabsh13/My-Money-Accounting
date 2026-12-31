@@ -37,4 +37,8 @@ data class PayambankUiState(
     val smsNotices: List<SmsNotice> = emptyList(),
     /** N27 (UI-M8): لوگوی رسمی بانک هر کارت، کلید = نام بانک کارت (`SmsBankLogos.keyFor`)؛ نبود ⇒ آیکون عمومی. */
     val cardLogos: Map<String, ByteArray> = emptyMap(),
+    /** N29: برگهٔ «کدوم حساب؟» باز (null = بسته)؛ میزبان آن را روی هر صفحه می‌کشد (لمس اعلان از خانه هم). */
+    val accountSheet: SmsAccountSheetUi? = null,
+    /** N29: بخش «بانک‌های شناخته‌شده» زبانهٔ «الگوهای پیامک». */
+    val bankSettings: List<SmsBankSettingsUi> = emptyList(),
 )
