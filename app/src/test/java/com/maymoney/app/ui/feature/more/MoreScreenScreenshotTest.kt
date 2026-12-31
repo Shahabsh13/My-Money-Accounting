@@ -77,9 +77,9 @@ class MoreScreenScreenshotTest {
         compose.onNodeWithText("مدیریت مالی").assertExists()
         compose.onNodeWithText("ابزارهای کاربردی").assertExists()
         val bitmap = capture("more-dark.png")
-        // زمینهٔ `main` (#0B111A) در گوشهٔ بالا و زمینهٔ کارت فهرست (#202833) بین سرتیتر و لبه.
+        // زمینهٔ `main` (#0B111A) در گوشهٔ بالا؛ N22 (UI-M6): کارت دربرگیرندهٔ فهرست (#202833) برداشته شد، پس کنار سرتیتر هم زمینهٔ صفحه است (مثل روشن).
         assertPixel(bitmap, 5, 5, 0xFF0B111A)
-        assertPixel(bitmap, 30, 175, 0xFF202833)
+        assertPixel(bitmap, 30, 156, 0xFF0B111A)
 
         compose.onNodeWithText("سرفصل حساب‌ها").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("چک‌ها و اسناد صیادی").performSemanticsAction(SemanticsActions.OnClick)

@@ -5,7 +5,7 @@ import androidx.compose.ui.text.font.FontWeight
 
 /**
  * رنگ‌ها و وزن‌های صفحهٔ «بیشتر و امکانات» در دو تم، از جفت computed style تیره/روشن همان DOM WebView (Chromium
- * ۳۹۳px؛ روشن با `hesabno:theme = "light"` و اسکریپت 901). در تم روشن فهرست کارت دربرگیرنده ندارد (CSS 051).
+ * ۳۹۳px؛ روشن با `hesabno:theme = "light"` و اسکریپت 901). در تم روشن فهرست کارت دربرگیرنده ندارد (CSS 051)؛ N22 (UI-M6): تیره هم ندارد، گزینه‌ها کارت نرم جدا با فاصلهٔ ۷٫۵ و کاشی آیکون ته‌رنگ بی حلقه.
  */
 class MorePalette(
     val Page: Color,
@@ -47,12 +47,13 @@ class MorePalette(
             Page = Color(0xFF0B111A), Title = Color(0xFFF8FAFC),
             ProfileStart = Color(0x00292524), ProfileEnd = Color(0xFF292524), ProfileBorder = Color(0x17FFFFFF),
             Name = Color(0xFFF8FAFC), Subtitle = Color(0xFF94A3B8), SubtitleWeight = FontWeight.Normal, Edit = Color(0xFF94A3B8),
-            ListCard = Color(0xFF202833), ListBorder = Color(0x17FFFFFF),
+            // N22: بی کارت دربرگیرنده (مثل روشن)؛ گزینه‌ها سطح کارت خانه #19202A.
+            ListCard = null, ListBorder = null,
             Heading = Color(0xFF82939E),
-            ItemBg = Color(0xFF252C35), ItemBorder = Color(0x17FFFFFF), ItemGap = 3f,
-            IconBox = Color(0xFF2C323B), IconBoxBorder = Color(0x17FFFFFF), Icon = Color(0xFFCBD5E1),
+            ItemBg = Color(0xFF19202A), ItemBorder = Color(0x17FFFFFF), ItemGap = 7.5f,
+            IconBox = Color(0x1FCBD5E1), IconBoxBorder = Color(0x00000000), Icon = Color(0xFFCBD5E1),
             ItemTitle = Color(0xFFF8FAFC), ItemDescription = Color(0xFF94A3B8), DescriptionWeight = FontWeight.Normal,
-            Chevron = Color(0xFF64748B),
+            Chevron = Color(0x9964748B),
             // bg-emerald-500/15 و border-emerald-500/25 روی زمینهٔ گزینه.
             EmojiBox = Color(0x2600BC7D), EmojiBoxBorder = Color(0x4000BC7D), EmojiText = Color(0xFF5EE9B5),
             Version = Color(0xFF94A3B8), VersionDigits = Color(0xFF94A3B8),
@@ -64,10 +65,10 @@ class MorePalette(
             Name = Color(0xFF26343E), Subtitle = Color(0xFF475569), SubtitleWeight = FontWeight.Medium, Edit = Color(0xFF475569),
             ListCard = null, ListBorder = null,
             Heading = Color(0xFF3C4C5D),
-            ItemBg = Color(0xFFF8FBFD), ItemBorder = Color(0x1F0F2A3A), ItemGap = 4f,
-            IconBox = Color(0xFFD5E0E6), IconBoxBorder = Color(0x1F0F2A3A), Icon = Color(0xFF475569),
+            ItemBg = Color(0xFFF8FBFD), ItemBorder = Color(0x1F0F2A3A), ItemGap = 7.5f,
+            IconBox = Color(0x1A475569), IconBoxBorder = Color(0x00000000), Icon = Color(0xFF475569),
             ItemTitle = Color(0xFF26343E), ItemDescription = Color(0xFF475569), DescriptionWeight = FontWeight.Medium,
-            Chevron = Color(0xFF8796A3),
+            Chevron = Color(0xB38796A3),
             EmojiBox = Color(0xFFE3F1EB), EmojiBoxBorder = Color(0xFF9BCFBA), EmojiText = Color(0xFF167257),
             // اسکریپت 901 ارقام `font-mono` نسخه را جدا تیره می‌کند.
             Version = Color(0xFF475569), VersionDigits = Color(0xFF3F4C60),

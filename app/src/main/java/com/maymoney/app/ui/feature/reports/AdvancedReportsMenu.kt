@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -28,25 +29,22 @@ import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.feature.home.WebText
 
 /**
- * منوی حالت «پیشرفته» (`B` در `aq`) با ابعاد computed style مرجع `reports-adv-menu-*`: شش ردیف `p-4` با جعبهٔ آیکون ۴۵dp
- * (گرادیان `from-…` با آلفای ۲۰٪ و `via-…` با ۱۰٪، حاشیهٔ رنگی، نقطهٔ سفید ۳۰٪)، عنوان ۱۳٫۱۲۵/۹۰۰، زیرعنوان ۱۱ و «‹». در تم تیره ردیف‌ها درون
- * کارت `rounded-3xl` با فاصلهٔ ۳dp‌اند و در روشن کارت دیده نمی‌شود و ردیف‌ها تمام‌عرض با فاصلهٔ ۴dp (CSS 235). کادر «جستجو»
+ * منوی حالت «پیشرفته» (`B` در `aq`) با ابعاد computed style مرجع `reports-adv-menu-*`: شش ردیف `p-4` با جعبهٔ آیکون ۴۵dp، عنوان
+ * ۱۳٫۱۲۵/۹۰۰، زیرعنوان ۱۱ و «‹». **N22 (UI-M6، تأیید مالک):** WebView در تم تیره ردیف‌ها را درون کارت `rounded-3xl` (حاشیه‌دار) می‌کشید و
+ * کاشی آیکون گرادیان + حلقهٔ رنگی ۳۰٪ + نقطهٔ سفید داشت؛ Native در هر دو تم ردیف‌ها را کارت‌های نرم جدا (`softCard`، فاصلهٔ ۷٫۵) روی صفحه
+ * می‌کشد و کاشی آیکون فقط ته‌رنگ است. ترتیب، متن و لمس دست نخورده‌اند. کادر «جستجو»
  * در WebView همیشه پنهان است (070) و رسم نمی‌شود. لمس ردیف فقط [onEntry] را می‌دهد (گزارش‌ها در 9-3…9-6).
  */
 @Composable
 fun AdvancedReportsMenu(entries: List<AdvancedReportEntry>, extras: ReportsExtrasPalette, onEntry: (String) -> Unit = {}) {
-    val card = extras.MenuCard
-    val inset = extras.MenuRowInset
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .then(if (card != null) Modifier.box(card, extras.MenuCardBorder, 22.5.dp) else Modifier)
-            .padding(horizontal = if (inset) 1.dp else 0.dp, vertical = if (inset) 1.dp + 3.dp else 0.dp),
-        verticalArrangement = Arrangement.spacedBy(if (inset) 3.dp else 4.dp),
-    ) {
+    // N22 (UI-M6، تأیید مالک): بی کارت دربرگیرنده در هر دو تم — ردیف‌ها کارت‌های نرم جدا روی صفحه با فاصلهٔ ۷٫۵.
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(MENU_GAP)) {
         entries.forEachIndexed { i, entry -> MenuRow(entry, i, extras) { onEntry(entry.id) } }
     }
 }
+
+/** N22: فاصلهٔ ردیف‌های منو (کارت‌های جدا). */
+internal val MENU_GAP = 7.5.dp
 
 private fun iconOf(id: String): Lucide = when (id) {
     "summary" -> Lucide.Activity
@@ -64,35 +62,20 @@ private fun MenuRow(entry: AdvancedReportEntry, index: Int, extras: ReportsExtra
         Modifier
             .fillMaxWidth()
             .height(77.dp)
-            .box(extras.MenuRow, extras.MenuRowBorder, 14.dp)
+            // N22: کارت نرم (تیره سطح کارت خانه + خط ۹٪ + سایهٔ نرم؛ روشن سفید با سایه)، نه جعبهٔ حاشیه‌دار درون قاب.
+            .softCard(extras.isLight, RoundedCornerShape(14.dp), extras.MenuRow)
             .tap(onClick)
             .padding(15.dp + 1.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(13.125.dp), verticalAlignment = Alignment.CenterVertically) {
-            val shape = RoundedCornerShape(15.dp)
+            // N22: کاشی آیکون فقط ته‌رنگ هم‌خانوادهٔ آیکون، بی حلقهٔ رنگی و بی نقطهٔ تزئینی سفید (`absolute top-1 right-1` WebView معنایی نداشت).
             Box(
-                Modifier
-                    .size(45.dp)
-                    .clip(shape)
-                    .background(extras.MenuIconBox)
-                    .background(
-                        Brush.linearGradient(
-                            0f to ReportsExtrasPalette.MenuFrom[i].copy(alpha = 0.2f),
-                            0.5f to ReportsExtrasPalette.MenuVia[i].copy(alpha = 0.1f),
-                            1f to Color.Transparent,
-                        ),
-                    )
-                    .border(1.dp, extras.MenuBorders[i], shape),
+                Modifier.size(45.dp).clip(RoundedCornerShape(15.dp)).background(extras.MenuIcons[i].copy(alpha = extras.MenuIconTintAlpha)),
                 contentAlignment = Alignment.Center,
             ) {
                 LucideIcon(iconOf(entry.id), 20.dp, extras.MenuIcons[i], strokeWidth = 2.3f)
-                // `absolute top-1 right-1`: در RTL «Start» همان راست است.
-                Box(
-                    Modifier.align(Alignment.TopStart).padding(top = 4.75.dp, start = 4.75.dp).size(5.6.dp).clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.3f)),
-                )
             }
             Column {
                 WebText(entry.title, 13.125f, extras.MenuTitle, FontWeight.Black, lineHeight = 18.75f, overflow = TextOverflow.Ellipsis)
@@ -100,6 +83,6 @@ private fun MenuRow(entry: AdvancedReportEntry, index: Int, extras: ReportsExtra
                 WebText(entry.subtitle, 11f, extras.MenuSubtitle, extras.MenuSubtitleWeight, lineHeight = 13.75f, overflow = TextOverflow.Ellipsis)
             }
         }
-        Box(Modifier.padding(start = 7.5.dp)) { LucideIcon(Lucide.ChevronLeft, 18.dp, extras.MenuChevron) }
+        Box(Modifier.padding(start = 7.5.dp)) { LucideIcon(Lucide.ChevronLeft, 16.dp, extras.MenuChevron) }
     }
 }

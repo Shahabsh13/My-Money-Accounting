@@ -41,6 +41,8 @@ class ReportsExtrasPalette(
     val MenuCard: Color?, val MenuCardBorder: Color?, val MenuRow: Color, val MenuRowBorder: Color, val MenuRowInset: Boolean,
     val MenuIconBox: Color, val MenuTitle: Color, val MenuSubtitle: Color, val MenuSubtitleWeight: FontWeight, val MenuChevron: Color,
     val MenuIcons: List<Color>, val MenuBorders: List<Color>,
+    /** N22: آلفای ته‌رنگ کاشی آیکون منو (هم‌خانوادهٔ رنگ آیکون، بی حلقه). */
+    val MenuIconTintAlpha: Float,
 ) {
     /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
     val isLight: Boolean get() = this === Light
@@ -82,10 +84,10 @@ class ReportsExtrasPalette(
             StartDay = Color(0xFF2563EB), EndDay = Color(0xFF155DFC), TodayDot = Color(0xFF00D492),
             ChipsBar = Color(0xFF101214), ChipBg = Color(0xFF2C323B), ChipBorder = Color(0x17FFFFFF), ChipText = Color(0xFFCBD5E1),
             Footer = Color(0xFF181B20), CancelBg = Color(0xFF2C323B), CancelText = Color(0xFFCBD5E1), Confirm = Color(0xFF2563EB),
-            MenuCard = Color(0xFF202833), MenuCardBorder = Color(0x17FFFFFF), MenuRow = Color(0xFF252C35), MenuRowBorder = Color(0x17FFFFFF),
+            MenuCard = null, MenuCardBorder = null, MenuRow = Color(0xFF19202A), MenuRowBorder = Color(0x17FFFFFF),
             MenuRowInset = true,
             MenuIconBox = Color(0xFF181B20), MenuTitle = Color(0xFFF8FAFC), MenuSubtitle = Color(0xFF94A3B8), MenuSubtitleWeight = FontWeight.Normal,
-            MenuChevron = Color(0xFF64748B),
+            MenuChevron = Color(0x9964748B), MenuIconTintAlpha = 0.14f,
             MenuIcons = listOf(Color(0xFFDAB2FF), Color(0xFFFFA1AD), Color(0xFFFFD230), Color(0xFF74D4FF), Color(0xFF5EE9B5), Color(0xFF46ECD5)),
             MenuBorders = MenuFrom.map { it.copy(alpha = 0.3f) },
         )
@@ -124,7 +126,7 @@ class ReportsExtrasPalette(
             Footer = Color(0xFFEEF3F6), CancelBg = Color(0xFFE1E8ED), CancelText = Color(0xFF475569), Confirm = Color(0xFF2563EB),
             MenuCard = null, MenuCardBorder = null, MenuRow = Color(0xFFF8FBFD), MenuRowBorder = Color(0x1F0F2A3A), MenuRowInset = false,
             MenuIconBox = Color(0xFFEEF3F6), MenuTitle = Color(0xFF26343E), MenuSubtitle = Color(0xFF475569), MenuSubtitleWeight = FontWeight.Medium,
-            MenuChevron = Color(0xFF475569),
+            MenuChevron = Color(0x99475569), MenuIconTintAlpha = 0.12f,
             MenuIcons = listOf(Color(0xFF695085), Color(0xFFC91C36), Color(0xFF986F14), Color(0xFF2E6786), Color(0xFF007B40), Color(0xFF2A6E68)),
             MenuBorders = listOf(Color(0xFFDDD6FE), Color(0xFFFECDD3), Color(0xFFFDE68A), Color(0xFFBAE6FD), Color(0xFFA7F3D0), Color(0x4D00BBA7)),
         )

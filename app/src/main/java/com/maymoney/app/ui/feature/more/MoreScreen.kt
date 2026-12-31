@@ -157,17 +157,10 @@ private fun Avatar(emoji: String, color: String, light: Boolean) {
 
 @Composable
 private fun ItemList(sections: List<MoreSectionUi>, palette: MorePalette, onItem: (String) -> Unit) {
-    val card = palette.ListCard
-    val shape = RoundedCornerShape(15.dp)
     val gap = palette.ItemGap.dp
-    // تیره: کارت با حاشیهٔ ۱ و ۱۵ زیر پروفایل؛ margin بالای اولین سرتیتر (۱۶) داخل کارت است.
-    // روشن: بدون کارت؛ margin سرتیتر با فاصلهٔ ۱۵ بخش‌ها جمع می‌شود (۱۶) و margin آخرین گزینه با ۱۵ نسخه.
-    val outer = if (card != null) {
-        Modifier.padding(top = 15.dp).fillMaxWidth().softCard(palette.isLight, shape, card).padding(1.dp)
-    } else {
-        Modifier.fillMaxWidth()
-    }
-    Column(outer) {
+    // N22 (UI-M6، تأیید مالک): در هر دو تم بی کارت دربرگیرنده (WebView تیره همهٔ گروه‌ها را در کارت حاشیه‌دار می‌کشید)؛
+    // هر گزینه کارت نرم جدا روی صفحه است. margin سرتیتر با فاصلهٔ ۱۵ بخش‌ها جمع می‌شود (۱۶).
+    Column(Modifier.fillMaxWidth()) {
         sections.forEachIndexed { index, section ->
             Spacer(Modifier.height(16.dp))
             WebText(
@@ -179,7 +172,6 @@ private fun ItemList(sections: List<MoreSectionUi>, palette: MorePalette, onItem
                 if (i > 0) Spacer(Modifier.height(gap))
                 ItemRow(item, palette) { onItem(item.id) }
             }
-            if (index == sections.lastIndex && card != null) Spacer(Modifier.height(gap))
         }
     }
 }
@@ -199,15 +191,16 @@ private fun ItemRow(item: MoreItemUi, palette: MorePalette, onClick: () -> Unit)
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val boxShape = RoundedCornerShape(11.25.dp)
+        // N22: کاشی آیکون ته‌رنگ بی حلقه.
         if (item.icon != null) {
             Box(
-                Modifier.size(38.75.dp).clip(boxShape).background(palette.IconBox).border(1.dp, palette.IconBoxBorder, boxShape),
+                Modifier.size(38.75.dp).clip(boxShape).background(palette.IconBox),
                 contentAlignment = Alignment.Center,
             ) { LucideIcon(item.icon, 18.dp, palette.Icon) }
         } else {
             // کارت اسکریپت 077: شکلک 👥 در جعبهٔ زمردی (text-lg، padding ۱۰ و حاشیهٔ ۱؛ ارتفاع ۴۷).
             Box(
-                Modifier.clip(boxShape).background(palette.EmojiBox).border(1.dp, palette.EmojiBoxBorder, boxShape).padding(10.375.dp),
+                Modifier.clip(boxShape).background(palette.EmojiBox).padding(10.375.dp + 1.dp),
                 contentAlignment = Alignment.Center,
             ) { PlainText("👥", 16.875f, palette.EmojiText, FontWeight.Normal, 26.25f) }
         }
@@ -218,7 +211,7 @@ private fun ItemRow(item: MoreItemUi, palette: MorePalette, onClick: () -> Unit)
                 modifier = Modifier.padding(top = 1.875.dp), overflow = TextOverflow.Ellipsis,
             )
         }
-        LucideIcon(Lucide.ChevronLeft, 16.dp, palette.Chevron)
+        LucideIcon(Lucide.ChevronLeft, 15.dp, palette.Chevron)
     }
 }
 

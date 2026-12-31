@@ -285,16 +285,27 @@ class ReportsAdvancedScreenshotTest {
         return bitmap
     }
 
+    /** N22 (UI-M6): هر ردیف منو کارت نرم جدا روی صفحه (تیره سطح کارت خانه #19202A، روشن سفید)؛ بی قاب دربرگیرنده. */
+    private fun menuRowSurface(bitmap: Bitmap, expected: Long) {
+        val density = compose.activity.resources.displayMetrics.density
+        val title = compose.onNodeWithText("خلاصه گزارش مالی").fetchSemanticsNode().boundsInRoot
+        assertPixel(bitmap, 393f - 15f - 4f, (title.top + title.bottom) / 2f / density, expected)
+        // لبهٔ چپ کارت‌ها (۱۵dp) بیرونش زمینهٔ صفحه است، نه قاب دربرگیرنده.
+        assertPixel(bitmap, 3f, (title.top + title.bottom) / 2f / density, if (expected == 0xFF19202A) 0xFF0B111A else 0xFFDFE8EE)
+    }
+
     @Test
     fun advancedMenuDark() {
         val bitmap = menu(true)
         assertPixel(bitmap, 5f, 5f, 0xFF0B111A)
+        menuRowSurface(bitmap, 0xFF19202A)
     }
 
     @Test
     fun advancedMenuLight() {
         val bitmap = menu(false)
         assertPixel(bitmap, 5f, 5f, 0xFFDFE8EE)
+        menuRowSurface(bitmap, 0xFFFFFFFF)
     }
 
     /** تصمیم ۷ بند ۹: ⚠ کهربایی پیش از مبلغ با توضیح «مبلغ نامعتبر»؛ مبلغ «۰ ریال» و جمع بی‌اثر. */
