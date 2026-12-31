@@ -35,4 +35,6 @@ data class PayambankUiState(
     val smsPermissionRequest: Int? = null,
     /** اعلان‌های پیامک‌های تازه که میزبان باید به‌صورت اعلان سیستمی بفرستد (ردیف «مرکز اعلان‌ها» ثبت شده است). */
     val smsNotices: List<SmsNotice> = emptyList(),
+    /** N27 (UI-M8): لوگوی رسمی بانک هر کارت، کلید = نام بانک کارت (`SmsBankLogos.keyFor`)؛ نبود ⇒ آیکون عمومی. */
+    val cardLogos: Map<String, ByteArray> = emptyMap(),
 )

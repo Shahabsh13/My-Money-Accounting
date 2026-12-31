@@ -25,6 +25,8 @@ import com.maymoney.app.domain.usecase.payambank.SmsBankCatalog
 import com.maymoney.app.domain.usecase.reports.ReportCalendar
 import com.maymoney.app.ui.feature.home.HomeSettings
 import com.maymoney.app.ui.feature.transactions.TransactionToastUi
+import com.maymoney.app.domain.model.BankSmsPageView
+import com.maymoney.app.domain.usecase.payambank.SmsBankLogos
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -446,7 +448,24 @@ class PayambankViewModel(
         _state.value = base.copy(
             view = view,
             pendingText = if (view.pendingCount > 0) ReportCalendar.fa(view.pendingCount) else "",
+            cardLogos = cardLogos(view),
         )
+        loadCardLogos(view)
+    }
+
+    /** N27: لوگوهای در کش برای کارت‌های [view] (کلید = نام بانک کارت). */
+    private fun cardLogos(view: BankSmsPageView): Map<String, ByteArray> =
+        view.cards.mapNotNull { c -> SmsBankLogos.keyFor(c.bankName)?.let { k -> logoCache[k]?.let { c.bankName to it } } }.toMap()
+
+    /** N27: لوگوهای تازهٔ کارت‌ها یک بار از `assets/native/bank-logos.json` (همان کش انتخابگر بانک) و انتشار دوباره. */
+    private fun loadCardLogos(view: BankSmsPageView) {
+        val repo = logos ?: return
+        val keys = view.cards.mapNotNull { SmsBankLogos.keyFor(it.bankName) }.distinct().filter { !logoCache.containsKey(it) }
+        if (keys.isEmpty()) return
+        viewModelScope.launch {
+            keys.forEach { k -> if (!logoCache.containsKey(k)) logoCache[k] = runCatching { repo.logo(k) }.getOrNull() }
+            _state.update { s -> s.view?.let { v -> s.copy(cardLogos = cardLogos(v)) } ?: s }
+        }
     }
 
     companion object {

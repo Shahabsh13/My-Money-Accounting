@@ -7,7 +7,10 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -89,9 +92,13 @@ class PayambankScreenScreenshotTest {
         compose.onNodeWithText("۳ پیامک آماده ثبت").assertExists()
         compose.onNodeWithText("-۱,۴۵۰,۰۰۰").assertExists()
         compose.onNodeWithText("مانده: ۲۵,۸۰۰,۰۰۰").assertExists()
-        compose.onNodeWithText("سه‌شنبه، ۱۷ آذر ۱۴۰۵").assertExists()
         val bitmap = capture("payambank-dark.png")
         assertPixel(bitmap, 5, 5, 0xFF181B20)
+        // UI-M8 (B208): فقط کارت‌ها پیمایش می‌شوند؛ کارت چهارم با پیمایش فهرست دیده می‌شود.
+        compose.onNodeWithTag(PAYAMBANK_LIST_TAG).performScrollToNode(hasText("سه‌شنبه، ۱۷ آذر ۱۴۰۵"))
+        compose.onNodeWithText("سه‌شنبه، ۱۷ آذر ۱۴۰۵").assertExists()
+        compose.onNodeWithText("دریافت از گوشی").assertExists()
+        compose.onNodeWithTag(PAYAMBANK_LIST_TAG).performScrollToNode(hasText("-۱,۴۵۰,۰۰۰"))
         compose.onNodeWithText("دریافت از گوشی").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("الگوهای پیامک").performSemanticsAction(SemanticsActions.OnClick)
         compose.onAllNodesWithText("ثبت تراکنش")[0].performSemanticsAction(SemanticsActions.OnClick)
@@ -106,9 +113,10 @@ class PayambankScreenScreenshotTest {
     fun inboxLightRenders() {
         val events = mutableListOf<String>()
         show(state("light"), events)
-        compose.onAllNodesWithText("ثبت مجدد سند")[0].assertExists()
         val bitmap = capture("payambank-light.png")
         assertPixel(bitmap, 5, 5, 0xFFDFE8EE)
+        compose.onNodeWithTag(PAYAMBANK_LIST_TAG).performScrollToNode(hasText("ثبت مجدد سند"))
+        compose.onAllNodesWithText("ثبت مجدد سند")[0].assertExists()
     }
 
     @Test

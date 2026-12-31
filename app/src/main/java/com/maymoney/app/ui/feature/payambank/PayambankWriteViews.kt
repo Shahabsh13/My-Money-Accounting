@@ -653,7 +653,11 @@ internal fun ClearConfirm(state: PayambankUiState, actions: PayambankActions) {
             )
             Spacer(Modifier.height(16.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                HnButton("بله", true, Modifier.weight(1f), actions.onConfirmClear)
+                // B209 (UI-M8): تأیید یک کار پاک‌کننده = دکمهٔ قرمز پُر «حذف همه» + «انصراف» تُنال (پیش‌تر «بله» آبی).
+                com.maymoney.app.ui.components.AppButton(
+                    "حذف همه", actions.onConfirmClear, Modifier.weight(1f),
+                    kind = com.maymoney.app.ui.components.AppButtonKind.DestructiveConfirm, height = 44.dp, textSize = 16f,
+                )
                 HnButton("انصراف", false, Modifier.weight(1f), actions.onDismissClear)
             }
         }
