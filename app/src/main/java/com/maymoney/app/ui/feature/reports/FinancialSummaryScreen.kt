@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
@@ -287,7 +288,7 @@ private fun SelectButton(state: FinancialSummaryUiState, p: FinancialSummaryPale
 
 @Composable
 private fun PeriodCard(state: FinancialSummaryUiState, p: FinancialSummaryPalette, onOpen: () -> Unit, onRange: () -> Unit) {
-    Column(Modifier.fillMaxWidth().box(p.Card, p.CardBorder, 15.dp).padding(15.dp + 1.dp)) {
+    Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.Card).padding(15.dp + 1.dp)) {
         Row(
             Modifier.fillMaxWidth().height(15.dp).tap(onOpen),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -331,7 +332,7 @@ private fun PeriodCard(state: FinancialSummaryUiState, p: FinancialSummaryPalett
 @Composable
 private fun EmptyCard(p: FinancialSummaryPalette, onOpenPicker: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().box(p.Card, p.CardBorder, 22.5.dp).padding(22.5.dp + 1.dp),
+        Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.Card).padding(22.5.dp + 1.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
@@ -365,7 +366,7 @@ private fun EmptyCard(p: FinancialSummaryPalette, onOpenPicker: () -> Unit) {
 
 @Composable
 private fun Card(p: FinancialSummaryPalette, padding: Dp, content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxWidth().box(p.Card, p.CardBorder, 15.dp).padding(padding + 1.dp)) { content() }
+    Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.Card).padding(padding + 1.dp)) { content() }
 }
 
 @Composable
@@ -390,7 +391,7 @@ private fun Body(
     Stack(13.125.dp) {
     // «مانده حساب»
     Row(
-        Modifier.fillMaxWidth().height(54.5.dp).box(p.Card, p.CardBorder, 15.dp).padding(horizontal = 15.dp + 1.dp),
+        Modifier.fillMaxWidth().height(54.5.dp).softCard(p.isLight, RoundedCornerShape(15.dp), p.Card).padding(horizontal = 15.dp + 1.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -911,7 +912,7 @@ private fun PickerSheet(
                 Spacer(Modifier.height(9.375.dp))
                 Column(
                     Modifier.fillMaxWidth().then(
-                        if (p.Section != null) Modifier.box(p.Section, p.SectionBorder, 0.dp) else Modifier,
+                        if (p.Section != null) Modifier.softCard(p.isLight, RoundedCornerShape(0.dp), p.Section) else Modifier,
                     ).padding(top = 9.375.dp + if (p.Section != null) 1.dp else 0.dp),
                 ) {
                     WebText(picker.heading, 11f, p.Heading, FontWeight.Bold, lineHeight = 16.5f, modifier = Modifier.padding(horizontal = 3.75.dp))
@@ -967,7 +968,7 @@ private fun Radio(on: Boolean, size: Dp, p: FinancialSummaryPalette, onClick: ((
 
 @Composable
 private fun GroupRow(row: FinancialSummaryPickerRowUi, p: FinancialSummaryPalette, onToggle: (Int) -> Unit, onSelect: (Int, Boolean) -> Unit) {
-    Column(Modifier.fillMaxWidth().box(p.GroupBg, p.GroupBorder, 15.dp).padding(1.dp)) {
+    Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.GroupBg).padding(1.dp)) {
         Row(
             Modifier.fillMaxWidth().background(p.GroupHead).tap { onToggle(row.key) }.padding(9.375.dp),
             horizontalArrangement = Arrangement.spacedBy(7.5.dp),

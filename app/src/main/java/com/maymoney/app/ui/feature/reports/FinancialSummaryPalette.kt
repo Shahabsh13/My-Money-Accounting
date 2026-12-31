@@ -192,6 +192,11 @@ class FinancialSummaryPalette private constructor(private val light: Boolean) {
     /** وزن متنی که کلاس وزن ندارد ([inherit] در روشن، وگرنه وزن والد). */
     fun w(parent: FontWeight): FontWeight = inherit ?: parent
 
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+
+    val isLight: Boolean get() = this === Light
+
+
     companion object {
         val Dark = FinancialSummaryPalette(light = false)
         val Light = FinancialSummaryPalette(light = true)

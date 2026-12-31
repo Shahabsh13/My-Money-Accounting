@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.reports
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -184,7 +186,7 @@ private fun MonthRow(picker: ReportRangePickerUi, extras: ReportsExtrasPalette, 
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.box(extras.YearBg, extras.YearBorder, 11.25.dp).padding(horizontal = 11.25.dp + 1.dp, vertical = 5.625.dp + 1.dp)) {
+        Box(Modifier.softCard(extras.isLight, RoundedCornerShape(11.25.dp), extras.YearBg).padding(horizontal = 11.25.dp + 1.dp, vertical = 5.625.dp + 1.dp)) {
             WebText(picker.yearText, 11.25f, extras.YearText, FontWeight.Bold, lineHeight = 15f)
         }
         Row(

@@ -39,15 +39,18 @@ class MorePalette(
     val Version: Color,
     val VersionDigits: Color,
 ) {
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+    val isLight: Boolean get() = this === Light
+
     companion object {
         val Dark = MorePalette(
             Page = Color(0xFF0B111A), Title = Color(0xFFF8FAFC),
-            ProfileStart = Color(0x00292524), ProfileEnd = Color(0xFF292524), ProfileBorder = Color(0xFF596575),
+            ProfileStart = Color(0x00292524), ProfileEnd = Color(0xFF292524), ProfileBorder = Color(0x17FFFFFF),
             Name = Color(0xFFF8FAFC), Subtitle = Color(0xFF94A3B8), SubtitleWeight = FontWeight.Normal, Edit = Color(0xFF94A3B8),
-            ListCard = Color(0xFF202833), ListBorder = Color(0xFF46515F),
+            ListCard = Color(0xFF202833), ListBorder = Color(0x17FFFFFF),
             Heading = Color(0xFF82939E),
-            ItemBg = Color(0xFF252C35), ItemBorder = Color(0xFF46515F), ItemGap = 3f,
-            IconBox = Color(0xFF2C323B), IconBoxBorder = Color(0xFF46515F), Icon = Color(0xFFCBD5E1),
+            ItemBg = Color(0xFF252C35), ItemBorder = Color(0x17FFFFFF), ItemGap = 3f,
+            IconBox = Color(0xFF2C323B), IconBoxBorder = Color(0x17FFFFFF), Icon = Color(0xFFCBD5E1),
             ItemTitle = Color(0xFFF8FAFC), ItemDescription = Color(0xFF94A3B8), DescriptionWeight = FontWeight.Normal,
             Chevron = Color(0xFF64748B),
             // bg-emerald-500/15 و border-emerald-500/25 روی زمینهٔ گزینه.
@@ -57,12 +60,12 @@ class MorePalette(
 
         val Light = MorePalette(
             Page = Color(0xFFDFE8EE), Title = Color(0xFF26343E),
-            ProfileStart = Color(0xFFFFFFFF), ProfileEnd = Color(0xFFFFFFFF), ProfileBorder = Color(0xFFC8D5DE),
+            ProfileStart = Color(0xFFFFFFFF), ProfileEnd = Color(0xFFFFFFFF), ProfileBorder = Color(0x1F0F2A3A),
             Name = Color(0xFF26343E), Subtitle = Color(0xFF475569), SubtitleWeight = FontWeight.Medium, Edit = Color(0xFF475569),
             ListCard = null, ListBorder = null,
             Heading = Color(0xFF3C4C5D),
-            ItemBg = Color(0xFFF8FBFD), ItemBorder = Color(0xFFB5C6D0), ItemGap = 4f,
-            IconBox = Color(0xFFD5E0E6), IconBoxBorder = Color(0xFFC8D5DE), Icon = Color(0xFF475569),
+            ItemBg = Color(0xFFF8FBFD), ItemBorder = Color(0x1F0F2A3A), ItemGap = 4f,
+            IconBox = Color(0xFFD5E0E6), IconBoxBorder = Color(0x1F0F2A3A), Icon = Color(0xFF475569),
             ItemTitle = Color(0xFF26343E), ItemDescription = Color(0xFF475569), DescriptionWeight = FontWeight.Medium,
             Chevron = Color(0xFF8796A3),
             EmojiBox = Color(0xFFE3F1EB), EmojiBoxBorder = Color(0xFF9BCFBA), EmojiText = Color(0xFF167257),

@@ -11,6 +11,9 @@ import androidx.compose.ui.text.font.FontWeight
  * سازندهٔ تک‌پارامتری (درس 9-3: سازندهٔ پرپارامتر از سقف ۲۵۵ slot JVM می‌گذرد).
  */
 class ExpenseIncomePalette private constructor(private val light: Boolean) {
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+    val isLight: Boolean get() = light
+
     private fun c(dark: Color, light: Color) = if (this.light) light else dark
 
     val inherit: FontWeight? = if (light) FontWeight.Medium else null

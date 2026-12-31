@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.more
 
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -162,7 +163,7 @@ private fun ItemList(sections: List<MoreSectionUi>, palette: MorePalette, onItem
     // تیره: کارت با حاشیهٔ ۱ و ۱۵ زیر پروفایل؛ margin بالای اولین سرتیتر (۱۶) داخل کارت است.
     // روشن: بدون کارت؛ margin سرتیتر با فاصلهٔ ۱۵ بخش‌ها جمع می‌شود (۱۶) و margin آخرین گزینه با ۱۵ نسخه.
     val outer = if (card != null) {
-        Modifier.padding(top = 15.dp).fillMaxWidth().clip(shape).background(card).border(1.dp, palette.ListBorder ?: card, shape).padding(1.dp)
+        Modifier.padding(top = 15.dp).fillMaxWidth().softCard(palette.isLight, shape, card).padding(1.dp)
     } else {
         Modifier.fillMaxWidth()
     }
@@ -189,9 +190,7 @@ private fun ItemRow(item: MoreItemUi, palette: MorePalette, onClick: () -> Unit)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(palette.ItemBg)
-            .border(1.dp, palette.ItemBorder, shape)
+            .softCard(palette.isLight, shape, palette.ItemBg)
             .tap(onClick)
             // A-2: ارتفاع CSS صریح (حاشیه ۱ + `p` ۱۳٫۱۲۵ + جعبهٔ ۳۸٫۷۵ یا شکلک ۴۷)؛ با padding عمودی ۱۴٫۱۲۵ هر ردیف در ۳x به ۶۶٫۷۵
             // گرد می‌شد و فهرست ~۰٫۳dp در هر ردیف بالا می‌رفت (درس ۳ A-1: رانش گرد کردن px).

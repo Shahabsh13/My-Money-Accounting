@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
@@ -284,7 +285,7 @@ private fun Header(p: ExpenseIncomePalette, onBack: () -> Unit, onCurrent: () ->
 @Composable
 private fun Tabs(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onTab: (String) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().height(41.5.dp).box(p.Box850, p.Line, 11.25.dp).padding(3.75.dp + 1.dp),
+        Modifier.fillMaxWidth().height(41.5.dp).softCard(p.isLight, RoundedCornerShape(11.25.dp), p.Box850).padding(3.75.dp + 1.dp),
         horizontalArrangement = Arrangement.spacedBy(3.75.dp),
     ) {
         listOf(
@@ -316,7 +317,7 @@ private fun NavButton(icon: Lucide, label: String, p: ExpenseIncomePalette, onCl
 @Composable
 private fun MonthCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onPrevious: () -> Unit, onNext: () -> Unit, onOpen: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().height(67.8.dp).box(p.Box850, p.Line, 11.25.dp).padding(horizontal = 9.375.dp + 1.dp),
+        Modifier.fillMaxWidth().height(67.8.dp).softCard(p.isLight, RoundedCornerShape(11.25.dp), p.Box850).padding(horizontal = 9.375.dp + 1.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -402,7 +403,7 @@ private fun KpiRow(state: ExpenseIncomeUiState, p: ExpenseIncomePalette) {
         state.kpis.forEachIndexed { i, k ->
             EiStack(
                 0.dp,
-                Modifier.weight(1f).fillMaxHeight().box(p.Box800, p.Box800Border, 15.dp).padding(horizontal = 11.25.dp + 1.dp),
+                Modifier.weight(1f).fillMaxHeight().softCard(p.isLight, RoundedCornerShape(15.dp), p.Box800).padding(horizontal = 11.25.dp + 1.dp),
                 top = 12.25.dp, bottom = 12.25.dp, heights = listOf(16.5.dp, (11.25f + line(sizes[i])).dp, 13.5.dp),
             ) {
                 Row(Modifier.height(16.5.dp), horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -421,7 +422,7 @@ private fun ChartCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onBa
     // سربرگ ۱۶٫۵ + pb-2 با مرز (۲۵)، space-y-3 + pt-1 (۱۵)، نمودار ۱۹۵؛ padding ۱۴٫۱۲۵ (چیدمان کسری).
     EiStack(
         0.dp,
-        Modifier.fillMaxWidth().box(p.Box800, p.Box800Border, 15.dp).padding(horizontal = 13.125.dp + 1.dp),
+        Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.Box800).padding(horizontal = 13.125.dp + 1.dp),
         top = 14.125.dp, bottom = 14.125.dp, heights = listOf(25.dp, 15.dp, 195.dp),
     ) {
         Row(
@@ -560,7 +561,7 @@ private fun EmptyMessage(text: String, icon: Lucide, iconSize: Dp, vertical: Dp,
 private fun DaysCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onDay: (String) -> Unit, onDocument: (Int) -> Unit) {
     EiStack(
         9.375.dp,
-        Modifier.fillMaxWidth().box(p.Box850, p.Line, 11.25.dp).padding(horizontal = 11.25.dp + 1.dp),
+        Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(11.25.dp), p.Box850).padding(horizontal = 11.25.dp + 1.dp),
         top = 12.25.dp, bottom = 12.25.dp, heights = listOf(23.5.dp),
     ) {
         Row(
@@ -681,7 +682,7 @@ private fun CategoriesTab(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, 
 @Composable
 private fun SideChips(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onSide: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().box(p.Box850, p.Line, 11.25.dp).padding(3.75.dp + 1.dp).height(IntrinsicSize.Min),
+        Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(11.25.dp), p.Box850).padding(3.75.dp + 1.dp).height(IntrinsicSize.Min),
         horizontalArrangement = Arrangement.spacedBy(5.625.dp),
     ) {
         listOf(true, false).forEach { expense ->
@@ -791,7 +792,7 @@ private fun DonutCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onDr
     val drillable = state.drillName == null
     EiStack(
         9.375.dp,
-        Modifier.fillMaxWidth().box(p.Box850, p.Line, 11.25.dp).padding(horizontal = 11.25.dp + 1.dp),
+        Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(11.25.dp), p.Box850).padding(horizontal = 11.25.dp + 1.dp),
         top = 12.25.dp, bottom = 12.25.dp, heights = listOf(23.5.dp),
     ) {
         CardTitle(state.donutTitle, state.donutCount, p)
@@ -866,7 +867,7 @@ private fun ListCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onDri
     val drillable = state.drillName == null
     EiStack(
         9.375.dp,
-        Modifier.fillMaxWidth().box(p.Box850, p.Line, 11.25.dp).padding(horizontal = 11.25.dp + 1.dp),
+        Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(11.25.dp), p.Box850).padding(horizontal = 11.25.dp + 1.dp),
         top = 12.25.dp, bottom = 12.25.dp, heights = listOf(23.5.dp),
     ) {
         CardTitle(state.listTitle, null, p)
@@ -909,7 +910,7 @@ private fun ListCard(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onDri
 private fun SourcesTab(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onSources: (Boolean) -> Unit) {
     EiStack(11.25.dp) {
         Row(
-            Modifier.fillMaxWidth().height(41.5.dp).box(p.Box850, p.Line, 11.25.dp).padding(3.75.dp + 1.dp),
+            Modifier.fillMaxWidth().height(41.5.dp).softCard(p.isLight, RoundedCornerShape(11.25.dp), p.Box850).padding(3.75.dp + 1.dp),
             horizontalArrangement = Arrangement.spacedBy(5.625.dp),
         ) {
             listOf(true, false).forEach { bank ->
@@ -933,7 +934,7 @@ private fun SourcesTab(state: ExpenseIncomeUiState, p: ExpenseIncomePalette, onS
         }
         val empty = state.sourcesEmptyText
         if (empty != null) {
-            Box(Modifier.fillMaxWidth().box(p.Box800, p.Box800Border, 15.dp).padding(vertical = 22.5.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.Box800).padding(vertical = 22.5.dp), contentAlignment = Alignment.Center) {
                 WebText(empty, 11.25f, p.Muted, p.w(FontWeight.Normal), lineHeight = 15f)
             }
         } else {
@@ -947,7 +948,7 @@ private fun SummaryCard(k: ExpenseIncomeKpiUi, p: ExpenseIncomePalette, modifier
     // padding ۱۲٫۲۵، برچسب ۱۶٫۵، ۵٫۶۲۵، عدد ۲۷٫۳ (سطر ۱۸٫۷۵ + فاصلهٔ justify-between)، ۵٫۵، زیرنویس ۱۳٫۵ = ۹۳ (چیدمان کسری).
     EiStack(
         0.dp,
-        modifier.box(p.Box800, p.Box800Border, 15.dp).padding(horizontal = 11.25.dp + 1.dp),
+        modifier.softCard(p.isLight, RoundedCornerShape(15.dp), p.Box800).padding(horizontal = 11.25.dp + 1.dp),
         top = 12.25.dp, bottom = 12.25.dp, heights = listOf(16.5.dp + 5.625.dp, 27.3.dp + 5.5.dp, 13.5.dp),
     ) {
         Row(Modifier.height(16.5.dp), horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -967,7 +968,7 @@ private fun SourceCard(s: ExpenseIncomeSourceUi, p: ExpenseIncomePalette) {
     // padding ۱۴٫۱۲۵، سربرگ ۳۷٫۵ + pb-2 با مرز (۴۶)، ۹٫۳۷۵، دو ردیف ۳۵٫۷۵ = ۱۵۵٫۱۲۵ (چیدمان کسری).
     EiStack(
         9.375.dp,
-        Modifier.fillMaxWidth().box(p.Box800, p.Box800Border, 15.dp).padding(horizontal = 13.125.dp + 1.dp),
+        Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.Box800).padding(horizontal = 13.125.dp + 1.dp),
         top = 14.125.dp, bottom = 14.125.dp, heights = listOf(46.dp, 71.5.dp),
     ) {
         Box(Modifier.fillMaxWidth().edge(p.CardLine, top = false).padding(bottom = 7.5.dp + 1.dp).height(37.5.dp)) {
@@ -1032,7 +1033,7 @@ private fun MonthSheet(sheet: ExpenseIncomeMonthSheetUi, p: ExpenseIncomePalette
                 Box(Modifier.tap(onClose)) { WebText("بستن ✕", 11.25f, p.Muted, FontWeight.Bold, lineHeight = 15f) }
             }
             Row(
-                Modifier.fillMaxWidth().box(p.Box850, p.Line, 11.25.dp).padding(7.5.dp + 1.dp),
+                Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(11.25.dp), p.Box850).padding(7.5.dp + 1.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {

@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
@@ -229,7 +230,7 @@ private fun FlexShrinkRow(gap: Dp, content: @Composable () -> Unit) {
 private fun GroupCard(card: BalanceCardUi, p: LedgerReportsPalette, onClick: () -> Unit) {
     val spec = groupIcon(p, card.key)
     Row(
-        Modifier.fillMaxWidth().height(73.3.dp).box(p.Card, p.CardBorder, 15.dp).tap(onClick).padding(16.dp).testTag("balance-card-${card.key}"),
+        Modifier.fillMaxWidth().height(73.3.dp).softCard(p.isLight, RoundedCornerShape(15.dp), p.Card).tap(onClick).padding(16.dp).testTag("balance-card-${card.key}"),
         horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
     ) {
         // `min-w-0` + `shrink-0` در وب: ستون مبلغ کوچک نمی‌شود و عنوان/نشان کد با flex-shrink جا باز می‌کنند
@@ -279,7 +280,7 @@ private val PERIODS = listOf("all" to "تمام تراکنش ها", "today" to "
 @Composable
 private fun PeriodSheet(kind: String, p: LedgerReportsPalette, onClose: () -> Unit, onPeriod: (String) -> Unit) {
     Box(Modifier.fillMaxSize().background(Color(0xB3000000)).tap(onClose).padding(15.dp).testTag("balances-period-sheet"), contentAlignment = Alignment.Center) {
-        Column(Modifier.widthIn(max = 320.dp).fillMaxWidth().box(p.Box900, p.CardBorder, 22.5.dp).tap {}) {
+        Column(Modifier.widthIn(max = 320.dp).fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.Box900).tap {}) {
             Row(Modifier.fillMaxWidth().padding(15.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
                     LucideIcon(Lucide.Calendar, 18.dp, p.SkyIcon)
@@ -359,7 +360,7 @@ private fun DrillPage(
         }
     }
     Spacer(Modifier.height(11.25.dp))
-    Column(Modifier.padding(horizontal = 15.dp).fillMaxWidth().box(p.Card, p.CardBorder, 22.5.dp)) {
+    Column(Modifier.padding(horizontal = 15.dp).fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.Card)) {
         d.rows.forEach { row ->
             Row(
                 Modifier.fillMaxWidth().then(if (row.expanded) Modifier.background(p.Button) else Modifier).tap { onRow(row.id) }.padding(13.125.dp),
@@ -369,7 +370,7 @@ private fun DrillPage(
                     if (row.subText != null) Box(Modifier.size(22.5.dp).box(p.Button, null, 7.5.dp), contentAlignment = Alignment.Center) {
                         LucideIcon(if (row.expanded) Lucide.ChevronDown else Lucide.ChevronLeft, 14.dp, if (row.expanded) p.SkyIcon else p.Muted)
                     }
-                    Box(Modifier.size(30.dp).box(p.Button, p.CardBorder, 11.25.dp), contentAlignment = Alignment.Center) { Logo(row.logo, 22.dp, row.picture, 15f) }
+                    Box(Modifier.size(30.dp).softCard(p.isLight, RoundedCornerShape(11.25.dp), p.Button), contentAlignment = Alignment.Center) { Logo(row.logo, 22.dp, row.picture, 15f) }
                     Column {
                         Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
                             if (row.code.isNotEmpty()) CodeBadge(row.code, p)
@@ -413,7 +414,7 @@ private fun OverlayPage(o: BalanceOverlayUi, p: LedgerReportsPalette, onClose: (
     Column(Modifier.fillMaxSize().background(p.Box900).tap {}.testTag("balances-overlay")) {
         Row(Modifier.fillMaxWidth().background(p.Box850).padding(15.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Row(horizontalArrangement = Arrangement.spacedBy(11.25.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(37.5.dp).box(p.Button, p.CardBorder, 15.dp), contentAlignment = Alignment.Center) { WebText(o.picture, 18f, Color.Unspecified, lineHeight = 24f) }
+                Box(Modifier.size(37.5.dp).softCard(p.isLight, RoundedCornerShape(15.dp), p.Button), contentAlignment = Alignment.Center) { WebText(o.picture, 18f, Color.Unspecified, lineHeight = 24f) }
                 Column {
                     Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (o.code.isNotEmpty()) CodeBadge(o.code, p)
@@ -437,7 +438,7 @@ private fun OverlayPage(o: BalanceOverlayUi, p: LedgerReportsPalette, onClose: (
                 ) {
                     Column(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(3.75.dp)) {
                         Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.size(26.dp).box(p.Button, p.CardBorder, 11.25.dp), contentAlignment = Alignment.Center) { Logo(r.partyLogo, 18.dp, r.partyIcon, 13f) }
+                            Box(Modifier.size(26.dp).softCard(p.isLight, RoundedCornerShape(11.25.dp), p.Button), contentAlignment = Alignment.Center) { Logo(r.partyLogo, 18.dp, r.partyIcon, 13f) }
                             r.badge?.let { WebText(it, 9f, if (r.kind == "reversal") p.Amber else p.Rose, FontWeight.Bold, lineHeight = 13.5f) }
                             androidx.compose.material3.Text(
                                 r.title, maxLines = 1, overflow = TextOverflow.Ellipsis,

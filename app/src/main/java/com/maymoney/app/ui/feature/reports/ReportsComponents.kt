@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -134,7 +135,7 @@ internal fun ChartCard(
     onPrevious: () -> Unit = {},
     onNext: () -> Unit = {},
 ) {
-    Column(Modifier.fillMaxWidth().box(palette.Card, palette.CardBorder, 22.5.dp).padding(15.dp + 1.dp)) {
+    Column(Modifier.fillMaxWidth().softCard(palette.isLight, RoundedCornerShape(22.5.dp), palette.Card).padding(15.dp + 1.dp)) {
         Box(Modifier.fillMaxWidth().height(195.dp).clip(RoundedCornerShape(0.dp))) {
             if (state.chartMode == ReportChartMode.COMPARE) CompareChart(state, palette, onPrevious, onNext) else DailyChart(state, palette, extras, onDay)
         }
@@ -435,7 +436,7 @@ internal fun PeriodSheet(
                 .padding(18.75.dp),
             verticalArrangement = Arrangement.spacedBy(15.dp),
         ) {
-            Box(Modifier.align(Alignment.CenterHorizontally).width(45.dp).height(5.6.dp).box(palette.SheetBorder, null, 50.dp))
+            Box(Modifier.align(Alignment.CenterHorizontally).width(45.dp).height(5.6.dp).box(if (palette.isLight) Color(0xFFC8D5DE) else Color(0xFF46515F), null, 50.dp))  // UI-M5: دستگیره رنگ پررنگ قبلی را نگه می‌دارد (خط برگه نرم شد).
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 WebText(title, 15f, palette.SheetText, FontWeight.Black, lineHeight = 22.5f)
                 Box(Modifier.size(30.dp).clip(CircleShape).background(palette.SheetOption).tap(onClose), contentAlignment = Alignment.Center) {

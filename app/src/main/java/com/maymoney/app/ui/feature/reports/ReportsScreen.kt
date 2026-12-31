@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
+import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -177,7 +178,7 @@ private fun Header(advanced: Boolean, palette: ReportsPalette, onSimple: () -> U
         WebText("گزارش‌ها", 18.75f, palette.Title, FontWeight.Black, lineHeight = 26.25f)
         Row(
             // p-[4px] + حاشیهٔ ۱px (حاشیهٔ Compose داخل جعبه رسم می‌شود؛ جعبه ۳۸٫۳dp مثل WebView).
-            Modifier.box(palette.ModeBox, palette.ModeBoxBorder, 15.dp).padding(5.dp),
+            Modifier.softCard(palette.isLight, RoundedCornerShape(15.dp), palette.ModeBox).padding(5.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -291,7 +292,7 @@ private fun Summary(state: ReportsUiState, palette: ReportsPalette) {
 
 @Composable
 private fun BreakdownCard(state: ReportsUiState, palette: ReportsPalette, onBreakdown: (ReportBreakdownView) -> Unit, onCategory: (String) -> Unit) {
-    Column(Modifier.fillMaxWidth().box(palette.Card, palette.CardBorder, 22.5.dp).padding(15.dp + 1.dp)) {
+    Column(Modifier.fillMaxWidth().softCard(palette.isLight, RoundedCornerShape(22.5.dp), palette.Card).padding(15.dp + 1.dp)) {
         Row(Modifier.fillMaxWidth().height(33.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             WebText(state.breakdownTitle, 15f, palette.BreakdownTitle, FontWeight.Black, lineHeight = 22.5f)
             Row(Modifier.box(palette.ViewBox, palette.ViewBoxBorder, 50.dp).padding(1.875.dp)) {
