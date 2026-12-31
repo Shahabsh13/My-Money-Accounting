@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.recurring
 
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
@@ -249,7 +250,7 @@ private fun ShortcutsHeader(p: RecurringPalette, onBack: () -> Unit, onAdd: () -
 @Composable
 private fun Tabs(tab: RecurringTab, p: RecurringPalette, onTab: (RecurringTab) -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().box(p.Box, p.Border, 15.dp).padding(4.75.dp),
+        modifier = Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.Box).padding(4.75.dp),
         horizontalArrangement = Arrangement.spacedBy(5.625.dp),
     ) {
         TabButton("دوره‌ای", tab == RecurringTab.RECURRING, p.TabActiveRecurring, Color.White, p) { onTab(RecurringTab.RECURRING) }
@@ -334,7 +335,7 @@ private fun RecurringBody(
 
 @Composable
 private fun RowScope.SummaryCard(label: String, icon: Lucide, labelColor: Color, iconColor: Color, value: String, sub: String, p: RecurringPalette) {
-    Column(Modifier.weight(1f).box(p.Box, p.Border, 15.dp).padding(14.125.dp)) {
+    Column(Modifier.weight(1f).softCard(p.isLight, RoundedCornerShape(15.dp), p.Box).padding(14.125.dp)) {
         Row(Modifier.fillMaxWidth().height(16.5.dp), verticalAlignment = Alignment.CenterVertically) {
             T(label, 11f, labelColor, FontWeight.Bold, lineHeight = 16.5f, modifier = Modifier.weight(1f))
             LucideIcon(icon, 15.dp, iconColor)
@@ -373,7 +374,7 @@ private fun RuleCard(ui: RecurringCardUi, p: RecurringPalette, onUnwired: (Recur
         else -> p.Border
     }
     Column(
-        modifier = Modifier.fillMaxWidth().alpha(if (c.paused) 0.75f else 1f).box(p.Box, border, 15.dp).padding(16.dp),
+        modifier = Modifier.fillMaxWidth().alpha(if (c.paused) 0.75f else 1f).softCard(p.isLight, RoundedCornerShape(15.dp), p.Box).padding(16.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.Top) {
@@ -492,7 +493,7 @@ private fun BankMark(logo: ByteArray, label: String, p: RecurringPalette) {
 @Composable
 private fun RecurringEmpty(p: RecurringPalette, onAdd: () -> Unit) {
     Column(
-        modifier = Modifier.fillMaxWidth().box(p.Box, p.Border, 22.5.dp).padding(31.dp),
+        modifier = Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.Box).padding(31.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(Modifier.size(45.dp).box(p.EmptyIconBg, null, 15.dp), contentAlignment = Alignment.Center) {
@@ -562,7 +563,7 @@ private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, act: (Recurri
     // چیدمان flex ردیف `P9`: ستون متن (`grow min-w-0`) و کلید (`w-10`، ۳۷٫۵px) هر دو کوچک‌شدنی‌اند؛ وقتی متن جا نمی‌شود کلید
     // به نسبت پهنا تا کف محتوایش (۲۴٫۵px) جمع می‌شود (در مرجع، ردیف‌های با زیرنویس بلند)، وگرنه ۳۷٫۵px می‌ماند.
     Layout(
-        modifier = Modifier.fillMaxWidth().alpha(if (row.enabled) 1f else 0.5f).box(p.Box, p.Border, 15.dp)
+        modifier = Modifier.fillMaxWidth().alpha(if (row.enabled) 1f else 0.5f).softCard(p.isLight, RoundedCornerShape(15.dp), p.Box)
             // A-1: CSS ۱۱٫۲۵ + حاشیه = ۱۲٫۲۵؛ پایین ۱۲ تا ارتفاع ردیف به px (۳x) ۲۰۲ = ۶۷٫۳۳ شود (WebView ۶۷٫۳۷۵)، نه ۲۰۳.
             .padding(start = 12.25.dp, end = 12.25.dp, top = 12.25.dp, bottom = 12.dp),
         content = {

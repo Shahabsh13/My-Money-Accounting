@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.budgets
 
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -163,7 +164,7 @@ private fun Header(p: BudgetsPalette, onBack: () -> Unit, onUnwired: (BudgetUnwi
 @Composable
 private fun PeriodBar(state: BudgetsUiState, p: BudgetsPalette, onUnwired: (BudgetUnwiredAction) -> Unit, actions: BudgetActions) {
     Row(
-        modifier = Modifier.fillMaxWidth().height(39.8.dp).box(p.BoxBg, p.BoxBorder, 15.dp).padding(horizontal = 8.5.dp),
+        modifier = Modifier.fillMaxWidth().height(39.8.dp).softCard(p.isLight, RoundedCornerShape(15.dp), p.BoxBg).padding(horizontal = 8.5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         LucideIcon(Lucide.Calendar, 15.dp, p.Sky)
@@ -260,7 +261,7 @@ private fun Hero(state: BudgetsUiState, p: BudgetsPalette) {
         // `flex items-center justify-between`: در تم روشن (وزن ۵۰۰) با مبلغ روزانهٔ بلند، متن و مبلغ هر دو کوچک می‌شوند و دو سطری
         // (۳۷٫۳ ⇒ ۵۳٫۸ مثل مرجع `budget-after-model-light`، C-6) ([CssShrinkRow] بی فاصله).
         CssShrinkRow(
-            Modifier.fillMaxWidth().heightIn(min = 37.3.dp).box(p.DailyBg, p.BoxBorder, 15.dp).padding(horizontal = 10.375.dp, vertical = 10.4.dp),
+            Modifier.fillMaxWidth().heightIn(min = 37.3.dp).softCard(p.isLight, RoundedCornerShape(15.dp), p.DailyBg).padding(horizontal = 10.375.dp, vertical = 10.4.dp),
             alignment = Alignment.CenterVertically,
             justifyBetween = true,
         ) {
@@ -302,7 +303,7 @@ private fun ListHeader(state: BudgetsUiState, p: BudgetsPalette) {
 private fun CardView(ui: BudgetCardUi, p: BudgetsPalette, onUnwired: (BudgetUnwiredAction) -> Unit, actions: BudgetActions) {
     val c = ui.card
     val level = p.level(c.level)
-    Column(Modifier.fillMaxWidth().box(p.BoxBg, p.BoxBorder, 15.dp).padding(16.dp)) {
+    Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.BoxBg).padding(16.dp)) {
         // فاز C (C-6): سربرگ کارت مثل `flex items-start justify-between gap-2` WebView: با عنوان بلند (مثلاً «خوراک و سوپرمارکت
         // (نیازهای ضروری)» مدل ۵۰-۳۰-۲۰) ستون عنوان و ستون سقف/مانده به نسبت پهنای max-content خود کوچک می‌شوند و عنوان، نشان‌ها
         // و مبلغ‌ها می‌شکنند ([CssShrinkRow])؛ عنوان کوتاه همان یک سطر ۱۹٫۳ / ۳۶٫۱ فاز A است.
@@ -392,7 +393,7 @@ private fun WrapChip(text: String, bg: Color, border: Color, color: Color, weigh
 @Composable
 private fun EmptyBox(p: BudgetsPalette, onUnwired: (BudgetUnwiredAction) -> Unit, actions: BudgetActions) {
     Column(
-        Modifier.fillMaxWidth().box(p.BoxBg, p.BoxBorder, 22.5.dp).padding(31.dp),
+        Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.BoxBg).padding(31.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(Modifier.size(45.dp).box(p.EmptyIconBg, null, 15.dp), contentAlignment = Alignment.Center) {

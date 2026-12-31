@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.cheques
 
+import com.maymoney.app.ui.components.appButtonSurface
+import com.maymoney.app.ui.feature.home.softCard
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -252,7 +254,7 @@ private fun CloseButton(p: ChequeDialogPalette, onClick: () -> Unit) {
 @Composable
 private fun PassDialog(pass: ChequePassUi, settlement: ChequeSettlementUi?, p: ChequeDialogPalette, actions: ChequeDialogActions) {
     Box(Modifier.fillMaxSize().background(p.Scrim).tap {}.padding(15.dp), contentAlignment = Alignment.Center) {
-        Column(Modifier.widthIn(max = 360.dp).fillMaxWidth().boxed(p.Card, p.CardBorder, 15f).tap {}.padding(19.75.dp)) {
+        Column(Modifier.widthIn(max = 360.dp).fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.Card).tap {}.padding(19.75.dp)) {
             Row(Modifier.fillMaxWidth().height(23.5.dp), verticalAlignment = Alignment.CenterVertically) {
                 Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
                     LucideIcon(Lucide.CircleCheck, 18.dp, p.PassIcon)
@@ -392,7 +394,7 @@ private fun StatusDialog(sheet: ChequeStatusSheetUi, p: ChequeDialogPalette, act
     val rows = listOf("in_progress" to "در جریان", "in_bank" to "خوابیده در بانک", "cleared" to "وصول شده", "refunded" to "مسترد شده", "bounced" to "برگشت خورده")
     val active = activeRow(sheet.current)
     Box(Modifier.fillMaxSize().background(p.Scrim).tap {}.padding(15.dp), contentAlignment = Alignment.Center) {
-        Column(Modifier.width(300.dp).boxed(p.Card, p.CardBorder, 15f).tap {}.padding(16.dp)) {
+        Column(Modifier.width(300.dp).softCard(p.isLight, RoundedCornerShape(15.dp), p.Card).tap {}.padding(16.dp)) {
             Row(Modifier.fillMaxWidth().height(23.5.dp), verticalAlignment = Alignment.CenterVertically) {
                 Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
                     LucideIcon(Lucide.FileCheck2, 16.dp, p.StatusIcon)
@@ -403,7 +405,7 @@ private fun StatusDialog(sheet: ChequeStatusSheetUi, p: ChequeDialogPalette, act
             Spacer(Modifier.height(7.5.dp))
             Box(Modifier.fillMaxWidth().height(1.dp).background(p.Divider))
             Spacer(Modifier.height(11.25.dp))
-            Column(Modifier.fillMaxWidth().boxed(p.StatusListBg, p.StatusListBorder, 11.25f).padding(1.dp)) {
+            Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(11.25.dp), p.StatusListBg).padding(1.dp)) {
                 rows.forEachIndexed { i, (key, label) ->
                     val selected = key == active
                     val t = tone(key, p)
@@ -556,7 +558,7 @@ private fun PaymentForm(f: ChequePaymentUi, p: ChequeDialogPalette, actions: Che
         Row(Modifier.fillMaxWidth().padding(vertical = 11.25.dp), horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
             Box(
                 // دکمهٔ غیرفعال 144 (`disabled` بی حساب/مانده) ظاهری مثل فعال دارد.
-                Modifier.weight(1f).height(33.8.dp).boxed(p.SaveBg, null, 11.25f).clickable(enabled = f.canSave, onClick = actions.paymentSave),
+                Modifier.weight(1f).height(33.8.dp).appButtonSurface(p.SaveBg, RoundedCornerShape(11.25.dp), f.canSave).clickable(enabled = f.canSave, onClick = actions.paymentSave),
                 contentAlignment = Alignment.Center,
             ) { WebText("ثبت پرداخت جایگزین", 11.25f, Color.White, p.strong, lineHeight = 15f) }
             Box(Modifier.height(33.8.dp).boxed(p.CancelBg, null, 11.25f).clickable(onClick = actions.paymentBack).padding(horizontal = 11.25.dp), contentAlignment = Alignment.Center) {
@@ -616,12 +618,18 @@ private fun HnConfirm(message: String, p: ChequeDialogPalette, actions: ChequeDi
     }
 }
 
+/** UI-M5: دکمه‌های پنجرهٔ تأیید هم‌سبک دکمهٔ ثبت UI-M1 (اصلی پُر با سایهٔ نرم، انصراف «تُنال»)؛ اندازه همان ۴۴dp. */
 @Composable
 private fun HnButton(label: String, primary: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    Box(
-        modifier.height(44.dp).boxed(if (primary) Color(0xFF2563EB) else Color.White, if (primary) null else Color(0xFFD1D5DB), 12f).clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) { WebText(label, 16f, if (primary) Color.White else Color(0xFF374151), lineHeight = 30.4f) }
+    com.maymoney.app.ui.components.AppButton(
+        label,
+        onClick,
+        modifier,
+        kind = if (primary) com.maymoney.app.ui.components.AppButtonKind.Primary else com.maymoney.app.ui.components.AppButtonKind.Secondary,
+        primary = Color(0xFF2563EB),
+        height = 44.dp,
+        textSize = 16f,
+    )
 }
 
 /** پیام کهربایی 143 (`fixed bottom-24 … max-w-sm`، ۳٫۵ ثانیه). */

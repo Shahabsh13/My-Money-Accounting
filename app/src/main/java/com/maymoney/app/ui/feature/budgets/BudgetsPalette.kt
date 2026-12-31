@@ -65,22 +65,27 @@ class BudgetsPalette(
 
     fun level(level: BudgetStatusLevel): LevelColors = levels.getValue(level)
 
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+
+    val isLight: Boolean get() = this === Light
+
+
     companion object {
         val Dark = BudgetsPalette(
             dark = true,
             Page = Color(0xFF0B111A), Title = Color(0xFFF8FAFC),
-            BackBg = Color(0xFF252A32), BackBorder = Color(0xFF46515F), BackIcon = Color(0xFFCBD5E1),
+            BackBg = Color(0xFF252A32), BackBorder = Color(0x17FFFFFF), BackIcon = Color(0xFFCBD5E1),
             AddText = Color.White,
-            BoxBg = Color(0xFF252A32), BoxBorder = Color(0xFF46515F),
+            BoxBg = Color(0xFF252A32), BoxBorder = Color(0x17FFFFFF),
             Sky = Color(0xFF00BCFF), Label = Color(0xFFCBD5E1), Muted = Color(0xFF94A3B8),
             ModelBg = Color(0x33AD46FF), ModelBorder = Color(0x4DAD46FF), ModelIcon = Color(0xFFDAB2FF), ModelText = Color(0xFFDAB2FF),
-            HeroBg = null, HeroBorder = Color(0xFF39414D), Glow = Color(0x1A00A6F4),
+            HeroBg = null, HeroBorder = Color(0x17FFFFFF), Glow = Color(0x1A00A6F4),
             SkyBoxBg = Color(0x3300A6F4), SkyBoxBorder = Color(0x4D00A6F4),
             Spent = Color(0xFFFF637E), Remaining = Color(0xFF00D492), HeroTrack = Color(0xCC44403B),
             DailyBg = Color(0xFF2C323B), DailyText = Color(0xFFCBD5E1), DailyIcon = Color(0xFF00D492), DailyValue = Color(0xFF00D492),
             LimitText = Color(0xFFE5E7EB), Usage = Color(0xFF94A3B8), CardTrack = Color(0xFF44403B),
-            RollBg = Color(0xFF2C323B), RollText = Color(0xFF00BCFF), RollBorder = Color(0xFF39414D),
-            FooterBorder = Color(0xFF39414D),
+            RollBg = Color(0xFF2C323B), RollText = Color(0xFF00BCFF), RollBorder = Color(0x17FFFFFF),
+            FooterBorder = Color(0x17FFFFFF),
             ExpenseBg = Color(0x26FF2056), ExpenseBorder = Color(0x4DFF2056), ExpenseIcon = Color(0xFFFFA1AD), ExpenseText = Color(0xFFFFA1AD),
             IconButton = Color(0xFF94A3B8), TrashBg = null, TrashIcon = Color(0xFF94A3B8),
             EmptyIconBg = Color(0xFF2C323B), EmptyTitle = Color(0xFFCBD5E1), EmptyBody = Color(0xFF64748B),
@@ -96,18 +101,18 @@ class BudgetsPalette(
         val Light = BudgetsPalette(
             dark = false,
             Page = Color(0xFFDFE8EE), Title = Color(0xFF26343E),
-            BackBg = Color(0xFFE1E8ED), BackBorder = Color(0xFFC8D5DE), BackIcon = Color(0xFF475569),
+            BackBg = Color(0xFFE1E8ED), BackBorder = Color(0x1F0F2A3A), BackIcon = Color(0xFF475569),
             AddText = Color(0xFF0C0A09),
-            BoxBg = Color(0xFFE1E8ED), BoxBorder = Color(0xFFC8D5DE),
+            BoxBg = Color(0xFFE1E8ED), BoxBorder = Color(0x1F0F2A3A),
             Sky = Color(0xFF2E6786), Label = Color(0xFF475569), Muted = Color(0xFF475569),
             ModelBg = Color(0xFFEEEAF4), ModelBorder = Color(0xFFC9BADB), ModelIcon = Color(0xFF695085), ModelText = Color(0xFF574573),
-            HeroBg = Color.White, HeroBorder = Color(0xFFC8D5DE), Glow = Color(0xFFE8F1F6),
+            HeroBg = Color.White, HeroBorder = Color(0x1F0F2A3A), Glow = Color(0xFFE8F1F6),
             SkyBoxBg = Color(0xFFE8F1F6), SkyBoxBorder = Color(0xFFB6CCD9),
             Spent = Color(0xFFAD1B34), Remaining = Color(0xFF04623B), HeroTrack = Color(0xCC44403B),
             DailyBg = Color(0xFFD5E0E6), DailyText = Color(0xFF394659), DailyIcon = Color(0xFF007B40), DailyValue = Color(0xFF074E36),
             LimitText = Color(0xFF475569), Usage = Color(0xFF3F4C60), CardTrack = Color(0xFFF8FAFC),
-            RollBg = Color(0xFFD5E0E6), RollText = Color(0xFF224761), RollBorder = Color(0xFFC8D5DE),
-            FooterBorder = Color(0xFFC8D5DE),
+            RollBg = Color(0xFFD5E0E6), RollText = Color(0xFF224761), RollBorder = Color(0x1F0F2A3A),
+            FooterBorder = Color(0x1F0F2A3A),
             ExpenseBg = Color(0xFFF7E8E9), ExpenseBorder = Color(0xFFE2B4BA), ExpenseIcon = Color(0xFFB23A4B), ExpenseText = Color(0xFF813041),
             IconButton = Color(0xFF475569), TrashBg = Color(0xFFF7E8E9), TrashIcon = Color(0xFFB23A4B),
             EmptyIconBg = Color(0xFFD5E0E6), EmptyTitle = Color(0xFF475569), EmptyBody = Color(0xFF3F4A5A),

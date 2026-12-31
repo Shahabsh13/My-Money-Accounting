@@ -100,32 +100,35 @@ class ChequesPalette(
     val EmptyText: Color,
     val EmptyTextWeight: FontWeight,
 ) {
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+    val isLight: Boolean get() = this === Light
+
     companion object {
         private fun c(v: Long) = Color(v)
         private fun a(rgb: Long, alpha: Float) = Color(rgb).copy(alpha = alpha)
 
         val Dark = ChequesPalette(
             Page = c(0xFF0B111A), Title = c(0xFFF8FAFC), BackBg = c(0xFF252A32), BackIcon = c(0xFF94A3B8),
-            StickyBg = c(0xFF202833), StickyBorder = c(0xFF46515F), TabsBg = c(0xFF252A32), TabsBorder = c(0xFF46515F),
+            StickyBg = c(0xFF202833), StickyBorder = Color(0x17FFFFFF), TabsBg = c(0xFF252A32), TabsBorder = Color(0x17FFFFFF),
             TabText = c(0xFF94A3B8), TabAllBg = c(0xFF44403B), TabAllText = c(0xFFF8FAFC),
             TabIncomeBg = a(0xFF00BC7D, 0.2f), TabIncomeText = c(0xFF5EE9B5), TabIncomeBorder = a(0xFF00BC7D, 0.3f),
             TabExpenseBg = a(0xFFFF2056, 0.2f), TabExpenseText = c(0xFFFFA1AD), TabExpenseBorder = a(0xFFFF2056, 0.3f),
-            ChipBg = c(0xFF252A32), ChipText = c(0xFF94A3B8), ChipBorder = c(0xFF3F4A57),
+            ChipBg = c(0xFF252A32), ChipText = c(0xFF94A3B8), ChipBorder = Color(0x17FFFFFF),
             ChipAmberBg = a(0xFFFE9A00, 0.2f), ChipAmberText = c(0xFFFFD230), ChipPendingText = c(0xFFFFD230), ChipAmberBorder = a(0xFFFE9A00, 0.4f),
             ChipEmeraldBg = a(0xFF00BC7D, 0.2f), ChipEmeraldText = c(0xFF5EE9B5), ChipEmeraldBorder = a(0xFF00BC7D, 0.4f),
             ChipRoseBg = a(0xFFFF2056, 0.2f), ChipRoseText = c(0xFFFFA1AD), ChipRoseBorder = a(0xFFFF2056, 0.4f),
-            InputBg = c(0xFF181B20), InputBorder = c(0xFF46515F), InputText = c(0xFFF8FAFC), Placeholder = c(0xFF64748B), SearchIcon = c(0xFF94A3B8),
+            InputBg = c(0xFF181B20), InputBorder = Color(0x17FFFFFF), InputText = c(0xFFF8FAFC), Placeholder = c(0xFF64748B), SearchIcon = c(0xFF94A3B8),
             CardDefaultBg = c(0xFF252A32),
             CardBg = mapOf(
                 ChequeStatusKey.IN_PROGRESS to c(0xFF342F22), ChequeStatusKey.PASSED to c(0xFF18362D), ChequeStatusKey.BOUNCED to c(0xFF3E252B),
                 ChequeStatusKey.REFUNDED to c(0xFF25354A), ChequeStatusKey.BANK_HOLD to c(0xFF302A4B),
             ),
             // در تیره متغیرهای حاشیهٔ وضعیت اعمال نمی‌شوند؛ computed همهٔ کارت‌ها #46515F است.
-            CardBorder = emptyMap(), CardDefaultBorder = c(0xFF46515F),
+            CardBorder = emptyMap(), CardDefaultBorder = Color(0x17FFFFFF),
             IncomeIconBg = a(0xFF00BC7D, 0.1f), IncomeIconBorder = a(0xFF00BC7D, 0.2f), IncomeIcon = c(0xFF00D492),
             ExpenseIconBg = a(0xFFFF2056, 0.1f), ExpenseIconBorder = a(0xFFFF2056, 0.2f), ExpenseIcon = c(0xFFFF637E),
             CardTitle = c(0xFFF8FAFC), Sayadi = c(0xFF64748B),
-            InfoBg = c(0xFF181B20), InfoBorder = c(0xFF39414D), InfoIcon = c(0xFF94A3B8), InfoLabel = c(0xFF64748B), InfoLabelWeight = FontWeight.Normal,
+            InfoBg = c(0xFF181B20), InfoBorder = Color(0x17FFFFFF), InfoIcon = c(0xFF94A3B8), InfoLabel = c(0xFF64748B), InfoLabelWeight = FontWeight.Normal,
             InfoValue = c(0xFFE5E7EB),
             PseudoBg = Color(28, 35, 44).copy(alpha = 0.8f), PseudoBorder = Color(100, 116, 139).copy(alpha = 0.45f), PseudoText = c(0xFFE2EDF1),
             Divider = c(0xFF39414D),
@@ -143,21 +146,21 @@ class ChequesPalette(
             BannerButtonBg = a(0xFF00A6F4, 0.1f), BannerButtonBorder = c(0xFFB8E6FE), BannerButtonText = c(0xFFB8E6FE),
             MetaChipBg = a(0xFF00A6F4, 0.1f), MetaChipBorder = a(0xFF00A6F4, 0.3f), MetaChipText = c(0xFF00BCFF),
             BankMarkBg = c(0xFFD9EEF7), BankMarkBorder = Color(0x7394A3B8),
-            EmptyBg = c(0xFF252A32), EmptyBorder = c(0xFF39414D), EmptyIcon = c(0xFF57534D), EmptyTitle = c(0xFFCBD5E1), EmptyText = c(0xFF64748B),
+            EmptyBg = c(0xFF252A32), EmptyBorder = Color(0x17FFFFFF), EmptyIcon = c(0xFF57534D), EmptyTitle = c(0xFFCBD5E1), EmptyText = c(0xFF64748B),
             EmptyTextWeight = FontWeight.Normal,
         )
 
         val Light = ChequesPalette(
             Page = c(0xFFDFE8EE), Title = c(0xFF26343E), BackBg = c(0xFFF1F5F9), BackIcon = c(0xFF475569),
-            StickyBg = c(0xFFEDF4F7), StickyBorder = c(0xFFAEBFC9), TabsBg = c(0xFFE1E8ED), TabsBorder = c(0xFFC8D5DE),
+            StickyBg = c(0xFFEDF4F7), StickyBorder = Color(0x1F0F2A3A), TabsBg = c(0xFFE1E8ED), TabsBorder = Color(0x1F0F2A3A),
             TabText = c(0xFF475569), TabAllBg = c(0xFF0F172A), TabAllText = c(0xFFFFFFFF),
             TabIncomeBg = c(0xFFE3F1EB), TabIncomeText = c(0xFF414F63), TabIncomeBorder = c(0xFF9BCFBA),
             TabExpenseBg = c(0xFFF7E8E9), TabExpenseText = c(0xFF414F63), TabExpenseBorder = c(0xFFE2B4BA),
-            ChipBg = c(0xFFE1E8ED), ChipText = c(0xFF475569), ChipBorder = c(0xFFC8D5DE),
+            ChipBg = c(0xFFE1E8ED), ChipText = c(0xFF475569), ChipBorder = Color(0x1F0F2A3A),
             ChipAmberBg = c(0xFFF5EFE0), ChipAmberText = c(0xFF614C1D), ChipPendingText = c(0xFF414F63), ChipAmberBorder = c(0xFFD9C28C),
             ChipEmeraldBg = c(0xFFE3F1EB), ChipEmeraldText = c(0xFF414F63), ChipEmeraldBorder = c(0xFF9BCFBA),
             ChipRoseBg = c(0xFFF7E8E9), ChipRoseText = c(0xFF414F63), ChipRoseBorder = c(0xFFE2B4BA),
-            InputBg = c(0xFFF8FAFB), InputBorder = c(0xFFC3D1DB), InputText = c(0xFF17212B), Placeholder = c(0xFF8796A3), SearchIcon = c(0xFF475569),
+            InputBg = c(0xFFF8FAFB), InputBorder = Color(0x1F0F2A3A), InputText = c(0xFF17212B), Placeholder = c(0xFF8796A3), SearchIcon = c(0xFF475569),
             CardDefaultBg = c(0xFFFFFFFF),
             CardBg = mapOf(
                 ChequeStatusKey.IN_PROGRESS to c(0xFFFFF8E7), ChequeStatusKey.PASSED to c(0xFFEEF9F3), ChequeStatusKey.BOUNCED to c(0xFFFFF0F2),
@@ -167,11 +170,11 @@ class ChequesPalette(
                 ChequeStatusKey.IN_PROGRESS to c(0xFFE1C979), ChequeStatusKey.PASSED to c(0xFFA8D8BE), ChequeStatusKey.BOUNCED to c(0xFFE2A9B2),
                 ChequeStatusKey.REFUNDED to c(0xFFB6C9E8), ChequeStatusKey.BANK_HOLD to c(0xFFC4B8E8),
             ),
-            CardDefaultBorder = c(0xFFC8D5DE),
+            CardDefaultBorder = Color(0x1F0F2A3A),
             IncomeIconBg = c(0xFFE3F1EB), IncomeIconBorder = c(0xFF9BCFBA), IncomeIcon = c(0xFF167257),
             ExpenseIconBg = c(0xFFF7E8E9), ExpenseIconBorder = c(0xFFE2B4BA), ExpenseIcon = c(0xFFB23A4B),
             CardTitle = c(0xFF26343E), Sayadi = c(0xFF455060),
-            InfoBg = c(0xFFEEF3F6), InfoBorder = c(0xFFC8D5DE), InfoIcon = c(0xFF475569), InfoLabel = c(0xFF455060), InfoLabelWeight = FontWeight.Medium,
+            InfoBg = c(0xFFEEF3F6), InfoBorder = Color(0x1F0F2A3A), InfoIcon = c(0xFF475569), InfoLabel = c(0xFF455060), InfoLabelWeight = FontWeight.Medium,
             InfoValue = c(0xFF475569),
             PseudoBg = Color(241, 245, 249).copy(alpha = 0.8f), PseudoBorder = Color(148, 163, 184).copy(alpha = 0.35f), PseudoText = c(0xFF2D3A45),
             Divider = c(0xFFC8D5DE),
@@ -189,7 +192,7 @@ class ChequesPalette(
             BannerButtonBg = c(0xFFE8F1F6), BannerButtonBorder = c(0xFFB6CCD9), BannerButtonText = c(0xFF26536F),
             MetaChipBg = c(0xFFE8F1F6), MetaChipBorder = c(0xFFB6CCD9), MetaChipText = c(0xFF2E6786),
             BankMarkBg = c(0xFFE1F5FE), BankMarkBorder = Color(0x5994A3B8),
-            EmptyBg = c(0xFFE1E8ED), EmptyBorder = c(0xFFC8D5DE), EmptyIcon = c(0xFFA8B5BF), EmptyTitle = c(0xFF475569), EmptyText = c(0xFF3F4A5A),
+            EmptyBg = c(0xFFE1E8ED), EmptyBorder = Color(0x1F0F2A3A), EmptyIcon = c(0xFFA8B5BF), EmptyTitle = c(0xFF475569), EmptyText = c(0xFF3F4A5A),
             EmptyTextWeight = FontWeight.Medium,
         )
 

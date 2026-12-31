@@ -1,5 +1,8 @@
 package com.maymoney.app.ui.feature.recurring
 
+import androidx.compose.ui.draw.shadow
+import com.maymoney.app.ui.components.appButtonSurface
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
@@ -423,7 +426,9 @@ private fun RecurringFormPage(form: RecurringFormUi, p: RecurringFormPalette, ac
             }.padding(start = 18.75.dp, end = 18.75.dp, top = 12.25.dp, bottom = 15.dp),
         ) {
             Box(
-                Modifier.fillMaxWidth().height(37.5.dp).clip(RoundedCornerShape(15.dp))
+                Modifier.fillMaxWidth().height(37.5.dp)
+                    .shadow(6.dp, RoundedCornerShape(15.dp), clip = false, ambientColor = p.SubmitTo.copy(alpha = 0.35f), spotColor = p.SubmitTo.copy(alpha = 0.35f))
+                    .clip(RoundedCornerShape(15.dp))
                     .background(Brush.horizontalGradient(listOf(p.SubmitFrom, p.SubmitTo))).clickable(onClick = actions.submit),
                 contentAlignment = Alignment.Center,
             ) {
@@ -578,7 +583,7 @@ private fun BankMark(logo: ByteArray, background: Long?, p: RecurringFormPalette
 @Composable
 private fun SectionBox(content: @Composable ColumnScope.() -> Unit, p: RecurringFormPalette) {
     Column(
-        Modifier.fillMaxWidth().boxed(p.BoxBg, p.BoxBorder, 15.dp).padding(13.125.dp),
+        Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.BoxBg).padding(13.125.dp),
         verticalArrangement = Arrangement.spacedBy(11.25.dp),
         content = content,
     )
@@ -701,7 +706,7 @@ private fun OptionRow(title: String, sub: String, p: RecurringFormPalette, trail
 @Composable
 private fun SelectSheet(select: RecurringSelectUi, p: RecurringFormPalette, actions: RecurringDialogActions) {
     Box(Modifier.fillMaxSize().background(p.Scrim).pointerInput(Unit) { detectTapGestures { actions.closeSelect() } }, contentAlignment = Alignment.Center) {
-        Column(Modifier.padding(horizontal = 30.dp).fillMaxWidth().boxed(p.CardBg, p.CardBorder, 18.75.dp).blockLayer().padding(vertical = 9.375.dp)) {
+        Column(Modifier.padding(horizontal = 30.dp).fillMaxWidth().softCard(p.isLight, RoundedCornerShape(18.75.dp), p.CardBg).blockLayer().padding(vertical = 9.375.dp)) {
             Box(Modifier.fillMaxWidth().padding(horizontal = 18.75.dp).height(33.dp), contentAlignment = Alignment.CenterStart) {
                 WebText(select.title, 13.125f, p.Title, FontWeight.Black, lineHeight = 18.75f)
             }
@@ -823,7 +828,7 @@ private fun ShortcutFormPage(form: ShortcutFormUi, p: RecurringFormPalette, acti
             }
             Spacer(Modifier.width(7.5.dp))
             Row(
-                Modifier.weight(1f).height(34.8.dp).boxed(accent, null, 11.25.dp).clickable(onClick = actions.saveShortcut),
+                Modifier.weight(1f).height(34.8.dp).appButtonSurface(accent, RoundedCornerShape(11.25.dp)).clickable(onClick = actions.saveShortcut),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -912,7 +917,7 @@ private fun ScAccountButton(
 @Composable
 private fun DeleteDialog(p: RecurringFormPalette, actions: RecurringDialogActions) {
     Box(Modifier.fillMaxSize().background(p.Scrim).blockLayer(), contentAlignment = Alignment.Center) {
-        Column(Modifier.padding(horizontal = 16.5.dp).fillMaxWidth().boxed(p.CardBg, p.CardBorder, 22.5.dp).padding(19.75.dp)) {
+        Column(Modifier.padding(horizontal = 16.5.dp).fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.CardBg).padding(19.75.dp)) {
             WebText("حذف میانبر؟", 13.125f, p.Title, FontWeight.Black, lineHeight = 18.75f)
             Spacer(Modifier.height(11.25.dp))
             WebText("این میانبر از داشبورد صفحه اصلی نیز حذف خواهد شد.", 11.25f, p.Sub, if (p.isLight) FontWeight.Medium else FontWeight.Normal, lineHeight = 15f)
@@ -936,7 +941,7 @@ private fun DeleteDialog(p: RecurringFormPalette, actions: RecurringDialogAction
 @Composable
 private fun AlertDialog(message: String, p: RecurringFormPalette, onClose: () -> Unit) {
     Box(Modifier.fillMaxSize().background(p.Scrim).blockLayer(), contentAlignment = Alignment.Center) {
-        Column(Modifier.padding(horizontal = 24.dp).fillMaxWidth().boxed(p.CardBg, p.CardBorder, 18.75.dp).padding(18.75.dp)) {
+        Column(Modifier.padding(horizontal = 24.dp).fillMaxWidth().softCard(p.isLight, RoundedCornerShape(18.75.dp), p.CardBg).padding(18.75.dp)) {
             Text(message, style = style(12f, p.Title, FontWeight.Normal, 18f))
             Spacer(Modifier.height(15.dp))
             Box(

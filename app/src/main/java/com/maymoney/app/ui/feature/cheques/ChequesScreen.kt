@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.cheques
 
+import com.maymoney.app.ui.feature.home.softCard
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -328,7 +329,8 @@ private fun ChequeCardView(ui: ChequeCardUi, p: ChequesPalette, onUnwired: (Stri
     val bg = card.cardKey?.let { p.CardBg[it] } ?: p.CardDefaultBg
     val border = card.cardKey?.let { p.CardBorder[it] } ?: p.CardDefaultBorder
     Column(
-        modifier = Modifier.fillMaxWidth().clip(shape).background(bg).border(1.dp, border, shape).padding(16.dp),
+        // UI-M5: کارت نرم با سایه؛ ته‌رنگ وضعیت می‌ماند و حاشیهٔ وضعیت نیم‌رنگ.
+        modifier = Modifier.fillMaxWidth().softCard(p.isLight, shape, bg, lightSurface = bg).border(1.dp, border.copy(alpha = border.alpha * 0.5f), shape).padding(16.dp),
     ) {
         card.bannerText?.let { message ->
             Banner(message, card.displayKey, p) { onUnwired(ChequeUnwiredAction.CANCEL_RESOLUTION, card.position) }

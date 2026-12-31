@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.loans
 
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -302,7 +303,7 @@ private fun Summary(state: LoansUiState, purchase: Boolean, p: LoansPalette) {
             Row(horizontalArrangement = Arrangement.spacedBy(9.375.dp)) {
                 for (col in 0..1) {
                     val i = rowIndex * 2 + col
-                    Column(Modifier.weight(1f).height(65.8.dp).box(p.StatBg, p.StatBorder, 15.dp).padding(12.25.dp)) {
+                    Column(Modifier.weight(1f).height(65.8.dp).softCard(p.isLight, RoundedCornerShape(15.dp), p.StatBg).padding(12.25.dp)) {
                         WebText(labels[i], 10f, labelColors[i], lineHeight = 15f)
                         Spacer(Modifier.height(3.75.dp))
                         WebText(state.summaryTexts.getOrElse(i) { "" }, 11.25f, valueColors[i], FontWeight.Black, lineHeight = 22.5f, mono = true)
@@ -380,7 +381,7 @@ private fun StatusTabs(
 @Composable
 private fun EmptyBox(title: String, body: String, button: String, purchase: Boolean, p: LoansPalette, onUnwired: (LoanUnwiredAction) -> Unit) {
     Column(
-        modifier = Modifier.fillMaxWidth().box(p.EmptyBg, p.EmptyBorder, 22.5.dp).padding(31.dp),
+        modifier = Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.EmptyBg).padding(31.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(Modifier.size(52.5.dp).box(p.EmptyIconBg, p.EmptyIconBorder, 15.dp), contentAlignment = Alignment.Center) {
@@ -408,7 +409,7 @@ private fun EmptyBox(title: String, body: String, button: String, purchase: Bool
 
 @Composable
 private fun CompactEmpty(text: String, p: LoansPalette) {
-    Box(Modifier.fillMaxWidth().box(p.EmptyBg, p.EmptyBorder, 22.5.dp).padding(31.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.EmptyBg).padding(31.dp), contentAlignment = Alignment.Center) {
         WebText(text, 11.25f, p.Muted, lineHeight = 15f)
     }
 }
@@ -456,7 +457,7 @@ private fun CardView(ui: LoanCardUi, p: LoansPalette, onOpenSchedule: (LegacyId?
     val card = ui.card
     val onUnwired: (LoanUnwiredAction) -> Unit = { onAction(it, card.position) }
     val purchase = card.badge.isPurchase
-    FracColumn(Modifier.fillMaxWidth().box(p.CardBg, p.CardBorder, 22.5.dp).padding(16.dp)) {
+    FracColumn(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.CardBg).padding(16.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
                 IconBox(card.iconKind, card.glyph, 45.dp, 15.dp, 32.dp, p)
@@ -652,7 +653,7 @@ private fun Schedule(
     LoanSelect(schedule, p, onLoan)
     Gap(15f)
     if (state.rows.isEmpty()) {
-        Column(Modifier.fillMaxWidth().box(p.EmptyBg, p.EmptyBorder, 22.5.dp).padding(31.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.EmptyBg).padding(31.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             LucideIcon(Lucide.CalendarDays, 28.dp, p.EmptyIcon)
             Spacer(Modifier.height(7.5.dp))
             WebText(schedule.emptyText, 11.25f, p.Muted, lineHeight = 15f)

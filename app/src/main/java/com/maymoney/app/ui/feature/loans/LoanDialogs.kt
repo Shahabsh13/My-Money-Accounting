@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.loans
 
+import com.maymoney.app.ui.feature.home.softCard
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -503,7 +504,7 @@ private fun ConfirmDialog(c: LoanConfirmUi, p: LoanDialogPalette, actions: LoanD
     val delete = c.kind == LoanConfirmUi.Kind.DELETE
     Box(Modifier.fillMaxSize().background(p.Scrim).tap {}.padding(15.dp), contentAlignment = Alignment.Center) {
         Column(
-            Modifier.widthIn(max = 300.dp).fillMaxWidth().boxed(p.CardBg, p.CardBorder, 22.5f).tap {}.padding(19.75.dp),
+            Modifier.widthIn(max = 300.dp).fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.CardBg).tap {}.padding(19.75.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Box(

@@ -104,11 +104,16 @@ class RecurringPalette(
     /** دکمهٔ فیلتر فعال (بدون حاشیه). */
     class Filter(val bg: Color, val text: Color)
 
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+
+    val isLight: Boolean get() = this === Light
+
+
     companion object {
         private fun c(v: Long) = Color(v)
 
         val Dark = RecurringPalette(
-            Page = c(0xFF0B111A), Box = c(0xFF252A32), Border = c(0xFF46515F), BackBg = c(0xFF2C323B), BackIcon = c(0xFFCBD5E1),
+            Page = c(0xFF0B111A), Box = c(0xFF252A32), Border = Color(0x17FFFFFF), BackBg = c(0xFF2C323B), BackIcon = c(0xFFCBD5E1),
             Title = c(0xFFF8FAFC), Muted = c(0xFF94A3B8), Meta = c(0xFF94A3B8),
             TabActiveRecurring = c(0xFFAD46FF), TabActiveShortcuts = c(0xFFFE9A00), TabActiveShortcutsText = c(0xFF0C0A09), TabIdleText = c(0xFF94A3B8),
             AddRecurringFrom = c(0xFFFE9A00), AddRecurringTo = c(0xFFE17100), AddRecurringText = c(0xFF0C0A09),
@@ -116,20 +121,20 @@ class RecurringPalette(
             SummaryExpenseLabel = c(0xFFFF637E), SummaryExpenseIcon = c(0xFFFF637E), SummaryIncomeLabel = c(0xFF00D492), SummaryIncomeIcon = c(0xFF00D492),
             SummaryValue = c(0xFFF8FAFC),
             BannerBg = c(0x1AFE9A00), BannerBorder = c(0x4CFE9A00), BannerIcon = c(0xFFFFB900), BannerText = c(0xFFFFD230),
-            FilterIdleBg = c(0xFF252A32), FilterIdleBorder = c(0xFF46515F), FilterIdleText = c(0xFF94A3B8),
+            FilterIdleBg = c(0xFF252A32), FilterIdleBorder = Color(0x17FFFFFF), FilterIdleText = c(0xFF94A3B8),
             FilterAll = Filter(c(0xFFFE9A00), c(0xFF0C0A09)), FilterExpense = Filter(c(0xFFFF2056), c(0xFFFFFFFF)),
             FilterIncome = Filter(c(0xFF00BC7D), c(0xFF0C0A09)), FilterTransfer = Filter(c(0xFF00A6F4), c(0xFFFFFFFF)),
             FilterPaused = Filter(c(0xFF44403B), c(0xFFF8FAFC)),
-            CardDueBorder = c(0x66FE9A00), CardPausedBorder = c(0xFF39414D),
-            PausedChipBg = c(0xFF44403B), PausedChipBorder = c(0xFF39414D), PausedChipText = c(0xFFCBD5E1),
-            DueBoxBg = c(0xFF2C323B), DueBoxBorder = c(0xFF3F4A57), DueLabel = c(0xFFCBD5E1), DueIcon = c(0xFFFFB900),
+            CardDueBorder = c(0x66FE9A00), CardPausedBorder = Color(0x17FFFFFF),
+            PausedChipBg = c(0xFF44403B), PausedChipBorder = Color(0x17FFFFFF), PausedChipText = c(0xFFCBD5E1),
+            DueBoxBg = c(0xFF2C323B), DueBoxBorder = Color(0x17FFFFFF), DueLabel = c(0xFFCBD5E1), DueIcon = c(0xFFFFB900),
             DueDate = c(0xFFF8FAFC), DueDateOverdue = c(0xFFFFB900), DueChipBg = c(0x33FE9A00), DueChipText = c(0xFFFFB900),
             FooterLine = c(0xFF39414D),
             RegisterBg = c(0x3300BC7D), RegisterBorder = c(0x6600BC7D), RegisterIcon = c(0xFF5EE9B5), RegisterText = c(0xFF5EE9B5),
             IconButton = c(0xFF94A3B8), PlayIcon = c(0xFF00D492), TrashBg = Color.Transparent, TrashIcon = c(0xFF94A3B8),
             BankMarkBg = c(0xFFD9EEF7), BankMarkBorder = c(0x7394A3B8),
             EmptyIconBg = c(0xFF2C323B), EmptyIcon = c(0xFF94A3B8), EmptyTitle = c(0xFFCBD5E1), EmptyBody = c(0xFF64748B),
-            EmptyButtonBg = c(0xFFFE9A00), EmptyButtonText = c(0xFF0C0A09), EmptyDashedBorder = c(0xFF39414D),
+            EmptyButtonBg = c(0xFFFE9A00), EmptyButtonText = c(0xFF0C0A09), EmptyDashedBorder = Color(0x17FFFFFF),
             InfoBg = c(0x1A00A6F4), InfoBorder = c(0x3300A6F4), InfoIcon = c(0xFF00BCFF), InfoText = c(0xFF74D4FF),
             Grip = c(0xFF57534D), ShortcutTrash = c(0xFFFF637E), ShortcutTrashBg = Color.Transparent,
             ToggleOnBg = c(0xFF10B981), ToggleOnBorder = c(0xFF34D399), ToggleOnKnob = c(0xFF101214),
@@ -146,7 +151,7 @@ class RecurringPalette(
         )
 
         val Light = RecurringPalette(
-            Page = c(0xFFDFE8EE), Box = c(0xFFE1E8ED), Border = c(0xFFC8D5DE), BackBg = c(0xFFE1E8ED), BackIcon = c(0xFF475569),
+            Page = c(0xFFDFE8EE), Box = c(0xFFE1E8ED), Border = Color(0x1F0F2A3A), BackBg = c(0xFFE1E8ED), BackIcon = c(0xFF475569),
             Title = c(0xFF26343E), Muted = c(0xFF475569), Meta = c(0xFF3F4C60),
             TabActiveRecurring = c(0xFF79618F), TabActiveShortcuts = c(0xFFB48A35), TabActiveShortcutsText = c(0xFFFFFFFF), TabIdleText = c(0xFF475569),
             AddRecurringFrom = c(0xFFFE9A00), AddRecurringTo = c(0xFFE17100), AddRecurringText = c(0xFF0C0A09),
@@ -154,20 +159,20 @@ class RecurringPalette(
             SummaryExpenseLabel = c(0xFF911B32), SummaryExpenseIcon = c(0xFFC91C36), SummaryIncomeLabel = c(0xFF065337), SummaryIncomeIcon = c(0xFF007B40),
             SummaryValue = c(0xFF26343E),
             BannerBg = c(0xFFF5EFE0), BannerBorder = c(0xFFD9C28C), BannerIcon = c(0xFF986F14), BannerText = c(0xFF614C1D),
-            FilterIdleBg = c(0xFFF1F5F9), FilterIdleBorder = c(0xFFE2E8F0), FilterIdleText = c(0xFF475569),
+            FilterIdleBg = c(0xFFF1F5F9), FilterIdleBorder = Color(0x1F0F2A3A), FilterIdleText = c(0xFF475569),
             FilterAll = Filter(c(0xFFB48A35), c(0xFFFFFFFF)), FilterExpense = Filter(c(0xFFC75C6C), c(0xFFFFFFFF)),
             FilterIncome = Filter(c(0xFF2B8A73), c(0xFFFFFFFF)), FilterTransfer = Filter(c(0xFF5C90AC), c(0xFFFFFFFF)),
             FilterPaused = Filter(c(0xFF0F172A), c(0xFFFFFFFF)),
-            CardDueBorder = c(0x66FE9A00), CardPausedBorder = c(0xFFC8D5DE),
-            PausedChipBg = c(0xFFF8FAFC), PausedChipBorder = c(0xFFC8D5DE), PausedChipText = c(0xFF475569),
-            DueBoxBg = c(0xFFD5E0E6), DueBoxBorder = c(0xFFC8D5DE), DueLabel = c(0xFF394659), DueIcon = c(0xFF986F14),
+            CardDueBorder = c(0x66FE9A00), CardPausedBorder = Color(0x1F0F2A3A),
+            PausedChipBg = c(0xFFF8FAFC), PausedChipBorder = Color(0x1F0F2A3A), PausedChipText = c(0xFF475569),
+            DueBoxBg = c(0xFFD5E0E6), DueBoxBorder = Color(0x1F0F2A3A), DueLabel = c(0xFF394659), DueIcon = c(0xFF986F14),
             DueDate = c(0xFF26343E), DueDateOverdue = c(0xFF54431F), DueChipBg = c(0xFFF5EFE0), DueChipText = c(0xFF614C1D),
             FooterLine = c(0xFFC8D5DE),
             RegisterBg = c(0xFFE3F1EB), RegisterBorder = c(0xFF9BCFBA), RegisterIcon = c(0xFF167257), RegisterText = c(0xFF14574A),
             IconButton = c(0xFF475569), PlayIcon = c(0xFF007B40), TrashBg = c(0xFFF7E8E9), TrashIcon = c(0xFFB23A4B),
             BankMarkBg = c(0xFFE1F5FE), BankMarkBorder = c(0x5994A3B8),
             EmptyIconBg = c(0xFFD5E0E6), EmptyIcon = c(0xFF475569), EmptyTitle = c(0xFF475569), EmptyBody = c(0xFF3F4A5A),
-            EmptyButtonBg = c(0xFFB48A35), EmptyButtonText = c(0xFFFFFFFF), EmptyDashedBorder = c(0xFFC8D5DE),
+            EmptyButtonBg = c(0xFFB48A35), EmptyButtonText = c(0xFFFFFFFF), EmptyDashedBorder = Color(0x1F0F2A3A),
             InfoBg = c(0xFFE8F1F6), InfoBorder = c(0xFFB6CCD9), InfoIcon = c(0xFF2E6786), InfoText = c(0xFF26536F),
             Grip = c(0xFFA8B5BF), ShortcutTrash = c(0xFFB23A4B), ShortcutTrashBg = c(0xFFF7E8E9),
             ToggleOnBg = c(0xFF059669), ToggleOnBorder = c(0xFF047857), ToggleOnKnob = c(0xFFD9E3E9),

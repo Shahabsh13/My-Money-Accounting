@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.loans
 
+import com.maymoney.app.ui.components.appButtonSurface
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -656,7 +658,7 @@ private fun Footer(form: LoanFormUi, p: LoanFormPalette, onSubmit: () -> Unit) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(p.FooterBorder))
         Box(Modifier.fillMaxWidth().padding(15.dp)) {
             Row(
-                Modifier.fillMaxWidth().height(45.dp).box(p.Submit, null, 15f).clickable(onClick = onSubmit),
+                Modifier.fillMaxWidth().height(45.dp).appButtonSurface(p.Submit, RoundedCornerShape(15.dp)).clickable(onClick = onSubmit),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -673,7 +675,7 @@ private fun Footer(form: LoanFormUi, p: LoanFormPalette, onSubmit: () -> Unit) {
 private fun SpentDialog(p: LoanFormPalette, onConfirm: () -> Unit) {
     Box(Modifier.fillMaxSize().background(p.Scrim).tap {}.padding(15.dp), contentAlignment = Alignment.Center) {
         Column(
-            Modifier.widthIn(max = 300.dp).fillMaxWidth().box(p.CardBg, p.CardBorder, 22.5f).tap {}.padding(23.5.dp),
+            Modifier.widthIn(max = 300.dp).fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.CardBg).tap {}.padding(23.5.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Box(Modifier.size(60.dp).box(p.CircleBg, p.CircleBorder, 30f), contentAlignment = Alignment.Center) {
