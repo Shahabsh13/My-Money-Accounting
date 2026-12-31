@@ -68,7 +68,7 @@ class AutoBackupUseCaseTest {
 
     private fun stamp(dayIndex: Int, hourOffset: Long = 0): BackupStamp {
         val d = (dayIndex + 1).toString().padStart(2, '0')
-        return BackupStamp(start + dayIndex * day + hourOffset * AutoBackupRules.HOUR_MS, "$d دی ۱۴۰۵، ۱۰:۰۰", "1405/10/$d", "1405-10-${d}_10-00-00")
+        return BackupStamp(start + dayIndex * day + hourOffset * AutoBackupRules.HOUR_MS, "$d دی ۱۴۰۵، ۱۰:۰۰", "1405/10/$d", "1405-10-${d}_10-00-${(dayIndex % 60).toString().padStart(2, '0')}")
     }
 
     private fun fixture(done: Boolean = true): Triple<AutoBackupUseCase, Prefs, Backups> {
@@ -82,19 +82,36 @@ class AutoBackupUseCaseTest {
     fun writesTheManualBackupTextOncePerDayAndKeepsSeven() = runBlocking {
         val (use, prefs, backups) = fixture()
         assertEquals(AutoBackupRunResult.WRITTEN, use.runIfDue(AutoBackupTrigger.DAILY_WORK, stamp(0)))
-        assertEquals("{\"backup\":\"1405/10/01\"}", use.read("mymoney-auto-1405-10-01.json"))
+        assertEquals("{\"backup\":\"1405/10/01\"}", use.read("MyMoney_1405-10-01_10-00.json"))
         assertEquals(stamp(0).timestamp.toString(), prefs.map[DevicePreferenceKey.AUTO_BACKUP_LAST_TS])
         // باز شدن برنامه ۲ ساعت بعد ⇒ موعد نیست.
         assertEquals(AutoBackupRunResult.NOT_DUE, use.runIfDue(AutoBackupTrigger.APP_OPEN, stamp(0, 2)))
         for (i in 1 until 10) assertEquals(AutoBackupRunResult.WRITTEN, use.runIfDue(AutoBackupTrigger.DAILY_WORK, stamp(i)))
         val status = use.status()
         assertEquals(7, status.files.size)
-        assertEquals("mymoney-auto-1405-10-10.json", status.files.first().name)
-        assertEquals("mymoney-auto-1405-10-04.json", status.files.last().name)
-        assertNull(use.read("mymoney-auto-1405-10-03.json"))
+        assertEquals("MyMoney_1405-10-10_10-00.json", status.files.first().name)
+        assertEquals("MyMoney_1405-10-04_10-00.json", status.files.last().name)
+        assertNull(use.read("MyMoney_1405-10-03_10-00.json"))
         assertEquals(stamp(9).createdAt, status.lastCreatedAt)
         assertTrue(status.enabled)
         assertEquals(10, backups.calls)
+    }
+
+    @Test
+    fun aSecondBackupInTheSameMinuteGetsSecondsAndLegacyFilesStayListed() = runBlocking {
+        val dir = Files.createTempDirectory("auto-backups").toFile()
+        java.io.File(dir, "mymoney-auto-1405-09-30.json").writeText("{\"old\":1}")
+        val prefs = Prefs()
+        val use = AutoBackupUseCase(Backups(), AutoBackupFileRepositoryImpl(dir), prefs, Onboarding(true))
+        val first = BackupStamp(start, "۱ دی ۱۴۰۵، ۱۷:۵۳", "1405/10/01", "1405-10-01_17-53-07")
+        assertEquals(AutoBackupRunResult.WRITTEN, use.runIfDue(AutoBackupTrigger.DAILY_WORK, first))
+        prefs.map.remove(DevicePreferenceKey.AUTO_BACKUP_LAST_TS)
+        assertEquals(AutoBackupRunResult.WRITTEN, use.runIfDue(AutoBackupTrigger.DAILY_WORK, first.copy(timestamp = start + 1)))
+        assertEquals(
+            listOf("MyMoney_1405-10-01_17-53-07.json", "MyMoney_1405-10-01_17-53.json", "mymoney-auto-1405-09-30.json"),
+            use.status().files.map { it.name },
+        )
+        assertEquals("{\"old\":1}", use.read("mymoney-auto-1405-09-30.json"))
     }
 
     @Test

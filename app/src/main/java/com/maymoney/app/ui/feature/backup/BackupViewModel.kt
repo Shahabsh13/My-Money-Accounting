@@ -93,7 +93,13 @@ class BackupViewModel(
                 val date = com.maymoney.app.domain.usecase.backup.AutoBackupRules.dateOf(f.name).orEmpty()
                 AutoBackupFileUi(
                     f.name,
-                    if (date.isEmpty()) f.name else com.maymoney.app.domain.usecase.loans.LoanPageRules.dateLabel(date, today),
+                    if (date.isEmpty()) {
+                        f.name
+                    } else {
+                        // N20: نام تازه ساعت هم دارد («امروز • ۱۷:۵۳»).
+                        com.maymoney.app.domain.usecase.loans.LoanPageRules.dateLabel(date, today) +
+                            (com.maymoney.app.domain.usecase.backup.AutoBackupRules.timeOf(f.name)?.let { " • " + Numbers.toPersianDigits(it) } ?: "")
+                    },
                     sizeText(f.sizeBytes),
                 )
             },

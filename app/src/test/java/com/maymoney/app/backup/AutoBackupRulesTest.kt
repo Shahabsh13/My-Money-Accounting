@@ -13,26 +13,41 @@ class AutoBackupRulesTest {
     private val h = AutoBackupRules.HOUR_MS
 
     @Test
-    fun fileNameUsesTheTehranJalaliDate() {
-        assertEquals("mymoney-auto-1405-10-10.json", AutoBackupRules.fileName("1405/10/10"))
-        assertEquals("mymoney-auto-1405-01-02.json", AutoBackupRules.fileName(" 1405/01/02 "))
+    fun legacyFileNameUsesTheTehranJalaliDateAndIsStillRecognised() {
+        // نام B199 فایل‌های پیشین گوشی؛ از N20 فقط شناخته می‌شود (نوشتن تازه با `MyMoney_…`).
+        assertEquals("mymoney-auto-1405-10-10.json", AutoBackupRules.legacyFileName("1405/10/10"))
+        assertEquals("mymoney-auto-1405-01-02.json", AutoBackupRules.legacyFileName(" 1405/01/02 "))
         assertTrue(AutoBackupRules.isAutoBackupName("mymoney-auto-1405-10-10.json"))
         assertFalse(AutoBackupRules.isAutoBackupName("mymoney-auto-1405-10-10.json.tmp"))
         assertFalse(AutoBackupRules.isAutoBackupName("MyMoney_Backup_1405-10-10_12-00-00.json"))
         assertEquals("1405/10/10", AutoBackupRules.dateOf("mymoney-auto-1405-10-10.json"))
         assertNull(AutoBackupRules.dateOf("other.json"))
+        // N20: نام تازه.
+        assertTrue(AutoBackupRules.isAutoBackupName("MyMoney_1405-10-10_17-53.json"))
+        assertTrue(AutoBackupRules.isAutoBackupName("MyMoney_1405-10-10_17-53-07.json"))
+        assertFalse(AutoBackupRules.isAutoBackupName("MyMoney_1405-10-10_17-53.json.tmp"))
+        assertEquals("1405/10/10", AutoBackupRules.dateOf("MyMoney_1405-10-10_17-53.json"))
+        assertEquals("17:53", AutoBackupRules.timeOf("MyMoney_1405-10-10_17-53.json"))
+        assertNull(AutoBackupRules.timeOf("mymoney-auto-1405-10-10.json"))
     }
 
     @Test(expected = IllegalArgumentException::class)
-    fun fileNameRejectsANonJalaliStamp() {
-        AutoBackupRules.fileName("1405-10-10")
+    fun legacyFileNameRejectsANonJalaliStamp() {
+        AutoBackupRules.legacyFileName("1405-10-10")
     }
 
     @Test
-    fun retentionKeepsTheSevenNewestByDateAndIgnoresOtherFiles() {
-        val names = (1..10).map { AutoBackupRules.fileName("1405/09/${it.toString().padStart(2, '0')}") }.shuffled() + "notes.txt" + "x.json.tmp"
+    fun retentionKeepsTheSevenNewestAcrossLegacyAndNewNames() {
+        val legacy = (1..5).map { AutoBackupRules.legacyFileName("1405/09/${it.toString().padStart(2, '0')}") }
+        val fresh = (6..10).map { "MyMoney_1405-09-${it.toString().padStart(2, '0')}_08-30.json" }
+        val names = (legacy + fresh).shuffled() + "notes.txt" + "x.json.tmp"
         val victims = AutoBackupRules.retentionVictims(names)
         assertEquals(listOf("mymoney-auto-1405-09-03.json", "mymoney-auto-1405-09-02.json", "mymoney-auto-1405-09-01.json"), victims)
+        // همان روز: نام تازه (۰۸:۳۰) پس از نام قدیمی (نیمه‌شب) و ثانیه‌دار پس از بی‌ثانیه.
+        assertEquals(
+            listOf("MyMoney_1405-09-04_08-30-05.json", "MyMoney_1405-09-04_08-30.json", "mymoney-auto-1405-09-04.json"),
+            AutoBackupRules.newestFirst(listOf("mymoney-auto-1405-09-04.json", "MyMoney_1405-09-04_08-30.json", "MyMoney_1405-09-04_08-30-05.json")),
+        )
         // تازه‌ترین اول؛ مرز سال: ۱۴۰۵/۰۱/۰۱ پس از ۱۴۰۴/۱۲/۲۹.
         assertEquals(
             listOf("mymoney-auto-1405-01-01.json", "mymoney-auto-1404-12-29.json"),

@@ -83,8 +83,11 @@ class BackupWriteComposerTest {
     fun manualFileNameAndArchiveRecordMatchQ() {
         val s = scenario("envelope")
         val filename = s.getValue("filename").jsonPrimitive.content
-        val withStamp = stamp.copy(fileStamp = filename.removePrefix("My-Money-Backup-").removeSuffix(".json"))
-        assertEquals(filename, BackupWriteRules.manualFilename(withStamp))
+        // WebView `Q$`: `My-Money-Backup-<fileStamp>.json`؛ N20 (تأیید مالک ۲۰۲۶-۱۲-۳۱، تفاوت عمدی): `MyMoney_<yyyy-MM-dd>_<HH-mm>.json`.
+        val fileStamp = filename.removePrefix("My-Money-Backup-").removeSuffix(".json")
+        assertTrue(Regex("^\\d{4}-\\d{2}-\\d{2}_\\d{2}-\\d{2}-\\d{2}$").matches(fileStamp))
+        val withStamp = stamp.copy(fileStamp = fileStamp)
+        assertEquals("MyMoney_" + fileStamp.dropLast(3) + ".json", BackupWriteRules.manualFilename(withStamp))
         val text = BackupEnvelopeWriter.manual(storage(s, "storage"), stamp)
         val (accounts, documents) = BackupEnvelopeWriter.counts(storage(s, "storage"))
         val record = BackupWriteRules.manualRecord(stamp, filename, text.encodeToByteArray().size, accounts, documents)

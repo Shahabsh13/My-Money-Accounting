@@ -54,7 +54,8 @@ class AutoBackupUseCase(
         }
         val export = runCatching { backups.manualBackup(stamp) }.getOrNull() ?: return@withLock AutoBackupRunResult.FAILED
         if (AutoBackupRules.isEmpty(export.accounts, export.documents)) return@withLock AutoBackupRunResult.EMPTY_DATABASE
-        val name = AutoBackupRules.fileName(stamp.shamsiDate)
+        // N20: همان نام همهٔ پشتیبان‌ها (`MyMoney_1405-10-10_17-53.json`)؛ تکراری ⇒ ثانیه/شماره.
+        val name = BackupNameRules.uniqueName(stamp, files.list().map { it.name })
         if (!files.write(name, export.text)) return@withLock AutoBackupRunResult.FAILED
         prefs.put(
             mapOf(

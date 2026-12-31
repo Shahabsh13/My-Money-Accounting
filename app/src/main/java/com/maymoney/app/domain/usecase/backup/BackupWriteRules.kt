@@ -57,8 +57,13 @@ object BackupWriteRules {
     const val DRIVE_UNAVAILABLE_TEXT =
         "سایت درایو را باز کنید و فایل پشتیبان را دانلود کنید؛ سپس به برنامه برگردید و «انتخاب فایل پشتیبان» را بزنید."
 
-    /** نام فایل `Q$`: `My-Money-Backup-<سال>-<ماه>-<روز>_<ساعت>-<دقیقه>-<ثانیه>.json` (تقویم شمسی تهران، رقم لاتین). */
-    fun manualFilename(stamp: BackupStamp): String = "My-Money-Backup-${stamp.fileStamp}.json"
+
+
+    /**
+     * نام فایل «دانلود فایل پشتیبان (JSON)». WebView (`Q$`): `My-Money-Backup-<yyyy-MM-dd>_<HH-mm-ss>.json`؛ **N20 (تأیید مالک
+     * ۲۰۲۶-۱۲-۳۱، تفاوت عمدی):** همان نام همهٔ پشتیبان‌ها [BackupNameRules.fileName]، مثلاً `MyMoney_1405-10-10_17-53.json`.
+     */
+    fun manualFilename(stamp: BackupStamp): String = BackupNameRules.fileName(stamp)
 
     /** رکورد `Q$` در بایگانی (فقط پس از ذخیرهٔ موفق؛ [savedName] نامی که پنجرهٔ ذخیره برگرداند). */
     fun manualRecord(stamp: BackupStamp, filename: String, bytes: Int, accounts: Int, documents: Int): ExportedFileDraft = ExportedFileDraft(
