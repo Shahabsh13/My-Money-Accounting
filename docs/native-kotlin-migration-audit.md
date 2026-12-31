@@ -3376,3 +3376,13 @@ Shahab Shahroudbari» زیر نسخه، خوانا در دو تم.
 آموخته)، `SmsCaptureUseCaseTest.multiAccountBankAsksLearnsAndIgnoresN29` (اعلان «حساب را یک بار انتخاب کنید»، تطبیق مبهم با پسوند، پیش‌پر با
 شناسه، آموختن ⇒ فرم/اعلان/کارت، بخش بانک‌ها با فرستنده، نادیده ⇒ نه ذخیره نه اعلان، فراموشی)، `SmsCaptureRepositoryImplTest.learnedAndIgnoredRoundTrip`.
 آزمون‌های پیشین B175–B179 بی تغییر سبز.
+
+## B216 — «قفل خودکار: هر بار خروج از برنامه» در برگشت از صفحه‌های سیستمی خود برنامه (تأیید مالک ۲۰۲۶-۱۲-۳۱)
+
+**پیش:** B212 هر `onStop` را «خروج» می‌شمرد؛ باز کردن انتخابگر فایل، پنجرهٔ ذخیرهٔ سیستم، برگهٔ اشتراک، ورود/رضایت گوگل، نصب‌کننده یا تنظیمات
+مجوز Activity را متوقف می‌کرد و در برگشت صفحهٔ قفل می‌آمد. **اکنون:** میزبان (`NativeMigrationPreviewActivity`) در `startActivityForResult`
+(گذرگاه `startActivity`، لانچرهای Activity Result و `createChooser`) و `startIntentSenderForResult` (رضایت گوگل، نصب‌کننده) و پیش از برگهٔ
+Credential Manager (`GoogleAccountLink`) `ExternalFlow.mark()` می‌زند؛ `onStop` با `ExternalFlow.take()` (حداکثر ۵ ثانیه پس از علامت) می‌پرسد که
+توقف از همان باز کردن بود؛ `onResume` علامتِ بی‌توقف (پنجرهٔ شفاف مجوز، شکست) را پاک می‌کند. `AutoLockRules.shouldRelock(…, appOpened)`: گزینهٔ
+«هر بار خروج» با `appOpened` قفل نمی‌کند؛ گزینه‌های زمان‌دار همچنان با مدت (ماندن بیش از N دقیقه در انتخابگر فایل قفل می‌کند)؛ «فقط با بستن
+کامل» بی تغییر. **آزمون‌ها:** `AutoLockRulesTest.returningFromAnAppOpenedSystemScreenDoesNotRelockOnExit`، `tests/native-b216-autolock-app-screens.test.cjs`.

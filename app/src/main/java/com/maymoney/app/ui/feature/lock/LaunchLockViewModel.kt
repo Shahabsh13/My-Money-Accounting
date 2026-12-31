@@ -61,15 +61,16 @@ class LaunchLockViewModel(
 
     /**
      * B212: برنامه پس از [backgroundMillis] میلی‌ثانیه در پس‌زمینه دوباره دیده شد ([AutoLockRules.shouldRelock] با گزینهٔ «قفل خودکار»).
-     * قفلِ از پیش نمایان یا گزینهٔ «فقط با بستن کامل برنامه» ⇒ هیچ (رفتار پیشین)؛ «هر بار خروج از برنامه» ⇒ هر برگشت.
+     * قفلِ از پیش نمایان یا گزینهٔ «فقط با بستن کامل برنامه» ⇒ هیچ (رفتار پیشین)؛ «هر بار خروج از برنامه» ⇒ هر برگشت، جز برگشت از
+     * صفحهٔ سیستمی‌ای که خود برنامه باز کرد ([appOpened]، B216).
      */
-    fun onForeground(backgroundMillis: Long) {
+    fun onForeground(backgroundMillis: Long, appOpened: Boolean = false) {
         val choice = autoLock?.choice() ?: AutoLockRules.DEFAULT
         if (choice.afterMillis == null || _state.value.visible) return
         act {
             if (_state.value.visible) return@act
             val start = lock.start()
-            if (!AutoLockRules.shouldRelock(choice, start.locked, backgroundMillis)) return@act
+            if (!AutoLockRules.shouldRelock(choice, start.locked, backgroundMillis, appOpened)) return@act
             entered = ""
             _state.value = LaunchLockUiState(
                 visible = true,

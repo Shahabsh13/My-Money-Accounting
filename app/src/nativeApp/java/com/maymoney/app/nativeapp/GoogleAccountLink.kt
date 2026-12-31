@@ -84,6 +84,8 @@ class GoogleAccountLink private constructor(private val app: Context) : GoogleAc
         val email = try {
             val option = GetSignInWithGoogleOption.Builder(WEB_CLIENT_ID).build()
             val request = GetCredentialRequest.Builder().addCredentialOption(option).build()
+            // B216: برگهٔ ورود گوگل را خود برنامه باز می‌کند ⇒ برگشت از آن «خروج» شمرده نمی‌شود.
+            com.maymoney.app.nativepreview.ExternalFlow.mark()
             val credential = withContext(Dispatchers.Main) { CredentialManager.create(act).getCredential(act, request) }.credential
             if (credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
                 GoogleIdTokenCredential.createFrom(credential.data).id

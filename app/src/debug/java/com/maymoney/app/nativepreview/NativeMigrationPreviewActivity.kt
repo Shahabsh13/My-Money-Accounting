@@ -173,15 +173,22 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        // B216: باز کردنی که به onStop نرسید (پنجرهٔ شفاف/شکست) فراموش می‌شود.
+        ExternalFlow.clear()
         onResumeRefresh?.invoke()
     }
 
-    /** B212: برگشت از پس‌زمینه با زمان سپری‌شده (میلی‌ثانیه) ⇒ «قفل خودکار» قفل ViewModel. فقط نسخهٔ نصبی. */
-    private var onForegroundAfter: ((Long) -> Unit)? = null
+    /**
+     * B212: برگشت از پس‌زمینه با زمان سپری‌شده (میلی‌ثانیه) ⇒ «قفل خودکار» قفل ViewModel. فقط نسخهٔ نصبی. B216: دومی true یعنی
+     * رفتن به پس‌زمینه از صفحهٔ سیستمی‌ای بود که خود برنامه باز کرد ([ExternalFlow]).
+     */
+    private var onForegroundAfter: ((Long, Boolean) -> Unit)? = null
     private var backgroundSince: Long? = null
+    private var backgroundByApp: Boolean = false
 
     override fun onStop() {
         super.onStop()
+        backgroundByApp = ExternalFlow.take()
         backgroundSince = if (isChangingConfigurations) null else android.os.SystemClock.elapsedRealtime()
     }
 
@@ -189,7 +196,26 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         super.onStart()
         val since = backgroundSince ?: return
         backgroundSince = null
-        onForegroundAfter?.invoke(android.os.SystemClock.elapsedRealtime() - since)
+        onForegroundAfter?.invoke(android.os.SystemClock.elapsedRealtime() - since, backgroundByApp)
+        backgroundByApp = false
+    }
+
+    // B216: هر صفحه‌ای که برنامه باز می‌کند (startActivity، لانچرهای Activity Result، IntentSender ورود گوگل/نصب‌کننده) از این‌جا می‌گذرد.
+    @Suppress("DEPRECATION")
+    @Deprecated("Activity Result API")
+    override fun startActivityForResult(intent: android.content.Intent, requestCode: Int, options: Bundle?) {
+        ExternalFlow.mark()
+        super.startActivityForResult(intent, requestCode, options)
+    }
+
+    @Suppress("DEPRECATION")
+    @Deprecated("Activity Result API")
+    override fun startIntentSenderForResult(
+        intent: android.content.IntentSender, requestCode: Int, fillInIntent: android.content.Intent?, flagsMask: Int, flagsValues: Int,
+        extraFlags: Int, options: Bundle?,
+    ) {
+        ExternalFlow.mark()
+        super.startIntentSenderForResult(intent, requestCode, fillInIntent, flagsMask, flagsValues, extraFlags, options)
     }
 
     /** لمس اعلان سیستمی یادآور (نسخهٔ نصبی) وقتی برنامه باز است (`SINGLE_TOP`) یا از نو باز می‌شود (`onCreate`). */

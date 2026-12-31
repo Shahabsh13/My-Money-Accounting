@@ -37,10 +37,12 @@ object AutoLockRules {
     /**
      * برگشت به برنامه پس از [backgroundMillis] میلی‌ثانیه در پس‌زمینه: قفل دوباره فقط با [lockOn] (قفل روشن با PIN معتبر) و:
      * [ON_EXIT] ⇒ همیشه (هر برگشت، بی‌درنگ)؛ گزینهٔ زمان‌دار ⇒ زمان **بیشتر** از آن (زمان منفی، ساعت عوض شد ⇒ هرگز)؛ [ON_CLOSE] ⇒ هرگز.
+     * **B216:** [appOpened] = رفتن به پس‌زمینه از صفحهٔ سیستمی‌ای بود که خود برنامه باز کرد (انتخابگر/ذخیرهٔ فایل، اشتراک، ورود گوگل،
+     * نصب‌کننده، تنظیمات مجوز) ⇒ [ON_EXIT] قفل نمی‌کند؛ گزینه‌های زمان‌دار همچنان با مدت سنجیده می‌شوند.
      */
-    fun shouldRelock(choice: AutoLockChoice, lockOn: Boolean, backgroundMillis: Long): Boolean {
+    fun shouldRelock(choice: AutoLockChoice, lockOn: Boolean, backgroundMillis: Long, appOpened: Boolean = false): Boolean {
         val after = choice.afterMillis ?: return false
-        if (after == 0L) return lockOn
+        if (after == 0L) return lockOn && !appOpened
         return lockOn && backgroundMillis >= 0 && backgroundMillis > after
     }
 }

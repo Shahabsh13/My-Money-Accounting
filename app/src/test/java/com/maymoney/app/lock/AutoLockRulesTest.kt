@@ -57,4 +57,16 @@ class AutoLockRulesTest {
         assertTrue("even a clock change", AutoLockRules.shouldRelock(exit, lockOn = true, backgroundMillis = -5))
         assertFalse("no lock set", AutoLockRules.shouldRelock(exit, lockOn = false, backgroundMillis = 10_000))
     }
+
+    /** B216: برگشت از صفحهٔ سیستمی‌ای که خود برنامه باز کرد (انتخابگر فایل، اشتراک، ورود گوگل، نصب‌کننده) در «هر بار خروج» قفل نمی‌کند. */
+    @Test
+    fun returningFromAnAppOpenedSystemScreenDoesNotRelockOnExit() {
+        val exit = AutoLockRules.ON_EXIT
+        assertFalse(AutoLockRules.shouldRelock(exit, lockOn = true, backgroundMillis = 20_000, appOpened = true))
+        assertTrue(AutoLockRules.shouldRelock(exit, lockOn = true, backgroundMillis = 20_000, appOpened = false))
+        // گزینهٔ زمان‌دار همچنان با مدت: ماندن بیش از ۵ دقیقه در انتخابگر فایل قفل می‌کند.
+        val five = AutoLockRules.CHOICES.first { it.id == "5m" }
+        assertTrue(AutoLockRules.shouldRelock(five, lockOn = true, backgroundMillis = 6 * 60_000L, appOpened = true))
+        assertFalse(AutoLockRules.shouldRelock(five, lockOn = true, backgroundMillis = 60_000L, appOpened = true))
+    }
 }
