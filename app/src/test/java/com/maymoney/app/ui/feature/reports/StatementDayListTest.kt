@@ -160,7 +160,8 @@ class StatementDayListTest {
         compose.setContent { frame { AccountStatementPage(page(null, many), onClose = {}, onSort = {}, onSummary = {}, onRow = {}) } }
         compose.waitForIdle()
         val list = compose.onNodeWithTag("home-account-statement-list", useUnmergedTree = true)
-        val listTop = list.fetchSemanticsNode().boundsInRoot.top
+        // گره معنایی سربرگ درون padding بالای ۶dp آن است؛ سربرگ چسبیده ⇒ لبهٔ بالای جعبه‌اش = لبهٔ بالای فهرست.
+        val listTop = list.fetchSemanticsNode().boundsInRoot.top + 6f * compose.activity.resources.displayMetrics.density
         // فهرست: [سربرگ ۲۰، کارت ۲۰، سربرگ ۱۹، کارت ۱۹، ابتدای دوره]. کارت روز ۲۰ بالای فهرست ⇒ سربرگش هنوز همان‌جا چسبیده است.
         list.performScrollToIndex(1)
         compose.waitForIdle()
