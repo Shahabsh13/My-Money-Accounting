@@ -36,6 +36,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import com.maymoney.app.ui.state.BackgroundWork
 
 /**
  * صفحهٔ فقط-خواندنی «گزارش صورتحساب» (`mS`، بند 9-5). هر ورود از نو: بی انتخاب، «ماه جاری»، «جدید به قدیم». انتخاب گروه/حساب،
@@ -240,26 +241,39 @@ class StatementViewModel(
 
     private fun render(reloadDisplay: Boolean = false) {
         job?.cancel()
+        val loaded = _state.value.loaded
+        val sel = selection
+        val picker = if (pickerOpen) pickerUi(sel) else null
+        val kind = kind; val search = search; val desc = desc; val settings = settings; val family = family; val project = project
+        val showNotes = showNotes; val showMeta = showMeta; val showOpening = showOpening
+        val knownAccounts = accounts; val knownDocs = docs
         job = viewModelScope.launch {
-            if (reloadDisplay || !_state.value.loaded) {
-                val numFormat = HomeSettings.numberFormat(storedValues)
-                display = HomeSettings(numberFormatRaw = numFormat, themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue)
+            // N25 (B204): خواندن همهٔ اسناد و ساختن صورتحساب در پس‌زمینه؛ فقط انتشار روی رشتهٔ اصلی.
+            val (loadedData, next) = BackgroundWork.run {
+                if (reloadDisplay || !loaded) {
+                    val numFormat = HomeSettings.numberFormat(storedValues)
+                    display = HomeSettings(numberFormatRaw = numFormat, themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue)
+                }
+                val list = knownAccounts ?: getReport.accounts()
+                if (logoKeys.isEmpty()) logoKeys = getReport.logoKeys()
+                val loadedDocs = if (sel == null) knownDocs else knownDocs ?: getReport.documents()
+                val all = if (sel == null) emptyList() else loadedDocs.orEmpty()
+                val extra = ExpenseIncomeRules.AccountText { a, k -> getReport.extra(a, k) }
+                for (a in list) {
+                    if (a.group != "bank" && extra.text(a, "bankName").isNullOrEmpty()) continue
+                    val key = ExpenseIncomeRules.logoKey(extra.text(a, "bankName") ?: a.name ?: "", logoKeys) ?: continue
+                    if (!logos.containsKey(key)) logos[key] = getReport.logo(key)
+                }
+                (list to loadedDocs) to state(
+                    list, all, sel, kind, today().toStorageString(), search, desc, picker, settings, family, project, showNotes, showMeta, showOpening,
+                    display, extra, logoKeys, HashMap(logos),
+                )
             }
-            val list = accounts ?: getReport.accounts().also { accounts = it }
-            if (logoKeys.isEmpty()) logoKeys = getReport.logoKeys()
-            val sel = selection
-            val all = if (sel == null) emptyList() else docs ?: getReport.documents().also { docs = it }
-            val extra = ExpenseIncomeRules.AccountText { a, k -> getReport.extra(a, k) }
-            for (a in list) {
-                if (a.group != "bank" && extra.text(a, "bankName").isNullOrEmpty()) continue
-                val key = ExpenseIncomeRules.logoKey(extra.text(a, "bankName") ?: a.name ?: "", logoKeys) ?: continue
-                if (!logos.containsKey(key)) logos[key] = getReport.logo(key)
-            }
+            // داده فقط روی رشتهٔ اصلی و فقط برای کار لغونشده نگه داشته می‌شود (بارگذاری کهنه پس از `reload` جای دادهٔ تازه را نمی‌گیرد).
+            accounts = loadedData.first
+            docs = loadedData.second
             val prev = _state.value
-            _state.value = state(
-                list, all, sel, kind, today().toStorageString(), search, desc, if (pickerOpen) pickerUi(sel) else null, settings, family, project, showNotes, showMeta, showOpening,
-                display, extra, logoKeys, logos,
-            ).copy(download = prev.download, clipboard = prev.clipboard, toast = prev.toast)
+            _state.value = next.copy(download = prev.download, clipboard = prev.clipboard, toast = prev.toast)
         }
     }
 

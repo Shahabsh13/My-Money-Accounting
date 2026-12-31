@@ -125,6 +125,9 @@ fun TrialBalanceScreen(state: TrialBalanceUiState, modifier: Modifier = Modifier
                         SearchBar(state.search, state.noZero, p, 43.dp, actions.onSearch, actions.onNoZero, 7.5.dp, 7.5.dp, 26.dp)
                         MainTable(state, p, actions)
                     }
+                } else {
+                    // N25 (B206): اسکلت تا رسیدن دادهٔ اول (به‌جای صفحهٔ خالی).
+                    com.maymoney.app.ui.feature.home.ScreenSkeleton()
                 }
             }
             // `fixed bottom-24 left-5`: لبهٔ فیزیکی چپ، مستقل از RTL. B193 (N16، UI-M4، تأیید مالک ۲۰۲۶-۱۲-۳۱): ترازنامه صفحهٔ

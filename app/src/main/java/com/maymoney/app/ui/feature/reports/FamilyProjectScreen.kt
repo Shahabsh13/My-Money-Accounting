@@ -85,6 +85,9 @@ fun FamilyProjectScreen(
                         statementDays(familyDays(detail), state.themeRaw, main, 14.dp, onRow = null, keyPrefix = "family")
                     }
                     item(key = "family-end") { Spacer(Modifier.height(24.dp)) }
+                } else {
+                    // N25 (B206): اسکلت تا رسیدن دادهٔ اول (به‌جای صفحهٔ خالی).
+                    item(key = "skeleton", contentType = "skeleton") { com.maymoney.app.ui.feature.home.ScreenSkeleton(modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 15.dp)) }
                 }
             }
         }

@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import com.maymoney.app.ui.state.BackgroundWork
 
 /**
  * «اعضای خانواده و پروژه‌ها» (لایهٔ 109، بند 9-6)، فقط-خواندنی. هر ورود مثل 109 از نو است (زبانهٔ «پروژه‌ها»، بی انتخاب)؛ زبانه و
@@ -60,13 +61,21 @@ class FamilyProjectViewModel(
 
     private fun render(reloadDisplay: Boolean = false) {
         job?.cancel()
+        val loaded = _state.value.loaded
+        val type = type; val selected = selected
+        val known = data
         job = viewModelScope.launch {
-            if (reloadDisplay || !_state.value.loaded) {
-                themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
-                numberFormatRaw = HomeSettings.numberFormat(storedValues)
+            // N25 (B204): خواندن اسناد و ساختن گزارش اعضا/پروژه‌ها در پس‌زمینه؛ فقط انتشار روی رشتهٔ اصلی.
+            val (d, next) = BackgroundWork.run {
+                if (reloadDisplay || !loaded) {
+                    themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
+                    numberFormatRaw = HomeSettings.numberFormat(storedValues)
+                }
+                val d = known ?: getReport()
+                d to state(d, type, selected, themeRaw, localToday(), NumberFormatPreference.localeSeparator(numberFormatRaw))
             }
-            val d = data ?: getReport().also { data = it }
-            _state.value = state(d, type, selected, themeRaw, localToday(), NumberFormatPreference.localeSeparator(numberFormatRaw))
+            data = d
+            _state.value = next
         }
     }
 

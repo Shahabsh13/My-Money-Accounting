@@ -46,6 +46,8 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.flowOn
+import com.maymoney.app.ui.state.BackgroundWork
 
 /**
  * ViewModel صفحهٔ «دفتر تراکنش‌ها و اسناد» (مرحلهٔ ۵ج). هر تغییر زبانه یا جست‌وجو نمایهٔ تازه
@@ -147,6 +149,8 @@ class TransactionsViewModel(
         _state.update { it.copy(errorMessage = error.message ?: error::class.java.simpleName) }
         emit(PagingData.empty())
     }
+        // N25 (B204): نمایه (مرتب‌سازی/گروه‌بندی همهٔ اسناد) و بارگذاری صفحه‌ها در پس‌زمینه، نه روی رشتهٔ اصلی هنگام حرکت ورود صفحه.
+        .flowOn(BackgroundWork.context)
 
     /** زبانهٔ بالای فهرست (مثل `useState` در WebView ذخیره نمی‌شود). */
     fun selectFilter(filter: TransactionListFilter) {

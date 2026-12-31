@@ -136,6 +136,9 @@ fun StatementScreen(
                     }
                     if (empty) item(key = "empty", contentType = "empty") { Box(Modifier.padding(horizontal = 15.dp)) { EmptyState(p, onGroup, onOpenPicker) } }
                     else rows(state, p, onDocument)
+                } else {
+                    // N25 (B206): اسکلت تا رسیدن دادهٔ اول (به‌جای صفحهٔ خالی).
+                    item(key = "skeleton", contentType = "skeleton") { com.maymoney.app.ui.feature.home.ScreenSkeleton(modifier = Modifier.padding(horizontal = 15.dp)) }
                 }
             }
             HomeBottomNav(modifier = Modifier.align(Alignment.BottomCenter), onAction = onAction, activeIndex = 2, onHome = onHome)

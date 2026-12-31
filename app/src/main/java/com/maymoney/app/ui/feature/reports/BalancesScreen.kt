@@ -109,6 +109,9 @@ fun BalancesScreen(
                     } else {
                         DrillPage(drill, p, onBackToGroups, onExport, onExportPdf, onSearch, onNoZero, onRow, onAccount)
                     }
+                } else {
+                    // N25 (B206): اسکلت تا رسیدن دادهٔ اول (به‌جای صفحهٔ خالی).
+                    com.maymoney.app.ui.feature.home.ScreenSkeleton()
                 }
             }
             PeriodBar(state, p, Modifier.align(Alignment.BottomCenter), onOpenPeriodSheet)

@@ -31,6 +31,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import com.maymoney.app.ui.state.BackgroundWork
+import com.maymoney.app.domain.model.AdvancedPeriodRange
 
 /**
  * صفحهٔ فقط-خواندنی «گزارش مانده ها» (`tU`، بند 9-5). هر ورود مثل WebView از نو است (بازهٔ «تمام تراکنش‌ها»، کارت‌ها)؛ بازه، سرفصل
@@ -63,6 +65,14 @@ class BalancesViewModel(
     private var data: Data? = null
     private val logos = HashMap<String, ByteArray?>()
     private var job: Job? = null
+
+    @Volatile private var cachedBalances: Triple<Data, AdvancedPeriodRange, Pair<List<com.maymoney.app.domain.model.LedgerDocument>, List<com.maymoney.app.domain.model.AccountBalance>>>? = null
+
+    private fun balancesFor(d: Data, range: AdvancedPeriodRange): Pair<List<com.maymoney.app.domain.model.LedgerDocument>, List<com.maymoney.app.domain.model.AccountBalance>> {
+        cachedBalances?.let { (cd, cr, v) -> if (cd === d && cr == range) return v }
+        val ledger = d.docs.map { it.report.document }
+        return (ledger to BalancesRules.balances(d.accounts, ledger, range)).also { cachedBalances = Triple(d, range, it) }
+    }
 
     private class Data(val accounts: List<Account>, val docs: List<StatementDocument>, val loans: List<Loan>, val installments: List<Installment>, val logoKeys: List<String>)
 
@@ -149,23 +159,32 @@ class BalancesViewModel(
 
     private fun render(reloadDisplay: Boolean = false) {
         job?.cancel()
+        val loaded = _state.value.loaded
+        val kind = kind; val sheet = sheet; val group = group; val search = search; val noZero = noZero; val expanded = expanded; val overlayId = overlayId
+        val known = data
         job = viewModelScope.launch {
-            if (reloadDisplay || !_state.value.loaded) {
-                val numFormat = HomeSettings.numberFormat(storedValues)
-                display = HomeSettings(numberFormatRaw = numFormat, themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue)
+            // N25 (B204): خواندن اسناد، مانده‌ها و ساختن ردیف‌ها در پس‌زمینه؛ فقط انتشار روی رشتهٔ اصلی.
+            val (d, next) = BackgroundWork.run {
+                if (reloadDisplay || !loaded) {
+                    val numFormat = HomeSettings.numberFormat(storedValues)
+                    display = HomeSettings(numberFormatRaw = numFormat, themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue)
+                }
+                val d = known ?: Data(getReport.accounts(), getReport.documents(), getReport.loans(), getReport.installments(), getReport.logoKeys())
+                val extra = ExpenseIncomeRules.AccountText { a, k -> getReport.extra(a, k) }
+                val range = BalancesRules.period(kind, today().toStorageString())
+                // N25 (B205): مانده‌های همان (داده، بازه) یک بار؛ پیش‌تر هر جست‌وجو/باز کردن گروه همهٔ اسناد را از نو می‌پیمود.
+                val (ledger, balances) = balancesFor(d, range)
+                val bankKeys = d.accounts.filter { it.group == "bank" || !extra.text(it, "bankName").isNullOrEmpty() }
+                    .mapNotNull { a -> ExpenseIncomeRules.logoKey(extra.text(a, "bankName") ?: a.name ?: "", d.logoKeys) }.toSet()
+                for (k in bankKeys) if (!logos.containsKey(k)) logos[k] = getReport.logo(k)
+                d to state(
+                    d.accounts, balances, ledger, d.docs, d.loans, d.installments, range.label, kind, sheet, group, search, noZero, expanded, overlayId,
+                    display, localToday(), extra, d.logoKeys, HashMap(logos),
+                )
             }
-            val d = data ?: Data(getReport.accounts(), getReport.documents(), getReport.loans(), getReport.installments(), getReport.logoKeys()).also { data = it }
-            val extra = ExpenseIncomeRules.AccountText { a, k -> getReport.extra(a, k) }
-            val range = BalancesRules.period(kind, today().toStorageString())
-            val ledger = d.docs.map { it.report.document }
-            val balances = BalancesRules.balances(d.accounts, ledger, range)
-            val bankKeys = d.accounts.filter { it.group == "bank" || !extra.text(it, "bankName").isNullOrEmpty() }
-                .mapNotNull { a -> ExpenseIncomeRules.logoKey(extra.text(a, "bankName") ?: a.name ?: "", d.logoKeys) }.toSet()
-            for (k in bankKeys) if (!logos.containsKey(k)) logos[k] = getReport.logo(k)
-            _state.value = state(
-                d.accounts, balances, ledger, d.docs, d.loans, d.installments, range.label, kind, sheet, group, search, noZero, expanded, overlayId,
-                display, localToday(), extra, d.logoKeys, logos,
-            ).copy(download = _state.value.download)
+            // داده فقط روی رشتهٔ اصلی و فقط برای کار لغونشده نگه داشته می‌شود (بارگذاری کهنه پس از `reload` جای دادهٔ تازه را نمی‌گیرد).
+            data = d
+            _state.value = next.copy(download = _state.value.download)
         }
     }
 

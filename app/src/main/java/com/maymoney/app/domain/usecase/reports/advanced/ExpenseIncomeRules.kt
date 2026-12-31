@@ -13,6 +13,7 @@ import com.maymoney.app.domain.model.ExpenseIncomeSource
 import com.maymoney.app.domain.model.ExpenseIncomeTotals
 import com.maymoney.app.domain.model.LedgerDocument
 import com.maymoney.app.domain.model.LedgerLeg
+import com.maymoney.app.domain.model.LegacyId
 import com.maymoney.app.domain.model.ReportDocument
 import com.maymoney.app.domain.usecase.home.JsArraySort
 import com.maymoney.app.domain.usecase.home.TodayTransactionRules
@@ -64,6 +65,63 @@ object ExpenseIncomeRules {
 
     private fun clean(value: String?) = (value ?: "").replace(Regex("\\s+"), " ").trim()
     private fun key(value: String?) = JsText.nameKey(value)
+
+    /**
+     * N25 (B204): جست‌وجوی سرفصل با جدول درهم به‌جای پیمایش خطی همهٔ سرفصل‌ها در هر سند/قلم/ردیف. فقط درون [report] (یک لیست ثابت)
+     * فعال است ([scoped])؛ هر تابع همان «اولین سرفصل منطبق به ترتیب لیست» قبلی را برمی‌گرداند (نقشه‌ها اولین اندیس را نگه می‌دارند).
+     * بیرون از [report] (آزمون‌ها، فراخوانی مستقیم) همان پیمایش خطی پیشین اجرا می‌شود.
+     */
+    private class AccountIndex(val accounts: List<Account>) {
+        private val nameLower = HashMap<String, Int>()
+        private val idText = HashMap<String, Int>()
+        private val byId = HashMap<LegacyId, Int>()
+        private val side = HashMap<String, Int>()
+        private val anyKey = HashMap<String, Int>()
+        private val pic = HashMap<String, Int>()
+        private val picRoot = HashMap<String, Int>()
+
+        init {
+            accounts.forEachIndexed { i, a ->
+                val lower = clean(a.name).lowercase()
+                nameLower.putIfAbsent(lower, i)
+                a.id?.let { id -> idText.putIfAbsent(id.text, i); byId.putIfAbsent(id, i) }
+                val k = key(a.name)
+                side.putIfAbsent("${a.group}\u0000$k", i)
+                anyKey.putIfAbsent(k, i)
+                val pk = "${a.group}\u0000$lower"
+                pic.putIfAbsent(pk, i)
+                if (a.parentId == null) picRoot.putIfAbsent(pk, i)
+            }
+        }
+
+        fun accountFor(value: String, id: String, numeric: Boolean): Account? {
+            val a = nameLower[value.lowercase()] ?: Int.MAX_VALUE
+            val b = if (numeric) idText[id] ?: Int.MAX_VALUE else Int.MAX_VALUE
+            val i = minOf(a, b)
+            return if (i == Int.MAX_VALUE) null else accounts[i]
+        }
+
+        fun byId(id: LegacyId?): Account? = id?.let { byId[it] }?.let { accounts[it] }
+
+        fun side(group: String, k: String): Account? = side["$group\u0000$k"]?.let { accounts[it] }
+
+        fun anyKey(k: String): Account? = anyKey[k]?.let { accounts[it] }
+
+        fun picture(group: String, name: String): Account? {
+            val pk = "$group\u0000${clean(name).lowercase()}"
+            return (picRoot[pk] ?: pic[pk])?.let { accounts[it] }
+        }
+    }
+
+    private val activeIndex = ThreadLocal<AccountIndex?>()
+
+    private fun indexFor(accounts: List<Account>): AccountIndex? = activeIndex.get()?.takeIf { it.accounts === accounts }
+
+    private inline fun <T> scoped(accounts: List<Account>, block: () -> T): T {
+        val previous = activeIndex.get()
+        activeIndex.set(AccountIndex(accounts))
+        try { return block() } finally { activeIndex.set(previous) }
+    }
 
     // ── ماه ──
 
@@ -120,6 +178,7 @@ object ExpenseIncomeRules {
         val value = clean(reference)
         if (value.isEmpty()) return null
         val id = ReportCalendar.dateKey(value)
+        indexFor(accounts)?.let { return it.accountFor(value, id, id.all { c -> c.isDigit() } && id.isNotEmpty()) }
         return accounts.firstOrNull { a ->
             clean(a.name).lowercase() == value.lowercase() || (id.all { it.isDigit() } && id.isNotEmpty() && a.id?.text == id)
         }
@@ -336,7 +395,8 @@ object ExpenseIncomeRules {
         var current = account
         val seen = HashSet<String?>()
         while (current.parentId != null && seen.add(current.id?.text)) {
-            current = accounts.firstOrNull { it.id == current.parentId } ?: break
+            val index = indexFor(accounts)
+            current = (if (index != null) index.byId(current.parentId) else accounts.firstOrNull { it.id == current.parentId }) ?: break
         }
         return current
     }
@@ -344,6 +404,7 @@ object ExpenseIncomeRules {
     private fun sideAccount(name: String?, group: String, accounts: List<Account>): Account? {
         val k = key(name)
         if (k.isEmpty()) return null
+        indexFor(accounts)?.let { return it.side(group, k) }
         return accounts.firstOrNull { it.group == group && key(it.name) == k }
     }
 
@@ -414,13 +475,15 @@ object ExpenseIncomeRules {
         parent: String?,
         extra: AccountText,
         webView: Boolean = false,
+        precomputed: List<List<Share>>? = null,
     ): ExpenseIncomeBreakdown {
         val group = if (expenseSide) "expense" else "income"
         val sums = LinkedHashMap<String, Pair<Long, Int>>()
         var invalid = false
         var total = 0L
-        for (t in monthDocs) {
-            for (share in shares(t, splitter, expenseSide, refund, accounts, webView)) {
+        for ((di, t) in monthDocs.withIndex()) {
+            // N25 (B204): سهم هر سند به سرفصل کل/پرنت بستگی ندارد؛ [report] آن را یک بار برای همهٔ تفکیک‌ها می‌سازد.
+            for (share in precomputed?.get(di) ?: shares(t, splitter, expenseSide, refund, accounts, webView)) {
                 if (share.invalid) invalid = true
                 if (parent != null && share.root != parent) continue
                 val name = if (parent == null) share.root else share.tafsili
@@ -433,6 +496,8 @@ object ExpenseIncomeRules {
         fun pic(name: String): String? {
             // B31: «مستقیم (X)» تصویر خود سرفصل X را دارد.
             if (!webView && parent != null && name == "مستقیم ($parent)") return pic(parent)
+            val index = indexFor(accounts)
+            if (index != null) return picture(index.picture(group, name), extra).ifEmpty { null }
             val matches = accounts.filter { it.group == group && clean(it.name).lowercase() == clean(name).lowercase() }
             return picture(matches.firstOrNull { it.parentId == null } ?: matches.firstOrNull(), extra).ifEmpty { null }
         }
@@ -484,7 +549,7 @@ object ExpenseIncomeRules {
         extra: AccountText = AccountText { _, _ -> null },
         logoKeys: List<String> = emptyList(),
         refund: (String) -> String? = { null },
-    ): ExpenseIncomeReport {
+    ): ExpenseIncomeReport = scoped(accounts) {
         val splitter = TransactionSplitter(accounts)
         val previous = shift(m, -1)
         val next = shift(m, 1)
@@ -501,13 +566,16 @@ object ExpenseIncomeRules {
         )
         val days = m.days
         val monthLedger = monthDocs.map { it.document }
-        val expense = breakdown(monthLedger, splitter, true, refund, accounts, null, extra)
-        val income = breakdown(monthLedger, splitter, false, refund, accounts, null, extra)
+        // N25 (B204): پیش‌تر هر ردیف تفکیک (هر سرفصل کل) سهم همهٔ اسناد ماه را از نو می‌ساخت (ردیف × سند × سرفصل).
+        val expShares = monthLedger.map { shares(it, splitter, true, refund, accounts) }
+        val incShares = monthLedger.map { shares(it, splitter, false, refund, accounts) }
+        val expense = breakdown(monthLedger, splitter, true, refund, accounts, null, extra, precomputed = expShares)
+        val income = breakdown(monthLedger, splitter, false, refund, accounts, null, extra, precomputed = incShares)
         val drills = LinkedHashMap<String, ExpenseIncomeBreakdown>()
-        for (row in expense.rows) drills["expense:${row.name}"] = breakdown(monthLedger, splitter, true, refund, accounts, row.name, extra)
-        for (row in income.rows) drills["income:${row.name}"] = breakdown(monthLedger, splitter, false, refund, accounts, row.name, extra)
+        for (row in expense.rows) drills["expense:${row.name}"] = breakdown(monthLedger, splitter, true, refund, accounts, row.name, extra, precomputed = expShares)
+        for (row in income.rows) drills["income:${row.name}"] = breakdown(monthLedger, splitter, false, refund, accounts, row.name, extra, precomputed = incShares)
         val (banks, cash) = sources(monthLedger, accounts, extra, logoKeys)
-        return ExpenseIncomeReport(
+        ExpenseIncomeReport(
             month = m, previous = previous, next = next, current = current, previousTotals = prevTotals, nextTotals = nextTotals,
             dailyAverageExpense = if (days > 0) SimpleReportRules.jsRound(current.expense.toDouble() / days) else 0L,
             dailyAverageIncome = if (days > 0) SimpleReportRules.jsRound(current.income.toDouble() / days) else 0L,
@@ -535,7 +603,8 @@ object ExpenseIncomeRules {
                 for (leg in if (expenseSide) t.destinations else t.sources) {
                     val amount = leg.amount ?: 0L
                     if (leg.account.isNullOrEmpty() || amount == 0L) continue
-                    val account = accounts.firstOrNull { key(it.name) == key(leg.account) }
+                    val index = indexFor(accounts)
+                    val account = if (index != null) index.anyKey(key(leg.account)) else accounts.firstOrNull { key(it.name) == key(leg.account) }
                     if ((account?.group ?: splitter.groupOf(leg.account)) != group) continue
                     val name = account?.let { a -> sideAccount(a.name, group, accounts)?.let { rootOf(it, accounts).name } ?: a.name } ?: leg.account
                     sums[name ?: ""] = (sums[name ?: ""] ?: 0L) + amount

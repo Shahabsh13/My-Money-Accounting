@@ -96,6 +96,7 @@ fun MoreScreen(
                 ProfileCard(state, palette, onProfile)
                 ItemList(state.sections, palette, onItem)
                 VersionLine(state, palette)
+                CreditLine(palette)
             }
             HomeBottomNav(modifier = Modifier.align(Alignment.BottomCenter), onAction = onAction, activeIndex = 3, onHome = onHome)
         }
@@ -227,7 +228,8 @@ private fun VersionLine(state: MoreUiState, palette: MorePalette) {
     }
     Text(
         text = text,
-        modifier = Modifier.fillMaxWidth().padding(top = 30.dp, bottom = 15.dp).webLineBox(11f, 16.5f),
+        // تأیید مالک ۲۰۲۶-۱۲-۳۱ ۱۷:۴۱: فاصلهٔ پایین (۱۵) به زیر سطر «Made by …» رفت؛ جای پایین فهرست بی تغییر.
+        modifier = Modifier.fillMaxWidth().padding(top = 30.dp).webLineBox(11f, 16.5f),
         maxLines = 1,
         style = TextStyle(
             fontFamily = Vazirmatn,
@@ -242,6 +244,33 @@ private fun VersionLine(state: MoreUiState, palette: MorePalette) {
         ),
     )
 }
+
+/**
+ * افزودهٔ ظاهری تأییدشدهٔ مالک (۲۰۲۶-۱۲-۳۱ ۱۷:۴۱، اصلاح ۱۷:۴۳): یک سطر «Made by Shahab Shahroudbari» درست زیر سطر نسخه؛ انگلیسی و LTR درون
+ * چیدمان RTL، هم‌اندازهٔ سطر نسخه (۱۱)، وزن متوسط، رنگ متن ثانویهٔ معمول تم (خوانا، نه کم‌رنگ‌ترین خاکستری).
+ */
+@Composable
+private fun CreditLine(palette: MorePalette) {
+    Text(
+        text = CREDIT_TEXT,
+        modifier = Modifier.fillMaxWidth().padding(top = 3.75.dp, bottom = 15.dp).webLineBox(11f, 16.5f),
+        maxLines = 1,
+        style = TextStyle(
+            fontFamily = Vazirmatn,
+            fontWeight = FontWeight.Medium,
+            fontSize = 11.sp,
+            lineHeight = 16.5.sp,
+            color = palette.ItemDescription,
+            textAlign = TextAlign.Center,
+            textDirection = TextDirection.Ltr,
+            lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+            textMotion = WebMetrics.Motion,
+        ),
+    )
+}
+
+/** سطر سازندهٔ صفحهٔ «بیشتر». */
+internal const val CREDIT_TEXT = "Made by Shahab Shahroudbari"
 
 /** متن ساده (شکلک) بدون قید تک‌خطی WebText. */
 @Composable

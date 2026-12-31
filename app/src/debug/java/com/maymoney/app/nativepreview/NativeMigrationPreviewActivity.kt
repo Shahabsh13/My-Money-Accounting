@@ -245,6 +245,9 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // N25 (B204): کار سنگین ViewModelها (خواندن همهٔ اسناد، گزارش‌ها، نمایهٔ فهرست) روی یک خط پس‌زمینه، نه رشتهٔ اصلی؛ پیش از ساختن
+        // هر ViewModel. آزمون‌های JVM آن را نصب نمی‌کنند و همان رفتار هم‌زمان پیشین را دارند.
+        com.maymoney.app.ui.state.BackgroundWork.install()
         // مرحلهٔ ۵الف/۵ب: فقط این پیش‌نمایش debug ظرف وابستگی را می‌سازد (یک نمونه)؛ MainActivity (WebView) دست‌نخورده است.
         // نسخهٔ نصبی مالک: پایگاه دادهٔ دائمی جدا (`AppContainer.forInstalledApp`)؛ پیش‌نمایش debug همان پایگاه پیش‌نمایش.
         val container = if (installedAppEntry) AppContainer.forInstalledApp(applicationContext) else AppContainer(applicationContext)

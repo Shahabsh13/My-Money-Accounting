@@ -55,6 +55,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.maymoney.app.ui.state.BackgroundWork
 
 /**
  * ViewModel خانه (مرحلهٔ ۵ب، فقط-خواندنی). هیچ نوشتنی انجام نمی‌دهد؛ اعداد از use case مرحلهٔ ۴ و
@@ -264,27 +265,41 @@ class HomeViewModel(
         viewModelScope.launch {
             try {
                 val date = today()
-                settings = HomeSettings(
-                    numberFormatRaw = HomeSettings.numberFormat(storedValues),
-                    includeCashRaw = raw(HomeSettings.KEY_INCLUDE_CASH),
-                    dashboardPeriodRaw = raw(HomeSettings.KEY_DASHBOARD_PERIOD),
-                    themeRaw = raw(HomeSettings.KEY_THEME),
-                )
-                val profile = userProfiles.get()
-                widgetConfig = HomeWidgetConfig.parse(raw(HomeWidgetConfig.KEY))
+                val barsPeriod = barsPeriod
+                val donutPeriod = donutPeriod
+                // N25 (B204): همهٔ خواندن‌ها و محاسبهٔ کارت‌ها/ویجت‌ها در پس‌زمینه؛ قالب‌بندی و انتشار روی رشتهٔ اصلی (مثل قبل).
+                val bundle = BackgroundWork.run {
+                    val loadedSettings = HomeSettings(
+                        numberFormatRaw = HomeSettings.numberFormat(storedValues),
+                        includeCashRaw = raw(HomeSettings.KEY_INCLUDE_CASH),
+                        dashboardPeriodRaw = raw(HomeSettings.KEY_DASHBOARD_PERIOD),
+                        themeRaw = raw(HomeSettings.KEY_THEME),
+                    )
+                    val profile = userProfiles.get()
+                    val config = HomeWidgetConfig.parse(raw(HomeWidgetConfig.KEY))
+                    val loaded = getHomeSummary(date.toStorageString())
+                    HomeLoad(
+                        loadedSettings, profile, config, loaded, getHomeCards(gregorianToday()), getTodayTransactions(date.toStorageString()),
+                        getCategoryBars(barsPeriod, date, localToday()), getCategoryDonut(donutPeriod, date), getQuickLists(),
+                        getHomeBanks(loaded.banks), getRecentTransactions(),
+                    )
+                }
+                settings = bundle.settings
+                val profile = bundle.profile
+                widgetConfig = bundle.widgetConfig
                 val widgets = widgetConfig.visibleWidgets()
-                val loaded = getHomeSummary(date.toStorageString())
-                val loadedCards = getHomeCards(gregorianToday())
-                val loadedToday = getTodayTransactions(date.toStorageString())
-                val loadedBars = getCategoryBars(barsPeriod, date, localToday())
+                val loaded = bundle.summary
+                val loadedCards = bundle.cards
+                val loadedToday = bundle.today
+                val loadedBars = bundle.bars
                 bars = loadedBars
-                val loadedDonut = getCategoryDonut(donutPeriod, date)
+                val loadedDonut = bundle.donut
                 donut = loadedDonut
-                val loadedLists = getQuickLists()
+                val loadedLists = bundle.lists
                 quickLists = loadedLists
-                val loadedBanks = getHomeBanks(loaded.banks)
+                val loadedBanks = bundle.banks
                 homeBanks = loadedBanks
-                val loadedRecent = getRecentTransactions()
+                val loadedRecent = bundle.recent
                 recentItems = loadedRecent
                 summary = loaded
                 cards = loadedCards
@@ -568,21 +583,25 @@ class HomeViewModel(
         val account = accounts.firstOrNull { it.id?.text == id }
             ?: (summary?.banks.orEmpty() + summary?.cashBoxes.orEmpty()).firstOrNull { it.account?.id?.text == id }?.account
             ?: return
-        val docs = use?.documents().orEmpty()
-        val logoKeys = use?.logoKeys().orEmpty()
-        val textOf = ExpenseIncomeRules.AccountText { a, k -> use?.extra?.invoke(a, k) }
-        val logos = HashMap<String, ByteArray?>()
-        for (a in accounts) {
-            if (a.group != "bank" && textOf.text(a, "bankName").isNullOrEmpty()) continue
-            val key = ExpenseIncomeRules.logoKey(textOf.text(a, "bankName") ?: a.name ?: "", logoKeys) ?: continue
-            if (!logos.containsKey(key)) logos[key] = use?.logo(key)
+        val desc = statementDesc
+        val display = settings
+        // N25 (B204): همهٔ اسناد و ردیف‌های صورتحساب تمام‌صفحه در پس‌زمینه.
+        val (page, r) = BackgroundWork.run {
+            val docs = use?.documents().orEmpty()
+            val logoKeys = use?.logoKeys().orEmpty()
+            val textOf = ExpenseIncomeRules.AccountText { a, k -> use?.extra?.invoke(a, k) }
+            val logos = HashMap<String, ByteArray?>()
+            for (a in accounts) {
+                if (a.group != "bank" && textOf.text(a, "bankName").isNullOrEmpty()) continue
+                val key = ExpenseIncomeRules.logoKey(textOf.text(a, "bankName") ?: a.name ?: "", logoKeys) ?: continue
+                if (!logos.containsKey(key)) logos[key] = use?.logo(key)
+            }
+            val selection = StatementRules.accountSelection(account)
+            StatementViewModel.state(
+                accounts, docs, selection, "all", today().toStorageString(), "", desc, null, false, "all", "all",
+                showNotes = true, showMeta = true, showOpening = true, display = display, extra = textOf, logoKeys = logoKeys, logos = logos,
+            ) to StatementRules.report(selection, docs, accounts, StatementRules.period("all", today().toStorageString()))
         }
-        val selection = StatementRules.accountSelection(account)
-        val page = StatementViewModel.state(
-            accounts, docs, selection, "all", today().toStorageString(), "", statementDesc, null, false, "all", "all",
-            showNotes = true, showMeta = true, showOpening = true, display = settings, extra = textOf, logoKeys = logoKeys, logos = logos,
-        )
-        val r = StatementRules.report(selection, docs, accounts, StatementRules.period("all", today().toStorageString()))
         val hidden = _state.value.hidden
         fun money(v: Long) = HomeFormatter.money(v, settings)
         fun signed(v: Long, mask: String) = if (v < 0) "-" + (if (hidden) mask else money(-v)) else if (hidden) mask else money(v)

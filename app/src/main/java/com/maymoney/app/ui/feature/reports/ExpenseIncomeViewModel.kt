@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import com.maymoney.app.ui.state.BackgroundWork
 
 /**
  * صفحهٔ فقط-خواندنی «گزارش هزینه و درآمد» (`V9`، بند 9-4). هر باز شدن مثل WebView از نو است (ماه امروز، «آمار و روند»، طرف
@@ -175,22 +176,30 @@ class ExpenseIncomeViewModel(
 
     private fun render(reload: Boolean = false, reloadDisplay: Boolean = false) {
         job?.cancel()
+        val loaded = _state.value.loaded
+        val m = month ?: ExpenseIncomeRules.monthOf(todayKey()).also { month = it }
+        val tab = tab; val expenseSide = expenseSide; val drill = drill; val banks = banks; val sheet = sheet; val bubble = bubble
+        val collapsed = collapsed.toSet()
+        val cachedReport = report
         job = viewModelScope.launch {
-            if (reloadDisplay || !_state.value.loaded) {
-                val numFormat = HomeSettings.numberFormat(storedValues)
-                val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
-                display = HomeSettings(numberFormatRaw = numFormat, themeRaw = theme)
+            // N25 (B204): گزارش ماه (و قالب‌بندی) در پس‌زمینه؛ فقط انتشار روی رشتهٔ اصلی.
+            val (r, next) = BackgroundWork.run {
+                if (reloadDisplay || !loaded) {
+                    val numFormat = HomeSettings.numberFormat(storedValues)
+                    val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
+                    display = HomeSettings(numberFormatRaw = numFormat, themeRaw = theme)
+                }
+                val r = if (reload || cachedReport?.month != m) getReport(m) else cachedReport
+                val logoBytes = HashMap<String, ByteArray?>()
+                for (source in r.banks) {
+                    val key = source.logoKey ?: continue
+                    logoBytes[key] = if (logos.containsKey(key)) logos[key] else bankLogos?.logo(key).also { logos[key] = it }
+                }
+                r to state(r, display, localToday(), tab, expenseSide, drill, banks, sheet, bubble, collapsed, logoBytes)
             }
-            val m = month ?: ExpenseIncomeRules.monthOf(todayKey()).also { month = it }
-            val r = if (reload || report?.month != m) getReport(m).also { report = it } else report!!
-            val logoBytes = HashMap<String, ByteArray?>()
-            for (source in r.banks) {
-                val key = source.logoKey ?: continue
-                logoBytes[key] = if (logos.containsKey(key)) logos[key] else bankLogos?.logo(key).also { logos[key] = it }
-            }
-            _state.value = state(
-                r, display, localToday(), tab, expenseSide, drill, banks, sheet, bubble, collapsed, logoBytes,
-            )
+            // گزارش فقط روی رشتهٔ اصلی و فقط برای کار لغونشده نگه داشته می‌شود.
+            report = r
+            _state.value = next
         }
     }
 

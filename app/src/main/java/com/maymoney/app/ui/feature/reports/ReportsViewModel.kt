@@ -42,6 +42,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import com.maymoney.app.ui.state.BackgroundWork
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -352,41 +353,48 @@ class ReportsViewModel(
 
     private fun launchRender(reloadDisplay: Boolean) {
         job?.cancel()
+        val sheetOpen = sheetOpen; val selectedDay = selectedDay; val advancedReport = advancedReport
+        val drillName = drillName; val drillSettings = drillSettings; val drillHeader = drillHeader; val drillSelectedDay = drillSelectedDay
+        val drillSheetOpen = drillSheetOpen; val picker = picker
         job = viewModelScope.launch {
-            if (reloadDisplay) {
-                val numFormat = HomeSettings.numberFormat(storedValues)
-                val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
-                display = HomeSettings(numberFormatRaw = numFormat, themeRaw = theme)
-            }
-            val m = mode ?: (getMode?.invoke() ?: ReportsMode.SIMPLE).also { mode = it }
-            val s = settings ?: getSimpleReport.settings(todayKey()).also { settings = it }
-            persistSimple(m, s)
-            val report = getSimpleReport(s, todayKey())
-            var ui = state(report, display, localToday(), sheetOpen, selectedDay).copy(
-                advanced = m == ReportsMode.ADVANCED, menu = AdvancedReportMenuRules.entries, advancedReport = advancedReport,
-            )
-            val name = drillName
-            val ds = drillSettings
-            val drillUseCase = getDrillDown
-            if (name != null && ds != null && drillUseCase != null) {
-                val d = drillUseCase(name, ds, todayKey())
-                val accounts = accountList ?: drillUseCase.accounts().also { accountList = it }
-                val marks = HashMap<String, ReportAccountMark>()
-                val logos = HashMap<String, ByteArray?>()
-                for (r in d.rows) {
-                    val bank = ReportDrillDownListRules.bankLabel(r.source.document)
-                    if (bank !in marks) {
-                        val mark = ReportDrillDownListRules.mark(bank, accounts)
-                        marks[bank] = mark
-                        logos[bank] = logo(mark.logoCandidates)
-                    }
+            // N25 (B204): گزارش ساده/ماهانه، ریز سرفصل و قالب‌بندی در پس‌زمینه؛ فقط انتشار روی رشتهٔ اصلی.
+            val next = BackgroundWork.run {
+                if (reloadDisplay) {
+                    val numFormat = HomeSettings.numberFormat(storedValues)
+                    val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
+                    display = HomeSettings(numberFormatRaw = numFormat, themeRaw = theme)
                 }
-                val header = drillHeader ?: ui.rows.firstOrNull { it.name == name }
-                ui = ui.copy(drill = drillState(d, header, display, localToday(), drillSelectedDay, marks, logos), drillSheetOpen = drillSheetOpen)
+                val m = mode ?: (getMode?.invoke() ?: ReportsMode.SIMPLE).also { mode = it }
+                val s = settings ?: getSimpleReport.settings(todayKey()).also { settings = it }
+                persistSimple(m, s)
+                val report = getSimpleReport(s, todayKey())
+                var ui = state(report, display, localToday(), sheetOpen, selectedDay).copy(
+                    advanced = m == ReportsMode.ADVANCED, menu = AdvancedReportMenuRules.entries, advancedReport = advancedReport,
+                )
+                val name = drillName
+                val ds = drillSettings
+                val drillUseCase = getDrillDown
+                if (name != null && ds != null && drillUseCase != null) {
+                    val d = drillUseCase(name, ds, todayKey())
+                    val accounts = accountList ?: drillUseCase.accounts().also { accountList = it }
+                    val marks = HashMap<String, ReportAccountMark>()
+                    val logos = HashMap<String, ByteArray?>()
+                    for (r in d.rows) {
+                        val bank = ReportDrillDownListRules.bankLabel(r.source.document)
+                        if (bank !in marks) {
+                            val mark = ReportDrillDownListRules.mark(bank, accounts)
+                            marks[bank] = mark
+                            logos[bank] = logo(mark.logoCandidates)
+                        }
+                    }
+                    val header = drillHeader ?: ui.rows.firstOrNull { it.name == name }
+                    ui = ui.copy(drill = drillState(d, header, display, localToday(), drillSelectedDay, marks, logos), drillSheetOpen = drillSheetOpen)
+                }
+                val p = picker
+                if (p != null) ui = ui.copy(picker = pickerState(p, todayKey(), localToday()))
+                ui
             }
-            val p = picker
-            if (p != null) ui = ui.copy(picker = pickerState(p, todayKey(), localToday()))
-            _state.value = ui
+            _state.value = next
         }
     }
 

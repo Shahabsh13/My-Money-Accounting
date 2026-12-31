@@ -30,6 +30,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import com.maymoney.app.ui.state.BackgroundWork
+import com.maymoney.app.domain.model.AdvancedPeriodRange
+import com.maymoney.app.domain.model.TrialBalanceReport
 
 /**
  * «ترازنامه آزمایشی استاندارد» (`tq`، بند 9-6)، فقط-خواندنی. هر ورود مثل WebView از نو است (۲ ستونه، «تمام اسناد»)؛ ستون‌ها، بازه،
@@ -63,12 +66,29 @@ class TrialBalanceViewModel(
         var groupNoZero = false
         var expanded: Set<String> = emptySet()
         var statement: String? = null
+
+        /** N25: عکس فوری برای محاسبه در پس‌زمینه (کنش‌های بعدی [View] اصلی را عوض می‌کنند). */
+        fun snapshot(): View = View().also {
+            it.four = four; it.kind = kind; it.search = search; it.noZero = noZero; it.sheet = sheet; it.group = group
+            it.groupSearch = groupSearch; it.groupNoZero = groupNoZero; it.expanded = expanded; it.statement = statement
+        }
     }
 
     private var view = View()
     private var display = HomeSettings()
     private var data: Data? = null
     private var job: Job? = null
+
+    /**
+     * N25 (B205): گزارش کامل ترازنامه برای (داده، بازه) یک بار ساخته می‌شود؛ پیش‌تر هر کنش (جست‌وجوی هر حرف، باز کردن ردیف، بستن
+     * برگه) همهٔ اسناد را از نو می‌پیمود.
+     */
+    @Volatile private var cached: Triple<Data, AdvancedPeriodRange, TrialBalanceReport>? = null
+
+    private fun reportFor(d: Data, range: AdvancedPeriodRange): TrialBalanceReport {
+        cached?.let { (cd, cr, r) -> if (cd === d && cr == range) return r }
+        return TrialBalanceRules.report(d.accounts, d.docs, d.loans, d.installments, range).also { cached = Triple(d, range, it) }
+    }
 
     class Data(val accounts: List<Account>, val docs: List<StatementDocument>, val loans: List<Loan>, val installments: List<Installment>)
 
@@ -115,7 +135,7 @@ class TrialBalanceViewModel(
     /** جست‌وجوی پنجره؛ ردیفی که زیرحساب منطبق دارد خودکار باز می‌شود (`useEffect` روی `N`). */
     fun setGroupSearch(value: String) {
         view.groupSearch = value
-        val group = data?.let { report(it).groups.firstOrNull { g -> g.id == view.group } }
+        val group = data?.let { d -> cached?.takeIf { it.first === d && it.second == TrialBalanceRules.period(view.kind, today().toStorageString()) }?.third?.groups?.firstOrNull { g -> g.id == view.group } }
         if (group != null) view.expanded = view.expanded + TrialBalanceRules.autoExpanded(group, value)
         render()
     }
@@ -159,17 +179,27 @@ class TrialBalanceViewModel(
 
     fun tapDocument(@Suppress("UNUSED_PARAMETER") position: Int) { unwired += ReportsUnwiredAction.DOCUMENT_ROW }
 
-    private fun report(d: Data) = TrialBalanceRules.report(d.accounts, d.docs, d.loans, d.installments, TrialBalanceRules.period(view.kind, today().toStorageString()))
+    private fun report(d: Data) = reportFor(d, TrialBalanceRules.period(view.kind, today().toStorageString()))
 
     private fun render(reloadDisplay: Boolean = false) {
         job?.cancel()
+        val v = view.snapshot()
+        val loaded = _state.value.loaded
+        val known = data
         job = viewModelScope.launch {
-            if (reloadDisplay || !_state.value.loaded) {
-                val numFormat = HomeSettings.numberFormat(storedValues)
-                display = HomeSettings(numberFormatRaw = numFormat, themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue)
+            // N25 (B204): خواندن و ساختن گزارش در پس‌زمینه؛ فقط انتشار روی رشتهٔ اصلی.
+            val (d, next) = BackgroundWork.run {
+                if (reloadDisplay || !loaded) {
+                    val numFormat = HomeSettings.numberFormat(storedValues)
+                    display = HomeSettings(numberFormatRaw = numFormat, themeRaw = storedValues.get(HomeSettings.KEY_THEME)?.rawValue)
+                }
+                val d = known ?: Data(getReport.accounts(), getReport.documents(), getReport.loans(), getReport.installments())
+                val today = today().toStorageString()
+                d to state(d, v, display, today, localToday(), reportFor(d, TrialBalanceRules.period(v.kind, today)))
             }
-            val d = data ?: Data(getReport.accounts(), getReport.documents(), getReport.loans(), getReport.installments()).also { data = it }
-            _state.value = state(d, view, display, today().toStorageString(), localToday()).copy(download = _state.value.download)
+            // داده فقط روی رشتهٔ اصلی و فقط برای کار لغونشده نگه داشته می‌شود (بارگذاری کهنه پس از `reload` جای دادهٔ تازه را نمی‌گیرد).
+            data = d
+            _state.value = next.copy(download = _state.value.download)
         }
     }
 
@@ -200,11 +230,11 @@ class TrialBalanceViewModel(
             cells(r, four, sep), kind != "child" && r.hasChildren, expanded, r.account?.id?.text, r.invalidAmount,
         )
 
-        fun state(d: Data, view: View, settings: HomeSettings, today: String, localToday: JalaliDate): TrialBalanceUiState {
+        fun state(d: Data, view: View, settings: HomeSettings, today: String, localToday: JalaliDate, precomputed: TrialBalanceReport? = null): TrialBalanceUiState {
             val sep = NumberFormatPreference.localeSeparator(settings.numberFormatRaw)
             fun num(value: Long) = TrialBalanceViewModel.num(value, sep)
             val range = TrialBalanceRules.period(view.kind, today)
-            val report = TrialBalanceRules.report(d.accounts, d.docs, d.loans, d.installments, range)
+            val report = precomputed ?: TrialBalanceRules.report(d.accounts, d.docs, d.loans, d.installments, range)
             val four = view.four
             val rows = TrialBalanceRules.filterGroups(report.groups, view.search, view.noZero).map { line("group", it, four, sep) }
             val footer = (if (four) listOf(TrialCellUi(num(report.totalDebits), true, false), TrialCellUi(num(report.totalCredits), true, false)) else emptyList()) +

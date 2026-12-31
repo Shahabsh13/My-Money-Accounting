@@ -146,6 +146,9 @@ fun ExpenseIncomeScreen(
                             else -> StatsTab(state, p, onBar, onDismissBubble, onDay, onDocument)
                         }
                     }
+                } else {
+                    // N25 (B206): اسکلت تا رسیدن دادهٔ اول (به‌جای صفحهٔ خالی).
+                    com.maymoney.app.ui.feature.home.ScreenSkeleton()
                 }
             }
             HomeBottomNav(modifier = Modifier.align(Alignment.BottomCenter), onAction = onAction, activeIndex = 2, onHome = onHome)
