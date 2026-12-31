@@ -10,6 +10,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.ui.platform.testTag
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 import androidx.compose.ui.semantics.semantics
 import com.maymoney.app.ui.feature.more.MorePalette
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -192,7 +194,7 @@ fun HomeScreen(
 }
 
 /** کارهایی که از خانه درخواست می‌شوند؛ تا بومی شدن صفحه‌های مقصد، میزبان تصمیم می‌گیرد چه کند. */
-enum class HomeAction { Profile, Income, Expense, Transfer, Calendar, Notifications, Theme, HeroIncome, HeroExpense, HeroBalance, Checks, PayamBank, Accounts, TabTransactions, TabReports, TabMore, ShortcutSettings, Recurring, Loans, BankStatement, AllTransactions }
+enum class HomeAction { Profile, Income, Expense, Transfer, Calendar, Notifications, Theme, LockNow, HeroIncome, HeroExpense, HeroBalance, Checks, PayamBank, Accounts, TabTransactions, TabReports, TabMore, ShortcutSettings, Recurring, Loans, BankStatement, AllTransactions }
 
 @Composable
 private fun HomeHeader(state: HomeUiState, onToggleHidden: () -> Unit, onAction: (HomeAction) -> Unit) {
@@ -240,6 +242,8 @@ private fun HomeHeader(state: HomeUiState, onToggleHidden: () -> Unit, onAction:
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
+            // B213 (UI-M8): دکمهٔ قفل فقط وقتی قفل روشن است، کنار دکمهٔ تم با همان اندازه/سبک؛ لمس ⇒ قلاب بسته می‌شود و صفحهٔ قفل.
+            if (state.lockAvailable) HeaderLockButton { onAction(HomeAction.LockNow) }
             // در تم روشن WebView آیکون ماه نشان داده می‌شود (رفتن به تیره).
             HeaderButton(if (HomeColors.isLight) Lucide.Moon else Lucide.Sun, HomeColors.ThemeIcon) { onAction(HomeAction.Theme) }
             HeaderButton(if (hidden) Lucide.EyeOff else Lucide.Eye, HomeColors.HeaderButtonIcon, onClick = onToggleHidden)
@@ -264,6 +268,75 @@ private fun HeaderButton(icon: Lucide, tint: Color, unreadDot: Boolean = false, 
     ) {
         LucideIcon(icon, 18.75.dp, tint)
         if (unreadDot) UnreadDot(Modifier.align(Alignment.TopStart))
+    }
+}
+
+/**
+ * B213: دکمهٔ «قفل برنامه» سربرگ (۳۳٫۷۵، گوشهٔ ۱۱٫۲۵، همان سطح دکمهٔ تم). قفل باز رسم می‌شود؛ لمس ⇒ قلاب با فنر جهشی
+ * ([Motion.lockShackle]) پایین می‌آید و بسته می‌شود، بدنه کمی می‌تپد و پس از [Motion.LOCK_SHACKLE_MS] [onLock] صدا زده می‌شود.
+ */
+@Composable
+private fun HeaderLockButton(onLock: () -> Unit) {
+    val source = rememberPressSource()
+    val haptics = com.maymoney.app.ui.motion.rememberHaptics()
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val closed = remember { androidx.compose.animation.core.Animatable(0f) }
+    var busy by remember { androidx.compose.runtime.mutableStateOf(false) }
+    val tint = HomeColors.ThemeIcon
+    Box(
+        modifier = Modifier
+            .pressScale(source, 0.92f)
+            .size(33.75.dp)
+            .clip(RoundedCornerShape(11.25.dp))
+            .background(HomeColors.HeaderButtonBg)
+            .clickable(interactionSource = source, indication = null) {
+                if (busy) return@clickable
+                busy = true
+                haptics.tick()
+                scope.launch {
+                    closed.snapTo(0f)
+                    val anim = launch { closed.animateTo(1f, com.maymoney.app.ui.motion.Motion.lockShackle()) }
+                    kotlinx.coroutines.delay(com.maymoney.app.ui.motion.Motion.LOCK_SHACKLE_MS)
+                    haptics.confirm()
+                    onLock()
+                    anim.join()
+                    kotlinx.coroutines.delay(600)
+                    closed.snapTo(0f)
+                    busy = false
+                }
+            }
+            .semantics { contentDescription = "قفل برنامه" }
+            .testTag("home-lock-button"),
+        contentAlignment = Alignment.Center,
+    ) {
+        PadlockGlyph(closed.value, tint, Modifier.size(18.75.dp))
+    }
+}
+
+/** قفل lucide با قلاب متحرک: [progress] ۰ = باز (قلاب بالا و پایهٔ راست بیرون)، ۱ = بسته؛ بیش از ۱ (جهش فنر) قلاب کمی پایین‌تر و بدنه بزرگ‌تر. */
+@Composable
+private fun PadlockGlyph(progress: Float, color: Color, modifier: Modifier) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val u = size.minDimension / 24f
+        val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = 2f * u, cap = androidx.compose.ui.graphics.StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round)
+        val lift = (1f - progress) * 4f * u
+        val bump = 1f + (progress - 1f).coerceAtLeast(0f) * 0.5f
+        // بدنه (rect 3..21 × 11..22، گوشهٔ ۲) با تپش کوچک هنگام جهش.
+        val bw = 18f * u * bump
+        val bh = 11f * u * bump
+        drawRoundRect(
+            color, topLeft = androidx.compose.ui.geometry.Offset(12f * u - bw / 2, 16.5f * u - bh / 2),
+            size = androidx.compose.ui.geometry.Size(bw, bh), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f * u), style = stroke,
+        )
+        // قلاب: M7 11V7 a5 5 0 0 1 10 0 v(4 × progress)
+        val right = (4f * progress.coerceIn(0f, 1f)) * u
+        val path = androidx.compose.ui.graphics.Path().apply {
+            moveTo(7f * u, 11f * u - lift)
+            lineTo(7f * u, 7f * u - lift)
+            arcTo(androidx.compose.ui.geometry.Rect(7f * u, 2f * u - lift, 17f * u, 12f * u - lift), 180f, 180f, false)
+            lineTo(17f * u, 7f * u - lift + right)
+        }
+        drawPath(path, color, style = stroke)
     }
 }
 

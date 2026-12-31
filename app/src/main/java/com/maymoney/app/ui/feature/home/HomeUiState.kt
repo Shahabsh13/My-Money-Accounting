@@ -13,6 +13,8 @@ data class HomeUiState(
     val hidden: Boolean = false,
     /** مقدار خام `hesabno:theme`؛ پالت با [HomePalette.forTheme] انتخاب می‌شود (null = تیره). */
     val themeRaw: String? = null,
+    /** B213 (UI-M8): قفل روشن با PIN معتبر (`hesabno:lock`/`hesabno:pin`، همان قاعدهٔ قفل شروع) ⇒ دکمهٔ قفل سربرگ. */
+    val lockAvailable: Boolean = false,
     val hero: HomeHeroUi? = null,
     /** کارت‌های ثابت و نوار اشخاص؛ تا پایان بارگذاری null. */
     val cards: HomeCardsUi? = null,

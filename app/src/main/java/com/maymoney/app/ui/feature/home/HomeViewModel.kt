@@ -50,6 +50,8 @@ import com.maymoney.app.ui.feature.transactions.TransactionToastUi
 import com.maymoney.app.ui.state.AmountsVisibility
 import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
+import com.maymoney.app.domain.model.LaunchLockSource
+import com.maymoney.app.domain.usecase.lock.LaunchLockRules
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -304,8 +306,13 @@ class HomeViewModel(
                 summary = loaded
                 cards = loadedCards
                 todayItems = loadedToday
+                // B213: دکمهٔ قفل سربرگ فقط با قفل روشن و PIN معتبر (همان `LaunchLockRules.start`، بی نوشتن).
+                val lockOn = runCatching {
+                    LaunchLockRules.start(LaunchLockSource(raw(LaunchLockRules.KEY_LOCK), raw(LaunchLockRules.KEY_PIN), null)).locked
+                }.getOrDefault(false)
                 _state.update {
                     it.copy(
+                        lockAvailable = lockOn,
                         themeRaw = settings.themeRaw,
                         greetingName = HomeFormatter.greetingName(profile),
                         // تصمیم ۸ بند ۸: آواتار سربرگ مثل `i9` (`avatarEmoji || "👤"`، جدول ۹ رنگی `Jj`؛ کلید ناشناخته ⇒ زمردی).
