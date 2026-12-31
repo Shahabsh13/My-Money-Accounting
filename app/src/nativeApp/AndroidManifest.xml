@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- N20 (تأیید مالک ۲۰۲۶-۱۲-۳۱): همگام‌سازی پشتیبان با گوگل درایو (Drive REST، فقط نسخهٔ نصبی). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!--
       نسخهٔ نصبی مالک (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۴۰، build type nativeApp، شناسهٔ com.maymoney.app):
       launcher = میزبان Native (NativeAppActivity) با نام و آیکون عادی برنامه. از فاز D (D-3) WebView (MainActivity و گیرنده‌هایش) در

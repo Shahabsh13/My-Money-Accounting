@@ -11,7 +11,6 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
-import com.maymoney.app.domain.model.CloudDriveStatus
 import com.maymoney.app.ui.components.SemanticsBoundsDump
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -68,11 +67,16 @@ class BackupScreenScreenshotTest {
         )
     }
 
-    private fun show(f: BackupTestData.BackupFixture, scroll: ScrollState = ScrollState(0), events: MutableList<String> = mutableListOf()) {
+    private fun show(
+        f: BackupTestData.BackupFixture,
+        scroll: ScrollState = ScrollState(0),
+        events: MutableList<String> = mutableListOf(),
+        edit: (BackupUiState) -> BackupUiState = { it },
+    ) {
         compose.setContent {
             val state by f.vm.state.collectAsState()
             BackupScreen(
-                state = state,
+                state = edit(state),
                 onClose = { events += "close" },
                 scroll = scroll,
                 onOpenExportedFiles = { events += "exported" },
@@ -81,6 +85,14 @@ class BackupScreenScreenshotTest {
                 onOpenReset = { events += "reset"; f.vm.openReset() },
                 onCloseReset = { events += "closeReset"; f.vm.closeReset() },
                 onUnwired = { events += "unwired:$it" },
+                // N20: پنل همگام‌سازی گوگل.
+                actions = BackupActionCallbacks(
+                    onCloudSignIn = { events += "cloud:signIn" },
+                    onCloudSync = { events += "cloud:sync" },
+                    onCloudSignOut = { events += "cloud:signOut" },
+                    onCloudEncrypt = { events += "cloud:encrypt" },
+                    onCloudRestore = { events += "cloud:restore" },
+                ),
             )
         }
         compose.waitForIdle()
@@ -96,7 +108,9 @@ class BackupScreenScreenshotTest {
         compose.onNodeWithText("پشتیبان‌گیری و بازیابی داده‌ها").assertExists()
         compose.onNodeWithText("۲۰ آذر ۱۴۰۵، ۱۴:۳۲").assertExists()
         compose.onNodeWithText("۳۹ سند فعال").assertExists()
-        compose.onNodeWithText("آماده اتصال").assertExists()
+        // N20: پنل وضعیت همگام‌سازی گوگل به جای انتخابگر فایل درایو.
+        compose.onNodeWithText("همگام‌سازی با حساب گوگل").assertExists()
+        compose.onNodeWithText("متصل نیست").assertExists()
         val bitmap = capture("backup-${suffix(dark)}")
         if (dark) {
             assertPixel(bitmap, 130f, 30f, 0xFF181B20) // زمینهٔ سربرگ میان دکمه‌ها و عنوان (۲۰۰dp روی متن عنوان می‌افتاد)
@@ -105,12 +119,12 @@ class BackupScreenScreenshotTest {
             assertPixel(bitmap, 130f, 30f, 0xFFEEF3F6)
             assertPixel(bitmap, 200f, 130f, 0xFFE1E8ED)
         }
-        compose.onNodeWithText("اتصال و ذخیره در گوگل درایو").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("ورود با گوگل").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("دانلود فایل پشتیبان (JSON)").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("دریافت فایل اکسل").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithContentDescription("فایل‌های خروجی").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithContentDescription("بستن پشتیبان‌گیری").performSemanticsAction(SemanticsActions.OnClick)
-        assertEquals(listOf("unwired:DRIVE_CONNECT", "unwired:DOWNLOAD_JSON", "unwired:DOWNLOAD_EXCEL", "exported", "close"), events)
+        assertEquals(listOf("cloud:signIn", "unwired:DOWNLOAD_JSON", "unwired:DOWNLOAD_EXCEL", "exported", "close"), events)
         assertEquals(0, f.stored.writes)
     }
 
@@ -146,13 +160,22 @@ class BackupScreenScreenshotTest {
 
     private fun connected(dark: Boolean) {
         val events = mutableListOf<String>()
-        show(BackupTestData.backup(theme(dark), drive = CloudDriveStatus(true, "MyMoney-GoogleDrive-Backup.json", "1405/09/21 22:10")), events = events)
-        compose.onNodeWithText("متصل به درایو ✓").assertExists()
+        // N20: حساب پیوندشده (وضعیت از CloudSyncUseCase؛ این‌جا مستقیم روی state).
+        show(BackupTestData.backup(theme(dark)), events = events) {
+            it.copy(
+                cloudAvailable = true, cloudEmail = "owner@gmail.com", cloudLastSyncText = "آخرین همگام‌سازی: دیروز، ۲۲:۱۰",
+                cloudNote = BackupViewModel.CLOUD_PENDING,
+            )
+        }
+        compose.onNodeWithText("متصل ✓").assertExists()
+        compose.onNodeWithText("owner@gmail.com").assertExists()
+        compose.onNodeWithText("آخرین همگام‌سازی: دیروز، ۲۲:۱۰").assertExists()
+        compose.onNodeWithText(BackupViewModel.CLOUD_PENDING).assertExists()
         capture("backup-connected-${suffix(dark)}")
-        compose.onNodeWithText("همگام‌سازی فوری با گوگل درایو").performSemanticsAction(SemanticsActions.OnClick)
-        compose.onNodeWithText("تغییر مسیر").performSemanticsAction(SemanticsActions.OnClick)
-        compose.onNodeWithText("قطع").performSemanticsAction(SemanticsActions.OnClick)
-        assertEquals(listOf("unwired:DRIVE_SYNC", "unwired:DRIVE_CHANGE", "unwired:DRIVE_DISCONNECT"), events)
+        compose.onNodeWithText("همگام‌سازی الان").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithContentDescription("خروج از حساب").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithContentDescription("رمزگذاری خاموش").performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(listOf("cloud:sync", "cloud:signOut", "cloud:encrypt"), events)
     }
 
     @Test fun connectedDark() = connected(true)
@@ -187,9 +210,9 @@ class BackupScreenScreenshotTest {
         compose.onNodeWithText("انتخاب فایل پشتیبان از دستگاه").assertExists()
         capture("backup-restore-${suffix(dark)}")
         compose.onNodeWithText("فایل‌های قابل بازیابی").performSemanticsAction(SemanticsActions.OnClick)
-        compose.onNodeWithText("انتخاب فایل پشتیبان از گوگل درایو").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("ورود با گوگل").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("انتخاب فایل پشتیبان از دستگاه").performSemanticsAction(SemanticsActions.OnClick)
-        assertEquals(listOf("unwired:PARMIS_TOOL", "unwired:RESTORE_FROM_DRIVE", "unwired:RESTORE_FROM_DEVICE"), events)
+        assertEquals(listOf("unwired:PARMIS_TOOL", "cloud:signIn", "unwired:RESTORE_FROM_DEVICE"), events)
     }
 
     @Test fun restoreDark() = restore(true)

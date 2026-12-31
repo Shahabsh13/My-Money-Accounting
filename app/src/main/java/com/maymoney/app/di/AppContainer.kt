@@ -627,6 +627,40 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
         )
     }
 
+    /**
+     * N20 (تأیید مالک ۲۰۲۶-۱۲-۳۱): «ورود با گوگل» نسخهٔ نصبی (`src/nativeApp`)؛ میزبان آن را **پیش از** نخستین دسترسی به [cloudSync] می‌گذارد.
+     * پیش‌نمایش debug و آزمون‌ها: null (بخش همگام‌سازی «فقط در نسخهٔ نصبی» را می‌گوید).
+     */
+    @Volatile
+    var cloudGateway: com.maymoney.app.domain.repository.GoogleAccountGateway? = null
+
+    /**
+     * N20: همگام‌سازی پشتیبان با پوشهٔ پنهان برنامه در گوگل درایو (Drive REST v3 مستقیم با `HttpURLConnection`)؛ همان JSON دستی، ۱۰ نسخهٔ
+     * آخر، رمزگذاری اختیاری با قالب 203؛ حالت فقط در `device_preferences`.
+     */
+    val cloudSync: com.maymoney.app.domain.usecase.cloud.CloudSyncUseCase by lazy {
+        com.maymoney.app.domain.usecase.cloud.CloudSyncUseCase(
+            backupWriteRepository,
+            com.maymoney.app.data.cloud.DriveAppDataClient(com.maymoney.app.data.cloud.UrlConnectionTransport()),
+            cloudGateway,
+            devicePreferences,
+            com.maymoney.app.data.backup.CloudBackupCipherImpl(),
+            com.maymoney.app.data.repository.OnboardingRepositoryImpl(database.storedValueDao(), database.userProfileDao()),
+        )
+    }
+
+    /**
+     * N20: هر تغییر دادهٔ کاربر در Room (همهٔ جدول‌ها جز `device_preferences` که حالت همگام‌سازی خودش آن‌جاست — وگرنه هر همگام‌سازی تغییر
+     * تازه می‌ساخت) ⇒ [onChange] روی رشتهٔ پس‌زمینهٔ Room. فقط نسخهٔ نصبی آن را ثبت می‌کند.
+     */
+    fun observeUserData(onChange: () -> Unit) {
+        database.invalidationTracker.addObserver(
+            object : androidx.room.InvalidationTracker.Observer(USER_DATA_TABLES) {
+                override fun onInvalidated(tables: Set<String>) = onChange()
+            },
+        )
+    }
+
     /** مقدارهای ریست (`native/reset-defaults.json`، ساختهٔ `tools/js/native-backup-write-fixtures.cjs` از کد واقعی 108 و پیش‌فرض‌های React). */
     private val resetDefaults: Map<String, String> by lazy {
         val text = AppContainer::class.java.getResourceAsStream("/native/reset-defaults.json")!!.bufferedReader(Charsets.UTF_8).use { it.readText() }
@@ -682,6 +716,12 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
     }
 
     companion object {
+        /** N20: جدول‌های دادهٔ کاربر (همه جز `device_preferences`). */
+        val USER_DATA_TABLES: Array<String> = arrayOf(
+            "accounts", "transactions", "transaction_legs", "cheques", "loans", "installments", "budgets", "fiscal_years", "shortcuts",
+            "catalog_items", "catalog_meta", "recurring_rules", "bank_sms", "user_profile", "stored_values",
+        )
+
         /**
          * نسخهٔ نصبی مالک (variant `nativeApp`، تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۴۰): همان ظرف با پایگاه دادهٔ دائمی
          * [AppDatabase.APP_DATABASE_NAME] به‌جای پایگاه پیش‌نمایش [AppDatabase.DATABASE_NAME].

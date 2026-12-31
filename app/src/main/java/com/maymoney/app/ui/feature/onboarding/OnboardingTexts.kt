@@ -33,4 +33,11 @@ data class OnboardingTexts(
     val dayWord: String,
     val finish: String,
     val backToPermissions: String,
+    // N20: ورود با گوگل.
+    val cloudSignIn: String = "",
+    val cloudSkip: String = "",
+    val cloudReplace: String = "",
+    val cloudMerge: String = "",
+    val cloudLater: String = "",
+    val cloudBusy: String = "",
 )

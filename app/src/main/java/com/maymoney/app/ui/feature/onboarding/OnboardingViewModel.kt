@@ -45,6 +45,10 @@ class OnboardingViewModel(
     private val restoredProfile: suspend () -> Triple<String, String, String>? = { null },
     /** گام ۷ (پیامک گوشی): «پیامک بانکی» در گام دسترسی‌ها تازه مجاز شد ⇒ میزبان صندوق پیامک گوشی را بی‌صدا می‌افزاید. */
     private val onSmsGranted: (() -> Unit)? = null,
+    /** N20: «ورود با گوگل» و پشتیبان ابری (null یا ناموجود = همان دکمهٔ درایو پیشین). */
+    private val cloud: com.maymoney.app.domain.usecase.cloud.CloudSyncUseCase? = null,
+    /** N20: «ادغام» پشتیبان ابری با دادهٔ فعلی (همان بازیابی ادغام صفحهٔ پشتیبان‌گیری)؛ null = فقط جایگزینی. */
+    private val mergeBackup: (suspend (String) -> com.maymoney.app.domain.model.BackupWriteResult)? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(OnboardingUiState())
     val state: StateFlow<OnboardingUiState> = _state.asStateFlow()
@@ -77,6 +81,7 @@ class OnboardingViewModel(
             time = prefs.time,
             timeLabel = OnboardingRules.timeLabel(prefs.time),
             checkAlertDays = prefs.checkAlertDays,
+            cloudSignIn = cloud?.available == true,
             finishedSeq = _state.value.finishedSeq,
             startResolved = true,
         )
@@ -103,6 +108,7 @@ class OnboardingViewModel(
 
     /** «بازیابی از گوگل درایو»: متن وضعیت پاک و انتخابگر درایو در میزبان (`readFromCloudDrive` ⇒ `pickCloudBackupToRestore`). */
     fun restore() {
+        if (cloud?.available == true) { signInWithGoogle(); return }
         _state.value = _state.value.copy(restoreStatus = "", restoreRequest = OnboardingRestoreRequest.DRIVE)
     }
 
@@ -128,6 +134,94 @@ class OnboardingViewModel(
         val profile = restoredProfile()
         _state.value = _state.value.copy(
             restoreStatus = result.message.orEmpty(),
+            restored = true,
+            first = profile?.first ?: _state.value.first,
+            last = profile?.second ?: _state.value.last,
+            mobile = profile?.third ?: _state.value.mobile,
+        )
+    }
+
+    // ———————————————— N20: ورود با گوگل و بازیابی پشتیبان ابری ————————————————
+
+    private var cloudMode: com.maymoney.app.domain.model.BackupRestoreMode? = null
+
+    /**
+     * «ورود با گوگل»: پیوند حساب؛ بی پشتیبان ابری = فقط پیوند («ثبت‌نام»)؛ با پشتیبان = پیشنهاد بازیابی آخرین نسخه با «جایگزینی کامل»/«ادغام».
+     * هر خطا نرم و در متن وضعیت (اینترنت/VPN)؛ «بعدی» همیشه بی ورود ادامه می‌دهد.
+     */
+    fun signInWithGoogle() {
+        val c = cloud ?: return
+        if (_state.value.cloudBusy) return
+        _state.value = _state.value.copy(cloudBusy = true, restoreStatus = "", cloudOffer = null)
+        viewModelScope.launch {
+            val status = when (val r = c.signIn()) {
+                is com.maymoney.app.domain.model.CloudAuthResult.Linked -> {
+                    val (files, failure) = c.listBackups()
+                    when {
+                        failure != null -> "حساب ${r.email} متصل شد. " + failure.message
+                        files.isEmpty() -> "حساب ${r.email} متصل شد ✓ پشتیبان ابری‌ای نبود؛ از این پس پشتیبان‌ها خودکار در گوگل ذخیره می‌شوند."
+                        else -> {
+                            _state.value = _state.value.copy(cloudOffer = OnboardingRules.cloudOffer(r.email, files.size, files.first().name))
+                            ""
+                        }
+                    }
+                }
+                com.maymoney.app.domain.model.CloudAuthResult.Cancelled -> ""
+                is com.maymoney.app.domain.model.CloudAuthResult.Unavailable -> r.message
+                is com.maymoney.app.domain.model.CloudAuthResult.Failed -> r.message
+            }
+            _state.value = _state.value.copy(cloudBusy = false, restoreStatus = status)
+        }
+    }
+
+    /** «جایگزینی کامل» یا «ادغام» پیشنهاد بازیابی (پاسخ گذرواژه با [cloudPassphraseEntered]). */
+    fun cloudRestore(mode: com.maymoney.app.domain.model.BackupRestoreMode, passphrase: String? = null) {
+        val c = cloud ?: return
+        if (_state.value.cloudBusy) return
+        cloudMode = mode
+        _state.value = _state.value.copy(cloudBusy = true, cloudPassphrase = null, restoreStatus = OnboardingRules.CLOUD_DOWNLOADING)
+        viewModelScope.launch {
+            when (val r = c.latestText(passphrase, interactive = true)) {
+                is com.maymoney.app.domain.model.CloudRestoreText.Ready -> {
+                    _state.value = _state.value.copy(cloudBusy = false, cloudOffer = null, restoreStatus = "")
+                    if (mode == com.maymoney.app.domain.model.BackupRestoreMode.MERGE && mergeBackup != null) {
+                        applyRestore(r.text, mergeBackup)
+                    } else {
+                        restoreText(r.text)
+                    }
+                }
+                com.maymoney.app.domain.model.CloudRestoreText.NoBackups ->
+                    _state.value = _state.value.copy(cloudBusy = false, cloudOffer = null, restoreStatus = OnboardingRules.CLOUD_NONE)
+                is com.maymoney.app.domain.model.CloudRestoreText.NeedsPassword ->
+                    _state.value = _state.value.copy(cloudBusy = false, cloudPassphrase = r.wrong, restoreStatus = "")
+                is com.maymoney.app.domain.model.CloudRestoreText.Failed ->
+                    _state.value = _state.value.copy(cloudBusy = false, restoreStatus = r.message)
+            }
+        }
+    }
+
+    /** گذرواژهٔ پنجرهٔ میزبان (null = انصراف). */
+    fun cloudPassphraseEntered(passphrase: String?) {
+        val mode = cloudMode
+        _state.value = _state.value.copy(cloudPassphrase = null)
+        if (passphrase == null || mode == null) return
+        cloudRestore(mode, passphrase)
+    }
+
+    /** «فعلاً نه»: پیشنهاد بسته؛ حساب متصل می‌ماند (پشتیبان‌های بعدی خودکار). */
+    fun cloudDecline() {
+        _state.value = _state.value.copy(cloudOffer = null, restoreStatus = OnboardingRules.CLOUD_DECLINED)
+    }
+
+    private fun applyRestore(text: String, run: suspend (String) -> com.maymoney.app.domain.model.BackupWriteResult) = act {
+        val result = runCatching { run(text) }.getOrElse { com.maymoney.app.domain.model.BackupWriteResult(false, OnboardingRules.RESTORE_ERROR) }
+        if (!result.ok) {
+            _state.value = _state.value.copy(restoreStatus = result.message ?: OnboardingRules.RESTORE_ERROR)
+            return@act
+        }
+        val profile = restoredProfile()
+        _state.value = _state.value.copy(
+            restoreStatus = result.message ?: OnboardingRules.CLOUD_MERGED,
             restored = true,
             first = profile?.first ?: _state.value.first,
             last = profile?.second ?: _state.value.last,
@@ -296,6 +390,12 @@ class OnboardingViewModel(
             dayWord = OnboardingRules.DAY_OPTIONS.first().second.substringAfter(' '),
             finish = OnboardingRules.FINISH,
             backToPermissions = OnboardingRules.BACK_TO_PERMISSIONS,
+            cloudSignIn = OnboardingRules.CLOUD_SIGN_IN,
+            cloudSkip = OnboardingRules.CLOUD_SKIP,
+            cloudReplace = OnboardingRules.CLOUD_REPLACE,
+            cloudMerge = OnboardingRules.CLOUD_MERGE,
+            cloudLater = OnboardingRules.CLOUD_LATER,
+            cloudBusy = OnboardingRules.CLOUD_BUSY,
         )
     }
 }

@@ -145,6 +145,16 @@ dependencies {
     // B199 (۲۰۲۶-۱۲-۳۱): پشتیبان خودکار روزانه فقط در برنامهٔ نصبی (src/nativeApp؛ release همان منبع). debug/آزمون‌ها بی WorkManager.
     nativeAppImplementation 'androidx.work:work-runtime-ktx:2.9.1'
     releaseImplementation 'androidx.work:work-runtime-ktx:2.9.1'
+    // N20 (تأیید مالک ۲۰۲۶-۱۲-۳۱): «ورود با گوگل» فقط در برنامهٔ نصبی — Credential Manager (هویت) + Google Identity Services
+    // AuthorizationClient (دامنهٔ drive.appdata). Drive REST مستقیم با HttpURLConnection (بی google-api-client). debug/آزمون‌ها بی این‌ها.
+    nativeAppImplementation 'androidx.credentials:credentials:1.3.0'
+    nativeAppImplementation 'androidx.credentials:credentials-play-services-auth:1.3.0'
+    nativeAppImplementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+    nativeAppImplementation 'com.google.android.gms:play-services-auth:21.2.0'
+    releaseImplementation 'androidx.credentials:credentials:1.3.0'
+    releaseImplementation 'androidx.credentials:credentials-play-services-auth:1.3.0'
+    releaseImplementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+    releaseImplementation 'com.google.android.gms:play-services-auth:21.2.0'
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2'

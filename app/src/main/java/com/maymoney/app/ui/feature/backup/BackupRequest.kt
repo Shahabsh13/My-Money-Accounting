@@ -35,6 +35,12 @@ sealed interface BackupRequest {
 
     data class Clipboard(val text: String) : BackupRequest
 
+    /**
+     * N20: پنجرهٔ گذرواژهٔ پشتیبان ابری ([forRestore] = برای بازکردن پشتیبان رمزدار ابر، وگرنه روشن کردن رمزگذاری؛ [wrong] = گذرواژهٔ قبلی
+     * نادرست بود).
+     */
+    data class CloudPassphrase(val forRestore: Boolean, val wrong: Boolean = false) : BackupRequest
+
     /** بارگذاری دوباره پس از بازیابی/ریست (`__hesabnoSoftReload`): کل برنامه از نو. */
     data object Restart : BackupRequest
 }

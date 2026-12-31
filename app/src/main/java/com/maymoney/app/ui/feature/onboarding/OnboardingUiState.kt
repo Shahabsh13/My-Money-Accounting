@@ -26,6 +26,15 @@ data class OnboardingUiState(
     val restoreRequest: OnboardingRestoreRequest? = null,
     /** `restoredFromBackup`: بازیابی موفق شد (دکمهٔ «بعدی» بی پیکان). */
     val restored: Boolean = false,
+    /**
+     * N20 (تأیید مالک ۲۰۲۶-۱۲-۳۱): [cloudSignIn] دکمهٔ گوگل گام بازیابی «ورود با گوگل» است (نسخهٔ نصبی)؛ [cloudBusy] در حال ورود/دریافت؛
+     * [cloudOffer] متن پیشنهاد بازیابی وقتی حساب پشتیبان ابری دارد (null = نه)؛ [cloudPassphrase] پرسش گذرواژهٔ پشتیبان رمزدار (null = نه،
+     * true = گذرواژهٔ قبلی نادرست بود).
+     */
+    val cloudSignIn: Boolean = false,
+    val cloudBusy: Boolean = false,
+    val cloudOffer: String? = null,
+    val cloudPassphrase: Boolean? = null,
     val permissions: List<OnboardingPermissionUi> = emptyList(),
     val dailyReminder: Boolean = true,
     val time: String = "21:00",

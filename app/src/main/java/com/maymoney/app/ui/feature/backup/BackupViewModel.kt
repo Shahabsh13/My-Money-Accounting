@@ -20,6 +20,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import com.maymoney.app.domain.model.CloudAuthResult
+import com.maymoney.app.domain.model.CloudRestoreText
+import com.maymoney.app.domain.model.CloudSyncOutcome
+import com.maymoney.app.domain.model.CloudSyncStatus
+import com.maymoney.app.domain.usecase.cloud.CloudSyncUseCase
 
 /**
  * پنجرهٔ فقط-خواندنی «پشتیبان‌گیری و بازیابی داده‌ها» (بند ۷-۲، `vq`). داده را با [getPage] (همان `GetBackupPageUseCase.invoke`)
@@ -37,6 +42,8 @@ class BackupViewModel(
     private val clock: () -> BackupStamp = { stampAt(System.currentTimeMillis()) },
     /** B199: پشتیبان خودکار روزانه (null = بخش دیده نمی‌شود؛ آزمون‌های قدیمی). */
     private val autoBackup: com.maymoney.app.domain.usecase.backup.AutoBackupUseCase? = null,
+    /** N20: همگام‌سازی گوگل (null = آزمون‌های قدیمی؛ بخش همان «ورود با گوگل» غیرفعال را نشان می‌دهد). */
+    private val cloud: CloudSyncUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(BackupUiState())
     val state: StateFlow<BackupUiState> = _state.asStateFlow()
@@ -76,7 +83,142 @@ class BackupViewModel(
                 safetyAvailable = writes?.hasResetSafety() == true,
             )
             refreshAuto()
+            refreshCloud()
         }
+    }
+
+    // ———————————————— N20: همگام‌سازی گوگل ————————————————
+
+    private fun refreshCloud() {
+        val c = cloud
+        if (c == null) {
+            _state.value = _state.value.copy(cloudAvailable = false, cloudEmail = null)
+            return
+        }
+        val st = c.status()
+        _state.value = _state.value.copy(
+            cloudAvailable = c.available,
+            cloudEmail = st.email,
+            cloudEncrypted = st.encrypted,
+            cloudLastSyncText = st.lastSyncMillis?.let { CLOUD_LAST_PREFIX + jalaliLabel(it) } ?: CLOUD_NEVER,
+            cloudNote = cloudNote(st),
+        )
+    }
+
+    /** «امروز، ۱۷:۵۳» / «دیروز، …» / «۸ دی ۱۴۰۵، ۱۷:۵۳» (تقویم شمسی تهران). */
+    private fun jalaliLabel(millis: Long): String {
+        val s = stampAt(millis)
+        val time = s.fileStamp.substringAfter('_').split('-').take(2).joinToString(":")
+        return RelativeDateLabel.label(s.shamsiDate, today()) + "، " + Numbers.toPersianDigits(time)
+    }
+
+    private fun cloudNote(st: CloudSyncStatus): String = when (st.lastOutcome) {
+        CloudSyncOutcome.NEEDS_SIGN_IN -> CloudSyncUseCase.NEEDS_SIGN_IN_TEXT
+        CloudSyncOutcome.NETWORK_ERROR -> CLOUD_QUEUED_OFFLINE
+        CloudSyncOutcome.UNAVAILABLE -> CloudSyncUseCase.UNAVAILABLE_TEXT
+        CloudSyncOutcome.FAILED -> CloudSyncUseCase.FAILED_TEXT
+        else -> if (st.pending) CLOUD_PENDING else ""
+    }
+
+    private fun launchCloud(block: suspend (CloudSyncUseCase) -> Unit) {
+        val c = cloud ?: return
+        if (_state.value.cloudBusy) return
+        if (!c.available) { post(toastText = CLOUD_ONLY_INSTALLED); return }
+        _state.value = _state.value.copy(cloudBusy = true)
+        viewModelScope.launch {
+            try {
+                block(c)
+            } finally {
+                _state.value = _state.value.copy(cloudBusy = false)
+                refreshCloud()
+            }
+        }
+    }
+
+    /** «ورود با گوگل»: پیوند؛ اگر ابر پشتیبان دارد پرسش بازیابی، وگرنه نخستین نسخه همین حالا بالا می‌رود. */
+    fun cloudSignIn() = launchCloud { c ->
+        when (val r = c.signIn()) {
+            is CloudAuthResult.Linked -> {
+                post(toastText = "حساب ${r.email} متصل شد ✓")
+                val (files, failure) = c.listBackups()
+                when {
+                    failure != null -> post(toastText = failure.message)
+                    files.isNotEmpty() -> post(
+                        BackupRequest.Confirm(cloudRestorePrompt(files.size, files.first().name), BackupConfirmAction.CLOUD_RESTORE),
+                    )
+                    else -> toastOutcome(c.sync(clock(), force = true, interactive = true))
+                }
+            }
+            CloudAuthResult.Cancelled -> Unit
+            is CloudAuthResult.Unavailable -> post(BackupRequest.Alert(r.message))
+            is CloudAuthResult.Failed -> post(toastText = r.message)
+        }
+    }
+
+    /** «همگام‌سازی الان»: همیشه یک نسخهٔ تازه (حتی بی تغییر). */
+    fun cloudSyncNow() = launchCloud { c -> toastOutcome(c.sync(clock(), force = true, interactive = true)) }
+
+    fun cloudSignOut() {
+        if (cloud?.status()?.linked != true) return
+        post(BackupRequest.Confirm(CLOUD_SIGN_OUT_PROMPT, BackupConfirmAction.CLOUD_SIGN_OUT))
+    }
+
+    /** کلید رمزگذاری: خاموش ⇒ بی پرسش؛ روشن ⇒ پنجرهٔ گذرواژه در میزبان. */
+    fun cloudToggleEncryption() {
+        val c = cloud ?: return
+        if (c.status().encrypted) {
+            c.setPassphrase(null)
+            post(toastText = CLOUD_ENCRYPT_OFF)
+            refreshCloud()
+        } else {
+            post(BackupRequest.CloudPassphrase(forRestore = false))
+        }
+    }
+
+    /** گذرواژهٔ واردشده در پنجرهٔ میزبان (null = انصراف). */
+    fun cloudPassphraseEntered(forRestore: Boolean, passphrase: String?) {
+        val c = cloud ?: return
+        if (passphrase == null) return
+        if (forRestore) {
+            restoreFromCloud(passphrase)
+            return
+        }
+        val error = c.setPassphrase(passphrase)
+        if (error != null) {
+            post(toastText = error)
+        } else {
+            post(toastText = CLOUD_ENCRYPT_ON)
+        }
+        refreshCloud()
+    }
+
+    /** «بازیابی آخرین پشتیبان ابری»: همان مسیر «انتخاب فایل پشتیبان» (آنالیز ⇒ جایگزینی کامل/ادغام ⇒ پرسش تأیید). */
+    fun restoreFromCloud(passphrase: String? = null) {
+        if (writes == null) return
+        if (cloud?.status()?.linked != true) { cloudSignIn(); return }
+        launchCloud { c ->
+            when (val r = c.latestText(passphrase, interactive = true)) {
+                is CloudRestoreText.Ready -> analyze(r.text, fromDrive = true)
+                CloudRestoreText.NoBackups -> post(toastText = CLOUD_NO_BACKUPS)
+                is CloudRestoreText.NeedsPassword -> post(BackupRequest.CloudPassphrase(forRestore = true, wrong = r.wrong))
+                is CloudRestoreText.Failed -> post(toastText = r.message)
+            }
+        }
+    }
+
+    private fun toastOutcome(outcome: CloudSyncOutcome) {
+        val text = when (outcome) {
+            CloudSyncOutcome.UPLOADED -> CLOUD_UPLOADED
+            CloudSyncOutcome.UNCHANGED -> CLOUD_UPLOADED
+            CloudSyncOutcome.EMPTY_DATABASE -> CLOUD_EMPTY
+            CloudSyncOutcome.FIRST_RUN_PENDING -> CLOUD_EMPTY
+            CloudSyncOutcome.NOT_LINKED -> CloudSyncUseCase.NOT_LINKED_TEXT
+            CloudSyncOutcome.NEEDS_SIGN_IN -> CloudSyncUseCase.NEEDS_SIGN_IN_TEXT
+            CloudSyncOutcome.NETWORK_ERROR -> CloudSyncUseCase.NETWORK_TEXT
+            CloudSyncOutcome.UNAVAILABLE -> CloudSyncUseCase.UNAVAILABLE_TEXT
+            CloudSyncOutcome.FAILED -> CloudSyncUseCase.FAILED_TEXT
+        }
+        post(toastText = text)
     }
 
     // ———————————————— B199: پشتیبان خودکار روزانه ————————————————
@@ -310,6 +452,12 @@ class BackupViewModel(
                 } else _state.value = _state.value.copy(rejected = result.message)
             }
             BackupConfirmAction.RESET_AFTER_BACKUP -> finishReset(repo)
+            BackupConfirmAction.CLOUD_RESTORE -> restoreFromCloud()
+            BackupConfirmAction.CLOUD_SIGN_OUT -> {
+                cloud?.unlink()
+                post(toastText = CLOUD_SIGNED_OUT)
+                refreshCloud()
+            }
         }
     }
 
@@ -402,6 +550,29 @@ class BackupViewModel(
         /** `new Date().toISOString()`. */
         fun iso(millis: Long): String = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.US)
             .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.format(java.util.Date(millis))
+
+        const val CLOUD_LAST_PREFIX = "آخرین همگام‌سازی: "
+        const val CLOUD_NEVER = "هنوز همگام‌سازی نشده است"
+        const val CLOUD_PENDING = "تغییرهای تازه چند ثانیه بعد خودکار بالا می‌روند."
+        const val CLOUD_QUEUED_OFFLINE = "اتصال به گوگل برقرار نشد؛ تغییرها در صف می‌مانند و با برگشت اینترنت/VPN خودکار بالا می‌روند."
+        const val CLOUD_ONLY_INSTALLED = "ورود با گوگل فقط در نسخهٔ نصبی برنامه فعال است."
+        const val CLOUD_UPLOADED = "با گوگل درایو همگام‌سازی شد ✓"
+        const val CLOUD_EMPTY = "هنوز داده‌ای برای پشتیبان ابری نیست."
+        const val CLOUD_NO_BACKUPS = "در این حساب گوگل پشتیبان ابری‌ای پیدا نشد."
+        const val CLOUD_SIGNED_OUT = "از حساب گوگل خارج شدید؛ پشتیبان‌های ابری حفظ شدند."
+        const val CLOUD_ENCRYPT_ON = "رمزگذاری پشتیبان ابری روشن شد ✓ این گذرواژه را جایی امن نگه دارید؛ بی آن بازیابی ممکن نیست."
+        const val CLOUD_ENCRYPT_OFF = "رمزگذاری پشتیبان ابری خاموش شد."
+        const val CLOUD_SIGN_OUT_PROMPT =
+            "از حساب گوگل خارج می‌شوید و همگام‌سازی خودکار متوقف می‌شود. پشتیبان‌های ذخیره‌شده در گوگل درایو پاک نمی‌شوند. ادامه می‌دهید؟"
+
+        /** پرسش پس از ورود با گوگل وقتی ابر پشتیبان دارد. */
+        fun cloudRestorePrompt(count: Int, latestName: String): String {
+            val date = com.maymoney.app.domain.usecase.backup.BackupNameRules.dateOf(latestName)
+            val time = com.maymoney.app.domain.usecase.backup.BackupNameRules.timeOf(latestName)
+            val when_ = if (date != null && time != null) " (آخرین: ${Numbers.toPersianDigits("$date $time")})" else ""
+            return "در این حساب ${Numbers.toPersianDigits(count.toString())} پشتیبان ابری هست$when_. آخرین پشتیبان بازیابی شود؟ " +
+                "پس از آنالیز، «جایگزینی کامل» یا «ادغام» را انتخاب می‌کنید."
+        }
 
         const val AUTO_LAST_PREFIX = "آخرین پشتیبان خودکار: "
         const val AUTO_NONE = "هنوز پشتیبان خودکاری گرفته نشده است"

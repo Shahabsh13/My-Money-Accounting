@@ -45,6 +45,27 @@ object OnboardingRules {
     const val RESTORE_TITLE = "نسخه پشتیبان قبلی دارید؟"
     const val RESTORE_DRIVE = "بازیابی از گوگل درایو"
     const val RESTORE_FILE = "انتخاب فایل پشتیبان"
+
+    // N20 (تأیید مالک ۲۰۲۶-۱۲-۳۱): «ورود با گوگل» و بازیابی پشتیبان ابری در همین گام (فقط نسخهٔ نصبی).
+    const val CLOUD_SIGN_IN = "ورود با گوگل"
+    const val CLOUD_SKIP = "فعلاً بدون حساب گوگل ادامه می‌دهم"
+    const val CLOUD_REPLACE = "جایگزینی کامل"
+    const val CLOUD_MERGE = "ادغام"
+    const val CLOUD_LATER = "فعلاً نه"
+    const val CLOUD_BUSY = "در حال ارتباط با گوگل…"
+    const val CLOUD_DOWNLOADING = "در حال دریافت آخرین پشتیبان ابری…"
+    const val CLOUD_NONE = "در این حساب گوگل پشتیبان ابری‌ای پیدا نشد."
+    const val CLOUD_DECLINED = "حساب گوگل متصل ماند؛ از این پس پشتیبان‌ها خودکار در گوگل ذخیره می‌شوند."
+    const val CLOUD_MERGED = "پشتیبان ابری با داده‌های فعلی ادغام شد ✓"
+
+    /** پیشنهاد بازیابی پس از ورود: حساب، شمار پشتیبان‌ها و تاریخ/ساعت آخرین (از نام `MyMoney_…`). */
+    fun cloudOffer(email: String, count: Int, latestName: String): String {
+        val date = com.maymoney.app.domain.usecase.backup.BackupNameRules.dateOf(latestName)
+        val time = com.maymoney.app.domain.usecase.backup.BackupNameRules.timeOf(latestName)
+        val latest = if (date != null && time != null) "آخرین: ${com.maymoney.app.domain.usecase.exports.ExportFileRules.te("$date $time")}" else latestName
+        return "حساب $email متصل شد ✓ ${com.maymoney.app.domain.usecase.exports.ExportFileRules.te(count.toString())} پشتیبان ابری پیدا شد ($latest). " +
+            "آخرین پشتیبان بازیابی شود؟"
+    }
     const val NEXT_ARROW = "بعدی"
     const val PROFILE_TITLE = "مشخصات شما"
     const val FIRST_LABEL = "نام *"

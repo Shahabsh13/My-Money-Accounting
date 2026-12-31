@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -38,21 +37,15 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
-import com.maymoney.app.ui.components.WebText
-import com.maymoney.app.ui.components.webLineBox
 import com.maymoney.app.ui.feature.fiscal.FT
 import com.maymoney.app.ui.feature.fiscal.fiscalBox
-import com.maymoney.app.ui.feature.fiscal.fiscalStyle
 import com.maymoney.app.ui.feature.fiscal.fiscalTap
 
 /**
@@ -224,63 +217,8 @@ private fun BackupTabContent(
         }
     }
     Spacer(Modifier.height(15.dp))
-    // گوگل درایو.
-    Card(p.DriveBg, p.DriveBorder, 15f) {
-        Row(verticalAlignment = Alignment.Top) {
-            IconBox(Lucide.DatabaseBackup, 37.5f, 20f, p.SkyBoxBg, p.SkyBoxBorder, p.Sky)
-            Spacer(Modifier.width(11.25.dp))
-            CardTexts(
-                "پشتیبان‌گیری ابری گوگل درایو (Google Drive)",
-                {
-                    if (state.driveConnected && state.driveSyncDate.isNotEmpty()) {
-                        Text(
-                            text = buildAnnotatedString {
-                                append(WebText.blinkHyphenBreaks(state.driveFileText) + " ")
-                                withStyle(SpanStyle(color = p.SyncDate)) { append(WebText.nowrapDateLabel(state.driveSyncDate)) }
-                                append(" " + state.driveSyncTime)
-                            },
-                            modifier = Modifier.webLineBox(10.5f, 17.0625f),
-                            maxLines = 4,
-                            style = fiscalStyle(10.5f, p.Desc, p.Normal, 17.0625f, mono = true),
-                        )
-                    } else {
-                        FT(WebText.blinkHyphenBreaks(state.driveFileText), 10.5f, p.Desc, p.Normal, 17.0625f, maxLines = 4)
-                    }
-                },
-                p,
-                Modifier.weight(1f),
-            )
-            Spacer(Modifier.width(7.5.dp))
-            val chipText = if (state.driveConnected) "متصل به درایو ✓" else "آماده اتصال"
-            Box(
-                Modifier.fiscalBox(
-                    if (state.driveConnected) p.ConnChipBg else p.SkyBoxBg,
-                    if (state.driveConnected) p.ConnChipBorder else p.SkyBoxBorder,
-                    RoundedCornerShape(7.5.dp),
-                ).padding(horizontal = 8.5.dp, vertical = 2.875.dp),
-            ) { FT(chipText, 10f, if (state.driveConnected) p.ConnChipText else p.ReadyChip, FontWeight.Bold, 15f) }
-        }
-        Spacer(Modifier.height(11.25.dp))
-        if (state.driveConnected) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                WideButton("همگام‌سازی فوری با گوگل درایو", Lucide.Download, p.SkyButton, Modifier.weight(1f)) { onUnwired(BackupUnwiredAction.DRIVE_SYNC) }
-                Spacer(Modifier.width(7.5.dp))
-                Box(
-                    Modifier.height(35.25.dp).appButtonTonal(p.ChangeText, RoundedCornerShape(11.25.dp))
-                        .fiscalTap { onUnwired(BackupUnwiredAction.DRIVE_CHANGE) }.padding(horizontal = 11.25.dp),
-                    Alignment.Center,
-                ) { FT("تغییر مسیر", 11f, p.ChangeText, FontWeight.Bold, 16.5f) }
-                Spacer(Modifier.width(7.5.dp))
-                Box(
-                    Modifier.height(37.25.dp).appButtonTonal(p.CutText, RoundedCornerShape(11.25.dp))
-                        .fiscalTap { onUnwired(BackupUnwiredAction.DRIVE_DISCONNECT) }.padding(horizontal = 10.375.dp),
-                    Alignment.Center,
-                ) { FT("قطع", 11f, p.CutText, FontWeight.Bold, 16.5f) }
-            }
-        } else {
-            WideButton("اتصال و ذخیره در گوگل درایو", Lucide.Download, p.SkyButton, Modifier.fillMaxWidth()) { onUnwired(BackupUnwiredAction.DRIVE_CONNECT) }
-        }
-    }
+    // N20 (تأیید مالک ۲۰۲۶-۱۲-۳۱): بخش قدیمی «پشتیبان‌گیری ابری گوگل درایو» (انتخابگر فایل SAF) با پنل وضعیت همگام‌سازی گوگل جایگزین شد.
+    CloudSyncPanel(state, p, actions)
     Spacer(Modifier.height(15.dp))
     ExportCard(
         "فایل پشتیبان کامل (JSON)", "شامل تمام اسناد، حساب‌ها، چک‌ها، وام‌ها و تنظیمات سیستم", Lucide.FileText,
@@ -328,6 +266,93 @@ private fun BackupTabContent(
     if (state.autoAvailable) {
         Spacer(Modifier.height(15.dp))
         AutoBackupSection(state, p, actions)
+    }
+}
+
+private const val CLOUD_BUSY = "در حال ارتباط با گوگل…"
+
+/**
+ * N20 (تأیید مالک ۲۰۲۶-۱۲-۳۱): پنل وضعیت همگام‌سازی گوگل به جای انتخابگر فایل درایو — حساب پیوندشده، آخرین همگام‌سازی (شمسی)، یادداشت
+ * صف/خطای نرم، «همگام‌سازی الان»، «خروج از حساب» و کلید «رمزگذاری با گذرواژه»؛ بی پیوند: «ورود با گوگل». همان کارت و دکمه‌های این صفحه.
+ */
+@Composable
+private fun CloudSyncPanel(state: BackupUiState, p: BackupPalette, actions: BackupActionCallbacks) {
+    val linked = state.cloudEmail != null
+    Card(p.DriveBg, p.DriveBorder, 15f) {
+        Row(verticalAlignment = Alignment.Top) {
+            IconBox(Lucide.Cloud, 37.5f, 20f, p.SkyBoxBg, p.SkyBoxBorder, p.Sky)
+            Spacer(Modifier.width(11.25.dp))
+            CardTexts(
+                "همگام‌سازی با حساب گوگل",
+                {
+                    FT(
+                        if (linked) state.cloudLastSyncText
+                        else "پس از هر تغییر، پشتیبان کامل خودکار در فضای پنهان برنامه در گوگل درایو ذخیره می‌شود؛ ۱۰ نسخهٔ آخر نگه داشته می‌شود.",
+                        10.5f, p.Desc, p.Normal, 17.0625f, maxLines = 4,
+                    )
+                },
+                p,
+                Modifier.weight(1f),
+            )
+            Spacer(Modifier.width(7.5.dp))
+            Box(
+                Modifier.fiscalBox(
+                    if (linked) p.ConnChipBg else p.SkyBoxBg,
+                    if (linked) p.ConnChipBorder else p.SkyBoxBorder,
+                    RoundedCornerShape(7.5.dp),
+                ).padding(horizontal = 8.5.dp, vertical = 2.875.dp),
+            ) { FT(if (linked) "متصل ✓" else "متصل نیست", 10f, if (linked) p.ConnChipText else p.ReadyChip, FontWeight.Bold, 15f) }
+        }
+        if (linked) {
+            Spacer(Modifier.height(9.dp))
+            Row(
+                Modifier.fillMaxWidth().fiscalBox(p.SkyBoxBg, null, RoundedCornerShape(10.dp)).padding(horizontal = 10.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                LucideIcon(Lucide.User, 13.dp, p.Sky)
+                Spacer(Modifier.width(6.dp))
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    FT(state.cloudEmail.orEmpty(), 11f, p.CardTitle, FontWeight.Bold, 16.5f, mono = true, maxLines = 1)
+                }
+            }
+        }
+        if (state.cloudNote.isNotEmpty()) {
+            Spacer(Modifier.height(7.5.dp))
+            FT(state.cloudNote, 10.5f, p.Label, p.Normal, 16.5f, maxLines = 3)
+        }
+        Spacer(Modifier.height(11.25.dp))
+        if (linked) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                WideButton(
+                    if (state.cloudBusy) CLOUD_BUSY else "همگام‌سازی الان", Lucide.RefreshCw, p.SkyButton,
+                    Modifier.weight(1f).analyzingAlpha(state.cloudBusy),
+                ) { if (!state.cloudBusy) actions.onCloudSync() }
+                Spacer(Modifier.width(7.5.dp))
+                Box(
+                    Modifier.height(35.25.dp).appButtonTonal(p.CutText, RoundedCornerShape(11.25.dp))
+                        .semantics { contentDescription = "خروج از حساب" }
+                        .fiscalTap { if (!state.cloudBusy) actions.onCloudSignOut() }.padding(horizontal = 11.25.dp),
+                    Alignment.Center,
+                ) { FT("خروج از حساب", 11f, p.CutText, FontWeight.Bold, 16.5f) }
+            }
+            Spacer(Modifier.height(11.25.dp))
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    FT("رمزگذاری پشتیبان ابری با گذرواژه", 11f, p.CardTitle, FontWeight.Bold, 16.5f)
+                    FT(
+                        if (state.cloudEncrypted) "روشن — بی گذرواژه بازیابی ممکن نیست." else "اختیاری؛ همان قالب پشتیبان رمزگذاری‌شده.",
+                        10f, p.Desc, p.Normal, 15f, maxLines = 2,
+                    )
+                }
+                Spacer(Modifier.width(7.5.dp))
+                AutoSwitch(state.cloudEncrypted, p, actions.onCloudEncrypt, onText = "رمزگذاری روشن", offText = "رمزگذاری خاموش")
+            }
+        } else {
+            WideButton(
+                if (state.cloudBusy) CLOUD_BUSY else "ورود با گوگل", Lucide.Cloud, p.SkyButton,
+                Modifier.fillMaxWidth().analyzingAlpha(state.cloudBusy),
+            ) { if (!state.cloudBusy) actions.onCloudSignIn() }
+        }
     }
 }
 
@@ -386,11 +411,17 @@ private fun AutoAction(label: String, icon: Lucide, color: Color, onClick: () ->
 
 /** کلید روشن/خاموش ۳۸×۲۲ (روشن = سبز دکمهٔ اکسل). */
 @Composable
-private fun AutoSwitch(on: Boolean, p: BackupPalette, onClick: () -> Unit) {
+private fun AutoSwitch(
+    on: Boolean,
+    p: BackupPalette,
+    onClick: () -> Unit,
+    onText: String = "پشتیبان خودکار روشن",
+    offText: String = "پشتیبان خودکار خاموش",
+) {
     Box(
         Modifier.size(width = 38.dp, height = 22.dp)
             .fiscalBox(if (on) p.EmButton else p.Desc.copy(alpha = 0.35f), null, RoundedCornerShape(11.dp))
-            .semantics { contentDescription = if (on) "پشتیبان خودکار روشن" else "پشتیبان خودکار خاموش" }
+            .semantics { contentDescription = if (on) onText else offText }
             .fiscalTap(onClick).padding(3.dp),
         contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart,
     ) { Box(Modifier.size(16.dp).fiscalBox(Color.White, null, RoundedCornerShape(8.dp))) }
@@ -447,16 +478,21 @@ private fun RestoreTabContent(
         ) { FT("فایل‌های قابل بازیابی", 14f, Color.White, FontWeight.Bold, 21f) }
     }
     Spacer(Modifier.height(12.dp))
+    // N20: «انتخاب فایل پشتیبان از گوگل درایو» (SAF) ⇒ آخرین پشتیبان پوشهٔ پنهان برنامه در حساب گوگل، با همان آنالیز/جایگزینی/ادغام.
     Card(p.DriveBg, p.DriveBorder, 15f) {
-        FT("بازیابی ابری از گوگل درایو (Google Drive)", 11.25f, p.CardTitle, FontWeight.Bold, 15f)
+        FT("بازیابی از پشتیبان ابری گوگل", 11.25f, p.CardTitle, FontWeight.Bold, 15f)
         Spacer(Modifier.height(3.75.dp))
         FT(
-            "در صورت تعویض گوشی یا نصب مجدد برنامه، نسخه پشتیبان ذخیره‌شده در گوگل درایو را مستقیماً فراخوانی کنید.",
-            11f, p.Desc, p.Normal, 17.875f, maxLines = 3,
+            "در صورت تعویض گوشی یا نصب مجدد برنامه، آخرین نسخهٔ پشتیبان حساب گوگل را فراخوانی کنید؛ پس از آنالیز، جایگزینی کامل یا ادغام را انتخاب می‌کنید.",
+            11f, p.Desc, p.Normal, 17.875f, maxLines = 4,
         )
         Spacer(Modifier.height(11.25.dp))
-        WideButton("انتخاب فایل پشتیبان از گوگل درایو", Lucide.DatabaseBackup, p.SkyButton, Modifier.fillMaxWidth()) {
-            onUnwired(BackupUnwiredAction.RESTORE_FROM_DRIVE)
+        val linked = state.cloudEmail != null
+        WideButton(
+            if (state.cloudBusy) CLOUD_BUSY else if (linked) "بازیابی آخرین پشتیبان ابری" else "ورود با گوگل",
+            Lucide.Cloud, p.SkyButton, Modifier.fillMaxWidth().analyzingAlpha(state.cloudBusy),
+        ) {
+            if (!state.cloudBusy) { if (linked) actions.onCloudRestore() else actions.onCloudSignIn() }
         }
     }
     Spacer(Modifier.height(15.dp))

@@ -99,6 +99,12 @@ internal fun BackupHost(
             onAutoToggle = vm::toggleAuto,
             onAutoRestore = vm::restoreAuto,
             onAutoSave = vm::saveAuto,
+            // N20 همگام‌سازی گوگل (ورود و پنجرهٔ گذرواژه در CloudEffects.kt).
+            onCloudSignIn = vm::cloudSignIn,
+            onCloudSync = vm::cloudSyncNow,
+            onCloudSignOut = vm::cloudSignOut,
+            onCloudEncrypt = vm::cloudToggleEncryption,
+            onCloudRestore = { vm.restoreFromCloud() },
         ),
     )
 }
@@ -183,6 +189,9 @@ private fun BackupEffects(vm: BackupViewModel, prefs: DevicePreferenceRepository
                 (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("گزارش آنالیز", request.text))
             }
             BackupRequest.Restart -> AppRestart.restart(context)
+            is BackupRequest.CloudPassphrase -> CloudPassphraseDialog.show(context, request.forRestore, request.wrong) {
+                vm.cloudPassphraseEntered(request.forRestore, it)
+            }
         }
     }
 }

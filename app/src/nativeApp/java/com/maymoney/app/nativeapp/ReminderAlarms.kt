@@ -46,7 +46,14 @@ internal object ReminderAlarms {
 
     /** ظرف برنامه برای گیرنده (همان نمونهٔ Activity وقتی برنامه باز است؛ وگرنه یک نمونهٔ تازه روی `maymoney.db`). */
     fun container(context: Context): AppContainer =
-        shared ?: synchronized(this) { shared ?: AppContainer.forInstalledApp(context.applicationContext).also { shared = it } }
+        shared ?: synchronized(this) {
+            shared ?: AppContainer.forInstalledApp(context.applicationContext).also {
+                // N20: ظرف پس‌زمینه (گیرنده‌ها/کارها با برنامهٔ بسته): ورود با گوگل بی‌صدا و صف بارگذاری خودکار.
+                it.cloudGateway = GoogleAccountLink.get(context)
+                CloudAutoSync.install(context, it)
+                shared = it
+            }
+        }
 
     fun register(container: AppContainer) { shared = container }
 

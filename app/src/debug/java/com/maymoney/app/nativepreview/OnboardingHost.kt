@@ -51,6 +51,10 @@ internal fun OnboardingHost(vm: OnboardingViewModel, onExit: () -> Unit, onFinis
             onSelectDays = vm::selectDays,
             onFinish = vm::finish,
             onBackToPermissions = vm::backToPermissions,
+            // N20: پیشنهاد بازیابی پشتیبان ابری پس از «ورود با گوگل».
+            onCloudReplace = { vm.cloudRestore(com.maymoney.app.domain.model.BackupRestoreMode.REPLACE) },
+            onCloudMerge = { vm.cloudRestore(com.maymoney.app.domain.model.BackupRestoreMode.MERGE) },
+            onCloudLater = vm::cloudDecline,
         ),
     )
 }

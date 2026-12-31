@@ -83,6 +83,12 @@ data class BackupActionCallbacks(
     val onAutoToggle: () -> Unit = {},
     val onAutoRestore: (String) -> Unit = {},
     val onAutoSave: (String) -> Unit = {},
+    /** N20 همگام‌سازی گوگل: ورود، «همگام‌سازی الان»، «خروج از حساب»، کلید رمزگذاری و «بازیابی آخرین پشتیبان ابری». */
+    val onCloudSignIn: () -> Unit = {},
+    val onCloudSync: () -> Unit = {},
+    val onCloudSignOut: () -> Unit = {},
+    val onCloudEncrypt: () -> Unit = {},
+    val onCloudRestore: () -> Unit = {},
 )
 
 /**

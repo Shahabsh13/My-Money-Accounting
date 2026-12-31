@@ -26,12 +26,22 @@ class NativeAppActivity : NativeMigrationPreviewActivity() {
 
     private var container: AppContainer? = null
 
+    /** N20: «ورود با گوگل» (پنجرهٔ حساب/رضایت به همین Activity وصل است). */
+    override fun googleAccountGateway() = GoogleAccountLink.get(this).also { it.attach(this) }
+
+    override fun onDestroy() {
+        GoogleAccountLink.get(this).detach(this)
+        super.onDestroy()
+    }
+
     /** گیرندهٔ یادآورها وقتی برنامه باز است همین ظرف (همان پایگاه و همان صندوق اعلان‌ها) را به کار می‌برد. */
     override fun onContainerReady(container: AppContainer) {
         this.container = container
         ReminderAlarms.register(container)
         // B199: پشتیبان خودکار روزانه (کار دوره‌ای WorkManager؛ KEEP).
         AutoBackupWorker.schedule(applicationContext)
+        // N20: بارگذاری خودکار پشتیبان ابری چند ثانیه پس از هر تغییر (فقط با حساب گوگل پیوندشده).
+        CloudAutoSync.install(applicationContext, container)
         collectSmsCaptureEvents()
     }
 
@@ -55,6 +65,8 @@ class NativeAppActivity : NativeMigrationPreviewActivity() {
         reminderScope.launch { runCatching { ReminderAlarms.onAppOpened(applicationContext) }.onFailure { logFailure("onAppOpened", it) } }
         // B199: پشتیبان جایگزین هنگام باز شدن اگر ۲۴ ساعت از آخرین پشتیبان خودکار گذشته (کار روزانه اجرا نشده)؛ هرگز روی رشتهٔ اصلی.
         reminderScope.launch { AutoBackupWorker.onAppOpened(applicationContext) }
+        // N20: تغییر در صف (آفلاین/بسته شدن برنامه) ⇒ بارگذاری وقتی شبکه هست.
+        container?.let { CloudAutoSync.onAppOpened(applicationContext, it) }
     }
 
     /** ترک برنامه: هشدار روزانه از آخرین دادهٔ ثبت‌شده (WebView هر بار ذخیرهٔ برنامهٔ مالی را دوباره زمان‌بندی می‌کرد). */

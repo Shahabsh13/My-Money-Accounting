@@ -219,6 +219,12 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
     protected open fun onContainerReady(container: AppContainer) {}
 
     /**
+     * N20 (تأیید مالک ۲۰۲۶-۱۲-۳۱): «ورود با گوگل» (Credential Manager + `drive.appdata`) فقط در نسخهٔ نصبی (`src/nativeApp`)؛ پیش‌نمایش debug:
+     * null (پنل همگام‌سازی «فقط در نسخهٔ نصبی» را می‌گوید و گام بازیابی اجرای اول همان دکمهٔ درایو پیشین را دارد).
+     */
+    protected open fun googleAccountGateway(): com.maymoney.app.domain.repository.GoogleAccountGateway? = null
+
+    /**
      * گام ۷ (پیامک گوشی): نتیجه‌های بیرون از صفحهٔ «پیامبانک» (پس از دادن مجوز پیامک، پیامک رسیدهٔ زنده در نسخهٔ نصبی) که
      * [DeviceSmsEffects] به صفحه و خانه می‌دهد.
      */
@@ -271,6 +277,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         // (مثلاً `ReportsViewModel.open()` ⇒ `hesabno:reports_dateFilter`) و seed قبلی در LaunchedEffect پس از آن‌ها اجرا می‌شد و
         // پایگاه را «دارای داده» می‌دید (اشکال نصب ۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۳). همهٔ صفحه‌ها پس از این از پایگاه seedشده می‌خوانند.
         if (installedAppEntry) seedFirstRunBeforeUi(container)
+        // N20: پیش از هر ViewModel (همگام‌سازی گوگل در نخستین دسترسی ساخته می‌شود).
+        container.cloudGateway = googleAccountGateway()
         val factory = viewModelFactory {
             initializer { NativeMigrationViewModel(container.legacyDataMigrator) }
             initializer {
@@ -504,6 +512,15 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onSmsGranted = { importDeviceSmsAfterGrant(container) },
                     // برش پشتیبان‌گیری: بازیابی JSON اجرای اول (B147 جایگزین شد).
                     restoreBackup = { text -> container.backupWriteRepository.onboardingRestore(text) },
+                    // N20: «ورود با گوگل» و بازیابی پشتیبان ابری (جایگزینی = همان بازیابی اجرای اول؛ ادغام = بازیابی ادغام صفحهٔ پشتیبان‌گیری).
+                    cloud = container.cloudSync,
+                    mergeBackup = { text ->
+                        container.backupWriteRepository.restore(
+                            text,
+                            com.maymoney.app.domain.model.BackupRestoreChoice(com.maymoney.app.domain.model.BackupRestoreMode.MERGE),
+                            BackupViewModel.stampAt(System.currentTimeMillis()),
+                        )
+                    },
                     restoredProfile = {
                         container.profilePageRepository.profile()?.let { pr ->
                             val parts = pr.fullName.orEmpty().trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
@@ -547,6 +564,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     writes = container.backupWriteRepository,
                     // B199: پشتیبان خودکار روزانه (بخش پایان صفحه؛ اجرای زمان‌بندی‌شده فقط در نسخهٔ نصبی).
                     autoBackup = container.autoBackup,
+                    // N20: پنل همگام‌سازی گوگل (بارگذاری خودکار پس‌زمینه فقط در نسخهٔ نصبی).
+                    cloud = container.cloudSync,
                 )
             }
             initializer {
@@ -1545,6 +1564,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             SmsSampleRoute(smsSampleViewModel, payambankViewModel, homeViewModel) { toast = it }
             // اجرای اول روی همهٔ صفحه‌ها (پس از بقیه تا Back آن مقدم باشد). پایان ⇒ خانه دوباره خوانده می‌شود.
             OnboardingRestoreEffects(onboardingViewModel, container.devicePreferences)
+            OnboardingCloudEffects(onboardingViewModel)
             OnboardingHost(onboardingViewModel, onExit = { if (installedAppEntry) finish() else onboardingViewModel.closePreview() }) {
                 if (installedAppEntry) openHome() else homeViewModel.refresh()
             }

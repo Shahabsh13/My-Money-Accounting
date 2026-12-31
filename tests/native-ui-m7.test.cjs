@@ -16,11 +16,13 @@ test('B199: the auto backup reuses the manual JSON backup, keeps 7 daily files i
   const rules = code(`${app}/domain/usecase/backup/AutoBackupRules.kt`);
   assert.match(rules, /const val KEEP = 7/);
   assert.match(rules, /const val DIRECTORY = "auto-backups"/);
-  assert.match(rules, /return "\$PREFIX\$y-\$mo-\$d\$SUFFIX"/);
+  // N20 (owner-approved 2026-12-31): new files use the shared MyMoney_<yyyy-MM-dd>_<HH-mm>.json name; the B199 name stays recognised.
+  assert.match(rules, /return "\$LEGACY_PREFIX\$y-\$mo-\$d\$SUFFIX"/);
   const use = code(`${app}/domain/usecase/backup/AutoBackupUseCase.kt`);
   assert.match(use, /backups\.manualBackup\(stamp\)/, 'same JSON envelope as «دانلود فایل پشتیبان (JSON)» so the existing restore reads it');
   assert.match(use, /OnboardingRules\.launch\(onboarding\.source\(\)\) == OnboardingLaunch\.NONE/);
   assert.match(use, /AutoBackupRules\.isEmpty\(export\.accounts, export\.documents\)/);
+  assert.match(use, /BackupNameRules\.uniqueName\(stamp, files\.list\(\)\.map \{ it\.name \}\)/);
   assert.match(use, /AutoBackupRules\.retentionVictims\(files\.list\(\)\.map \{ it\.name \}\)\.forEach \{ files\.delete\(it\) \}/);
   assert.doesNotMatch(use, /recordManualBackup|markBackupDate|hesabno:/, 'never touches user data keys or the exported-files archive');
   const keys = read(`${app}/domain/model/DevicePreferenceKey.kt`);
@@ -115,7 +117,7 @@ test('B202: filter sheets in the approved sheet style (soft lines, white light s
 test('B203: remaining cancel/secondary buttons use the approved tonal secondary style (same size, no outline)', () => {
   const sites = {
     'accounts/AccountFormScreen.kt': /\.appButtonTonal\(p\.DialogText, /, 'addtransaction/DocumentFormSections.kt': /\.appButtonTonal\(AddTransactionColors\.Label, /,
-    'backup/BackupActionsUi.kt': /\.appButtonTonal\(a\.PinCancelText, /, 'backup/BackupScreen.kt': /\.appButtonTonal\(p\.ChangeText, /,
+    'backup/BackupActionsUi.kt': /\.appButtonTonal\(a\.PinCancelText, /, 'backup/BackupScreen.kt': /\.appButtonTonal\(p\.CutText, /, // N20: «خروج از حساب» (the SAF «تغییر مسیر» button is gone)
     'budgets/BudgetFormScreen.kt': /\.appButtonTonal\(p\.CancelText, /, 'cheques/ChequeDialogs.kt': /\.appButtonTonal\(p\.CancelText, /,
     'exported/ExportedFilesScreen.kt': /\.appButtonTonal\(p\.CancelText, /, 'fiscal/FiscalDialogs.kt': /Modifier\.appButtonTonal\(color, /,
     'loans/LoanDialogs.kt': /\.appButtonTonal\(p\.CancelText, /, 'payambank/PayambankWriteViews.kt': /\.appButtonTonal\(w\.Label, /,

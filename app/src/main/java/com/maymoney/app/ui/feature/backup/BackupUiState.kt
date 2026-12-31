@@ -36,6 +36,16 @@ data class BackupUiState(
     val autoEnabled: Boolean = true,
     val autoLastText: String = "",
     val autoFiles: List<AutoBackupFileUi> = emptyList(),
+    /**
+     * N20 همگام‌سازی گوگل: [cloudAvailable] ورود با گوگل در این نسخه هست (نسخهٔ نصبی)؛ [cloudEmail] حساب پیوندشده (null = نه)؛
+     * [cloudLastSyncText] «آخرین همگام‌سازی: امروز، ۱۷:۵۳» (تاریخ شمسی)؛ [cloudNote] صف/خطای نرم؛ [cloudBusy] کار در جریان.
+     */
+    val cloudAvailable: Boolean = false,
+    val cloudEmail: String? = null,
+    val cloudLastSyncText: String = "",
+    val cloudNote: String = "",
+    val cloudEncrypted: Boolean = false,
+    val cloudBusy: Boolean = false,
     val request: BackupRequest? = null,
     val toast: com.maymoney.app.ui.feature.transactions.TransactionToastUi? = null,
 )

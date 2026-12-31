@@ -79,6 +79,10 @@ data class OnboardingWizardActions(
     val onSelectDays: (String) -> Unit = {},
     val onFinish: () -> Unit = {},
     val onBackToPermissions: () -> Unit = {},
+    /** N20: پیشنهاد بازیابی پشتیبان ابری پس از «ورود با گوگل». */
+    val onCloudReplace: () -> Unit = {},
+    val onCloudMerge: () -> Unit = {},
+    val onCloudLater: () -> Unit = {},
 )
 
 /**
@@ -253,8 +257,13 @@ private fun RestoreStep(state: OnboardingUiState, t: OnboardingTexts, p: Onboard
             verticalAlignment = Alignment.CenterVertically,
         ) {
             LucideIcon(Lucide.Cloud, 18.dp, Color.White)
-            FT(t.restoreDrive, 13.5f, Color.White, FontWeight.Bold, 20.25f)
+            // N20: نسخهٔ نصبی «ورود با گوگل» (پیش‌نمایش debug همان «بازیابی از گوگل درایو»).
+            FT(
+                if (!state.cloudSignIn) t.restoreDrive else if (state.cloudBusy) t.cloudBusy else t.cloudSignIn,
+                13.5f, Color.White, FontWeight.Bold, 20.25f,
+            )
         }
+        state.cloudOffer?.let { offer -> CloudOffer(offer, state, t, p, a) }
         val fileShape = RoundedCornerShape(13.dp)
         Row(
             Modifier.fillMaxWidth().height(42.dp).clip(fileShape).background(p.FileBg).border(1.dp, p.FileBorder, fileShape)
@@ -276,6 +285,31 @@ private fun RestoreStep(state: OnboardingUiState, t: OnboardingTexts, p: Onboard
     Spacer(Modifier.height(16.dp))
     // 217: پس از بازیابی موفق `goProfileBtn.textContent = "بعدی"` (بی پیکان).
     SubmitButton(t.nextPlain, p, arrow = !state.restored, textColor = p.SubmitText, fontSize = 14f, modifier = Modifier.fillMaxWidth(), onClick = a.onGoProfile)
+    if (state.cloudSignIn && !state.restored) {
+        // N20: گزینهٔ صریح «رد شدن» از ورود با گوگل (همان «بعدی»).
+        Spacer(Modifier.height(8.dp))
+        Box(
+            Modifier.fillMaxWidth().height(34.dp).semantics(mergeDescendants = true) { role = Role.Button }.fiscalTap(a.onGoProfile),
+            contentAlignment = Alignment.Center,
+        ) { FT(t.cloudSkip, 12f, p.FileText, FontWeight.Medium, 18f) }
+    }
+}
+
+/** N20: «N پشتیبان ابری پیدا شد … بازیابی شود؟» با «جایگزینی کامل»، «ادغام» و «فعلاً نه» (همان رنگ‌های دکمهٔ فایل این گام). */
+@Composable
+private fun CloudOffer(offer: String, state: OnboardingUiState, t: OnboardingTexts, p: OnboardingPalette, a: OnboardingWizardActions) {
+    FT(offer, 12f, p.Ok, FontWeight.Normal, 20.4f, maxLines = 4, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf(t.cloudReplace to a.onCloudReplace, t.cloudMerge to a.onCloudMerge, t.cloudLater to a.onCloudLater).forEach { (label, click) ->
+            val shape = RoundedCornerShape(12.dp)
+            Box(
+                Modifier.weight(1f).height(40.dp).clip(shape).background(p.FileBg).border(1.dp, p.FileBorder, shape)
+                    .semantics(mergeDescendants = true) { role = Role.Button }
+                    .fiscalTap { if (!state.cloudBusy) click() },
+                contentAlignment = Alignment.Center,
+            ) { FT(label, 12f, p.FileText, FontWeight.Bold, 18f) }
+        }
+    }
 }
 
 /** بخش بیرونی حلقهٔ فوکوس Chromium: ۱px بیرون لبهٔ دکمه (بخش درونی ۲px روی خود دکمه کشیده می‌شود). */
