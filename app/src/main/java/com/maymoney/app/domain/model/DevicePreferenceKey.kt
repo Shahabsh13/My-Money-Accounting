@@ -36,6 +36,12 @@ object DevicePreferenceKey {
     const val AUTO_BACKUP_LAST_TS = "auto_backup_last_ts"
     const val AUTO_BACKUP_LAST_LABEL = "auto_backup_last_label"
 
+    /**
+     * «قفل خودکار» (B212، ۲۰۲۶-۱۲-۳۱): شناسهٔ گزینه (`close`، `1m`، `5m`، `15m`، `30m`؛ نبود = `close` = رفتار پیشین). فقط همین دستگاه؛
+     * تنظیم‌های قفل (`hesabno:lock`/`pin`/`biometric`) هم در پشتیبان JSON نیستند.
+     */
+    const val LOCK_AUTO = "launch_lock_auto"
+
     /** مجموعهٔ رشته ⇒ متن (مرتب، هر عضو یک سطر). */
     fun joinSet(values: Set<String>): String = values.filter { it.isNotEmpty() }.sorted().joinToString("\n")
 

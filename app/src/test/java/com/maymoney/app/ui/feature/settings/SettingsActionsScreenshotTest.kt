@@ -89,6 +89,7 @@ class SettingsActionsScreenshotTest {
             securityActions = SecurityDialogActions(
                 onLock = vm::securityLock, onPin = vm::securityPin, onConfirm = vm::securityConfirm, onPinEye = vm::securityPinEye,
                 onConfirmEye = vm::securityConfirmEye, onBiometric = vm::securityBiometric, onSave = vm::securitySave, onClose = vm::closeDialog,
+                onAutoLock = vm::securityAutoLock,
             ),
             notificationsActions = NotificationsDialogActions(
                 onTab = vm::notificationsTab, onReminder = vm::reminder, onSave = vm::saveNotifications, onPickDays = vm::pickDays,
@@ -137,6 +138,20 @@ class SettingsActionsScreenshotTest {
     @Test fun securityReady() = security("settings-security-ready") {
         tap("فعال‌سازی قفل ورود"); it.vm.securityPin("1234"); it.vm.securityConfirm("1234"); tap("حسگر اثر انگشت (بیومتریک)")
         compose.onNodeWithText("بازگشایی سریع با اسکنر اثر انگشت دستگاه").assertExists()
+    }
+
+    /** B212: «قفل خودکار» فقط با قفل روشن؛ پیش‌فرض «فقط با بستن کامل برنامه»؛ انتخاب همان لحظه در `device_preferences` (نه `stored_values`). */
+    @Test fun securityAutoLock() = security("settings-security-autolock") {
+        compose.onNodeWithText("قفل خودکار").assertDoesNotExist()
+        tap("فعال‌سازی قفل ورود")
+        compose.onNodeWithText("قفل خودکار").assertExists()
+        assertEquals("close", it.vm.state.value.security?.autoLockSelected)
+        compose.onNodeWithText("فقط با بستن کامل برنامه").assertExists()
+        compose.onNodeWithText("هر بار خروج از برنامه").assertExists()
+        tap("بعد از ۵ دقیقه")
+        assertEquals("5m", it.prefs["launch_lock_auto"])
+        assertEquals("5m", it.vm.state.value.security?.autoLockSelected)
+        assertEquals(0, it.upserts)
     }
 
     @Test

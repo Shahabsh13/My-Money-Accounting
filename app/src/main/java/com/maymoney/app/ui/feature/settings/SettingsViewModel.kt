@@ -11,6 +11,8 @@ import com.maymoney.app.domain.usecase.settings.GetSettingsPageUseCase
 import com.maymoney.app.domain.usecase.settings.NotificationSettingsRules
 import com.maymoney.app.domain.usecase.settings.NumberFormatRules
 import com.maymoney.app.domain.usecase.settings.SecuritySettingsRules
+import com.maymoney.app.domain.usecase.lock.AutoLockRules
+import com.maymoney.app.domain.usecase.lock.AutoLockUseCase
 import com.maymoney.app.domain.usecase.settings.SettingsPageRules
 import com.maymoney.app.ui.feature.home.HomeSettings
 import com.maymoney.app.ui.feature.transactions.TransactionToastUi
@@ -33,6 +35,8 @@ class SettingsViewModel(
     private val storedValues: StoredValueRepository,
     private val edit: EditSettingsUseCase? = null,
     private val permissions: EditPermissionsUseCase? = null,
+    /** B212: «قفل خودکار» در `device_preferences`؛ null ⇒ بخش در پنجرهٔ قفل نیست (آزمون‌های پیشین). */
+    private val autoLock: AutoLockUseCase? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(SettingsUiState(title = SettingsPageRules.PAGE_TITLE))
     val state: StateFlow<SettingsUiState> = _state.asStateFlow()
@@ -147,6 +151,13 @@ class SettingsViewModel(
         }
     }
 
+    /** B212: گزینهٔ «قفل خودکار» همان لحظه ذخیره می‌شود (مستقل از «ذخیره تنظیمات» PIN). */
+    fun securityAutoLock(id: String) {
+        val a = autoLock ?: return
+        if (security == null) return
+        if (a.set(id)) publishSecurity()
+    }
+
     private fun publishSecurity(toast: String? = null) {
         val d = security ?: return
         if (d.lock) securityFullPage = true
@@ -175,7 +186,15 @@ class SettingsViewModel(
             pinInvalid = d.pinInvalid,
             confirmInvalid = d.confirmInvalid,
             fullPage = securityFullPage,
-        )
+        ).let { base ->
+            val a = autoLock
+            if (a == null || !d.lock) base else base.copy(
+                autoLockTitle = AutoLockRules.TITLE,
+                autoLockSubtitle = AutoLockRules.SUBTITLE,
+                autoLockOptions = AutoLockRules.CHOICES.map { it.id to it.label },
+                autoLockSelected = a.choice().id,
+            )
+        }
         _state.value = _state.value.copy(security = ui)
         if (toast != null) toast(toast)
     }

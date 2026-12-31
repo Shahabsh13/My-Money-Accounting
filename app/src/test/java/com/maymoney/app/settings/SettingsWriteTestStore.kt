@@ -75,7 +75,14 @@ class SettingsWriteTestStore(seed: Map<String, String>, theme: String? = null) {
 
     val write = SettingsWriteRepositoryImpl(dao, io = Dispatchers.Unconfined)
     val edit = EditSettingsUseCase(page, write)
-    val vm = SettingsViewModel(GetSettingsPageUseCase(page), stored, edit)
+    /** B212: `device_preferences` درون‌حافظه برای «قفل خودکار». */
+    val prefs = LinkedHashMap<String, String>()
+    val autoLock = com.maymoney.app.domain.usecase.lock.AutoLockUseCase(object : com.maymoney.app.domain.repository.DevicePreferenceRepository {
+        override fun get(key: String): String? = prefs[key]
+        override fun put(values: Map<String, String>) { prefs.putAll(values) }
+        override fun remove(keys: Collection<String>) { keys.forEach { prefs.remove(it) } }
+    })
+    val vm = SettingsViewModel(GetSettingsPageUseCase(page), stored, edit, autoLock = autoLock)
 
     companion object {
         const val CURRENCY = "hesabno:currency"

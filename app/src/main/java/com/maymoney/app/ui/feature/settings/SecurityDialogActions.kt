@@ -10,4 +10,6 @@ data class SecurityDialogActions(
     val onBiometric: (Boolean) -> Unit = {},
     val onSave: () -> Unit = {},
     val onClose: () -> Unit = {},
+    /** B212: گزینهٔ «قفل خودکار» (همان لحظه در `device_preferences` نوشته می‌شود). */
+    val onAutoLock: (String) -> Unit = {},
 )

@@ -656,6 +656,11 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
         )
     }
 
+    /** B212: «قفل خودکار» (فقط `device_preferences` همین دستگاه). */
+    val autoLock: com.maymoney.app.domain.usecase.lock.AutoLockUseCase by lazy {
+        com.maymoney.app.domain.usecase.lock.AutoLockUseCase(devicePreferences)
+    }
+
     /** قفل شروع (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۸؛ `hnLockOpen` در 067 WebView) روی همین پایگاه. */
     val launchLock: com.maymoney.app.domain.usecase.lock.LaunchLockUseCase by lazy {
         com.maymoney.app.domain.usecase.lock.LaunchLockUseCase(com.maymoney.app.data.repository.LaunchLockRepositoryImpl(database.storedValueDao()))

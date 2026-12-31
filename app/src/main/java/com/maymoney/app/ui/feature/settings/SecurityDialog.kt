@@ -16,6 +16,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -65,9 +70,57 @@ fun SecurityDialog(ui: SecurityDialogUi, themeRaw: String?, actions: SecurityDia
                 ui.biometricTitle, ui.biometricSubtitle, ui.biometric, p.PurpleAccent, p,
                 enabled = ui.biometricEnabled, dimmed = !ui.ready, onToggle = actions.onBiometric,
             )
+            if (ui.autoLockOptions.isNotEmpty()) {
+                Spacer(Modifier.height(11.25.dp))
+                AutoLockBox(ui, p, actions.onAutoLock)
+            }
         }
         Spacer(Modifier.height(15.dp))
         SettingsWideButton(ui.save, p.PurpleButton, Color.White, actions.onSave)
+    }
+}
+
+/**
+ * B212: «قفل خودکار» — پنج گزینهٔ تراشه‌ای (هر بار بستن برنامه / ۱ / ۵ / ۱۵ / ۳۰ دقیقه)؛ گزینهٔ فعال با رنگ بنفش همین پنجره و تیک.
+ * لمس همان لحظه ذخیره می‌کند (مثل کلید یادآور «اعلان‌ها»).
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun AutoLockBox(ui: SecurityDialogUi, p: SettingsDialogPalette, onPick: (String) -> Unit) {
+    SettingsFieldBox(p) {
+        androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
+            com.maymoney.app.ui.components.LucideIcon(Lucide.Clock, 14.dp, p.PurpleIcon)
+            Spacer(Modifier.width(5.625.dp))
+            ST(ui.autoLockTitle, 11.25f, p.FieldLabel, FontWeight.Bold, lineHeight = 15f)
+        }
+        ST(ui.autoLockSubtitle, 11f, p.RowSubtitle, lineHeight = 16f)
+        androidx.compose.foundation.layout.FlowRow(
+            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(7.5.dp),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(7.5.dp),
+        ) {
+            ui.autoLockOptions.forEach { (id, label) ->
+                val on = id == ui.autoLockSelected
+                val shape = androidx.compose.foundation.shape.RoundedCornerShape(11.25.dp)
+                androidx.compose.foundation.layout.Row(
+                    Modifier.height(32.dp)
+                        .settingsBox(if (on) p.PurpleAccent.copy(alpha = 0.16f) else p.OptionBg, if (on) p.PurpleAccent.copy(alpha = 0.55f) else p.OptionBorder, 11.25.dp)
+                        .clip(shape)
+                        .semantics(mergeDescendants = true) {
+                            role = androidx.compose.ui.semantics.Role.RadioButton
+                            selected = on
+                        }
+                        .clickable(interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) { onPick(id) }
+                        .padding(horizontal = 11.25.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (on) {
+                        com.maymoney.app.ui.components.LucideIcon(Lucide.Check, 13.dp, p.PurpleAccent)
+                        Spacer(Modifier.width(3.75.dp))
+                    }
+                    ST(label, 11.25f, if (on) p.PurpleAccent else p.OptionText, if (on) FontWeight.Bold else FontWeight.Medium, lineHeight = 15f)
+                }
+            }
+        }
     }
 }
 

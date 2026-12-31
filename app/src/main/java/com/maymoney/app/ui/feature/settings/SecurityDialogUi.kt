@@ -31,4 +31,9 @@ data class SecurityDialogUi(
     val pinInvalid: Boolean = false,
     val confirmInvalid: Boolean = false,
     val fullPage: Boolean = false,
+    /** B212: «قفل خودکار» (فقط با قفل روشن): عنوان، زیرعنوان، گزینه‌ها (شناسه، متن) و شناسهٔ انتخاب‌شده؛ خالی ⇒ بخش نیست. */
+    val autoLockTitle: String = "",
+    val autoLockSubtitle: String = "",
+    val autoLockOptions: List<Pair<String, String>> = emptyList(),
+    val autoLockSelected: String = "",
 )

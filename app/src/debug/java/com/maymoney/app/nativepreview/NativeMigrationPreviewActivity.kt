@@ -176,6 +176,22 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         onResumeRefresh?.invoke()
     }
 
+    /** B212: برگشت از پس‌زمینه با زمان سپری‌شده (میلی‌ثانیه) ⇒ «قفل خودکار» قفل ViewModel. فقط نسخهٔ نصبی. */
+    private var onForegroundAfter: ((Long) -> Unit)? = null
+    private var backgroundSince: Long? = null
+
+    override fun onStop() {
+        super.onStop()
+        backgroundSince = if (isChangingConfigurations) null else android.os.SystemClock.elapsedRealtime()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val since = backgroundSince ?: return
+        backgroundSince = null
+        onForegroundAfter?.invoke(android.os.SystemClock.elapsedRealtime() - since)
+    }
+
     /** لمس اعلان سیستمی یادآور (نسخهٔ نصبی) وقتی برنامه باز است (`SINGLE_TOP`) یا از نو باز می‌شود (`onCreate`). */
     private var onNotificationIntent: ((android.content.Intent?) -> Unit)? = null
 
@@ -471,10 +487,12 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     edit = container.editSettings,
                     // فاز C (C-8c): مجوز اعلان «ذخیره اعلان‌ها».
                     permissions = container.editPermissions,
+                    // B212: «قفل خودکار» در پنجرهٔ قفل.
+                    autoLock = container.autoLock,
                 )
             }
             // قفل شروع (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۸؛ `hnLockOpen` در 067): PIN و اثر انگشت هنگام باز شدن برنامه.
-            initializer { LaunchLockViewModel(container.launchLock, container.storedValueRepository) }
+            initializer { LaunchLockViewModel(container.launchLock, container.storedValueRepository, container.autoLock) }
             // اجرای اول (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۵:۴۸؛ 217): تور معرفی و فرم شروع کار؛ گام دسترسی‌ها با همان کنش‌های C-8c.
             initializer {
                 OnboardingViewModel(
@@ -605,6 +623,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         // نسخهٔ نصبی: قفل شروع یک بار در عمر ViewModel (چرخش قفل نمی‌کند؛ شروع تازهٔ فرایند دوباره قفل می‌کند، مثل بارگذاری WebView).
         val launchLockViewModel = provider[LaunchLockViewModel::class.java]
         if (installedAppEntry) launchLockViewModel.launchOnce()
+        // B212: «قفل خودکار» — زمان پس‌زمینه (ساعت یکنواخت) از onStop تا onStart؛ چرخش گوشی شمرده نمی‌شود.
+        if (installedAppEntry) onForegroundAfter = launchLockViewModel::onForeground
         val fiscalYearsViewModel = provider[FiscalYearsViewModel::class.java]
         val backupViewModel = provider[BackupViewModel::class.java]
         val exportedFilesViewModel = provider[ExportedFilesViewModel::class.java]
@@ -985,7 +1005,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 // مثل WebView نوار پایین ندارد؛ Back و دکمهٔ برگشت به «بیشتر» برمی‌گردند. فاز C (C-4b): نوشتن‌ها وصل‌اند و گام ۷
                 // «دریافت از گوشی»؛ Back اول پنجرهٔ تأیید، برگهٔ بانک و فرم الگو را می‌بندد.
                 BackHandler { backFromPage() }
-                PayambankHost(payambankViewModel, payambankState, openMore) { open ->
+                PayambankHost(payambankViewModel, payambankState, openMore, onSenderSetup = { smsSampleViewModel.open(null) }) { open ->
                     addViewModel.open(open.type, open.template)
                     addReturn = SCREEN_PAYAMBANK
                     screen = SCREEN_ADD
@@ -1473,6 +1493,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                             HomeAction.Profile -> openProfile(SCREEN_HOME)
                             // فاز C (C-8b): دکمهٔ تم سربرگ (`N`) ⇒ `hesabno:theme` و پیام سراسری.
                             HomeAction.Theme -> homeViewModel.toggleTheme()
+                            // B213: دکمهٔ قفل سربرگ (فقط با قفل روشن) ⇒ صفحهٔ قفل با ورود نرم.
+                            HomeAction.LockNow -> launchLockViewModel.lockNow()
                             // ۲۰۲۶-۱۲-۳۰ (4e): کارت‌های ثابت «چک‌ها»/«پیامبانک» و ویجت «کارت اقساط و وام‌های بانکی» صفحه‌های بومی را باز می‌کنند.
                             HomeAction.Checks -> { openCheques(); pageReturn = SCREEN_HOME }
                             HomeAction.PayamBank -> { openPayambank(); pageReturn = SCREEN_HOME }
@@ -1601,6 +1623,8 @@ private fun PayambankHost(
     viewModel: PayambankViewModel,
     state: com.maymoney.app.ui.feature.payambank.PayambankUiState,
     onBack: () -> Unit,
+    /** A6 (UI-M8): «شمارهٔ فرستندهٔ بانک» از همین صفحه (همان صفحهٔ آموزش نمونه/فرستنده که پیش‌تر از کارت دسترسی باز می‌شد). */
+    onSenderSetup: () -> Unit = {},
     onOpenForm: (com.maymoney.app.domain.model.BankSmsRegistration.Open) -> Unit,
 ) {
     val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
@@ -1612,6 +1636,7 @@ private fun PayambankHost(
         onBack = onBack,
         onFilter = viewModel::selectFilter,
         onQuery = viewModel::setQuery,
+        onSenderSetup = onSenderSetup,
         // گام ۷: «دریافت از گوشی» (`__hesabnoSyncDeviceBankSms`)؛ پنجرهٔ مجوز در [DeviceSmsEffects].
         onUnwired = { if (it == com.maymoney.app.ui.feature.payambank.PayambankUnwiredAction.FETCH_FROM_PHONE) viewModel.fetchFromPhone() },
         actions = com.maymoney.app.ui.feature.payambank.PayambankActions(
@@ -1987,6 +2012,7 @@ private fun SettingsHost(vm: SettingsViewModel, state: SettingsUiState, onBack: 
             onBiometric = vm::securityBiometric,
             onSave = vm::securitySave,
             onClose = vm::closeDialog,
+            onAutoLock = vm::securityAutoLock,
         ),
         notificationsActions = NotificationsDialogActions(
             onTab = vm::notificationsTab,
