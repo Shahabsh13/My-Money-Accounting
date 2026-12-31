@@ -37,6 +37,9 @@ class AmountKeypadPalette(
     val confirmTo: Color,
     val confirmBorder: Color,
 ) {
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+    val isLight: Boolean get() = this === Light
+
     companion object {
         val Dark = AmountKeypadPalette(
             scrim = Color(0x5C020617),
@@ -70,9 +73,9 @@ class AmountKeypadPalette(
         val Light = AmountKeypadPalette(
             scrim = Color(0x6BF8FAFC),
             panel = Color(0xFAF8FAFC),
-            panelBorder = Color(0xFFCBD5E1),
+            panelBorder = Color(0x1F0F2A3A),
             display = Color(0xFFFFFFFF),
-            displayBorder = Color(0xFFCBD5E1),
+            displayBorder = Color(0x1F0F2A3A),
             valueBg = Color(0xFFF8FAFB),
             value = Color(0xFF0F172A),
             currency = Color(0xFF059669),
@@ -87,10 +90,10 @@ class AmountKeypadPalette(
             clearBorder = Color(0xFFFDE68A),
             clearText = Color(0xFFB45309),
             zerosBg = Color(0xFFF1F5F9),
-            zerosBorder = Color(0xFFCBD5E1),
+            zerosBorder = Color(0x1F0F2A3A),
             zerosText = Color(0xFF334155),
             digitBg = Color(0xFFFFFFFF),
-            digitBorder = Color(0xFFCBD5E1),
+            digitBorder = Color(0x1F0F2A3A),
             digitText = Color(0xFF0F172A),
             confirmFrom = Color(0xFF10B981),
             confirmTo = Color(0xFF047857),

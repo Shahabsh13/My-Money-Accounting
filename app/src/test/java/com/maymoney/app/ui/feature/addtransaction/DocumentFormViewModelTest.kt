@@ -180,7 +180,8 @@ class DocumentFormViewModelTest {
         val form = s.compound!!
         assertEquals(listOf("سرفصل‌های هزینه (بابت):", "بانک و صندوق (پرداخت از):"), form.sections.map { it.title })
         assertEquals("+ انتخاب سرفصل هزینه...", form.sections[0].legs[0].placeholder)
-        assertEquals("ناتراز", form.badge)
+        assertEquals("ناتراز", form.stripText)
+        assertEquals(null, form.stripSide)
         assertFalse(form.sections[0].legs[0].removable)
 
         vm.openLegPicker(false, 0)
@@ -201,13 +202,17 @@ class DocumentFormViewModelTest {
         s = vm.state.value
         assertTrue(s.compound!!.balanced)
         assertEquals("خوراک", s.compound!!.sections[0].legs[0].name)
-        assertEquals("کاملاً تراز", s.compound!!.statusText)
+        assertEquals("سند تراز است ✓", s.compound!!.stripText)
+        assertEquals(null, s.compound!!.stripSide)
         assertEquals("ثبت نهایی پرداخت مرکب (تراز شده) ✓", s.submitLabel)
 
         vm.addLeg(true)
         assertEquals(2, vm.state.value.compound!!.sections[1].legs.size)
         assertTrue(vm.state.value.compound!!.sections[1].legs.all { it.removable })
         assertFalse(vm.state.value.compound!!.balanced)
+        // N19: ردیف خالی ⇒ ناتراز بی اختلاف (هر دو جمع ۲۵۰,۰۰۰) ⇒ «ناتراز» بی طرف بزرگ‌تر.
+        assertEquals("ناتراز", vm.state.value.compound!!.stripText)
+        assertEquals(null, vm.state.value.compound!!.stripSide)
         vm.removeLeg(true, 1)
         assertTrue(vm.state.value.compound!!.balanced)
 

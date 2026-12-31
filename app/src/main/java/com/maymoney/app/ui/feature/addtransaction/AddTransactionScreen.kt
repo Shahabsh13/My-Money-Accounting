@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.addtransaction
 
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import com.maymoney.app.ui.components.AppButton
 import com.maymoney.app.ui.motion.MotionSheetHost
@@ -116,6 +117,9 @@ fun AddTransactionScreen(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),
         LocalAddTransactionPalette provides AddTransactionPalette.forTheme(state.themeRaw),
+        // UI-M5: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ مثل خانه.
+        com.maymoney.app.ui.feature.home.LocalHomePalette provides com.maymoney.app.ui.feature.home.HomePalette.forTheme(state.themeRaw),
+        com.maymoney.app.ui.feature.home.LocalAmountStyling provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(AddTransactionColors.Main)) {
           // گذر میانی: فرم ثبت و صفحه‌کلید مبلغ با مرجع موبایل سنجیده شده‌اند (انتخابگر حساب و تقویم جدا، صفحه‌به‌صفحه).
@@ -305,7 +309,7 @@ private fun Header(state: AddTransactionUiState, onClose: () -> Unit, onOpenDele
 @Composable
 private fun ModeTabs(type: String, compoundOn: Boolean, modeLocked: Boolean, compoundLabel: String?, onCompound: (Boolean) -> Unit, cssCompound: Boolean = false) {
     Row(
-        modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(if (cssCompound) 4.75.dp else 4.dp),
+        modifier = Modifier.fillMaxWidth().softCard(AddTransactionColors.isLight, RoundedCornerShape(15.dp), AddTransactionColors.Panel).padding(if (cssCompound) 4.75.dp else 4.dp),
         horizontalArrangement = Arrangement.spacedBy(5.625.dp),
     ) {
         val icon = when (type) {
@@ -415,7 +419,8 @@ private fun AmountPanel(state: AddTransactionUiState, error: String?, check: Boo
         modifier = Modifier
             .fillMaxWidth()
             .ring(if (error != null) AddTransactionColors.AmountErrorRing else Color.Transparent, 15.dp)
-            .panel(AddTransactionColors.Panel, if (error != null) AddTransactionColors.AmountErrorBorder else AddTransactionColors.PanelBorder, 15.dp)
+            .softCard(AddTransactionColors.isLight, RoundedCornerShape(15.dp), AddTransactionColors.Panel)
+            .then(if (error != null) Modifier.border(1.dp, AddTransactionColors.AmountErrorBorder, RoundedCornerShape(15.dp)) else Modifier)
             .padding(12.25.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -442,7 +447,7 @@ private fun AmountPanel(state: AddTransactionUiState, error: String?, check: Boo
 private fun AccountsPanel(state: AddTransactionUiState, fieldErrors: Map<String, String>, onOpenPicker: (Int) -> Unit, check: CheckFormUi? = null) {
     // بالا: padding ۱۱٫۲۵ + margin ۸٫۲۵ ردیف اول + قاب؛ پایین فقط padding ۱۱٫۲۵ + قاب (مرجع موبایل: بخش ۱۲۰٫۹، نه ۱۲۹).
     Column(
-        modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp)
+        modifier = Modifier.fillMaxWidth().softCard(AddTransactionColors.isLight, RoundedCornerShape(15.dp), AddTransactionColors.Panel)
             .padding(start = 12.25.dp, end = 12.25.dp, top = 20.5.dp, bottom = 12.25.dp),
         verticalArrangement = Arrangement.spacedBy(13.1.dp),
     ) {
@@ -526,7 +531,7 @@ private fun DescriptionField(text: String, onChange: (String) -> Unit) {
                     Modifier
                         .fillMaxWidth()
                         .height(37.5.dp)
-                        .panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 11.25.dp)
+                        .softCard(AddTransactionColors.isLight, RoundedCornerShape(11.25.dp), AddTransactionColors.Panel)
                         .padding(horizontal = 12.25.dp, vertical = 7.75.dp),
                 ) {
                     if (text.isEmpty()) Text("توضیحاتی درباره این پرداخت یا دریافت بنویسید...", Modifier.webLineBox(12f, 16f), style = style.copy(color = AddTransactionColors.Faint))
@@ -565,7 +570,7 @@ internal fun Toggle(on: Boolean, onToggle: () -> Unit) {
 @Composable
 private fun FeePanel(state: AddTransactionUiState, error: String?, onToggleFee: () -> Unit, onTapFee: () -> Unit) {
     Column(
-        modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(12.25.dp),
+        modifier = Modifier.fillMaxWidth().softCard(AddTransactionColors.isLight, RoundedCornerShape(15.dp), AddTransactionColors.Panel).padding(12.25.dp),
         verticalArrangement = Arrangement.spacedBy(11.25.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

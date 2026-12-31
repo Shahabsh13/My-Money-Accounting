@@ -75,8 +75,7 @@ class DocumentFormScreenshotTest {
                         "افزودن حساب پرداخت دیگر",
                     ),
                 ),
-                balanced = false, badge = "ناتراز", firstLabel = "مجموع سرفصل‌ها:", firstValue = "۲۵۰,۰۰۰ ریال",
-                secondLabel = "مجموع بانک/صندوق:", secondValue = "۱۰۰,۰۰۰ ریال", statusText = "اختلاف: ۱۵۰,۰۰۰ ریال", statusBalanced = false,
+                balanced = false, stripText = "اختلاف ۱۵۰,۰۰۰ ریال", stripSide = "سرفصل‌ها بیشتر",
             ),
         )
         compose.setContent {
@@ -91,9 +90,12 @@ class DocumentFormScreenshotTest {
             )
         }
         compose.waitForIdle()
-        compose.onNodeWithText("تراز حسابداری سند").assertExists()
-        compose.onNodeWithText("ناتراز").assertExists()
-        compose.onNodeWithText("اختلاف: ۱۵۰,۰۰۰ ریال").assertExists()
+        // N19: یک نوار باریک — اختلاف و طرف بزرگ‌تر؛ جمع‌های تکراری و نشان «ناتراز» دیگر نیستند.
+        compose.onNodeWithContentDescription("تراز حسابداری سند").assertExists()
+        compose.onNodeWithText("اختلاف ۱۵۰,۰۰۰ ریال", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("سرفصل‌ها بیشتر", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("مجموع سرفصل‌ها:", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithText("مجموع بانک/صندوق:", useUnmergedTree = true).assertDoesNotExist()
         save("doc-compound-filled-dark")
         compose.onNodeWithText("افزودن حساب پرداخت دیگر").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("خوراک").performSemanticsAction(SemanticsActions.OnClick)
@@ -243,8 +245,7 @@ class DocumentFormScreenshotTest {
                 CompoundSectionUi(false, "سرفصل‌های هزینه (بابت):", "جمع: ۰ ریال", listOf(leg("dst-1", null, "", "+ انتخاب سرفصل هزینه...", false)), "افزودن سرفصل هزینه دیگر"),
                 CompoundSectionUi(true, "بانک و صندوق (پرداخت از):", "جمع: ۰ ریال", listOf(leg("src-1", null, "", "+ انتخاب حساب پرداخت (بانک/صندوق)...", false)), "افزودن حساب پرداخت دیگر"),
             ),
-            balanced = false, badge = "ناتراز", firstLabel = "مجموع سرفصل‌ها:", firstValue = "۰ ریال",
-            secondLabel = "مجموع بانک/صندوق:", secondValue = "۰ ریال", statusText = "کاملاً تراز", statusBalanced = true,
+            balanced = false, stripText = "ناتراز", stripSide = null,
         ),
     )
 
@@ -252,8 +253,8 @@ class DocumentFormScreenshotTest {
     fun compoundLikeReference() {
         for ((theme, suffix) in themes) {
             show(refCompound(theme))
-            compose.onNodeWithText("تراز حسابداری سند").assertExists()
-            compose.onNodeWithText("کاملاً تراز").assertExists()
+            compose.onNodeWithContentDescription("تراز حسابداری سند").assertExists()
+            compose.onNodeWithText("ناتراز", useUnmergedTree = true).assertExists()
             save("doc-compound-$suffix")
         }
     }

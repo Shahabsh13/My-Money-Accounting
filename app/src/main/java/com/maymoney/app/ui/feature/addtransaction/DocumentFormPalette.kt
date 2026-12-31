@@ -83,6 +83,9 @@ class DocumentFormPalette(
     val ViewerScrim: Color,
     val ViewerHeader: Color,
 ) {
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+    val isLight: Boolean get() = this === Light
+
     companion object {
         val Dark = DocumentFormPalette(
             Emerald = Color(0xFF5EE9B5), EmeraldBorder = Color(0x6600BC7D), EmeraldBadgeBg = Color(0x3300BC7D),
@@ -92,12 +95,12 @@ class DocumentFormPalette(
             AmberSolid = Color(0xFFFE9A00), OnAmber = Color(0xFF0C0A09),
             RoseBadgeBg = Color(0x26FF2056), RoseBadgeBorder = Color(0x4DFF2056), Rose = Color(0xFFFDA4AF),
             RoseButtonBg = Color(0x1AFF2056), RoseButtonBorder = Color(0x33FF2056), RoseText = Color(0xFFFF637E),
-            RowBg = Color(0xFF181B20), FieldBg = Color(0xFF252A32), FieldBorder = Color(0xFF39414D), DeepPanel = Color(0xFF20242B),
-            Divider = Color(0xFF39414D), SectionDivider = Color(0xFF3F4A57), AmountBg = Color(0xFF181B20), AmountBorder = Color(0xFF39414D),
-            DescriptionBorder = Color(0xFF46515F), AddText = Color(0xFFCBD5E1), Sheet = Color(0xFF252A32), SheetBorder = Color(0xFF39414D), ListBg = Color(0xFF202833),
-            ListBorder = Color(0xFF46515F), ListPadding = 0f, OptionRowBg = Color(0xFF252A32), OptionDivider = Color(0xFF292524),
+            RowBg = Color(0xFF181B20), FieldBg = Color(0xFF252A32), FieldBorder = Color(0x17FFFFFF), DeepPanel = Color(0xFF20242B),
+            Divider = Color(0xFF39414D), SectionDivider = Color(0xFF3F4A57), AmountBg = Color(0xFF181B20), AmountBorder = Color(0x17FFFFFF),
+            DescriptionBorder = Color(0x17FFFFFF), AddText = Color(0xFFCBD5E1), Sheet = Color(0xFF252A32), SheetBorder = Color(0x17FFFFFF), ListBg = Color(0xFF202833),
+            ListBorder = Color(0x17FFFFFF), ListPadding = 0f, OptionRowBg = Color(0xFF252A32), OptionDivider = Color(0xFF292524),
             EmptyBg = Color(0x00000000), EmptyBorder = Color(0x00000000), EmptyText = Color(0xFF94A3B8),
-            Scrim = Color(0x73020817), RefundPanel = Color(0xFF252A32), RefundInput = Color(0xFF181B20), RefundInputBorder = Color(0xFF39414D),
+            Scrim = Color(0x73020817), RefundPanel = Color(0xFF252A32), RefundInput = Color(0xFF181B20), RefundInputBorder = Color(0x17FFFFFF),
             EmeraldSolid = Color(0xFF00BC7D), OnEmerald = Color(0xFF0C0A09), ViewerScrim = Color(0xD9000000), ViewerHeader = Color(0xCC0B111A),
         )
 
@@ -109,12 +112,12 @@ class DocumentFormPalette(
             AmberSolid = Color(0xFFC08A2C), OnAmber = Color(0xFFFFFFFF),
             RoseBadgeBg = Color(0xFFF6E3E6), RoseBadgeBorder = Color(0xFFE2B4BA), Rose = Color(0xFFB42318),
             RoseButtonBg = Color(0xFFF6E3E6), RoseButtonBorder = Color(0xFFE2B4BA), RoseText = Color(0xFFC91C36),
-            RowBg = Color(0xFFEEF3F6), FieldBg = Color(0xFFE1E8ED), FieldBorder = Color(0xFFC8D5DE), DeepPanel = Color(0xFFE6EDF1),
-            Divider = Color(0xFFC8D5DE), SectionDivider = Color(0xFFC8D5DE), AmountBg = Color(0xFFF8FAFB), AmountBorder = Color(0xFFC3D1DB),
-            DescriptionBorder = Color(0xFFC3D1DB), AddText = Color(0xFF445266), Sheet = Color(0xFFEEF3F6), SheetBorder = Color(0xFFC8D5DE), ListBg = Color(0xFFE3EDF2),
-            ListBorder = Color(0xFFAEBFC9), ListPadding = 4f, OptionRowBg = Color(0xFFF8FBFD), OptionDivider = Color(0x00000000),
-            EmptyBg = Color(0xFFF8FBFD), EmptyBorder = Color(0xFFE2E8F0), EmptyText = Color(0xFF4B566A),
-            Scrim = Color(0x990F172A), RefundPanel = Color(0xFFE1E8ED), RefundInput = Color(0xFFF8FAFB), RefundInputBorder = Color(0xFFC3D1DB),
+            RowBg = Color(0xFFEEF3F6), FieldBg = Color(0xFFE1E8ED), FieldBorder = Color(0x1F0F2A3A), DeepPanel = Color(0xFFE6EDF1),
+            Divider = Color(0xFFC8D5DE), SectionDivider = Color(0xFFC8D5DE), AmountBg = Color(0xFFF8FAFB), AmountBorder = Color(0x1F0F2A3A),
+            DescriptionBorder = Color(0x1F0F2A3A), AddText = Color(0xFF445266), Sheet = Color(0xFFEEF3F6), SheetBorder = Color(0x1F0F2A3A), ListBg = Color(0xFFE3EDF2),
+            ListBorder = Color(0x1F0F2A3A), ListPadding = 4f, OptionRowBg = Color(0xFFF8FBFD), OptionDivider = Color(0x00000000),
+            EmptyBg = Color(0xFFF8FBFD), EmptyBorder = Color(0x1F0F2A3A), EmptyText = Color(0xFF4B566A),
+            Scrim = Color(0x990F172A), RefundPanel = Color(0xFFE1E8ED), RefundInput = Color(0xFFF8FAFB), RefundInputBorder = Color(0x1F0F2A3A),
             EmeraldSolid = Color(0xFF2B8A73), OnEmerald = Color(0xFFFFFFFF), ViewerScrim = Color(0xD9000000), ViewerHeader = Color(0xFFEEF3F6),
         )
 

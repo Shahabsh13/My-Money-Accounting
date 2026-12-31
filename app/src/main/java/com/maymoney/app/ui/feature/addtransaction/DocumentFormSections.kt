@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.addtransaction
 
+import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.animation.animateContentSize
 import android.graphics.BitmapFactory
 import android.util.Base64
@@ -11,7 +12,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -44,6 +44,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -122,7 +123,7 @@ internal fun CompoundForm(form: CompoundFormUi, description: String, onDescripti
 @Composable
 private fun CompoundSection(section: CompoundSectionUi, p: DocumentFormPalette, actions: DocumentFormActions, locked: Boolean) {
     Column(
-        Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(12.25.dp),
+        Modifier.fillMaxWidth().softCard(AddTransactionColors.isLight, RoundedCornerShape(15.dp), AddTransactionColors.Panel).padding(12.25.dp),
         verticalArrangement = Arrangement.spacedBy(9.375.dp),
     ) {
         Column {
@@ -212,48 +213,34 @@ private fun LegRow(source: Boolean, index: Int, leg: CompoundLegUi, p: DocumentF
     }
 }
 
-/** جعبهٔ «تراز حسابداری سند» (سبز «تراز شد (…)»، کهربایی «ناتراز»). */
+/**
+ * N19 (نمونهٔ طراحی ۵، تأیید مالک ۲۰۲۶-۱۲-۳۱ ۰۹:۴۸): به‌جای جعبهٔ «تراز حسابداری سند» با سه جمع زیر هم و نشان بریده، یک نوار باریک:
+ * تراز ⇒ سبز «⚖ سند تراز است ✓»؛ ناتراز ⇒ کهربایی «اختلاف X ریال» و طرف بزرگ‌تر در انتها. جمع‌ها در سربرگ هر بخش («جمع: …») هستند.
+ * منطق دکمهٔ ثبت و اعتبارسنجی دست نمی‌خورد (همان [CompoundFormUi.balanced]).
+ */
 @Composable
 private fun BalancePanel(form: CompoundFormUi, p: DocumentFormPalette) {
-    Column(
-        Modifier.fillMaxWidth().panel(p.DeepPanel, if (form.balanced) p.EmeraldBorder else p.AmberBorder, 15.dp)
-            .padding(start = 12.25.dp, end = 12.25.dp, top = 12.25.dp, bottom = 15.7.dp),
+    val tint = if (form.balanced) p.Emerald else p.Amber
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 38.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (form.balanced) p.EmeraldBadgeBg else p.AmberBadgeBg)
+            .semantics(mergeDescendants = true) { contentDescription = "تراز حسابداری سند" }
+            .testTag(COMPOUND_STRIP_TAG)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.5.dp),
     ) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
-                LucideIcon(Lucide.Scale, 16.dp, if (form.balanced) p.Emerald else p.AmberIcon)
-                WebText("تراز حسابداری سند", 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f)
-            }
-            Row(
-                Modifier.panel(if (form.balanced) p.EmeraldBadgeBg else p.AmberBadgeBg, if (form.balanced) p.EmeraldBadgeBorder else p.AmberBadgeBorder, 999.dp)
-                    .padding(horizontal = 8.5.dp, vertical = 2.875.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(3.75.dp),
-            ) {
-                LucideIcon(if (form.balanced) Lucide.CircleCheck else Lucide.TriangleAlert, 12.dp, if (form.balanced) p.Emerald else p.Amber)
-                WebText(form.badge, 10f, if (form.balanced) p.Emerald else p.Amber, FontWeight.Bold, lineHeight = 15f)
-            }
-        }
-        // ردیف `flex justify-between … font-mono` در WebView به پهنای بلندترین برچسب جمع می‌شود و سه جمع زیر هم در ستون باریک راست
-        // می‌نشینند (راست/وسط/چپ)، با خط بالای خودش؛ فاصلهٔ پایین جعبه ۱۵٫۷.
-        Column(Modifier.padding(top = 7.5.dp).width(IntrinsicSize.Max)) {
-            Box(Modifier.fillMaxWidth().height(1.dp).background(p.Divider))
-            Column(Modifier.padding(top = 7.5.dp)) {
-                BalanceTotal(form.firstLabel, form.firstValue, AddTransactionColors.Label, Alignment.Start)
-                BalanceTotal(form.secondLabel, form.secondValue, AddTransactionColors.Label, Alignment.CenterHorizontally)
-                BalanceTotal("وضعیت:", form.statusText, if (form.statusBalanced) p.Emerald else p.AmberIcon, Alignment.End)
-            }
-        }
+        LucideIcon(if (form.balanced) Lucide.Scale else Lucide.TriangleAlert, 15.dp, tint)
+        WebText(form.stripText, 11.25f, tint, FontWeight.Bold, lineHeight = 15f, modifier = Modifier.weight(1f), mono = !form.balanced)
+        form.stripSide?.let { WebText(it, 10.5f, tint, FontWeight.Medium, lineHeight = 15f) }
     }
 }
 
-@Composable
-private fun BalanceTotal(label: String, value: String, color: Color, align: Alignment.Horizontal) {
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = align) {
-        WebText(label, 10f, AddTransactionColors.Muted, lineHeight = 13.33f)
-        WebText(value, 11.25f, color, FontWeight.Bold, lineHeight = 15f, mono = true)
-    }
-}
+/** برچسب آزمون نوار تراز سند مرکب (N19). */
+internal const val COMPOUND_STRIP_TAG = "compound-balance-strip"
 
 // ——— سند اصلاحی / برگشت وجه ———
 
@@ -277,7 +264,7 @@ internal fun CorrectionNotice(text: String, themeRaw: String?) {
 @Composable
 internal fun CorrectionTabs(type: String, c: CorrectionFormUi, onMode: (Boolean) -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(4.dp),
+        modifier = Modifier.fillMaxWidth().softCard(AddTransactionColors.isLight, RoundedCornerShape(15.dp), AddTransactionColors.Panel).padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(5.625.dp),
     ) {
         val icon = if (type == "income") Lucide.ArrowDownRight else Lucide.ArrowUpLeft
@@ -310,7 +297,7 @@ private fun androidx.compose.foundation.layout.RowScope.CorrectionTab(label: Str
 internal fun RefundPanel(c: CorrectionFormUi, themeRaw: String?, actions: DocumentFormActions) {
     val p = DocumentFormPalette.forTheme(themeRaw)
     Column(
-        Modifier.fillMaxWidth().panel(p.RefundPanel, AddTransactionColors.PanelBorder, 15.dp).padding(14.125.dp),
+        Modifier.fillMaxWidth().softCard(AddTransactionColors.isLight, RoundedCornerShape(15.dp), p.RefundPanel).padding(14.125.dp),
         verticalArrangement = Arrangement.spacedBy(11.25.dp),
     ) {
         WebText(c.referenceText, 11f, AddTransactionColors.Muted, AddTransactionColors.PlainWeight, lineHeight = 16.5f)
@@ -336,7 +323,7 @@ internal fun RefundPanel(c: CorrectionFormUi, themeRaw: String?, actions: Docume
             WebText(c.remainingText, 11.25f, AddTransactionColors.Label, FontWeight.Bold, lineHeight = 15f)
         }
         // «مسیر حساب‌ها» (`bT` route): «دریافت از: ↩️ برگشت وجه» و «به حساب: حساب پرداخت اصلی» با برچسب بالای دکمه (دکمه‌ها غیرفعال).
-        Column(Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(16.dp)) {
+        Column(Modifier.fillMaxWidth().softCard(AddTransactionColors.isLight, RoundedCornerShape(15.dp), AddTransactionColors.Panel).padding(16.dp)) {
             Row(Modifier.padding(bottom = 13.125.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.625.dp)) {
                 LucideIcon(Lucide.Route, 16.dp, AddTransactionColors.AttachIcon)
                 WebText("مسیر حساب‌ها", 11.25f, AddTransactionColors.MoreText, AddTransactionColors.LabelWeight, lineHeight = 15f)
@@ -406,7 +393,7 @@ private fun rememberDataUrlBitmap(dataUrl: String?): ImageBitmap? = remember(dat
 internal fun AttachmentSection(att: AttachmentUi, themeRaw: String?, actions: DocumentFormActions, locked: Boolean, cheque: Boolean = false) {
     val p = DocumentFormPalette.forTheme(themeRaw)
     Column(
-        Modifier.fillMaxWidth().panel(AddTransactionColors.AttachBg, AddTransactionColors.DateBorder, 15.dp).padding(horizontal = 14.125.dp, vertical = 14.125.dp),
+        Modifier.fillMaxWidth().softCard(AddTransactionColors.isLight, RoundedCornerShape(15.dp), AddTransactionColors.AttachBg).padding(horizontal = 14.125.dp, vertical = 14.125.dp),
         verticalArrangement = Arrangement.spacedBy(9.375.dp),
     ) {
         Row(Modifier.fillMaxWidth().heightIn(min = 28.3.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -471,7 +458,7 @@ internal fun AttachmentViewer(att: AttachmentUi, themeRaw: String?, onClose: () 
     val p = DocumentFormPalette.forTheme(themeRaw)
     val bitmap = rememberDataUrlBitmap(att.preview)
     Box(Modifier.fillMaxSize().background(p.ViewerScrim).tap(onClick = onClose).padding(11.25.dp), contentAlignment = Alignment.Center) {
-        Column(Modifier.fillMaxWidth().panel(AddTransactionColors.InputBg, AddTransactionColors.PanelBorder, 15.dp).tap {}) {
+        Column(Modifier.fillMaxWidth().softCard(AddTransactionColors.isLight, RoundedCornerShape(15.dp), AddTransactionColors.InputBg).tap {}) {
             Row(Modifier.fillMaxWidth().background(p.ViewerHeader).padding(11.25.dp), verticalAlignment = Alignment.CenterVertically) {
                 Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
                     LucideIcon(Lucide.Image, 16.dp, p.AmberIcon)
@@ -503,7 +490,7 @@ internal fun MoreOptionsSection(more: MoreOptionsUi, themeRaw: String?, actions:
     val p = DocumentFormPalette.forTheme(themeRaw)
     Column {
         Row(
-            modifier = Modifier.fillMaxWidth().height(41.5.dp).panel(AddTransactionColors.MoreBg, AddTransactionColors.PanelBorder, 15.dp)
+            modifier = Modifier.fillMaxWidth().height(41.5.dp).softCard(AddTransactionColors.isLight, RoundedCornerShape(15.dp), AddTransactionColors.MoreBg)
                 .tap(!locked, actions.onToggleMore).padding(horizontal = 12.25.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -531,7 +518,7 @@ internal fun MoreOptionsSection(more: MoreOptionsUi, themeRaw: String?, actions:
             OptionPicker("انتساب به پروژه", Lucide.FolderKanban, AddTransactionColors.Muted, more.project, "بدون پروژه") { actions.onOptionSheet("project") }
             OptionPicker("عضو خانواده", Lucide.Users, p.AmberIcon, more.member, "بدون انتساب (مشترک)") { actions.onOptionSheet("member") }
             Column(
-                Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 15.dp).padding(12.25.dp),
+                Modifier.fillMaxWidth().softCard(AddTransactionColors.isLight, RoundedCornerShape(15.dp), AddTransactionColors.Panel).padding(12.25.dp),
                 verticalArrangement = Arrangement.spacedBy(9.375.dp),
             ) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -562,7 +549,7 @@ private fun OptionPicker(label: String, icon: Lucide, iconColor: Color, value: S
     Column(verticalArrangement = Arrangement.spacedBy(5.625.dp)) {
         OptionalLabel(label)
         Row(
-            Modifier.fillMaxWidth().height(37.dp).panel(AddTransactionColors.Panel, AddTransactionColors.PanelBorder, 11.25.dp).tap(onClick = onClick).padding(horizontal = 10.375.dp),
+            Modifier.fillMaxWidth().height(37.dp).softCard(AddTransactionColors.isLight, RoundedCornerShape(11.25.dp), AddTransactionColors.Panel).tap(onClick = onClick).padding(horizontal = 10.375.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(9.375.dp),
         ) {
@@ -588,7 +575,7 @@ internal fun OptionSheet(more: MoreOptionsUi, themeRaw: String?, actions: Docume
     // `hesabno-catalog-picker-overlay` (087): برگه وسط صفحه (`align-items: center`)، `max-w-sm`؛ فهرست خالی «هنوز … تعریف نشده است.».
     Box(Modifier.fillMaxSize().background(p.Scrim).tap { actions.onOptionSheet(null) }.padding(15.dp), contentAlignment = Alignment.Center) {
         Column(
-            Modifier.widthIn(max = 360.dp).fillMaxWidth().panel(p.Sheet, p.SheetBorder, 22.5.dp).tap {}.padding(19.75.dp),
+            Modifier.widthIn(max = 360.dp).fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.Sheet).tap {}.padding(19.75.dp),
             verticalArrangement = Arrangement.spacedBy(11.25.dp),
         ) {
             Column {

@@ -103,15 +103,18 @@ class AddTransactionPalette(
         else -> accentExpense
     }
 
+    /** UI-M5: تم روشن (برای سطح کارت‌ها با [com.maymoney.app.ui.feature.home.softCard]). */
+    val isLight: Boolean get() = this === Light
+
     companion object {
         val Dark = AddTransactionPalette(
-            Main = Color(0xFF0B111A), Header = Color(0xFF181B20), HeaderBorder = Color(0xFF39414D),
+            Main = Color(0xFF0B111A), Header = Color(0xFF181B20), HeaderBorder = Color(0x17FFFFFF),
             Title = Color(0xFFF8FAFC), AmountText = Color(0xFFF8FAFC), Muted = Color(0xFF94A3B8), MutedLabel = Color(0xFF94A3B8),
             Placeholder = Color(0xFF64748B), Optional = Color(0xFF64748B), Faint = Color(0xFF64748B),
             Soft = Color(0xFFCBD5E1), Label = Color(0xFFE5E7EB), ButtonBg = Color(0xFF252A32), Panel = Color(0xFF252A32),
-            PanelBorder = Color(0xFF46515F), DateBg = Color(0xFF20242B), DateBorder = Color(0xFF39414D),
-            InputBg = Color(0xFF181B20), InputBorder = Color(0xFF39414D), FieldBg = Color(0xFF181B20), FeeInputBorder = Color(0xFF39414D), FeeDivider = Color(0xFF39414D),
-            MethodBorder = Color(0xFF3F4A57), MethodActive = Color(0xFF44403B), MethodActiveText = Color(0xFFF8FAFC),
+            PanelBorder = Color(0x17FFFFFF), DateBg = Color(0xFF20242B), DateBorder = Color(0x17FFFFFF),
+            InputBg = Color(0xFF181B20), InputBorder = Color(0x17FFFFFF), FieldBg = Color(0xFF181B20), FeeInputBorder = Color(0x17FFFFFF), FeeDivider = Color(0xFF39414D),
+            MethodBorder = Color(0x17FFFFFF), MethodActive = Color(0xFF44403B), MethodActiveText = Color(0xFFF8FAFC),
             Disabled = Color(0xFF57534D), MoreBg = Color(0xFF2C323B), AttachBg = Color(0xFF20242B), AttachButtonBg = Color(0xFF252A32),
             ToggleOff = Color(0xFF374151), ToggleOffBorder = Color(0xFF64748B), ToggleOn = Color(0xFF00BC7D),
             ToggleOnBorder = Color(0xFF00BC7D), Knob = Color(0xFF0B111A), KnobBorder = Color(0xFF94A3B8), KnobOn = Color(0xFF0B111A),
@@ -126,13 +129,13 @@ class AddTransactionPalette(
         )
 
         val Light = AddTransactionPalette(
-            Main = Color(0xFFDFE8EE), Header = Color(0xFFEEF3F6), HeaderBorder = Color(0xFFC8D5DE),
+            Main = Color(0xFFDFE8EE), Header = Color(0xFFEEF3F6), HeaderBorder = Color(0x1F0F2A3A),
             Title = Color(0xFF26343E), AmountText = Color(0xFF17212B), Muted = Color(0xFF475569), MutedLabel = Color(0xFF3F4C60),
             Placeholder = Color(0xFF455060), Optional = Color(0xFF3F4A5A), Faint = Color(0xFF8796A3),
             Soft = Color(0xFF475569), Label = Color(0xFF475569), ButtonBg = Color(0xFFF1F5F9), Panel = Color(0xFFE1E8ED),
-            PanelBorder = Color(0xFFC8D5DE), DateBg = Color(0xFFEEF3F6), DateBorder = Color(0xFFC8D5DE),
-            InputBg = Color(0xFFF8FAFB), InputBorder = Color(0xFFC8D5DE), FieldBg = Color(0xFFEEF3F6), FeeInputBorder = Color(0xFFC3D1DB), FeeDivider = Color(0xFFC8D5DE),
-            MethodBorder = Color(0xFFC8D5DE), MethodActive = Color(0xFF0F172A), MethodActiveText = Color(0xFFFFFFFF),
+            PanelBorder = Color(0x1F0F2A3A), DateBg = Color(0xFFEEF3F6), DateBorder = Color(0x1F0F2A3A),
+            InputBg = Color(0xFFF8FAFB), InputBorder = Color(0x1F0F2A3A), FieldBg = Color(0xFFEEF3F6), FeeInputBorder = Color(0x1F0F2A3A), FeeDivider = Color(0xFFC8D5DE),
+            MethodBorder = Color(0x1F0F2A3A), MethodActive = Color(0xFF0F172A), MethodActiveText = Color(0xFFFFFFFF),
             Disabled = Color(0xFFA8B5BF), MoreBg = Color(0xFFE1E8ED), AttachBg = Color(0xFFE6EDF1), AttachButtonBg = Color(0xFFE1E8ED),
             ToggleOff = Color(0xFFCBD5E1), ToggleOffBorder = Color(0xFF94A3B8), ToggleOn = Color(0xFF059669),
             ToggleOnBorder = Color(0xFF047857), Knob = Color(0xFFFFFFFF), KnobBorder = Color(0xFF64748B), KnobOn = Color(0xFFD9E3E9),

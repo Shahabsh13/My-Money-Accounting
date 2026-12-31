@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.addtransaction
 
+import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -142,7 +143,7 @@ internal fun MethodTabs(method: String, locked: Boolean, enabled: Boolean, theme
     val p = CheckFormPalette.forTheme(themeRaw)
     val check = method == "check"
     Row(
-        modifier = Modifier.fillMaxWidth().panel(AddTransactionColors.Panel, AddTransactionColors.MethodBorder, 11.25.dp).padding(4.dp),
+        modifier = Modifier.fillMaxWidth().softCard(AddTransactionColors.isLight, RoundedCornerShape(11.25.dp), AddTransactionColors.Panel).padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(3.75.dp),
     ) {
         MethodTab(active = !check, locked = locked && check, activeBg = AddTransactionColors.MethodActive, enabled = enabled, onClick = { onMethod("normal") }) {
@@ -212,7 +213,7 @@ internal fun CheckSystemRow(label: String, check: CheckFormUi, themeRaw: String?
 internal fun CheckSection(type: String, check: CheckFormUi, errors: Map<String, String>, themeRaw: String?, actions: DocumentFormActions) {
     val p = CheckFormPalette.forTheme(themeRaw)
     Column(
-        Modifier.fillMaxWidth().panel(p.SectionBg, p.SectionBorder, 15.dp).padding(12.25.dp),
+        Modifier.fillMaxWidth().softCard(AddTransactionColors.isLight, RoundedCornerShape(15.dp), p.SectionBg).padding(12.25.dp),
         verticalArrangement = Arrangement.spacedBy(13.125.dp),
     ) {
         Row(Modifier.fillMaxWidth().height(if (check.chip != null) 21.5.dp else 17.dp), verticalAlignment = Alignment.CenterVertically) {

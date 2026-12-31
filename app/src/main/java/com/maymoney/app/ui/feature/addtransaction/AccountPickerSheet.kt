@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.addtransaction
 
+import com.maymoney.app.ui.feature.home.softCard
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -445,9 +446,7 @@ private fun FlatRow(item: PickerItemUi, onChoose: (Int) -> Unit, write: PickerWr
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(AccountPickerColors.FlatCard)
-            .border(1.dp, AccountPickerColors.CardBorder, shape)
+            .softCard(AccountPickerColors.isLight, shape, AccountPickerColors.FlatCard)
             .clickable { onChoose(item.key) }
             .padding(12.25.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -468,7 +467,7 @@ private fun FlatRow(item: PickerItemUi, onChoose: (Int) -> Unit, write: PickerWr
 private fun ParentCard(parent: PickerParentUi, onToggle: (Int) -> Unit, onChoose: (Int) -> Unit, showAddButtons: Boolean, write: PickerWrite) {
     val shape = RoundedCornerShape(15.dp)
     val item = parent.item
-    Column(Modifier.fillMaxWidth().clip(shape).background(AccountPickerColors.Card).border(1.dp, AccountPickerColors.CardBorder, shape)) {
+    Column(Modifier.fillMaxWidth().softCard(AccountPickerColors.isLight, shape, AccountPickerColors.Card)) {
         // `p-3` (۱۱٫۲۵) زیر حاشیهٔ ۱ کارت: ردیف ۶۰ + حاشیهٔ بالا (و پایین برای سرگروه بسته)؛ سرگروه باز به ناحیهٔ زیرمجموعه
         // می‌رسد ⇒ ۶۱. A-2: ستون نام/«تفصیلی N» مثل دکمهٔ `grow` WebView بالای جعبهٔ تصویر ۳۷٫۵ است، نه وسط آن (پیش‌تر ۲٫۸dp پایین).
         Row(

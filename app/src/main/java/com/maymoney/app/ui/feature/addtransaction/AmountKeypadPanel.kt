@@ -27,6 +27,7 @@ import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -105,9 +106,10 @@ fun AmountKeypadPanel(
                             Modifier
                                 .weight(2f)
                                 .height(48.dp)
+                                // UI-M5: هم‌سبک دکمهٔ ثبت UI-M1 — سایهٔ نرم هم‌رنگ و بی حاشیهٔ سنگین؛ اندازه همان.
+                                .shadow(6.dp, shape, clip = false, ambientColor = palette.confirmTo.copy(alpha = 0.35f), spotColor = palette.confirmTo.copy(alpha = 0.35f))
                                 .clip(shape)
                                 .background(Brush.linearGradient(listOf(palette.confirmFrom, palette.confirmTo)))
-                                .border(1.dp, palette.confirmBorder, shape)
                                 .clickable(onClick = onConfirm),
                             contentAlignment = Alignment.Center,
                         ) { WebText("تأیید", 16f, Color.White, FontWeight.ExtraBold, lineHeight = 24f) }

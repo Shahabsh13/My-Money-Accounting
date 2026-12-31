@@ -61,6 +61,17 @@ object AddTransactionFormatter {
         else -> if (source) "+ انتخاب حساب مبدأ..." else "+ انتخاب حساب مقصد..."
     }
 
+    /**
+     * N19 (نمونهٔ طراحی ۵، تأیید مالک ۲۰۲۶-۱۲-۳۱ ۰۹:۴۸): نوار باریک تراز سند مرکب به‌جای جعبهٔ سه‌جمعی. تراز ⇒ «سند تراز است ✓»؛ ناتراز با
+     * اختلاف ⇒ «اختلاف X» و طرف بزرگ‌تر («سرفصل‌ها بیشتر»/«بانک/صندوق بیشتر»)؛ ناتراز بی اختلاف (ردیف ناقص یا هر دو جمع صفر) ⇒ همان
+     * «ناتراز». [headsTotal] جمع سرفصل‌ها، [banksTotal] جمع بانک/صندوق؛ منطق تراز ([balanced]) دست نمی‌خورد.
+     */
+    fun compoundStrip(balanced: Boolean, headsTotal: Long, banksTotal: Long, money: (Long) -> String): Pair<String, String?> = when {
+        balanced -> "سند تراز است ✓" to null
+        headsTotal == banksTotal -> "ناتراز" to null
+        else -> ("اختلاف " + money(kotlin.math.abs(headsTotal - banksTotal))) to (if (headsTotal > banksTotal) "سرفصل‌ها بیشتر" else "بانک/صندوق بیشتر")
+    }
+
     fun compoundAddLabel(type: String, source: Boolean): String = when (type) {
         "expense" -> if (source) "افزودن حساب پرداخت دیگر" else "افزودن سرفصل هزینه دیگر"
         "income" -> if (source) "افزودن سرفصل درآمد دیگر" else "افزودن حساب واریز دیگر"

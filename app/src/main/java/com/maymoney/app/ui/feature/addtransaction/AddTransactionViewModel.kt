@@ -903,18 +903,20 @@ class AddTransactionViewModel(
         val src = section(true, balance.sourceTotal)
         val dst = section(false, balance.destinationTotal)
         val expense = type == "expense"
+        // N19: سرفصل‌ها در پرداخت مقصد و در دریافت مبدأ‌اند.
+        val strip = AddTransactionFormatter.compoundStrip(
+            balance.balanced,
+            headsTotal = if (expense) balance.destinationTotal else balance.sourceTotal,
+            banksTotal = if (expense) balance.sourceTotal else balance.destinationTotal,
+            money = ::money,
+        )
         val form = CompoundFormUi(
             descriptionPlaceholder = if (expense) "مثلاً پرداخت کرایه و خرید همزمان از کارت و نقد" else "مثلاً دریافت از چند فروشگاه یا تسویه چند فاکتور",
             // پرداخت: اول «سرفصل‌های هزینه (بابت):» سپس «بانک و صندوق (پرداخت از):».
             sections = if (expense) listOf(dst, src) else listOf(src, dst),
             balanced = balance.balanced,
-            badge = if (balance.balanced) "تراز شد (" + money(balance.sourceTotal) + ")" else "ناتراز",
-            firstLabel = "مجموع سرفصل‌ها:",
-            firstValue = money(if (expense) balance.destinationTotal else balance.sourceTotal),
-            secondLabel = "مجموع بانک/صندوق:",
-            secondValue = money(if (expense) balance.sourceTotal else balance.destinationTotal),
-            statusText = if (balance.difference == 0L) "کاملاً تراز" else "اختلاف: " + money(kotlin.math.abs(balance.difference)),
-            statusBalanced = balance.difference == 0L,
+            stripText = strip.first,
+            stripSide = strip.second,
         )
         _state.update {
             it.copy(
