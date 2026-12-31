@@ -136,3 +136,15 @@ fun AppButton(
         trailing?.invoke(content)
     }
 }
+
+/**
+ * UI-M5 (نمونهٔ طراحی ۵): سطح دکمهٔ اصلی هم‌سبک [AppButton] برای دکمه‌هایی که چیدمان/اندازهٔ خودشان را نگه می‌دارند — گرادیان بسیار ملایم
+ * عمودی از [color] و سایهٔ نرم هم‌رنگ؛ بی حاشیه. غیرفعال ⇒ بی سایه. اندازه و padding را عوض نمی‌کند.
+ */
+fun Modifier.appButtonSurface(color: Color, shape: androidx.compose.ui.graphics.Shape, enabled: Boolean = true): Modifier = this
+    .then(if (enabled) Modifier.shadow(6.dp, shape, clip = false, ambientColor = color.copy(alpha = 0.35f), spotColor = color.copy(alpha = 0.35f)) else Modifier)
+    .clip(shape)
+    .background(Brush.verticalGradient(listOf(lerp(color, Color.White, 0.10f), color)))
+
+/** UI-M5: سطح دکمهٔ ثانویهٔ «تُنال» هم‌سبک [AppButtonKind.Secondary] — ته‌رنگ [color] بی حاشیه. */
+fun Modifier.appButtonTonal(color: Color, shape: androidx.compose.ui.graphics.Shape): Modifier = this.clip(shape).background(color.copy(alpha = 0.14f))

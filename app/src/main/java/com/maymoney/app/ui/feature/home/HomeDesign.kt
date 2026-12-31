@@ -41,8 +41,11 @@ import com.maymoney.app.ui.components.skeleton
  * اسکلت بارگذاری (D7). رنگ‌ها از [HomePalette] در هر دو تم (D8).
  */
 
-/** D4/D5: [WebText] خانه مبلغ‌های «… ریال» را با عدد پررنگ و «ریال» کوچک‌تر و کم‌رنگ‌تر می‌کشد و «۰ ریال» را کم‌رنگ؛ فقط درون خانه روشن است. */
-val LocalAmountStyling = staticCompositionLocalOf { false }
+/**
+ * D4/D5: [WebText] مبلغ‌های «… ریال» را با عدد پررنگ و «ریال» کوچک‌تر و کم‌رنگ‌تر می‌کشد و «۰ ریال» را کم‌رنگ. UI-M5 (نمونهٔ طراحی ۵): در همهٔ
+ * صفحه‌ها روشن است (پیش‌تر فقط خانه)؛ صفحه‌ای که نباید، `false` فراهم کند.
+ */
+val LocalAmountStyling = staticCompositionLocalOf { true }
 
 /** واحد پول همیشه ریال است (Native کاملاً ریالی). */
 private const val RIAL = "ریال"
@@ -178,4 +181,44 @@ private fun SkeletonCard(modifier: Modifier) {
         Box(Modifier.fillMaxWidth().height(10.dp).skeleton(line, p.SkeletonBase, p.SkeletonHighlight))
         Box(Modifier.fillMaxWidth(0.7f).height(10.dp).skeleton(line, p.SkeletonBase, p.SkeletonHighlight))
     }
+}
+
+// ── نمونهٔ طراحی ۵ (UI-M5، تأیید مالک ۲۰۲۶-۱۲-۳۱ ۰۹:۴۸): همان زبان طراحی خانه برای بقیهٔ صفحه‌ها، فقط ظاهر ──
+
+/** UI-M5: خط بسیار کم‌رنگ فیلدها و دکمه‌های ثانویه به‌جای حاشیهٔ سنگین CSS (روشن: ۱۲٪ سرمه‌ای؛ تیره: ۹٪ سفید مثل کارت‌های UI-M4). */
+internal fun softOutline(isLight: Boolean): Color = if (isLight) Color(0x1F0F2A3A) else Color(0x17FFFFFF)
+
+/** UI-M5: زمینهٔ فیلدها درون کارت سفید در تم روشن (همان [HomePalette.CardInset]). */
+internal val SoftFieldLight = Color(0xFFF3F6F9)
+
+/**
+ * UI-M5: سطح کارت با سایهٔ نرم برای صفحه‌هایی که پالت خودشان را دارند (بی نیاز به [LocalHomePalette]): روشن ⇒ سفید بی حاشیه با سایهٔ نرم
+ * خانه (یا [lightSurface] برای کارت رنگی وضعیت)؛ تیره ⇒ [darkSurface] (سطح روشن‌تر از زمینهٔ همان صفحه، رنگ کارت قبلی آن) با خط ۹٪ سفید و سایهٔ تیرهٔ نرم (UI-M4). اندازه و چیدمان عوض نمی‌شود
+ * (سایه و خط روی لبه کشیده می‌شوند، نه با padding).
+ */
+internal fun Modifier.softCard(isLight: Boolean, shape: Shape, darkSurface: Color?, elevationScale: Float = 1f, lightSurface: Color? = null): Modifier {
+    val p = if (isLight) HomePalette.Light else HomePalette.Dark
+    val elevation = (p.CardElevationDp * elevationScale).dp
+    val stroke = p.CardStroke
+    return this
+        .then(if (elevation > 0.dp) Modifier.shadow(elevation, shape, clip = false, ambientColor = p.CardShadow, spotColor = p.CardShadow) else Modifier)
+        .clip(shape)
+        .background(if (isLight) lightSurface ?: p.CardSurface else darkSurface ?: p.CardSurface)
+        .then(if (stroke != null) Modifier.border(1.dp, stroke, shape) else Modifier)
+}
+
+/** UI-M5: فیلد/جعبهٔ درون کارت — زمینهٔ [bg] با خط نازک [softOutline] (یا [accent] برای خطا/فعال). */
+internal fun Modifier.softField(isLight: Boolean, shape: Shape, bg: Color, accent: Color? = null): Modifier =
+    this.clip(shape).background(bg).border(1.dp, accent ?: softOutline(isLight), shape)
+
+/**
+ * UI-M5: محدودهٔ زبان طراحی برای ریشهٔ هر صفحه: «ریال» کوچک‌تر/کم‌رنگ‌تر و صفر کم‌رنگ در [WebText] خانه ([LocalAmountStyling]) و پالت
+ * خانهٔ همان تم برای رنگ‌های مشترک.
+ */
+@Composable
+internal fun DesignScope(themeRaw: String?, content: @Composable () -> Unit) {
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalHomePalette provides HomePalette.forTheme(themeRaw),
+        LocalAmountStyling provides true,
+    ) { content() }
 }
