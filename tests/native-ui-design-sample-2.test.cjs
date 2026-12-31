@@ -23,10 +23,13 @@ test('D1: edge-to-edge bars coloured like the header and the tab bar, icons foll
   assert.match(insets, /root\.background = bars/);
   assert.doesNotMatch(insets, /\.foreground\b/);
   const choice = read(`${preview}/SystemBarsHost.kt`);
-  assert.match(choice, /SystemBarStyle\(top = home\.HeaderBackground, bottom = if \(tabBar\) home\.NavSurface else home\.ShellBackground\)/);
+  // UI-M4 (B193): صفحهٔ بی نوار زبانه که زمینهٔ پایین خودش را دارد (گزارش‌های تمام‌صفحه) همان رنگ را می‌گیرد؛ پیش‌فرض همان پوسته.
+  assert.match(choice, /SystemBarStyle\(top = home\.HeaderBackground, bottom = if \(tabBar\) home\.NavSurface else bottom \?: home\.ShellBackground\)/);
+  assert.match(choice, /val ids: Set<String> = setOf\("trialBalance", "balances", "family"\)/);
   const activity = read(host);
   assert.match(activity, /SystemBarInsets\.edgeToEdge\(window\)\s*applySystemBarInsetsLikeWebView\(\)/);
-  assert.match(activity, /SystemBarsRoute\(this@NativeMigrationPreviewActivity, homeViewModel, onboardingViewModel, launchLockViewModel, tabBar = screen in TAB_BAR_SCREENS/);
+  assert.match(activity, /SystemBarsRoute\(\s*this@NativeMigrationPreviewActivity, homeViewModel, onboardingViewModel, launchLockViewModel,\s*tabBar = screen in TAB_BAR_SCREENS && fullReport == null/);
+  assert.match(activity, /bottom = \{ theme -> fullReport\?\.let \{ FullPageReports\.bottom\(it, theme\) \} \}/);
   assert.match(activity, /TAB_BAR_SCREENS = setOf\(SCREEN_HOME, SCREEN_TRANSACTIONS, SCREEN_REPORTS, SCREEN_MORE\)/);
   const style = read(`${ui}/components/SystemBarStyle.kt`);
   assert.match(style, /val darkStatusIcons: Boolean get\(\) = isLight\(top\)/);

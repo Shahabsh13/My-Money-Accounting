@@ -85,12 +85,16 @@ val LocalWebTabularDigits = staticCompositionLocalOf { false }
  * UI-M3 (تأیید مالک ۲۰۲۶-۱۲-۳۱ ۰۴:۲۹؛ تغییر دیداری تأییدشده، سراسری): ارقام فارسی وزیرمتن با `tnum` (جدول‌وار) حدود ۴۰٪ پهن‌تر از «۰/۱»
  * طبیعی‌اند و میان رقم‌ها فاصله می‌اندازند؛ پس همهٔ مبلغ‌ها و عددها (ردیف، کارت، جمع، فرم، نمایشگر صفحه‌کلید، خانه، صورتحساب…) ارقام
  * **متناسب** دارند: `fontFeatureSettings` = این مقدار (null). [LocalWebTabularDigits] و پارامترهای `mono` دیگر رقم را جدول‌وار
- * نمی‌کنند. فقط جدول‌های ستونی واقعی که هم‌ترازی عمودی رقم‌ها لازم است [TABLE_DIGITS] می‌گیرند (ترازنامهٔ آزمایشی چهارستونه).
+ * نمی‌کنند. UI-M4 (N15، تأیید مالک ۲۰۲۶-۱۲-۳۱ ۰۵:۵۶): ترازنامهٔ آزمایشی هم متناسب است؛ هیچ استثنای «tnum» در برنامه نمانده است.
+ *
+ * UI-M4 (N14/B194): فاصلهٔ میان رقم‌های فارسی در خود قلم است — هر رقم «۰»…«۹» در `res/font/vazirmatn_{regular,medium,bold}.ttf`
+ * ۳۱ واحد (≈۰٫۰۱۵em) فاصلهٔ کناری بیشتر در هر سو دارد ([DIGIT_SIDE_BEARING_UNITS]؛ ابزار `tools/font/space-persian-digits.py`)،
+ * پس «۳۳» و «۲۳۳» در همه‌جا (متن، کادر ورود، صفحه‌کلید، سنجش‌های پهنا) جدا دیده می‌شوند، بی letterSpacing روی متن‌ها.
  */
 val PROPORTIONAL_DIGITS: String? = null
 
-/** UI-M3: `tnum` فقط برای جدول‌های ستونی عددی واقعی (ترازنامهٔ آزمایشی). */
-const val TABLE_DIGITS: String = "tnum"
+/** UI-M4 (N14/B194): فاصلهٔ کناری افزوده به هر رقم فارسی قلم (واحد قلم از ۲۰۴۸). */
+const val DIGIT_SIDE_BEARING_UNITS: Int = 31
 
 /** [webLineBox] فقط وقتی [enabled]. */
 fun Modifier.webLineBox(fontSizeSp: Float, lineHeightSp: Float, enabled: Boolean): Modifier =

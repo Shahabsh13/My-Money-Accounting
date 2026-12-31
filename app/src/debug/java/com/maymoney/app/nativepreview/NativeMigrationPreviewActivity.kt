@@ -1533,7 +1533,14 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             }
             }
             // D1 (UI-M2): رنگ نوارهای سیستم هم‌رنگ سربرگ و نوار زبانه‌ها/صفحه (بی نوار سیاه).
-            SystemBarsRoute(this@NativeMigrationPreviewActivity, homeViewModel, onboardingViewModel, launchLockViewModel, tabBar = screen in TAB_BAR_SCREENS, splash = splashUp)
+            // B193 (N16، UI-M4): گزارش‌های تمام‌صفحهٔ بی نوار زبانه (ترازنامهٔ آزمایشی، مانده‌ها، اعضا و پروژه‌ها) نوار پایین را
+            // هم‌رنگ پایین خودشان می‌گیرند (D1)، نه رنگ نوار زبانه‌ها.
+            val fullReport = if (screen == SCREEN_REPORTS) openAdvanced.advancedReport?.takeIf { it in FullPageReports.ids } else null
+            SystemBarsRoute(
+                this@NativeMigrationPreviewActivity, homeViewModel, onboardingViewModel, launchLockViewModel,
+                tabBar = screen in TAB_BAR_SCREENS && fullReport == null, splash = splashUp,
+                bottom = { theme -> fullReport?.let { FullPageReports.bottom(it, theme) } },
+            )
             notice?.let { LinkedDocumentNoticeDialog(it, noticeTheme) { notice = null } }
             toast?.let { t ->
                 TransactionToast(t, onUndo = undoDelete, onDone = { if (toast?.id == t.id) toast = null }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 88.dp))
@@ -1559,6 +1566,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         const val FIRST_RUN_LOG_TAG = "MyMoneyFirstRun"
         /** D1: صفحه‌هایی که نوار زبانه‌های پایین دارند (رنگ نوار زیر ناوبری سیستم ادامه دارد). */
         val TAB_BAR_SCREENS = setOf(SCREEN_HOME, SCREEN_TRANSACTIONS, SCREEN_REPORTS, SCREEN_MORE)
+
         const val SCREEN_MENU = 0
         const val SCREEN_HOME = 1
         const val SCREEN_TRANSACTIONS = 2

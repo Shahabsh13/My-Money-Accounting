@@ -603,8 +603,6 @@ internal fun WebText(
     /** `font-mono` WebView؛ از UI-M3 ارقام متناسب‌اند ([PROPORTIONAL_DIGITS]) و `letter-spacing` به px وب. */
     mono: Boolean = false,
     letterSpacingPx: Float = 0f,
-    /** UI-M3: فقط خانه‌های جدول ستونی عددی واقعی (ترازنامهٔ آزمایشی) ارقام جدول‌وار ([TABLE_DIGITS]) می‌گیرند. */
-    tabular: Boolean = false,
 ) {
     val metrics = LocalWebTextMetrics.current
     // نمونهٔ طراحی ۲ (D4/D5): درون خانه «… ریال» با عدد پررنگ و «ریال» کوچک‌تر/کم‌رنگ‌تر، «۰ ریال» کم‌رنگ؛ متن همان متن ViewModel است.
@@ -624,7 +622,7 @@ internal fun WebText(
             textDirection = if (ltr) TextDirection.Ltr else TextDirection.Rtl,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             textMotion = if (metrics) WebMetrics.Motion else null,
-            fontFeatureSettings = if (tabular) com.maymoney.app.ui.components.TABLE_DIGITS else PROPORTIONAL_DIGITS,
+            fontFeatureSettings = PROPORTIONAL_DIGITS,
             letterSpacing = if (letterSpacingPx != 0f) letterSpacingPx.sp else TextUnit.Unspecified,
         ),
     )

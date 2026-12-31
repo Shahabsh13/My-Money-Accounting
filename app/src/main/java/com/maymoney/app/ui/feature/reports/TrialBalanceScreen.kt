@@ -1,6 +1,6 @@
 package com.maymoney.app.ui.feature.reports
 
-import com.maymoney.app.ui.components.TABLE_DIGITS
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -64,7 +64,6 @@ import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.components.WebText as WebMetrics
 import com.maymoney.app.ui.feature.home.HomeAction
-import com.maymoney.app.ui.feature.home.HomeBottomNav
 import com.maymoney.app.ui.feature.home.HomePalette
 import com.maymoney.app.ui.feature.home.LocalHomePalette
 import com.maymoney.app.ui.feature.home.WebText
@@ -115,7 +114,8 @@ fun TrialBalanceScreen(state: TrialBalanceUiState, modifier: Modifier = Modifier
         Box(modifier.fillMaxSize().background(p.Page)) {
             Box(
                 Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).verticalScroll(rememberScrollState())
-                    .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp + 60.dp),
+                    // B193 (N16): بی نوار زبانه ⇒ پایین فقط جای دکمهٔ تقویم.
+                    .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 30.dp + 60.dp),
             ) {
                 if (state.loaded) {
                     EiStack(11.25.dp, heights = listOf(117.5.dp, 43.dp, null)) {
@@ -125,14 +125,19 @@ fun TrialBalanceScreen(state: TrialBalanceUiState, modifier: Modifier = Modifier
                     }
                 }
             }
-            // `fixed bottom-24 left-5`: لبهٔ فیزیکی چپ، مستقل از RTL.
-            Fab(p, Modifier.align(AbsoluteAlignment.BottomLeft).absolutePadding(left = 18.75.dp, bottom = 90.dp), actions.onOpenPeriodSheet)
-            HomeBottomNav(modifier = Modifier.align(Alignment.BottomCenter), onAction = actions.onAction, activeIndex = 2, onHome = actions.onHome)
+            // `fixed bottom-24 left-5`: لبهٔ فیزیکی چپ، مستقل از RTL. B193 (N16، UI-M4، تأیید مالک ۲۰۲۶-۱۲-۳۱): ترازنامه صفحهٔ
+            // تمام‌صفحه است و نوار زبانه‌ها (خانه/تراکنش‌ها/گزارش‌ها/بیشتر) را نشان نمی‌دهد؛ دکمه هم‌فاصلهٔ لبهٔ پایین می‌نشیند.
+            Fab(p, Modifier.align(AbsoluteAlignment.BottomLeft).absolutePadding(left = 18.75.dp, bottom = 22.5.dp), actions.onOpenPeriodSheet)
             if (state.periodSheet) PeriodSheet(state, p, actions)
             state.group?.let { GroupModal(it, state.fourColumns, p, actions) }
             state.statement?.let { StatementOverlay(it, p, actions) }
         }
     }
+}
+
+/** B193: رنگ زمینهٔ ترازنامه برای نوار پایین سیستم (D1) بیرون از بسته. */
+object TrialBalanceScreenColors {
+    fun page(themeRaw: String?): Color = TrialPalette.forTheme(themeRaw).Page
 }
 
 /** رنگ‌های `tq` در دو تم از مرجع‌های `reports-trial*-{dark,light}` (oklab/oklch به sRGB)؛ سازندهٔ تک‌پارامتری. */
@@ -375,7 +380,8 @@ private fun textWidth(text: String, size: Float, weight: FontWeight, mono: Boole
             text,
             TextStyle(
                 // همان advanceهای خطی متن رسم‌شده (WebMetrics.Motion)؛ بی آن Compose متن را ~۲٪ باریک‌تر می‌سنجد و ستون‌ها تنگ می‌شوند.
-                fontFamily = Vazirmatn, fontWeight = weight, fontSize = size.sp, fontFeatureSettings = TABLE_DIGITS, textMotion = WebMetrics.Motion,
+                // UI-M4 (N15): ارقام متناسب مثل بقیهٔ برنامه (دیگر `tnum` نیست).
+                fontFamily = Vazirmatn, fontWeight = weight, fontSize = size.sp, fontFeatureSettings = PROPORTIONAL_DIGITS, textMotion = WebMetrics.Motion,
                 letterSpacing = if (mono) MONO_TRACKING.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
             ),
             softWrap = false, maxLines = 1,
@@ -494,7 +500,11 @@ private fun cellWeight(cell: TrialCellUi, foot: Boolean): FontWeight = when {
     else -> FontWeight.Medium
 }
 
-/** خانهٔ عددی: متن وسط‌چین؛ بلندتر از جای خود (پهنا − ۳۰) از راست چیده می‌شود و به چپ بیرون می‌زند (مثل وب). */
+/**
+ * خانهٔ عددی. UI-M4 (N15، تأیید مالک ۲۰۲۶-۱۲-۳۱): با ارقام متناسب عددها **انتهاچین** (در RTL لبهٔ چپ خانه) تا ستون مرتب بماند
+ * (پیش‌تر وسط‌چین با `tnum`)؛ ستون‌ها از پهنای عدد رسم‌شده سنجیده می‌شوند، پس عدد همیشه جا می‌شود؛ اگر روزی بلندتر شد از راست
+ * چیده می‌شود و به چپ بیرون می‌زند (مثل وب).
+ */
 @Composable
 private fun NumberCells(cells: List<TrialCellUi>, cols: TrialColumns, p: TrialPalette, foot: Boolean = false, pad: Float = 15f) {
     cells.forEachIndexed { i, cell ->
@@ -509,9 +519,9 @@ private fun NumberCells(cells: List<TrialCellUi>, cols: TrialColumns, p: TrialPa
             if (cell.invalid) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     WebText("⚠", 11.25f, p.Amber, FontWeight.Black, lineHeight = 15f, modifier = Modifier.semantics { contentDescription = INVALID_AMOUNT_LABEL })
-                    WebText(cell.text, 11.25f, color, weight, lineHeight = 18f, letterSpacingPx = MONO_TRACKING, tabular = true)
+                    WebText(cell.text, 11.25f, color, weight, lineHeight = 18f, letterSpacingPx = MONO_TRACKING)
                 }
-            } else WebText(cell.text, 11.25f, color, weight, lineHeight = 18f, letterSpacingPx = MONO_TRACKING, tabular = true)
+            } else WebText(cell.text, 11.25f, color, weight, lineHeight = 18f, letterSpacingPx = MONO_TRACKING)
         }
     }
 }
@@ -524,7 +534,7 @@ private fun OverflowCell(width: Dp, padPx: Float, modifier: Modifier, content: @
         val pad = padPx.dp.roundToPx()
         val avail = w - 2 * pad
         // RTL: آغاز = راست؛ x مطلق از چپ.
-        val x = if (pl.width <= avail) pad + (avail - pl.width) / 2 else w - pad - pl.width
+        val x = if (pl.width <= avail) pad else w - pad - pl.width
         layout(w, constraints.maxHeight) { pl.place(x, (constraints.maxHeight - pl.height) / 2) }
     }
 }

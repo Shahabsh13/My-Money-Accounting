@@ -5,6 +5,9 @@ import android.view.HapticFeedbackConstants
 import android.view.View
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.FiniteAnimationSpec
@@ -34,6 +37,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.graphicsLayer
@@ -111,6 +115,18 @@ object Motion {
 
     /** فنر اندازهٔ فهرست‌ها (`animateContentSize`) هنگام افزودن/حذف ردیف. */
     fun listSize(): FiniteAnimationSpec<IntSize> = listSize
+
+    /** UI-M4 (تأیید مالک ۲۰۲۶-۱۲-۳۱): محو جزئیات کارت تراکنش هنگام باز/بسته شدن. */
+    const val CARD_FADE_MS: Int = 200
+
+    /**
+     * UI-M4: باز شدن کارت تراکنش — بخش جزئیات با همان فنر اندازهٔ فهرست از بالا به پایین باز می‌شود و محو به درون می‌آید؛ بخش بسته
+     * (سر کارت) جابه‌جا نمی‌شود و ردیف‌های زیرین با رشد ارتفاع کارت نرم پایین می‌روند.
+     */
+    fun cardExpand(): EnterTransition = expandVertically(animationSpec = listSize, expandFrom = Alignment.Top) + fadeIn(tween(CARD_FADE_MS))
+
+    /** UI-M4: بسته شدن کارت تراکنش — جزئیات به سمت بالا جمع و هم‌زمان محو می‌شود. */
+    fun cardCollapse(): ExitTransition = shrinkVertically(animationSpec = listSize, shrinkTowards = Alignment.Top) + fadeOut(tween(CARD_FADE_MS))
 
     /**
      * جابه‌جایی صفحه‌ها. [depthFrom]/[depthTo]: عمق صفحه (۰ زبانه‌های پایین، ۱ صفحه‌های تمام‌صفحه، ۲ فرم ثبت). عمیق‌تر ⇒ رفتن به جلو:

@@ -20,7 +20,9 @@ function listKt(dir) {
 
 test('UI-M3: statement rows grouped by day with sticky date headers in both statement pages', () => {
   const list = read(`${ui}/feature/reports/StatementDayList.kt`);
-  assert.match(list, /stickyHeader\(key = "day-h-\$index-\$\{day\.dateText\}"/);
+  // UI-M4: کلید با پیشوند (پیش‌فرض «day») تا ریز سرفصل و جزئیات اعضا/پروژه‌ها هم همین فهرست را به کار ببرند.
+  assert.match(list, /stickyHeader\(key = "\$keyPrefix-h-\$index-\$\{day\.dateText\}"/);
+  assert.match(list, /keyPrefix: String = "day"/);
   assert.match(list, /homeCard\(RoundedCornerShape\(16\.dp\)\)/);
   assert.match(list, /maxLines = if \(expanded\) Int\.MAX_VALUE else 1/);
   assert.match(list, /LocalAmountStyling provides true/);
@@ -40,17 +42,20 @@ test('B191: statement summary amounts shrink to fit instead of clipping', () => 
   assert.match(cell, /FitAmountText\(value, 11\.25f, color, weight, lineHeight = 15f\)/);
 });
 
-test('UI-M3: proportional digits everywhere, tabular digits only in the trial-balance column table', () => {
+// UI-M4 (N15): استثنای ترازنامه برداشته شد؛ همان آزمون سخت‌تر شد: هیچ‌جا «tnum» و ثابت TABLE_DIGITS نیست.
+test('UI-M3/UI-M4: proportional digits everywhere, no tabular exception left (trial balance included)', () => {
   const code = (f) => read(f).split('\n').filter((l) => !/^\s*(\*|\/\/|\/\*)/.test(l)).join('\n');
-  const offenders = listKt(ui).filter((f) => !f.endsWith('components/WebText.kt') && /"tnum"/.test(code(f)));
+  const offenders = listKt(ui).filter((f) => /"tnum"/.test(code(f)));
   assert.deepEqual(offenders, []);
   const text = read(`${ui}/components/WebText.kt`);
   assert.match(text, /val PROPORTIONAL_DIGITS: String\? = null/);
-  assert.match(text, /const val TABLE_DIGITS: String = "tnum"/);
-  const users = listKt(ui).filter((f) => /TABLE_DIGITS/.test(read(f)) && !f.endsWith('components/WebText.kt')).map((f) => path.basename(f)).sort();
-  assert.deepEqual(users, ['HomeScreen.kt', 'TrialBalanceScreen.kt']);
-  assert.match(read(`${ui}/feature/home/HomeScreen.kt`), /fontFeatureSettings = if \(tabular\) com\.maymoney\.app\.ui\.components\.TABLE_DIGITS else PROPORTIONAL_DIGITS/);
-  assert.match(read(`${ui}/feature/reports/TrialBalanceScreen.kt`), /letterSpacingPx = MONO_TRACKING, tabular = true/);
+  assert.doesNotMatch(text, /TABLE_DIGITS/);
+  const users = listKt(ui).filter((f) => /TABLE_DIGITS|tabular = true/.test(code(f))).map((f) => path.basename(f)).sort();
+  assert.deepEqual(users, []);
+  assert.match(read(`${ui}/feature/home/HomeScreen.kt`), /fontFeatureSettings = PROPORTIONAL_DIGITS,/);
+  const trial = read(`${ui}/feature/reports/TrialBalanceScreen.kt`);
+  assert.match(trial, /letterSpacingPx = MONO_TRACKING\)/);
+  assert.match(trial, /fontFeatureSettings = PROPORTIONAL_DIGITS, textMotion = WebMetrics\.Motion/);
 });
 
 test('N13/B190: SystemBarInsets test renders the real screen_simple content frame', () => {

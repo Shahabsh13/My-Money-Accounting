@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.sp
 import com.maymoney.app.ui.components.LocalWebTabularDigits
 import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
-import com.maymoney.app.ui.components.TABLE_DIGITS
 import com.maymoney.app.ui.theme.Vazirmatn
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -175,10 +174,11 @@ class StatementDayListTest {
         assertEquals(listTop, next.top, 1.5f)
     }
 
+    // UI-M4 (N15): ترازنامهٔ آزمایشی هم متناسب است، پس استثنای «جدول ستونی» دیگر نیست (نام قبلی آزمون:
+    // digitsAreProportionalExceptInColumnTables؛ همان سنجش، با «tnum» صریح به‌جای ثابت حذف‌شدهٔ TABLE_DIGITS).
     @Test
-    fun digitsAreProportionalExceptInColumnTables() {
+    fun digitsAreProportionalEverywhere() {
         assertNull(PROPORTIONAL_DIGITS)
-        assertEquals("tnum", TABLE_DIGITS)
         // «۱,۰۰۰,۰۰۰» با ارقام متناسب باریک‌تر از جدول‌وار است (فاصله‌های «۰/۱» از میان رفته‌اند).
         compose.setContent {}
         val measurer = TextMeasurer(
@@ -188,7 +188,39 @@ class StatementDayListTest {
         fun width(features: String?) = measurer.measure(
             "۱,۰۰۰,۱۱۱ ریال", TextStyle(fontFamily = Vazirmatn, fontWeight = FontWeight.Bold, fontSize = 12.sp, fontFeatureSettings = features),
         ).size.width
-        assertTrue(width(PROPORTIONAL_DIGITS) < width(TABLE_DIGITS))
+        assertTrue(width(PROPORTIONAL_DIGITS) < width("tnum"))
+    }
+
+    /**
+     * UI-M4 (N18): سطر ۲ توضیحات خاکستری تک‌سطری و سطر ۳ برچسب‌ها در خط خودشان؛ خط برچسب‌ها نمی‌شکند و اگر جا نشود افقی پیمایش
+     * می‌شود؛ پیشوند «پروژه:»/«عضو خانواده:» آیکون شده و متن کامل در توضیح دسترس‌پذیری است.
+     */
+    @Test
+    fun notesOnLineTwoAndChipsOnTheirOwnScrollingLineThree() {
+        val chips = listOf(
+            StatementChipUi("project", "پروژه: بازسازی آشپزخانهٔ خانهٔ پدری"), StatementChipUi("family", "عضو خانواده: سارا محمدی"),
+            StatementChipUi("reversal", "اصلاحیه # ۱۴"), StatementChipUi("check", "چک ۱۲۳۴۵۶"),
+        )
+        val rows = listOf(
+            StatementRowUi("9", 9, "۱۴۰۵/۰۶/۱۵", "- 9,779,842 ریال", "rose", "176,975,409 ریال", "بد", "bed", "🛍️", null, "اشخاص متفرقه", longNote, chips, false, false),
+            row(8, "۱۴۰۵/۰۶/۱۵", "- 1,363,000 ریال", "rose", "186,755,251 ریال", "اشخاص متفرقه", "گلیج"),
+        )
+        compose.setContent { frame { AccountStatementPage(page(null, rows), onClose = {}, onSort = {}, onSummary = {}, onRow = {}) } }
+        compose.waitForIdle()
+        capture("home-account-statement-tags-line-dark")
+        val lines = compose.onAllNodesWithTag(com.maymoney.app.ui.feature.home.ROW_TAGS_TAG, useUnmergedTree = true).fetchSemanticsNodes()
+        assertEquals(1, lines.size)
+        val line = lines.single().boundsInRoot
+        val notes = compose.onAllNodesWithTag("statement-row-notes", useUnmergedTree = true).fetchSemanticsNodes()[0].boundsInRoot
+        assertTrue("chips line ($line) below notes ($notes)", line.top >= notes.bottom - 0.5f)
+        val density = compose.activity.resources.displayMetrics.density
+        assertTrue("single line", line.height <= 20f * density)
+        val range = lines.single().config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.HorizontalScrollAxisRange)
+        assertTrue("horizontal scroll", range != null && range.maxValue() > 0f)
+        compose.onNode(hasContentDescription("پروژه: بازسازی آشپزخانهٔ خانهٔ پدری"), useUnmergedTree = true).assertExists()
+        compose.onNode(hasContentDescription("عضو خانواده: سارا محمدی"), useUnmergedTree = true).assertExists()
+        assertEquals("بازسازی آشپزخانهٔ خانهٔ پدری", statementTag(chips[0]).text)
+        assertEquals("سارا محمدی", statementTag(chips[1]).text)
     }
 
     @Test

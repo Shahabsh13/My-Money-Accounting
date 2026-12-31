@@ -66,6 +66,8 @@ object TransactionsFormatter {
         correctedNumber = item.correctedBy?.let(Numbers::toPersianDigits),
         checkText = item.checkStatus?.let { "وضعیت چک: " + it.removePrefix("چک ") },
         icon = item.icon,
+        project = item.project,
+        family = item.familyMember,
     )
 
     /** `te(x)`: ارقام لاتین ← فارسی. */

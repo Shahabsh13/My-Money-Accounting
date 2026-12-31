@@ -19,9 +19,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -67,22 +68,63 @@ fun ReportDrillDownScreen(
     onDocument: (Int) -> Unit = {},
 ) {
     val chart = drill.chart
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.statusBars)
-            .verticalScroll(rememberScrollState())
-            .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
+    val days = remember(drill.rows, chart.side) { drillDays(drill.rows, chart.side) }
+    // UI-M4 (نمونهٔ طراحی ۴، تأیید مالک ۲۰۲۶-۱۲-۳۱): صفحه یک `LazyColumn` است تا سربرگ روزهای فهرست «تراکنش‌های «X»» مثل صورتحساب‌ها
+    // چسبان باشد؛ سربرگ، دوره، جمع و نمودار بالای فهرست همان قبل‌اند.
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).testTag(DRILL_LIST_TAG),
+        contentPadding = PaddingValues(bottom = 105.dp),
     ) {
-        DrillHeader(drill, palette, extras, onBack)
-        Spacer(Modifier.height(15.dp))
-        PeriodRow(chart, palette, onPrevious, onNext, onOpenSheet)
-        Spacer(Modifier.height(15.dp))
-        DrillSummary(chart, palette)
-        Spacer(Modifier.height(15.dp))
-        ChartCard(chart, palette, extras, onChartMode, onDay, onPrevious, onNext)
-        Spacer(Modifier.height(15.dp))
-        DocumentsCard(drill, palette, extras, onDocument)
+        item(key = "drill-top") {
+            Column(Modifier.padding(start = 15.dp, end = 15.dp, top = 15.dp)) {
+                DrillHeader(drill, palette, extras, onBack)
+                Spacer(Modifier.height(15.dp))
+                PeriodRow(chart, palette, onPrevious, onNext, onOpenSheet)
+                Spacer(Modifier.height(15.dp))
+                DrillSummary(chart, palette)
+                Spacer(Modifier.height(15.dp))
+                ChartCard(chart, palette, extras, onChartMode, onDay, onPrevious, onNext)
+                Spacer(Modifier.height(15.dp))
+                DocumentsTitle(drill, extras)
+            }
+        }
+        if (drill.rows.isEmpty()) {
+            item(key = "drill-empty") { Box(Modifier.padding(horizontal = 15.dp, vertical = 6.dp)) { EmptyBox(drill.emptyText, palette) } }
+        } else {
+            statementDays(days, chart.themeRaw, palette.Page, 15.dp, onDocument, keyPrefix = "drill", notesToggle = false)
+        }
+    }
+}
+
+/** برچسب آزمون فهرست ریز سرفصل. */
+internal const val DRILL_LIST_TAG = "drill-list"
+
+/**
+ * UI-M4: ردیف‌های «تراکنش‌های «X»» به قالب صورتحساب — هر سرگروه تاریخ (۱۰۵، «دوشنبه، ۱۷ آذر ۱۴۰۵») یک روز؛ نام حساب سطر ۱،
+ * توضیح سطر ۲ خاکستری، مبلغ با رنگ سمت گزارش (هزینه قرمز، درآمد سبز)، ⚠ مبلغ نامعتبر همان؛ بی ماندهٔ لحظه‌ای.
+ */
+internal fun drillDays(rows: List<ReportDrillDownRowUi>, side: com.maymoney.app.domain.model.ReportSide): List<StatementDay> {
+    var heading = ""
+    val tone = if (side == com.maymoney.app.domain.model.ReportSide.INCOME) "emerald" else "rose"
+    val mapped = rows.mapIndexed { i, r ->
+        r.dateHeading?.let { heading = it }
+        StatementRowUi(
+            key = "drill-${r.position}-$i", position = r.position, dateText = heading, amountText = r.amountText, amountTone = tone,
+            runningText = "", natureText = null, natureTone = "", partyIcon = r.glyph, partyLogo = r.logo, partyName = r.bank,
+            notes = r.description.takeIf { it.isNotEmpty() }, chips = emptyList(), reversal = false, invalidAmount = r.invalidAmount,
+        )
+    }
+    return StatementDays.group(mapped)
+}
+
+/** عنوان «تراکنش‌های «X»» و شمار اسناد بالای روزها. */
+@Composable
+private fun DocumentsTitle(drill: ReportDrillDownUiState, extras: ReportsExtrasPalette) {
+    Row(Modifier.fillMaxWidth().height(24.5.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        WebText(drill.title, 15f, extras.ListTitle, FontWeight.Black, lineHeight = 22.5f)
+        Box(Modifier.box(extras.CountBg, extras.CountBorder, 50.dp).padding(horizontal = 9.375.dp + 1.dp, vertical = 3.75.dp + 1.dp)) {
+            WebText(drill.countText, 11.25f, extras.CountText, FontWeight.Bold, lineHeight = 15f)
+        }
     }
 }
 
@@ -151,101 +193,6 @@ private fun DrillSummary(state: ReportsUiState, palette: ReportsPalette) {
                     WebText(state.summaryAmount, 11.25f, roleColor(state.diffAmountRole, palette), FontWeight.Black, lineHeight = 15f)
                 }
             }
-        }
-    }
-}
-
-/** کارت «تراکنش‌های «X»» (`rounded-3xl p-4` که 235 آن را `12px 14px` و شعاع ۲۴ می‌کند). */
-@Composable
-private fun DocumentsCard(drill: ReportDrillDownUiState, palette: ReportsPalette, extras: ReportsExtrasPalette, onDocument: (Int) -> Unit) {
-    Column(Modifier.fillMaxWidth().box(extras.ListCard, extras.ListCardBorder, 24.dp).padding(horizontal = 14.dp + 1.dp, vertical = 12.dp + 1.dp)) {
-        Row(Modifier.fillMaxWidth().height(24.5.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            WebText(drill.title, 15f, extras.ListTitle, FontWeight.Black, lineHeight = 22.5f)
-            Box(Modifier.box(extras.CountBg, extras.CountBorder, 50.dp).padding(horizontal = 9.375.dp + 1.dp, vertical = 3.75.dp + 1.dp)) {
-                WebText(drill.countText, 11.25f, extras.CountText, FontWeight.Bold, lineHeight = 15f)
-            }
-        }
-        Spacer(Modifier.height(15.dp))
-        if (drill.rows.isEmpty()) {
-            EmptyBox(drill.emptyText, palette)
-        } else {
-            Column(Modifier.fillMaxWidth()) {
-                drill.rows.forEach { row -> DocumentRow(row, extras) { onDocument(row.position) } }
-            }
-        }
-    }
-}
-
-/**
- * یک ردیف (121): سرگروه تاریخ ۲۴٫۵ (`7px 4px 1px`، خط ۱px تا ۶px پیش از متن) + ۳ + فاصلهٔ ۲، جعبهٔ ردیف با حاشیهٔ ۲ بالا و پایین.
- */
-@Composable
-private fun DocumentRow(row: ReportDrillDownRowUi, extras: ReportsExtrasPalette, onClick: () -> Unit) {
-    Column(Modifier.fillMaxWidth().background(extras.ListRow).tap(onClick)) {
-        val heading = row.dateHeading
-        if (heading != null) {
-            // `.hesabno-simple-report-date-group` جعبهٔ flex با `gap: 6px` است: هر واژه (و span ارقام 238) یک آیتم جداست.
-            Row(
-                Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 7.dp, bottom = 1.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                heading.split(' ').filter { it.isNotEmpty() }.forEach { word ->
-                    WebText(word, 11f, extras.DateText, FontWeight.Black, lineHeight = 16.5f)
-                }
-                Box(Modifier.weight(1f).height(1.dp).background(extras.DateLine))
-            }
-            Spacer(Modifier.height(3.dp + 2.dp))
-        }
-        Spacer(Modifier.height(2.dp))
-        Column(Modifier.fillMaxWidth().box(extras.RowBox, extras.RowBoxBorder, 14.dp).padding(horizontal = 8.dp + 1.dp, vertical = 7.dp + 1.dp)) {
-            Row(
-                Modifier.fillMaxWidth().height(18.8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Row(Modifier.weight(1f, fill = false), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    AccountMark(row, extras)
-                    WebText(row.bank, 11f, extras.Bank, FontWeight.Black, lineHeight = 14.85f, overflow = TextOverflow.Ellipsis)
-                }
-                Spacer(Modifier.size(7.5.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(5.625.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (row.invalidAmount) {
-                        WebText(
-                            "⚠", 10f, extras.InvalidBadge, FontWeight.Black, lineHeight = 13.5f,
-                            modifier = Modifier.semantics { contentDescription = INVALID_AMOUNT_LABEL },
-                        )
-                    }
-                    WebText(row.amountText, 10f, extras.Amount, FontWeight.Black, lineHeight = 13.5f)
-                    WebText("‹", 13.125f, extras.Arrow, extras.ArrowWeight, lineHeight = 18.75f)
-                }
-            }
-            if (row.description.isNotEmpty()) {
-                Spacer(Modifier.height(2.dp + 1.dp))
-                WebText(
-                    row.description, 9f, extras.Description, FontWeight.Normal, lineHeight = 12.15f,
-                    modifier = Modifier.padding(horizontal = 4.dp), overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-        Spacer(Modifier.height(2.dp))
-    }
-}
-
-/** نشان حساب 139: جعبهٔ ۱۸dp با حاشیهٔ ۱ و شعاع ۶؛ لوگوی بانک ۱۲dp (img ۱۶ با padding ۲) یا شکلک ۱۲px. */
-@Composable
-private fun AccountMark(row: ReportDrillDownRowUi, extras: ReportsExtrasPalette) {
-    val logo = row.logo
-    val bitmap = remember(logo) { logo?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() } }
-    val shape = RoundedCornerShape(6.dp)
-    Box(
-        Modifier.size(18.dp).clip(shape).background(extras.MarkBg).border(1.dp, extras.MarkBorder, shape),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (bitmap != null) {
-            Image(bitmap, row.bank, Modifier.padding(3.dp).fillMaxSize(), contentScale = ContentScale.Fit)
-        } else {
-            WebText(row.glyph, 12f, extras.Bank, FontWeight.Normal, lineHeight = 12f)
         }
     }
 }

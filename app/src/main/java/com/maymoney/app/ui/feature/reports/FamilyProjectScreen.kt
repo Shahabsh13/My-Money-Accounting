@@ -16,9 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -66,17 +65,26 @@ fun FamilyProjectScreen(
         LocalWebTextMetrics provides true,
         LocalWebTabularDigits provides true,
     ) {
+        val main = p.mainSolid
+        // UI-M4 (نمونهٔ طراحی ۴، تأیید مالک ۲۰۲۶-۱۲-۳۱): یک `LazyColumn` تا ردیف‌های «جزئیات X» به قالب صورتحساب با سربرگ روز چسبان
+        // بیایند؛ سربرگ، زبانه‌ها، نمای کلی و فهرست موردها همان قبل‌اند.
         Box(modifier.fillMaxSize().background(p.Shell)) {
-            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).verticalScroll(rememberScrollState())) {
+            LazyColumn(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).background(main).testTag(FAMILY_LIST_TAG)) {
                 if (state.loaded) {
-                    Header(state, p, onClose)
-                    Column(Modifier.fillMaxWidth().background(p.Main).padding(start = 14.dp, end = 14.dp, top = 15.dp, bottom = 30.dp)) {
-                        Tabs(state.project, p, onTab)
-                        Spacer(Modifier.height(13.dp))
-                        Overview(state, p)
-                        Spacer(Modifier.height(13.dp))
-                        ListCard(state, p, onSelect)
+                    item(key = "family-head") { Header(state, p, onClose) }
+                    item(key = "family-body") {
+                        Column(Modifier.fillMaxWidth().background(p.Main).padding(start = 14.dp, end = 14.dp, top = 15.dp, bottom = 6.dp)) {
+                            Tabs(state.project, p, onTab)
+                            Spacer(Modifier.height(13.dp))
+                            Overview(state, p)
+                            Spacer(Modifier.height(13.dp))
+                            ListCard(state, p, onSelect)
+                        }
                     }
+                    state.detail?.takeIf { it.emptyText == null && it.rows.isNotEmpty() }?.let { detail ->
+                        statementDays(familyDays(detail), state.themeRaw, main, 14.dp, onRow = null, keyPrefix = "family")
+                    }
+                    item(key = "family-end") { Spacer(Modifier.height(24.dp)) }
                 }
             }
         }
@@ -92,6 +100,9 @@ internal class FamilyPalette private constructor(private val light: Boolean) {
 
     val Shell = c(0xFF20262D, 0xFFEDF4F7)
     val Main = c(0x0020262D, 0xFFDFE8EE)
+
+    /** UI-M4: زمینهٔ کدر بخش اصلی (در تیره [Main] شفاف است و پوسته دیده می‌شود) برای سربرگ چسبان روزها و نوار پایین سیستم. */
+    val mainSolid: Color get() = if (Main.alpha == 0f) Shell else Main
     val Header = c(0xFF252D35, 0xFFF7FBFC)
     val HeaderLine = c(0xFF3B4650, 0xFFC0D0D9)
     val Close = Color(0xFF303A43)
@@ -384,33 +395,35 @@ private fun Detail(detail: FamilyDetailUi, p: FamilyPalette) {
                 }
             }
         }
-        Spacer(Modifier.height(10.dp))
         val empty = detail.emptyText
         if (empty != null) {
+            Spacer(Modifier.height(10.dp))
             WebText(empty, 10f, p.Sub, lineHeight = 15f)
-        } else {
-            EiStack(0.dp, heights = detail.rows.mapIndexed { i, _ -> if (i == detail.rows.lastIndex) 31.dp else 32.dp }) {
-                detail.rows.forEachIndexed { i, r -> DetailRow(r, i == detail.rows.lastIndex, p) }
-            }
         }
+        // UI-M4: ردیف‌ها زیر همین کارت به قالب صورتحساب ([familyDays]، سربرگ روز چسبان) می‌آیند.
     }
 }
 
-@Composable
-private fun DetailRow(row: FamilyDetailRowUi, last: Boolean, p: FamilyPalette) {
-    Row(
-        Modifier.fillMaxWidth().height(if (last) 31.dp else 32.dp).then(if (last) Modifier else Modifier.bottomLine(p.RowLine)).padding(top = 8.dp, bottom = if (last) 8.dp else 9.dp)
-            .testTag("family-detail-row"),
-        horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Row(Modifier.weight(1f)) {
-            WebText(row.date, 10f, p.RowDate, p.w(FontWeight.Normal), lineHeight = 15f)
-            WebText(" · ${row.title}", 10f, p.Strong, p.w(FontWeight.Normal), lineHeight = 15f)
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (row.invalidAmount) Invalid(p, 10f)
-            WebText("${row.sign} ${row.digits} ریال", 10f, p.Strong, FontWeight.Bold, lineHeight = 15f)
-        }
-    }
+/** برچسب آزمون فهرست «اعضای خانواده و پروژه‌ها». */
+internal const val FAMILY_LIST_TAG = "family-list"
+
+/** B193: رنگ پایین «اعضای خانواده و پروژه‌ها» برای نوار پایین سیستم (D1) بیرون از بسته. */
+object FamilyProjectScreenColors {
+    fun bottom(themeRaw: String?): Color = FamilyPalette.forTheme(themeRaw).mainSolid
 }
 
+/**
+ * UI-M4: ردیف‌های «جزئیات X» به قالب صورتحساب — تاریخ نسبی (۱۰۵) سربرگ روز، عنوان سند سطر ۱، مبلغ با علامت (+ سبز، − قرمز، ⇄ خنثی)
+ * و ⚠ مبلغ نامعتبر؛ بی ماندهٔ لحظه‌ای و بی لمس (مثل WebView).
+ */
+internal fun familyDays(detail: FamilyDetailUi): List<StatementDay> = StatementDays.group(
+    detail.rows.mapIndexed { i, r ->
+        val tone = when (r.sign) { "+" -> "emerald"; "−", "-" -> "rose"; else -> "zero" }
+        val icon = when (r.sign) { "+" -> "📈"; "−", "-" -> "📉"; else -> "🔁" }
+        StatementRowUi(
+            key = "family-${r.position}-$i", position = r.position, dateText = r.date, amountText = "${r.sign} ${r.digits} ریال", amountTone = tone,
+            runningText = "", natureText = null, natureTone = "", partyIcon = icon, partyLogo = null, partyName = r.title,
+            notes = null, chips = emptyList(), reversal = false, invalidAmount = r.invalidAmount,
+        )
+    },
+)

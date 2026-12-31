@@ -52,6 +52,9 @@ import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.feature.home.HomePalette
 import com.maymoney.app.ui.feature.home.LocalAmountStyling
 import com.maymoney.app.ui.feature.home.LocalHomePalette
+import com.maymoney.app.ui.feature.home.RowTag
+import com.maymoney.app.ui.feature.home.RowTagKind
+import com.maymoney.app.ui.feature.home.RowTagsLine
 import com.maymoney.app.ui.feature.home.WebText
 import com.maymoney.app.ui.feature.home.homeCard
 import com.maymoney.app.ui.theme.Vazirmatn
@@ -126,14 +129,19 @@ internal fun LazyListScope.statementDays(
     themeRaw: String?,
     page: Color,
     horizontal: androidx.compose.ui.unit.Dp,
-    onRow: (Int) -> Unit,
+    /** لمس ردیف (ترتیب سند)؛ null ⇒ ردیف لمس ندارد (مثل جزئیات «اعضای خانواده و پروژه‌ها» در WebView). */
+    onRow: ((Int) -> Unit)?,
+    /** UI-M4: پیشوند کلید ردیف‌ها وقتی دو فهرست روز در یک `LazyColumn` هستند. */
+    keyPrefix: String = "day",
+    /** لمس توضیحات ⇒ متن کامل (صورتحساب‌ها)؛ false ⇒ لمس توضیحات همان لمس ردیف است (ریز سرفصل: باز کردن سند). */
+    notesToggle: Boolean = true,
 ) {
     days.forEachIndexed { index, day ->
-        stickyHeader(key = "day-h-$index-${day.dateText}", contentType = "statement-day-header") {
+        stickyHeader(key = "$keyPrefix-h-$index-${day.dateText}", contentType = "statement-day-header") {
             StatementThemed(themeRaw) { DayHeader(day, page, horizontal) }
         }
-        item(key = "day-c-$index-${day.dateText}", contentType = "statement-day-card") {
-            StatementThemed(themeRaw) { DayCard(day, horizontal, onRow) }
+        item(key = "$keyPrefix-c-$index-${day.dateText}", contentType = "statement-day-card") {
+            StatementThemed(themeRaw) { DayCard(day, horizontal, onRow, notesToggle) }
         }
     }
 }
@@ -169,23 +177,28 @@ private fun DayHeader(day: StatementDay, page: Color, horizontal: androidx.compo
 }
 
 @Composable
-private fun DayCard(day: StatementDay, horizontal: androidx.compose.ui.unit.Dp, onRow: (Int) -> Unit) {
+private fun DayCard(day: StatementDay, horizontal: androidx.compose.ui.unit.Dp, onRow: ((Int) -> Unit)?, notesToggle: Boolean = true) {
     val k = StatementListColors(LocalHomePalette.current)
     Column(Modifier.padding(horizontal = horizontal).padding(bottom = 4.dp).fillMaxWidth().homeCard(RoundedCornerShape(16.dp))) {
         day.rows.forEachIndexed { i, r ->
             if (i > 0) Box(Modifier.padding(start = 52.dp, end = 12.dp).fillMaxWidth().height(1.dp).background(k.divider))
-            CompactRow(r, k) { onRow(r.position) }
+            CompactRow(r, k, onRow?.let { tap -> { tap(r.position) } }, notesToggle)
         }
     }
 }
 
-/** ردیف فشردهٔ صورتحساب (حدود ۴۸dp بی توضیحات / ۶۲dp با توضیحات؛ پیش‌تر ۷۷ تا ۱۳۷dp). */
+/**
+ * ردیف فشردهٔ صورتحساب (حدود ۴۸dp بی توضیحات / ۶۲dp با توضیحات؛ پیش‌تر ۷۷ تا ۱۳۷dp). UI-M4 (N18، تأیید مالک ۲۰۲۶-۱۲-۳۱): سطر ۱ نام
+ * طرف حساب، سطر ۲ توضیحات خاکستری تک‌سطری (لمس ⇒ کامل)، سطر ۳ برچسب‌ها (پروژه/عضو/چک/اصلاحیه) در خط خودشان که اگر جا نشوند افقی
+ * پیمایش می‌شوند (پیش‌تر توضیحات و چیپ‌ها یک سطر نشکن مشترک داشتند و چیپ‌ها توضیحات را می‌فشردند یا بیرون می‌زدند). [onClick] null ⇒
+ * ردیف لمس ندارد. [CompactRow] با ماندهٔ خالی (`runningText` = "") سطر مانده را نمی‌کشد (ریز سرفصل، جزئیات اعضا/پروژه‌ها).
+ */
 @Composable
-internal fun CompactRow(r: StatementRowUi, k: StatementListColors, onClick: () -> Unit) {
+internal fun CompactRow(r: StatementRowUi, k: StatementListColors, onClick: (() -> Unit)?, notesToggle: Boolean = true) {
     var expanded by rememberSaveable(r.key) { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth().then(if (r.reversal) Modifier.background(k.reversalTint) else Modifier)
-            .clickable(onClick = onClick).testTag("statement-row").padding(horizontal = 12.dp, vertical = 8.dp),
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).testTag("statement-row").padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(30.dp).clip(RoundedCornerShape(10.dp)).background(k.chipTint(r.amountTone).copy(alpha = k.home.IconChipAlpha)), contentAlignment = Alignment.Center) {
@@ -195,25 +208,21 @@ internal fun CompactRow(r: StatementRowUi, k: StatementListColors, onClick: () -
         Column(Modifier.weight(1f)) {
             WebText(r.partyName, 11.25f, k.name, FontWeight.Bold, lineHeight = 16.5f, overflow = TextOverflow.Ellipsis)
             val notes = r.notes
-            if (notes != null || r.chips.isNotEmpty()) {
+            if (notes != null) {
                 Spacer(Modifier.height(1.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (notes != null) {
-                        val toggle = Modifier.clickable { expanded = !expanded }.semantics { contentDescription = if (expanded) "کوتاه کردن توضیحات" else "نمایش کامل توضیحات" }
-                        Box(Modifier.weight(1f, fill = false).then(toggle).testTag("statement-row-notes")) {
-                            Text(
-                                notes,
-                                maxLines = if (expanded) Int.MAX_VALUE else 1,
-                                overflow = TextOverflow.Ellipsis,
-                                style = TextStyle(fontFamily = Vazirmatn, fontSize = 10.sp, lineHeight = 15.sp, color = k.notes, fontWeight = k.home.InheritedWeight, textDirection = TextDirection.Rtl),
-                            )
-                        }
-                    }
-                    r.chips.forEach { c ->
-                        Spacer(Modifier.width(5.dp))
-                        MiniChip(c, k)
-                    }
+                val toggle = if (!notesToggle) Modifier else Modifier.clickable { expanded = !expanded }.semantics { contentDescription = if (expanded) "کوتاه کردن توضیحات" else "نمایش کامل توضیحات" }
+                Box(Modifier.then(toggle).testTag("statement-row-notes")) {
+                    Text(
+                        notes,
+                        maxLines = if (expanded) Int.MAX_VALUE else 1,
+                        overflow = TextOverflow.Ellipsis,
+                        style = TextStyle(fontFamily = Vazirmatn, fontSize = 10.sp, lineHeight = 15.sp, color = k.notes, fontWeight = k.home.InheritedWeight, textDirection = TextDirection.Rtl),
+                    )
                 }
+            }
+            if (r.chips.isNotEmpty()) {
+                Spacer(Modifier.height(3.dp))
+                RowTagsLine(r.chips.map(::statementTag))
             }
         }
         Spacer(Modifier.width(8.dp))
@@ -222,16 +231,29 @@ internal fun CompactRow(r: StatementRowUi, k: StatementListColors, onClick: () -
                 if (r.invalidAmount) WebText("⚠", 11.25f, k.amber, FontWeight.Black, lineHeight = 15f, modifier = Modifier.semantics { contentDescription = INVALID_AMOUNT_LABEL })
                 WebText(r.amountText, 12f, k.tone(r.amountTone), FontWeight.Bold, lineHeight = 16.5f, mono = true)
             }
-            Spacer(Modifier.height(1.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                WebText(r.runningText, 9.75f, k.running, FontWeight.Medium, lineHeight = 14f, mono = true)
-                r.natureText?.let {
-                    Spacer(Modifier.width(3.dp))
-                    NatureMark(it, r.natureTone, k)
+            if (r.runningText.isNotEmpty()) {
+                Spacer(Modifier.height(1.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    WebText(r.runningText, 9.75f, k.running, FontWeight.Medium, lineHeight = 14f, mono = true)
+                    r.natureText?.let {
+                        Spacer(Modifier.width(3.dp))
+                        NatureMark(it, r.natureTone, k)
+                    }
                 }
             }
         }
     }
+}
+
+/**
+ * UI-M4 (N18): برچسب صورتحساب ⇒ چیپ خط برچسب‌ها. پیشوندهای «پروژه:» و «عضو خانواده:» جایشان را به آیکون پوشه/افراد می‌دهند (متن کامل
+ * در توضیح دسترس‌پذیری می‌ماند).
+ */
+internal fun statementTag(c: StatementChipUi): RowTag = when (c.kind) {
+    "project" -> RowTag(RowTagKind.Project, c.text.removePrefix("پروژه:").trim(), c.text)
+    "family" -> RowTag(RowTagKind.Family, c.text.removePrefix("عضو خانواده:").trim(), c.text)
+    "reversal" -> RowTag(RowTagKind.Reversal, c.text)
+    else -> RowTag(RowTagKind.Check, c.text)
 }
 
 @Composable
@@ -247,25 +269,6 @@ private fun NatureMark(text: String, tone: String, k: StatementListColors) {
     val color = when (tone) { "bed" -> k.emerald; "bes" -> k.rose; else -> k.muted }
     Box(Modifier.clip(RoundedCornerShape(4.dp)).background(color.copy(alpha = 0.12f)).padding(horizontal = 3.dp), contentAlignment = Alignment.Center) {
         WebText(text, 8.5f, color, FontWeight.Bold, lineHeight = 12f)
-    }
-}
-
-/** برچسب پروژه/عضو/چک/اصلاحیه به شکل چیپ کوچک هم‌خط توضیحات. */
-@Composable
-private fun MiniChip(c: StatementChipUi, k: StatementListColors) {
-    val (icon, tint) = when (c.kind) {
-        "project" -> Lucide.FolderKanban to k.home.Purple.icon
-        "family" -> Lucide.Users to k.home.Sky.icon
-        "reversal" -> Lucide.RotateCcw to k.amber
-        else -> Lucide.FileCheck2 to k.amber
-    }
-    Row(
-        Modifier.clip(RoundedCornerShape(5.dp)).background(tint.copy(alpha = k.home.IconChipAlpha)).padding(horizontal = 4.dp, vertical = 1.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        LucideIcon(icon, 9.dp, tint)
-        Spacer(Modifier.width(2.dp))
-        WebText(c.text, 8.75f, tint, FontWeight.Bold, lineHeight = 12f)
     }
 }
 

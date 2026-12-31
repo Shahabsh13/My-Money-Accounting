@@ -17,4 +17,7 @@ data class TransactionListItem(
     val checkStatus: String?,
     val incomeCheck: Boolean,
     val icon: TransactionListIcon,
+    /** B192 (N17): پروژه و عضو خانوادهٔ صریح سند (`A.project`/`A.familyMember`؛ خالی ⇒ null) برای چیپ‌های ردیف بسته. */
+    val project: String? = null,
+    val familyMember: String? = null,
 )

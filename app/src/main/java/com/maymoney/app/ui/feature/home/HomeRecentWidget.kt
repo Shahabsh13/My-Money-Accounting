@@ -54,13 +54,9 @@ internal fun RecentTransactionsWidget(rows: List<RecentRowUi>, onAction: (HomeAc
             onAction(HomeAction.AllTransactions)
         },
     ) {
-        val shape = RoundedCornerShape(15.dp)
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .homeInset(shape)
-                .padding(1.dp),
-        ) {
+        // UI-M4 (نمونهٔ طراحی ۴، تأیید مالک ۲۰۲۶-۱۲-۳۱): ردیف‌ها مستقیم روی سطح کارت با جداکنندهٔ نازک (مثل صورتحساب و تراکنش‌ها)،
+        // بی جعبهٔ درونی و حاشیه؛ چیپ آیکون یک‌دست و «ریال» کم‌رنگ‌تر (LocalAmountStyling خانه).
+        Column(modifier = Modifier.fillMaxWidth()) {
             if (rows.isEmpty()) {
                 WidgetEmptyBox(
                     "تراکنشی ثبت نشده",
@@ -70,7 +66,7 @@ internal fun RecentTransactionsWidget(rows: List<RecentRowUi>, onAction: (HomeAc
                 )
             } else {
                 rows.forEachIndexed { index, row ->
-                    if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(HomeColors.ListDivider))
+                    if (index > 0) Box(Modifier.padding(start = 50.dp).fillMaxWidth().height(1.dp).background(HomeColors.RecentDivider))
                     RecentRow(row) { onOpenTransaction(row.position) }
                 }
             }
@@ -94,13 +90,13 @@ private fun RecentRow(row: RecentRowUi, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(HomeColors.ListRowBackground)
+            .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
-            .padding(13.125.dp),
+            .padding(horizontal = 4.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(11.25.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        RecentIconBox(row.icon)
+        RecentIconBox(row.icon, kindColor(row.kind))
         Column(modifier = Modifier.weight(1f)) {
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(5.625.dp),
@@ -122,41 +118,40 @@ private fun RecentRow(row: RecentRowUi, onClick: () -> Unit) {
                 }
             }
             WebText(
-                row.account, 10f, HomeColors.TextMuted, HomeColors.InheritedWeight, lineHeight = 15f,
-                modifier = Modifier.padding(top = 3.75.dp), overflow = TextOverflow.Ellipsis,
+                row.account, 10f, HomeColors.RecentMuted, HomeColors.InheritedWeight, lineHeight = 15f,
+                modifier = Modifier.padding(top = 2.dp), overflow = TextOverflow.Ellipsis,
             )
         }
         Column(horizontalAlignment = Alignment.End) {
-            WebText(row.amountText, 11.25f, kindColor(row.kind), FontWeight.Black, lineHeight = 15f)
-            WebText(row.dateText, 10f, HomeColors.TextMuted, lineHeight = 15f, modifier = Modifier.padding(top = 1.875.dp))
+            WebText(row.amountText, 11.75f, kindColor(row.kind), FontWeight.Bold, lineHeight = 16f, mono = true)
+            WebText(row.dateText, 9.75f, HomeColors.RecentMuted, lineHeight = 14f, modifier = Modifier.padding(top = 1.dp))
         }
     }
 }
 
-/** مربع ۴۴px (`w-11 h-11`) با ظاهر `.hesabno-recent-account-logo` (235). */
+/** UI-M4 (D6): چیپ آیکون یک‌دست ۳۴dp با زمینهٔ کم‌رنگ هم‌خانوادهٔ نوع سند (پیش‌تر مربع ۴۴px با حاشیه). */
 @Composable
-private fun RecentIconBox(icon: RecentIcon) {
-    val shape = RoundedCornerShape(15.dp)
+private fun RecentIconBox(icon: RecentIcon, tint: Color) {
+    val shape = RoundedCornerShape(11.dp)
     Box(
         modifier = Modifier
-            .size(41.25.dp)
+            .size(34.dp)
             .clip(shape)
-            .background(HomeColors.RecentLogoBg)
-            .border(1.dp, HomeColors.RecentLogoBorder, shape),
+            .background(tint.copy(alpha = HomeColors.IconChipAlpha)),
         contentAlignment = Alignment.Center,
     ) {
         when (icon) {
             is RecentIcon.Glyph -> Text(
                 icon.text,
-                style = TextStyle(fontSize = 22.sp, lineHeight = 22.sp, textAlign = TextAlign.Center),
+                style = TextStyle(fontSize = 17.sp, lineHeight = 17.sp, textAlign = TextAlign.Center),
             )
-            RecentIcon.Loan -> LoanLogo(Modifier.size(30.dp))
+            RecentIcon.Loan -> LoanLogo(Modifier.size(24.dp))
             is RecentIcon.Bank -> {
                 val bitmap = remember(icon.logo) { BitmapFactory.decodeByteArray(icon.logo, 0, icon.logo.size)?.asImageBitmap() }
                 val markShape = RoundedCornerShape(6.dp)
                 Box(
                     modifier = Modifier
-                        .size(28.dp)
+                        .size(24.dp)
                         .clip(markShape)
                         .background(HomeColors.BankMarkBg)
                         .border(1.dp, HomeColors.BankMarkBorder, markShape)

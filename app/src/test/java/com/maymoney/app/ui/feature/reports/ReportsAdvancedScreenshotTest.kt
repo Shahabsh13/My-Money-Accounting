@@ -7,6 +7,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -116,8 +118,10 @@ class ReportsAdvancedScreenshotTest {
         compose.onNodeWithText("تراکنش‌های «خوراک»").assertExists()
         compose.onNodeWithText("هزینه آذر ۱۴۰۵").assertExists()
         assertEquals(2, compose.onAllNodesWithText("۱,۳۷۰,۰۰۰ ریال").fetchSemanticsNodes().size)
-        // سرگروه تاریخ واژه به واژه (فاصلهٔ flex ۶px مثل 235).
-        compose.onNodeWithText("دوشنبه،").assertExists()
+        // UI-M4 (نمونهٔ طراحی ۴): سرگروه تاریخ (۱۰۵، با روز هفته) سربرگ روز چسبان قالب صورتحساب است (پیش‌تر واژه به واژه).
+        val dayHeaders = compose.onAllNodesWithTag(DAY_HEADER_TAG, useUnmergedTree = true).fetchSemanticsNodes()
+        assertTrue(dayHeaders.isNotEmpty())
+        compose.onNode(hasContentDescription("تاریخ دوشنبه،", substring = true), useUnmergedTree = true).assertExists()
         compose.onNodeWithText("سند 29").assertExists()
         val bitmap = capture("reports-drill-${if (dark) "dark" else "light"}")
         if (dark) {
@@ -133,19 +137,26 @@ class ReportsAdvancedScreenshotTest {
         return bitmap
     }
 
+    /** UI-M4: پیکسل سطح کارت روز (سطح [com.maymoney.app.ui.feature.home.homeCard]) درون نخستین ردیف سند، نزدیک لبهٔ راست. */
+    private fun rowSurface(bitmap: Bitmap, expected: Long) {
+        val density = compose.activity.resources.displayMetrics.density
+        val row = compose.onAllNodesWithTag("statement-row", useUnmergedTree = true).fetchSemanticsNodes().first().boundsInRoot
+        assertPixel(bitmap, row.right / density - 4f, (row.top + row.bottom) / 2f / density, expected)
+    }
+
     @Test
     fun drillDark() {
         val bitmap = drill(true)
         assertPixel(bitmap, 5f, 5f, 0xFF0B111A)
-        // کارت فهرست #202833 کنار لبهٔ راست، جعبهٔ ردیف #252C35.
-        assertPixel(bitmap, 371f, 530f, 0xFF202833)
+        // UI-M4: ردیف‌ها روی کارت روز قالب صورتحساب (سطح کارت تیره #19202A؛ پیش‌تر کارت فهرست #202833).
+        rowSurface(bitmap, 0xFF19202A)
     }
 
     @Test
     fun drillLight() {
         val bitmap = drill(false)
         assertPixel(bitmap, 5f, 5f, 0xFFDFE8EE)
-        assertPixel(bitmap, 371f, 530f, 0xFFE3EDF2)
+        rowSurface(bitmap, 0xFFFFFFFF)
     }
 
     private fun drillDaily(dark: Boolean) {

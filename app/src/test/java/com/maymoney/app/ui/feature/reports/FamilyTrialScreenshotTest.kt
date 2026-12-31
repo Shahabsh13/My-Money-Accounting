@@ -12,6 +12,8 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.test.performSemanticsAction
 import com.maymoney.app.ui.components.SemanticsBoundsDump
 import java.io.File
@@ -165,6 +167,26 @@ class FamilyTrialScreenshotTest {
         if (view == "period") compose.onNodeWithText("فیلتر بازه زمانی").assertExists()
         assertEquals(0, setup.stored.writes)
         assertTrue(setup.advanced.keysRead.none { it == "hesabno:currency" })
+    }
+
+    /**
+     * B193 (N16، UI-M4): ترازنامهٔ آزمایشی صفحهٔ تمام‌صفحه است و نوار زبانه‌ها (خانه/تراکنش‌ها/گزارش‌ها/بیشتر) را نشان نمی‌دهد؛ پایین صفحه
+     * همان زمینهٔ صفحه است (نوار پایین سیستم هم همین رنگ را می‌گیرد، D1).
+     */
+    @Test
+    fun trialBalanceHidesTheTabBar() {
+        val setup = FamilyTrialUiTestData.setup()
+        showTrial(setup.trial)
+        compose.onNodeWithText("ترازنامه آزمایشی").assertExists()
+        listOf("خانه", "تراکنش‌ها", "بیشتر").forEach { label ->
+            assertEquals("tab \"$label\" must be hidden", 0, compose.onAllNodesWithText(label, useUnmergedTree = true).fetchSemanticsNodes().size)
+        }
+        val bitmap = capture("reports-trial-no-tabbar-dark")
+        // جای نوار ۶۴dp پیشین پایین صفحه (وسط افقی) اکنون زمینهٔ صفحه است.
+        val bottom = compose.activity.window.decorView.rootView.height / density
+        assertPixel(bitmap, 196f, bottom - 20f, 0xFF0B111A)
+        assertEquals(0xFF0B111A.toInt(), TrialBalanceScreenColors.page(null).toArgb())
+        assertEquals(0xFFDFE8EE.toInt(), TrialBalanceScreenColors.page("light").toArgb())
     }
 
     @Test fun trialDark() = trial(true, "main")

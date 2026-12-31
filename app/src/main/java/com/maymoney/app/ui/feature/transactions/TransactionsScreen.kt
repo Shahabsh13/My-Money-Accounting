@@ -2,6 +2,21 @@ package com.maymoney.app.ui.feature.transactions
 
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.stateDescription
+import com.maymoney.app.ui.feature.home.LocalAmountStyling
+import com.maymoney.app.ui.feature.home.RowTag
+import com.maymoney.app.ui.feature.home.RowTagKind
+import com.maymoney.app.ui.feature.home.RowTagsLine
+import com.maymoney.app.ui.feature.home.homeCard
+import com.maymoney.app.ui.motion.Motion
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -64,7 +79,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.paging.compose.LazyPagingItems
-import androidx.paging.compose.itemKey
 import com.maymoney.app.domain.model.RecentKind
 import com.maymoney.app.domain.model.TransactionListFilter
 import com.maymoney.app.domain.model.TransactionListIcon
@@ -88,6 +102,7 @@ import com.maymoney.app.ui.theme.Vazirmatn
  * سرصفحه و دکمهٔ فیلتر، کادر جست‌وجو و زبانه‌ها، سرتیتر هر روز (اسکریپت 207) و کارت بستهٔ هر سند.
  * ردیف‌ها با Paging 3 ([LazyPagingItems]) می‌آیند. padding هرجا border یک‌پیکسلی هست یک dp بیشتر است.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun TransactionsScreen(
     state: TransactionsUiState,
@@ -128,25 +143,36 @@ fun TransactionsScreen(
         // گذر میانی: دفتر تراکنش‌ها با مرجع موبایل سنجیده شده است.
         LocalWebTextMetrics provides true,
         LocalWebTabularDigits provides true,
+        // UI-M4: «ریال» کوچک‌تر/کم‌رنگ‌تر از عدد و صفر کم‌رنگ، مثل خانه و صورتحساب.
+        LocalAmountStyling provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(TransactionsColors.Main)) {
             LazyColumn(
                 state = listState,
-                modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars),
-                contentPadding = PaddingValues(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
+                modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).testTag(TRANSACTIONS_LIST_TAG),
+                // UI-M4: فاصلهٔ ۱۵dp بالا درون سرصفحه است تا سربرگ چسبان روز درست لبهٔ بالای فهرست بچسبد.
+                contentPadding = PaddingValues(start = 15.dp, end = 15.dp, top = 0.dp, bottom = 105.dp),
             ) {
-                item(key = "header") { PageHeader(state.countText, state.filterCount > 0, filterPalette, filterActions.onOpen) }
+                item(key = "header") { PageHeader(state.countText, state.filterCount > 0, filterPalette, filterActions.onOpen, Modifier.padding(top = 15.dp)) }
                 item(key = "search") { SearchPanel(state, onFilter, onQuery, filterPalette, filterActions.onClear) }
-                items(count = rows.itemCount, key = rows.itemKey { it.key }) { index ->
-                    when (val row = rows[index]) {
-                        is TransactionListRowUi.Day -> DayHeader(row)
-                        is TransactionListRowUi.Item -> {
-                            val open = state.expanded == row.position
-                            TransactionCard(row, open, if (open) state.card?.takeIf { it.position == row.position } else null, actions) {
-                                onOpenTransaction(row.position)
+                // UI-M4 (نمونهٔ طراحی ۴): سربرگ هر روز **چسبان** است (`stickyHeader`، مثل صورتحساب‌ها): هنگام پیمایش کارت‌های همان روز بالای
+                // فهرست می‌ماند و سربرگ روز بعد آن را نرم بالا می‌راند. نوع هر ردیف با `peek` (بی بارگذاری) خوانده می‌شود؛ محتوا با `rows[i]`.
+                for (index in 0 until rows.itemCount) {
+                    when (val peeked = rows.peek(index)) {
+                        is TransactionListRowUi.Day -> stickyHeader(key = peeked.key, contentType = "tx-day") {
+                            DayHeader((rows[index] as? TransactionListRowUi.Day) ?: peeked, TransactionsColors.Main)
+                        }
+                        else -> item(key = peeked?.key ?: "tx-pending-$index", contentType = "tx-card") {
+                            when (val row = rows[index]) {
+                                is TransactionListRowUi.Item -> {
+                                    val open = state.expanded == row.position
+                                    TransactionCard(row, open, if (open) state.card?.takeIf { it.position == row.position } else null, actions) {
+                                        onOpenTransaction(row.position)
+                                    }
+                                }
+                                else -> Unit
                             }
                         }
-                        null -> Unit
                     }
                 }
                 state.errorMessage?.let { message -> item(key = "error") { WebText(message, 11.25f, TransactionsColors.Expense) } }
@@ -172,9 +198,9 @@ fun TransactionsScreen(
 }
 
 @Composable
-private fun PageHeader(countText: String, active: Boolean, filter: TransactionFilterPalette, onOpen: () -> Unit) {
+private fun PageHeader(countText: String, active: Boolean, filter: TransactionFilterPalette, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
@@ -394,28 +420,36 @@ private fun FilterChips(selected: TransactionListFilter, reversalCount: String?,
     }
 }
 
+/** برچسب آزمون فهرست تراکنش‌ها و سربرگ چسبان روز. */
+internal const val TRANSACTIONS_LIST_TAG = "transactions-list"
+internal const val TX_DAY_HEADER_TAG = "tx-day-header"
+internal const val TX_CARD_TAG = "tx-card"
+internal const val TX_DETAILS_TAG = "tx-card-details"
+
+/**
+ * UI-M4 (نمونهٔ طراحی ۴، تأیید مالک ۲۰۲۶-۱۲-۳۱ ۰۵:۵۶؛ بیرون از هم‌ارزی WebView، فقط ظاهر): سربرگ روز به زبان طراحی خانه/صورتحساب —
+ * قرص سطح با سایهٔ نرم ([homeCard]) و آیکون تقویم + برچسب نسبی روز، و گردش خالص روز کم‌رنگ در انتها («ریال» کوچک‌تر). زمینهٔ کل
+ * سربرگ همان زمینهٔ صفحه ([page]) است تا وقتی چسبیده، کارت‌های زیر آن دیده نشوند.
+ */
 @Composable
-private fun DayHeader(row: TransactionListRowUi.Day) {
+private fun DayHeader(row: TransactionListRowUi.Day, page: Color) {
+    val home = LocalHomePalette.current
     val palette = TransactionsColors
-    val shape = RoundedCornerShape(palette.DayRadius.dp)
     Row(
-        modifier = Modifier
-            .padding(top = 15.dp)
-            .fillMaxWidth()
-            .clip(shape)
-            .background(palette.DayBg)
-            .border(1.dp, palette.DayBorder, shape)
-            .padding(horizontal = (palette.DayPaddingH + 1f).dp, vertical = 9.dp),
+        modifier = Modifier.fillMaxWidth().background(page).padding(top = 10.dp, bottom = 5.dp).testTag(TX_DAY_HEADER_TAG)
+            .semantics(mergeDescendants = true) { contentDescription = "روز ${row.label}" },
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
-            LucideIcon(Lucide.Calendar, 13.dp, palette.DayIcon)
-            // رقم‌های تاریخ `font-mono` (`tabular-nums`) دارند.
-            StyledText(digitStyled(row.label, SpanStyle(color = palette.DayDateDigits, fontFeatureSettings = PROPORTIONAL_DIGITS)), 13f, palette.DayDate, FontWeight.Bold, lineHeight = 17.3f)
+        Row(
+            Modifier.homeCard(RoundedCornerShape(50), elevationScale = 0.6f).padding(horizontal = 10.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            LucideIcon(Lucide.Calendar, 12.dp, home.TextMuted)
+            Box(Modifier.size(5.dp))
+            StyledText(digitStyled(row.label, SpanStyle(color = palette.DayDateDigits, fontFeatureSettings = PROPORTIONAL_DIGITS)), 11.25f, home.TextPrimary, FontWeight.Bold, lineHeight = 15f)
         }
-        Box(Modifier.weight(1f).widthIn(min = 20.dp).height(1.dp).background(palette.DayRule))
-        WebText(row.balanceText, 12f, palette.DayBalance, palette.DayBalanceWeight, lineHeight = 18f, mono = true)
+        Box(Modifier.weight(1f).widthIn(min = 12.dp))
+        WebText(row.balanceText, 10.5f, home.TextMuted, FontWeight.Bold, lineHeight = 15f, mono = true)
     }
 }
 
@@ -427,6 +461,26 @@ private fun kindColor(palette: TransactionsPalette, kind: RecentKind): Color = w
     RecentKind.Other -> palette.Muted
 }
 
+/** برچسب‌های خط زیر عنوان به ترتیب WebView (سند مرکب، کارمزد، عطف به، اصلاح در، وضعیت چک، پروژه، عضو). */
+internal fun transactionTags(row: TransactionListRowUi.Item, actions: TransactionCardActions): List<RowTag> = buildList {
+    if (row.compound) add(RowTag(RowTagKind.Compound, "سند مرکب"))
+    if (row.fee) add(RowTag(RowTagKind.Fee, "+کارمزد"))
+    // فاز C (C-1c): «عطف به #N» سند اصلی و «اصلاح در # N ↗» سند اصلاحی را باز و نمایان می‌کنند (`H`).
+    row.reversalText?.let { add(RowTag(RowTagKind.Reversal, it, onClick = { actions.onChip(row.position, true) })) }
+    row.correctedNumber?.let { add(RowTag(RowTagKind.Corrected, "اصلاح در # $it ↗", onClick = { actions.onChip(row.position, false) })) }
+    row.checkText?.let { add(RowTag(RowTagKind.Check, it)) }
+    // B192 (N17): چیپ پروژه و عضو خانواده مثل `hesabno-tx-project-chip`/`-family-chip` WebView؛ آیکون به‌جای پیشوند متنی.
+    row.project?.let { add(RowTag(RowTagKind.Project, it, "پروژه: $it")) }
+    row.family?.let { add(RowTag(RowTagKind.Family, it, "عضو خانواده: $it")) }
+}
+
+/**
+ * UI-M4: کارت سند به زبان طراحی خانه — سطح [homeCard] (روشن: سفید با سایهٔ نرم؛ تیره: یک پله روشن‌تر از صفحه با خط نازک) بی حاشیهٔ
+ * سنگین؛ ردیف بسته: چیپ آیکون ۳۰dp + عنوان (همان عنوان WebView: توضیحات یا سرفصل) و زیر آن **خط برچسب‌ها** (فقط اگر برچسبی هست؛
+ * تک‌سطری با پیمایش افقی)، مبلغ رنگی با «ریال» کوچک‌تر و فلش. باز/بسته شدن: فقط بخش جزئیات با فنر نرم باز/جمع و محو می‌شود
+ * ([Motion.cardExpand]/[Motion.cardCollapse])؛ بخش بسته هیچ جابه‌جایی ندارد (برچسب‌ها در هر دو حالت همان‌جا می‌مانند) و ردیف‌های
+ * زیرین با رشد ارتفاع کارت نرم جابه‌جا می‌شوند.
+ */
 @Composable
 private fun TransactionCard(
     row: TransactionListRowUi.Item,
@@ -436,127 +490,87 @@ private fun TransactionCard(
     onClick: () -> Unit,
 ) {
     val palette = TransactionsColors
+    val home = LocalHomePalette.current
     val cardPalette = LocalTransactionCardPalette.current
-    val shape = RoundedCornerShape(11.25.dp)
+    val shape = RoundedCornerShape(14.dp)
+    // آخرین جزئیات دیده‌شده تا هنگام بسته شدن (card = null) بخش جزئیات با همان محتوا جمع شود، نه یک‌باره خالی.
+    var shownCard by remember(row.position) { mutableStateOf(card) }
+    if (card != null) shownCard = card
+    val chevron by animateFloatAsState(if (expanded) 180f else 0f, Motion.soft(), label = "tx-chevron")
     Column(
         modifier = Modifier
-            .padding(top = 7.5.dp)
+            .padding(top = 6.dp)
             .fillMaxWidth()
-            .clip(shape)
-            .background(palette.CardBg)
-            .border(1.dp, if (expanded) cardPalette.ExpandedBorder else palette.CardBorder, shape)
-            // کارت باز `p-3` (۱۱٫۲۵ + ۱ حاشیه)، کارت بسته `p-2.5 py-2`.
-            .then(if (expanded) Modifier.padding(12.25.dp) else Modifier.padding(horizontal = 10.375.dp, vertical = 8.5.dp)),
+            .homeCard(shape)
+            .then(if (expanded) Modifier.border(1.dp, cardPalette.ExpandedBorder, shape) else Modifier)
+            .testTag(TX_CARD_TAG)
+            .semantics { stateDescription = if (expanded) "باز" else "بسته" },
     ) {
         Row(
-            modifier = Modifier.clickable(onClick = onClick),
+            modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(start = 10.dp, end = 8.dp, top = 9.dp, bottom = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.625.dp),
         ) {
-            Box(Modifier.size(20.5.dp).alpha(0.7f), contentAlignment = Alignment.Center) {
-                LucideIcon(if (expanded) Lucide.ChevronUp else Lucide.ChevronDown, 13.dp, palette.Chevron)
-            }
-            IconBox(row, expanded)
-            Row(
-                modifier = Modifier.weight(1f),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(5.625.dp),
-            ) {
+            IconBox(row, kindColor(palette, row.kind))
+            Box(Modifier.size(10.dp))
+            Column(Modifier.weight(1f)) {
                 Text(
                     row.title,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false).webLineBox(12f, 18.6f),
+                    modifier = Modifier.webLineBox(12f, 18f),
                     style = TextStyle(
                         textMotion = WebMetrics.Motion,
                         fontFamily = Vazirmatn,
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp,
-                        lineHeight = 18.6.sp,
-                        color = if (row.struck) palette.CardTitleStruck else palette.CardTitle,
+                        lineHeight = 18.sp,
+                        color = if (row.struck) palette.CardTitleStruck else home.TextPrimary,
                         textDecoration = if (row.struck) TextDecoration.LineThrough else null,
                         textDirection = TextDirection.Rtl,
                         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+                        fontFeatureSettings = PROPORTIONAL_DIGITS,
                     ),
                 )
-                if (row.compound) InlineChip(Lucide.Layers, "سند مرکب", palette.CompoundBg, palette.CompoundBorder, palette.CompoundText)
+                if (row.hasTags) {
+                    Box(Modifier.size(4.dp))
+                    RowTagsLine(transactionTags(row, actions))
+                }
             }
-            Column(modifier = Modifier.padding(end = 1.875.dp), horizontalAlignment = Alignment.End) {
-                StyledText(
-                    digitStyled(row.amountText, SpanStyle(fontWeight = palette.AmountDigitsWeight)),
-                    12f,
-                    kindColor(palette, row.kind),
-                    FontWeight.Black,
-                    lineHeight = 12f,
-                    // علامت، مبلغ و «ریال» هر سه `font-mono` (`tabular-nums`؛ مرجع موبایل: «۷۰،۰۰۰،۰۰۰» ۷۲٫۳px، بی tnum ۵۱٫۶px).
-                    mono = true,
-                )
-                if (row.fee) {
-                    Box(
-                        modifier = Modifier
-                            .padding(top = 1.875.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(palette.FeeBg)
-                            .border(1.dp, palette.FeeBorder, RoundedCornerShape(4.dp))
-                            .padding(horizontal = 6.dp, vertical = 2.dp),
-                    ) { WebText("+کارمزد", 8f, palette.FeeText, FontWeight.Medium, lineHeight = 10.8f) }
+            Box(Modifier.size(8.dp))
+            WebText(row.amountText, 12f, kindColor(palette, row.kind), FontWeight.Bold, lineHeight = 16.5f, mono = true)
+            Box(Modifier.size(22.dp).graphicsLayer { rotationZ = chevron }.alpha(0.7f), contentAlignment = Alignment.Center) {
+                LucideIcon(Lucide.ChevronDown, 13.dp, palette.Chevron)
+            }
+        }
+        AnimatedVisibility(visible = expanded && shownCard != null, enter = Motion.cardExpand(), exit = Motion.cardCollapse()) {
+            shownCard?.let { c ->
+                Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp).testTag(TX_DETAILS_TAG)) {
+                    TransactionExpandedDetails(c, actions)
                 }
             }
         }
-        // کارت باز (مرجع `tx-expanded-check`/`-reversal`): پانویس فقط نشان وضعیت چک را نگه می‌دارد؛ «عطف به»/«اصلاح در» جایشان را به
-        // سطرهای جزئیات می‌دهند.
-        val reversalChip = row.reversalText.takeUnless { expanded }
-        val correctedChip = row.correctedNumber.takeUnless { expanded }
-        if (reversalChip != null || correctedChip != null || row.checkText != null) {
-            // mt-1.5 و border-t یک‌پیکسلی.
-            Box(Modifier.padding(top = 5.625.dp).fillMaxWidth().height(1.dp).background(palette.FooterLine))
-            Row(
-                modifier = Modifier.padding(vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(5.625.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                // فاز C (C-1c): «عطف به #N» سند اصلی و «اصلاح در # N ↗» سند اصلاحی را باز و نمایان می‌کنند (`H`).
-                reversalChip?.let {
-                    FooterChip(Lucide.RotateCcw, it, palette.FooterChipBg, null, palette.FooterChipText, palette.ReversalFooterWeight) {
-                        actions.onChip(row.position, true)
-                    }
-                }
-                correctedChip?.let {
-                    FooterChip(Lucide.CircleAlert, "اصلاح در # $it ↗", palette.CorrectedChipBg, palette.CorrectedChipBorder, palette.CorrectedChipText) {
-                        actions.onChip(row.position, false)
-                    }
-                }
-                row.checkText?.let { FooterChip(Lucide.FileCheck2, it, palette.FooterChipBg, palette.StatusBadgeBorder, palette.FooterChipText) }
-            }
-        }
-        if (expanded) card?.let { TransactionExpandedDetails(it, actions) }
     }
 }
 
+/** UI-M4: چیپ آیکون یک‌دست (D6): مربع گرد ۳۰dp با زمینهٔ کم‌رنگ هم‌خانوادهٔ نوع سند. */
 @Composable
-private fun IconBox(row: TransactionListRowUi.Item, expanded: Boolean = false) {
-    val palette = TransactionsColors
-    val cardPalette = LocalTransactionCardPalette.current
-    val shape = RoundedCornerShape(7.5.dp)
+private fun IconBox(row: TransactionListRowUi.Item, tint: Color) {
+    val home = LocalHomePalette.current
+    val shape = RoundedCornerShape(10.dp)
     Box(
-        modifier = Modifier
-            .size(26.25.dp)
-            .clip(shape)
-            .background(if (expanded) cardPalette.ExpandedIconBg else palette.IconBoxBg)
-            .border(1.dp, if (expanded) cardPalette.ExpandedIconBorder else palette.IconBoxBorder, shape),
+        modifier = Modifier.size(30.dp).clip(shape).background(tint.copy(alpha = home.IconChipAlpha)),
         contentAlignment = Alignment.Center,
     ) {
         when (val icon = row.icon) {
             is TransactionListIcon.Bank -> {
                 val bitmap = remember(icon.logo) { icon.logo?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() } }
                 Box(
-                    modifier = Modifier.fillMaxSize().padding(1.dp).clip(shape).background(Color(icon.background)),
+                    modifier = Modifier.size(24.dp).clip(RoundedCornerShape(7.dp)).background(Color(icon.background)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    if (bitmap != null) Image(bitmap, icon.shortName, Modifier.fillMaxSize().padding(1.875.dp), contentScale = ContentScale.Fit)
+                    if (bitmap != null) Image(bitmap, icon.shortName, Modifier.fillMaxSize().padding(2.dp), contentScale = ContentScale.Fit)
                 }
             }
-            // `.hesabno-counterparty-icon::after`: `font-size: var(--hesabno-counterparty-icon-size)` = 1rem (۱۵px)، `line-height: 1`.
             is TransactionListIcon.Emoji -> Text(icon.text, style = TextStyle(fontSize = 15.sp, lineHeight = 15.sp, textAlign = TextAlign.Center))
             is TransactionListIcon.Kind -> LucideIcon(
                 when {
@@ -566,50 +580,10 @@ private fun IconBox(row: TransactionListRowUi.Item, expanded: Boolean = false) {
                     icon.kind == RecentKind.Income -> Lucide.ArrowDownRight
                     else -> Lucide.ArrowUpLeft
                 },
-                14.dp,
-                kindColor(palette, icon.kind),
+                15.dp,
+                tint,
             )
         }
-    }
-}
-
-@Composable
-private fun InlineChip(icon: Lucide, label: String, background: Color, border: Color, color: Color) {
-    val shape = RoundedCornerShape(3.75.dp)
-    Row(
-        modifier = Modifier.clip(shape).background(background).border(1.dp, border, shape).padding(horizontal = 4.75.dp, vertical = 1.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(1.875.dp),
-    ) {
-        LucideIcon(icon, 9.dp, color)
-        WebText(label, 8.5f, color, FontWeight.Bold, lineHeight = 12.75f)
-    }
-}
-
-@Composable
-private fun FooterChip(
-    icon: Lucide,
-    label: String,
-    background: Color,
-    border: Color?,
-    color: Color,
-    weight: FontWeight = FontWeight.ExtraBold,
-    onClick: (() -> Unit)? = null,
-) {
-    val shape = RoundedCornerShape(6.dp)
-    Row(
-        modifier = Modifier
-            .height(20.dp)
-            .clip(shape)
-            .background(background)
-            .then(if (border != null) Modifier.border(1.dp, border, shape) else Modifier)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(3.75.dp),
-    ) {
-        LucideIcon(icon, 9.dp, color)
-        WebText(label, 9f, color, weight, lineHeight = 13.5f)
     }
 }
 

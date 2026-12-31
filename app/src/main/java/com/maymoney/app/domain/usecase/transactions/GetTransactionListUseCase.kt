@@ -89,6 +89,9 @@ class GetTransactionListUseCase(
                 checkStatus = if (t.method == "check") TransactionListRules.checkStatusLabel(t) else null,
                 incomeCheck = t.type == "income",
                 icon = icon,
+                // B192 (N17): WebView (`067-inline.js`، `hesabno-tx-project-chip`/`-family-chip`) این دو را روی ردیف بسته نشان می‌دهد.
+                project = t.project?.trim()?.takeIf { it.isNotEmpty() },
+                familyMember = t.familyMember?.trim()?.takeIf { it.isNotEmpty() },
             )
         }
     }

@@ -26,7 +26,14 @@ sealed interface TransactionListRowUi {
         val correctedNumber: String?,
         val checkText: String?,
         val icon: TransactionListIcon,
+        /** B192 (N17): چیپ‌های پروژه و عضو خانوادهٔ ردیف بسته (مثل `hesabno-tx-project-chip`/`-family-chip` WebView). */
+        val project: String? = null,
+        val family: String? = null,
     ) : TransactionListRowUi {
+        /** UI-M4: آیا خط برچسب‌های زیر عنوان (سند مرکب، کارمزد، چک، عطف/اصلاح، پروژه، عضو) چیزی دارد. */
+        val hasTags: Boolean
+            get() = compound || fee || checkText != null || reversalText != null || correctedNumber != null || project != null || family != null
+
         override val key: String get() = "tx:$position"
     }
 }

@@ -20,7 +20,8 @@ import com.maymoney.app.ui.feature.onboarding.OnboardingPalette
  * - قفل شروع: زمینهٔ صفحهٔ قفل در تم فعلی.
  * - اجرای اول: تور ⇒ زمینهٔ تور؛ فرم شروع کار ⇒ دو سر گرادیان صفحه.
  * - صفحه‌های دارای نوار زبانه (خانه، تراکنش‌ها، گزارش‌ها، بیشتر): بالا رنگ سربرگ، پایین رنگ نوار زبانه‌ها (نوار زیر ناوبری ادامه دارد).
- * - صفحه‌های دیگر: بالا رنگ سربرگ، پایین زمینهٔ پوستهٔ صفحه.
+ * - صفحه‌های دیگر: بالا رنگ سربرگ، پایین زمینهٔ پوستهٔ صفحه؛ اگر صفحه زمینهٔ پایین خودش را دارد ([bottom]، مثلاً گزارش‌های
+ *   تمام‌صفحهٔ بی نوار زبانه — ترازنامهٔ آزمایشی، مانده‌ها، اعضا و پروژه‌ها؛ B193) همان رنگ.
  * تم تیره ⇒ نوارهای تیره با آیکون روشن؛ روشن ⇒ نوارهای روشن با آیکون تیره ([SystemBarStyle]).
  */
 internal object SystemBarChoice {
@@ -33,6 +34,8 @@ internal object SystemBarChoice {
         onboarding: Boolean = false,
         onboardingIntro: Boolean = false,
         onboardingLight: Boolean = false,
+        /** B193 (UI-M4): رنگ پایین صفحهٔ بی نوار زبانه که زمینهٔ پایینش با پوسته فرق دارد؛ null ⇒ پوسته. */
+        bottom: androidx.compose.ui.graphics.Color? = null,
     ): SystemBarStyle {
         if (splash) return SystemBarStyle.Default
         if (lock) LaunchLockPalette.forTheme(lockLight).Page.let { return SystemBarStyle(it, it) }
@@ -41,7 +44,21 @@ internal object SystemBarChoice {
             return if (onboardingIntro) SystemBarStyle(p.IntroPage, p.IntroPage) else SystemBarStyle(p.PageFrom, p.PageTo)
         }
         val home = HomePalette.forTheme(themeRaw)
-        return SystemBarStyle(top = home.HeaderBackground, bottom = if (tabBar) home.NavSurface else home.ShellBackground)
+        return SystemBarStyle(top = home.HeaderBackground, bottom = if (tabBar) home.NavSurface else bottom ?: home.ShellBackground)
+    }
+}
+
+/**
+ * B193 (N16، UI-M4، تأیید مالک ۲۰۲۶-۱۲-۳۱): گزارش‌های پیشرفتهٔ تمام‌صفحه که نوار زبانه ندارند (`TrialBalanceScreen`، `BalancesScreen`،
+ * `FamilyProjectScreen`) و رنگ پایین هر کدام (زمینهٔ صفحه یا نوار بازهٔ پایین آن) برای نوار پایین سیستم (D1).
+ */
+internal object FullPageReports {
+    val ids: Set<String> = setOf("trialBalance", "balances", "family")
+
+    fun bottom(report: String, theme: String?): androidx.compose.ui.graphics.Color = when (report) {
+        "balances" -> com.maymoney.app.ui.feature.reports.LedgerReportsPalette.forTheme(theme).BottomBar
+        "family" -> com.maymoney.app.ui.feature.reports.FamilyProjectScreenColors.bottom(theme)
+        else -> com.maymoney.app.ui.feature.reports.TrialBalanceScreenColors.page(theme)
     }
 }
 
@@ -62,6 +79,8 @@ internal fun SystemBarsRoute(
     lock: LaunchLockViewModel,
     tabBar: Boolean,
     splash: Boolean,
+    /** B193: رنگ پایین صفحهٔ بی نوار زبانه در تم فعلی (null ⇒ پوسته). */
+    bottom: (String?) -> androidx.compose.ui.graphics.Color? = { null },
 ) {
     val h by home.state.collectAsState()
     val o by onboarding.state.collectAsState()
@@ -75,6 +94,7 @@ internal fun SystemBarsRoute(
         onboarding = o.visible,
         onboardingIntro = o.step == OnboardingStep.INTRO,
         onboardingLight = o.isLight,
+        bottom = bottom(h.themeRaw),
     )
     SystemBarsHost(activity, style)
 }

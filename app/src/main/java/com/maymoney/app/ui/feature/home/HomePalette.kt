@@ -229,12 +229,18 @@ class HomePalette private constructor(val isLight: Boolean) {
 
     // ── نمونهٔ طراحی ۲ (UI-M2، تأیید مالک ۲۰۲۶-۱۲-۳۰ ۲۲:۴۰؛ بیرون از هم‌ارزی WebView) ──
     /** D2: سطح کارت‌ها — سفید با سایهٔ بسیار نرم در روشن؛ در تیره یک پله روشن‌تر از صفحه با خط ۶٪ سفید (سایه در تیره دیده نمی‌شود). */
-    val CardSurface = pick(0xFF161B22, 0xFFFFFFFF)
-    val CardStroke: Color? = if (isLight) null else Color(0x10FFFFFF)
-    val CardShadow: Color = if (isLight) Color(0x2E0F2A3A) else Color.Transparent
-    val CardElevationDp: Float = if (isLight) 5f else 0f
+    // UI-M4 (بند ۱۱، گذر تم تیره): سطح کارت تیره یک پله روشن‌تر (#19202A به‌جای #161B22) تا روی زمینهٔ #0B111A بی حاشیهٔ سنگین جدا
+    // دیده شود، خط ۹٪ سفید به‌جای ۶٪ و سایهٔ سیاه بسیار نرم (۲dp) که روی زمینه‌های روشن‌تر تیره (پوستهٔ #181B20/#20262D) هم لبه را نشان دهد.
+    val CardSurface = pick(0xFF19202A, 0xFFFFFFFF)
+    val CardStroke: Color? = if (isLight) null else Color(0x17FFFFFF)
+    val CardShadow: Color = if (isLight) Color(0x2E0F2A3A) else Color(0x99000000)
+    val CardElevationDp: Float = if (isLight) 5f else 2f
     /** جعبه‌های درون کارت (نوار اشخاص، حالت خالی). */
     val CardInset = pick(0xFF1E242D, 0xFFF3F6F9)
+
+    /** UI-M4: جداکنندهٔ نازک و متن کم‌رنگ ردیف‌های «آخرین تراکنش‌ها» روی سطح کارت (دو تم). */
+    val RecentDivider = pick(0x14FFFFFF, 0x140F2A3A)
+    val RecentMuted = pick(0xFF8A97A8, 0xFF6B7886)
 
     /** D4/D5: مبلغ صفر کم‌رنگ؛ «ریال» کوچک‌تر و کم‌رنگ‌تر از عدد. */
     val AmountMuted = pick(0xFF5F6B7A, 0xFF9AA6B2)
@@ -251,10 +257,11 @@ class HomePalette private constructor(val isLight: Boolean) {
     val HeroCardGradient: List<Color> = if (isLight) {
         listOf(Color(0xFF34957B), Color(0xFF27795F), Color(0xFF1C604E))
     } else {
-        listOf(Color(0xFF0F3F39), Color(0xFF0B302D), Color(0xFF082224))
+        // UI-M4 (بند ۱۱): گرادیان تیره کمی زنده‌تر تا کارت «موجودی کل» روی زمینهٔ تیره کدر نباشد.
+        listOf(Color(0xFF134A40), Color(0xFF0D3732), Color(0xFF0A272A))
     }
-    val HeroPattern: Color = if (isLight) Color(0x1CFFFFFF) else Color(0x1434D399)
-    val HeroCardStroke: Color? = if (isLight) null else Color(0x3334D399)
+    val HeroPattern: Color = if (isLight) Color(0x1CFFFFFF) else Color(0x1A34D399)
+    val HeroCardStroke: Color? = if (isLight) null else Color(0x4034D399)
     val HeroShadow: Color = if (isLight) Color(0x552B806B) else Color.Transparent
     val HeroMutedValue: Color = if (isLight) Color(0xB3FFFFFF) else Color(0x99CBD5E1)
 
