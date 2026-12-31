@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.exported
 
+import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -167,7 +168,7 @@ private fun Controls(state: ExportedFilesUiState, p: ExportedFilesPalette, onTab
     // A-4: پشتهٔ کسری (زبانه‌ها ۳۵٫۷۵، `space-y-2` ۷٫۵، جست‌وجو ۲۹٫۲۵، `mb-3` ۱۱٫۲۵) تا جعبهٔ راهنما و فهرست مثل مرجع بنشینند.
     WebFracColumn(Modifier.fillMaxWidth().padding(horizontal = 11.25.dp)) {
         Row(
-            Modifier.cssHeight(35.75f).fiscalBox(p.GroupBg, p.GroupBorder, RoundedCornerShape(15.dp)).padding(4.75.dp),
+            Modifier.cssHeight(35.75f).softCard(p.isLight, RoundedCornerShape(15.dp), p.GroupBg).padding(4.75.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(5.625.dp),
         ) {
@@ -258,7 +259,7 @@ private fun FileCard(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier.fillMaxWidth().fiscalBox(p.CardBg, p.CardBorder, RoundedCornerShape(15.dp))
+        modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.CardBg)
             .semantics { contentDescription = "فایل خروجی ${item.title}" }.fiscalTap { onOpen(item.index) }.padding(14.125.dp),
     ) {
         Row(verticalAlignment = Alignment.Top) {
@@ -333,10 +334,10 @@ private fun ActionButton(label: String, icon: Lucide, bg: Color, border: Color?,
 @Composable
 private fun Empty(p: ExportedFilesPalette) {
     Column(
-        Modifier.fillMaxWidth().fiscalBox(p.EmptyBg, p.EmptyBorder, RoundedCornerShape(22.5.dp)).padding(horizontal = 16.dp, vertical = 61.dp),
+        Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(22.5.dp), p.EmptyBg).padding(horizontal = 16.dp, vertical = 61.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.size(52.5.dp).fiscalBox(p.EmptyBg, p.EmptyBorder, RoundedCornerShape(15.dp)), Alignment.Center) {
+        Box(Modifier.size(52.5.dp).softCard(p.isLight, RoundedCornerShape(15.dp), p.EmptyBg), Alignment.Center) {
             LucideIcon(Lucide.Download, 28.dp, p.EmptyIcon)
         }
         Spacer(Modifier.height(11.25.dp))
@@ -354,7 +355,7 @@ private fun Empty(p: ExportedFilesPalette) {
 private fun ClearDialog(p: ExportedFilesPalette, onCancel: () -> Unit, onConfirm: () -> Unit) {
     Box(Modifier.fillMaxSize().background(p.Scrim).fiscalTap {}.padding(15.dp), Alignment.Center) {
         Column(
-            Modifier.width(360.dp).fiscalBox(p.DialogBg, p.DialogBorder, RoundedCornerShape(22.5.dp)).padding(19.75.dp),
+            Modifier.width(360.dp).softCard(p.isLight, RoundedCornerShape(22.5.dp), p.DialogBg).padding(19.75.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Box(Modifier.size(45.dp).fiscalBox(p.RoseBg, p.RoseBorder, RoundedCornerShape(15.dp)), Alignment.Center) {

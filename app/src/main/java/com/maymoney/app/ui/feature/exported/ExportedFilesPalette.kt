@@ -96,6 +96,9 @@ class ExportedFilesPalette(
     val CancelBg: Color,
     val CancelText: Color,
 ) {
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+    val isLight: Boolean get() = this === Light
+
     companion object {
         val ReportGreen = Color(0xFF059669)
         val ReportText = Color(0xFF1C1917)
@@ -115,14 +118,14 @@ class ExportedFilesPalette(
 
         val Dark = ExportedFilesPalette(
             Main = Color(0xFF121519), Header = Color(0xFF181B20), Line = Color(0xFF39414D), Normal = FontWeight.Normal,
-            BackBg = Color(0xFF252A32), BackBorder = Color(0xFF46515F), BackIcon = Color(0xFFCBD5E1),
+            BackBg = Color(0xFF252A32), BackBorder = Color(0x17FFFFFF), BackIcon = Color(0xFFCBD5E1),
             Title = Color(0xFFF8FAFC), TitleIcon = Color(0xFF51A2FF),
             PurpleBg = Color(0x1AAD46FF), PurpleBorder = Color(0x40AD46FF), PurpleIcon = Color(0xFFDAB2FF),
             RoseBg = Color(0x1AFF2056), RoseBorder = Color(0x33FF2056), RoseIcon = Color(0xFFFF637E),
-            GroupBg = Color(0xFF252A32), GroupBorder = Color(0xFF46515F), TabActive = Color(0xFF155DFC), TabInactive = Color(0xFF94A3B8),
-            InputBg = Color(0xFF181B20), InputBorder = Color(0xFF46515F), InputText = Color(0xFFF8FAFC), InputIcon = Color(0xFF64748B),
-            InfoBg = Color(0xFF252A32), InfoBorder = Color(0xFF3F4A57), InfoText = Color(0xFF94A3B8), InfoCount = Color(0xFFCBD5E1),
-            CardBg = Color(0xFF252A32), CardBorder = Color(0xFF46515F), CardTitle = Color(0xFFF8FAFC), Meta = Color(0xFF94A3B8),
+            GroupBg = Color(0xFF252A32), GroupBorder = Color(0x17FFFFFF), TabActive = Color(0xFF155DFC), TabInactive = Color(0xFF94A3B8),
+            InputBg = Color(0xFF181B20), InputBorder = Color(0x17FFFFFF), InputText = Color(0xFFF8FAFC), InputIcon = Color(0xFF64748B),
+            InfoBg = Color(0xFF252A32), InfoBorder = Color(0x17FFFFFF), InfoText = Color(0xFF94A3B8), InfoCount = Color(0xFFCBD5E1),
+            CardBg = Color(0xFF252A32), CardBorder = Color(0x17FFFFFF), CardTitle = Color(0xFFF8FAFC), Meta = Color(0xFF94A3B8),
             Divider = Color(0xFF39414D),
             TilePdfBg = Color(0x1AFF2056), TilePdfBorder = Color(0x33FF2056), TileExcelBg = Color(0x1A00BC7D), TileExcelBorder = Color(0x3300BC7D),
             Excel = Color(0xFF00D492),
@@ -131,29 +134,29 @@ class ExportedFilesPalette(
             BadgeJsonText = Color(0xFFC27AFF), BadgeJsonBg = Color(0x26AD46FF), BadgeJsonBorder = Color(0x4DAD46FF),
             ViewBg = Color(0x262B7FFF), ViewBorder = Color(0x4D2B7FFF), ViewText = Color(0xFF8EC5FF),
             SaveBg = Color(0xFF44403B), SaveText = Color(0xFFE5E7EB),
-            TrashBg = Color(0xFF252A32), TrashBorder = Color(0xFF46515F), TrashIcon = Color(0xFF94A3B8),
-            EmptyBg = Color(0xFF252A32), EmptyBorder = Color(0xFF39414D), EmptyIcon = Color(0xFF64748B), EmptyTitle = Color(0xFFE5E7EB),
+            TrashBg = Color(0xFF252A32), TrashBorder = Color(0x17FFFFFF), TrashIcon = Color(0xFF94A3B8),
+            EmptyBg = Color(0xFF252A32), EmptyBorder = Color(0x17FFFFFF), EmptyIcon = Color(0xFF64748B), EmptyTitle = Color(0xFFE5E7EB),
             EmptyText = Color(0xFF94A3B8),
             Window = Color(0xFF181B20), SubText = Color(0xFF94A3B8), SaveFileBg = Color(0xFF009966), CloseBg = Color(0xFF252A32),
             CloseIcon = Color(0xFF94A3B8),
-            SummaryBg = Color(0xFF252A32), SummaryBorder = Color(0xFF3F4A57), SummaryLabel = Color(0xFF94A3B8), SummaryValue = Color(0xFFE5E7EB),
-            TableBg = Color(0xFF252A32), TableBorder = Color(0xFF46515F), TheadBg = Color(0xFF181B20), TheadLine = Color(0xFF39414D),
+            SummaryBg = Color(0xFF252A32), SummaryBorder = Color(0x17FFFFFF), SummaryLabel = Color(0xFF94A3B8), SummaryValue = Color(0xFFE5E7EB),
+            TableBg = Color(0xFF252A32), TableBorder = Color(0x17FFFFFF), TheadBg = Color(0xFF181B20), TheadLine = Color(0xFF39414D),
             Th = Color(0xFFCBD5E1), Td = Color(0xFFCBD5E1), RowLine = Color(0x8044403B), Footer = Color(0xFF94A3B8),
-            BankMarkBg = Color(0xFFD9EEF7), BankMarkBorder = Color(0x7394A3B8), HtmlBorder = Color(0xFF39414D), HtmlDate = Color(0xFFB9CBD4),
-            Scrim = Color(0x73020817), DialogBg = Color(0xFF181B20), DialogBorder = Color(0xFF39414D),
+            BankMarkBg = Color(0xFFD9EEF7), BankMarkBorder = Color(0x7394A3B8), HtmlBorder = Color(0x17FFFFFF), HtmlDate = Color(0xFFB9CBD4),
+            Scrim = Color(0x73020817), DialogBg = Color(0xFF181B20), DialogBorder = Color(0x17FFFFFF),
             CancelBg = Color(0xFF252A32), CancelText = Color(0xFFCBD5E1),
         )
 
         val Light = ExportedFilesPalette(
             Main = Color(0xFFEEF3F6), Header = Color(0xFFEEF3F6), Line = Color(0xFFC8D5DE), Normal = FontWeight.Medium,
-            BackBg = Color(0xFFE1E8ED), BackBorder = Color(0xFFC8D5DE), BackIcon = Color(0xFF475569),
+            BackBg = Color(0xFFE1E8ED), BackBorder = Color(0x1F0F2A3A), BackIcon = Color(0xFF475569),
             Title = Color(0xFF26343E), TitleIcon = Color(0xFF2E5D92),
             PurpleBg = Color(0xFFEEEAF4), PurpleBorder = Color(0xFFC9BADB), PurpleIcon = Color(0xFF695085),
             RoseBg = Color(0xFFF7E8E9), RoseBorder = Color(0xFFE2B4BA), RoseIcon = Color(0xFFB23A4B),
-            GroupBg = Color(0xFFE1E8ED), GroupBorder = Color(0xFFC8D5DE), TabActive = Color(0xFF155DFC), TabInactive = Color(0xFF475569),
-            InputBg = Color(0xFFF8FAFB), InputBorder = Color(0xFFC3D1DB), InputText = Color(0xFF17212B), InputIcon = Color(0xFF8796A3),
-            InfoBg = Color(0xFFE1E8ED), InfoBorder = Color(0xFFC8D5DE), InfoText = Color(0xFF3F4C60), InfoCount = Color(0xFF475569),
-            CardBg = Color(0xFFE1E8ED), CardBorder = Color(0xFFC8D5DE), CardTitle = Color(0xFF26343E), Meta = Color(0xFF3F4C60),
+            GroupBg = Color(0xFFE1E8ED), GroupBorder = Color(0x1F0F2A3A), TabActive = Color(0xFF155DFC), TabInactive = Color(0xFF475569),
+            InputBg = Color(0xFFF8FAFB), InputBorder = Color(0x1F0F2A3A), InputText = Color(0xFF17212B), InputIcon = Color(0xFF8796A3),
+            InfoBg = Color(0xFFE1E8ED), InfoBorder = Color(0x1F0F2A3A), InfoText = Color(0xFF3F4C60), InfoCount = Color(0xFF475569),
+            CardBg = Color(0xFFE1E8ED), CardBorder = Color(0x1F0F2A3A), CardTitle = Color(0xFF26343E), Meta = Color(0xFF3F4C60),
             Divider = Color(0xFFC8D5DE),
             TilePdfBg = Color(0xFFF7E8E9), TilePdfBorder = Color(0xFFE2B4BA), TileExcelBg = Color(0xFFE3F1EB), TileExcelBorder = Color(0xFF9BCFBA),
             Excel = Color(0xFF167257),
@@ -163,15 +166,15 @@ class ExportedFilesPalette(
             ViewBg = Color(0x262B7FFF), ViewBorder = Color(0x4D2B7FFF), ViewText = Color(0xFF264C78),
             SaveBg = Color(0xFFF8FAFC), SaveText = Color(0xFF475569),
             TrashBg = Color(0xFFE1E8ED), TrashBorder = Color(0xFFE2B4BA), TrashIcon = Color(0xFF475569),
-            EmptyBg = Color(0xFFE1E8ED), EmptyBorder = Color(0xFFC8D5DE), EmptyIcon = Color(0xFF8796A3), EmptyTitle = Color(0xFF475569),
+            EmptyBg = Color(0xFFE1E8ED), EmptyBorder = Color(0x1F0F2A3A), EmptyIcon = Color(0xFF8796A3), EmptyTitle = Color(0xFF475569),
             EmptyText = Color(0xFF475569),
             Window = Color(0xFFEEF3F6), SubText = Color(0xFF445266), SaveFileBg = Color(0xFF277C68), CloseBg = Color(0xFFF1F5F9),
             CloseIcon = Color(0xFF475569),
-            SummaryBg = Color(0xFFE1E8ED), SummaryBorder = Color(0xFFC8D5DE), SummaryLabel = Color(0xFF475569), SummaryValue = Color(0xFF475569),
-            TableBg = Color(0xFFE1E8ED), TableBorder = Color(0xFFC8D5DE), TheadBg = Color(0xFFE1E8ED), TheadLine = Color(0xFFC8D5DE),
+            SummaryBg = Color(0xFFE1E8ED), SummaryBorder = Color(0x1F0F2A3A), SummaryLabel = Color(0xFF475569), SummaryValue = Color(0xFF475569),
+            TableBg = Color(0xFFE1E8ED), TableBorder = Color(0x1F0F2A3A), TheadBg = Color(0xFFE1E8ED), TheadLine = Color(0xFFC8D5DE),
             Th = Color(0xFF3F4C60), Td = Color(0xFF475569), RowLine = Color(0x8044403B), Footer = Color(0xFF445266),
-            BankMarkBg = Color(0xFFE1F5FE), BankMarkBorder = Color(0x5994A3B8), HtmlBorder = Color(0xFFC8D5DE), HtmlDate = Color(0xFF526875),
-            Scrim = Color(0x990F172A), DialogBg = Color(0xFFEEF3F6), DialogBorder = Color(0xFFC8D5DE),
+            BankMarkBg = Color(0xFFE1F5FE), BankMarkBorder = Color(0x5994A3B8), HtmlBorder = Color(0x1F0F2A3A), HtmlDate = Color(0xFF526875),
+            Scrim = Color(0x990F172A), DialogBg = Color(0xFFEEF3F6), DialogBorder = Color(0x1F0F2A3A),
             CancelBg = Color(0xFFE1E8ED), CancelText = Color(0xFF475569),
         )
 

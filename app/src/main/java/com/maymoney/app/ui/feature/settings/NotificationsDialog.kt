@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.settings
 
+import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -101,7 +102,7 @@ private fun TimeField(time: String, p: SettingsDialogPalette, onTime: () -> Unit
 @Composable
 private fun CheckPanel(ui: NotificationsDialogUi, p: SettingsDialogPalette, actions: NotificationsDialogActions) {
     Column(
-        modifier = Modifier.fillMaxWidth().settingsBox(p.PanelBg, p.PanelBorder, 16.dp).padding(15.dp),
+        modifier = Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(16.dp), p.PanelBg).padding(15.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         ST(ui.checksTitle, 13f, p.PanelTitle, FontWeight.Bold, lineHeight = 19.5f)

@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.exported
 
+import com.maymoney.app.ui.feature.home.softCard
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -121,7 +122,7 @@ internal fun ExportedFileViewer(item: ExportedFileUi, p: ExportedFilesPalette, o
 @Composable
 private fun Summary(item: ExportedFileUi, p: ExportedFilesPalette) {
     Column(
-        Modifier.fillMaxWidth().fiscalBox(p.SummaryBg, p.SummaryBorder, RoundedCornerShape(15.dp)).padding(12.25.dp),
+        Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.SummaryBg).padding(12.25.dp),
         verticalArrangement = Arrangement.spacedBy(7.5.dp),
     ) {
         item.summary.chunked(2).forEach { pair ->

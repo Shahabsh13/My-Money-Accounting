@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.backup
 
+import com.maymoney.app.ui.feature.home.softCard
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -101,6 +102,9 @@ internal class BackupActionsPalette(
     val PinInputBorder: Color, val PinInputText: Color, val PinError: Color, val PinCancelBg: Color, val PinCancelText: Color, val PinOk: Color,
     val SafetyText: Color, val SafetyBg: Color, val SafetyBorder: Color,
 ) {
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+    val isLight: Boolean get() = this === Light
+
     companion object {
         val Dark = BackupActionsPalette(
             Normal = FontWeight.Normal,
@@ -180,7 +184,7 @@ internal fun BackupRejectedAlert(message: String, a: BackupActionsPalette) {
 internal fun BackupAnalysisPanel(ui: BackupPreviewUi, a: BackupActionsPalette, cb: BackupActionCallbacks) {
     val an = ui.preview.analysis
     val te = { n: Int -> Numbers.toPersianDigits(n.toString()) }
-    Column(Modifier.fillMaxWidth().fiscalBox(a.PanelBg, a.PanelBorder, RoundedCornerShape(15.dp)).padding(16.dp)) {
+    Column(Modifier.fillMaxWidth().softCard(a.isLight, RoundedCornerShape(15.dp), a.PanelBg).padding(16.dp)) {
         // سربرگ: عنوان و منبع، «کپی گزارش آنالیز» و «N سند».
         Row(Modifier.fillMaxWidth().bottomRule(a.Divider).padding(bottom = 10.375.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {

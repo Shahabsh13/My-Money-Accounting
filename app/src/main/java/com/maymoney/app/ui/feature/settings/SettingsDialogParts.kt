@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.settings
 
+import com.maymoney.app.ui.components.appButtonSurface
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -152,7 +154,7 @@ internal fun SettingsDialogFrame(
                 Column(
                     modifier = Modifier.widthIn(max = 360.dp).fillMaxWidth()
                         .shadow(25.dp, shape, ambientColor = Color(0x40000000), spotColor = Color(0x40000000))
-                        .settingsBox(p.Card, p.CardBorder, 22.5.dp).padding(19.75.dp),
+                        .softCard(p.isLight, RoundedCornerShape(22.5.dp), p.Card).padding(19.75.dp),
                 ) {
                     content()
                     Spacer(Modifier.height(bottomGap))
@@ -260,7 +262,7 @@ internal fun SettingsFieldBox(p: SettingsDialogPalette, content: @Composable Col
 @Composable
 internal fun SettingsWideButton(text: String, bg: Color, fg: Color, onClick: () -> Unit) {
     Box(
-        Modifier.fillMaxWidth().height(33.75.dp).settingsBox(bg, null, 11.25.dp).settingsTap(onClick = onClick),
+        Modifier.fillMaxWidth().height(33.75.dp).appButtonSurface(bg, RoundedCornerShape(11.25.dp)).settingsTap(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         ST(text, 11.25f, fg, FontWeight.Bold, lineHeight = 15f)

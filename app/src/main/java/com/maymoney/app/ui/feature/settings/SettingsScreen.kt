@@ -1,5 +1,6 @@
 package com.maymoney.app.ui.feature.settings
 
+import com.maymoney.app.ui.feature.home.softCard
 import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -193,7 +194,7 @@ private fun Header(title: String, p: SettingsPalette, onBack: () -> Unit) {
 @Composable
 private fun SettingRow(row: SettingsRow, index: Int, p: SettingsPalette, onClick: () -> Unit) {
     val base = if (p.cards) {
-        Modifier.fillMaxWidth().box(p.RowBg, p.RowBorder, RoundedCornerShape(16.dp))
+        Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(16.dp), p.RowBg)
     } else {
         Modifier.fillMaxWidth().background(p.RowBg)
     }

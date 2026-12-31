@@ -88,6 +88,9 @@ class BackupPalette(
     val Amber: Color,
     val Rose: Color,
 ) {
+    /** UI-M5: تم روشن (سطح کارت‌ها با `softCard`). */
+    val isLight: Boolean get() = this === Light
+
     companion object {
         val Dark = BackupPalette(
             Page = Color(0xFF181B20), Line = Color(0xFF39414D), Normal = FontWeight.Normal, Title = Color(0xFFF8FAFC),
@@ -96,7 +99,7 @@ class BackupPalette(
             EmBoxBg = Color(0x2600BC7D), EmBoxBorder = Color(0x4000BC7D), EmIcon = Color(0xFF00D492), EmButton = Color(0xFF009966),
             ExpBtnBg = Color(0x1A00BC7D), ExpBtnBorder = Color(0x3300BC7D), CloseBg = Color(0xFF252A32), CloseIcon = Color(0xFF94A3B8),
             TabActiveBg = Color(0xFF9810FA), TabInactive = Color(0xFF94A3B8),
-            CardBg = Color(0xFF252A32), CardBorderSoft = Color(0xFF3F4A57), CardBorder = Color(0xFF46515F),
+            CardBg = Color(0xFF252A32), CardBorderSoft = Color(0x17FFFFFF), CardBorder = Color(0x17FFFFFF),
             Label = Color(0xFF94A3B8), LastValue = Color(0xFFE5E7EB),
             BadgeText = Color(0xFF00D492), BadgeBg = Color(0x1A00BC7D), BadgeBorder = Color(0x3300BC7D),
             Sky = Color(0xFF00BCFF), DriveBg = Color(0xFF252A32), DriveBorder = Color(0x610EA5E9),
@@ -108,7 +111,7 @@ class BackupPalette(
             ResetBg = Color(0x334D0218), ResetBorder = Color(0x668B0836), RoseBoxBg = Color(0x26FF2056), RoseIcon = Color(0xFFFF637E),
             WarnText = Color(0xFFFFD1D1), WarnBg = Color(0x38BE2A37), WarnBorder = Color(0xFFF08B8B), WarnWeight = FontWeight.Black,
             ResetTitle = Color(0xFFFFA1AD), ResetButton = Color(0xCCEC003F), ResetButtonWeight = FontWeight.Bold,
-            HealthBg = Color(0xFF28323B), HealthBorder = Color(0xFF46535E), HealthTitle = Color(0xFFE7F0F2),
+            HealthBg = Color(0xFF28323B), HealthBorder = Color(0x17FFFFFF), HealthTitle = Color(0xFFE7F0F2),
             HealthBtnText = Color(0xFFBFFFF2), HealthBtnBg = Color(0x2649B8AA), HealthBtnBorder = Color(0xFF51B6A5),
             HealthIdle = Color(0xFF9FE4D6), HealthOk = Color(0xFF2C9D8B), HealthBad = Color(0xFFFF637E),
             ParmisBg = Color(0x1A7C3AED), ParmisBorder = Color(0x597C3AED), ParmisText = Color(0xFFF8FAFC), ParmisButton = Color(0xFF7C3AED),
@@ -124,7 +127,7 @@ class BackupPalette(
             EmBoxBg = Color(0xFFE3F1EB), EmBoxBorder = Color(0xFF9BCFBA), EmIcon = Color(0xFF167257), EmButton = Color(0xFF277C68),
             ExpBtnBg = Color(0xFFE3F1EB), ExpBtnBorder = Color(0xFF9BCFBA), CloseBg = Color(0xFFF1F5F9), CloseIcon = Color(0xFF475569),
             TabActiveBg = Color(0xFF79618F), TabInactive = Color(0xFF475569),
-            CardBg = Color(0xFFE1E8ED), CardBorderSoft = Color(0xFFC8D5DE), CardBorder = Color(0xFFC8D5DE),
+            CardBg = Color(0xFFE1E8ED), CardBorderSoft = Color(0x1F0F2A3A), CardBorder = Color(0x1F0F2A3A),
             Label = Color(0xFF475569), LastValue = Color(0xFF3F4C60),
             BadgeText = Color(0xFF14574A), BadgeBg = Color(0xFFE3F1EB), BadgeBorder = Color(0xFF9BCFBA),
             Sky = Color(0xFF2E6786), DriveBg = Color(0xFFF0F9FF), DriveBorder = Color(0xFF7DD3FC),
@@ -139,7 +142,7 @@ class BackupPalette(
             ResetBg = Color(0xFFFFF1F2), ResetBorder = Color(0xFFF1A6A6), RoseBoxBg = Color(0xFFF7E8E9), RoseIcon = Color(0xFFB23A4B),
             WarnText = Color(0xFF8F1A2B), WarnBg = Color(0xFFFFE0E3), WarnBorder = Color(0xFFF1A6A6), WarnWeight = FontWeight.Medium,
             ResetTitle = Color(0xFFA61B2B), ResetButton = Color(0xFFDC2626), ResetButtonWeight = FontWeight.Medium,
-            HealthBg = Color(0xFFF2F8FA), HealthBorder = Color(0xFFBDCED8), HealthTitle = Color(0xFF263746),
+            HealthBg = Color(0xFFF2F8FA), HealthBorder = Color(0x1F0F2A3A), HealthTitle = Color(0xFF263746),
             HealthBtnText = Color(0xFF155653), HealthBtnBg = Color(0xFFD9F2ED), HealthBtnBorder = Color(0xFF51B6A5),
             HealthIdle = Color(0xFF9FE4D6), HealthOk = Color(0xFF257C73), HealthBad = Color(0xFFB23A4B),
             ParmisBg = Color(0x1A7C3AED), ParmisBorder = Color(0x597C3AED), ParmisText = Color(0xFF0F172A), ParmisButton = Color(0xFF7C3AED),

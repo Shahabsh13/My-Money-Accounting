@@ -1,5 +1,7 @@
 package com.maymoney.app.ui.feature.backup
 
+import com.maymoney.app.ui.components.appButtonSurface
+import com.maymoney.app.ui.feature.home.softCard
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -170,7 +172,7 @@ private fun Card(bg: Color, border: Color, padding: Float, content: @Composable 
 @Composable
 private fun WideButton(label: String, icon: Lucide, bg: Color, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Row(
-        modifier.height(33.75.dp).fiscalBox(bg, null, RoundedCornerShape(11.25.dp)).fiscalTap(onClick).padding(horizontal = 11.25.dp),
+        modifier.height(33.75.dp).appButtonSurface(bg, RoundedCornerShape(11.25.dp)).fiscalTap(onClick).padding(horizontal = 11.25.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
@@ -453,7 +455,7 @@ private fun HealthCard(
 private fun ResetDialog(p: BackupPalette, onClose: () -> Unit, onUnwired: (BackupUnwiredAction) -> Unit) {
     Box(Modifier.fillMaxSize().background(p.Scrim).fiscalTap {}.padding(15.dp), Alignment.Center) {
         Column(
-            Modifier.width(360.dp).fiscalBox(p.DialogBg, p.DialogBorder, RoundedCornerShape(22.5.dp)).padding(19.75.dp),
+            Modifier.width(360.dp).softCard(p.isLight, RoundedCornerShape(22.5.dp), p.DialogBg).padding(19.75.dp),
         ) {
             Row(Modifier.fillMaxWidth().bottomLine(p.Line).padding(bottom = 12.25.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconBox(Lucide.Trash2, 30f, 18f, p.RoseBoxBg, null, p.RoseIcon)
