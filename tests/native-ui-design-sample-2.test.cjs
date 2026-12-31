@@ -18,7 +18,10 @@ test('D1: edge-to-edge bars coloured like the header and the tab bar, icons foll
   assert.match(insets, /isNavigationBarContrastEnforced = false/);
   assert.match(insets, /isAppearanceLightStatusBars = style\.darkStatusIcons/);
   assert.match(insets, /isAppearanceLightNavigationBars = style\.darkNavigationIcons/);
-  assert.match(insets, /band\.height = i\.top/);
+  // N13/B190: نوار بالا در زمینهٔ ریشه (مرزش کل نما)، نه foreground (که در `screen_simple` زیر padding بالا می‌افتاد).
+  assert.match(insets, /bars\.topHeight = i\.top/);
+  assert.match(insets, /root\.background = bars/);
+  assert.doesNotMatch(insets, /\.foreground\b/);
   const choice = read(`${preview}/SystemBarsHost.kt`);
   assert.match(choice, /SystemBarStyle\(top = home\.HeaderBackground, bottom = if \(tabBar\) home\.NavSurface else home\.ShellBackground\)/);
   const activity = read(host);

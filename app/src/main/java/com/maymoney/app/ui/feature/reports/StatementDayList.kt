@@ -45,7 +45,8 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.maymoney.app.domain.usecase.reports.ReportCalendar
+import com.maymoney.app.domain.JalaliCalendar
+import com.maymoney.app.domain.JalaliDate
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 import com.maymoney.app.ui.feature.home.HomePalette
@@ -94,7 +95,7 @@ internal object StatementDays {
         if (parts.size != 3) return null
         val (y, m, d) = parts.map { it.toIntOrNull() ?: return null }
         if (m !in 1..12 || d !in 1..31 || y < 1) return null
-        return runCatching { WEEKDAYS[ReportCalendar.weekdayIndex(y, m, d)] }.getOrNull()
+        return runCatching { WEEKDAYS[JalaliCalendar.toGregorian(JalaliDate(y, m, d)).weekdayIndexSaturdayFirst()] }.getOrNull()
     }
 }
 
