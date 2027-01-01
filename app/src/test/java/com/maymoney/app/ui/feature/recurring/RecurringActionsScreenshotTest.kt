@@ -135,7 +135,8 @@ class RecurringActionsScreenshotTest {
         capture("shortcut-form-new-${suffix(theme)}.png")
         click("ذخیره میانبر")
         compose.onNodeWithText("الزامی است").assertExists()
-        compose.onAllNodesWithText("انتخاب الزامی است").assertCountEquals(2)
+        // B229: فقط «پرداخت به/دریافت از» الزامی است؛ «از حساب/به حساب» اختیاری.
+        compose.onAllNodesWithText("انتخاب الزامی است").assertCountEquals(1)
         capture("shortcut-form-invalid-${suffix(theme)}.png")
         click("انصراف")
         f.vm.openEditShortcut(1)

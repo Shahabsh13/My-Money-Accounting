@@ -160,7 +160,8 @@ class RecurringActionsViewModelTest {
         vm.openNewShortcut()
         vm.saveShortcut()
         var form = vm.state.value.shortcutForm!!
-        assertTrue(form.submitted && form.errors.name && form.errors.to && form.errors.from)
+        // B229: «از حساب/به حساب» اختیاری.
+        assertTrue(form.submitted && form.errors.name && form.errors.to && !form.errors.from)
         assertEquals("انتخاب سرفصل هزینه یا شخص...", form.to.placeholder)
         vm.setShortcutType("income")
         assertEquals("انتخاب سرفصل درآمد یا شخص...", vm.state.value.shortcutForm!!.to.placeholder)
