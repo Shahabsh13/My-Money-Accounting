@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.maymoney.app.ui.components.SemanticsBoundsDump
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -35,8 +36,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * B234 (مالک ۲۰۲۷-۰۱-۰۱ ساعت ۲۱:۴۱): منوی ⋮ «سرفصل حساب‌ها» روی لایهٔ صفحه، بالای همهٔ کارت‌ها — زیر دکمه برای ردیف بالا و رو به بالا
- * برای ردیف آخر نزدیک پایین؛ لمس «حذف» به خود منو می‌رسد (پیش‌تر کارت بعدی روی منو بود). تیره و روشن؛ تصویرها در
+ * B234 (مالک ۲۰۲۷-۰۱-۰۱ ساعت ۲۱:۴۱): منوی ⋮ «سرفصل حساب‌ها» روی لایهٔ صفحه، بالای همهٔ کارت‌ها — زیر دکمه برای ردیف بالا و برای ردیف آخر زیر دکمه اگر جا هست، وگرنه رو به بالا
+ * (جای دقیق در آزمون JVM `OverflowMenuPlacement`)؛ لمس «حذف» به خود منو می‌رسد (پیش‌تر کارت بعدی روی منو بود). تیره و روشن؛ تصویرها در
  * `build/home-screenshots` (artifact `native-screenshots`).
  */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -91,13 +92,18 @@ class AccountsOverflowMenuScreenshotTest {
         val edit = compose.onNodeWithText("ویرایش").getUnclippedBoundsInRoot()
         val delete = compose.onNodeWithText("حذف").getUnclippedBoundsInRoot()
         val screen = compose.onRoot().getUnclippedBoundsInRoot()
+        val above = delete.bottom <= button.top
         if (last) {
-            // نزدیک پایین: رو به بالا، کاملاً بالای دکمه و درون صفحه.
-            assertTrue("menu above the button", delete.bottom <= button.top)
+            // ردیف آخر: زیر دکمه فقط اگر تا پایین صفحه (منهای حاشیهٔ ۸dp) جا هست؛ وگرنه رو به بالا (قاعدهٔ OverflowMenuPlacement، آزمون JVM
+            // RouteNavigatorTest). در هر حال منو دکمه را نمی‌پوشاند.
+            val menuHeight = delete.bottom - edit.top
+            val roomBelow = screen.bottom - 8.dp - (button.bottom + 4.dp)
+            if (menuHeight > roomBelow) assertTrue("no room below ⇒ menu above the button", above)
+            assertTrue("menu does not cover the button", above || edit.top >= button.bottom)
         } else {
             assertTrue("menu below the button", edit.top >= button.bottom)
         }
-        assertTrue(delete.bottom <= screen.bottom && edit.top >= screen.top)
+        assertTrue("menu fully on screen", delete.bottom <= screen.bottom && edit.top >= screen.top)
         capture("accounts-menu-${if (last) "last" else "first"}-${suffix(theme)}.png")
         // لمس «حذف» به منو می‌رسد (نه به کارت زیرین) ⇒ پنجرهٔ حذف.
         val x = (delete.left + delete.right) / 2
