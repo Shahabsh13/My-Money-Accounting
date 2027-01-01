@@ -8,16 +8,18 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * B175 (تأیید مالک ۲۰۲۶-۱۲-۳۰؛ رفتار تازه بیرون از هم‌ارزی WebView): گیرندهٔ manifest پیامک رسیده (`SMS_RECEIVED`، مجوز
  * `RECEIVE_SMS`) که با برنامهٔ **بسته** هم اجرا می‌شود — نسخهٔ نصبی و release (manifest `src/nativeApp`)؛ debug ندارد.
  *
- * بخش‌های پیامک یک‌جا، سپس با `goAsync` (کار کوتاه روی IO با سقف [WORK_TIMEOUT_MS]، زیر ۱۰ ثانیهٔ اندروید) به
- * `SmsCaptureUseCase.receive` (پردازشگر پیامک بانکی، فقط بانک‌های حساب‌دار کاربر، دیدن تکراری‌ها مثل امروز، دسترسی‌های «پیامک‌ها» و
- * «اعلان‌ها»). اعلان‌ها با [SmsCaptureNotifier]؛ اگر برنامه باز است صفحه‌ها با [SmsCaptureEvents] تازه می‌شوند.
+ * بخش‌های پیامک یک‌جا، سپس با `goAsync` (کار کوتاه روی IO با سقف [SmsCaptureGate.WORK_TIMEOUT_MS]، زیر ۱۰ ثانیهٔ اندروید) به
+ * [SmsCaptureGate.handleIncoming] ⇒ `SmsCaptureUseCase.receive` (پردازشگر پیامک بانکی، فقط بانک‌های حساب‌دار کاربر، دیدن تکراری‌ها، دسترسی‌های
+ * «پیامک‌ها» و «اعلان‌ها»). اعلان‌ها با [SmsCaptureNotifier]؛ اگر برنامه باز است صفحه‌ها با [SmsCaptureEvents] تازه می‌شوند.
  * گیرندهٔ زندهٔ گام ۷ در `NativeAppActivity` برداشته شد تا یک پیامک دو بار پردازش نشود.
+ *
+ * **B218 (۲۰۲۷-۰۱-۰۱):** شروع سرد فقط پایگاه و `smsCapture` را می‌سازد (نه گوگل/درایو)، اعلان اول می‌رود و کار ابری پس از آن بی انتظار؛
+ * اگر پیامک بانک حساب‌دار تشخیص داده شد ولی کار در مهلت تمام نشد ⇒ اعلان ساده به‌جای هیچ. یکتایی با خواندن صندوق (B219/B220) در درگاه.
  */
 class BankSmsReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
@@ -32,20 +34,12 @@ class BankSmsReceiver : BroadcastReceiver() {
         val result = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
-                withTimeoutOrNull(WORK_TIMEOUT_MS) {
-                    val r = ReminderAlarms.container(ctx).smsCapture.receive(sender, body, ts)
-                    r.notices.forEach { SmsCaptureNotifier.post(ctx, it) }
-                    if (r.added > 0 || r.notices.isNotEmpty()) SmsCaptureEvents.emit(r.copy(notices = emptyList()))
-                }
+                SmsCaptureGate.handleIncoming(ctx, sender, body, ts)
             } catch (e: Exception) {
                 android.util.Log.e("MyMoneySms", "incoming bank sms failed", e)
             } finally {
                 result.finish()
             }
         }
-    }
-
-    private companion object {
-        const val WORK_TIMEOUT_MS = 8_000L
     }
 }

@@ -47,6 +47,8 @@ class NativeAppActivity : NativeMigrationPreviewActivity() {
         CloudAutoSync.install(applicationContext, container)
         // N30: بررسی روزانهٔ نسخهٔ تازه (WorkManager، با شبکه؛ KEEP).
         UpdateWorker.schedule(applicationContext)
+        // B219: خواندن ۱۵ دقیقه‌ای صندوق پیامک (KEEP).
+        SmsScanWorker.schedule(applicationContext)
         collectSmsCaptureEvents()
     }
 
@@ -70,6 +72,8 @@ class NativeAppActivity : NativeMigrationPreviewActivity() {
         reminderScope.launch { runCatching { ReminderAlarms.onAppOpened(applicationContext) }.onFailure { logFailure("onAppOpened", it) } }
         // B199: پشتیبان جایگزین هنگام باز شدن اگر ۲۴ ساعت از آخرین پشتیبان خودکار گذشته (کار روزانه اجرا نشده)؛ هرگز روی رشتهٔ اصلی.
         reminderScope.launch { AutoBackupWorker.onAppOpened(applicationContext) }
+        // B220: پیامک‌هایی که گیرنده از دست داد با باز شدن برنامه (همان درگاه و یکتایی؛ بی READ_SMS هیچ).
+        reminderScope.launch { runCatching { SmsCaptureGate.scanInbox(applicationContext, "app-open") }.onFailure { android.util.Log.e("MyMoneySms", "inbox scan on open failed", it) } }
         // N20: تغییر در صف (آفلاین/بسته شدن برنامه) ⇒ بارگذاری وقتی شبکه هست.
         container?.let { CloudAutoSync.onAppOpened(applicationContext, it) }
     }

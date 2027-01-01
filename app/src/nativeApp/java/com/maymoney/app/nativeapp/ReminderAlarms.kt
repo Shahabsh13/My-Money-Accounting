@@ -18,12 +18,18 @@ import com.maymoney.app.domain.usecase.reminders.ReminderRules
 import com.maymoney.app.nativepreview.NotificationExtras
 import java.time.ZoneId
 import java.util.UUID
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 /**
  * یادآورهای زمان‌بندی‌شدهٔ نسخهٔ نصبی (برگردان `MainActivity.scheduleDailyReminder`/`deliverFinancialReminders`/
  * `scheduleInactivityAlarmAt`/`postStaticNotification` WebView؛ قاعده‌ها در `ReminderRules`/`RemindersUseCase`):
- * - هشدار روزانه با `AlarmManager.setAndAllowWhileIdle` (مثل WebView، بی مجوز هشدار دقیق؛ اندروید در ذخیرهٔ باتری ممکن است عقبش
- *   بیندازد) در ساعت یادآور؛ هنگام هشدار اعلان‌ها از **دادهٔ همان لحظهٔ پایگاه** ساخته می‌شوند (WebView برنامه را هر ثانیه از
+ * - هشدار روزانه در ساعت یادآور با **`setExactAndAllowWhileIdle`** (B217، ۲۰۲۷-۰۱-۰۱: پیش‌تر `setAndAllowWhileIdle` نادقیق مثل WebView بود و
+ *   اندروید در Doze/ذخیرهٔ باتری آن را تا ساعت‌ها عقب می‌انداخت — روی همهٔ گوشی‌ها). مجوز: `USE_EXACT_ALARM` (API 33+) و
+ *   `SCHEDULE_EXACT_ALARM` (تا API 32)؛ اگر `canScheduleExactAlarms()` نه بگوید (یا SecurityException) همان هشدار نادقیق ([exactAllowed])؛
+ *   هنگام هشدار اعلان‌ها از **دادهٔ همان لحظهٔ پایگاه** ساخته می‌شوند (WebView برنامه را هر ثانیه از
  *   localStorage در SharedPreferences کپی می‌کرد).
  * - هشدار چهار روز بی ورود از آخرین باز شدن برنامه.
  * - اعلان: کانال «یادآوری‌ها و اعلان‌های مالی» (همان شناسهٔ WebView)، لمس ⇒ launcher با مقصد ([NotificationExtras.TARGET]) و شناسهٔ اعلان
@@ -44,16 +50,43 @@ internal object ReminderAlarms {
 
     @Volatile private var shared: AppContainer? = null
 
-    /** ظرف برنامه برای گیرنده (همان نمونهٔ Activity وقتی برنامه باز است؛ وگرنه یک نمونهٔ تازه روی `maymoney.db`). */
+    /** کار دیرهنگام ابری (B218) بیرون از مسیر حیاتی گیرنده‌ها؛ تا زندگی فرایند. */
+    private val deferredScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /**
+     * ظرف برنامه برای گیرنده‌ها و کارها (همان نمونهٔ Activity وقتی برنامه باز است؛ وگرنه یک نمونهٔ تازه روی `maymoney.db`).
+     * **B218 (۲۰۲۷-۰۱-۰۱):** فقط پایگاه و use caseهای lazy — هیچ گوگل/درایو/شبکه‌ای. پیش‌تر ساختن این ظرف با برنامهٔ بسته
+     * `GoogleAccountLink` و `CloudAutoSync.install` را هم پیش از پردازش پیامک اجرا می‌کرد و گیرندهٔ پیامک در مهلت ۸ ثانیه‌اش
+     * (با شبکه/VPN کند) بی‌صدا اعلان را از دست می‌داد. همگام‌سازی ابری فقط با [cloudContainer] (کار `CloudSyncWorker`) یا پس از کار
+     * اصلی با [deferCloud].
+     */
     fun container(context: Context): AppContainer =
         shared ?: synchronized(this) {
-            shared ?: AppContainer.forInstalledApp(context.applicationContext).also {
-                // N20: ظرف پس‌زمینه (گیرنده‌ها/کارها با برنامهٔ بسته): ورود با گوگل بی‌صدا و صف بارگذاری خودکار.
-                it.cloudGateway = GoogleAccountLink.get(context)
-                CloudAutoSync.install(context, it)
-                shared = it
-            }
+            shared ?: AppContainer.forInstalledApp(context.applicationContext).also { shared = it }
         }
+
+    /** N20: همان ظرف با «ورود با گوگل» بی‌صدا و صف بارگذاری خودکار (فقط برای کار همگام‌سازی، هرگز در گیرنده‌ها). */
+    fun cloudContainer(context: Context): AppContainer = container(context).also { attachCloud(context, it) }
+
+    private fun attachCloud(context: Context, c: AppContainer) {
+        if (c.cloudGateway == null) c.cloudGateway = GoogleAccountLink.get(context.applicationContext)
+        CloudAutoSync.install(context.applicationContext, c)
+    }
+
+    /**
+     * B218: پس از کار اصلی گیرنده/یادآور (اعلان فرستاده شد)، بی انتظار: صف بارگذاری خودکار نصب و اگر [changed] دادهٔ کاربر عوض شد در صف
+     * ثبت می‌شود (تغییرِ پیش از نصب ناظر Room دیده نمی‌شد). هرگز مسیر اعلان را نگه نمی‌دارد.
+     */
+    fun deferCloud(context: Context, changed: Boolean) {
+        val app = context.applicationContext
+        deferredScope.launch {
+            runCatching {
+                val c = container(app)
+                attachCloud(app, c)
+                if (changed) CloudAutoSync.noteChange(app, c)
+            }.onFailure { android.util.Log.w("MyMoneyCloudSync", "deferred cloud setup failed", it) }
+        }
+    }
 
     fun register(container: AppContainer) { shared = container }
 
@@ -116,9 +149,20 @@ internal object ReminderAlarms {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
+    /** B217: هشدار دقیق وقتی اندروید اجازه می‌دهد (زیر API 31 همیشه؛ API 31+ با `canScheduleExactAlarms()`). */
+    fun exactAllowed(alarms: AlarmManager): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return true
+        return runCatching { alarms.canScheduleExactAlarms() }.getOrDefault(false)
+    }
+
     private fun setAlarm(context: Context, action: String, request: Int, at: Long) {
         val alarms = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
-        runCatching { alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending(context, action, request)) }
+        val pi = pending(context, action, request)
+        val exact = exactAllowed(alarms) &&
+            runCatching { alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi) }
+                .onFailure { android.util.Log.w("MyMoneyReminders", "exact alarm refused; falling back to inexact", it) }
+                .isSuccess
+        if (!exact) runCatching { alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi) }
     }
 
     private fun cancel(context: Context, action: String, request: Int) {

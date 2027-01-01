@@ -58,8 +58,12 @@ class SmsCaptureUseCase(
 
     private suspend fun visiblePatterns() = BankSmsWriteRules.visiblePatterns(patterns.getAll())
 
-    /** پیامک رسیده (گیرندهٔ manifest). اعلان‌ها را میزبان می‌فرستد ([SmsNotice.capture]/[SmsNotice.quiet]). */
-    suspend fun receive(sender: String?, body: String, timestamp: Long): SmsFetch {
+    /**
+     * پیامک رسیده (گیرندهٔ manifest یا خواندن دوره‌ای صندوق B219/B220). اعلان‌ها را میزبان می‌فرستد ([SmsNotice.capture]/[SmsNotice.quiet]).
+     * B218: [onRecognized] (اختیاری) با نام بانک صدا زده می‌شود به محض این‌که پیامک از بانک حساب‌دار کاربر، نه «نادیده»، تراکنش‌مانند و با
+     * «اعلان‌ها»ی روشن تشخیص داده شد — پیش از کار سنگین صندوق؛ گیرنده اگر کار در مهلت تمام نشد با آن اعلان ساده می‌دهد.
+     */
+    suspend fun receive(sender: String?, body: String, timestamp: Long, onRecognized: (suspend (String) -> Unit)? = null): SmsFetch {
         if (body.isBlank() || !settingOn()) return SmsFetch(null)
         val banks = banks()
         val visible = visiblePatterns()
@@ -72,8 +76,9 @@ class SmsCaptureUseCase(
         val ts = if (timestamp > 0) timestamp else now()
         // N29: پیامک بانک یا پسوند نادیده ⇒ نه ذخیره، نه اعلان.
         if (SmsAccountLearning.isIgnored(key, SmsAccountLearning.suffix(body, parsed), store.ignored())) return SmsFetch(null)
+        if ((parsed == null || parsed.amount == 0L) && !SmsCaptureRules.looksLikeTransaction(body)) return SmsFetch(null)
+        if (onRecognized != null && notificationsOn()) onRecognized(bankName.orEmpty())
         if (parsed == null || parsed.amount == 0L) {
-            if (!SmsCaptureRules.looksLikeTransaction(body)) return SmsFetch(null)
             return suspicious(sender.orEmpty(), body, ts, bankName.orEmpty())
         }
         val item = DeviceSms(BankSmsIngestRules.receivedId(ts), sender.orEmpty(), body, ts)

@@ -38,6 +38,18 @@ object CloudAutoSync {
         }
     }
 
+    /**
+     * B218: تغییری که در پس‌زمینه پیش از [install] رخ داد (مثلاً پیامک بانکی گیرنده، ثبت اعلان یادآور) ⇒ همان مسیر ناظر: در صف و
+     * debounce. بی حساب پیوندشده `markChanged` هیچ نمی‌کند.
+     */
+    fun noteChange(context: Context, container: AppContainer) {
+        val app = context.applicationContext
+        scope.launch {
+            val queued = runCatching { container.cloudSync.markChanged() }.getOrDefault(false)
+            if (queued) debouncer(app).trigger()
+        }
+    }
+
     /** باز شدن/بازگشت به برنامه: تغییر در صف ⇒ تلاش (با شبکه). */
     fun onAppOpened(context: Context, container: AppContainer) {
         scope.launch { if (runCatching { container.cloudSync.hasPending() }.getOrDefault(false)) CloudSyncWorker.enqueue(context.applicationContext) }

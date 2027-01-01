@@ -3428,3 +3428,32 @@ Credential Manager (`GoogleAccountLink`) `ExternalFlow.mark()` می‌زند؛ `
 
 **آزمون‌ها:** Node `tests/native-n24-theme-reveal.test.cjs` (۴۰۰ms، تصویر پیش از تغییر، دایره پس از تم تازه، جایگزین زمانی، مرکز دکمه، سیم‌کشی sourceSet).
 منطق حسابداری، داده، پشتیبان، Room و `hesabno:currency` دست نخوردند.
+
+## B217–B220 — اطمینان یادآور و پیامک بانکی (تأیید مالک ۲۰۲۷-۰۱-۰۱ ساعت ۰۸:۰۱؛ رفتار تازه، فقط نسخهٔ نصبی nativeApp/release)
+
+**B217 — یادآور دیر (همهٔ گوشی‌ها):** گزارش مالک — یادآور ۲۱:۰۰ ساعت ۲۳:۳۰ با وصل شدن اینترنت رسید. علت: `setAndAllowWhileIdle` نادقیق است و
+Doze/ذخیرهٔ باتری آن را دسته‌بندی و عقب می‌اندازد. اصلاح: `ReminderAlarms.setAlarm` ⇒ `setExactAndAllowWhileIdle` وقتی `exactAllowed` (زیر API 31 همیشه،
+API 31+ `canScheduleExactAlarms()`)؛ رد یا SecurityException ⇒ همان `setAndAllowWhileIdle`. manifest نسخهٔ نصبی: `USE_EXACT_ALARM` (API 33+، برنامهٔ
+یادآور، بی پرسش) و `SCHEDULE_EXACT_ALARM` با `maxSdkVersion="32"`. `ReminderReceiver` همچنان با `BOOT_COMPLETED`، `TIME_SET`، `TIMEZONE_CHANGED`،
+`MY_PACKAGE_REPLACED` و تازه `SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED` دوباره زمان‌بندی می‌کند.
+
+**B218 — شروع سرد گیرندهٔ پیامک منتظر گوگل/درایو:** `ReminderAlarms.container` با برنامهٔ بسته `GoogleAccountLink.get` و `CloudAutoSync.install`
+(ناظر Room و صف بارگذاری) را پیش از `smsCapture.receive` درون `withTimeoutOrNull(8000)` اجرا می‌کرد؛ مهلت تمام‌شده ⇒ بی‌صدا هیچ اعلانی. اصلاح:
+`container()` فقط ظرف lazy پایگاه؛ `cloudContainer()` (گوگل + صف) فقط در `CloudSyncWorker`؛ `deferCloud(ctx, changed)` پس از کار اصلی، بی انتظار، روی
+scope جدا (نصب ناظر و `CloudAutoSync.noteChange` برای تغییرِ پیش از نصب). `BankSmsReceiver` ⇒ `SmsCaptureGate.handleIncoming` (مهلت ۷ ثانیه، زیر ۱۰ ثانیهٔ
+`goAsync`): اعلان اول، سپس رویداد صفحه و کار ابری. `SmsCaptureUseCase.receive(…, onRecognized)` نام بانک را پس از قاعده‌های «نادیده»، حساب تعریف‌شده،
+تراکنش‌مانند بودن و «اعلان‌ها»ی روشن، پیش از کار صندوق می‌دهد؛ کار ناتمام/خطا + اعلان نرفته ⇒ `SmsCaptureNotifier.postFallback` («پیامک بانکی تازه —
+بانک»، «برای دیدن و ثبت، برنامه را باز کنید.»، لمس ⇒ خانه). یادآورها و پشتیبان خودکار هم همان ظرف بی شبکه را دارند.
+
+**B219/B220 — لایه‌های ۲ و ۳:** `SmsScanWorker` (WorkManager دوره‌ای ۱۵ دقیقه، KEEP، بی شرط) و یک خواندن هنگام باز شدن برنامه (`onResume`) و روشن شدن
+گوشی (`runNow("boot")`). `SmsCaptureGate.scanInbox`: بی `READ_SMS` هیچ؛ `_id > sms_capture_scan_last_id` از `content://sms/inbox` (بی LIMIT در sortOrder)،
+قاعده‌ها در `SmsInboxScanRules.plan` — اجرای اول یا صندوق از نو شماره‌گذاری‌شده ⇒ فقط نشانگر (هیچ پیامک کهنه اعلان نمی‌گیرد)، حداکثر ۵۰ ردیف، فقط تا
+۳ روز. **یکتایی:** گیرنده و خواندن زیر یک `Mutex`؛ کلید = SHA-256 متن (۱۲ بایت) در `sms_capture_handled` (`h:` پردازش‌شده، `f:` فقط اعلان ساده؛ ۲۰۰
+آخر)؛ کلید `h:` ⇒ پرش؛ تکراری `bank_sms` (هم‌شناسه/هم‌متن) همچنان. اعلان سادهٔ روی صفحه ⇒ اعلان کامل با همان شناسه و `setOnlyAlertOnce` (بی‌صدا)؛
+اعلان سادهٔ بسته‌شده ⇒ اعلان دوباره نه (ردیف «مرکز اعلان‌ها» می‌ماند). همه در `device_preferences`، بی migration، بیرون از پشتیبان JSON.
+
+**لایهٔ ۴:** سرویس پیش‌زمینهٔ «همیشه فعال» — تأیید ۰۸:۰۷ و لغو ۰۸:۰۸ مالک؛ ساخته نشد (آزمون Node نبودش را می‌پاید).
+
+**آزمون‌ها:** JVM `payambank/SmsInboxScanRulesTest` (نشانگر اجرای اول/از نو، ترتیب و سقف‌ها، کلید و فهرست پردازش‌شده، حالت اعلان ساده)،
+`SmsCaptureUseCaseTest.onRecognizedOnlyForAnnounceableBankSmsB218`؛ Node `tests/native-b217-b220-sms-reliability.test.cjs` (هشدار دقیق و مجوزها، ظرف بی
+گوگل، ترتیب اعلان ⇒ ابر، قفل مشترک، ۱۵ دقیقه/باز شدن/روشن شدن، نبود لایهٔ ۴). منطق حسابداری، Room، قالب پشتیبان، ظاهر و `hesabno:currency` دست نخوردند.

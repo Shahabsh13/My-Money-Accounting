@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit
  */
 class CloudSyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        val sync = ReminderAlarms.container(applicationContext).cloudSync
+        val sync = ReminderAlarms.cloudContainer(applicationContext).cloudSync  // B218: فقط این کار گوگل را می‌سازد
         val outcome = runCatching { sync.sync(BackupViewModel.stampAt(System.currentTimeMillis()), force = false) }
             .onFailure { android.util.Log.e(TAG, "cloud sync failed", it) }
             .getOrDefault(CloudSyncOutcome.FAILED)

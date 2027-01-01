@@ -12,6 +12,8 @@ import android.os.Build
 import com.maymoney.app.R
 import com.maymoney.app.domain.model.SmsNotice
 import com.maymoney.app.domain.usecase.payambank.SmsCaptureRules
+import com.maymoney.app.domain.usecase.payambank.SmsInboxScanRules
+import com.maymoney.app.domain.usecase.reminders.ReminderRules
 import com.maymoney.app.nativepreview.NotificationExtras
 
 /**
@@ -43,12 +45,54 @@ internal object SmsCaptureNotifier {
         )
     }
 
-    fun post(context: Context, notice: SmsNotice): Boolean {
-        if (Build.VERSION.SDK_INT >= 33 && context.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) return false
+    private fun allowed(context: Context): Boolean =
+        Build.VERSION.SDK_INT < 33 || context.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED
+
+    /**
+     * B218: اعلان سادهٔ «پیامک بانکی تازه — بانک» وقتی گیرنده پیامک بانک حساب‌دار را تشخیص داد ولی کار در مهلت تمام نشد. شناسه از کلید
+     * پیامک ([SmsInboxScanRules.fallbackNotificationId]) تا خواندن صندوق (B219/B220) بعداً همان را بی‌صدا با اعلان کامل جایگزین کند. لمس ⇒ خانه
+     * (باز شدن برنامه خواندن صندوق را اجرا می‌کند).
+     */
+    fun postFallback(context: Context, bankName: String?, key: String): Boolean {
+        if (!allowed(context)) return false
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return false
         return runCatching {
             ensureChannels(nm)
-            val id = notificationId(notice.nativeId)
+            val id = SmsInboxScanRules.fallbackNotificationId(key)
+            val open = (context.packageManager.getLaunchIntentForPackage(context.packageName) ?: Intent()).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                putExtra(NotificationExtras.TARGET, ReminderRules.TARGET_HOME)
+                data = Uri.parse("maymoney://sms-fallback/$key")
+            }
+            val pi = PendingIntent.getActivity(context, id, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            @Suppress("DEPRECATION")
+            val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) Notification.Builder(context, CHANNEL_CAPTURE) else Notification.Builder(context)
+            val n = builder
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setContentTitle(SmsInboxScanRules.fallbackTitle(bankName))
+                .setContentText(SmsInboxScanRules.FALLBACK_BODY)
+                .setAutoCancel(true)
+                .setContentIntent(pi)
+                .build()
+            nm.notify(id, n)
+        }.isSuccess
+    }
+
+    /** اعلان با شناسهٔ [id] هنوز روی صفحه است (API 23+؛ خطا ⇒ false). */
+    fun isActive(context: Context, id: Int): Boolean {
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return false
+        return runCatching { nm.activeNotifications.any { it.id == id } }.getOrDefault(false)
+    }
+
+    /**
+     * اعلان پیامک. [replaceId] (B219/B220) ⇒ به‌جای شناسهٔ خود اعلان، همان اعلان سادهٔ B218 بی‌صدا (`setOnlyAlertOnce`) به‌روز می‌شود.
+     */
+    fun post(context: Context, notice: SmsNotice, replaceId: Int? = null): Boolean {
+        if (!allowed(context)) return false
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return false
+        return runCatching {
+            ensureChannels(nm)
+            val id = replaceId ?: notificationId(notice.nativeId)
             val open = (context.packageManager.getLaunchIntentForPackage(context.packageName) ?: Intent()).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
                 putExtra(NotificationExtras.TARGET, notice.target)
@@ -67,6 +111,7 @@ internal object SmsCaptureNotifier {
                 .setStyle(Notification.BigTextStyle().bigText(notice.body))
                 .setAutoCancel(true)
                 .setContentIntent(openPi)
+                .setOnlyAlertOnce(replaceId != null)
             if (notice.capture) {
                 val later = Intent(context, SmsNotificationActionReceiver::class.java).setAction(ACTION_LATER)
                     .putExtra(EXTRA_NOTIFICATION_ID, id).setData(Uri.parse("maymoney://sms-later/${notice.nativeId}"))

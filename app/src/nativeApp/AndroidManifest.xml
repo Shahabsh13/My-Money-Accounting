@@ -7,6 +7,12 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <!--
+      B217 (تأیید مالک ۲۰۲۷-۰۱-۰۱): یادآورها سر وقت با هشدار دقیق (`setExactAndAllowWhileIdle`). API 33+ `USE_EXACT_ALARM` (برنامهٔ یادآور،
+      بی پرسش)، تا API 32 `SCHEDULE_EXACT_ALARM`؛ بی اجازه (`canScheduleExactAlarms` نه) همان هشدار نادقیق پیشین.
+    -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <!--
       نسخهٔ نصبی مالک (تصمیم مالک ۲۰۲۶-۱۲-۲۹ ساعت ۱۳:۴۰، build type nativeApp، شناسهٔ com.maymoney.app):
       launcher = میزبان Native (NativeAppActivity) با نام و آیکون عادی برنامه. از فاز D (D-3) WebView (MainActivity و گیرنده‌هایش) در
       برنامه نیست. همین manifest برای build type release هم به کار می‌رود (app/build.gradle، sourceSets).
@@ -36,6 +42,7 @@
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
             </intent-filter>
         </receiver>
 

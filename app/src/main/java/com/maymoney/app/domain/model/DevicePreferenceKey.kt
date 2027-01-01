@@ -30,6 +30,12 @@ object DevicePreferenceKey {
     /** N29: پسوندهای آموخته‌شده (آرایهٔ JSON `{bank, suffix, ref}`) و نادیده‌ها (شیء JSON `{suffixes:[…], banks:[…]}`). */
     const val SMS_LEARNED = "sms_capture_learned"
     const val SMS_IGNORED = "sms_capture_ignored"
+    /**
+     * B219/B220 (۲۰۲۷-۰۱-۰۱): بزرگ‌ترین `_id` صندوق پیامک گوشی که خواندن دوره‌ای پردازش کرده، و کلیدهای پیامک‌های پردازش‌شده
+     * (`h:`) یا فقط اعلان سادهٔ B218 گرفته (`f:`)، یکی در هر سطر، مشترک میان گیرنده و خواندن صندوق (`SmsInboxScanRules`).
+     */
+    const val SMS_SCAN_LAST_ID = "sms_capture_scan_last_id"
+    const val SMS_HANDLED = "sms_capture_handled"
     /** N30 به‌روزرسان (فقط نسخهٔ نصبی): آخرین بررسی، آخرین پاسخ سالم `releases/latest`، نسخهٔ اعلان‌شده و «بعداً»ی نسخه. */
     const val UPDATE_LAST_CHECK = "update_last_check_ts"
     const val UPDATE_LATEST_JSON = "update_latest_json"

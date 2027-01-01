@@ -273,4 +273,26 @@ class SmsCaptureUseCaseTest {
         use.forget(match.bankKey, "45004")
         assertTrue(store.learnedList.isEmpty())
     }
+
+    /** B218: نام بانک پیش از کار صندوق فقط برای پیامک بانک حساب‌دار، نه نادیده، با «اعلان‌ها»ی روشن (پایهٔ اعلان ساده). */
+    @Test
+    fun onRecognizedOnlyForAnnounceableBankSmsB218() = runBlocking {
+        val seen = mutableListOf<String>()
+        val r = use.receive("BLUBANK", blu, ts) { seen += it }
+        assertEquals(listOf("بلوبانک"), seen)
+        assertEquals(1, r.notices.size)
+        // بانک بی حساب، پیامک غیربانکی و رمز یکبار مصرف ⇒ هرگز.
+        use.receive("+98200000", mellat, ts) { seen += it }
+        use.receive("+989121234567", "سلام، فردا ساعت ۱۰ جلسه داریم", ts) { seen += it }
+        assertEquals(1, seen.size)
+        // «اعلان‌ها» خاموش ⇒ هیچ (اعلان ساده هم نه).
+        settings.stored = StoredPermissions(flags = mapOf("notifications" to false))
+        use.receive("BLUBANK", blu.replace("۱٬۲۰۰", "۱٬۳۰۰"), ts + 1) { seen += it }
+        assertEquals(1, seen.size)
+        // بانک نادیده ⇒ هیچ.
+        settings.stored = StoredPermissions()
+        use.setBankIgnored(SmsCaptureRules.bankKey("بلوبانک")!!, true)
+        use.receive("BLUBANK", blu.replace("۱٬۲۰۰", "۱٬۴۰۰"), ts + 2) { seen += it }
+        assertEquals(1, seen.size)
+    }
 }
