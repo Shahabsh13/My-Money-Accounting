@@ -221,6 +221,17 @@ class HomeViewModel(
     fun openNotification(id: String) {
         val use = notifications ?: return
         viewModelScope.launch {
+            // B228: دستهٔ پیامک‌های بانکی ⇒ همه خوانده و صندوق پیامبانک باز می‌شود.
+            if (id.startsWith(com.maymoney.app.domain.usecase.notifications.NotificationGroupRules.GROUP_PREFIX)) {
+                val group = com.maymoney.app.domain.usecase.notifications.NotificationGroupRules.group(use.list())
+                    .firstOrNull { com.maymoney.app.domain.usecase.notifications.NotificationGroupRules.id(it) == id } ?: return@launch
+                group.entries.forEach { if (!it.read) use.read(it.id) }
+                _state.update {
+                    it.copy(notificationPanel = null, notificationTarget = com.maymoney.app.domain.usecase.notifications.NotificationGroupRules.BATCH_TARGET)
+                }
+                reloadNotifications()
+                return@launch
+            }
             val item = use.list().firstOrNull { it.id == id } ?: return@launch
             if (item.target.startsWith("sms:") && smsTargetOpenable?.invoke(item.target) == false) {
                 _state.update { it.copy(notificationPanel = null) }
@@ -251,11 +262,25 @@ class HomeViewModel(
     /** میزبان به مقصد اعلان رفت. */
     fun consumeNotificationTarget() { _state.update { it.copy(notificationTarget = null) } }
 
+    // B228: ردیف‌های فشرده و دستهٔ پیامک‌های بانکی یک بار خواندن (`NotificationGroupRules`).
     private fun panel(list: List<NotificationEntry>) = NotificationPanelUi(
-        items = list.map { n ->
+        items = com.maymoney.app.domain.usecase.notifications.NotificationGroupRules.group(list).map { g ->
+            val n = g.head
             val m = notificationClock(n.createdAt)
             val second = (Math.floorMod(n.createdAt, 60_000L) / 1000L).toInt()
-            NotificationItemUi(n.id, n.title, n.body, HomeFormatter.notificationTime(m.year, m.month, m.day, m.hour, m.minute, second), n.read)
+            val time = HomeFormatter.notificationTime(m.year, m.month, m.day, m.hour, m.minute, second)
+            if (g.isBatch) {
+                NotificationItemUi(
+                    com.maymoney.app.domain.usecase.notifications.NotificationGroupRules.id(g),
+                    com.maymoney.app.domain.usecase.notifications.NotificationGroupRules.batchTitle(g),
+                    com.maymoney.app.domain.usecase.notifications.NotificationGroupRules.batchAmounts(g),
+                    time,
+                    g.entries.all { it.read },
+                    count = g.entries.size,
+                )
+            } else {
+                NotificationItemUi(n.id, n.title, n.body, time, n.read)
+            }
         },
         anyUnread = list.any { !it.read },
         themeRaw = settings.themeRaw,

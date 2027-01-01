@@ -1591,6 +1591,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 openLoans = { openLoans(); pageReturn = SCREEN_HOME },
                 openSmsSample = smsSampleViewModel::open,
                 openUpdate = updateViewModel::openFromTarget,
+                openPayambank = { payambankViewModel.selectTab(com.maymoney.app.ui.feature.payambank.PayambankTab.INBOX); openPayambank(); pageReturn = SCREEN_HOME },
                 openSms = { target ->
                     // `__hesabnoOpenSmsFromNotification`: فرم سند تازهٔ همان پیامک (WebView صفحهٔ پیامبانک را باز نمی‌کند).
                     payambankViewModel.openFromNotification(target) { open ->

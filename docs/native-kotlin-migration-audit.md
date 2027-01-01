@@ -3504,3 +3504,32 @@ scope جدا (نصب ناظر و `CloudAutoSync.noteChange` برای تغییر�
 CI `ff9d5c9` (run 53093876295) در آزمون Node «one top-level type per file in the new layers» شکست خورد: `domain/model/SmsBankSettings.kt` نوع
 `SmsLatest` و `domain/model/SmsPatternFields.kt` نوع‌های `SmsField`/`SmsFieldSpan` را هم داشتند. هر نوع به فایل هم‌نام خود منتقل شد (همان پکیج، همان KDoc)؛
 رفتار، Room و پشتیبان بی‌تغییر. این اشکال WebView نیست (فقط قاعدهٔ معماری Native).
+
+### B222–B229 — اصلاح‌های تست گوشی مالک، نسخهٔ 2.0.1 (۲۰۲۷-۰۱-۰۱)
+رفتار تازه/اصلاح Native (بیرون از هم‌ارزی WebView؛ WebView دست نخورد). منطق حسابداری، Room، قالب پشتیبان JSON و `hesabno:currency` بی‌تغییر؛ همیشه ریال.
+- **B222** — ریشه: `GetHomeCardsUseCase` همهٔ ردیف‌های `bank_sms` را می‌شمرد (`inbox.size` و `isRegistered`)، ولی صفحهٔ پیامبانک (`BankSmsPageRules.view`)
+  پیامک‌های بانک/پسوند «نادیده» N29 (`SmsAccountMatch.Ignored`) را کنار می‌گذارد ⇒ خانه ۴۸/۴۸/۰ و صفحه «۲۱ آماده ثبت». اکنون `BankSmsPageRules.counts`
+  (همان `view`: صندوق = `totalCount`، نیازمند ثبت = `pendingCount`، ثبت‌شده = تفاضل) روی همان منبع `GetBankSmsPageUseCase` و همان `SmsCaptureUseCase.matches`
+  (`GetBankSmsCountsUseCase`، تزریق اختیاری `smsCounts` در `GetHomeCardsUseCase`؛ خطای تطبیق ⇒ مثل صفحه بی تطبیق). آزمون JVM
+  `BankSmsPageRulesTest.b222HomeCountsUseTheSmsPageDefinition` (۴۸ پیامک، ۲۷ نادیده ⇒ ۲۱/۱۸/۳).
+- **B223/B227** — B208 (UI-M8) زبانه‌ها، جست‌وجو، فیلترها و ابزار را ثابت نگه می‌داشت و فضای کارت‌ها کم بود؛ اکنون فقط کارت سربرگ (`PAYAMBANK_HEADER_TAG`)
+  بیرون پیمایش است: در صندوق، بالای فهرست نخستین ردیف همان `LazyColumn` است؛ در «الگوهای پیامک» زبانه‌ها و محتوا یک ستون پیمایشی
+  (`PAYAMBANK_PATTERNS_SCROLL_TAG`). آزمون Robolectric: سربرگ پس از پیمایش در همان جا، ابزار/عنوان الگوها جابه‌جا.
+- **B224** — پنجرهٔ `data-hn-dialog` اسکریپت 004 پردهٔ کاملاً کدر داشت (`HnScrim` #FFFFFF روشن / #181B20 تیره) و روی گوشی مثل صفحهٔ سفید دیده می‌شد.
+  `ConfirmCardDialog` (در `TransactionActionDialogs.kt`، هم‌سبک پنجره‌های حذف: `ActionOverlay` با پردهٔ نیمه‌تیره و حرکت، `softCard`، جعبهٔ آیکون ۳۷٫۵،
+  عنوان ۱۳٫۱۲۵/۹۰۰، متن ۱۱٫۲۵، `AppButton`) جای هر چهار را گرفت: پیامبانک «حذف همه» (قرمز پُر، B209)، سرفصل‌ها (`AccountHnDialog` تأیید/پیام)،
+  چک‌ها (`HnConfirm`) و وام‌ها (`HnAlert`). لمس پرده = انصراف (یا بستن پیام). آزمون: کارت ≤ ۳۶۰dp و وسط صفحه، گوشه سفید نیست.
+- **B225** — ردیف سربرگ الگوها ارتفاع ثابت داشت و عنوان بی وزن اول اندازه‌گیری می‌شد؛ دکمه بریده می‌شد («ال الگوی جدید»). عنوان `weight(1f)` و تا ۲ سطر،
+  دکمه پهنای کامل خود (آزمون `GetTextLayoutResult`: یک سطر، بی سرریز، بی هم‌پوشانی).
+- **B226** — «آخرین پیامک پیدا‌شده» پیش‌فرض بسته؛ سربرگ بخش (تاریخ · ساعت + فلش) باز/بسته می‌کند. **اصلاح تأییدشدهٔ N31:** «ساخت الگو از این نمونه» فقط
+  وقتی `SmsCaptureRules.recognized` (همان معیار گیرنده: `BankSmsParser.analyze` با الگوهای دیدنی و مبلغ ناصفر) نادرست است؛ وگرنه فقط «افزودن شماره».
+- **B228** — ردیف اعلان ۴ سطری (عنوان، متن، زمان، «خوانده‌شده») ⇒ فشرده: عنوان تا ۲ سطر + یک سطر متن، ساعت و تاریخ در کنار، نقطهٔ زمردی برای خوانده‌نشده
+  (وضعیت در `stateDescription`). `NotificationGroupRules.group`: اعلان‌های پشت‌سرهم `sms:<id>` با عنوان «بانک — …» از یک بانک و در ۶۰ ثانیه از نخستین ⇒
+  یک ردیف «N پیامک بانکی تازه — بانک» با تا سه مبلغ؛ لمس ⇒ همه خوانده و صندوق پیامبانک (`payambank`). داده و کلید صندوق اعلان‌ها بی‌تغییر.
+- **B229** — `ShortcutWriteRules.validate`: «از حساب/به حساب» دیگر الزامی نیست (WebView `!from?.trim()` رد می‌کرد؛ مرجع `invalid-from` همچنان مستند است).
+  ذخیره با `fromAccount: ""` (همان کلید پشتیبان)؛ `AddTransactionRules.templateWallet` رشتهٔ خالی/فاصله را «بی حساب» می‌گیرد ⇒ ردیف دوم فرم خالی.
+  برچسب فرم «اختیاری».
+آزمون‌ها: JVM `BankSmsPageRulesTest`، `NotificationGroupRulesTest`، `RecurringWriteRulesTest` (B229)، `AddTransactionRulesTest`، `SmsCaptureUseCaseTest` (recognized)؛
+Robolectric `PayambankScreenScreenshotTest`، `PayambankActionsScreenshotTest` (حذف همه، الگوها، کارت‌های بانک، هر دو تم)، `HomeHeaderScreenshotTest`
+(ردیف‌های فشرده و دسته)؛ Node `tests/native-v201-phone-fixes.test.cjs` و به‌روزرسانی `native-ui-m8`/`native-n31`/`native-ui-design-sample-5`.
+

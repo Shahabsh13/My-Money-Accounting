@@ -287,3 +287,59 @@ fun LinkedCancelDialogView(
         }
     }
 }
+
+/**
+ * B224 (تست گوشی مالک ۲۰۲۷-۰۱-۰۱): پنجرهٔ تأیید/پیام مشترک به سبک همین پنجره‌های حذف — کارت وسط‌صفحه روی پردهٔ نیمه‌تیره
+ * ([ActionOverlay] با `Scrim` تم)، جعبهٔ آیکون، عنوان، متن و دکمه‌ها. جایگزین پنجرهٔ `data-hn-dialog` اسکریپت 004 که پردهٔ آن
+ * در تم روشن سفید کامل (`HnScrim` #FFFFFF) و در تیره تیرهٔ کامل بود و مثل یک صفحهٔ تمام‌سفید دیده می‌شد.
+ * [onDismiss] null ⇒ پیام ساده (فقط [confirmLabel]، لمس پرده هم همان). [destructive] ⇒ آیکون سطل رز و دکمهٔ قرمز پُر
+ * (`DestructiveConfirm`)؛ وگرنه آیکون [icon] آبی و دکمهٔ اصلی آبی.
+ */
+@Composable
+fun ConfirmCardDialog(
+    themeRaw: String?,
+    title: String,
+    message: String,
+    confirmLabel: String,
+    onConfirm: () -> Unit,
+    onDismiss: (() -> Unit)?,
+    destructive: Boolean = false,
+    icon: Lucide = if (destructive) Lucide.Trash2 else Lucide.CircleAlert,
+    cancelLabel: String = "انصراف",
+    modifier: Modifier = Modifier,
+) {
+    val p = TransactionCardPalette.forTheme(themeRaw)
+    val close = onDismiss ?: onConfirm
+    val iconBg = if (destructive) p.DialogIconBg else if (p.isLight) Color(0xFFE6F2FB) else Color(0xFF00A6F4).copy(alpha = 0.15f)
+    val iconBorder = if (destructive) p.DialogIconBorder else if (p.isLight) Color(0xFFB4D5EC) else Color(0xFF00A6F4).copy(alpha = 0.3f)
+    val iconTint = if (destructive) p.DialogIcon else if (p.isLight) Color(0xFF1D6FA5) else Color(0xFF74D4FF)
+    ActionOverlay(p.Scrim, close) {
+        Column(
+            modifier.widthIn(max = 360.dp).fillMaxWidth().softCard(p.isLight, RoundedCornerShape(15.dp), p.DialogBg).swallow().padding(19.75.dp),
+            verticalArrangement = Arrangement.spacedBy(15.dp),
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(11.25.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(37.5.dp).panel(iconBg, iconBorder, 11.25.dp), contentAlignment = Alignment.Center) {
+                    LucideIcon(icon, 20.dp, iconTint)
+                }
+                DialogText(title, 13.125f, p.DialogTitle, FontWeight.Black, 18.75f, Modifier.weight(1f), maxLines = 2)
+            }
+            DialogText(message, 11.25f, p.DialogText, p.DialogTextWeight, 18.28f)
+            Row(Modifier.padding(top = 3.75.dp), horizontalArrangement = Arrangement.spacedBy(7.5.dp), verticalAlignment = Alignment.CenterVertically) {
+                com.maymoney.app.ui.components.AppButton(
+                    confirmLabel, onConfirm, Modifier.weight(1f),
+                    kind = if (destructive) com.maymoney.app.ui.components.AppButtonKind.DestructiveConfirm else com.maymoney.app.ui.components.AppButtonKind.Primary,
+                    primary = Color(0xFF2563EB),
+                    textSize = 12.5f,
+                )
+                if (onDismiss != null) {
+                    com.maymoney.app.ui.components.AppButton(
+                        cancelLabel, onDismiss, Modifier.weight(1f),
+                        kind = com.maymoney.app.ui.components.AppButtonKind.Secondary,
+                        textSize = 12.5f,
+                    )
+                }
+            }
+        }
+    }
+}

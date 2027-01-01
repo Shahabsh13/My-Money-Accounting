@@ -217,4 +217,34 @@ class BankSmsPageRulesTest {
         assertEquals(5, BankSmsPageRules.view(src).cards.size)
         assertEquals(today, src.today)
     }
+    /** B222: کارت «پیام‌بانک» خانه همان شمار صفحه را می‌گیرد (پیامک‌های نادیده‌گرفتهٔ N29 بیرون، هم در صندوق هم در «نیازمند ثبت»). */
+    @Test
+    fun b222HomeCountsUseTheSmsPageDefinition() = runBlocking {
+        fun rec(i: Int, registered: Boolean) =
+            BankSmsRecord(i, "k$i", "بانک ملی ایران", "متن $i", "expense", "1000", false, null, null, null, registered)
+        val messages = (0 until 48).map { rec(it, registered = it >= 45) } // ۳ ثبت‌شده
+        val ignored = messages.take(27).map { it.key }.toSet()
+        val matches = messages.associate { r ->
+            r.key to if (r.key in ignored) com.maymoney.app.domain.model.SmsAccountMatch.Ignored else com.maymoney.app.domain.model.SmsAccountMatch.None
+        }
+        val src = BankSmsPageSource(messages, accounts, today, matches)
+        val page = BankSmsPageRules.view(src)
+        val counts = BankSmsPageRules.counts(src)
+        assertEquals(21, page.totalCount)
+        assertEquals(page.pendingCount, counts.pending)
+        assertEquals(18, counts.pending)
+        assertEquals(page.totalCount, counts.inbox)
+        assertEquals(3, counts.registered)
+        val repo = object : BankSmsPageRepository {
+            override suspend fun getMessages() = messages
+            override suspend fun getAccounts() = accounts
+        }
+        val withMatches = com.maymoney.app.domain.usecase.payambank.GetBankSmsCountsUseCase(GetBankSmsPageUseCase(repo)) { _, _ -> matches }
+        val viaUseCase = withMatches()
+        assertEquals(counts, viaUseCase)
+        // بی تطبیق (یا خطای تطبیق) همهٔ پیامک‌ها مثل صفحه شمرده می‌شوند.
+        val broken = com.maymoney.app.domain.usecase.payambank.GetBankSmsCountsUseCase(GetBankSmsPageUseCase(repo)) { _, _ -> error("x") }
+        val failing = broken()
+        assertEquals(com.maymoney.app.domain.model.SmsCounts(48, 45, 3), failing)
+    }
 }

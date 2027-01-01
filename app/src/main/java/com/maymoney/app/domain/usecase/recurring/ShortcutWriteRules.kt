@@ -44,11 +44,15 @@ object ShortcutWriteRules {
     /** گروه‌های انتخابگر «از حساب/به حساب». */
     val FROM_GROUPS: List<String> = listOf("bank", "cash", "asset")
 
-    /** `!name?.trim() || !to?.trim() || !from?.trim()`. */
+    /**
+     * WebView `!name?.trim() || !to?.trim() || !from?.trim()`. B229 (تست گوشی مالک ۲۰۲۷-۰۱-۰۱): «از حساب/به حساب» دیگر الزامی نیست
+     * ([ShortcutFormErrors.from] همیشه false)؛ میانبر بی حساب با `fromAccount: ""` (همان کلید و قالب پشتیبان) ذخیره می‌شود و فرم
+     * تراکنش را با حساب خالی باز می‌کند تا کاربر انتخاب کند. عنوان و «پرداخت به/دریافت از» همچنان الزامی‌اند.
+     */
     fun validate(draft: ShortcutFormDraft): ShortcutFormErrors = ShortcutFormErrors(
         name = draft.name.trim().isEmpty(),
         to = draft.to?.trim().isNullOrEmpty(),
-        from = draft.from?.trim().isNullOrEmpty(),
+        from = false,
     )
 
     /**

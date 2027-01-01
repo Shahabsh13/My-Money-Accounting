@@ -19,4 +19,6 @@ data class SmsBankSettingsUi(
     val latestSender: String? = null,
     val latestLabel: String = "",
     val latestBody: String? = null,
+    /** N31 (اصلاح ۲۰۲۷-۰۱-۰۱): الگوهای کنونی آخرین نمونه را می‌خوانند ⇒ «ساخت الگو از این نمونه» پنهان (فقط «افزودن شماره»). */
+    val latestRecognized: Boolean = false,
 )

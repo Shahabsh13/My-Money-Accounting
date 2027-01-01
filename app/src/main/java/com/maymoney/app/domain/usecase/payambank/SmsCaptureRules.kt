@@ -170,6 +170,16 @@ object SmsCaptureRules {
         return ms.takeIf { it >= MIN_EPOCH_MS }
     }
 
+    /**
+     * N31 (اصلاح تأییدشدهٔ مالک ۲۰۲۷-۰۱-۰۱): الگوهای کنونی [patterns] (سفارشی دیدنی + داخلی) متن [body] را می‌خوانند و مبلغ ناصفر
+     * می‌دهند — همان معیار «پیامک شناخته‌شده» گیرنده (`SmsCaptureUseCase.receive`).
+     */
+    fun recognized(body: String, sender: String?, patterns: List<SmsPattern>, banks: List<SmsBankProfile>): Boolean {
+        if (body.isBlank()) return false
+        val parsed = runCatching { BankSmsParser.analyze(body, patterns, sender, banks) }.getOrNull() ?: return false
+        return parsed.amount != 0L
+    }
+
     /** N31: برچسب «۱۴۰۵/۱۰/۱۰ · ۲۱:۴۷» آخرین پیامک بانک (رقم فارسی، منطقهٔ زمانی گوشی). */
     fun latestLabel(timestamp: Long?, receivedAt: String?, zone: ZoneId): String {
         if (timestamp == null || timestamp < MIN_EPOCH_MS) return receivedAt.orEmpty()

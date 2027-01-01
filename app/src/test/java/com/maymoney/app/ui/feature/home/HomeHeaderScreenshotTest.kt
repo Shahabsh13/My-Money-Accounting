@@ -14,6 +14,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
@@ -68,6 +69,12 @@ class HomeHeaderScreenshotTest {
     private fun items(allRead: Boolean) = listOf(
         NotificationItemUi("n-1", "یادآوری سررسید چک", "تا سررسید: ۳ روز • چک (علی) • سررسید: ۱۴۰۵/۰۹/۱۹", HomeFormatter.notificationTime(1405, 9, 16, 10, 30, 0), allRead),
         NotificationItemUi("n-2", "یادآوری ثبت روزانه", "وقتشه حسابامونو صاف کنیم", HomeFormatter.notificationTime(1405, 9, 15, 21, 0, 0), true),
+        // B228: دستهٔ پیامک‌های بانکی یک بار خواندن و یک پیامک تکی با مبلغ.
+        NotificationItemUi(
+            "group:s-1", "۵ پیامک بانکی تازه — بانک ملی ایران", "برداشت ۱,۲۰۰,۰۰۰ ریال، واریز ۵۰۰,۰۰۰ ریال، برداشت ۸۰,۰۰۰ ریال، …",
+            HomeFormatter.notificationTime(1405, 9, 15, 9, 5, 7), allRead, count = 5,
+        ),
+        NotificationItemUi("s-9", "بانک ملت — واریز ۲,۵۰۰,۰۰۰ ریال", "حساب: ملت جاری", HomeFormatter.notificationTime(1405, 9, 14, 18, 40, 0), true),
     )
 
     private fun base(theme: String?) = HomeUiState(
@@ -147,6 +154,17 @@ class HomeHeaderScreenshotTest {
         settle()
         assertEquals(1, readAll)
         assertEquals(listOf("n-1"), opened)
+        // B228: ردیف فشرده (بی سطر «خوانده‌شده»)؛ ارتفاع هر ردیف کمتر از ۷۲dp (پیش‌تر ۴ سطر ≈ ۱۰۲dp).
+        state = base(null).copy(notificationPanel = NotificationPanelUi(items(false), true, null))
+        settle()
+        for (tag in listOf("home-notification-n-1", "home-notification-group:s-1", "home-notification-s-9")) {
+            val row = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+            assertTrue("$tag ${row.height / density}", row.height < 72f * density)
+        }
+        assertTrue(compose.onAllNodesWithText("خوانده‌شده").fetchSemanticsNodes().isEmpty())
+        compose.onNodeWithTag("home-notification-group:s-1").performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        assertEquals(listOf("n-1", "group:s-1"), opened)
         assertEquals(2, closes)
 
         // بی اعلان خوانده‌نشده «خواندن همه» غیرفعال است؛ صندوق خالی متن خالی را نشان می‌دهد.

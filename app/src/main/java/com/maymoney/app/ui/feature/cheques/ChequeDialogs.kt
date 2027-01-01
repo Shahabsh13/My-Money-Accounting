@@ -610,32 +610,17 @@ private fun Field(
 
 // ── `confirm` 004 و پیام قفل 143 ───────────────────────────────────────────────────────────────────────────────────
 
-/** پنجرهٔ `confirm` اسکریپت 004 (`data-hn-dialog`): متن ۱۵px، «بله»/«انصراف» (مثل `AccountHnDialog`). */
+/** پنجرهٔ `confirm` اسکریپت 004: «بله»/«انصراف». B224: کارت وسط‌صفحه روی پردهٔ نیمه‌تیره (`ConfirmCardDialog`). */
 @Composable
 private fun HnConfirm(message: String, p: ChequeDialogPalette, actions: ChequeDialogActions) {
-    Box(Modifier.fillMaxSize().background(p.HnScrim).tap {}.padding(20.dp), contentAlignment = Alignment.Center) {
-        Column(Modifier.fillMaxWidth().boxed(p.HnCard, null, 16f).padding(20.dp)) {
-            Para(message, 15f, p.HnText, FontWeight.Normal, 28.5f)
-            Spacer(Modifier.height(16.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                HnButton("بله", true, Modifier.weight(1f), actions.confirmYes)
-                HnButton("انصراف", false, Modifier.weight(1f), actions.confirmNo)
-            }
-        }
-    }
-}
-
-/** UI-M5: دکمه‌های پنجرهٔ تأیید هم‌سبک دکمهٔ ثبت UI-M1 (اصلی پُر با سایهٔ نرم، انصراف «تُنال»)؛ اندازه همان ۴۴dp. */
-@Composable
-private fun HnButton(label: String, primary: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    com.maymoney.app.ui.components.AppButton(
-        label,
-        onClick,
-        modifier,
-        kind = if (primary) com.maymoney.app.ui.components.AppButtonKind.Primary else com.maymoney.app.ui.components.AppButtonKind.Secondary,
-        primary = Color(0xFF2563EB),
-        height = 44.dp,
-        textSize = 16f,
+    com.maymoney.app.ui.feature.transactions.ConfirmCardDialog(
+        themeRaw = if (p.isLight) "light" else "dark",
+        title = "تأیید",
+        message = message,
+        confirmLabel = "بله",
+        onConfirm = actions.confirmYes,
+        onDismiss = actions.confirmNo,
+        icon = com.maymoney.app.ui.components.Lucide.TriangleAlert,
     )
 }
 

@@ -205,7 +205,13 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
         GetHomeCardsUseCase(
             transactionRepository, bankSmsRepository, installmentRepository,
             HomeExtraFields::checkDateFallback, HomeExtraFields::isSmsRegistered,
+            smsCounts = { getBankSmsCounts() },
         )
+    }
+
+    /** B222: شمار کارت «پیام‌بانک» خانه = همان تعریف صفحهٔ پیامبانک (نادیده‌گرفته‌ها بیرون). */
+    val getBankSmsCounts: com.maymoney.app.domain.usecase.payambank.GetBankSmsCountsUseCase by lazy {
+        com.maymoney.app.domain.usecase.payambank.GetBankSmsCountsUseCase(getBankSmsPage) { m, a -> smsCapture.matches(m, a) }
     }
 
     val getTodayTransactions: GetTodayTransactionsUseCase by lazy {

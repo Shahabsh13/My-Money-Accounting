@@ -55,6 +55,15 @@ object BankSmsPageRules {
         )
     }
 
+    /**
+     * B222: شمار سه ردیف کارت «پیام‌بانک» خانه با همان تعریف [view]: صندوق = پیامک‌های دیده‌شده (بی نادیده‌گرفته‌های N29)،
+     * نیازمند ثبت = همان «N پیامک آماده ثبت» صفحه، ثبت‌شده = بقیه.
+     */
+    fun counts(source: BankSmsPageSource): com.maymoney.app.domain.model.SmsCounts {
+        val v = view(source)
+        return com.maymoney.app.domain.model.SmsCounts(inbox = v.totalCount, pending = v.pendingCount, registered = v.totalCount - v.pendingCount)
+    }
+
     /** فیلتر و جست‌وجوی `H` در `zq`. */
     fun matches(r: BankSmsRecord, filter: BankSmsFilter, query: String): Boolean {
         when (filter) {

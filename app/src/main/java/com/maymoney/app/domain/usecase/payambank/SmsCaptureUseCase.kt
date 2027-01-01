@@ -251,6 +251,7 @@ class SmsCaptureUseCase(
         val ignoredSuffixBanks = ignored.suffixes.map { it.substringBefore('#') }.toSet()
         val keys = (SmsCaptureRules.sampleBanks(accounts, catalog).map { it.key } + learned.map { it.bankKey } + ignored.banks + ignoredSuffixBanks).distinct()
         val latest = latestByBank(catalog)
+        val visible = visiblePatterns()
         return keys.mapNotNull { key ->
             val profile = catalog.firstOrNull { SmsCaptureRules.bankKey(it.name) == key } ?: return@mapNotNull null
             SmsBankSettings(
@@ -263,7 +264,8 @@ class SmsCaptureUseCase(
                 ignored = key in ignored.banks,
                 accountCount = SmsCaptureRules.definedAccounts(key, accounts).size,
                 catalogId = profile.id,
-                latest = latest[key],
+                // N31 (اصلاح تأییدشدهٔ مالک ۲۰۲۷-۰۱-۰۱): «ساخت الگو از این نمونه» فقط وقتی الگوهای کنونی این نمونه را نمی‌خوانند.
+                latest = latest[key]?.let { l -> l.copy(recognized = SmsCaptureRules.recognized(l.body, l.sender, visible, catalog)) },
             )
         }
     }

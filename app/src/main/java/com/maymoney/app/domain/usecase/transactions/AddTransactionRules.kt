@@ -162,7 +162,7 @@ object AddTransactionRules {
      * ناخالی است) حساب بانکی موقت `{id: -999, group: "bank", code: "12099", name: from, picture: "🏦"}`.
      */
     fun templateWallet(template: TransactionTemplate, accounts: List<PickerAccount>): Account? {
-        val from = template.from
+        val from = template.from?.takeIf { it.isNotBlank() } // B229: میانبر بی حساب (`fromAccount: ""`) ⇒ ردیف دوم خالی.
         template.fromId?.takeIf { it.isNotEmpty() }?.let { id -> accounts.firstOrNull { it.account.id?.text == id }?.let { return it.account } }
         if (from != null) accounts.firstOrNull { it.account.name == from }?.let { return it.account }
         matchBank(from, accounts)?.let { return it }

@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import java.io.File
@@ -87,18 +88,30 @@ class PayambankScreenScreenshotTest {
     @Test
     fun inboxDarkMatchesTheWebViewReference() {
         val events = mutableListOf<String>()
-        show(state(null), events)
+        val st = state(null)
+        show(st, events)
         compose.onNodeWithText("پیامبانک هوشمند").assertExists()
         compose.onNodeWithText("۳ پیامک آماده ثبت").assertExists()
         compose.onNodeWithText("-۱,۴۵۰,۰۰۰").assertExists()
         compose.onNodeWithText("مانده: ۲۵,۸۰۰,۰۰۰").assertExists()
         val bitmap = capture("payambank-dark.png")
         assertPixel(bitmap, 5, 5, 0xFF181B20)
-        // UI-M8 (B208): فقط کارت‌ها پیمایش می‌شوند؛ کارت چهارم با پیمایش فهرست دیده می‌شود.
+        // B223 (به‌جای B208): فقط کارت سربرگ ثابت است؛ زبانه‌ها، جست‌وجو، فیلترها و ردیف ابزار همراه کارت‌ها پیمایش می‌شوند.
+        val header0 = compose.onNodeWithTag(PAYAMBANK_HEADER_TAG).fetchSemanticsNode().boundsInRoot
+        val fetch0 = compose.onNodeWithText("دریافت از گوشی").fetchSemanticsNode().boundsInRoot.top
+        assertTrue(fetch0 > header0.bottom)
         compose.onNodeWithTag(PAYAMBANK_LIST_TAG).performScrollToNode(hasText("سه‌شنبه، ۱۷ آذر ۱۴۰۵"))
         compose.onNodeWithText("سه‌شنبه، ۱۷ آذر ۱۴۰۵").assertExists()
-        compose.onNodeWithText("دریافت از گوشی").assertExists()
-        compose.onNodeWithTag(PAYAMBANK_LIST_TAG).performScrollToNode(hasText("-۱,۴۵۰,۰۰۰"))
+        compose.onNodeWithTag(PAYAMBANK_LIST_TAG).performScrollToIndex(st.view!!.cards.size)
+        compose.waitForIdle()
+        capture("payambank-scrolled-dark.png")
+        val header1 = compose.onNodeWithTag(PAYAMBANK_HEADER_TAG).fetchSemanticsNode().boundsInRoot
+        assertEquals(header0.top, header1.top, 0.5f)
+        assertEquals(header0.bottom, header1.bottom, 0.5f)
+        val fetch1 = compose.onAllNodesWithText("دریافت از گوشی").fetchSemanticsNodes()
+        assertTrue("tools must scroll with the cards", fetch1.isEmpty() || fetch1[0].boundsInRoot.top < fetch0 - 1f)
+        compose.onNodeWithTag(PAYAMBANK_LIST_TAG).performScrollToIndex(0)
+        compose.waitForIdle()
         compose.onNodeWithText("دریافت از گوشی").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("الگوهای پیامک").performSemanticsAction(SemanticsActions.OnClick)
         compose.onAllNodesWithText("ثبت تراکنش")[0].performSemanticsAction(SemanticsActions.OnClick)

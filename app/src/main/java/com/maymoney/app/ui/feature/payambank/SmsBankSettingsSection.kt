@@ -31,6 +31,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import com.maymoney.app.ui.components.appButtonSurface
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -122,17 +124,19 @@ private fun BankRow(b: SmsBankSettingsUi, w: PayambankWritePalette, actions: Pay
         if (adding) AddSenderRow(w, onCancel = { adding = false }) { number -> actions.onAddSender(b.bankKey, number); adding = false }
         Box(Modifier.fillMaxWidth().padding(vertical = 2.dp).height(1.dp).background(w.CardBorder))
         LatestSms(b, expanded, w) { expanded = !expanded }
-        val sample = b.latestBody != null
-        if (!adding || sample) {
+        // N31 (اصلاح تأییدشدهٔ مالک ۲۰۲۷-۰۱-۰۱): «ساخت الگو از این نمونه» فقط وقتی الگوهای کنونی آخرین نمونه را نمی‌خوانند.
+        val sample = b.latestBody != null && !b.latestRecognized
+        val showAdd = !adding && b.canAddSender
+        if (showAdd || sample) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
-                if (!adding && b.canAddSender) {
+                if (showAdd) {
                     TonalAction(Lucide.Plus, "افزودن شماره", w.NeutralButtonBg, w.NeutralButtonText, Modifier.weight(1f)) { adding = true }
                 }
                 if (sample) {
                     TonalAction(Lucide.Sparkles, "ساخت الگو از این نمونه", w.PurpleIcon.copy(alpha = 0.14f), w.PurpleIcon, Modifier.weight(1.35f)) {
                         actions.onPatternFromLatest(b.bankKey)
                     }
-                } else if (!adding) {
+                } else if (showAdd) {
                     Spacer(Modifier.weight(1.35f))
                 }
             }
@@ -202,24 +206,28 @@ private fun AddSenderRow(w: PayambankWritePalette, onCancel: () -> Unit, onAdd: 
     }
 }
 
-/** N31: «آخرین پیامک پیدا‌شده»: فرستنده، تاریخ · ساعت و متن (جمع‌شده ۳ سطر + «نمایش کامل/بستن»)؛ نبود ⇒ متن کم‌رنگ. */
+/**
+ * N31 «آخرین پیامک پیدا‌شده» — B226 (تست گوشی مالک ۲۰۲۷-۰۱-۰۱): متن به‌طور پیش‌فرض بسته است تا کارت‌ها کوتاه شوند؛ لمس سربرگ بخش
+ * (با تاریخ · ساعت در کنار و فلش) جعبهٔ فرستنده، تاریخ و متن کامل را باز/بسته می‌کند. نبود پیامک ⇒ پس از باز کردن همان متن کم‌رنگ.
+ */
 @Composable
 private fun LatestSms(b: SmsBankSettingsUi, expanded: Boolean, w: PayambankWritePalette, onToggle: () -> Unit) {
     val body = b.latestBody
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("آخرین پیامک پیدا‌شده", style = style(11.25f, w.Label, FontWeight.Bold, 15f), modifier = Modifier.weight(1f))
-        if (body != null && body.lines().size > 3) {
-            Row(
-                Modifier.clip(RoundedCornerShape(8.dp)).semantics { role = Role.Button }.clickable(onClick = onToggle).padding(horizontal = 4.dp, vertical = 2.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(if (expanded) "بستن" else "نمایش کامل", style = style(11f, w.Primary, FontWeight.Bold))
-                Spacer(Modifier.width(3.dp))
-                LucideIcon(if (expanded) Lucide.ChevronUp else Lucide.ChevronDown, 13.dp, w.Primary)
-            }
-        }
-    }
     val normal = if (w.light) FontWeight.Medium else FontWeight.Normal
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 30.dp).clip(RoundedCornerShape(8.dp))
+            .semantics { role = Role.Button; stateDescription = if (expanded) "باز" else "بسته" }
+            .clickable(onClick = onToggle).testTag("sms-bank-latest-${b.bankKey}").padding(vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("آخرین پیامک پیدا‌شده", style = style(11.25f, w.Label, FontWeight.Bold, 15f), modifier = Modifier.weight(1f), maxLines = 1)
+        if (!expanded && body != null && b.latestLabel.isNotEmpty()) {
+            Text(b.latestLabel, style = style(10f, w.Muted, normal), maxLines = 1)
+            Spacer(Modifier.width(6.dp))
+        }
+        LucideIcon(if (expanded) Lucide.ChevronUp else Lucide.ChevronDown, 15.dp, w.Primary)
+    }
+    if (!expanded) return
     if (body == null) {
         Box(Modifier.fillMaxWidth().softCard(w.isLight, RoundedCornerShape(11.25.dp), w.SampleBg).padding(10.dp), contentAlignment = Alignment.Center) {
             Text("هنوز پیامکی از این بانک پیدا نشده", style = style(11f, w.Muted, normal, 16.5f))
@@ -237,9 +245,7 @@ private fun LatestSms(b: SmsBankSettingsUi, expanded: Boolean, w: PayambankWrite
             Spacer(Modifier.weight(1f))
             Text(b.latestLabel, style = style(10f, w.Muted, normal), maxLines = 1)
         }
-        val lines = body.trim().lines()
-        val shown = if (expanded || lines.size <= 3) lines.joinToString("\n") else lines.take(3).joinToString("\n") + "…"
-        Text(shown, style = style(10f, w.SampleText, normal, 15f).copy(textDirection = TextDirection.ContentOrRtl))
+        Text(body.trim(), style = style(10f, w.SampleText, normal, 15f).copy(textDirection = TextDirection.ContentOrRtl))
     }
 }
 

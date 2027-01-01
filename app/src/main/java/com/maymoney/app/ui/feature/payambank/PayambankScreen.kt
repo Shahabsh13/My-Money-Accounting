@@ -88,16 +88,22 @@ import com.maymoney.app.ui.motion.rememberHaptics
 import com.maymoney.app.ui.motion.rememberPressSource
 import com.maymoney.app.ui.theme.Vazirmatn
 
-/** برچسب آزمون فهرست کارت‌های پیامک (تنها بخش پیمایشی زبانهٔ صندوق). */
+/** برچسب آزمون فهرست پیمایشی زبانهٔ صندوق (B223: زبانه‌ها، ابزار و کارت‌ها؛ فقط سربرگ بیرون آن ثابت است). */
 const val PAYAMBANK_LIST_TAG = "payambank-sms-list"
+
+/** B223/B227: کارت سربرگ ثابت صفحه (تنها بخش غیرپیمایشی هر دو زبانه). */
+const val PAYAMBANK_HEADER_TAG = "payambank-header"
+
+/** B227: ستون پیمایشی زبانهٔ «الگوهای پیامک» (زبانه‌ها + محتوا). */
+const val PAYAMBANK_PATTERNS_SCROLL_TAG = "payambank-patterns-scroll"
 
 /**
  * صفحهٔ «پیامبانک هوشمند» (۵l، `zq`) در تم تیره و روشن. فیلتر و جست‌وجو فقط نمایش را عوض می‌کنند. فاز C (C-4b): زبانه‌ها،
  * نوع، وضعیت ثبت، حذف، «ثبت تراکنش»/«ثبت مجدد سند»، «خالی کردن صندوق»، «بارگذاری پیامک‌های تستی شتاب»، زبانهٔ «پردازش و تست
  * پیامک» و زبانهٔ «الگوهای پیامک» با [actions] وصل‌اند؛ «دریافت از گوشی» [onUnwired] را صدا می‌زند.
  *
- * **نمونهٔ طراحی ۸ (UI-M8، تأیید مالک ۲۰۲۶-۱۲-۳۱):** در زبانهٔ صندوق سربرگ، زبانه‌ها، جست‌وجو، فیلترها و ردیف «دریافت از گوشی» + سطل
- * ثابت می‌مانند و فقط کارت‌ها پیمایش می‌شوند (B208؛ زمینهٔ خود صفحه، بی نوار دوم زیر نوار وضعیت)؛ کارت پاک‌تر با لوگوی بانک (N27)،
+ * **نمونهٔ طراحی ۸ (UI-M8، تأیید مالک ۲۰۲۶-۱۲-۳۱)، با B223/B227 (۲۰۲۷-۰۱-۰۱):** فقط کارت سربرگ ثابت است و زبانه‌ها، جست‌وجو،
+ * فیلترها، ردیف ابزار و پیوند فرستنده همراه کارت‌ها پیمایش می‌شوند (B208 پیشین همه را ثابت نگه می‌داشت؛ زمینهٔ خود صفحه، بی نوار دوم زیر نوار وضعیت)؛ کارت پاک‌تر با لوگوی بانک (N27)،
  * مبلغ بزرگ رنگی، تراشهٔ نوع، حساب منطبق در سطر خودش با «…» در انتها (B207/N26)، متن خام جمع‌شده زیر «متن پیامک» و ردیف پایین
  * وضعیت/سطل/«ثبت تراکنش» با کمینهٔ پهنا. «شمارهٔ فرستندهٔ بانک» ([onSenderSetup]) از کارت دسترسی به این صفحه آمد (A6).
  */
@@ -124,29 +130,31 @@ fun PayambankScreen(
     ) {
         // B208: insetهای نوار سیستم را ریشهٔ میزبان می‌دهد (B160/B182)؛ این صفحه دیگر `statusBars` را دوباره پد نمی‌کند.
         Box(modifier = modifier.fillMaxSize().background(p.Page)) {
-            if (state.tab == PayambankTab.INBOX) {
-                Column(Modifier.fillMaxSize()) {
-                    Column(Modifier.fillMaxWidth().padding(start = 15.dp, end = 15.dp, top = 15.dp)) {
-                        Header(state, p, onBack)
-                        Spacer(Modifier.height(15.dp))
+            // B223/B227 (تست گوشی مالک ۲۰۲۷-۰۱-۰۱؛ بخشی از B208 برگشت): در هر دو زبانه فقط کارت سربرگ (بازگشت، عنوان، «N پیامک
+            // آماده ثبت») ثابت می‌ماند؛ زبانه‌ها، جست‌وجو، فیلترها، ردیف ابزار و پیوند «شمارهٔ فرستندهٔ بانک» همراه کارت‌ها پیمایش می‌شوند.
+            Column(Modifier.fillMaxSize()) {
+                Box(Modifier.fillMaxWidth().padding(start = 15.dp, end = 15.dp, top = 15.dp).testTag(PAYAMBANK_HEADER_TAG)) {
+                    Header(state, p, onBack)
+                }
+                if (state.tab == PayambankTab.INBOX) {
+                    InboxList(state, p, actions, Modifier.weight(1f)) {
                         Tabs(state, p, actions)
                         Spacer(Modifier.height(12.dp))
                         Tools(state, p, onFilter, onQuery, onUnwired, actions, onSenderSetup)
                     }
-                    InboxList(state, p, actions, Modifier.weight(1f))
-                }
-            } else {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
-                ) {
-                    Header(state, p, onBack)
-                    Spacer(Modifier.height(15.dp))
-                    Tabs(state, p, actions)
-                    Spacer(Modifier.height(15.dp))
-                    if (state.tab == PayambankTab.PATTERNS) PatternsTab(state, actions)
+                } else {
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                            .testTag(PAYAMBANK_PATTERNS_SCROLL_TAG)
+                            .verticalScroll(rememberScrollState())
+                            .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
+                    ) {
+                        Tabs(state, p, actions)
+                        Spacer(Modifier.height(15.dp))
+                        if (state.tab == PayambankTab.PATTERNS) PatternsTab(state, actions)
+                    }
                 }
             }
             if (state.tab == PayambankTab.PATTERNS && state.patternForm.pickerOpen) BankPickerPage(state, actions)
@@ -157,16 +165,26 @@ fun PayambankScreen(
     }
 }
 
-/** فهرست پیمایشی کارت‌ها (تنها بخش متحرک زبانهٔ صندوق)؛ باز بودن «متن پیامک» هر کارت با کلید پیامک نگه داشته می‌شود. */
+/**
+ * فهرست پیمایشی زبانهٔ صندوق؛ B223: نخستین ردیف [top] (زبانه‌ها، جست‌وجو، فیلترها، ردیف ابزار و پیوند فرستنده) همراه کارت‌ها
+ * پیمایش می‌شود. باز بودن «متن پیامک» هر کارت با کلید پیامک نگه داشته می‌شود.
+ */
 @Composable
-private fun InboxList(state: PayambankUiState, p: PayambankPalette, actions: PayambankActions, modifier: Modifier) {
+private fun InboxList(
+    state: PayambankUiState,
+    p: PayambankPalette,
+    actions: PayambankActions,
+    modifier: Modifier,
+    top: @Composable () -> Unit,
+) {
     val view = state.view
     val expanded = remember { mutableStateMapOf<String, Boolean>() }
     LazyColumn(
         modifier = modifier.fillMaxWidth().testTag(PAYAMBANK_LIST_TAG),
-        contentPadding = PaddingValues(start = 15.dp, end = 15.dp, top = 12.dp, bottom = 105.dp),
+        contentPadding = PaddingValues(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
         verticalArrangement = Arrangement.spacedBy(11.25.dp),
     ) {
+        item(key = "top", contentType = "top") { Column(Modifier.fillMaxWidth()) { top() } }
         if (view != null && view.cards.isEmpty()) {
             item(key = "empty") { EmptyBox(p, actions) }
         }
@@ -292,7 +310,7 @@ private fun androidx.compose.foundation.layout.RowScope.Tab(
 }
 
 /**
- * بالای ثابت زبانهٔ صندوق: جست‌وجو، فیلترها (همه / آماده ثبت / برداشت / واریز)، و یک ردیف «دریافت از گوشی» (پهن) + سطل (دکمهٔ آیکونی
+ * بالای فهرست زبانهٔ صندوق (B223: همراه کارت‌ها پیمایش می‌شود): جست‌وجو، فیلترها (همه / آماده ثبت / برداشت / واریز)، و یک ردیف «دریافت از گوشی» (پهن) + سطل (دکمهٔ آیکونی
  * فشرده؛ اول پنجرهٔ تأیید قرمز، B209)؛ زیر آن پیوند کوچک «شمارهٔ فرستندهٔ بانک» (A6).
  */
 @Composable

@@ -10,6 +10,11 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import org.junit.Assert.assertFalse
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performSemanticsAction
 import com.maymoney.app.ui.components.SemanticsBoundsDump
 import java.io.File
@@ -89,7 +94,15 @@ class PayambankActionsScreenshotTest {
         show(f)
         f.vm.requestClear()
         compose.onNodeWithText("آیا از پاک‌سازی تمام پیامک‌های صندوق پیامبانک اطمینان دارید؟").assertExists()
-        capture("payambank-clear-confirm-$suffix.png")
+        val bitmap = capture("payambank-clear-confirm-$suffix.png")
+        // B224: کارت وسط‌صفحه روی پردهٔ نیمه‌شفاف (نه صفحهٔ تمام‌سفید/تیره): کارت کوچک‌تر از صفحه و سربرگ زیر پرده دیده می‌شود.
+        val density = compose.activity.resources.displayMetrics.density
+        val card = compose.onNodeWithTag("payambank-clear-confirm").fetchSemanticsNode().boundsInRoot
+        assertTrue(card.width <= 361f * density && card.height < 320f * density)
+        assertTrue(card.top > 200f * density && card.bottom < (873f - 200f) * density)
+        compose.onNodeWithText("حذف همهٔ پیامک‌ها").assertExists()
+        val corner = bitmap.getPixel((5 * density).toInt(), (5 * density).toInt())
+        assertTrue(Integer.toHexString(corner), corner != 0xFFFFFFFF.toInt())
         tap("انصراف")
         assertEquals(5, f.inbox.items.size)
     }
@@ -128,6 +141,30 @@ class PayambankActionsScreenshotTest {
         tap("الگوهای پیامک")
         compose.onNodeWithText("یادگیری الگوهای پیامک بانکی").assertExists()
         capture("payambank-patterns-$suffix.png")
+        // B225: دکمهٔ «ارسال الگوی جدید» کامل (یک سطر، بی سرریز) و درون کارت؛ عنوان بلند کنار آن جا می‌گیرد/می‌شکند.
+        val density = compose.activity.resources.displayMetrics.density
+        val button = compose.onNodeWithTag("payambank-new-pattern").fetchSemanticsNode().boundsInRoot
+        val title = compose.onNodeWithTag("payambank-patterns-title").fetchSemanticsNode().boundsInRoot
+        assertTrue("button ${button.width / density}", button.width > 100f * density)
+        assertTrue(button.left >= 15f * density && button.right <= (393f - 15f) * density)
+        assertTrue("title and button overlap", title.right <= button.left + 0.5f || button.right <= title.left + 0.5f)
+        val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        compose.onNodeWithText("ارسال الگوی جدید", useUnmergedTree = true)
+            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        assertEquals(1, layouts[0].lineCount)
+        assertFalse(layouts[0].hasVisualOverflow)
+        // B227: در زبانهٔ الگوها هم فقط سربرگ ثابت است؛ زبانه‌ها و محتوا پیمایش می‌شوند.
+        val header0 = compose.onNodeWithTag(PAYAMBANK_HEADER_TAG).fetchSemanticsNode().boundsInRoot
+        val tab0 = compose.onNodeWithTag("payambank-patterns-title").fetchSemanticsNode().boundsInRoot.top
+        compose.onNodeWithTag(PAYAMBANK_PATTERNS_SCROLL_TAG).performTouchInput { swipeUp() }
+        compose.waitForIdle()
+        capture("payambank-patterns-scrolled-$suffix.png")
+        assertEquals(header0.top, compose.onNodeWithTag(PAYAMBANK_HEADER_TAG).fetchSemanticsNode().boundsInRoot.top, 0.5f)
+        val range = compose.onNodeWithTag(PAYAMBANK_PATTERNS_SCROLL_TAG).fetchSemanticsNode()
+            .config[androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange]
+        if (range.maxValue() > 0f) assertTrue(compose.onNodeWithTag("payambank-patterns-title").fetchSemanticsNode().boundsInRoot.top < tab0 - 1f)
+        compose.onNodeWithTag(PAYAMBANK_PATTERNS_SCROLL_TAG).performTouchInput { swipeDown() }
+        compose.waitForIdle()
         tap("ارسال الگوی جدید")
         compose.onNodeWithText("متن پیامک را بچسبانید").assertExists()
         capture("payambank-pattern-form-$suffix.png")
@@ -161,9 +198,14 @@ class PayambankActionsScreenshotTest {
             bankKey = "رسالت", name = "بانک قرض‌الحسنه رسالت", logo = null, senders = "RESALAT، RQBank، +98200030، ResalatBank",
             learned = emptyList(), ignoredSuffixes = emptyList(), ignored = false, accountsText = "۱ حساب", canAddSender = true,
         )
+        val melli = SmsBankSettingsUi(
+            bankKey = "ملی", name = "بانک ملی ایران", logo = null, senders = "BMI", learned = emptyList(), ignoredSuffixes = emptyList(),
+            ignored = false, accountsText = "۱ حساب", canAddSender = true, latestSender = "BMI", latestLabel = "۱۴۰۵/۱۰/۱۱ · ۰۹:۰۵",
+            latestBody = "بانک ملی ایران\nبرداشت: 1,200,000\nمانده: 5,000,000", latestRecognized = true,
+        )
         compose.setContent {
             PayambankScreen(
-                state = PayambankUiState(loaded = true, themeRaw = theme, tab = PayambankTab.PATTERNS, bankSettings = listOf(mehr, resalat)),
+                state = PayambankUiState(loaded = true, themeRaw = theme, tab = PayambankTab.PATTERNS, bankSettings = listOf(mehr, melli, resalat)),
                 onBack = {},
                 actions = PayambankActions(
                     onAddSender = { k, n -> events += "sender:$k:$n" },
@@ -172,10 +214,19 @@ class PayambankActionsScreenshotTest {
             )
         }
         compose.waitForIdle()
-        compose.onNodeWithText("هنوز پیامکی از این بانک پیدا نشده").assertExists()
-        compose.onNodeWithText("نمایش کامل").assertExists()
+        // B226: «آخرین پیامک پیدا‌شده» به‌طور پیش‌فرض بسته (فقط سربرگ با تاریخ و فلش)؛ کارت‌ها کوتاه‌ترند.
+        compose.onAllNodesWithText("هنوز پیامکی از این بانک پیدا نشده").assertCountEquals(0)
+        compose.onAllNodesWithText("300415873209", substring = true).assertCountEquals(0)
+        compose.onAllNodesWithText("آخرین پیامک پیدا‌شده").assertCountEquals(3)
+        // N31 (اصلاح ۲۰۲۷-۰۱-۰۱): «ساخت الگو از این نمونه» فقط برای نمونهٔ شناخته‌نشده (مهر)، نه ملی (شناخته‌شده) و نه رسالت (بی نمونه).
+        compose.onAllNodesWithText("ساخت الگو از این نمونه").assertCountEquals(1)
+        compose.onAllNodesWithText("افزودن شماره").assertCountEquals(3)
         capture("payambank-n31-banks-$suffix.png")
-        tap("نمایش کامل")
+        compose.onNodeWithTag("sms-bank-latest-مهر").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("sms-bank-latest-رسالت").performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        compose.onNodeWithText("300415873209", substring = true).assertExists()
+        compose.onNodeWithText("هنوز پیامکی از این بانک پیدا نشده").assertExists()
         tap("افزودن شماره")
         compose.onNodeWithText("پیامک‌های این شماره هم به همین بانک نسبت داده می‌شود.").assertExists()
         capture("payambank-n31-banks-expanded-$suffix.png")

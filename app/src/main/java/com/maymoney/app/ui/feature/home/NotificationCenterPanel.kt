@@ -27,6 +27,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -110,23 +113,69 @@ internal fun NotificationCenterPanel(ui: NotificationPanelUi, onClose: () -> Uni
     }
 }
 
+/**
+ * B228 (تست گوشی مالک ۲۰۲۷-۰۱-۰۱): ردیف فشرده — عنوان (بانک — نوع مبلغ، تا ۲ سطر) و یک سطر متن کم‌رنگ، زمان در کنار (ساعت و تاریخ
+ * دو سطر کوچک)، خوانده‌نشده فقط نقطهٔ کوچک زمردی و قاب همان (بی سطر «خوانده‌شده/خوانده‌نشده»). دستهٔ پیامک‌ها آیکون پیام دارد.
+ */
 @Composable
 private fun NotificationRow(item: NotificationItemUi, p: HomeDialogPalette, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(15.dp)
+    val shape = RoundedCornerShape(13.dp)
     val text = if (item.read) p.readText else p.unreadText
-    Column(
+    val (date, clock) = compactTime(item.time)
+    Row(
         Modifier.fillMaxWidth().clip(shape).background(if (item.read) p.readBg else p.unreadBg)
-            .border(1.dp, if (item.read) p.readBorder else p.unreadBorder, shape).clickable(onClick = onClick).padding(12.25.dp)
+            .border(1.dp, if (item.read) p.readBorder else p.unreadBorder, shape).clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 8.dp)
+            .semantics { stateDescription = if (item.read) "خوانده‌شده" else "خوانده‌نشده" }
             .testTag("home-notification-${item.id}"),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Paragraph(item.title, 11.25f, 15f, text, FontWeight.Bold)
-        Spacer(Modifier.height(7.5.dp))
-        Paragraph(item.body, 11.25f, 15f, text)
-        Spacer(Modifier.height(7.5.dp))
-        Paragraph(item.time, 10f, 13.3333f, text)
-        Spacer(Modifier.height(3.75.dp))
-        Paragraph(if (item.read) "خوانده‌شده" else "خوانده‌نشده", 11.25f, 15f, text)
+        Box(Modifier.size(7.dp).clip(CircleShape).background(if (item.read) Color.Transparent else UnreadDot))
+        Spacer(Modifier.width(7.dp))
+        if (item.count > 1) {
+            LucideIcon(Lucide.MessageSquareText, 15.dp, text)
+            Spacer(Modifier.width(6.dp))
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Line(item.title, 11.25f, 15f, text, FontWeight.Bold, maxLines = 2)
+            if (item.body.isNotBlank()) Line(item.body, 10.5f, 14f, text.copy(alpha = 0.78f), FontWeight.Normal, maxLines = 1)
+        }
+        Spacer(Modifier.width(8.dp))
+        Column(horizontalAlignment = Alignment.End) {
+            Line(clock, 10f, 13.3333f, text.copy(alpha = 0.78f), FontWeight.Medium, maxLines = 1, fill = false)
+            Line(date, 9.5f, 12.5f, text.copy(alpha = 0.6f), FontWeight.Normal, maxLines = 1, fill = false)
+        }
     }
+}
+
+/** «۱۴۰۵/۹/۱۶, ۹:۰۵:۰۷» ⇒ («۱۴۰۵/۹/۱۶», «۹:۰۵»). */
+internal fun compactTime(time: String): Pair<String, String> {
+    val date = time.substringBefore(",").trim()
+    val clock = time.substringAfter(",", "").trim()
+    val hm = if (clock.count { it == ':' } >= 2) clock.substringBeforeLast(':') else clock
+    return date to hm
+}
+
+private val UnreadDot = Color(0xFF00BC7D)
+
+@Composable
+private fun Line(text: String, size: Float, lineHeight: Float, color: Color, weight: FontWeight, maxLines: Int, fill: Boolean = true) {
+    Text(
+        text = text,
+        modifier = if (fill) Modifier.fillMaxWidth() else Modifier,
+        maxLines = maxLines,
+        overflow = TextOverflow.Ellipsis,
+        style = TextStyle(
+            fontFamily = Vazirmatn,
+            fontWeight = weight,
+            fontSize = size.sp,
+            lineHeight = lineHeight.sp,
+            color = color,
+            textDirection = TextDirection.Rtl,
+            fontFeatureSettings = PROPORTIONAL_DIGITS,
+            lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+        ),
+    )
 }
 
 /**

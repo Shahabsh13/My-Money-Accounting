@@ -123,6 +123,11 @@ class AddTransactionRulesTest {
         assertEquals("بانک آینده", synthetic.name)
         assertNull(AddTransactionRules.templateWallet(t.copy(from = null), items))
         assertNull(AddTransactionRules.templateWallet(t.copy(from = ""), items))
+        // B229: میانبر بی حساب («  ») ⇒ ردیف دوم خالی حتی با حسابی بی‌نام؛ ردیف اول همان سرفصل.
+        val unnamed = PickerAccount(account(9, "cash", ""), false, null, null, null)
+        assertNull(AddTransactionRules.templateWallet(t.copy(from = "  "), items + unnamed))
+        assertNull(AddTransactionRules.templateWallet(t.copy(from = ""), items + unnamed))
+        assertEquals(food, AddTransactionRules.templateParty(t.copy(from = ""), items))
         // دو بانک هم‌نام پس از نرمال‌سازی: `_0` هیچ‌کدام را برنمی‌گرداند.
         val twin = PickerAccount(account(4, "bank", "ملت ۲"), false, null, null, "ملت")
         assertNull(AddTransactionRules.matchBank("بانک ملت", items + twin))

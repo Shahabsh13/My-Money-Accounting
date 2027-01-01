@@ -314,6 +314,10 @@ class SmsCaptureUseCaseTest {
         assertEquals("BLUBANK", b.latest!!.sender)
         assertEquals(ts, b.latest!!.timestamp)
         assertTrue(b.latest!!.body.contains("۲٬۵۰۰"))
+        // N31 (اصلاح ۲۰۲۷-۰۱-۰۱): نمونهٔ بلوبانک با الگوهای کنونی خوانده می‌شود ⇒ «ساخت الگو از این نمونه» پنهان.
+        assertTrue(b.latest!!.recognized)
+        assertFalse(SmsCaptureRules.recognized("سلام، فردا ساعت ۱۰ جلسه داریم", "+98912", emptyList(), com.maymoney.app.domain.usecase.payambank.SmsBankCatalog.banks))
+        assertFalse(SmsCaptureRules.recognized("  ", "BLUBANK", emptyList(), com.maymoney.app.domain.usecase.payambank.SmsBankCatalog.banks))
         assertEquals("BLUBANK", withDevice.senderOf(" " + blu + "\n"))
         assertNull(withDevice.senderOf("متن دیگر"))
         // «افزودن شماره»: در همان تنظیم‌های فرستندهٔ کاربر؛ بانک بی کتابخانه یا شمارهٔ خالی ⇒ نه.

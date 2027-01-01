@@ -534,21 +534,15 @@ private fun ConfirmDialog(c: LoanConfirmUi, p: LoanDialogPalette, actions: LoanD
     }
 }
 
-/** پیام `alert` اسکریپت 004 (`data-hn-dialog`، «باشه»). */
+/** پیام `alert` اسکریپت 004 («باشه»). B224: کارت وسط‌صفحه روی پردهٔ نیمه‌تیره (`ConfirmCardDialog`) به‌جای پردهٔ تمام‌رنگ. */
 @Composable
 private fun HnAlert(message: String, p: LoanDialogPalette, onClose: () -> Unit) {
-    Box(Modifier.fillMaxSize().background(p.HnScrim).tap {}.padding(20.dp), contentAlignment = Alignment.Center) {
-        // سایهٔ کارت 004 (`0 10px 40px rgba(0,0,0,.3)`)؛ در تم روشن روی پس‌زمینهٔ سفید لبهٔ کارت را می‌سازد.
-        val shadow = Color(0x4D000000)
-        Column(
-            Modifier.fillMaxWidth().shadow(20.dp, RoundedCornerShape(16.dp), ambientColor = shadow, spotColor = shadow)
-                .boxed(p.HnCard, null, 16f).padding(20.dp),
-        ) {
-            Text(message, style = textStyle(15f, p.HnText, FontWeight.Normal, 28.5f))
-            Spacer(Modifier.height(16.dp))
-            Box(Modifier.fillMaxWidth().height(44.dp).boxed(Color(0xFF2563EB), null, 12f).clickable(onClick = onClose), contentAlignment = Alignment.Center) {
-                WebText("باشه", 16f, Color.White, lineHeight = 30.4f)
-            }
-        }
-    }
+    com.maymoney.app.ui.feature.transactions.ConfirmCardDialog(
+        themeRaw = if (p.isLight) "light" else "dark",
+        title = "توجه",
+        message = message,
+        confirmLabel = "باشه",
+        onConfirm = onClose,
+        onDismiss = null,
+    )
 }

@@ -22,6 +22,8 @@ class GetHomeCardsUseCase(
     private val installments: InstallmentRepository,
     private val checkDateFallback: (EmbeddedCheck) -> String?,
     private val isSmsRegistered: (BankSms) -> Boolean,
+    /** B222: شمار پیامک‌ها با تعریف صفحهٔ پیامبانک ([com.maymoney.app.domain.usecase.payambank.GetBankSmsCountsUseCase]). */
+    private val smsCounts: (suspend () -> SmsCounts)? = null,
 ) {
     /** [today] تاریخ میلادی محلی دستگاه (`new Date()` در اسکریپت). */
     suspend operator fun invoke(today: LocalDate): HomeCards {
@@ -54,11 +56,14 @@ class GetHomeCardsUseCase(
             remaining += item.amount ?: 0L
         }
 
-        val inbox = bankSms.getAll()
-        val registered = inbox.count(isSmsRegistered)
+        val sms = smsCounts?.let { f -> runCatching { f() }.getOrNull() } ?: run {
+            val inbox = bankSms.getAll()
+            val registered = inbox.count(isSmsRegistered)
+            SmsCounts(inbox = inbox.size, pending = inbox.size - registered, registered = registered)
+        }
         return HomeCards(
             cheques = cheques,
-            sms = SmsCounts(inbox = inbox.size, pending = inbox.size - registered, registered = registered),
+            sms = sms,
             checkReceivables = receivables,
             checkPayables = payables,
             remainingInstallments = remaining,

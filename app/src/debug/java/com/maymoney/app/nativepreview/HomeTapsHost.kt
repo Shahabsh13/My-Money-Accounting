@@ -55,6 +55,8 @@ internal fun NotificationTargetEffect(
     openSmsSample: (String?) -> Unit = { openHome() },
     /** N30: اعلان/ردیف زنگولهٔ «نسخهٔ X آماده است» ⇒ کارت به‌روزرسانی. */
     openUpdate: (String) -> Unit = { openHome() },
+    /** B228: ردیف دستهٔ «N پیامک بانکی تازه — بانک» ⇒ صندوق پیامبانک. */
+    openPayambank: () -> Unit = { openHome() },
 ) {
     val state by vm.state.collectAsState()
     LaunchedEffect(state.notificationTarget) {
@@ -64,6 +66,7 @@ internal fun NotificationTargetEffect(
             target == "checks" -> openChecks()
             target == "loans" -> openLoans()
             target.startsWith("sms:") -> openSms(target)
+            target == "payambank" -> openPayambank()
             // B179: اعلان کم‌صدای «پیامک … خوانده نشد» ⇒ «آموزش پیامک بانک».
             target.startsWith("sms-sample:") -> openSmsSample(target)
             target.startsWith("update:") -> openUpdate(target)

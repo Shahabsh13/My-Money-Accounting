@@ -591,32 +591,20 @@ fun AccountDeleteDialog(name: String, p: AccountFormPalette, actions: AccountAct
     }
 }
 
-/** پنجرهٔ `alert`/`confirm` اسکریپت 004 (`data-hn-dialog`): متن ۱۵px، «بله»/«انصراف» یا «باشه». */
+/**
+ * پنجرهٔ `alert`/`confirm` اسکریپت 004 (`data-hn-dialog`): «بله»/«انصراف» یا «باشه». B224: کارت وسط‌صفحه روی پردهٔ نیمه‌تیره
+ * (`ConfirmCardDialog`) به‌جای پردهٔ تمام‌رنگ (سفید کامل در تم روشن).
+ */
 @Composable
 fun AccountHnDialog(message: String, confirm: Boolean, p: AccountFormPalette, actions: AccountActions) {
-    Box(Modifier.fillMaxSize().background(p.HnScrim).tapOnly {}.padding(20.dp), contentAlignment = Alignment.Center) {
-        val shape = RoundedCornerShape(16.dp)
-        Column(Modifier.fillMaxWidth().clip(shape).background(p.HnCard).padding(20.dp)) {
-            Text(message, style = fieldStyle(15f, 28.5f, p.HnText, FontWeight.Normal, ltr = false, mono = false))
-            Spacer(Modifier.height(16.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                HnButton(if (confirm) "بله" else "باشه", true, Modifier.weight(1f), actions.onDialogConfirm)
-                if (confirm) HnButton("انصراف", false, Modifier.weight(1f), actions.onDialogDismiss)
-            }
-        }
-    }
-}
-
-/** UI-M5: دکمه‌های پنجرهٔ تأیید هم‌سبک دکمهٔ ثبت UI-M1 (اصلی پُر با سایهٔ نرم، انصراف «تُنال»)؛ اندازه همان ۴۴dp. */
-@Composable
-private fun HnButton(label: String, primary: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    AppButton(
-        label,
-        onClick,
-        modifier,
-        kind = if (primary) AppButtonKind.Primary else AppButtonKind.Secondary,
-        primary = Color(0xFF2563EB),
-        height = 44.dp,
-        textSize = 16f,
+    com.maymoney.app.ui.feature.transactions.ConfirmCardDialog(
+        themeRaw = if (p.isLight) "light" else "dark",
+        title = if (confirm) "تأیید" else "توجه",
+        message = message,
+        confirmLabel = if (confirm) "بله" else "باشه",
+        onConfirm = actions.onDialogConfirm,
+        onDismiss = if (confirm) actions.onDialogDismiss else null,
+        icon = if (confirm) com.maymoney.app.ui.components.Lucide.TriangleAlert else com.maymoney.app.ui.components.Lucide.CircleAlert,
     )
 }
+

@@ -778,7 +778,8 @@ private fun ShortcutFormPage(form: ShortcutFormUi, p: RecurringFormPalette, acti
                         onClick = { actions.openPicker(RecurringPickerTarget.SHORTCUT_TO) }, onClear = actions.clearShortcutTo)
                 }
                 Column {
-                    ScLabelRow(p, required = true, error = if (show && form.errors.from) "انتخاب الزامی است" else null) {
+                    // B229: «از حساب/به حساب» اختیاری (بی حساب ⇒ فرم تراکنش با حساب خالی).
+                    ScLabelRow(p, optional = true, error = if (show && form.errors.from) "انتخاب الزامی است" else null) {
                         LucideIcon(Lucide.Landmark, 13.dp, p.Amber)
                         Spacer(Modifier.width(5.625.dp))
                         WebText(form.fromLabel, 11.25f, p.Label, FontWeight.Bold, lineHeight = 15f)

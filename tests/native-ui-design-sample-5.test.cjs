@@ -57,11 +57,14 @@ test('UI-M5: cards of every rolled-out screen are soft surfaces (shadow, no heav
 });
 
 test('UI-M5: primary buttons in the UI-M1 submit style, confirm dialogs use AppButton', () => {
+  // B224 (۲۰۲۷-۰۱-۰۱): پنجره‌های `data-hn-dialog` این سه صفحه به کارت مشترک `ConfirmCardDialog` رفتند که همان AppButton را دارد.
   for (const f of ['accounts/AccountFormScreen.kt', 'cheques/ChequeDialogs.kt', 'payambank/PayambankWriteViews.kt']) {
     const src = code(`${feature}/${f}`);
-    assert.match(src, /private fun HnButton\(label: String, primary: Boolean, modifier: Modifier, onClick: \(\) -> Unit\) \{\s*(?:com\.maymoney\.app\.ui\.components\.)?AppButton\(/, f);
+    assert.match(src, /ConfirmCardDialog\(/, f);
     assert.doesNotMatch(src, /Color\(0xFFD1D5DB\)/, f);
   }
+  const card = code(`${feature}/transactions/TransactionActionDialogs.kt`);
+  assert.match(card, /fun ConfirmCardDialog\([\s\S]*?com\.maymoney\.app\.ui\.components\.AppButton\(\s*confirmLabel, onConfirm/);
   const surfaced = {
     'profile/ProfileScreen.kt': /\.appButtonSurface\(p\.SaveBg, RoundedCornerShape\(15\.dp\)\)/,
     'settings/SettingsDialogParts.kt': /\.appButtonSurface\(bg, RoundedCornerShape\(11\.25\.dp\)\)/,

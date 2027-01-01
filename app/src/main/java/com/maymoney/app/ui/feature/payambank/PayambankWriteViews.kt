@@ -42,6 +42,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -140,19 +141,27 @@ internal fun PatternsTab(state: PayambankUiState, actions: PayambankActions) {
     val w = PayambankWritePalette.forTheme(state.themeRaw)
     val form = state.patternForm
     Column(verticalArrangement = Arrangement.spacedBy(15.dp)) {
+        // B225 (تست گوشی مالک ۲۰۲۷-۰۱-۰۱): عنوان بلند دکمه را می‌برید («ال الگوی جدید»)؛ اکنون عنوان باقی‌ماندهٔ ردیف را می‌گیرد و
+        // در صورت نیاز دوسطری می‌شود، و دکمه همیشه پهنای کامل خودش را دارد (اندازه‌گیری دکمه پیش از عنوان وزن‌دار).
         Row(
-            Modifier.fillMaxWidth().softCard(w.isLight, RoundedCornerShape(22.5.dp), w.Card).padding(19.75.dp).height(33.8.dp),
+            Modifier.fillMaxWidth().softCard(w.isLight, RoundedCornerShape(22.5.dp), w.Card).padding(19.75.dp).heightIn(min = 33.8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.size(33.8.dp).boxed(w.PurpleIconBg, null, 15.dp), contentAlignment = Alignment.Center) {
                 LucideIcon(Lucide.CircleQuestionMark, 20.dp, w.PurpleIcon)
             }
             Spacer(Modifier.width(7.5.dp))
-            WebText("یادگیری الگوهای پیامک بانکی", 13.125f, w.Title, FontWeight.Black, lineHeight = 18.75f)
-            Spacer(Modifier.weight(1f))
+            Text(
+                "یادگیری الگوهای پیامک بانکی",
+                modifier = Modifier.weight(1f).testTag("payambank-patterns-title"),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                style = paraStyle(13.125f, 18.75f, w.Title, FontWeight.Black),
+            )
             if (!form.open) {
+                Spacer(Modifier.width(7.5.dp))
                 Row(
-                    Modifier.height(30.dp).appButtonSurface(w.PurpleButton, RoundedCornerShape(11.25.dp)).tap { actions.onPatternForm(true) }.padding(horizontal = 13.125.dp),
+                    Modifier.testTag("payambank-new-pattern").height(30.dp).appButtonSurface(w.PurpleButton, RoundedCornerShape(11.25.dp)).tap { actions.onPatternForm(true) }.padding(horizontal = 13.125.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     LucideIcon(Lucide.Plus, 14.dp, Color.White)
@@ -288,39 +297,21 @@ internal fun BankPickerPage(state: PayambankUiState, actions: PayambankActions) 
     }
 }
 
-/** پنجرهٔ `confirm` اسکریپت 004 (`data-hn-dialog`) برای «خالی کردن صندوق»: متن ۱۵px، «بله»/«انصراف». */
+/**
+ * «خالی کردن صندوق» — B224 (تست گوشی مالک ۲۰۲۷-۰۱-۰۱): کارت تأیید وسط‌صفحه روی پردهٔ نیمه‌تیره (سبک پنجره‌های حذف برنامه،
+ * `ConfirmCardDialog`) به‌جای پنجرهٔ تمام‌صفحهٔ `data-hn-dialog`؛ «حذف همه» قرمز پُر (B209) + «انصراف» تُنال.
+ */
 @Composable
 internal fun ClearConfirm(state: PayambankUiState, actions: PayambankActions) {
-    val w = PayambankWritePalette.forTheme(state.themeRaw)
-    Box(Modifier.fillMaxSize().background(w.HnScrim).tap {}.padding(20.dp), contentAlignment = Alignment.Center) {
-        Column(Modifier.fillMaxWidth().boxed(w.HnCard, null, 16.dp).padding(20.dp)) {
-            Text(
-                "آیا از پاک‌سازی تمام پیامک‌های صندوق پیامبانک اطمینان دارید؟",
-                style = paraStyle(15f, 28.5f, w.HnText, FontWeight.Normal),
-            )
-            Spacer(Modifier.height(16.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                // B209 (UI-M8): تأیید یک کار پاک‌کننده = دکمهٔ قرمز پُر «حذف همه» + «انصراف» تُنال (پیش‌تر «بله» آبی).
-                com.maymoney.app.ui.components.AppButton(
-                    "حذف همه", actions.onConfirmClear, Modifier.weight(1f),
-                    kind = com.maymoney.app.ui.components.AppButtonKind.DestructiveConfirm, height = 44.dp, textSize = 16f,
-                )
-                HnButton("انصراف", false, Modifier.weight(1f), actions.onDismissClear)
-            }
-        }
-    }
-}
-
-/** UI-M5: دکمه‌های پنجرهٔ تأیید هم‌سبک دکمهٔ ثبت UI-M1 (اصلی پُر با سایهٔ نرم، انصراف «تُنال»)؛ اندازه همان ۴۴dp. */
-@Composable
-private fun HnButton(label: String, primary: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    com.maymoney.app.ui.components.AppButton(
-        label,
-        onClick,
-        modifier,
-        kind = if (primary) com.maymoney.app.ui.components.AppButtonKind.Primary else com.maymoney.app.ui.components.AppButtonKind.Secondary,
-        primary = Color(0xFF2563EB),
-        height = 44.dp,
-        textSize = 16f,
+    com.maymoney.app.ui.feature.transactions.ConfirmCardDialog(
+        themeRaw = state.themeRaw,
+        title = "حذف همهٔ پیامک‌ها",
+        message = "آیا از پاک‌سازی تمام پیامک‌های صندوق پیامبانک اطمینان دارید؟",
+        confirmLabel = "حذف همه",
+        onConfirm = actions.onConfirmClear,
+        onDismiss = actions.onDismissClear,
+        destructive = true,
+        modifier = Modifier.testTag("payambank-clear-confirm"),
     )
 }
+

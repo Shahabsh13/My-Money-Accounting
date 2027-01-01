@@ -14,10 +14,12 @@ const feature = `${app}/ui/feature`;
 const host = 'app/src/debug/java/com/maymoney/app/nativepreview';
 const code = (p) => read(p).split('\n').filter((l) => !/^\s*(\*|\/\/|\/\*)/.test(l)).join('\n');
 
-test('A (B207/N26, B208, B209, A6): bank-SMS inbox pins its tools, scrolls only the cards and never squeezes the card buttons', () => {
+test('A (B207/N26, B208→B223, B209, A6): bank-SMS inbox pins only its header, scrolls tools with the cards and never squeezes the card buttons', () => {
   const screen = code(`${feature}/payambank/PayambankScreen.kt`);
   assert.doesNotMatch(screen, /windowInsetsPadding\(WindowInsets\.statusBars\)/, 'B208: no second status-bar strip (root insets, B160/B190)');
-  assert.match(screen, /InboxList\(state, p, actions, Modifier\.weight\(1f\)\)/);
+  // B223 (۲۰۲۷-۰۱-۰۱): فقط سربرگ بیرون فهرست؛ زبانه‌ها و ابزار نخستین ردیف همان LazyColumn.
+  assert.match(screen, /InboxList\(state, p, actions, Modifier\.weight\(1f\)\) \{\s*Tabs\(state, p, actions\)/);
+  assert.match(screen, /item\(key = "top", contentType = "top"\) \{ Column\(Modifier\.fillMaxWidth\(\)\) \{ top\(\) \} \}/);
   assert.match(screen, /LazyColumn\(\s*modifier = modifier\.fillMaxWidth\(\)\.testTag\(PAYAMBANK_LIST_TAG\)/);
   // B207: حساب منطبق در سطر خودش، یک‌سطری با «…» در انتها؛ «ثبت تراکنش» کمینهٔ پهنا دارد.
   assert.match(screen, /WebText\(account, 11\.25f, p\.Account, FontWeight\.Medium, lineHeight = 16\.5f, modifier = Modifier\.weight\(1f\), overflow = TextOverflow\.Ellipsis\)/);
@@ -31,8 +33,8 @@ test('A (B207/N26, B208, B209, A6): bank-SMS inbox pins its tools, scrolls only 
   assert.match(screen, /Modifier\.weight\(1f\)\.fillMaxHeight\(\)\.pressScale\(fetchSource\)/);
   assert.match(screen, /WebText\(SmsGuideText\.SENDER, /);
   const write = code(`${feature}/payambank/PayambankWriteViews.kt`);
-  assert.match(write, /"حذف همه", actions\.onConfirmClear, Modifier\.weight\(1f\),\s*kind = com\.maymoney\.app\.ui\.components\.AppButtonKind\.DestructiveConfirm/);
-  assert.match(write, /HnButton\("انصراف", false, Modifier\.weight\(1f\), actions\.onDismissClear\)/);
+  // B224: همان تأیید قرمز «حذف همه» + «انصراف»، اکنون در کارت وسط‌صفحهٔ مشترک `ConfirmCardDialog`.
+  assert.match(write, /confirmLabel = "حذف همه",\s*onConfirm = actions\.onConfirmClear,\s*onDismiss = actions\.onDismissClear,\s*destructive = true/);
   const activity = code(`${host}/NativeMigrationPreviewActivity.kt`);
   assert.match(activity, /PayambankHost\(payambankViewModel, payambankState, openMore, onSenderSetup = \{ smsSampleViewModel\.open\(null\) \}\)/);
 });

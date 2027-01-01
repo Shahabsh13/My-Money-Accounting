@@ -307,6 +307,16 @@ class RecurringWriteRulesTest {
             if (name == "edit-numeric-amount") continue
             val draft = shortcutDraft(form)
             val errors = ShortcutWriteRules.validate(draft)
+            if (name == "invalid-from") {
+                // B229 (۲۰۲۷-۰۱-۰۱): WebView میانبر بی «از حساب» را رد می‌کرد (نتیجه = همان فهرست)؛ Native آن را با `fromAccount: ""` می‌پذیرد.
+                assertEquals(name, base, expected)
+                assertFalse(name, errors.any)
+                assertFalse(name, errors.from)
+                val record = ShortcutWriteRules.record(draft, 77L, base.size)
+                assertEquals("", record.fromAccount)
+                assertEquals("خوراک", record.toAccount)
+                continue
+            }
             if (name.startsWith("invalid")) {
                 assertTrue(name, errors.any)
                 assertEquals(name, base, expected)

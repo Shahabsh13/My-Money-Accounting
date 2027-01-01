@@ -420,6 +420,7 @@ class PayambankViewModel(
                 latestSender = b.latest?.sender,
                 latestLabel = b.latest?.let { SmsCaptureRules.latestLabel(it.timestamp, it.receivedAt, java.time.ZoneId.systemDefault()) }.orEmpty(),
                 latestBody = b.latest?.body,
+                latestRecognized = b.latest?.recognized == true,
             )
         }
     }

@@ -39,11 +39,13 @@ test('N31: manual sheet reuses the analyzer; unknown ⇒ amber note + «ساخت
 
 test('N31: bank card latest sms, add sender (LTR, user senders storage) and pattern from sample', () => {
   const s = code(`${feature}/SmsBankSettingsSection.kt`);
-  for (const t of ['آخرین پیامک پیدا‌شده', 'هنوز پیامکی از این بانک پیدا نشده', 'نمایش کامل', 'بستن', 'افزودن شماره', 'ساخت الگو از این نمونه',
+  // B226 (۲۰۲۷-۰۱-۰۱): «نمایش کامل/بستن» سه‌سطری جای خود را به سربرگ بازشوندهٔ بخش داد (متن پیش‌فرض بسته).
+  for (const t of ['آخرین پیامک پیدا‌شده', 'هنوز پیامکی از این بانک پیدا نشده', 'افزودن شماره', 'ساخت الگو از این نمونه',
     'پیامک‌های این شماره هم به همین بانک نسبت داده می‌شود.']) {
     assert.ok(s.includes(t), t);
   }
-  assert.match(s, /lines\.take\(3\)/);
+  assert.match(s, /if \(!expanded\) return/);
+  assert.match(s, /Lucide\.ChevronUp else Lucide\.ChevronDown/);
   assert.match(s, /LocalLayoutDirection provides LayoutDirection\.Ltr/);
   const use = code(`${app}/domain/usecase/payambank/SmsCaptureUseCase.kt`);
   assert.match(use, /fun addSender\(bankKey: String, sender: String\): Boolean/);
