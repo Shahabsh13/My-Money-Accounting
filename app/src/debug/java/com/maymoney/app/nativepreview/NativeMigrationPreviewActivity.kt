@@ -1619,7 +1619,12 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
             // B183/B184 (N4/N5): نسخهٔ نصبی با پردهٔ آغاز متحرک WebView باز می‌شود که تا معلوم شدن تصمیم اجرای اول (تور یا خانه) کنار
             // نمی‌رود؛ پس خانه پیش از تور معرفی دیده نمی‌شود. پیش‌نمایش debug پرده ندارد.
             var splashUp by remember { mutableStateOf(installedAppEntry) }
-            androidx.compose.runtime.CompositionLocalProvider(com.maymoney.app.ui.feature.splash.LocalSplashGone provides { splashUp = false }) {
+            // B230: کدری پرده در هر قاب محو، برای نوارهای سیستم (SystemBarsRoute).
+            val splashAlpha = remember { androidx.compose.runtime.mutableFloatStateOf(1f) }
+            androidx.compose.runtime.CompositionLocalProvider(
+                com.maymoney.app.ui.feature.splash.LocalSplashGone provides { splashUp = false },
+                com.maymoney.app.ui.feature.splash.LocalSplashAlpha provides splashAlpha,
+            ) {
             if (installedAppEntry) {
                 val onboardingStart by onboardingViewModel.state.collectAsState()
                 StartupSplash(ready = onboardingStart.startResolved)
@@ -1633,6 +1638,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 this@NativeMigrationPreviewActivity, homeViewModel, onboardingViewModel, launchLockViewModel,
                 tabBar = screen in TAB_BAR_SCREENS && fullReport == null, splash = splashUp,
                 bottom = { theme -> fullReport?.let { FullPageReports.bottom(it, theme) } },
+                splashAlpha = { splashAlpha.floatValue },
             )
             notice?.let { LinkedDocumentNoticeDialog(it, noticeTheme) { notice = null } }
             toast?.let { t ->

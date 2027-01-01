@@ -63,13 +63,20 @@ import kotlin.math.sin
 /** D1 (UI-M2): پرده کنار رفت (یا پیش‌تر در همین Activity رفته بود) ⇒ میزبان رنگ نوارهای سیستم را به صفحه می‌سپارد. */
 val LocalSplashGone = androidx.compose.runtime.staticCompositionLocalOf<() -> Unit> { {} }
 
+/**
+ * B230 (تست گوشی مالک ۲۰۲۷-۰۱-۰۱): کدری کنونی پرده برای میزبان نوارهای سیستم (۱ = پرده کامل، ۰ = رفته). در همان قاب انیمیشن محو
+ * نوشته می‌شود تا نوارها هم‌زمان با پرده از سبز به رنگ صفحه بروند؛ null ⇒ میزبانی نیست (آزمون‌ها، پیش‌نمایش).
+ */
+val LocalSplashAlpha = androidx.compose.runtime.staticCompositionLocalOf<androidx.compose.runtime.MutableFloatState?> { null }
+
 @Composable
 fun StartupSplash(ready: Boolean) {
     var gone by rememberSaveable { mutableStateOf(false) }
     // D1 (UI-M2): میزبان پس از کنار رفتن پرده رنگ نوارهای سیستم را به رنگ صفحه برمی‌گرداند ([LocalSplashGone]).
     val onGone = LocalSplashGone.current
+    val shared = LocalSplashAlpha.current
     if (gone) {
-        androidx.compose.runtime.SideEffect { onGone() }
+        androidx.compose.runtime.SideEffect { shared?.floatValue = 0f; onGone() }
         return
     }
     val startedAt = remember { SystemClock.uptimeMillis() }
@@ -82,7 +89,9 @@ fun StartupSplash(ready: Boolean) {
     LaunchedEffect(ready || timedOut) {
         if (!(ready || timedOut)) return@LaunchedEffect
         delay(max(0L, MIN_MS - (SystemClock.uptimeMillis() - startedAt)))
-        alpha.animateTo(0f, tween(FADE_MS))
+        // B230: هر قاب محو، کدری پرده به میزبان نوارها می‌رسد (پیش از بازترکیب همان قاب).
+        alpha.animateTo(0f, tween(FADE_MS)) { shared?.floatValue = value }
+        shared?.floatValue = 0f
         gone = true
     }
     Box(

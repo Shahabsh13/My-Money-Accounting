@@ -3532,4 +3532,11 @@ CI `ff9d5c9` (run 53093876295) در آزمون Node «one top-level type per fil
 آزمون‌ها: JVM `BankSmsPageRulesTest`، `NotificationGroupRulesTest`، `RecurringWriteRulesTest` (B229)، `AddTransactionRulesTest`، `SmsCaptureUseCaseTest` (recognized)؛
 Robolectric `PayambankScreenScreenshotTest`، `PayambankActionsScreenshotTest` (حذف همه، الگوها، کارت‌های بانک، هر دو تم)، `HomeHeaderScreenshotTest`
 (ردیف‌های فشرده و دسته)؛ Node `tests/native-v201-phone-fixes.test.cjs` و به‌روزرسانی `native-ui-m8`/`native-n31`/`native-ui-design-sample-5`.
+- **B230** (مالک ۱۰:۱۴، اصلاح ۱۰:۱۵) — در تم روشن، نوارهای وضعیت/ناوبری پس از پردهٔ آغاز چند صد میلی‌ثانیه سبز (#0C1F1D پرده) روی خانهٔ روشن می‌ماندند و
+  سپس سفید می‌شدند. ریشه: (۱) `SystemBarChoice` تا پایان کامل محو ۲۴۰ms پرده (`gone`) سبک پرده را نگه می‌داشت، در حالی که محتوای زیر پرده از آغاز محو
+  دیده می‌شد؛ (۲) `SystemBarsHost` رنگ را با `LaunchedEffect(style)` می‌گذاشت که یک قاب یا بیشتر پس از بازترکیب اجرا می‌شود. اکنون `StartupSplash` کدری
+  خود را در هر قاب انیمیشن محو در `LocalSplashAlpha` می‌نویسد و `SystemBarsRoute` سبک صفحهٔ زیرین (خانه، تور، قفل…) را با سبک پرده به همان نسبت
+  می‌آمیزد (`SystemBarStyle.blend`؛ آیکون‌ها با روشنایی رنگ آمیخته)؛ اعمال با `SideEffect` در همان قاب و فقط با تغییر سبک. طراحی پرده، پوستهٔ آغاز
+  (`values/themes.xml` سبز) و رنگ‌های تم دست نخوردند؛ تم تیره همان آمیزش. بازگشت از پس‌زمینه پرده ندارد (`rememberSaveable`) و نوارها بی‌تغییر می‌مانند.
+  آزمون Robolectric `StartupSplashBarsTest` (آمیزش هر دو تم، گزارش کدری میانی در محو و صفر پس از رفتن پرده)؛ Node `native-v201-phone-fixes` (B230).
 

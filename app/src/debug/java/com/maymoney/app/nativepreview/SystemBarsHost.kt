@@ -2,7 +2,6 @@ package com.maymoney.app.nativepreview
 
 import android.app.Activity
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.maymoney.app.ui.feature.home.HomeViewModel
@@ -63,10 +62,18 @@ internal object FullPageReports {
 }
 
 /** D1: رنگ‌های [style] را روی ریشهٔ Activity (نوار بالا و زمینهٔ پایین، B160) و آیکون‌های نوار سیستم می‌گذارد. */
+/**
+ * B230: با `SideEffect` (پس از اعمال همان بازترکیب، پیش از رسم همان قاب) به‌جای `LaunchedEffect` که یک قاب یا بیشتر دیرتر اجرا
+ * می‌شد و نوار پرده پس از رفتن آن روی صفحه می‌ماند؛ فقط وقتی سبک عوض شد.
+ */
 @Composable
 internal fun SystemBarsHost(activity: Activity, style: SystemBarStyle) {
-    LaunchedEffect(style) {
-        SystemBarInsets.applyStyle(activity.findViewById(android.R.id.content), activity.window, style)
+    val applied = androidx.compose.runtime.remember { arrayOfNulls<SystemBarStyle>(1) }
+    androidx.compose.runtime.SideEffect {
+        if (applied[0] != style) {
+            SystemBarInsets.applyStyle(activity.findViewById(android.R.id.content), activity.window, style)
+            applied[0] = style
+        }
     }
 }
 
@@ -81,14 +88,16 @@ internal fun SystemBarsRoute(
     splash: Boolean,
     /** B193: رنگ پایین صفحهٔ بی نوار زبانه در تم فعلی (null ⇒ پوسته). */
     bottom: (String?) -> androidx.compose.ui.graphics.Color? = { null },
+    /** B230: کدری کنونی پردهٔ آغاز (۱…۰ در محو)؛ نوارها آمیختهٔ رنگ پرده و صفحهٔ زیر آن‌اند. */
+    splashAlpha: () -> Float = { 1f },
 ) {
     val h by home.state.collectAsState()
     val o by onboarding.state.collectAsState()
     val l by lock.state.collectAsState()
-    val style = SystemBarChoice.styleFor(
+    val page = SystemBarChoice.styleFor(
         themeRaw = h.themeRaw,
         tabBar = tabBar,
-        splash = splash,
+        splash = false,
         lock = l.visible,
         lockLight = l.isLight,
         onboarding = o.visible,
@@ -96,5 +105,8 @@ internal fun SystemBarsRoute(
         onboardingLight = o.isLight,
         bottom = bottom(h.themeRaw),
     )
+    // B230 (تست گوشی مالک ۲۰۲۷-۰۱-۰۱): نوارها دنبال پردهٔ آغاز؛ در محو ۲۴۰ms هم‌گام با آن به رنگ صفحهٔ زیرین می‌روند و پس از رفتن پرده
+    // همان رنگ صفحه‌اند (پیش‌تر تا پایان محو سبز می‌ماندند و سپس با یک قاب تأخیر می‌پریدند).
+    val style = if (splash) SystemBarStyle.blend(page, SystemBarChoice.styleFor(themeRaw = h.themeRaw, tabBar = tabBar, splash = true), splashAlpha()) else page
     SystemBarsHost(activity, style)
 }

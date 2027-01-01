@@ -81,6 +81,19 @@ test('B229: shortcut account is optional; title and counterpart stay required', 
   assert.match(t, /val from = template\.from\?\.takeIf \{ it\.isNotBlank\(\) \}/);
 });
 
+test('B230: system bars follow the green splash and fade with it to the page colours in the same frame', () => {
+  const splash = code(`${app}/ui/feature/splash/StartupSplash.kt`);
+  assert.match(splash, /alpha\.animateTo\(0f, tween\(FADE_MS\)\) \{ shared\?\.floatValue = value \}/);
+  const bars = code(`${host}/SystemBarsHost.kt`);
+  assert.match(bars, /SystemBarStyle\.blend\(page, SystemBarChoice\.styleFor\(themeRaw = h\.themeRaw, tabBar = tabBar, splash = true\), splashAlpha\(\)\)/);
+  assert.match(bars, /androidx\.compose\.runtime\.SideEffect \{/);
+  assert.doesNotMatch(bars, /LaunchedEffect\(style\)/);
+  const style = code(`${app}/ui/components/SystemBarStyle.kt`);
+  assert.match(style, /fun blend\(page: SystemBarStyle, splash: SystemBarStyle, splashAlpha: Float\): SystemBarStyle/);
+  // طراحی پرده و پوستهٔ آغاز سبز دست نخورده.
+  assert.match(read('app/src/main/res/values/themes.xml'), /android:statusBarColor">#0C1F1D/);
+});
+
 test('v2.0.1: version 2.0.1 / 16', () => {
   const v = read('version.properties');
   assert.match(v, /^versionCode=16$/m);
