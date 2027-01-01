@@ -47,7 +47,8 @@ test('nativeApp entry uses the permanent database, never the preview database or
   const host = read('app/src/debug/java/com/maymoney/app/nativepreview/NativeMigrationPreviewActivity.kt');
   assert.match(host, /protected open val installedAppEntry: Boolean get\(\) = false/);
   assert.match(host, /if \(installedAppEntry\) AppContainer\.forInstalledApp\(applicationContext\) else AppContainer\(applicationContext\)/);
-  assert.match(host, /mutableStateOf\(if \(installedAppEntry\) SCREEN_HOME else SCREEN_MENU\)/);
+  // B231/B232: the start screen is the RouteNavigator's initial screen.
+  assert.match(host, /RouteNavigator\(\s*if \(installedAppEntry\) SCREEN_HOME else SCREEN_MENU, TAB_BAR_SCREENS,/);
   assert.match(host, /val migrationViewModel by lazy \{ provider\[NativeMigrationViewModel::class\.java\] \}/);
   // the nativeApp sources never touch kv_store or the currency key
   const code = activity.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');

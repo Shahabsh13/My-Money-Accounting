@@ -87,7 +87,7 @@ class AccountsOverflowMenuScreenshotTest {
         compose.waitForIdle()
         vm.toggleMenu(target.key)
         compose.waitForIdle()
-        val button = compose.onNodeWithTag(ACCOUNT_MENU_BUTTON_TAG + target.key).getUnclippedBoundsInRoot()
+        val button = compose.onNodeWithTag(ACCOUNT_MENU_BUTTON_TAG + target.key, useUnmergedNode = true).getUnclippedBoundsInRoot()
         val edit = compose.onNodeWithText("ویرایش").getUnclippedBoundsInRoot()
         val delete = compose.onNodeWithText("حذف").getUnclippedBoundsInRoot()
         val screen = compose.onRoot().getUnclippedBoundsInRoot()
