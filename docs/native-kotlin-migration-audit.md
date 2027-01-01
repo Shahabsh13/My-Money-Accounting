@@ -3571,3 +3571,8 @@ Robolectric `PayambankScreenScreenshotTest`، `PayambankActionsScreenshotTest` (
   `AccountsOverflowMenuScreenshotTest` (ردیف اول و آخر، هر دو تم).
 آزمون‌ها: Node `tests/native-v202-phone-fixes.test.cjs`، به‌روزرسانی `native-b217-b220-sms-reliability`، `native-v201-phone-fixes` و `release-audit-native` (نسخه).
 شمارهٔ بعدی B: **B235**؛ N بعدی: **N32**.
+- **انتشار v2.0.2** (۲۰۲۷-۰۱-۰۱) — CI روی head کد `1449cd4` (run 53185874620) هر سه job سبز. دو اصلاح آزمون پیش از آن: `native-app-variant` صفحهٔ
+  آغاز را در `RouteNavigator(if (installedAppEntry) SCREEN_HOME else SCREEN_MENU, …)` می‌جوید؛ `AccountsOverflowMenuScreenshotTest` دکمهٔ ⋮ را در درخت
+  ادغام‌نشده (`useUnmergedTree`) پیدا می‌کند و برای ردیف آخر قاعدهٔ واقعی `OverflowMenuPlacement` را می‌سنجد (صفحهٔ حساب‌ها نوار زبانه ندارد؛ زیر کارت «افزودن»
+  جا هست ⇒ منو زیر دکمه؛ رو به بالا فقط بی جا — آزمون JVM). بازبینی تصاویر `native-screenshots` در هر دو تم بی بریدگی یا هم‌پوشانی. برچسب `v2.0.2`
+  «مای مانی ۲.۰.۲»، فایل `MyMoney-2.0.2-17.apk` (com.maymoney.app، 2.0.2/17، امضای release SHA-1 `DE:60:EB:A1:7F:FA:19:99:B6:90:9D:E8:5F:64:CB:0B:0E:C7:97:58`).
