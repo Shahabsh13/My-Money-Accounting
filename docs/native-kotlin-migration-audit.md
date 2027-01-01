@@ -3499,3 +3499,8 @@ scope جدا (نصب ناظر و `CloudAutoSync.noteChange` برای تغییر�
 ناشناخته، فرم پرشده، هر دو تم؛ تصویرها در artifact `native-screenshots`)؛ Node `tests/native-n31-payambank-design.test.cjs`. منطق حسابداری، Room،
 قالب پشتیبان و `hesabno:currency` دست نخوردند؛ هیچ migration.
 
+
+### B221 — یک نوع سطح‌بالا در هر فایل (۲۰۲۷-۰۱-۰۱)
+CI `ff9d5c9` (run 53093876295) در آزمون Node «one top-level type per file in the new layers» شکست خورد: `domain/model/SmsBankSettings.kt` نوع
+`SmsLatest` و `domain/model/SmsPatternFields.kt` نوع‌های `SmsField`/`SmsFieldSpan` را هم داشتند. هر نوع به فایل هم‌نام خود منتقل شد (همان پکیج، همان KDoc)؛
+رفتار، Room و پشتیبان بی‌تغییر. این اشکال WebView نیست (فقط قاعدهٔ معماری Native).

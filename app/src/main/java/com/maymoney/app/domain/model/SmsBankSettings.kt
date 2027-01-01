@@ -19,6 +19,3 @@ data class SmsBankSettings(
     /** N31: «آخرین پیامک پیدا‌شده» این بانک (صندوق گوشی، نامفهوم‌ها یا صندوق پیامبانک)؛ null ⇒ «هنوز پیامکی … پیدا نشده». */
     val latest: SmsLatest? = null,
 )
-
-/** N31: آخرین پیامک یک بانک: فرستنده (null = نامعلوم)، زمان (null ⇒ [receivedAt] «تاریخ دریافت» صندوق) و متن. */
-data class SmsLatest(val sender: String?, val timestamp: Long?, val receivedAt: String?, val body: String)
