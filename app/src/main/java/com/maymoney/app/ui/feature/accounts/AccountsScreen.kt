@@ -73,10 +73,15 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.draw.shadow
 import com.maymoney.app.ui.components.LocalWebTabularDigits
 import com.maymoney.app.ui.components.LocalWebTextMetrics
 import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
+import com.maymoney.app.ui.components.LocalOverflowMenuLayer
+import com.maymoney.app.ui.components.OverflowMenuAnchor
+import com.maymoney.app.ui.components.OverflowMenuLayer
 import com.maymoney.app.ui.feature.addtransaction.AmountKeypadPalette
 import com.maymoney.app.ui.feature.addtransaction.AmountKeypadPanel
 import com.maymoney.app.ui.feature.addtransaction.PickerTabUi
@@ -117,7 +122,10 @@ fun AccountsScreen(
         LocalAccountActions provides actions,
     ) {
         Box(Modifier.fillMaxSize()) {
-            AccountsContent(state, onBack, onTab, onSearch, onToggle, onMenu, onCloseMenu)
+            // B234: منوی ⋮ روی لایهٔ صفحه (بالای همهٔ کارت‌ها)، زیر فرم‌ها و پنجره‌ها.
+            OverflowMenuLayer(Modifier.fillMaxSize()) {
+                AccountsContent(state, onBack, onTab, onSearch, onToggle, onMenu, onCloseMenu)
+            }
             AccountOverlays(state, actions)
         }
     }
@@ -389,23 +397,34 @@ private fun SystemChip() {
 }
 
 /**
- * دکمهٔ ⋮ و منوی بازشوندهٔ آن (`absolute left-0`، ۱۳۵dp): [below] فاصلهٔ لبهٔ بالای منو از بالای ظرف دکمه‌ها؛ null یعنی
- * منو بالای ظرف (`bottom-9`، آخرین زیرمجموعه). منو در اندازهٔ ردیف حساب نمی‌شود و روی کارت‌های بعدی رسم می‌شود.
+ * دکمهٔ ⋮ و منوی بازشوندهٔ آن (۱۳۵dp). **B234 (۲۰۲۷-۰۱-۰۱):** منو در [OverflowMenuLayer] صفحه (بیرون از کارت و ردیف `LazyColumn`، روی
+ * همهٔ کارت‌ها) زیر دکمه و نزدیک پایین صفحه رو به بالا باز می‌شود؛ پیش‌تر درون کارت (`clip` سایه) بود و کارت بعدی رویش می‌افتاد. لمس
+ * بیرون منو ⇒ [onCloseMenu]. بی لایه (آزمون‌های قدیمی جدا) همان رسم درون‌کارت با [below].
  */
+/** B234: برچسب آزمون دکمهٔ ⋮ هر ردیف (+ کلید ردیف). */
+const val ACCOUNT_MENU_BUTTON_TAG = "account-menu-button-"
+
 @Composable
 private fun MenuAnchor(item: AccountRowUi, icon: Dp, open: Boolean, below: Dp?, onMenu: (Int) -> Unit, onCloseMenu: () -> Unit, content: @Composable () -> Unit) {
     Box {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
             content()
-            Box(
-                Modifier
-                    .clip(RoundedCornerShape(7.5.dp))
-                    .then(if (open) Modifier.background(AccountsColors.MenuButtonOpen) else Modifier)
-                    .clickable { onMenu(item.key) }
-                    .padding(5.625.dp),
-            ) { LucideIcon(Lucide.EllipsisVertical, icon, AccountsColors.Muted) }
+            OverflowMenuAnchor(
+                open = open,
+                onDismiss = onCloseMenu,
+                menu = { AccountMenu(item, onCloseMenu) },
+                modifier = Modifier.testTag(ACCOUNT_MENU_BUTTON_TAG + item.key),
+            ) {
+                Box(
+                    Modifier
+                        .clip(RoundedCornerShape(7.5.dp))
+                        .then(if (open) Modifier.background(AccountsColors.MenuButtonOpen) else Modifier)
+                        .clickable { onMenu(item.key) }
+                        .padding(5.625.dp),
+                ) { LucideIcon(Lucide.EllipsisVertical, icon, AccountsColors.Muted) }
+            }
         }
-        if (open) {
+        if (open && LocalOverflowMenuLayer.current == null) {
             val gap = with(LocalDensity.current) { (below ?: 33.75.dp).roundToPx() }
             Box(
                 Modifier
@@ -425,6 +444,8 @@ private fun AccountMenu(item: AccountRowUi, onCloseMenu: () -> Unit) {
     Column(
         Modifier
             .width(135.dp)
+            // B234: منوی شناور روی کارت‌ها — همان سایهٔ منوی «…» ویجت‌های خانه.
+            .shadow(25.dp, shape, ambientColor = Color(0x40000000), spotColor = Color(0x40000000))
             .background(AccountsColors.MenuBg, shape)
             .border(1.dp, AccountsColors.MenuBorder, shape)
             .padding(4.75.dp),

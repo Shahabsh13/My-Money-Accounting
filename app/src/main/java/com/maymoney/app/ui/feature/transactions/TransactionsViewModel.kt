@@ -135,7 +135,9 @@ class TransactionsViewModel(
                 themeRaw = settings.themeRaw,
             )
         }
-        val pager = Pager(PagingConfig(pageSize = pageSize, initialLoadSize = pageSize, enablePlaceholders = false)) {
+        // B232: برگشت از فرم ویرایش/صفحهٔ زیرین ⇒ بارگذاری نخست دست‌کم تا ژرفای پیمایش پیشین، تا فهرست همان‌جا بماند (Paging از ابتدا می‌خواند).
+        val initial = maxOf(pageSize, keptDepth + pageSize)
+        val pager = Pager(PagingConfig(pageSize = pageSize, initialLoadSize = initial, enablePlaceholders = false)) {
             TransactionListPagingSource(index.entries, { positions -> getTransactionList.page(positions) }) { entry, item ->
                 when (entry) {
                     is TransactionListEntry.Header -> TransactionsFormatter.day(entry.day, today, settings, hidden)
@@ -172,6 +174,24 @@ class TransactionsViewModel(
     private suspend fun raw(key: String): String? = storedValues.get(key)?.rawValue
 
     // ---- فاز C (C-1b): کارت بازشده ----
+
+    /** B232: ژرفای پیمایش فهرست هنگام ترک صفحه (ردیف‌ها، بی سرصفحه). */
+    @Volatile
+    private var keptDepth: Int = 0
+
+    /** B232: فهرست هنگام ترک صفحه تا ردیف [rows] دیده شده بود (بارگذاری بعدی تا همان‌جا). */
+    fun keepDepth(rows: Int) {
+        keptDepth = rows.coerceIn(0, MAX_KEPT_DEPTH)
+    }
+
+    /**
+     * B231 (۲۰۲۷-۰۱-۰۱): ترک/ورود زبانهٔ «تراکنش‌ها» با زبانه‌های پایین ⇒ کارت باز بسته، درخواست پیمایش به کارت کهنه و ژرفای نگه‌داشته
+     * پاک (زبانه مثل پیش از بالا). برگشت از فرم/صفحهٔ زیرین این را صدا نمی‌زند (کارت باز و جای پیمایش می‌مانند).
+     */
+    fun collapse() {
+        keptDepth = 0
+        _state.update { it.copy(expanded = null, card = null, scrollIndex = null) }
+    }
 
     /** لمس سرِ کارت (`xe`): همان کارت بسته، کارت دیگر باز می‌شود. */
     fun toggle(position: Int) {
@@ -535,6 +555,8 @@ class TransactionsViewModel(
 
         /** ردیف‌های ثابت پیش از فهرست در `LazyColumn` (سرصفحه، جست‌وجو). */
         const val LIST_HEADER_ITEMS = 2
+        /** B232: سقف ژرفای بارگذاری نخست پس از برگشت. */
+        const val MAX_KEPT_DEPTH = 2_000
 
         /** `Pe(\`سند شماره #${te(Le)} حذف شد 🗑️\`)` پس از حذف ایموجی پایانی (`__hesabnoToast`). */
         fun deletedText(key: String?): String = TransactionToastUi.clean("سند شماره #" + Numbers.toPersianDigits(key.orEmpty()) + " حذف شد 🗑️")

@@ -121,6 +121,8 @@ fun ReportsScreen(
         LocalWebTabularDigits provides true,
     ) {
         Box(modifier = modifier.fillMaxSize().background(palette.Page)) {
+            // B232: جای پیمایش گزارش بیرون از شاخهٔ «ریز سرفصل» تا برگشت از ریز سرفصل همان‌جا بماند.
+            val mainScroll = rememberScrollState()
             val drill = state.drill
             if (drill != null) {
                 ReportDrillDownScreen(
@@ -132,7 +134,7 @@ fun ReportsScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .windowInsetsPadding(WindowInsets.statusBars)
-                        .verticalScroll(rememberScrollState())
+                        .verticalScroll(mainScroll)
                         .padding(start = 15.dp, end = 15.dp, top = 15.dp, bottom = 105.dp),
                 ) {
                     Header(state.advanced, palette, onSimple, onAdvanced)

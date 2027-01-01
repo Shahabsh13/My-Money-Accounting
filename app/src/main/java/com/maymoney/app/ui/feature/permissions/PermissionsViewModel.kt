@@ -4,7 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.maymoney.app.domain.model.PermissionKey
 import com.maymoney.app.domain.model.PermissionsOutcome
+import com.maymoney.app.domain.model.SmsReceiveLogEntry
+import com.maymoney.app.domain.model.SmsReceiveResult
 import com.maymoney.app.domain.repository.StoredValueRepository
+import com.maymoney.app.domain.usecase.payambank.SmsReceiveLogRules
 import com.maymoney.app.domain.usecase.settings.EditPermissionsUseCase
 import com.maymoney.app.domain.usecase.settings.GetPermissionsPageUseCase
 import com.maymoney.app.domain.usecase.settings.PermissionsPageRules
@@ -17,6 +20,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.time.ZoneId
 
 /**
  * صفحهٔ «مدیریت دسترسی‌ها» (بند ۵، `oq`). وضعیت هر دسترسی را با [GetPermissionsPageUseCase] (مقدارهای ذخیره‌شده +
@@ -34,6 +38,9 @@ class PermissionsViewModel(
      * صندوق پیامک گوشی را بی‌صدا به «پیامبانک» می‌افزاید.
      */
     private val onSmsGranted: (() -> Unit)? = null,
+    /** B233: «گزارش دریافت پیامک» همین گوشی (فایل محلی؛ null ⇒ ردیف نیست). */
+    private val smsLog: (() -> List<SmsReceiveLogEntry>)? = null,
+    private val zone: () -> ZoneId = ZoneId::systemDefault,
 ) : ViewModel() {
     private val _state = MutableStateFlow(
         PermissionsUiState(
@@ -59,7 +66,7 @@ class PermissionsViewModel(
 
     /** باز کردن صفحه مثل `useEffect` در `oq`: همهٔ جعبه‌های توضیح بسته و وضعیت تازه (`B4()`). */
     fun open() {
-        _state.value = _state.value.copy(expanded = null)
+        _state.value = _state.value.copy(expanded = null, smsLog = _state.value.smsLog?.copy(open = false))
         refresh()
     }
 
@@ -68,8 +75,38 @@ class PermissionsViewModel(
         viewModelScope.launch {
             val theme = storedValues.get(HomeSettings.KEY_THEME)?.rawValue
             val view = getPermissionsPage()
-            _state.value = _state.value.copy(loaded = true, themeRaw = theme, view = view)
+            val log = smsLog?.let { read -> com.maymoney.app.ui.state.BackgroundWork.run { runCatching { read() }.getOrDefault(emptyList()) } }
+            _state.value = _state.value.copy(
+                loaded = true, themeRaw = theme, view = view,
+                smsLog = log?.let { smsLogUi(it, _state.value.smsLog?.open == true) },
+            )
         }
+    }
+
+    private fun smsLogUi(entries: List<SmsReceiveLogEntry>, open: Boolean) = SmsReceiveLogUi(
+        title = SmsReceiveLogRules.TITLE,
+        note = SmsReceiveLogRules.NOTE,
+        empty = SmsReceiveLogRules.EMPTY,
+        rows = entries.map { e ->
+            SmsReceiveLogRowUi(
+                time = SmsReceiveLogRules.timeLabel(e.time, zone()),
+                result = SmsReceiveLogRules.resultLabel(e.result),
+                tone = when (e.result) {
+                    SmsReceiveResult.NOTIFIED -> 1
+                    SmsReceiveResult.TIMEOUT, SmsReceiveResult.ERROR -> -1
+                    else -> 0
+                },
+                detail = SmsReceiveLogRules.detail(e),
+            )
+        },
+        open = open,
+    )
+
+    /** B233: باز/بستن «گزارش دریافت پیامک»؛ باز کردن، گزارش را دوباره می‌خواند. */
+    fun toggleSmsLog() {
+        val log = _state.value.smsLog ?: return
+        _state.value = _state.value.copy(smsLog = log.copy(open = !log.open))
+        if (!log.open) refresh()
     }
 
     /** «توضیحات و دلیل نیاز به این دسترسی»: `c(y ? null : key)`؛ فقط یک کارت باز. */

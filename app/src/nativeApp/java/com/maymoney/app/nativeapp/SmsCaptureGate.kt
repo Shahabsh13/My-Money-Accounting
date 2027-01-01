@@ -8,11 +8,21 @@ import android.os.Build
 import com.maymoney.app.domain.model.DevicePreferenceKey
 import com.maymoney.app.domain.model.SmsFetch
 import com.maymoney.app.domain.usecase.payambank.SmsInboxScanRules
-import kotlinx.coroutines.NonCancellable
+import com.maymoney.app.data.repository.SmsQuickProfileRepositoryImpl
+import com.maymoney.app.data.repository.SmsReceiveLogRepositoryImpl
+import com.maymoney.app.domain.model.SmsReceiveLogEntry
+import com.maymoney.app.domain.model.SmsReceiveResult
+import com.maymoney.app.domain.repository.SmsQuickProfileRepository
+import com.maymoney.app.domain.repository.SmsReceiveLogRepository
+import com.maymoney.app.domain.usecase.payambank.SmsIncomingFlow
+import com.maymoney.app.domain.usecase.payambank.SmsReceiveLogRules
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
+import java.io.File
 
 /**
  * یک درگاه برای همهٔ راه‌های رسیدن پیامک بانکی (قاعده‌ها در [SmsInboxScanRules]):
@@ -22,13 +32,14 @@ import kotlinx.coroutines.withTimeoutOrNull
  * همه زیر یک [mutex] و با کلید پیامک در `device_preferences` ([DevicePreferenceKey.SMS_HANDLED]) — یک پیامک که از چند راه برسد فقط
  * یک بار پردازش و اعلان می‌شود؛ تکراری صندوق `bank_sms` همچنان در `SmsCaptureUseCase.receive`. **B218:** مسیر پیامک فقط پایگاه و
  * `smsCapture` را می‌سازد ([ReminderAlarms.container])، اعلان را **اول** می‌فرستد و کار ابری را پس از آن و بی انتظار ([ReminderAlarms.deferCloud]).
+ * **B233:** گیرنده اعلان اول را پیش از باز کردن پایگاه و فقط از حافظه می‌دهد ([SmsIncomingFlow])، و هر رویداد گیرنده/خواندن صندوق
+ * یک ردیف «گزارش دریافت پیامک» ([receiveLog]، فایل `no_backup`) می‌شود.
  */
 internal object SmsCaptureGate {
     private const val TAG = "MyMoneySms"
 
     /** گیرنده: زیر ۱۰ ثانیهٔ `goAsync`، با جا برای اعلان ساده. */
     const val WORK_TIMEOUT_MS = 7_000L
-    private const val FALLBACK_MARK_TIMEOUT_MS = 1_000L
 
     val mutex = Mutex()
 
@@ -38,8 +49,9 @@ internal object SmsCaptureGate {
         ReminderAlarms.container(context).devicePreferences.put(mapOf(DevicePreferenceKey.SMS_HANDLED to text))
 
     /**
-     * یک پیامک (زیر [mutex]): تکراری ⇒ null؛ وگرنه `receive`، اعلان‌ها (جایگزینی بی‌صدای اعلان سادهٔ B218 یا پرش، [SmsInboxScanRules.noticeMode])
-     * و ثبت کلید. [onRecognized] ⇒ نام بانک پیش از کار سنگین (برای اعلان ساده). [posted] ⇒ دست‌کم یک اعلان فرستاده شد.
+     * یک پیامک (زیر [mutex]): تکراری ⇒ null؛ وگرنه `receive`، اعلان‌ها (جایگزینی بی‌صدای اعلان اول/سادهٔ B218/B233 یا پرش،
+     * [SmsInboxScanRules.noticeMode]) و ثبت کلید. [onRecognized] ⇒ نام بانک پیش از کار سنگین. [quickShown] ⇒ گیرنده همین حالا اعلان اول
+     * را گذاشت (اگر کاربر آن را بسته، اعلان دوباره نه). [posted] ⇒ دست‌کم یک اعلان فرستاده شد؛ [skipped] ⇒ چون اعلان اول بسته شده بود نه.
      */
     private suspend fun processLocked(
         context: Context,
@@ -48,6 +60,8 @@ internal object SmsCaptureGate {
         ts: Long,
         key: String,
         onRecognized: (suspend (String) -> Unit)?,
+        quickShown: Boolean = false,
+        skipped: () -> Unit = {},
         posted: () -> Unit,
     ): SmsFetch? {
         if (SmsInboxScanRules.isHandled(handledText(context), key)) return null
@@ -55,14 +69,14 @@ internal object SmsCaptureGate {
         if (r.notices.isNotEmpty()) {
             val fallbackId = SmsInboxScanRules.fallbackNotificationId(key)
             val mode = SmsInboxScanRules.noticeMode(
-                fallbackShown = SmsInboxScanRules.fallbackShown(handledText(context), key),
+                fallbackShown = quickShown || SmsInboxScanRules.fallbackShown(handledText(context), key) || quick(context).wasShown(key),
                 fallbackActive = SmsCaptureNotifier.isActive(context, fallbackId),
             )
             r.notices.forEachIndexed { i, n ->
                 val ok = when (mode) {
                     SmsInboxScanRules.NoticeMode.POST -> SmsCaptureNotifier.post(context, n)
                     SmsInboxScanRules.NoticeMode.REPLACE_FALLBACK -> SmsCaptureNotifier.post(context, n, replaceId = if (i == 0) fallbackId else null)
-                    SmsInboxScanRules.NoticeMode.SKIP -> false
+                    SmsInboxScanRules.NoticeMode.SKIP -> false.also { skipped() }
                 }
                 if (ok) posted()
             }
@@ -76,41 +90,58 @@ internal object SmsCaptureGate {
         if (r != null && (r.added > 0 || r.notices.isNotEmpty())) SmsCaptureEvents.emit(r.copy(notices = emptyList()))
     }
 
+    // ── B233: فایل‌های کوچک بی Room (گزارش دریافت و خلاصهٔ اعلان اول) ─────────────────────────────────────────────────────
+
+    fun receiveLog(context: Context): SmsReceiveLogRepository =
+        SmsReceiveLogRepositoryImpl(File(context.applicationContext.noBackupFilesDir, SmsReceiveLogRepositoryImpl.FILE_NAME))
+
+    private fun quick(context: Context): SmsQuickProfileRepository = SmsQuickProfileRepositoryImpl(context.applicationContext.noBackupFilesDir)
+
+    /** کار پس‌زمینهٔ گیرنده (پردازش کامل پس از مهلت هم ادامه می‌یابد، تا زندگی فرایند). */
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /** B233: خلاصهٔ «اعلان اول» از پایگاه (پس از پردازش، خواندن صندوق و بستن برنامه). هرگز پیش از اعلان. */
+    suspend fun refreshQuickProfile(context: Context) {
+        val app = context.applicationContext
+        runCatching { quick(app).save(ReminderAlarms.container(app).smsCapture.quickProfile(System.currentTimeMillis())) }
+            .onFailure { android.util.Log.w(TAG, "could not refresh the quick sms profile", it) }
+    }
+
     /**
-     * پیامک رسیده از گیرندهٔ manifest. با مهلت [WORK_TIMEOUT_MS]؛ اگر پیامک از بانک حساب‌دار تشخیص داده شد ولی کار تمام نشد
-     * (یا خطا داد) و اعلانی نرفت ⇒ اعلان ساده (B218). پیامک نادیده/بی حساب/«اعلان‌ها» خاموش هرگز اعلان ساده نمی‌گیرد.
+     * پیامک رسیده از گیرندهٔ manifest (B233، [SmsIncomingFlow]): تصمیم از حافظه و **اعلان اول پیش از باز کردن پایگاه**؛ پردازش کامل در
+     * کوروتین جدا با انتظار لغوشدنی [WORK_TIMEOUT_MS] (زیر ۱۰ ثانیهٔ `goAsync`)؛ مهلت ⇒ اعلان اول می‌ماند (بی خلاصه: اعلان سادهٔ B218 برای
+     * بانک شناخته)؛ هر رویداد یک ردیف «گزارش دریافت پیامک». [cold] ⇒ فرایند برای همین پیامک از صفر شروع شد.
      */
-    suspend fun handleIncoming(context: Context, sender: String?, body: String, ts: Long) {
-        val key = SmsInboxScanRules.key(body)
-        var recognized: String? = null
-        var posted = false
-        var finished = false
-        var result: SmsFetch? = null
-        try {
-            withTimeoutOrNull(WORK_TIMEOUT_MS) {
-                mutex.withLock {
-                    result = processLocked(context, sender, body, ts, key, { bank -> recognized = bank }) { posted = true }
-                    finished = true
-                }
-            }
-        } catch (e: kotlinx.coroutines.CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            android.util.Log.e(TAG, "incoming bank sms failed", e)
-        }
-        if (SmsInboxScanRules.needsFallback(recognized, finished, posted)) {
-            android.util.Log.w(TAG, "bank sms not finished in time; posting the plain notification")
-            if (SmsCaptureNotifier.postFallback(context, recognized, key)) {
-                withContext(NonCancellable) {
-                    withTimeoutOrNull(FALLBACK_MARK_TIMEOUT_MS) {
-                        runCatching { saveHandled(context, SmsInboxScanRules.markFallback(handledText(context), key)) }
+    suspend fun handleIncoming(context: Context, sender: String?, body: String, ts: Long, cold: Boolean = false) {
+        val app = context.applicationContext
+        val flow = SmsIncomingFlow(
+            object : SmsIncomingFlow.Host {
+                override fun profile() = quick(app).profile()
+                override fun postQuick(title: String, key: String) = SmsCaptureNotifier.postQuick(app, title, key)
+                override fun markShown(key: String) = quick(app).markShown(key)
+                override fun cancelQuick(key: String) = SmsCaptureNotifier.cancel(app, SmsInboxScanRules.fallbackNotificationId(key))
+                override fun postFallback(bank: String?, key: String) = SmsCaptureNotifier.postFallback(app, bank, key)
+                override suspend fun process(
+                    sender: String?, body: String, ts: Long, key: String, quickShown: Boolean, onRecognized: suspend (String) -> Unit,
+                ): SmsIncomingFlow.Processed {
+                    var posted = false
+                    var skipped = false
+                    val r = mutex.withLock {
+                        processLocked(app, sender, body, ts, key, onRecognized, quickShown, { skipped = true }) { posted = true }
                     }
+                    // پس از اعلان: صفحه‌های باز، خلاصهٔ تازه و کار ابری (بی انتظار).
+                    emit(r)
+                    scope.launch { refreshQuickProfile(app) }
+                    ReminderAlarms.deferCloud(app, changed = (r?.added ?: 0) > 0)
+                    return SmsIncomingFlow.Processed(r, posted, skipped)
                 }
-            }
-        }
-        emit(result)
-        // B218: کار ابری فقط پس از اعلان و بی انتظار.
-        ReminderAlarms.deferCloud(context, changed = (result?.added ?: 0) > 0)
+                override fun log(entry: SmsReceiveLogEntry) = receiveLog(app).add(entry)
+                override fun now() = System.currentTimeMillis()
+            },
+            WORK_TIMEOUT_MS,
+        )
+        val outcome = flow.run(scope, sender, body, ts, cold)
+        if (outcome.entry.result != SmsReceiveResult.NOTIFIED) android.util.Log.i(TAG, "incoming sms: ${outcome.entry.result} ${outcome.entry.reason.orEmpty()}")
     }
 
     private fun canReadSms(context: Context): Boolean =
@@ -133,16 +164,35 @@ internal object SmsCaptureGate {
             val plan = SmsInboxScanRules.plan(marker, latest, rows, System.currentTimeMillis())
             for (row in plan.process) {
                 val body = row.body ?: continue
-                val r = runCatching { processLocked(app, row.address, body, row.date, SmsInboxScanRules.key(body), null) {} }
+                var posted = false
+                val result = runCatching { processLocked(app, row.address, body, row.date, SmsInboxScanRules.key(body), null) { posted = true } }
                     .onFailure { android.util.Log.e(TAG, "inbox scan ($reason) failed on one sms", it) }
-                    .getOrNull()
+                val r = result.getOrNull()
                 if ((r?.added ?: 0) > 0) changed = true
                 emit(r)
+                // B233: فقط رویدادهای پیامک بانکی (اعلان، بانک بی اعلان، خطا) در گزارش؛ پیامک شخصی و تکراری نه.
+                scanLogEntry(reason, r, posted, result.exceptionOrNull())?.let { e -> runCatching { receiveLog(app).add(e) } }
             }
             plan.nextMarker?.let { prefs.put(mapOf(DevicePreferenceKey.SMS_SCAN_LAST_ID to it.toString())) }
             if (plan.process.isNotEmpty()) android.util.Log.i(TAG, "inbox scan ($reason): ${plan.process.size} new sms")
         }
         if (changed) ReminderAlarms.deferCloud(app, changed = true)
+        refreshQuickProfile(app)
+    }
+
+    private fun scanLogEntry(reason: String, r: SmsFetch?, posted: Boolean, error: Throwable?): SmsReceiveLogEntry? {
+        val path = SmsReceiveLogRules.scanPath(reason)
+        val now = System.currentTimeMillis()
+        return when {
+            error != null -> SmsReceiveLogEntry(now, path, false, false, false, SmsReceiveResult.ERROR, null, SmsReceiveLogRules.errorText(error))
+            r == null -> null
+            r.notices.isNotEmpty() -> SmsReceiveLogEntry(
+                now, path, false, true, r.parsed, if (posted) SmsReceiveResult.NOTIFIED else SmsReceiveResult.IGNORED, r.bank,
+                if (posted) null else SmsReceiveLogRules.REASON_QUICK_DISMISSED,
+            )
+            r.bank != null -> SmsReceiveLogEntry(now, path, false, true, r.parsed, SmsReceiveResult.IGNORED, r.bank, SmsReceiveLogRules.skipText(r.skip))
+            else -> null
+        }
     }
 
     private val inbox: Uri = Uri.parse("content://sms/inbox")

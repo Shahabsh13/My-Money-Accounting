@@ -49,6 +49,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -98,6 +99,8 @@ fun PermissionsScreen(
      */
     smsGuideBrand: SmsGuideBrand = SmsGuideBrand.XIAOMI,
     onSmsAppSettings: () -> Unit = {},
+    /** B233: باز/بستن «گزارش دریافت پیامک» (زیر راهنمای پیامک؛ فقط وقتی [PermissionsUiState.smsLog] هست). */
+    onToggleSmsLog: () -> Unit = {},
 ) {
     val density = LocalDensity.current
     val p = PermissionsPalette.forTheme(state.themeRaw)
@@ -134,6 +137,10 @@ fun PermissionsScreen(
                                 if (card.key == PermissionKey.SMS) {
                                     CssGap(7.5f)
                                     SmsBackgroundGuide(p, smsGuideBrand, onSmsAppSettings)
+                                    state.smsLog?.let { log ->
+                                        CssGap(7.5f)
+                                        SmsReceiveLogCard(log, p, onToggleSmsLog)
+                                    }
                                 }
                             }
                         }
@@ -406,6 +413,57 @@ private fun SmsBackgroundGuide(p: PermissionsPalette, initial: SmsGuideBrand, on
                     Spacer(Modifier.width(3.75.dp))
                     T(SmsGuideText.APP_SETTINGS, 10.5f, p.GrantText, p.ButtonWeight, lineHeight = 15f)
                 }
+            }
+        }
+    }
+}
+
+/** B233: برچسب آزمون کارت «گزارش دریافت پیامک». */
+const val SMS_RECEIVE_LOG_TAG = "permissions-sms-receive-log"
+
+/**
+ * B233: «گزارش دریافت پیامک» — کارت بازشو هم‌سبک راهنمای پیامک (همان `softCard`، آیکون، عنوان ۱۱٫۲۵ و متن ۱۰٫۵ و نشان‌های کارت‌ها)؛
+ * سر کارت باز/بسته می‌کند؛ هر رویداد: زمان، نشان نتیجه (سبز اعلان، قرمز دیر/خطا، خنثی بقیه) و سطر جزئیات (مسیر، برنامه بسته/باز، بانک،
+ * مبلغ، دلیل).
+ */
+@Composable
+private fun SmsReceiveLogCard(log: SmsReceiveLogUi, p: PermissionsPalette, onToggle: () -> Unit) {
+    Column(Modifier.fillMaxWidth().softCard(p.isLight, RoundedCornerShape(11.25.dp), p.BoxBg).testTag(SMS_RECEIVE_LOG_TAG)) {
+        Row(
+            Modifier.fillMaxWidth().tap(onToggle).semantics(mergeDescendants = true) { role = Role.Button; stateDescription = if (log.open) "باز" else "بسته" }
+                .padding(10.375.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            LucideIcon(Lucide.MessageSquareText, 14.dp, p.WhyLabel)
+            Spacer(Modifier.width(5.625.dp))
+            T(log.title, 11.25f, p.CardTitle, FontWeight.Bold, lineHeight = 15f)
+            Spacer(Modifier.width(5.625.dp))
+            T("(" + com.maymoney.app.core.format.Numbers.toPersianDigits(log.rows.size.toString()) + ")", 10.5f, p.Subtitle, FontWeight.Medium, lineHeight = 15f)
+            Spacer(Modifier.weight(1f))
+            LucideIcon(if (log.open) Lucide.ChevronUp else Lucide.ChevronDown, 14.dp, p.DetailsChevron)
+        }
+        if (log.open) {
+            Column(Modifier.fillMaxWidth().padding(start = 10.375.dp, end = 10.375.dp, bottom = 10.375.dp)) {
+                if (log.rows.isEmpty()) {
+                    Paragraph(AnnotatedString(log.empty), 10.5f, p.WhyText, p.BodyWeight, 17.0625f)
+                } else {
+                    log.rows.forEachIndexed { i, row ->
+                        if (i > 0) Box(Modifier.fillMaxWidth().padding(vertical = 5.625.dp).height(1.dp).background(p.Line))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            T(row.time, 10.5f, p.CardTitle, FontWeight.Bold, lineHeight = 15f, mono = true)
+                            Spacer(Modifier.weight(1f))
+                            when {
+                                row.tone > 0 -> Badge(row.result, p.GrantedText, p.GrantedBg, p.GrantedBorder)
+                                row.tone < 0 -> Badge(row.result, p.DeniedText, p.DeniedBg, p.DeniedBorder)
+                                else -> Badge(row.result, p.Subtitle, p.CardOffBg, p.CardBorder)
+                            }
+                        }
+                        Spacer(Modifier.height(1.875.dp))
+                        Paragraph(AnnotatedString(row.detail), 10f, p.WhyText, p.BodyWeight, 15f)
+                    }
+                }
+                Spacer(Modifier.height(7.5.dp))
+                Paragraph(AnnotatedString(log.note), 9.375f, p.NoteText, p.BodyWeight, 14.0625f)
             }
         }
     }

@@ -94,8 +94,7 @@ test('B230: system bars follow the green splash and fade with it to the page col
   assert.match(read('app/src/main/res/values/themes.xml'), /android:statusBarColor">#0C1F1D/);
 });
 
-test('v2.0.1: version 2.0.1 / 16', () => {
+test('v2.0.1: version at least 2.0.1 / 16 (2.0.2/17 checked in native-v202-phone-fixes)', () => {
   const v = read('version.properties');
-  assert.match(v, /^versionCode=16$/m);
-  assert.match(v, /^versionName=2\.0\.1$/m);
+  assert.ok(Number(/^versionCode=(\d+)$/m.exec(v)[1]) >= 16);
 });

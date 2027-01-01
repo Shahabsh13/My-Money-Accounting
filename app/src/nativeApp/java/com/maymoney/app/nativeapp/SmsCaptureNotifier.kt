@@ -53,7 +53,21 @@ internal object SmsCaptureNotifier {
      * پیامک ([SmsInboxScanRules.fallbackNotificationId]) تا خواندن صندوق (B219/B220) بعداً همان را بی‌صدا با اعلان کامل جایگزین کند. لمس ⇒ خانه
      * (باز شدن برنامه خواندن صندوق را اجرا می‌کند).
      */
-    fun postFallback(context: Context, bankName: String?, key: String): Boolean {
+    fun postFallback(context: Context, bankName: String?, key: String): Boolean = postPlain(context, SmsInboxScanRules.fallbackTitle(bankName), key)
+
+    /**
+     * B233: «اعلان اول» گیرنده — پیش از باز کردن پایگاه، با عنوان از حافظه ([com.maymoney.app.domain.usecase.payambank.SmsQuickRules]:
+     * «بانک — برداشت/واریز مبلغ ریال» یا «پیامک بانکی تازه — بانک»). همان شناسهٔ اعلان سادهٔ B218 تا اعلان کامل پس از پردازش آن را بی‌صدا
+     * جایگزین کند (یا اگر پیامک تکراری/نادیده بود، [cancel] آن را بردارد).
+     */
+    fun postQuick(context: Context, title: String, key: String): Boolean = postPlain(context, title, key)
+
+    fun cancel(context: Context, id: Int) {
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+        runCatching { nm.cancel(id) }
+    }
+
+    private fun postPlain(context: Context, title: String, key: String): Boolean {
         if (!allowed(context)) return false
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return false
         return runCatching {
@@ -69,8 +83,9 @@ internal object SmsCaptureNotifier {
             val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) Notification.Builder(context, CHANNEL_CAPTURE) else Notification.Builder(context)
             val n = builder
                 .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle(SmsInboxScanRules.fallbackTitle(bankName))
+                .setContentTitle(title)
                 .setContentText(SmsInboxScanRules.FALLBACK_BODY)
+                .setCategory(Notification.CATEGORY_MESSAGE)
                 .setAutoCancel(true)
                 .setContentIntent(pi)
                 .build()

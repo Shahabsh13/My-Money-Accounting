@@ -484,6 +484,18 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
     val smsCaptureRepository: com.maymoney.app.domain.repository.SmsCaptureRepository by lazy {
         com.maymoney.app.data.repository.SmsCaptureRepositoryImpl(devicePreferences)
     }
+    /**
+     * B233: «گزارش دریافت پیامک» و خلاصهٔ «اعلان اول» گیرنده — فایل‌های کوچک `noBackupFilesDir` (بیرون از Room، Auto Backup، پشتیبان JSON
+     * و گوگل درایو). گیرندهٔ پیامک همین‌ها را بی ساختن این ظرف هم می‌سازد (`SmsCaptureGate`).
+     */
+    val smsReceiveLog: com.maymoney.app.domain.repository.SmsReceiveLogRepository by lazy {
+        com.maymoney.app.data.repository.SmsReceiveLogRepositoryImpl(
+            java.io.File(appContext.noBackupFilesDir, com.maymoney.app.data.repository.SmsReceiveLogRepositoryImpl.FILE_NAME),
+        )
+    }
+    val smsQuickProfile: com.maymoney.app.domain.repository.SmsQuickProfileRepository by lazy {
+        com.maymoney.app.data.repository.SmsQuickProfileRepositoryImpl(appContext.noBackupFilesDir)
+    }
     val smsCapture: com.maymoney.app.domain.usecase.payambank.SmsCaptureUseCase by lazy {
         com.maymoney.app.domain.usecase.payambank.SmsCaptureUseCase(
             inbox = bankSmsRepository,

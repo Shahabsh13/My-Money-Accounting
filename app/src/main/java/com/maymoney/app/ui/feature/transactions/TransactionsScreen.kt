@@ -46,6 +46,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -127,13 +130,25 @@ fun TransactionsScreen(
     onReceiptAmount: (String) -> Unit = {},
     onSaveReceipt: () -> Unit = {},
     onDismissReceipt: () -> Unit = {},
+    /** B232: ترک صفحه با ژرفای پیمایش (ردیف). */
+    onLeave: (Int) -> Unit = {},
 ) {
     val density = LocalDensity.current
     val cardPalette = TransactionCardPalette.forTheme(state.themeRaw)
     val filterPalette = TransactionFilterPalette.forTheme(state.themeRaw)
     val listState = rememberLazyListState()
-    // `H(id)`: کارت هدف باز و نمایان می‌شود.
-    LaunchedEffect(state.scrollRequest) { state.scrollIndex?.let { listState.animateScrollToItem(it) } }
+    // `H(id)`: کارت هدف باز و نمایان می‌شود. B232: فقط درخواست تازه — برگشت به صفحه (حافظهٔ پیمایش) درخواست کهنه را دوباره اجرا نمی‌کند.
+    var handledScroll by rememberSaveable { mutableIntStateOf(state.scrollRequest) }
+    LaunchedEffect(state.scrollRequest) {
+        if (state.scrollRequest != handledScroll) {
+            handledScroll = state.scrollRequest
+            state.scrollIndex?.let { listState.animateScrollToItem(it) }
+        }
+    }
+    // B232: ژرفای پیمایش هنگام ترک صفحه (فرم ویرایش، چک‌ها…) تا بارگذاری دوباره تا همان‌جا برسد.
+    DisposableEffect(listState) {
+        onDispose { onLeave(listState.firstVisibleItemIndex + listState.layoutInfo.visibleItemsInfo.size) }
+    }
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalDensity provides Density(density.density, fontScale = 1f),

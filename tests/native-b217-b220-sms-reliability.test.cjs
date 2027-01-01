@@ -42,13 +42,16 @@ test('B218: the background container builds no Google/Drive; the sms path notifi
   }
   const receiver = code(`${native}/BankSmsReceiver.kt`);
   assert.match(receiver, /goAsync\(\)/);
-  assert.match(receiver, /SmsCaptureGate\.handleIncoming\(ctx, sender, body, ts\)/);
+  // B233: شروع سرد/گرم برای «گزارش دریافت پیامک».
+  assert.match(receiver, /SmsCaptureGate\.handleIncoming\(ctx, sender, body, ts, cold\)/);
   assert.doesNotMatch(receiver, /GoogleAccountLink|CloudAutoSync|cloudGateway/);
   const gate = code(`${native}/SmsCaptureGate.kt`);
   const incoming = gate.slice(gate.indexOf('suspend fun handleIncoming'), gate.indexOf('private fun canReadSms'));
   assert.ok(incoming.indexOf('processLocked(') < incoming.indexOf('ReminderAlarms.deferCloud('), 'notification before cloud work');
-  assert.match(incoming, /SmsInboxScanRules\.needsFallback\(recognized, finished, posted\)/);
-  assert.match(incoming, /SmsCaptureNotifier\.postFallback\(context, recognized, key\)/);
+  // B233: اعلان سادهٔ مهلت (B218) اکنون در SmsIncomingFlow، پس از «اعلان اول» که پیش از پایگاه می‌رود.
+  const flow = code(`${app}/domain/usecase/payambank/SmsIncomingFlow.kt`);
+  assert.match(flow, /SmsInboxScanRules\.needsFallback\(fallbackBank, finished = false, posted = quickShown\)/);
+  assert.match(incoming, /SmsCaptureNotifier\.postFallback\(app, bank, key\)/);
   assert.match(gate, /const val WORK_TIMEOUT_MS = 7_000L/);
   // «نادیده»/بی حساب/اعلان خاموش ⇒ onRecognized صدا زده نمی‌شود (پس اعلان ساده نیست).
   const use = code(`${app}/domain/usecase/payambank/SmsCaptureUseCase.kt`);

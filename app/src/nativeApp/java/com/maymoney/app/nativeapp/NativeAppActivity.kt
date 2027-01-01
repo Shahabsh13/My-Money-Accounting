@@ -82,6 +82,8 @@ class NativeAppActivity : NativeMigrationPreviewActivity() {
     override fun onStop() {
         super.onStop()
         reminderScope.launch { runCatching { ReminderAlarms.scheduleDaily(applicationContext) }.onFailure { logFailure("scheduleDaily", it) } }
+        // B233: خلاصهٔ «اعلان اول» گیرندهٔ پیامک با حساب‌ها/نادیده‌ها/فرستنده‌ها/دسترسی‌های تازهٔ همین نشست (فایل کوچک بی Room).
+        reminderScope.launch { SmsCaptureGate.refreshQuickProfile(applicationContext) }
     }
 
     private fun logFailure(step: String, e: Throwable) = android.util.Log.e("MyMoneyReminders", "reminder $step failed", e)

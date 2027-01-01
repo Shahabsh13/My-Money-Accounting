@@ -27,4 +27,6 @@ data class PermissionsUiState(
     val toast: TransactionToastUi? = null,
     /** فاز C (C-8c): پنجرهٔ مجوز اندرویدی که میزبان باید باز کند. */
     val deviceRequest: DeviceRequestUi? = null,
+    /** B233: «گزارش دریافت پیامک» (null ⇒ میزبان گزارشی نمی‌دهد و ردیف دیده نمی‌شود). */
+    val smsLog: SmsReceiveLogUi? = null,
 )

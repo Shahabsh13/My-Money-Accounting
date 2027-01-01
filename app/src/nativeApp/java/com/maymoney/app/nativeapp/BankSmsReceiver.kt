@@ -20,6 +20,10 @@ import kotlinx.coroutines.launch
  *
  * **B218 (۲۰۲۷-۰۱-۰۱):** شروع سرد فقط پایگاه و `smsCapture` را می‌سازد (نه گوگل/درایو)، اعلان اول می‌رود و کار ابری پس از آن بی انتظار؛
  * اگر پیامک بانک حساب‌دار تشخیص داده شد ولی کار در مهلت تمام نشد ⇒ اعلان ساده به‌جای هیچ. یکتایی با خواندن صندوق (B219/B220) در درگاه.
+ *
+ * **B233 (۲۰۲۷-۰۱-۰۱):** متن از PDUها در حافظه، سپس **اعلان اول پیش از هر کار پایگاه** (تصمیم با خلاصهٔ فایل کوچک، بی Room/شبکه/ابر)؛
+ * پردازش کامل جدا با انتظار لغوشدنی و سپس جایگزینی بی‌صدای همان اعلان. هر رویداد در «گزارش دریافت پیامک» (شروع سرد/گرم، بانک، مبلغ،
+ * نتیجه). جزئیات در [com.maymoney.app.domain.usecase.payambank.SmsIncomingFlow].
  */
 class BankSmsReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
@@ -31,10 +35,12 @@ class BankSmsReceiver : BroadcastReceiver() {
         val body = parts.joinToString("") { it.messageBody.orEmpty() }.trim()
         val ts = parts.lastOrNull { it.timestampMillis > 0 }?.timestampMillis ?: System.currentTimeMillis()
         if (body.isEmpty()) return
+        // B233: شروع سرد = فرایند برای همین پیامک ساخته شد (هیچ Activity/گیرنده‌ای ظرف برنامه را نساخته بود).
+        val cold = !ReminderAlarms.isWarm()
         val result = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
-                SmsCaptureGate.handleIncoming(ctx, sender, body, ts)
+                SmsCaptureGate.handleIncoming(ctx, sender, body, ts, cold)
             } catch (e: Exception) {
                 android.util.Log.e("MyMoneySms", "incoming bank sms failed", e)
             } finally {

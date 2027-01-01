@@ -90,6 +90,9 @@ internal object ReminderAlarms {
 
     fun register(container: AppContainer) { shared = container }
 
+    /** B233: ظرف برنامه در همین فرایند ساخته شده است (برنامه باز است یا گیرنده/کاری پیش‌تر اجرا شد) ⇒ شروع گرم. */
+    fun isWarm(): Boolean = shared != null
+
     /** فاز D (D-1): حالت یادآورها در `device_preferences` پایگاه Native (پیش‌تر SharedPreferences `maymoney_native_reminders`). */
     private fun prefs(context: Context): DevicePreferenceRepository = container(context).devicePreferences
 

@@ -12,6 +12,7 @@ import com.maymoney.app.domain.model.SmsAmountChoice
 import com.maymoney.app.domain.model.SmsFetch
 import com.maymoney.app.domain.model.SmsNotice
 import com.maymoney.app.domain.model.SmsSampleSource
+import com.maymoney.app.domain.model.SmsSkipReason
 import com.maymoney.app.domain.model.SmsTeachResult
 import com.maymoney.app.domain.model.SuspiciousSms
 import com.maymoney.app.domain.repository.BankSmsPageRepository
@@ -116,19 +117,25 @@ class SmsCaptureUseCase(
      * «اعلان‌ها»ی روشن تشخیص داده شد — پیش از کار سنگین صندوق؛ گیرنده اگر کار در مهلت تمام نشد با آن اعلان ساده می‌دهد.
      */
     suspend fun receive(sender: String?, body: String, timestamp: Long, onRecognized: (suspend (String) -> Unit)? = null): SmsFetch {
-        if (body.isBlank() || !settingOn()) return SmsFetch(null)
+        if (body.isBlank()) return SmsFetch(null, skip = SmsSkipReason.NOT_BANK)
+        if (!settingOn()) return SmsFetch(null, skip = SmsSkipReason.SETTING_OFF)
         val banks = banks()
         val visible = visiblePatterns()
         val parsed = BankSmsParser.analyze(body, visible, sender, banks)
         val identified = BankSmsParser.identify(body, sender, banks)
         val bankName = parsed?.bankName?.takeIf { SmsCaptureRules.bankKey(it) != null } ?: identified?.name
-        val key = SmsCaptureRules.bankKey(bankName) ?: return SmsFetch(null)
+        val amountOk = parsed != null && parsed.amount != 0L
+        val key = SmsCaptureRules.bankKey(bankName) ?: return SmsFetch(null, skip = SmsSkipReason.NOT_BANK, parsed = amountOk)
         val accounts = page.getAccounts()
-        if (SmsCaptureRules.definedAccounts(key, accounts).isEmpty()) return SmsFetch(null)
+        if (SmsCaptureRules.definedAccounts(key, accounts).isEmpty()) return SmsFetch(null, skip = SmsSkipReason.NO_ACCOUNT, parsed = amountOk, bank = bankName)
         val ts = if (timestamp > 0) timestamp else now()
         // N29: پیامک بانک یا پسوند نادیده ⇒ نه ذخیره، نه اعلان.
-        if (SmsAccountLearning.isIgnored(key, SmsAccountLearning.suffix(body, parsed), store.ignored())) return SmsFetch(null)
-        if ((parsed == null || parsed.amount == 0L) && !SmsCaptureRules.looksLikeTransaction(body)) return SmsFetch(null)
+        if (SmsAccountLearning.isIgnored(key, SmsAccountLearning.suffix(body, parsed), store.ignored())) {
+            return SmsFetch(null, skip = SmsSkipReason.IGNORED, parsed = amountOk, bank = bankName)
+        }
+        if ((parsed == null || parsed.amount == 0L) && !SmsCaptureRules.looksLikeTransaction(body)) {
+            return SmsFetch(null, skip = SmsSkipReason.NOT_TRANSACTION, bank = bankName)
+        }
         if (onRecognized != null && notificationsOn()) onRecognized(bankName.orEmpty())
         if (parsed == null || parsed.amount == 0L) {
             return suspicious(sender.orEmpty(), body, ts, bankName.orEmpty())
@@ -137,8 +144,8 @@ class SmsCaptureUseCase(
         val result = BankSmsInboxLock.mutex.withLock {
             BankSmsIngestRules.ingest(inbox.getAll(), listOf(item), visible, zone(), banks, newSmsId).also { r -> r.inbox?.let { inbox.replaceAll(it) } }
         }
-        val sms = result.added.firstOrNull() ?: return SmsFetch(null)
-        if (!notificationsOn()) return SmsFetch(null, added = 1)
+        val sms = result.added.firstOrNull() ?: return SmsFetch(null, skip = SmsSkipReason.DUPLICATE_INBOX, parsed = true, bank = bankName)
+        if (!notificationsOn()) return SmsFetch(null, added = 1, skip = SmsSkipReason.NOTIFICATIONS_OFF, parsed = true, bank = bankName)
         val smsKey = BankSmsWriteRules.key(sms)
         // N29: حساب آموخته‌شده/یکتا در متن اعلان؛ چندحسابی بی آموخته ⇒ «حساب را یک بار انتخاب کنید».
         val account = (matchParsed(sms.bankName, body, parsed, accounts) as? SmsAccountMatch.Resolved)?.account
@@ -151,18 +158,37 @@ class SmsCaptureUseCase(
             capture = true,
         )
         center.add(notice.title, notice.body, notice.target, now(), notice.nativeId)
-        return SmsFetch(null, notices = listOf(notice), added = 1)
+        return SmsFetch(null, notices = listOf(notice), added = 1, parsed = true, bank = bankName)
+    }
+
+    /**
+     * B233: خلاصهٔ کوچک تنظیم‌های پیامک برای «اعلان اول» گیرنده (فایل بیرون از Room): «پیامک‌ها»/«اعلان‌ها»، بانک‌های حساب‌دار، «نادیده»ها
+     * و شماره‌فرستنده‌ها — همان داده‌هایی که [receive] پیش از اعلان می‌خواند.
+     */
+    suspend fun quickProfile(savedAt: Long = now()): com.maymoney.app.domain.model.SmsQuickProfile {
+        val accounts = page.getAccounts()
+        val keys = accounts.filter { it.group == "bank" && it.active != false }.mapNotNull { SmsCaptureRules.bankKey(it.bankName ?: it.name) }.toSet()
+        val ignored = store.ignored()
+        return com.maymoney.app.domain.model.SmsQuickProfile(
+            smsOn = settingOn(),
+            notificationsOn = notificationsOn(),
+            banks = keys.filter { SmsCaptureRules.definedAccounts(it, accounts).isNotEmpty() }.toSet(),
+            ignoredBanks = ignored.banks,
+            ignoredSuffixes = ignored.suffixes,
+            senders = store.senders(),
+            savedAt = savedAt,
+        )
     }
 
     private suspend fun suspicious(sender: String, body: String, ts: Long, bankName: String): SmsFetch {
         val item = SuspiciousSms("sus-$ts", sender, body, ts, bankName)
         store.saveSuspicious((listOf(item) + store.suspicious().filter { it.body != body && it.id != item.id }).take(SmsCaptureRules.SUSPICIOUS_MAX))
-        if (!notificationsOn()) return SmsFetch(null)
+        if (!notificationsOn()) return SmsFetch(null, skip = SmsSkipReason.NOTIFICATIONS_OFF, bank = bankName)
         val notice = SmsNotice(
             SmsCaptureRules.suspiciousTitle(bankName), SmsCaptureRules.SUSPICIOUS_BODY, SmsCaptureRules.sampleTarget(item.id), item.id, newNoticeId(),
             quiet = true,
         )
-        return SmsFetch(null, notices = listOf(notice))
+        return SmsFetch(null, notices = listOf(notice), bank = bankName)
     }
 
     /**

@@ -107,6 +107,6 @@ test('APK update uses fresh asset cache keys and increments the Android app vers
   'src/scripts/214-hesabno-numeric-keyboard.js?v=2026102801',
   'src/scripts/225-hesabno-colorful-keypad.js?v=6'
  ]) assert.ok(index.includes(asset),`HTML must load the fresh asset URL: ${asset}`);
- assert.match(version,/^versionCode=16$/m);
- assert.match(version,/^versionName=2\.0\.1$/m);
+ assert.match(version,/^versionCode=17$/m);
+ assert.match(version,/^versionName=2\.0\.2$/m);
 });

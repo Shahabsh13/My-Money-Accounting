@@ -29,6 +29,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import com.maymoney.app.ui.navigation.RouteNav
+import com.maymoney.app.ui.navigation.RouteNavigator
+import com.maymoney.app.ui.navigation.rememberRouteMemory
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -577,6 +580,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     edit = container.editPermissions,
                     // گام ۷: «پیامک‌ها» تازه مجاز ⇒ صندوق پیامک گوشی به پیامبانک (بی پیام، مثل `deliverSmsBatchToWeb`).
                     onSmsGranted = { importDeviceSmsAfterGrant(container) },
+                    // B233: «گزارش دریافت پیامک» همین گوشی (فایل no_backup؛ پیش‌نمایش debug گیرنده ندارد ⇒ خالی).
+                    smsLog = { container.smsReceiveLog.entries() },
                 )
             }
             // بند ۶-۲: «سال مالی و دوره‌ها» (فقط-خواندنی؛ جزئیات/تراز/آرشیو و جست‌وجو فقط در حافظه؛ هیچ نوشتن).
@@ -691,7 +696,17 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
         setContent {
             // صفحهٔ فعال پیش‌نمایش: SCREEN_MENU، SCREEN_HOME یا SCREEN_TRANSACTIONS.
             // نسخهٔ نصبی مالک مستقیم با خانهٔ Native باز می‌شود (منوی آزمایشی ندارد).
-            var screen by remember { mutableStateOf(if (installedAppEntry) SCREEN_HOME else SCREEN_MENU) }
+            // B232: حافظهٔ هر صفحه (جای پیمایش) با کلید صفحه؛ B231/B232: نوع هر جابه‌جایی (جلو/برگشت/زبانه) در RouteNavigator.
+            val routes = rememberRouteMemory()
+            val navigator = remember {
+                RouteNavigator(
+                    if (installedAppEntry) SCREEN_HOME else SCREEN_MENU, TAB_BAR_SCREENS,
+                    forget = { s -> routes.forget(routeKey(s, null)) },
+                    // B231: ترک/ورود زبانهٔ «تراکنش‌ها» با زبانه‌های پایین ⇒ کارت باز بسته.
+                    onResetTab = { s -> if (s == SCREEN_TRANSACTIONS) transactionsViewModel.collapse() },
+                )
+            }
+            var screen by navigator
             // بند ۹-۳: گزارش پیشرفتهٔ باز در «گزارش‌ها» (`ReportsUiState.advancedReport`).
             val openAdvanced by reportsViewModel.state.collectAsState()
             val openTransactions = {
@@ -712,6 +727,11 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 reportsViewModel.open()
                 screen = SCREEN_REPORTS
             }
+            // B231/B232: زبانه‌های پایین (و Back زبانه‌ها به خانه) مثل پیش زبانهٔ مقصد را تازه باز می‌کنند و ردیف باز را می‌بندند.
+            val tabHome = { navigator.mark(RouteNav.TAB); openHome() }
+            val tabTransactions = { navigator.mark(RouteNav.TAB); openTransactions() }
+            val tabReports = { navigator.mark(RouteNav.TAB); openReports() }
+            val tabMore = { navigator.mark(RouteNav.TAB); openMore() }
             // چک‌ها، وام‌ها و پیامبانک از خانه (کارت‌های ثابت/ویجت وام‌ها، ۲۰۲۶-۱۲-۳۰) Back را به خانه می‌برند، از «بیشتر» به «بیشتر».
             var pageReturn by remember { mutableStateOf(SCREEN_MORE) }
             val backFromPage = { if (pageReturn == SCREEN_HOME) openHome() else openMore() }
@@ -826,10 +846,11 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                         screen = SCREEN_REPORTS
                     }
                     // فاز C (C-6): «ثبت هزینه در این سرفصل» به صفحهٔ بودجه برمی‌گردد (فرم WebView لایه‌ای روی همان صفحه است).
-                    SCREEN_BUDGETS -> openBudgets()
+                    SCREEN_BUDGETS -> { navigator.mark(RouteNav.BACK); openBudgets() }
                     // فاز C (C-4b): فرم ثبت سند از پیامک به «پیامبانک هوشمند» برمی‌گردد؛ پیامک فقط با ثبت موفق «ثبت شده» می‌شود (B86).
                     SCREEN_PAYAMBANK -> {
                         payambankViewModel.formClosed(addViewModel.state.value.saved, addViewModel.walletAccount())
+                        navigator.mark(RouteNav.BACK)
                         screen = SCREEN_PAYAMBANK
                     }
                     // گام ۷: فرم باز شده از اعلان پیامک (`__hesabnoOpenAddFromSms`) روی خانه؛ پیامک فقط با ثبت موفق «ثبت شده» (B86).
@@ -894,6 +915,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 label = "screens",
             ) { shownKey ->
             val shown = shownKey.screen
+            // B232: وضعیت ذخیره‌پذیر هر صفحه (پیمایش فهرست‌ها) با کلید خودش؛ برگشت از صفحهٔ زیرین همان‌جا را نشان می‌دهد.
+            routes.Remember(routeKey(shownKey.screen, shownKey.advanced)) {
             if (shown == SCREEN_ADD) {
                 val addState by addViewModel.state.collectAsState()
                 BackHandler { closeAdd() }
@@ -1098,7 +1121,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 BackupHost(
                     backupViewModel,
                     prefs = container.devicePreferences,
-                    onClose = { if (backupReturn == SCREEN_EXPORTED) openExported(SCREEN_MORE) else openMore() },
+                    onClose = { if (backupReturn == SCREEN_EXPORTED) { navigator.mark(RouteNav.BACK); openExported(SCREEN_MORE) } else openMore() },
                     onOpenExported = { openExported(SCREEN_BACKUP) },
                     onToast = { toast = it },
                 )
@@ -1106,7 +1129,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                 val exportedState by exportedFilesViewModel.state.collectAsState()
                 // بند ۷-۲: `yq`؛ Back اول لایهٔ پاک‌سازی و نمایشگر را می‌بندد. «ذخیره»، حذف و «حذف همه» وصل نیستند (ممیزی بند ۷).
                 val closeExported = {
-                    if (exportedReturn == SCREEN_BACKUP) openBackup(SCREEN_MORE) else openMore()
+                    if (exportedReturn == SCREEN_BACKUP) { navigator.mark(RouteNav.BACK); openBackup(SCREEN_MORE) } else openMore()
                 }
                 BackHandler {
                     when {
@@ -1159,12 +1182,12 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onSources = expenseIncomeViewModel::selectSources,
                     onAction = { action ->
                         when (action) {
-                            HomeAction.TabTransactions -> openTransactions()
-                            HomeAction.TabMore -> openMore()
+                            HomeAction.TabTransactions -> tabTransactions()
+                            HomeAction.TabMore -> tabMore()
                             else -> Unit
                         }
                     },
-                    onHome = openHome,
+                    onHome = tabHome,
                 )
             } else if (shown == SCREEN_REPORTS && shownKey.advanced == "balances") {
                 // بند ۹-۵: «گزارش مانده ها»؛ Back اول ریز اسناد، برگهٔ بازه یا صفحهٔ سرفصل را می‌بندد، بعد به منو.
@@ -1222,12 +1245,12 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onDocument = { openEdit(it, SCREEN_REPORTS) },
                     onAction = { action ->
                         when (action) {
-                            HomeAction.TabTransactions -> openTransactions()
-                            HomeAction.TabMore -> openMore()
+                            HomeAction.TabTransactions -> tabTransactions()
+                            HomeAction.TabMore -> tabMore()
                             else -> Unit
                         }
                     },
-                    onHome = openHome,
+                    onHome = tabHome,
                 )
             } else if (shown == SCREEN_REPORTS && shownKey.advanced == "family") {
                 // بند ۹-۶: پنجرهٔ تمام‌صفحهٔ 109 (بی نوار پایین)؛ Back یا «×» به منو.
@@ -1268,12 +1291,12 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                         onDocument = { openEdit(it, SCREEN_REPORTS) },
                         onAction = { action ->
                             when (action) {
-                                HomeAction.TabTransactions -> openTransactions()
-                                HomeAction.TabMore -> openMore()
+                                HomeAction.TabTransactions -> tabTransactions()
+                                HomeAction.TabMore -> tabMore()
                                 else -> Unit
                             }
                         },
-                        onHome = openHome,
+                        onHome = tabHome,
                     ),
                 )
             } else if (shown == SCREEN_REPORTS && shownKey.advanced == "summary") {
@@ -1315,16 +1338,16 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onRangeCancel = financialSummaryViewModel::rangeCancel,
                     onAction = { action ->
                         when (action) {
-                            HomeAction.TabTransactions -> openTransactions()
-                            HomeAction.TabMore -> openMore()
+                            HomeAction.TabTransactions -> tabTransactions()
+                            HomeAction.TabMore -> tabMore()
                             else -> Unit
                         }
                     },
-                    onHome = openHome,
+                    onHome = tabHome,
                 )
             } else if (shown == SCREEN_REPORTS) {
                 val reportsState by reportsViewModel.state.collectAsState()
-                BackHandler { openHome() }
+                BackHandler { tabHome() }
                 if (reportsState.sheetOpen) BackHandler { reportsViewModel.closeSheet() }
                 if (reportsState.drill != null) BackHandler { reportsViewModel.closeDrill() }
                 if (reportsState.drillSheetOpen) BackHandler { reportsViewModel.closeDrillSheet() }
@@ -1344,6 +1367,8 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onSimple = { reportsViewModel.selectMode(ReportsMode.SIMPLE) },
                     onAdvancedEntry = { id ->
                         reportsViewModel.openAdvancedReport(id)
+                        // B232: گزارش پیشرفته از منو ⇒ تازه و از بالا؛ برگشت از فرم سند همان‌جا.
+                        routes.forget(routeKey(SCREEN_REPORTS, reportsViewModel.state.value.advancedReport))
                         when (reportsViewModel.state.value.advancedReport) {
                             "summary" -> financialSummaryViewModel.open()
                             "pnl" -> expenseIncomeViewModel.open()
@@ -1374,16 +1399,16 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onPickerCancel = reportsViewModel::pickerCancel,
                     onAction = { action ->
                         when (action) {
-                            HomeAction.TabTransactions -> openTransactions()
-                            HomeAction.TabMore -> openMore()
+                            HomeAction.TabTransactions -> tabTransactions()
+                            HomeAction.TabMore -> tabMore()
                             else -> Unit
                         }
                     },
-                    onHome = openHome,
+                    onHome = tabHome,
                 )
             } else if (shown == SCREEN_MORE) {
                 val moreState by moreViewModel.state.collectAsState()
-                BackHandler { openHome() }
+                BackHandler { tabHome() }
                 MoreScreen(
                     state = moreState,
                     // ۵g: فقط «سرفصل حساب‌ها» مقصد Native دارد؛ بقیهٔ گزینه‌ها، کارت پروفایل و «گزارش‌ها» هنوز فقط ظاهرند
@@ -1418,17 +1443,17 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onProfile = { openProfile(SCREEN_MORE) },
                     onAction = { action ->
                         when (action) {
-                            HomeAction.TabTransactions -> openTransactions()
-                            HomeAction.TabReports -> openReports()
+                            HomeAction.TabTransactions -> tabTransactions()
+                            HomeAction.TabReports -> tabReports()
                             else -> Unit
                         }
                     },
-                    onHome = openHome,
+                    onHome = tabHome,
                 )
             } else if (shown == SCREEN_TRANSACTIONS) {
                 val transactionsState by transactionsViewModel.state.collectAsState()
                 val rows = transactionsViewModel.rows.collectAsLazyPagingItems()
-                BackHandler { openHome() }
+                BackHandler { tabHome() }
                 // C-1b: Back اول پنجره‌های حذف، لغو و قفل را می‌بندد.
                 if (transactionsState.deleteDialog != null) BackHandler { transactionsViewModel.closeDelete() }
                 if (transactionsState.cancelDialog != null) BackHandler { transactionsViewModel.closeCancel() }
@@ -1441,7 +1466,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     rows = rows,
                     onFilter = transactionsViewModel::selectFilter,
                     onQuery = transactionsViewModel::search,
-                    onHome = openHome,
+                    onHome = tabHome,
                     // فاز C (C-1b): لمس سرِ کارت آن را باز/بسته می‌کند؛ «ویرایش» فرم Native را با قفل 201 باز می‌کند و پس از بستن به فهرست برمی‌گردد.
                     onOpenTransaction = transactionsViewModel::toggle,
                     actions = TransactionCardActions(
@@ -1490,10 +1515,12 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onReceiptAmount = transactionsViewModel::setReceiptAmount,
                     onSaveReceipt = transactionsViewModel::saveReceipt,
                     onDismissReceipt = transactionsViewModel::closeReceipt,
+                    // B232: ژرفای پیمایش هنگام ترک (برگشت از فرم ویرایش همان‌جا).
+                    onLeave = transactionsViewModel::keepDepth,
                     onAction = { action ->
                         when (action) {
-                            HomeAction.TabMore -> openMore()
-                            HomeAction.TabReports -> openReports()
+                            HomeAction.TabMore -> tabMore()
+                            HomeAction.TabReports -> tabReports()
                             else -> Unit
                         }
                     },
@@ -1533,16 +1560,16 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                         // بانک ← صورتحساب بانک، وام‌ها، دوره‌ای، چک‌ها، پیام‌بانک، اشخاص، جزئیات hero، تقویم، اعلان، تم،
                         // گزارش‌ها، بیشتر، تنظیم میانبرها، ردیف‌های امروز/آخرین تراکنش‌ها ← ویرایش سند، منوهای «…» ویجت‌ها).
                         when (action) {
-                            HomeAction.AllTransactions, HomeAction.TabTransactions -> openTransactions()
+                            HomeAction.AllTransactions, HomeAction.TabTransactions -> tabTransactions()
                             // ۵د (آزمایشی): سه دکمهٔ ثبت خانه فرم بومی را باز می‌کنند؛ ذخیره فقط در پایگاه دادهٔ Native.
                             HomeAction.Income -> openAdd("income")
                             HomeAction.Expense -> openAdd("expense")
                             HomeAction.Transfer -> openAdd("transfer")
                             // ۵g: زبانهٔ «بیشتر» صفحهٔ بومی «بیشتر» را باز می‌کند (جایگزین میان‌بر موقت ۵f به «سرفصل حساب‌ها»)؛
                             // نوار «طلب و بدهی اشخاص» مثل WebView مستقیم «سرفصل حساب‌ها» را باز می‌کند.
-                            HomeAction.TabMore -> openMore()
+                            HomeAction.TabMore -> tabMore()
                             // ۵h: زبانهٔ «گزارش‌ها» صفحهٔ بومی گزارش ساده را باز می‌کند.
-                            HomeAction.TabReports -> openReports()
+                            HomeAction.TabReports -> tabReports()
                             HomeAction.Accounts -> openAccounts(SCREEN_HOME)
                             // بند ۳: کارت‌ها/«مشاهده سررسیدها» و «تنظیم میانبرها» مثل `onOpenRecurring`/`onManageShortcuts`.
                             HomeAction.Recurring -> openRecurring(RecurringTab.RECURRING, SCREEN_HOME)
@@ -1573,6 +1600,7 @@ open class NativeMigrationPreviewActivity : ComponentActivity() {
                     onOpenLaunchLock = launchLockViewModel::previewLaunch,
                     onClose = ::finish,
                 )
+            }
             }
             }
             // فاز C (C-8b): پنجرهٔ «تنظیمات صفحه اول» و پیام کوتاه محلی خانه روی هر صفحه (میزبان در تابع جدا، سقف ۶۴KB متد).
@@ -2243,3 +2271,6 @@ private fun FiscalYearsHost(vm: FiscalYearsViewModel, onBack: () -> Unit) {
 
 /** نمونهٔ حرکت: کلید صفحهٔ فعال برای AnimatedContent (گزارش پیشرفتهٔ باز درون «گزارش‌ها» صفحهٔ جداست). */
 private data class ScreenKey(val screen: Int, val advanced: String?)
+
+/** B232: کلید حافظهٔ صفحه (زبانه/صفحه + گزارش پیشرفتهٔ باز). */
+private fun routeKey(screen: Int, advanced: String?): String = "route/" + screen + "/" + advanced.orEmpty()

@@ -69,6 +69,7 @@ internal fun PermissionsHost(vm: PermissionsViewModel, onClose: () -> Unit, smsS
         // «شمارهٔ فرستندهٔ بانک» از این کارت به «پیام بانک» رفت (A6).
         smsGuideBrand = com.maymoney.app.ui.feature.permissions.SmsGuideText.initialBrand(android.os.Build.MANUFACTURER, android.os.Build.BRAND),
         onSmsAppSettings = { openAppDetails(context) },
+        onToggleSmsLog = vm::toggleSmsLog,
     )
 }
 

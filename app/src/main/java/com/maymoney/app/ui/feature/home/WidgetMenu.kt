@@ -119,7 +119,13 @@ internal fun WidgetMenuOverlay(menu: WidgetMenuState, onManage: () -> Unit, onRe
             val edge = with(density) { 8.dp.toPx() }
             val maxX = (constraints.maxWidth - menuWidth - edge).coerceAtLeast(edge)
             val x = (anchor.left - origin.x).coerceIn(edge, maxX).roundToInt()
-            val y = with(density) { (anchor.top - origin.y + 33.75.dp.toPx()).roundToInt() }
+            // B234: نزدیک پایین (نوار زبانه‌ها) منو رو به بالا، بالای دکمه، باز می‌شود تا بریده یا زیر نوار نرود.
+            val below = with(density) { (anchor.top - origin.y + 33.75.dp.toPx()).roundToInt() }
+            val menuHeight = with(density) { MENU_HEIGHT_ESTIMATE.toPx() }
+            val limit = constraints.maxHeight - with(density) { (MENU_BOTTOM_RESERVE + 8.dp).toPx() }
+            val y = if (below + menuHeight <= limit) below else with(density) {
+                (anchor.top - origin.y - 4.dp.toPx() - menuHeight).roundToInt().coerceAtLeast(edge.roundToInt())
+            }
             val shape = RoundedCornerShape(15.dp)
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 Column(
@@ -149,6 +155,12 @@ internal fun WidgetMenuOverlay(menu: WidgetMenuState, onManage: () -> Unit, onRe
 
 /** پهنای منوی «…» (`w-[155px]` در `fc`). */
 internal val MENU_WIDTH = 155.dp
+
+/** B234: بلندی منوی «…» (پدینگ ۶٫۶۲۵×۲، دو گزینهٔ ۳۰، خط ۱ و حاشیه) برای باز شدن رو به بالا نزدیک پایین. */
+internal val MENU_HEIGHT_ESTIMATE = 77.dp
+
+/** B234: نوار زبانه‌های پایین خانه که منو رویش باز نمی‌شود. */
+internal val MENU_BOTTOM_RESERVE = 90.dp
 
 /** برچسب آزمون جعبهٔ منو (N8/B186). */
 internal const val MENU_TAG = "home-widget-menu"

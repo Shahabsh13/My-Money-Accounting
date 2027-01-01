@@ -332,4 +332,28 @@ class SmsCaptureUseCaseTest {
         assertEquals(ts, fromInbox.timestamp)
         assertEquals("۱۴۰۴/۱۰/۰۹ · ۱۶:۳۶", SmsCaptureRules.latestLabel(ts, null, ZoneId.of("Asia/Tehran")))
     }
+
+    @Test
+    fun b233ReceiveSaysWhyNoNotificationAndBuildsTheQuickProfile() = runBlocking {
+        val notBank = use.receive("+98912", "سلام، فردا ساعت ۸ می‌بینمت", ts)
+        assertEquals(com.maymoney.app.domain.model.SmsSkipReason.NOT_BANK, notBank.skip)
+        val noAccount = use.receive("+98700", mellat, ts)
+        assertEquals(com.maymoney.app.domain.model.SmsSkipReason.NO_ACCOUNT, noAccount.skip)
+        assertEquals("بانک ملت", noAccount.bank)
+        val ok = use.receive("BLUBANK", blu, ts)
+        assertEquals(null, ok.skip)
+        assertTrue(ok.parsed)
+        val again = use.receive("BLUBANK", blu, ts)
+        assertEquals(com.maymoney.app.domain.model.SmsSkipReason.DUPLICATE_INBOX, again.skip)
+
+        store.ignoredState = com.maymoney.app.domain.model.SmsIgnoreState(banks = setOf(SmsCaptureRules.bankKey("بلوبانک")!!))
+        store.senders = mapOf("B.QMEHRIRAN" to "mehr")
+        val p = use.quickProfile(7L)
+        assertEquals(setOf(SmsCaptureRules.bankKey("بلوبانک")!!), p.banks)
+        assertEquals(store.ignoredState.banks, p.ignoredBanks)
+        assertEquals(mapOf("B.QMEHRIRAN" to "mehr"), p.senders)
+        assertTrue(p.smsOn)
+        assertTrue(p.notificationsOn)
+        assertEquals(7L, p.savedAt)
+    }
 }

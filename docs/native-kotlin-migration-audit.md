@@ -3544,3 +3544,30 @@ Robolectric `PayambankScreenScreenshotTest`، `PayambankActionsScreenshotTest` (
   «آخرین پیامک پیدا‌شده» بسته/باز، ردیف‌های فشرده و دسته‌ای مرکز اعلان‌ها، فرم میانبر با حساب «اختیاری» — بی بریدگی یا هم‌پوشانی. برچسب `v2.0.1`
   «مای مانی ۲.۰.۱» روی head همین سند، فایل `MyMoney-2.0.1-16.apk` (com.maymoney.app، 2.0.1/16، امضای release SHA-1
   `DE:60:EB:A1:7F:FA:19:99:B6:90:9D:E8:5F:64:CB:0B:0E:C7:97:58`) از artifact `my-money-native-apk` همان run.
+
+### B231–B234 — اصلاح‌های تست گوشی مالک، نسخهٔ 2.0.2 (۲۰۲۷-۰۱-۰۱)
+رفتار تازه/اصلاح Native (بیرون از هم‌ارزی WebView؛ WebView دست نخورد). منطق حسابداری، Room، قالب پشتیبان JSON و `hesabno:currency` بی‌تغییر؛ همیشه ریال.
+- **B231** — ریشه: کارت باز «تراکنش‌ها» (`expanded`/`card`) در ViewModel می‌ماند و با بازگشت از زبانهٔ دیگر هنوز باز بود. `RouteNavigator` نوع هر جابه‌جایی
+  (`RouteNav.FORWARD`/`BACK`/`TAB`) را می‌داند؛ زبانه‌های پایین برای زبانهٔ ترک‌شده و مقصد `onResetTab` را صدا می‌زنند ⇒ `TransactionsViewModel.collapse()`
+  (کارت، درخواست پیمایش و ژرفای نگه‌داشته پاک). برگشت از فرم ویرایش/صفحهٔ زیرین آن را صدا نمی‌زند. آزمون JVM `TransactionsActionsViewModelTest`، `RouteNavigatorTest`.
+- **B232** — ریشه: میزبان Native صفحه‌ها را با `when (screen)` می‌ساخت؛ صفحهٔ ترک‌شده از ترکیب بیرون می‌رفت و `rememberLazyListState`/`rememberScrollState`
+  آن از دست می‌رفت ⇒ برگشت همیشه از بالا. اکنون هر صفحه درون `RouteMemory.Remember(key)` (`SaveableStateHolder.SaveableStateProvider`، مثل `saveState` در
+  `NavHost`)؛ رفتن به جلو `forget(key)` مقصد را می‌زند (تازه از بالا)، برگشت نگه می‌دارد. «تراکنش‌ها» (Paging از ابتدا می‌خواند) پس از برگشت
+  `initialLoadSize = max(pageSize, keptDepth + pageSize)` (سقف ۲۰۰۰ ردیف) تا جای پیشین بارگذاری‌شده باشد. آزمون JVM `RouteMemoryTest`.
+- **B233** — ریشه (ادامهٔ B218): گیرنده پیش از هر اعلانی `device_preferences` و Room (پیامک‌ها، الگوها، حساب‌ها، فرستنده‌ها، نادیده‌ها) را با `runBlocking`
+  می‌خواند؛ این کار با `withTimeoutOrNull` لغوشدنی نبود و اعلان سادهٔ مهلت هم پس از همان تشخیص بود. با فرایند سرد و صفحهٔ خاموش (HyperOS) یا قفل مشترک
+  در دست خواندن صندوق، کار از پنجرهٔ پخش می‌گذشت و اعلانی نمی‌رفت (خواندن صندوق هنگام باز کردن برنامه بعداً اعلان می‌داد). اکنون `SmsIncomingFlow`:
+  (۱) `SmsQuickRules.decide` فقط از متن PDUها، کتابخانهٔ بانک‌ها و `SmsQuickProfile` (فایل `no_backup/sms_quick_profile.txt`: «پیامک‌ها»/«اعلان‌ها» روشن،
+  بانک‌های حساب‌دار، نادیده‌ها، فرستنده‌ها؛ نوشته پس از پردازش، خواندن صندوق و باز شدن برنامه) ⇒ اعلان اول با شناسهٔ اعلان سادهٔ همان پیامک؛ (۲) پردازش
+  کامل زیر همان قفل در کوروتین جدا، انتظار لغوشدنی با سقف `WORK_TIMEOUT_MS` (زیر ۱۰ ثانیهٔ `goAsync`)؛ (۳) اعلان کامل همان اعلان را بی‌صدا جایگزین
+  می‌کند، تکراری/«نادیده»/خلاصهٔ کهنه ⇒ اعلان اول برداشته، مهلت ⇒ می‌ماند (بی خلاصه و بانک شناخته ⇒ اعلان سادهٔ B218)؛ کلیدهای «نشان‌داده‌شده» در
+  `sms_quick_shown.txt` (۱۰۰ آخر) تا خواندن صندوق دوباره اعلان ندهد. «گزارش دریافت پیامک» (`SmsReceiveLogRules`، ۳۰ رویداد، تازه‌ترین اول): زمان،
+  مسیر (گیرنده/خواندن صندوق)، سرد/گرم، بانک شناخته، مبلغ خوانده، نتیجه (اعلان، نادیده، تکراری، دیر، خطا) و دلیل — هرگز متن یا شمارهٔ فرستنده؛ فایل
+  `no_backup/sms_receive_log.txt` (بیرون از Room، Auto Backup، پشتیبان JSON و ابر). کارت بازشو زیر راهنمای پیامک «مدیریت دسترسی‌ها» (`SMS_RECEIVE_LOG_TAG`).
+  آزمون JVM `SmsIncomingFlowTest`، `SmsQuickAndLogRulesTest`، `SmsCaptureUseCaseTest` (خلاصه)؛ Robolectric `SmsReceiveLogScreenshotTest` (هر دو تم).
+- **B234** — ریشه: منوی ⋮ درون کارت حساب (`clip` سایه و ردیف `LazyColumn`) رسم می‌شد و کارت بعدی رویش می‌افتاد؛ نزدیک پایین بریده می‌شد. اکنون
+  `OverflowMenuLayer` دور محتوای صفحه و `OverflowMenuAnchor` برای هر دکمه: منو بیرون از کارت‌ها روی لایهٔ صفحه (زیر فرم‌ها و پنجره‌ها)، لبهٔ چپ = لبهٔ چپ
+  دکمه، زیر دکمه و اگر جا نیست رو به بالا (`OverflowMenuPlacement.place`)؛ لمس بیرون ⇒ بستن؛ سایهٔ منوی «…» ویجت‌های خانه. آزمون Robolectric
+  `AccountsOverflowMenuScreenshotTest` (ردیف اول و آخر، هر دو تم).
+آزمون‌ها: Node `tests/native-v202-phone-fixes.test.cjs`، به‌روزرسانی `native-b217-b220-sms-reliability`، `native-v201-phone-fixes` و `release-audit-native` (نسخه).
+شمارهٔ بعدی B: **B235**؛ N بعدی: **N32**.

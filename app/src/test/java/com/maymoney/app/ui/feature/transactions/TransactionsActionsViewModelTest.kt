@@ -229,4 +229,19 @@ class TransactionsActionsViewModelTest {
         assertNull(repo.docs[1].reversedByDocNumber)
         assertEquals(0, stored.writes)
     }
+
+    /** B231: ترک زبانهٔ «تراکنش‌ها» با زبانه‌های پایین کارت باز را می‌بندد؛ درخواست پیمایش کهنه هم پاک می‌شود. */
+    @Test
+    fun b231CollapseClosesTheOpenCardAndForgetsTheStaleScroll() {
+        val vm = viewModel(Repo(initial))
+        vm.focus(2)
+        assertEquals(2, vm.state.value.expanded)
+        vm.keepDepth(120)
+        vm.collapse()
+        assertNull(vm.state.value.expanded)
+        assertNull(vm.state.value.card)
+        assertNull(vm.state.value.scrollIndex)
+        vm.toggle(2)
+        assertEquals(2, vm.state.value.expanded)
+    }
 }
