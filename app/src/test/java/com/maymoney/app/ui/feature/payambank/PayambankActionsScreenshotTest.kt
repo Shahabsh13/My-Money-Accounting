@@ -136,6 +136,8 @@ class PayambankActionsScreenshotTest {
         f.vm.consumeToast()
         capture("payambank-pattern-invalid-$suffix.png")
         f.vm.setPatternText("300415873209\n1,250,000-\n1405/10/10-21:47\nمانده:6,018,440")
+        compose.onNodeWithText("بخش‌های تشخیص‌داده‌شده").assertExists()
+        capture("payambank-pattern-mehr-$suffix.png")
         tap("بانک را انتخاب کنید")
         compose.onNodeWithText("بازگشت — انتخاب بانک").assertExists()
         capture("payambank-pattern-banks-$suffix.png")
@@ -145,4 +147,43 @@ class PayambankActionsScreenshotTest {
     @Test fun patternsDark() = patterns(null, "dark")
 
     @Test fun patternsLight() = patterns("light", "light")
+
+    /** N31: کارت‌های «بانک‌های شناخته‌شده» (آخرین پیامک، «افزودن شماره»، «ساخت الگو از این نمونه»؛ بی پیامک ⇒ متن کم‌رنگ). */
+    private fun bankCards(theme: String?, suffix: String) {
+        val events = mutableListOf<String>()
+        val mehr = SmsBankSettingsUi(
+            bankKey = "مهر", name = "بانک قرض‌الحسنه مهر ایران", logo = null, senders = "B.QMEHRIRAN",
+            learned = listOf(SmsLearnedRowUi("3209", "…۳۲۰۹", "مهر ایران شهاب")), ignoredSuffixes = emptyList(), ignored = false,
+            accountsText = "۱ حساب", canAddSender = true, latestSender = "B.QMEHRIRAN", latestLabel = "۱۴۰۵/۱۰/۱۰ · ۲۱:۴۷",
+            latestBody = "300415873209\n1,250,000-\n1405/10/10-21:47\nمانده:6,018,440",
+        )
+        val resalat = SmsBankSettingsUi(
+            bankKey = "رسالت", name = "بانک قرض‌الحسنه رسالت", logo = null, senders = "RESALAT، RQBank، +98200030، ResalatBank",
+            learned = emptyList(), ignoredSuffixes = emptyList(), ignored = false, accountsText = "۱ حساب", canAddSender = true,
+        )
+        compose.setContent {
+            PayambankScreen(
+                state = PayambankUiState(loaded = true, themeRaw = theme, tab = PayambankTab.PATTERNS, bankSettings = listOf(mehr, resalat)),
+                onBack = {},
+                actions = PayambankActions(
+                    onAddSender = { k, n -> events += "sender:$k:$n" },
+                    onPatternFromLatest = { events += "latest:$it" },
+                ),
+            )
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("هنوز پیامکی از این بانک پیدا نشده").assertExists()
+        compose.onNodeWithText("نمایش کامل").assertExists()
+        capture("payambank-n31-banks-$suffix.png")
+        tap("نمایش کامل")
+        tap("افزودن شماره")
+        compose.onNodeWithText("پیامک‌های این شماره هم به همین بانک نسبت داده می‌شود.").assertExists()
+        capture("payambank-n31-banks-expanded-$suffix.png")
+        tap("ساخت الگو از این نمونه")
+        assertEquals(listOf("latest:مهر"), events)
+    }
+
+    @Test fun bankCardsDark() = bankCards(null, "dark")
+
+    @Test fun bankCardsLight() = bankCards("light", "light")
 }
