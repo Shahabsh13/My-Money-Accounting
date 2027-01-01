@@ -16,4 +16,8 @@ class AccountRowUi(
     val system: Boolean,
     val bankBackground: Long? = null,
     val bankLogo: ByteArray? = null,
+    /** B235: منطبق با جست‌وجوی صفحه ⇒ کارت/ردیف برجسته (حاشیه و زمینهٔ سبز کم‌رنگ). */
+    val matched: Boolean = false,
+    /** N33: نام کوتاه تراشهٔ سنجاق‌شده‌ها (حداکثر ۱۲ نویسه و «…»). */
+    val chipName: String = name,
 )

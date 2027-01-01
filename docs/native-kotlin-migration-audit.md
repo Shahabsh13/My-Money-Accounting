@@ -3576,3 +3576,36 @@ Robolectric `PayambankScreenScreenshotTest`، `PayambankActionsScreenshotTest` (
   ادغام‌نشده (`useUnmergedTree`) پیدا می‌کند و برای ردیف آخر قاعدهٔ واقعی `OverflowMenuPlacement` را می‌سنجد (صفحهٔ حساب‌ها نوار زبانه ندارد؛ زیر کارت «افزودن»
   جا هست ⇒ منو زیر دکمه؛ رو به بالا فقط بی جا — آزمون JVM). بازبینی تصاویر `native-screenshots` در هر دو تم بی بریدگی یا هم‌پوشانی. برچسب `v2.0.2`
   «مای مانی ۲.۰.۲»، فایل `MyMoney-2.0.2-17.apk` (com.maymoney.app، 2.0.2/17، امضای release SHA-1 `DE:60:EB:A1:7F:FA:19:99:B6:90:9D:E8:5F:64:CB:0B:0E:C7:97:58`).
+
+### B235–B238 و N33 — درخواست‌های مالک، نسخهٔ 2.0.3 (۲۰۲۷-۰۱-۰۲)
+رفتار تازه Native (بیرون از هم‌ارزی WebView؛ WebView دست نخورد). مالک «بساز» گفت و نمونهٔ طراحی را لازم ندانست؛ پیاده‌سازی با سبک‌های موجود برنامه، هر دو تم.
+منطق حسابداری، طرح Room، قالب پشتیبان JSON و `hesabno:currency` بی‌تغییر؛ همیشه ریال.
+- **B235** — پیش‌تر (مثل `I9` WebView) جست‌وجو فقط سرگروه‌ها را فیلتر می‌کرد و برای دیدن زیرمجموعهٔ منطبق باید سرگروه را دستی باز کرد. اکنون
+  `AccountsPageRules.view(…, autoExpand = true, searchToggles)` (فقط از `AccountsViewModel`): با جست‌وجوی ناخالی، سرگروهی با زیرمجموعهٔ منطبق باز است و فقط
+  زیرمجموعه‌های منطبق را نشان می‌دهد؛ سرگروهی که فقط نامش منطبق است بسته و برجسته می‌ماند (باز کردنش همهٔ زیرمجموعه‌ها را نشان می‌دهد)؛ فهرست ساده همهٔ
+  منطبق‌ها را برجسته می‌کند (`AccountsPageView.highlighted` ⇒ `AccountRowUi.matched`: حاشیهٔ ۱٫۵dp و زمینهٔ سبز کم‌رنگ سنجاق فعال هر تم). لمس سرگروه در
+  حال جست‌وجو فقط `searchToggles` را عوض می‌کند و `expanded` دستی دست نمی‌خورد ⇒ خالی شدن جست‌وجو (یا فقط فاصله) `searchToggles` را پاک و باز بودن پیشین را
+  برمی‌گرداند. جست‌وجوی تازه وقتی فهرست پایین رفته آن را تا زیر کارت چسبان جست‌وجو بالا می‌برد. بی `autoExpand` رفتار همان `I9` (آزمون مرجع
+  `AccountsPageRulesTest.searchMatchesTheWebView` دست‌نخورده). آزمون JVM `AccountsSearchExpandRulesTest`، `AccountsSearchPinsViewModelTest`.
+- **N33** — «سنجاق‌شده‌ها (دسترسی سریع)» (`PinnedSection`): یک ردیف افقی اسکرولی، تراشه‌های ۳۶dp (آیکون/لوگوی بانک ۱۸dp + `chipName`: نام تا ۱۲ نویسه و «…»)،
+  فاصلهٔ ۶dp (۳–۴ تراشه در ۳۹۳dp)، محوشدن نرم ۱۸dp لبه‌ای که تراشهٔ پنهان دارد (`BlendMode.DstIn` روی لایهٔ offscreen)، «×» درون تراشه برداشته شد؛ لمس
+  طولانی ⇒ پنجرهٔ کوچک «برداشتن سنجاق» (`UnpinMenu`، همان سبک منوی ⋮ روی `OverflowMenuLayer`) ⇒ همان کنش سنجاق. شمارندهٔ «N / ۱۵» می‌ماند؛ نوار هنگام
+  جست‌وجو پنهان است.
+- **B236** — سربرگ ویجت «میانبرهای سریع»: قرص «تنظیم میانبرها ›» و نشان تعداد برداشته شد؛ `WidgetCard(onSettings = …)` چرخ‌دندهٔ `WidgetSettingsButton`
+  (اندازهٔ `WIDGET_MENU_BUTTON_SIZE` ۲۹٫۲۵dp، گوشهٔ ۱۱٫۲۵، زمینهٔ `WidgetMenuButton`، آیکون `Lucide.Settings` به رنگ «…») را در همان ردیف، ۶dp کنار «…»
+  می‌گذارد؛ لمس ⇒ `HomeAction.ShortcutSettings` (همان مقصد قبلی). آزمون Robolectric `HomeShortcutsGearScreenshotTest`؛ `HomeScreenScreenshotTest` دکمه را با
+  توضیح محتوا می‌جوید.
+- **B237** — «مدیریت میانبرها»: پیکان‌های ↑↓ و کلید فعال/غیرفعال از ردیف برداشته شد؛ دستگیرهٔ ⠿ با `detectDragGesturesAfterLongPress` (لمس طولانی، سپس
+  کشیدن؛ اسکرول صفحه پیش از لمس طولانی آزاد است) و `ShortcutDragState` (همان منطق `dragStart`/`dragOver`/`dragEnd` «تنظیمات صفحه اول»)؛ سبک همان: ردیف در
+  حال کشیدن شفافیت ۰٫۴، `scale 0.98`، زمینه و حاشیهٔ `DragBg`/`DragBorder`، ردیف مقصد `TargetBorder` (`HomeWidgetsPalette` هر تم). رها کردن ⇒
+  `RecurringViewModel.moveShortcutTo` ⇒ `EditShortcutsUseCase.moveTo` (جابه‌جایی‌های همسایهٔ پیاپی `move`، هر گام یک تراکنش). کلید نیست ⇒ `enabled` نادیده:
+  `GetHomeQuickListsUseCase` همهٔ میانبرها را می‌دهد و میانبرهای غیرفعال پیشین در خانه دیده می‌شوند، بی نوشتن در پایگاه؛ فیلد `enabled` در Room و
+  پشتیبان JSON همان می‌ماند (سازگاری قالب؛ WebView: `a.filter(enabled)`). آزمون JVM `ShortcutMoveToViewModelTest`، `GetHomeQuickListsUseCaseTest` (به‌روز)؛
+  Robolectric `ShortcutsDragScreenshotTest` (فهرست و حالت کشیدن، هر دو تم؛ کشیدن واقعی با لمس طولانی ترتیب مخزن را عوض می‌کند).
+- **B238** — `AmountKeypadPanel`: جعبهٔ تیرهٔ ۱۸۳px `valueBg` پشت عدد برداشته شد؛ عدد با `FitText` (از ۱۴sp تا کف ۸sp با گام ۰٫۵، `FitTextRules`) همیشه
+  کامل و چپ‌چین کنار خط جداکنندهٔ «ریال»؛ دکمهٔ «×» نخستین فرزند ردیف راست‌به‌چپ ⇒ سمت راست. فرم ثبت (`AmountInput`): زمینهٔ `InputBg` برداشته شد،
+  «۰» و مبلغ چپ‌چین (پیش‌تر وسط)، مبلغ با `FitText` کامل. همهٔ صفحه‌کلیدهای مبلغ (فرم ثبت، حساب، بودجه، وام، دوره‌ای) همین نمایشگر را دارند. آزمون JVM
+  `FitTextRulesTest`؛ Robolectric `AmountFitScreenshotTest` (مبلغ ۲۱ رقمی کامل در صفحه‌کلید و فرم، «×» سمت راست، مبلغ کوتاه در لبهٔ چپ فیلد؛ هر دو تم).
+آزمون‌ها: Node `tests/native-v203-phone-fixes.test.cjs`؛ به‌روزرسانی `native-v202-phone-fixes` و `release-audit-native` (نسخه). نسخه **2.0.3/18**.
+شمارهٔ بعدی B: **B239**؛ N بعدی: **N34**.
+

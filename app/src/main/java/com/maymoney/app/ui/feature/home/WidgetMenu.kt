@@ -84,7 +84,7 @@ internal fun WidgetMenuButton(key: String, modifier: Modifier = Modifier) {
     val icon = HomeColors.TextMuted
     Box(
         modifier = modifier
-            .size(29.25.dp)
+            .size(WIDGET_MENU_BUTTON_SIZE)
             .then(if (open) Modifier.drawRing(icon) else Modifier)
             .clip(shape)
             .background(if (open) HomeColors.WidgetMenuButtonOpen else HomeColors.WidgetMenuButton)
@@ -93,6 +93,28 @@ internal fun WidgetMenuButton(key: String, modifier: Modifier = Modifier) {
             .semantics { contentDescription = HomeWidgetsText.MENU_TITLE },
         contentAlignment = Alignment.Center,
     ) { LucideIcon(Lucide.Ellipsis, 18.dp, icon) }
+}
+
+/** اندازهٔ دکمهٔ «…» سربرگ ویجت (و چرخ‌دندهٔ B236). */
+internal val WIDGET_MENU_BUTTON_SIZE = 29.25.dp
+
+/** B236: برچسب آزمون دکمهٔ چرخ‌دندهٔ سربرگ ویجت. */
+const val WIDGET_SETTINGS_BUTTON_TAG = "home-widget-settings"
+
+/** B236 (۲۰۲۷-۰۱-۰۲): چرخ‌دندهٔ سربرگ ویجت — همان اندازه، گوشه، زمینه و رنگ آیکون دکمهٔ «…»؛ لمس ⇒ [onClick]. */
+@Composable
+internal fun WidgetSettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(11.25.dp)
+    Box(
+        modifier = modifier
+            .size(WIDGET_MENU_BUTTON_SIZE)
+            .clip(shape)
+            .background(HomeColors.WidgetMenuButton)
+            .clickable(onClick = onClick)
+            .testTag(WIDGET_SETTINGS_BUTTON_TAG)
+            .semantics { contentDescription = "تنظیم میانبرها" },
+        contentAlignment = Alignment.Center,
+    ) { LucideIcon(Lucide.Settings, 17.dp, HomeColors.TextMuted) }
 }
 
 /**

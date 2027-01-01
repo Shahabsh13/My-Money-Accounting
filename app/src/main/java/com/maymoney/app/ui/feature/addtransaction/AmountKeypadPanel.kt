@@ -36,11 +36,23 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.sp
+import com.maymoney.app.ui.components.FitText
+import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import com.maymoney.app.ui.feature.home.WebText
+import com.maymoney.app.ui.theme.Vazirmatn
+
+/** B238: برچسب آزمون متن مبلغ نمایشگر و دکمهٔ «×» صفحه‌کلید. */
+const val KEYPAD_VALUE_TAG = "amount-keypad-value"
+const val KEYPAD_CLOSE_TAG = "amount-keypad-close"
 
 /**
- * صفحه‌کلید مبلغ بومی (پورت اسکریپت 214 با ظاهر 225/235): پرده‌ای که لمسش فقط صفحه‌کلید را می‌بندد، نمایشگر پیش‌نویس با
- * واحد پول و دکمهٔ ×، و شبکهٔ ۴ستونی ⌫ ۱ ۲ ۳ / C ۴ ۵ ۶ / ۰۰۰ ۷ ۸ ۹ / ۰۰ ۰ «تأیید» (چیدمان چپ‌به‌راست مثل WebView).
+ * صفحه‌کلید مبلغ بومی (پورت اسکریپت 214 با ظاهر 225/235): پرده‌ای که لمسش فقط صفحه‌کلید را می‌بندد، دکمهٔ × (سمت راست، B238) و
+ * نمایشگر پیش‌نویس با واحد پول (مبلغ کامل و چپ‌چین، B238)، و شبکهٔ ۴ستونی ⌫ ۱ ۲ ۳ / C ۴ ۵ ۶ / ۰۰۰ ۷ ۸ ۹ / ۰۰ ۰ «تأیید» (چیدمان چپ‌به‌راست مثل WebView).
  * ابعاد از computed صفحه در ۳۹۳px. سایه‌ها و حالت فشرده (`hkap-pressed`) رسم نمی‌شوند.
  */
 @Composable
@@ -79,11 +91,12 @@ fun AmountKeypadPanel(
                     .padding(start = 10.dp, end = 10.dp, top = 6.dp, bottom = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
+                // B238 (۲۰۲۷-۰۱-۰۲): «×» سمت راست (نخستین فرزند ردیف راست‌به‌چپ)، نمایشگر سمت چپ آن.
                 Row(Modifier.fillMaxWidth().height(52.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Display(state, palette)
-                    Key(palette.closeBg, palette.closeBorder, 14.dp, Modifier.width(48.dp), onClose) {
+                    Key(palette.closeBg, palette.closeBorder, 14.dp, Modifier.width(48.dp).testTag(KEYPAD_CLOSE_TAG), onClose) {
                         WebText("×", 24f, palette.closeText, FontWeight.Medium, lineHeight = 24f)
                     }
+                    Display(state, palette)
                 }
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     KeyRow {
@@ -134,11 +147,24 @@ private fun RowScope.Display(state: AmountKeypadUiState, palette: AmountKeypadPa
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        // `input.hkap-value`: عرض ذاتی ۱۸۳px، چپ‌به‌راست و `text-align: right` (فیزیکی راست؛ در Row راست‌به‌چپ `CenterEnd` چپ بود)،
-        // `font-mono` با `tabular-nums` و `letter-spacing: -0.5px`، با زمینهٔ خود input.
-        Box(Modifier.width(183.dp).height(16.8.dp).background(palette.valueBg), contentAlignment = AbsoluteAlignment.CenterRight) {
-            WebText(state.display, 14f, palette.value, FontWeight.ExtraBold, lineHeight = 16.8f, ltr = true, overflow = TextOverflow.Ellipsis, mono = true, letterSpacingPx = -0.5f)
-        }
+        // B238 (۲۰۲۷-۰۱-۰۲): بی جعبهٔ تیرهٔ درونی (`input.hkap-value` ۱۸۳px با زمینهٔ خودش)؛ مبلغ کامل (بی «…»، با کوچک شدن قلم تا جا شود)
+        // و **چپ‌چین** کنار خط جداکنندهٔ «ریال»؛ `letter-spacing: -0.5px` می‌ماند.
+        FitText(
+            state.display,
+            TextStyle(
+                fontFamily = Vazirmatn,
+                fontWeight = FontWeight.ExtraBold,
+                color = palette.value,
+                textDirection = TextDirection.Ltr,
+                letterSpacing = (-0.5f).sp,
+                fontFeatureSettings = PROPORTIONAL_DIGITS,
+                lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+            ),
+            maxSizeSp = 14f,
+            minSizeSp = 8f,
+            modifier = Modifier.weight(1f).padding(end = 10.dp),
+            tag = KEYPAD_VALUE_TAG,
+        )
         // `.hkap-currency`: `padding-inline-start: 10px` و `border-inline-start` (خط ۱px سمت راست «ریال»، میان آن و مبلغ).
         Row(Modifier.height(18.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.width(1.dp).fillMaxHeight().background(palette.currencyDivider))

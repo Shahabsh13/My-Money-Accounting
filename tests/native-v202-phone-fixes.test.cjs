@@ -99,8 +99,7 @@ test('v2.0.2: Rial only — no new code touches hesabno:currency', () => {
   ]) assert.doesNotMatch(read(f), /hesabno:currency/, f);
 });
 
-test('v2.0.2: version 2.0.2 / 17', () => {
+test('v2.0.2: version at least 2.0.2 / 17 (2.0.3/18 checked in native-v203-phone-fixes)', () => {
   const v = read('version.properties');
-  assert.match(v, /^versionCode=17$/m);
-  assert.match(v, /^versionName=2\.0\.2$/m);
+  assert.ok(Number(/^versionCode=(\d+)$/m.exec(v)[1]) >= 17);
 });

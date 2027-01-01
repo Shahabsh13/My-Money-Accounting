@@ -1,5 +1,8 @@
 package com.maymoney.app.ui.feature.addtransaction
 
+import androidx.compose.ui.platform.testTag
+import com.maymoney.app.ui.components.FitText
+import androidx.compose.ui.AbsoluteAlignment
 import com.maymoney.app.ui.components.KeypadImeGuard
 import com.maymoney.app.ui.components.closeKeypadOnTextFocus
 import com.maymoney.app.ui.feature.home.softCard
@@ -393,29 +396,34 @@ private fun DateRow(state: AddTransactionUiState, onPreviousDay: () -> Unit, onN
  */
 @Composable
 private fun AmountInput(value: String, onTap: () -> Unit, size: Float, weight: FontWeight, modifier: Modifier) {
+    // B238 (۲۰۲۷-۰۱-۰۲): بی نوار تیرهٔ درونی ([AddTransactionColors.InputBg])؛ «۰» و مبلغ **چپ‌چین** (پیش‌تر وسط) و مبلغ همیشه کامل
+    // (قلم تا جا شدن کوچک می‌شود، هرگز «…»).
     Box(
-        modifier.background(AddTransactionColors.InputBg).clickable(onClick = onTap),
-        contentAlignment = Alignment.Center,
+        modifier.clickable(onClick = onTap).testTag(FORM_AMOUNT_TAG),
+        contentAlignment = AbsoluteAlignment.CenterLeft,
     ) {
         if (value.isEmpty()) {
             // placeholder «۰» (`::placeholder` مرجع موبایل: ۱۲px/۹۰۰، تیره #64748B، روشن #8796A3) در همان جعبهٔ سطر input.
             Text(
                 "۰",
                 modifier = Modifier.webLineBox(12f, size * 1.2f),
-                style = webStyle(12f, AddTransactionColors.Faint, weight, lineHeight = size * 1.2f, align = TextAlign.Center),
+                style = webStyle(12f, AddTransactionColors.Faint, weight, lineHeight = size * 1.2f),
                 maxLines = 1,
             )
         } else {
-            Text(
+            FitText(
                 value,
-                modifier = Modifier.webLineBox(size, size * 1.2f),
-                style = webStyle(size, AddTransactionColors.AmountText, weight, lineHeight = size * 1.2f, align = TextAlign.Center)
-                    .copy(textDirection = TextDirection.Ltr),
-                maxLines = 1,
+                webStyle(size, AddTransactionColors.AmountText, weight, lineHeight = size * 1.2f).copy(textDirection = TextDirection.Ltr),
+                maxSizeSp = size,
+                minSizeSp = 8f,
+                modifier = Modifier.fillMaxWidth(),
             )
         }
     }
 }
+
+/** B238: برچسب آزمون فیلد «مبلغ تراکنش» فرم ثبت. */
+const val FORM_AMOUNT_TAG = "add-transaction-amount"
 
 @Composable
 private fun AmountPanel(state: AddTransactionUiState, error: String?, check: Boolean, onTap: () -> Unit) {

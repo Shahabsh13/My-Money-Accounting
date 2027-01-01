@@ -6,6 +6,18 @@ import com.maymoney.app.ui.feature.home.softCard
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -54,6 +66,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.vector.PathParser
@@ -142,7 +155,14 @@ private fun AccountsContent(
     onMenu: (Int) -> Unit,
     onCloseMenu: () -> Unit,
 ) {
+    val listState = rememberLazyListState()
+    // B235: با جست‌وجوی تازه اگر فهرست پایین‌تر از کارت جست‌وجو رفته، نتیجه‌ها از بالای فهرست (زیر کارت چسبان) دیده می‌شوند.
+    val searching = state.query.trim().isNotEmpty()
+    LaunchedEffect(state.query) {
+        if (searching && listState.firstVisibleItemIndex > 1) listState.scrollToItem(1)
+    }
     LazyColumn(
+        state = listState,
         modifier = Modifier
             .fillMaxSize()
             .background(AccountsColors.Page)
@@ -153,7 +173,8 @@ private fun AccountsContent(
     ) {
         item(key = "header") { Header(onBack) }
         stickyHeader(key = "filters") { Filters(state, onTab, onSearch) }
-        if (state.pinned.isNotEmpty()) item(key = "pinned") { PinnedSection(state) }
+        // N33: نوار سنجاق‌شده‌ها هنگام جست‌وجو پنهان است.
+        if (state.pinned.isNotEmpty() && state.query.isEmpty()) item(key = "pinned") { PinnedSection(state) }
         item(key = "count") {
             Row(Modifier.fillMaxWidth().padding(start = 3.75.dp, end = 3.75.dp, top = 1.875.dp)) {
                 WebText(state.countText, 11f, AccountsColors.CountText, AccountsColors.PlainWeight, lineHeight = 16.5f)
@@ -306,45 +327,116 @@ private fun SearchField(query: String, onSearch: (String) -> Unit) {
     )
 }
 
+/** N33: برچسب آزمون تراشهٔ سنجاق‌شده (+ کلید حساب). */
+const val PINNED_CHIP_TAG = "accounts-pinned-chip-"
+
+/** N33: برچسب آزمون نوار افقی سنجاق‌شده‌ها. */
+const val PINNED_STRIP_TAG = "accounts-pinned-strip"
+
+/**
+ * N33 (۲۰۲۷-۰۱-۰۲، طراحی مالک): «سنجاق‌شده‌ها (دسترسی سریع)» یک ردیف افقی اسکرولی از تراشه‌های باریک (۳۶dp، آیکون ۱۸dp + نام تا ۱۲
+ * نویسه با «…»، ۳–۴ تراشه در عرض صفحه) با محوشدن نرم لبه‌ای که ادامه دارد؛ «×» درون تراشه نیست — لمس طولانی ⇒ پنجرهٔ کوچک
+ * «برداشتن سنجاق» روی لایهٔ منوی صفحه. شمارندهٔ «N / ۱۵» می‌ماند.
+ */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PinnedSection(state: AccountsUiState) {
     val shape = RoundedCornerShape(15.dp)
+    val actions = LocalAccountActions.current
+    var menuKey by remember(state.pinMenuKey) { mutableStateOf(state.pinMenuKey) }
     Column(
-        Modifier.fillMaxWidth().background(AccountsColors.PinnedBox, shape).border(1.dp, AccountsColors.PinnedBorder, shape).padding(8.5.dp),
-        verticalArrangement = Arrangement.spacedBy(5.625.dp),
+        Modifier.fillMaxWidth().background(AccountsColors.PinnedBox, shape).border(1.dp, AccountsColors.PinnedBorder, shape)
+            .padding(vertical = 8.5.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 3.75.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.25.dp), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.75.dp)) {
                 LucideIcon(Lucide.Pin, 11.dp, AccountsColors.PinnedIcon)
                 WebText("سنجاق‌شده‌ها (دسترسی سریع)", 10.5f, AccountsColors.PinnedLabel, FontWeight.Bold, lineHeight = 15.75f)
             }
             WebText(state.pinnedCountText, 9.5f, AccountsColors.Muted, lineHeight = 14.25f)
         }
+        val scroll = rememberScrollState()
+        val fade = with(LocalDensity.current) { 18.dp.toPx() }
         Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 1.875.dp),
-            horizontalArrangement = Arrangement.spacedBy(5.625.dp),
+            Modifier
+                .fillMaxWidth()
+                .testTag(PINNED_STRIP_TAG)
+                .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
+                .drawWithContent {
+                    drawContent()
+                    // RTL: آغاز اسکرول سمت راست است؛ لبه‌ای که تراشهٔ پنهان دارد نرم محو می‌شود.
+                    val rightHidden = scroll.value > 0
+                    val leftHidden = scroll.value < scroll.maxValue
+                    if (leftHidden) {
+                        drawRect(Brush.horizontalGradient(listOf(Color.Transparent, Color.Black), startX = 0f, endX = fade), size = Size(fade, size.height), blendMode = BlendMode.DstIn)
+                    }
+                    if (rightHidden) {
+                        drawRect(
+                            Brush.horizontalGradient(listOf(Color.Black, Color.Transparent), startX = size.width - fade, endX = size.width),
+                            topLeft = Offset(size.width - fade, 0f), size = Size(fade, size.height), blendMode = BlendMode.DstIn,
+                        )
+                    }
+                }
+                .horizontalScroll(scroll)
+                .padding(horizontal = 8.5.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             state.pinned.forEach { item ->
-                val chipShape = RoundedCornerShape(11.25.dp)
-                Row(
-                    Modifier
-                        .height(32.dp)
-                        .background(AccountsColors.ChipBg, chipShape)
-                        .border(1.dp, AccountsColors.ChipBorder, chipShape)
-                        .padding(horizontal = 10.375.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.625.dp),
+                val chipShape = RoundedCornerShape(12.dp)
+                val open = menuKey == item.key
+                OverflowMenuAnchor(
+                    open = open,
+                    onDismiss = { menuKey = null },
+                    menu = { UnpinMenu { menuKey = null; actions.onPin(item.key) } },
                 ) {
-                    if (item.bankBackground != null) BankLogo(item, 16.dp) else Emoji(item.picture, 13.125f, AccountsColors.Name)
-                    WebText(item.name, 11.25f, AccountsColors.ChipText, FontWeight.Bold, lineHeight = 14.0625f, modifier = Modifier.widthIn(max = 110.dp), overflow = TextOverflow.Ellipsis)
-                    // فاز C (C-3): «برداشتن سنجاق» (`C(K)`).
-                    val actions = LocalAccountActions.current
-                    Box(Modifier.clickable { actions.onPin(item.key) }.padding(1.875.dp)) { LucideIcon(Lucide.PinOff, 10.dp, AccountsColors.ChipUnpin) }
+                    Row(
+                        Modifier
+                            .height(36.dp)
+                            .clip(chipShape)
+                            .background(if (open) AccountsColors.PinActiveBg else AccountsColors.ChipBg)
+                            .border(1.dp, if (open) AccountsColors.PinActiveIcon else AccountsColors.ChipBorder, chipShape)
+                            .combinedClickable(onClick = {}, onLongClick = { menuKey = item.key })
+                            .semantics { contentDescription = item.name }
+                            .testTag(PINNED_CHIP_TAG + item.key)
+                            .padding(horizontal = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        if (item.bankBackground != null) {
+                            BankLogo(item, 18.dp)
+                        } else {
+                            Box(Modifier.size(18.dp), contentAlignment = Alignment.Center) { Emoji(item.picture, 13.5f, AccountsColors.Name) }
+                        }
+                        WebText(item.chipName, 11.25f, AccountsColors.ChipText, FontWeight.Bold, lineHeight = 15f)
+                    }
                 }
             }
         }
     }
 }
+
+/** N33: پنجرهٔ کوچک لمس طولانی تراشه — همان سبک منوی ⋮ صفحه، یک گزینه. */
+@Composable
+private fun UnpinMenu(onUnpin: () -> Unit) {
+    val shape = RoundedCornerShape(15.dp)
+    Column(
+        Modifier
+            .width(135.dp)
+            .shadow(25.dp, shape, ambientColor = Color(0x40000000), spotColor = Color(0x40000000))
+            .background(AccountsColors.MenuBg, shape)
+            .border(1.dp, AccountsColors.MenuBorder, shape)
+            .padding(4.75.dp),
+    ) {
+        MenuItem(Lucide.PinOff, "برداشتن سنجاق", AccountsColors.PinActiveIcon, AccountsColors.MenuText, Color.Transparent, onUnpin)
+    }
+}
+
+/** B235: ردیف/کارت منطبق با جست‌وجو — حاشیه و زمینهٔ سبز کم‌رنگ (همان رنگ‌های سنجاق فعال هر تم). */
+@Composable
+private fun Modifier.matchHighlight(matched: Boolean, radius: Dp): Modifier =
+    if (!matched) this else this.border(1.5.dp, AccountsColors.PinActiveIcon, RoundedCornerShape(radius))
 
 @Composable
 private fun PictureBox(item: AccountRowUi) {
@@ -487,7 +579,8 @@ private fun FlatCard(item: AccountRowUi, menuOpen: Boolean, onMenu: (Int) -> Uni
         modifier
             .fillMaxWidth()
             .dimmed(item.dimmed)
-            .softCard(AccountsColors.isLight, shape, AccountsColors.Card)
+            .softCard(AccountsColors.isLight, shape, if (item.matched) AccountsColors.PinActiveBg.compositeOver(AccountsColors.Card) else AccountsColors.Card)
+            .matchHighlight(item.matched, 15.dp)
             .padding(12.25.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(11.25.dp),
@@ -521,6 +614,7 @@ private fun ParentCard(
             .fillMaxWidth()
             .dimmed(item.dimmed)
             .softCard(AccountsColors.isLight, shape, AccountsColors.Card)
+            .matchHighlight(item.matched, 15.dp)
             .padding(1.dp),
     ) {
         Row(
@@ -564,7 +658,8 @@ private fun ChildRow(item: AccountRowUi, menuOpen: Boolean, last: Boolean, onMen
         modifier
             .fillMaxWidth()
             .dimmed(item.dimmed)
-            .background(AccountsColors.ChildRow, RoundedCornerShape(11.25.dp))
+            .background(if (item.matched) AccountsColors.PinActiveBg.compositeOver(AccountsColors.ChildRow) else AccountsColors.ChildRow, RoundedCornerShape(11.25.dp))
+            .matchHighlight(item.matched, 11.25.dp)
             .padding(horizontal = 11.25.dp, vertical = 7.5.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.375.dp),

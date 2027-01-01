@@ -2090,6 +2090,7 @@ private fun RecurringHost(vm: RecurringViewModel, state: RecurringUiState, onBac
         onFilter = vm::selectFilter,
         onAction = recurringActionOf(vm),
         dialogs = RecurringDialogActions.of(vm),
+        onMoveShortcut = vm::moveShortcutTo,
     )
 }
 

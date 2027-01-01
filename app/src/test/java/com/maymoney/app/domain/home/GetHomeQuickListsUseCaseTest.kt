@@ -32,14 +32,19 @@ class GetHomeQuickListsUseCaseTest {
         null, null, null, null, null, status, null, null, null,
     )
 
-    /** مثل `oe = a.filter(enabled)` و `Te = u.filter(status === "active" || !status)` با ترتیب اصلی. */
+    /**
+     * `Te = u.filter(status === "active" || !status)` با ترتیب اصلی. میانبرها: B237 (۲۰۲۷-۰۱-۰۲) کلید فعال/غیرفعال را برداشت، پس
+     * `enabled` نادیده است و همهٔ میانبرها (غیرفعال و بی‌مقدار پیشین هم) به ترتیب دیده می‌شوند (WebView: `oe = a.filter(enabled)`).
+     */
     @Test
     fun filtersLikeDashboard() = runBlocking {
         val lists = GetHomeQuickListsUseCase(
             Shortcuts(listOf(shortcut(0, "a", true), shortcut(1, "b", false), shortcut(2, "c", null), shortcut(3, "d", true))),
             Rules(listOf(rule(0, "x", "active"), rule(1, "y", null), rule(2, "z", "paused"), rule(3, "w", ""), rule(4, "v", "completed"))),
         )()
-        assertEquals(listOf("a", "d"), lists.shortcuts.map { it.name })
+        assertEquals(listOf("a", "b", "c", "d"), lists.shortcuts.map { it.name })
+        // فیلد `enabled` خود میانبر دست نمی‌خورد (قالب پشتیبان سازگار).
+        assertEquals(listOf(true, false, null, true), lists.shortcuts.map { it.enabled })
         assertEquals(listOf("x", "y", "w"), lists.recurring.map { it.title })
     }
 

@@ -37,7 +37,8 @@ import com.maymoney.app.ui.components.Lucide
 import com.maymoney.app.ui.components.LucideIcon
 
 /**
- * «میانبرهای سریع» (داشبورد `Ji` + خالی 107): نشان تعداد، دکمهٔ «تنظیم میانبرها»، کاشی‌های ۷۵dp با پیمایش افقی.
+ * «میانبرهای سریع» (داشبورد `Ji` + خالی 107): چرخ‌دندهٔ «تنظیم میانبرها» کنار «…» (B236؛ پیش‌تر نشان تعداد و قرص «تنظیم
+ * میانبرها ›»)، کاشی‌های ۷۵dp با پیمایش افقی.
  * ابعاد از computed صفحهٔ WebView در ۳۹۳dp. سایهٔ مربع آیکون (`shadow-md`) رسم نمی‌شود.
  */
 @Composable
@@ -48,10 +49,8 @@ internal fun ShortcutsWidget(items: List<ShortcutUi>, onAction: (HomeAction) -> 
         icon = Lucide.Zap,
         iconTint = HomeColors.Amber.icon,
         onHeaderClick = null,
-        badge = items.takeIf { it.isNotEmpty() }?.let { HomeFormatter.count(it.size) },
-        action = WidgetHeaderAction("تنظیم میانبرها", HomeColors.Amber.icon, labelColor = HomeColors.ShortcutsActionLabel) {
-            onAction(HomeAction.ShortcutSettings)
-        },
+        // B236 (۲۰۲۷-۰۱-۰۲): بی نشان تعداد و بی قرص «تنظیم میانبرها ›»؛ چرخ‌دندهٔ هم‌سبک «…» کنار آن.
+        onSettings = { onAction(HomeAction.ShortcutSettings) },
     ) {
         if (items.isEmpty()) {
             WidgetEmptyBox(

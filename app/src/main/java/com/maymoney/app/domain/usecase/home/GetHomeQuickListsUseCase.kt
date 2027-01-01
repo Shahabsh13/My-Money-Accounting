@@ -7,8 +7,9 @@ import com.maymoney.app.domain.repository.ShortcutRepository
 
 /**
  * فهرست‌های ویجت‌های «میانبرهای سریع» و «تراکنش‌های دوره‌ای و سررسیدها» (`oe`/`Te` داشبورد):
- * `a.filter(enabled)` و `u.filter(status === "active" || !status)`.
- * `enabled` غیربولی (در extraJson) فقط وقتی true است که بولی true باشد.
+ * همهٔ میانبرها و `u.filter(status === "active" || !status)`.
+ * B237 (۲۰۲۷-۰۱-۰۲): کلید فعال/غیرفعال میانبر برداشته شد ⇒ فیلد `enabled` نادیده گرفته می‌شود (در پایگاه و پشتیبان دست‌نخورده می‌ماند
+ * تا قالب پشتیبان سازگار بماند) و میانبرهای غیرفعال پیشین هم در داشبورد دیده می‌شوند (WebView: `a.filter(enabled)`).
  */
 class GetHomeQuickListsUseCase(
     private val shortcuts: ShortcutRepository,
@@ -16,7 +17,7 @@ class GetHomeQuickListsUseCase(
     private val loans: LoanRepository? = null,
 ) {
     suspend operator fun invoke(): HomeQuickLists = HomeQuickLists(
-        shortcuts = shortcuts.getAll().filter { it.enabled == true },
+        shortcuts = shortcuts.getAll(),
         recurring = recurring.getAll().filter { it.status.isNullOrEmpty() || it.status == "active" },
         activeLoans = loans?.getAll()?.count { it.status.isNullOrEmpty() || it.status == "active" } ?: 0,
     )

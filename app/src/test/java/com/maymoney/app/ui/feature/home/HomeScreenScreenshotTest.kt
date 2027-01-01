@@ -8,6 +8,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performSemanticsAction
@@ -179,7 +180,9 @@ class HomeScreenScreenshotTest {
         compose.onNodeWithText("امروز (ساعتی)").performSemanticsAction(SemanticsActions.OnClick)
         assertTrue(donutPeriod == com.maymoney.app.domain.model.CategoryPeriod.Today)
         compose.onNodeWithText("حقوق ماهانه").performSemanticsAction(SemanticsActions.OnClick)
-        compose.onNodeWithText("تنظیم میانبرها").performSemanticsAction(SemanticsActions.OnClick)
+        // B236: قرص «تنظیم میانبرها ›» جای خود را به چرخ‌دندهٔ کنار «…» داد (همان کنش).
+        compose.onNodeWithText("تنظیم میانبرها").assertDoesNotExist()
+        compose.onNodeWithContentDescription("تنظیم میانبرها").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("اجاره خانه").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("مشاهده سررسیدها").performSemanticsAction(SemanticsActions.OnClick)
         assertTrue(shortcut?.to == "حقوق" && shortcut?.type == "income")

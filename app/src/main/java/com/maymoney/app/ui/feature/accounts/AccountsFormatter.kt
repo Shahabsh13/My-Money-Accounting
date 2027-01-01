@@ -22,7 +22,13 @@ class AccountsFormatter(
     fun detail(item: PickerAccount, childCount: Int): String? =
         if (childCount > 0) AccountCodeDisplay.detailCount(childCount) else null
 
-    fun row(item: PickerAccount, key: Int, childCount: Int = 0, withDescription: Boolean = true) = AccountRowUi(
+    /** N33 (۲۰۲۷-۰۱-۰۲): نام تراشهٔ سنجاق‌شده حداکثر [CHIP_NAME_MAX] نویسه، بیشتر ⇒ بریده با «…». */
+    fun chipName(name: String): String {
+        val n = name.trim()
+        return if (n.length <= CHIP_NAME_MAX) n else n.take(CHIP_NAME_MAX).trimEnd() + "…"
+    }
+
+    fun row(item: PickerAccount, key: Int, childCount: Int = 0, withDescription: Boolean = true, matched: Boolean = false) = AccountRowUi(
         key = key,
         name = item.account.name.orEmpty(),
         picture = item.account.picture.orEmpty(),
@@ -33,6 +39,8 @@ class AccountsFormatter(
         system = item.account.system == true,
         bankBackground = item.bankLogo?.background,
         bankLogo = item.bankLogo?.image,
+        matched = matched,
+        chipName = chipName(item.account.name.orEmpty()),
     )
 
     fun state(view: AccountsPageView, keyOf: (PickerAccount) -> Int, query: String, menuKey: Int?, themeRaw: String?) = AccountsUiState(
@@ -45,10 +53,19 @@ class AccountsFormatter(
         pinned = view.pinned.map { row(it, keyOf(it)) },
         hierarchical = view.hierarchical,
         parents = view.parents.map { p ->
-            AccountsParentUi(row(p.item, keyOf(p.item), p.childCount, withDescription = false), p.expanded, p.children.map { row(it, keyOf(it)) })
+            AccountsParentUi(
+                row(p.item, keyOf(p.item), p.childCount, withDescription = false, matched = p.item in view.highlighted),
+                p.expanded,
+                p.children.map { row(it, keyOf(it), matched = it in view.highlighted) },
+            )
         },
-        flat = view.flat.map { row(it, keyOf(it)) },
+        flat = view.flat.map { row(it, keyOf(it), matched = it in view.highlighted) },
         menuKey = menuKey,
         themeRaw = themeRaw,
     )
+
+    companion object {
+        /** N33: سقف نویسه‌های نام تراشهٔ سنجاق‌شده. */
+        const val CHIP_NAME_MAX = 12
+    }
 }

@@ -1,5 +1,19 @@
 package com.maymoney.app.ui.feature.recurring
 
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.border
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.maymoney.app.ui.feature.homewidgets.HomeWidgetsPalette
 import com.maymoney.app.ui.components.KeypadImeGuard
 import com.maymoney.app.ui.components.closeKeypadOnTextFocus
 import com.maymoney.app.ui.feature.home.softCard
@@ -7,7 +21,6 @@ import com.maymoney.app.ui.components.PROPORTIONAL_DIGITS
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -32,7 +45,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -79,7 +91,8 @@ import com.maymoney.app.ui.theme.Vazirmatn
  * صفحهٔ دوتایی فقط-خواندنی «دوره‌ای و میانبرهای سریع» (بند ۳) در تم تیره و روشن: زبانهٔ «دوره‌ای» همان `Aq` («تراکنش‌های
  * دوره‌ای») و زبانهٔ «میانبرهای سریع» همان `P9` («مدیریت میانبرها»)، با نوار زبانهٔ مشترک `__HesabnoRecurringShortcutTabs`.
  * زبانه و فیلتر فقط نمایش را عوض می‌کنند. فاز C (C-7): «تعریف جدید»، «ثبت نوبت جاری»، توقف/فعال‌سازی، ویرایش، حذف، «میانبر جدید»،
- * کلید فعال‌سازی، جابه‌جایی و حذف میانبر [onAction] را با جای قلم صدا می‌زنند (بی آن [onUnwired]) و لایه‌های نوشتن با [dialogs]. زیرعنوان سربرگ «تراکنش‌های دوره‌ای» و «مدیریت
+ * ویرایش و حذف میانبر [onAction] را با جای قلم صدا می‌زنند (B237: جابه‌جایی با لمس طولانی و کشیدن ⇒ [onMoveShortcut]؛ کلید فعال‌سازی
+ * و پیکان‌ها حذف شدند) (بی آن [onUnwired]) و لایه‌های نوشتن با [dialogs]. زیرعنوان سربرگ «تراکنش‌های دوره‌ای» و «مدیریت
  * میانبرها» مثل WebView در ۳۹۳px پنهان است. قلم ارقام (`font-mono` در WebView) وزیرمتن با `tnum` است.
  */
 @Composable
@@ -94,6 +107,10 @@ fun RecurringScreen(
     onAction: ((RecurringAction, Int) -> Unit)? = null,
     /** فاز C (C-7): لایه‌های نوشتن (فرم‌ها، انتخابگرها، پنجرهٔ حذف، پیام‌ها)؛ null ⇒ بی لایه. */
     dialogs: RecurringDialogActions? = null,
+    /** B237: رها کردن میانبر کشیده‌شده (جای قلم مبدأ، جای قلم مقصد). */
+    onMoveShortcut: ((Int, Int) -> Unit)? = null,
+    /** B237 (فقط آزمون تصویری): حالت کشیدن آغازین (ردیف در حال کشیدن، ردیف مقصد). */
+    initialShortcutDrag: Pair<Int, Int?>? = null,
 ) {
     val act: (RecurringAction, Int) -> Unit = { a, pos -> if (onAction != null) onAction(a, pos) else onUnwired(a) }
     val density = LocalDensity.current
@@ -131,9 +148,14 @@ fun RecurringScreen(
                     if (rows != null) {
                         Spacer(Modifier.height(15.dp))
                         if (rows.isEmpty()) ShortcutsEmpty(p)
+                        // B237: کشیدن با لمس طولانی دستگیره؛ رها کردن روی ردیف دیگر ⇒ [onMoveShortcut] (از جای قلم به جای ردیف مقصد).
+                        val drag = remember {
+                            ShortcutDragState().apply { initialShortcutDrag?.let { (from, to) -> dragging = from; target = to } }
+                        }
+                        drag.onMove = onMoveShortcut ?: { _, _ -> }
                         rows.forEachIndexed { i, row ->
                             if (i > 0) Spacer(Modifier.height(9.375.dp))
-                            ShortcutRowView(row, p, act)
+                            ShortcutRowView(row, p, act, drag, state.themeRaw)
                         }
                     }
                 }
@@ -559,8 +581,19 @@ private fun ShortcutsEmpty(p: RecurringPalette) {
     }
 }
 
+/**
+ * B237 (۲۰۲۷-۰۱-۰۲): ردیف «مدیریت میانبرها» بی پیکان‌های ↑↓ و بی کلید فعال/غیرفعال (همهٔ میانبرها در داشبورد دیده می‌شوند)؛ جابه‌جایی
+ * با **لمس طولانی و کشیدن** دستگیرهٔ ⠿، با همان سبک کشیدن «تنظیمات صفحه اول» (ردیف در حال کشیدن شفافیت ۰٫۴ و `scale 0.98` با حاشیهٔ
+ * بنفش، ردیف مقصد حاشیهٔ بنفش روشن؛ رنگ‌ها از [HomeWidgetsPalette]).
+ */
 @Composable
-private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, act: (RecurringAction, Int) -> Unit) {
+private fun ShortcutRowView(
+    row: ShortcutRow,
+    p: RecurringPalette,
+    act: (RecurringAction, Int) -> Unit,
+    drag: ShortcutDragState,
+    themeRaw: String?,
+) {
     val onUnwired: (RecurringAction) -> Unit = { act(it, row.position) }
     val k = when (row.kind) {
         ShortcutRowKind.INCOME -> p.ShortcutIncome
@@ -568,14 +601,47 @@ private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, act: (Recurri
         ShortcutRowKind.EXPENSE -> p.ShortcutExpense
         ShortcutRowKind.OTHER -> p.ShortcutOther
     }
-    // چیدمان flex ردیف `P9`: ستون متن (`grow min-w-0`) و کلید (`w-10`، ۳۷٫۵px) هر دو کوچک‌شدنی‌اند؛ وقتی متن جا نمی‌شود کلید
-    // به نسبت پهنا تا کف محتوایش (۲۴٫۵px) جمع می‌شود (در مرجع، ردیف‌های با زیرنویس بلند)، وگرنه ۳۷٫۵px می‌ماند.
+    val dragColors = HomeWidgetsPalette.forTheme(themeRaw)
+    val dragging = drag.dragging == row.position
+    val target = drag.target == row.position
+    val shape = RoundedCornerShape(15.dp)
+    val handle = remember { arrayOfNulls<LayoutCoordinates>(1) }
+    val current by rememberUpdatedState(drag)
     Layout(
-        modifier = Modifier.fillMaxWidth().alpha(if (row.enabled) 1f else 0.5f).softCard(p.isLight, RoundedCornerShape(15.dp), p.Box)
+        modifier = Modifier.fillMaxWidth()
+            .onGloballyPositioned { drag.rows[row.position] = it.boundsInRoot() }
+            .then(if (dragging) Modifier.alpha(0.4f).scale(0.98f) else Modifier)
+            .softCard(p.isLight, shape, if (dragging) dragColors.DragBg else p.Box)
+            .then(
+                when {
+                    dragging -> Modifier.border(1.dp, dragColors.DragBorder, shape)
+                    target -> Modifier.border(1.dp, dragColors.TargetBorder, shape)
+                    else -> Modifier
+                },
+            )
+            .testTag(SHORTCUT_ROW_TAG + row.position)
             // A-1: CSS ۱۱٫۲۵ + حاشیه = ۱۲٫۲۵؛ پایین ۱۲ تا ارتفاع ردیف به px (۳x) ۲۰۲ = ۶۷٫۳۳ شود (WebView ۶۷٫۳۷۵)، نه ۲۰۳.
             .padding(start = 12.25.dp, end = 12.25.dp, top = 12.25.dp, bottom = 12.dp),
         content = {
-            LucideIcon(Lucide.GripVertical, 18.dp, p.Grip)
+            Box(
+                Modifier.size(26.25.dp)
+                    .onGloballyPositioned { handle[0] = it }
+                    .pointerInput(row.position) {
+                        detectDragGesturesAfterLongPress(
+                            onDragStart = { current.start(row.position) },
+                            onDragEnd = { current.end() },
+                            onDragCancel = { current.cancel() },
+                            onDrag = { change, _ ->
+                                change.consume()
+                                val y = handle[0]?.takeIf { it.isAttached }?.localToRoot(change.position)?.y
+                                current.over(y?.let { yy -> current.rows.entries.firstOrNull { yy >= it.value.top && yy <= it.value.bottom }?.key })
+                            },
+                        )
+                    }
+                    .testTag(SHORTCUT_HANDLE_TAG + row.position)
+                    .semantics { contentDescription = "جابه‌جایی با لمس طولانی و کشیدن" },
+                contentAlignment = Alignment.Center,
+            ) { LucideIcon(Lucide.GripVertical, 18.dp, p.Grip) }
             Box(Modifier.size(33.75.dp).box(k.boxBg, k.boxBorder, 11.25.dp), contentAlignment = Alignment.Center) {
                 val icon = when (row.kind) {
                     ShortcutRowKind.INCOME -> Lucide.TrendingUp
@@ -596,27 +662,6 @@ private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, act: (Recurri
                 Spacer(Modifier.height(1.875.dp))
                 T(row.subtitle, 11f, p.Muted, lineHeight = 16.5f, mono = true, overflow = TextOverflow.Ellipsis)
             }
-            Box(
-                modifier = Modifier.height(22.5.dp)
-                    .box(if (row.enabled) p.ToggleOnBg else p.ToggleOffBg, if (row.enabled) p.ToggleOnBorder else p.ToggleOffBorder, 50.dp)
-                    .tap { onUnwired(RecurringAction.TOGGLE_SHORTCUT) }.padding(horizontal = 4.75.dp),
-                // `justify-end` (روشن) در RTL سمت چپ و `justify-start` (خاموش) سمت راست.
-                contentAlignment = if (row.enabled) Alignment.CenterEnd else Alignment.CenterStart,
-            ) {
-                Box(
-                    Modifier.size(15.dp).box(
-                        if (row.enabled) p.ToggleOnKnob else p.ToggleOffKnob,
-                        if (row.enabled) null else p.ToggleOffKnobBorder,
-                        50.dp,
-                    ),
-                )
-            }
-            // A-1: ستون پیکان‌ها در WebView ۴۲٫۸۷۵ (۲۰٫۵ + ۱٫۸۷۵ + ۲۰٫۵) است؛ با گردکردن جداگانهٔ هر جزء به px (۳x) ۴۳٫۳۳ می‌شد و
-            // هر ردیف ~۰٫۶dp بلندتر (رانش تجمعی). ارتفاع کل ستون یک‌بار گرد می‌شود.
-            Column(Modifier.height(42.875.dp), verticalArrangement = Arrangement.SpaceBetween) {
-                ArrowButton(Lucide.ArrowUp, row.canMoveUp, p) { onUnwired(RecurringAction.MOVE_UP) }
-                ArrowButton(Lucide.ArrowDown, row.canMoveDown, p) { onUnwired(RecurringAction.MOVE_DOWN) }
-            }
             Box(Modifier.size(26.25.dp).tap { onUnwired(RecurringAction.EDIT_SHORTCUT) }, contentAlignment = Alignment.Center) {
                 LucideIcon(Lucide.Pencil, 15.dp, p.IconButton)
             }
@@ -629,22 +674,11 @@ private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, act: (Recurri
         },
     ) { measurables, constraints ->
         val gap = 9.375.dp.roundToPx()
-        val fixed = listOf(0, 1, 4, 5, 6).map { measurables[it].measure(Constraints()) }
-        val fixedWidth = fixed.sumOf { it.width } + gap * 6
-        val avail = (constraints.maxWidth - fixedWidth).coerceAtLeast(0)
-        val toggleBasis = 37.5.dp.toPx()
-        val toggleMin = 24.5.dp.toPx()
-        val textNatural = measurables[2].maxIntrinsicWidth(Constraints.Infinity).toFloat()
-        val toggleWidth = if (textNatural + toggleBasis <= avail) {
-            toggleBasis
-        } else {
-            val overflow = textNatural + toggleBasis - avail
-            (toggleBasis - overflow * toggleBasis / (textNatural + toggleBasis)).coerceAtLeast(toggleMin)
-        }.toInt()
-        val textWidth = (avail - toggleWidth).coerceAtLeast(0)
+        val fixed = listOf(0, 1, 3, 4).map { measurables[it].measure(Constraints()) }
+        val fixedWidth = fixed.sumOf { it.width } + gap * 4
+        val textWidth = (constraints.maxWidth - fixedWidth).coerceAtLeast(0)
         val text = measurables[2].measure(Constraints(minWidth = textWidth, maxWidth = textWidth))
-        val toggle = measurables[3].measure(Constraints.fixedWidth(toggleWidth))
-        val placeables = listOf(fixed[0], fixed[1], text, toggle, fixed[2], fixed[3], fixed[4])
+        val placeables = listOf(fixed[0], fixed[1], text, fixed[2], fixed[3])
         val height = placeables.maxOf { it.height }
         layout(constraints.maxWidth, height) {
             var x = 0
@@ -656,9 +690,6 @@ private fun ShortcutRowView(row: ShortcutRow, p: RecurringPalette, act: (Recurri
     }
 }
 
-@Composable
-private fun ArrowButton(icon: Lucide, enabled: Boolean, p: RecurringPalette, onClick: () -> Unit) {
-    var m = Modifier.size(20.5.dp).alpha(if (enabled) 1f else 0.2f)
-    if (enabled) m = m.tap(onClick)
-    Box(m, contentAlignment = Alignment.Center) { LucideIcon(icon, 13.dp, p.IconButton) }
-}
+/** B237: برچسب آزمون ردیف و دستگیرهٔ میانبر (+ جای قلم). */
+const val SHORTCUT_ROW_TAG = "shortcut-row-"
+const val SHORTCUT_HANDLE_TAG = "shortcut-handle-"

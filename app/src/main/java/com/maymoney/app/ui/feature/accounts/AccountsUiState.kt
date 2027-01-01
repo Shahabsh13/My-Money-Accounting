@@ -28,4 +28,6 @@ data class AccountsUiState(
     val keypad: AmountKeypadUiState? = null,
     val dialog: AccountDialogUi? = null,
     val toast: TransactionToastUi? = null,
+    /** N33: تراشهٔ سنجاق‌شده‌ای که پنجرهٔ کوچک «برداشتن سنجاق» آن (با لمس طولانی) باز است؛ پیش‌فرض هیچ (آزمون‌ها مستقیم می‌دهند). */
+    val pinMenuKey: Int? = null,
 )

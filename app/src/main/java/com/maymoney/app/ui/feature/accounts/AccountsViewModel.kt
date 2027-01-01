@@ -48,6 +48,8 @@ class AccountsViewModel(
     private var group: String = AccountsPageRules.INITIAL_GROUP
     private var query: String = ""
     private var expanded: List<LegacyId> = emptyList()
+    /** B235: سرگروه‌هایی که در همین جست‌وجو لمس شده‌اند (باز/بستهٔ برعکس)؛ با خالی شدن جست‌وجو پاک می‌شود. */
+    private var searchToggles: Set<LegacyId> = emptySet()
     private var menuKey: Int? = null
     private var themeRaw: String? = null
 
@@ -76,6 +78,7 @@ class AccountsViewModel(
         group = AccountsPageRules.INITIAL_GROUP
         query = ""
         expanded = emptyList()
+        searchToggles = emptySet()
         menuKey = null
         closeAll()
         refresh()
@@ -95,19 +98,28 @@ class AccountsViewModel(
     fun selectTab(id: String) {
         group = id
         expanded = emptyList()
+        searchToggles = emptySet()
         query = ""
         menuKey = null
         publish()
     }
 
+    /** B235: با جست‌وجو سرگروه‌های زیرمجموعه‌دار منطبق خودکار باز می‌شوند؛ خالی شدن آن باز بودن پیشین را برمی‌گرداند. */
     fun search(text: String) {
         query = text
+        if (text.trim().isEmpty()) searchToggles = emptySet()
         menuKey = null
         publish()
     }
 
+    /** لمس سرگروه؛ در حال جست‌وجو (B235) فقط همان سرگروه را در این جست‌وجو برعکس می‌کند و باز بودن دستی پیشین دست نمی‌خورد. */
     fun toggle(key: Int) {
-        expanded = AccountsPageRules.toggle(expanded, items.getOrNull(key)?.account?.id)
+        val id = items.getOrNull(key)?.account?.id
+        if (query.trim().isNotEmpty()) {
+            if (id != null) searchToggles = if (id in searchToggles) searchToggles - id else searchToggles + id
+        } else {
+            expanded = AccountsPageRules.toggle(expanded, id)
+        }
         menuKey = null
         publish()
     }
@@ -541,7 +553,7 @@ class AccountsViewModel(
     }
 
     private fun publish() {
-        val view = AccountsPageRules.view(items, group, query, expanded)
+        val view = AccountsPageRules.view(items, group, query, expanded, autoExpand = true, searchToggles = searchToggles)
         _state.value = formatter.state(view, { keys[it] ?: -1 }, query, menuKey, themeRaw).copy(
             form = form?.let(::formUi),
             bankPicker = if (form != null) bankPickerUi() else null,

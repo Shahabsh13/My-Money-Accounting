@@ -377,6 +377,12 @@ class RecurringViewModel(
         viewModelScope.launch { if (edit.move(position, delta)) afterWrite(null) { it } }
     }
 
+    /** B237: رها کردن میانبر کشیده‌شده از جای [from] روی ردیف [to]. */
+    fun moveShortcutTo(from: Int, to: Int) {
+        val edit = editShortcuts ?: return
+        viewModelScope.launch { if (edit.moveTo(from, to)) afterWrite(null) { it } }
+    }
+
     /** سطل ردیف ⇒ «حذف میانبر؟». */
     fun askDeleteShortcut(position: Int) = _state.update { it.copy(shortcutDelete = position) }
 

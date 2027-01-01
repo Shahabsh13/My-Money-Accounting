@@ -145,6 +145,8 @@ internal fun WidgetCard(
     compact: Boolean = false,
     badgeStyle: WidgetBadgeStyle = WidgetBadgeStyle.Plain,
     iconContent: (@Composable () -> Unit)? = null,
+    /** B236: دکمهٔ چرخ‌دندهٔ تنظیمات کنار «…» (هم‌اندازه و هم‌سبک آن)؛ null ⇒ نیست. */
+    onSettings: (() -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     // نمونهٔ طراحی (مالک ۲۰۲۶-۱۲-۳۰): گوشهٔ کارت ۱۶dp (پیش‌تر ۲۲٫۵).
@@ -156,7 +158,8 @@ internal fun WidgetCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .then(if (onHeaderClick != null) Modifier.clickable(onClick = onHeaderClick) else Modifier)
-                    .padding(end = 30.dp, bottom = 11.25.dp),
+                    // جای دکمهٔ «…» (و با B236 چرخ‌دنده کنارش) در لبهٔ چپ سربرگ.
+                    .padding(end = if (onSettings != null) WIDGET_HEADER_END_WITH_SETTINGS else 30.dp, bottom = 11.25.dp),
                 verticalAlignment = if (compact) Alignment.Top else Alignment.CenterVertically,
                 horizontalArrangement = if (compact) Arrangement.spacedBy(6.dp) else Arrangement.SpaceBetween,
             ) {
@@ -207,8 +210,15 @@ internal fun WidgetCard(
         }
         // absolute left-2.5 top-2.5 (نسبت به لبهٔ داخلی border).
         WidgetMenuButton(menuKey, Modifier.align(Alignment.TopEnd).padding(top = 10.375.dp, end = 10.375.dp))
+        // B236: چرخ‌دنده در همان ردیف، کنار «…» (فاصلهٔ ۶dp).
+        if (onSettings != null) {
+            WidgetSettingsButton(onSettings, Modifier.align(Alignment.TopEnd).padding(top = 10.375.dp, end = 10.375.dp + WIDGET_MENU_BUTTON_SIZE + 6.dp))
+        }
     }
 }
+
+/** B236: پهنای کنار سربرگ وقتی «…» و چرخ‌دنده هر دو هستند (۳۰ + دکمهٔ ۲۹٫۲۵ + فاصلهٔ ۶). */
+private val WIDGET_HEADER_END_WITH_SETTINGS = 30.dp + WIDGET_MENU_BUTTON_SIZE + 6.dp
 
 /** دکمهٔ عنوان ویجت («تنظیم میانبرها»، «مشاهده سررسیدها»…)؛ فشرده با CSS اسکریپت 127. */
 @Composable

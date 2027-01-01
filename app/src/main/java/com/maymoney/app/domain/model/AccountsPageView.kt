@@ -13,4 +13,6 @@ data class AccountsPageView(
     val pinned: List<PickerAccount>,
     val parents: List<AccountsPageParent>,
     val flat: List<PickerAccount>,
+    /** B235: سرفصل‌های منطبق با جست‌وجو برای برجسته‌سازی (فقط با `autoExpand` و جست‌وجوی ناخالی؛ وگرنه خالی). */
+    val highlighted: Set<PickerAccount> = emptySet(),
 )

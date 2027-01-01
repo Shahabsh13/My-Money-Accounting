@@ -43,5 +43,22 @@ class EditShortcutsUseCase(
 
     suspend fun move(position: Int, delta: Int): Boolean = repository.move(position, delta)
 
+    /**
+     * B237 (۲۰۲۷-۰۱-۰۲): کشیدن و رها کردن — میانبر [from] به جای [to] می‌رود و بقیه یک خانه جابه‌جا می‌شوند (مثل `drop` «تنظیمات صفحه
+     * اول»)، با جابه‌جایی‌های همسایهٔ پیاپی همان [move] (هر گام یک تراکنش؛ ترتیب همیشه معتبر است).
+     */
+    suspend fun moveTo(from: Int, to: Int): Boolean {
+        if (from == to) return false
+        val step = if (to > from) 1 else -1
+        var at = from
+        var moved = false
+        while (at != to) {
+            if (!repository.move(at, step)) break
+            moved = true
+            at += step
+        }
+        return moved
+    }
+
     suspend fun delete(position: Int): Boolean = repository.deleteAt(position)
 }
