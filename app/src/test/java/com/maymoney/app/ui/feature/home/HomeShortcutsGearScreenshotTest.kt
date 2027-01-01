@@ -65,9 +65,10 @@ class HomeShortcutsGearScreenshotTest {
         compose.onNodeWithText("۳").assertDoesNotExist()
         val gear = compose.onNodeWithContentDescription("تنظیم میانبرها").getUnclippedBoundsInRoot()
         val menu = compose.onNodeWithContentDescription(HomeWidgetsText.MENU_TITLE).getUnclippedBoundsInRoot()
-        assertEquals("same size", menu.right - menu.left, gear.right - gear.left)
-        assertEquals("same size", menu.bottom - menu.top, gear.bottom - gear.top)
-        assertEquals("same row", menu.top, gear.top)
+        // هم‌اندازه و هم‌ردیف (تا گرد کردن px).
+        assertEquals("same width", (menu.right - menu.left).value, (gear.right - gear.left).value, 0.5f)
+        assertEquals("same height", (menu.bottom - menu.top).value, (gear.bottom - gear.top).value, 0.5f)
+        assertEquals("same row", menu.top.value, gear.top.value, 0.5f)
         assertTrue("gear beside «…» (to its right in RTL)", gear.left >= menu.right && gear.left - menu.right <= 8.dp)
         val root = compose.activity.window.decorView.rootView
         val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
