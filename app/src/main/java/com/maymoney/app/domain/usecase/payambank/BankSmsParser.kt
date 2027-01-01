@@ -200,9 +200,12 @@ object BankSmsParser {
         return null
     }
 
-    /** `parseCustom(text, template)`. */
+    /**
+     * `parseCustom(text, template)`. N31: الگوی ساخته‌شده در فرم تازه (چیدمان `smsLayout` در `extraJson`) اول با چیدمان سطرهایش
+     * ([SmsPatternLayout.parse]) خوانده می‌شود؛ الگوی بی چیدمان یا سطری که نخواند ⇒ همان `extract` پیشین.
+     */
     fun parseCustom(text: String, template: SmsPattern): ParsedSms? =
-        result(text, extract(text, template), template.bankName.orEmpty(), template.id, true)
+        SmsPatternLayout.parse(text, template) ?: result(text, extract(text, template), template.bankName.orEmpty(), template.id, true)
 
     /**
      * `T1(text, patterns, sender)`: کمتر از ۵ نویسه ⇒ null؛ نخستین الگو با `bankName` رشته‌ای که بانک شناخته‌شده‌اش (پس از حذف

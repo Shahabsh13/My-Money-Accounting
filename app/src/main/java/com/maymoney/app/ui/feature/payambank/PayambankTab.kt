@@ -1,4 +1,7 @@
 package com.maymoney.app.ui.feature.payambank
 
-/** زبانه‌های `zq` (`l`): «صندوق پیامک‌ها»، «پردازش و تست پیامک»، «الگوهای پیامک». */
-enum class PayambankTab { INBOX, ANALYZER, PATTERNS }
+/**
+ * زبانه‌های `zq` (`l`): «صندوق پیامک‌ها» و «الگوهای پیامک». N31 (تأیید مالک ۲۰۲۷-۰۱-۰۱): زبانهٔ «پردازش و تست پیامک» برداشته شد؛ همان
+ * پردازش در برگهٔ «افزودن پیامک دستی» صندوق و فرم «ارسال الگوی جدید» است.
+ */
+enum class PayambankTab { INBOX, PATTERNS }

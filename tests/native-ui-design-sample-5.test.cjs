@@ -72,7 +72,7 @@ test('UI-M5: primary buttons in the UI-M1 submit style, confirm dialogs use AppB
     'homewidgets/HomeWidgetsDialog.kt': /\.appButtonSurface\(p\.SaveBg, RoundedCornerShape\(15\.dp\)\)/,
     'transactions/RefundReceiptDialog.kt': /\.appButtonSurface\(p\.EmeraldSolid, RoundedCornerShape\(11\.25\.dp\)\)/,
     'cheques/ChequeDialogs.kt': /\.appButtonSurface\(p\.SaveBg, RoundedCornerShape\(11\.25\.dp\), f\.canSave\)/,
-    'payambank/PayambankWriteViews.kt': /\.appButtonSurface\(w\.Primary, RoundedCornerShape\(11\.25\.dp\)\)/,
+    'payambank/PayambankN31Views.kt': /\.appButtonSurface\(w\.Primary, RoundedCornerShape\(11\.25\.dp\)\)/, // N31: «افزودن به صندوق» برگهٔ «افزودن پیامک دستی»
   };
   for (const [f, re] of Object.entries(surfaced)) assert.match(code(`${feature}/${f}`), re, f);
   // دکمهٔ تأیید صفحه‌کلید مبلغ: سایهٔ نرم هم‌رنگ و بی حاشیهٔ سنگین؛ اندازه همان ۴۸dp.

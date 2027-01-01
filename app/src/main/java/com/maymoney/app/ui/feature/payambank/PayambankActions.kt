@@ -36,4 +36,15 @@ data class PayambankActions(
     val onForgetLearned: (bankKey: String, suffix: String) -> Unit = { _, _ -> },
     val onUnignoreSuffix: (bankKey: String, suffix: String) -> Unit = { _, _ -> },
     val onBankIgnored: (bankKey: String, ignored: Boolean) -> Unit = { _, _ -> },
+    /** N31: برگهٔ «افزودن پیامک دستی» (باز/بسته). */
+    val onManual: (Boolean) -> Unit = {},
+    /** N31: فرم تازهٔ الگو: متن چسبانده/تایپ‌شده، «چسباندن از حافظه»، اصلاح یک بخش و نوع. */
+    val onPatternText: (String) -> Unit = {},
+    val onPatternPaste: () -> Unit = {},
+    val onPatternField: (field: com.maymoney.app.domain.model.SmsField, value: String) -> Unit = { _, _ -> },
+    val onPatternType: (String) -> Unit = {},
+    val onPatternDescription: (String) -> Unit = {},
+    /** N31: بخش «بانک‌های شناخته‌شده»: «افزودن شماره» و «ساخت الگو از این نمونه». */
+    val onAddSender: (bankKey: String, sender: String) -> Unit = { _, _ -> },
+    val onPatternFromLatest: (bankKey: String) -> Unit = {},
 )

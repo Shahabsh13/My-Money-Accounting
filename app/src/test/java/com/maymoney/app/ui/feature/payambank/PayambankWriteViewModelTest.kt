@@ -92,7 +92,9 @@ class PayambankWriteViewModelTest {
     @Test
     fun analyzerParsesAddsAndCreatesPatterns() {
         val f = PayambankWriteTestData.viewModel()
-        f.vm.selectTab(PayambankTab.ANALYZER)
+        // N31: زبانهٔ «پردازش و تست پیامک» برداشته شد؛ همان پردازشگر در برگهٔ «افزودن پیامک دستی».
+        f.vm.setManualOpen(true)
+        assertTrue(f.vm.state.value.manualOpen)
         f.vm.setAnalyzerText("بانک صادرات ایران\nخرید پایانه فروشگاهی\nمبلغ: ۴۵۰,۰۰۰ ریال\nمانده: ۵,۲۰۰,۰۰۰ ریال")
         val r = f.vm.state.value.analyzer.result!!
         assertEquals("بانک صادرات ایران", r.bankName)
@@ -104,6 +106,7 @@ class PayambankWriteViewModelTest {
         assertTrue(f.vm.state.value.analyzer.result!!.incomeSelected)
         f.vm.addAnalysis()
         assertEquals(PayambankTab.INBOX, f.vm.state.value.tab)
+        assertFalse("«افزودن به صندوق» closes the sheet", f.vm.state.value.manualOpen)
         assertEquals(6, f.inbox.items.size)
         assertEquals("income", f.inbox.items[0].type)
         val json = BankSmsJsonMapper.toJson(f.inbox.items[0])
@@ -122,8 +125,11 @@ class PayambankWriteViewModelTest {
         assertTrue(f.vm.state.value.analyzer.unknown)
         f.vm.patternFromAnalyzer()
         assertEquals(PayambankTab.PATTERNS, f.vm.state.value.tab)
+        assertFalse(f.vm.state.value.manualOpen)
         assertTrue(f.vm.state.value.patternForm.open)
         assertTrue(f.vm.state.value.patternForm.draft.sampleSms.startsWith("بلوبانک"))
+        // N31: the new form detects the parts of the same text at once.
+        assertEquals("۶,۵۰۰,۰۰۰", f.vm.state.value.patternForm.fields!!.amount)
         f.vm.paste(null)
         assertEquals(PayambankViewModel.PASTE_UNAVAILABLE, f.vm.state.value.analyzer.status)
         f.vm.paste("  ")
@@ -163,6 +169,39 @@ class PayambankWriteViewModelTest {
         assertEquals(2, f.patterns.items.size)
         assertEquals(BankSmsWriteRules.TOAST_PATTERN_DELETED, f.vm.state.value.toast!!.text)
         assertEquals(0, f.stored.writes)
+    }
+
+    /** N31: فرم تازه — چسباندن ⇒ بخش‌های تشخیص‌داده‌شده ⇒ اصلاح ⇒ الگوی ساخته از جای بخش‌ها (قالب مهر ایران). */
+    @Test
+    fun newPatternFormDetectsEditsAndSavesALayoutPattern() {
+        val f = PayambankWriteTestData.viewModel(withPatterns = true)
+        f.vm.selectTab(PayambankTab.PATTERNS)
+        f.vm.setPatternFormOpen(true)
+        f.vm.pastePattern(null)
+        assertEquals(PayambankViewModel.PASTE_UNAVAILABLE, f.vm.state.value.toast!!.text)
+        assertNull(f.vm.state.value.patternForm.fields)
+        val mehr = "300415873209\n1,250,000-\n1405/10/10-21:47\nمانده:6,018,440"
+        f.vm.pastePattern(mehr)
+        val d = f.vm.state.value.patternForm.fields!!
+        assertEquals("۱,۲۵۰,۰۰۰", d.amount)
+        assertEquals("۶,۰۱۸,۴۴۰", d.balance)
+        assertEquals("۳۰۰۴۱۵۸۷۳۲۰۹", d.account)
+        assertEquals("expense", d.type)
+        assertEquals("", d.bankName)
+        // no sender and no bank name in the text ⇒ the user types the sender and picks the bank
+        f.vm.setPatternField(com.maymoney.app.domain.model.SmsField.SENDER, "B.QMEHRIRAN")
+        f.vm.chooseBank("بانک قرض‌الحسنه مهر ایران", "مهر ایران")
+        f.vm.setPatternDescription("قسط وام")
+        f.vm.submitPattern()
+        assertEquals(BankSmsWriteRules.patternSavedToast("بانک قرض‌الحسنه مهر ایران"), f.vm.state.value.toast!!.text)
+        val saved = f.patterns.items[0]
+        assertEquals("pat-1766400000000", saved.id)
+        assertTrue(saved.extraJson!!.contains("smsLayout"))
+        assertFalse(f.vm.state.value.patternForm.open)
+        assertNull(f.vm.state.value.patternForm.fields)
+        // the sample itself went to the inbox through the new pattern (same sender)
+        assertEquals("pat-1766400000000", BankSmsJsonMapper.toJson(f.inbox.items[0])["matchedPatternId"].toString().trim('"'))
+        assertEquals("قسط وام", f.inbox.items[0].description)
     }
 
     @Test

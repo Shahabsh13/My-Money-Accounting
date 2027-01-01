@@ -120,7 +120,7 @@ test('B203: remaining cancel/secondary buttons use the approved tonal secondary 
     'backup/BackupActionsUi.kt': /\.appButtonTonal\(a\.PinCancelText, /, 'backup/BackupScreen.kt': /\.appButtonTonal\(p\.CutText, /, // N20: «خروج از حساب» (the SAF «تغییر مسیر» button is gone)
     'budgets/BudgetFormScreen.kt': /\.appButtonTonal\(p\.CancelText, /, 'cheques/ChequeDialogs.kt': /\.appButtonTonal\(p\.CancelText, /,
     'exported/ExportedFilesScreen.kt': /\.appButtonTonal\(p\.CancelText, /, 'fiscal/FiscalDialogs.kt': /Modifier\.appButtonTonal\(color, /,
-    'loans/LoanDialogs.kt': /\.appButtonTonal\(p\.CancelText, /, 'payambank/PayambankWriteViews.kt': /\.appButtonTonal\(w\.Label, /,
+    'loans/LoanDialogs.kt': /\.appButtonTonal\(p\.CancelText, /, 'payambank/PayambankN31Views.kt': /\.appButtonTonal\(w\.Label, /, // N31: «انصراف» فرم تازهٔ الگو
     'recurring/RecurringOverlays.kt': /\.appButtonTonal\(p\.Sub, /, 'reports/FinancialSummaryScreen.kt': /\.appButtonTonal\(p\.CancelText, /,
     'reports/ReportRangePickerSheet.kt': /\.appButtonTonal\(extras\.CancelText, /, 'transactions/TransactionActionDialogs.kt': /\.appButtonTonal\(text, /,
   };

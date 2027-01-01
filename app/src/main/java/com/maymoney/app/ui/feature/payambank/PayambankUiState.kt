@@ -41,4 +41,6 @@ data class PayambankUiState(
     val accountSheet: SmsAccountSheetUi? = null,
     /** N29: بخش «بانک‌های شناخته‌شده» زبانهٔ «الگوهای پیامک». */
     val bankSettings: List<SmsBankSettingsUi> = emptyList(),
+    /** N31: برگهٔ «افزودن پیامک دستی» زبانهٔ صندوق باز است (متن و نتیجه در [analyzer]). */
+    val manualOpen: Boolean = false,
 )

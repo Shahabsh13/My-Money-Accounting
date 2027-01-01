@@ -488,6 +488,8 @@ class AppContainer(context: Context, private val databaseName: String = AppDatab
             store = smsCaptureRepository,
             newSmsId = { editBankSms.newId() },
             newNoticeId = { java.util.UUID.randomUUID().toString() },
+            // N31: «آخرین پیامک پیدا‌شده» هر بانک و فرستندهٔ متن چسبانده (بی READ_SMS خالی).
+            deviceInbox = { deviceSmsRepository.inbox(com.maymoney.app.domain.usecase.payambank.BankSmsIngestRules.DEVICE_LIMIT) { true } },
         )
     }
 

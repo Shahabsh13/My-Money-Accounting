@@ -45,6 +45,8 @@ class SmsCaptureUseCase(
     private val newNoticeId: () -> String,
     private val now: () -> Long = System::currentTimeMillis,
     private val zone: () -> ZoneId = ZoneId::systemDefault,
+    /** N31: صندوق پیامک گوشی (بی `READ_SMS` خالی) برای «آخرین پیامک پیدا‌شده» و فرستندهٔ متن چسبانده؛ null ⇒ فقط صندوق پیامبانک. */
+    private val deviceInbox: (suspend () -> List<com.maymoney.app.domain.model.DeviceSms>)? = null,
 ) {
     /** «پیامک‌ها» در «مدیریت دسترسی‌ها» خاموش نیست (B171). */
     suspend fun settingOn(): Boolean {
@@ -55,6 +57,56 @@ class SmsCaptureUseCase(
     private suspend fun notificationsOn(): Boolean = settings.getStoredPermissions().flags["notifications"] != false
 
     private fun banks() = SmsBankCatalog.withSenders(store.senders())
+
+    /** N31: کتابخانهٔ بانک‌ها با شماره‌فرستنده‌هایی که کاربر گذاشته (تشخیص خودکار فرم الگو). */
+    fun bankProfiles(): List<com.maymoney.app.domain.model.SmsBankProfile> = banks()
+
+    private suspend fun device(): List<com.maymoney.app.domain.model.DeviceSms> =
+        deviceInbox?.let { runCatching { it() }.getOrNull() }.orEmpty()
+
+    /** N31: فرستندهٔ همین متن در صندوق گوشی (یا پیامک‌های نامفهوم)؛ نبود ⇒ null. */
+    suspend fun senderOf(text: String): String? {
+        val body = BankSmsParser.normalize(text)
+        if (body.isEmpty()) return null
+        device().firstOrNull { BankSmsParser.normalize(it.body) == body }?.address?.takeIf { it.isNotBlank() }?.let { return it }
+        return store.suspicious().firstOrNull { BankSmsParser.normalize(it.body) == body }?.sender?.takeIf { it.isNotBlank() }
+    }
+
+    /**
+     * N31: «افزودن شماره» برای بانک [bankKey]: شمارهٔ فرستنده (بی فاصله) در همان تنظیم‌های همین دستگاه (`sms_capture_senders`)؛ پیامک‌های آن
+     * شماره هم به همین بانک نسبت داده می‌شود. false ⇒ شماره یا بانک نامعتبر.
+     */
+    fun addSender(bankKey: String, sender: String): Boolean {
+        val clean = sender.trim().replace(Regex("[\\s\u200C]+"), "")
+        if (clean.isEmpty() || clean.length > 24) return false
+        val profile = SmsBankCatalog.banks.firstOrNull { SmsCaptureRules.bankKey(it.name) == bankKey } ?: return false
+        store.setSender(clean, profile.id)
+        return true
+    }
+
+    /** N31: آخرین پیامک پیدا‌شدهٔ هر بانک (کلید بانک ⇒ پیامک). */
+    private suspend fun latestByBank(catalog: List<com.maymoney.app.domain.model.SmsBankProfile>): Map<String, com.maymoney.app.domain.model.SmsLatest> {
+        val out = mutableMapOf<String, com.maymoney.app.domain.model.SmsLatest>()
+        fun offer(key: String?, item: com.maymoney.app.domain.model.SmsLatest) {
+            if (key == null) return
+            val old = out[key]
+            if (old == null || (old.timestamp ?: Long.MIN_VALUE) < (item.timestamp ?: Long.MIN_VALUE)) out[key] = item
+        }
+        for (sms in device()) {
+            val body = sms.body ?: continue
+            if (!SmsCaptureRules.looksLikeTransaction(body) || BankSmsParser.isOtp(body)) continue
+            val bank = BankSmsParser.identify(body, sms.address, catalog) ?: continue
+            offer(SmsCaptureRules.bankKey(bank.name), com.maymoney.app.domain.model.SmsLatest(sms.address, sms.date?.takeIf { it > 0 }, null, body))
+        }
+        for (s in store.suspicious()) offer(SmsCaptureRules.bankKey(s.bankName), com.maymoney.app.domain.model.SmsLatest(s.sender, s.timestamp, null, s.body))
+        // صندوق پیامبانک (تازه‌ترین اول) فقط برای بانکی که از گوشی چیزی ندارد.
+        for (r in page.getMessages()) {
+            val key = SmsCaptureRules.bankKey(r.bankName) ?: continue
+            val body = r.rawText?.takeIf { it.isNotBlank() } ?: continue
+            if (key !in out) out[key] = com.maymoney.app.domain.model.SmsLatest(null, SmsCaptureRules.receivedMillis(r.key), r.receivedAt, body)
+        }
+        return out
+    }
 
     private suspend fun visiblePatterns() = BankSmsWriteRules.visiblePatterns(patterns.getAll())
 
@@ -198,6 +250,7 @@ class SmsCaptureUseCase(
         val catalog = banks()
         val ignoredSuffixBanks = ignored.suffixes.map { it.substringBefore('#') }.toSet()
         val keys = (SmsCaptureRules.sampleBanks(accounts, catalog).map { it.key } + learned.map { it.bankKey } + ignored.banks + ignoredSuffixBanks).distinct()
+        val latest = latestByBank(catalog)
         return keys.mapNotNull { key ->
             val profile = catalog.firstOrNull { SmsCaptureRules.bankKey(it.name) == key } ?: return@mapNotNull null
             SmsBankSettings(
@@ -209,6 +262,8 @@ class SmsCaptureUseCase(
                 ignoredSuffixes = ignored.suffixes.filter { it.substringBefore('#') == key }.map { it.substringAfter('#') },
                 ignored = key in ignored.banks,
                 accountCount = SmsCaptureRules.definedAccounts(key, accounts).size,
+                catalogId = profile.id,
+                latest = latest[key],
             )
         }
     }

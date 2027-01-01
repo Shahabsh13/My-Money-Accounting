@@ -164,6 +164,23 @@ object SmsCaptureRules {
         return body.any { it in '0'..'9' || it in '۰'..'۹' || it in '٠'..'٩' }
     }
 
+    /** N31: زمان میلی‌ثانیهٔ پیامک رسیده از شناسهٔ `native-sms-<زمان>` (شناسهٔ صندوق/کهنه ⇒ null). */
+    fun receivedMillis(id: String?): Long? {
+        val ms = id?.takeIf { it.startsWith(RECEIVED_ID_PREFIX) }?.removePrefix(RECEIVED_ID_PREFIX)?.toLongOrNull() ?: return null
+        return ms.takeIf { it >= MIN_EPOCH_MS }
+    }
+
+    /** N31: برچسب «۱۴۰۵/۱۰/۱۰ · ۲۱:۴۷» آخرین پیامک بانک (رقم فارسی، منطقهٔ زمانی گوشی). */
+    fun latestLabel(timestamp: Long?, receivedAt: String?, zone: ZoneId): String {
+        if (timestamp == null || timestamp < MIN_EPOCH_MS) return receivedAt.orEmpty()
+        val t = Instant.ofEpochMilli(timestamp).atZone(zone).toLocalTime()
+        val time = com.maymoney.app.domain.JalaliCalendar.toPersianDigits("%02d:%02d".format(Locale.ROOT, t.hour, t.minute))
+        val date = BankSmsIngestRules.receivedAt(timestamp, zone).split('/').let { p ->
+            if (p.size == 3) p[0] + "/" + p[1].padStart(2, '۰') + "/" + p[2].padStart(2, '۰') else p.joinToString("/")
+        }
+        return "$date · $time"
+    }
+
     /** ساعت «HH:mm:ss» پیامک رسیده از شناسهٔ `native-sms-<زمان میلی‌ثانیه>`؛ شناسهٔ صندوق (`_id` کوچک) ⇒ null. */
     fun timeFromId(id: String?, zone: ZoneId): String? {
         val ms = id?.takeIf { it.startsWith(RECEIVED_ID_PREFIX) }?.removePrefix(RECEIVED_ID_PREFIX)?.toLongOrNull() ?: return null

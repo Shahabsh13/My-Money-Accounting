@@ -13,4 +13,10 @@ data class SmsBankSettingsUi(
     val ignoredSuffixes: List<SmsLearnedRowUi>,
     val ignored: Boolean,
     val accountsText: String,
+    /** N31: «افزودن شماره» ممکن است (بانک در کتابخانهٔ پیامک). */
+    val canAddSender: Boolean = false,
+    /** N31: «آخرین پیامک پیدا‌شده»: فرستنده، تاریخ · ساعت و متن؛ [latestBody] null ⇒ «هنوز پیامکی از این بانک پیدا نشده». */
+    val latestSender: String? = null,
+    val latestLabel: String = "",
+    val latestBody: String? = null,
 )

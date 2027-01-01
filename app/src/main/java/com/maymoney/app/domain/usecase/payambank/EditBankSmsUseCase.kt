@@ -64,6 +64,26 @@ class EditBankSmsUseCase(
         return result
     }
 
+    /**
+     * N31: «ثبت و فعال‌سازی الگو» فرم تازه: الگو از جای بخش‌های (شاید اصلاح‌شدهٔ) [fields] ([SmsPatternLayout.build]) در ابتدای فهرست (همان
+     * اولویت `ge`)؛ نمونه اگر با الگوهای تازه (و فرستنده‌اش) خوانده شد و هم‌متنش در صندوق نیست به ابتدای صندوق می‌رود.
+     */
+    suspend fun saveLayoutPattern(
+        fields: com.maymoney.app.domain.model.SmsPatternFields,
+        banks: List<com.maymoney.app.domain.model.SmsBankProfile> = SmsBankCatalog.banks,
+    ): SmsPatternWrite {
+        val pattern = SmsPatternLayout.build(fields, "pat-${now()}", banks) ?: return SmsPatternWrite(null, null, BankSmsWriteRules.TOAST_PATTERN_UNREADABLE)
+        val next = listOf(pattern) + patterns()
+        val current = inbox.getAll()
+        val parsed = BankSmsParser.analyze(fields.text, next, fields.sender.ifBlank { null }, banks)
+        val newInbox = if (parsed != null && current.none { it.rawText == parsed.rawText }) {
+            (listOf(BankSmsWriteRules.toSms(parsed, newSmsId())) + current).mapIndexed { i, x -> if (x.position == i) x else x.copy(position = i) }
+        } else null
+        patterns.saveAll(next)
+        newInbox?.let { inbox.replaceAll(it) }
+        return SmsPatternWrite(next, newInbox, BankSmsWriteRules.patternSavedToast(pattern.bankName.orEmpty()))
+    }
+
     /** `Ae`. */
     suspend fun deletePattern(index: Int): String? {
         val result = BankSmsWriteRules.deletePattern(patterns(), index) ?: return null

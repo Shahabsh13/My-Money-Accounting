@@ -295,4 +295,37 @@ class SmsCaptureUseCaseTest {
         use.receive("BLUBANK", blu.replace("۱٬۲۰۰", "۱٬۴۰۰"), ts + 2) { seen += it }
         assertEquals(1, seen.size)
     }
+
+    /** N31: «آخرین پیامک پیدا‌شده» هر بانک (صندوق گوشی، تازه‌ترین)، فرستندهٔ متن چسبانده و «افزودن شماره». */
+    @Test
+    fun latestSmsPerBankSenderLookupAndAddSenderN31() = runBlocking {
+        val device = listOf(
+            com.maymoney.app.domain.model.DeviceSms("native-sms-1", "BLUBANK", blu, ts - 60_000),
+            com.maymoney.app.domain.model.DeviceSms("native-sms-2", "BLUBANK", blu.replace("۱٬۲۰۰", "۲٬۵۰۰"), ts),
+            com.maymoney.app.domain.model.DeviceSms("native-sms-3", "+98912", "سلام، فردا ساعت ۱۰ جلسه داریم", ts + 1),
+        )
+        val withDevice = SmsCaptureUseCase(
+            inbox, patterns, page, settings, NotificationCenterUseCase(center), store,
+            newSmsId = { "sms-new" }, newNoticeId = { "n-${++seq}" }, now = { ts }, zone = { ZoneId.of("Asia/Tehran") },
+            deviceInbox = { device },
+        )
+        val b = withDevice.bankSettings().single { it.name == "بلوبانک" }
+        assertEquals("blu", b.catalogId)
+        assertEquals("BLUBANK", b.latest!!.sender)
+        assertEquals(ts, b.latest!!.timestamp)
+        assertTrue(b.latest!!.body.contains("۲٬۵۰۰"))
+        assertEquals("BLUBANK", withDevice.senderOf(" " + blu + "\n"))
+        assertNull(withDevice.senderOf("متن دیگر"))
+        // «افزودن شماره»: در همان تنظیم‌های فرستندهٔ کاربر؛ بانک بی کتابخانه یا شمارهٔ خالی ⇒ نه.
+        assertTrue(withDevice.addSender(SmsCaptureRules.bankKey("بلوبانک")!!, " +98 3000 0606 "))
+        assertEquals("blu", store.senders["+9830000606"])
+        assertFalse(withDevice.addSender(SmsCaptureRules.bankKey("بلوبانک")!!, "  "))
+        assertTrue(withDevice.bankSettings().single { it.name == "بلوبانک" }.senders.contains("+9830000606"))
+        // بی صندوق گوشی ⇒ از صندوق پیامبانک (بی فرستنده).
+        use.receive("BLUBANK", blu, ts)
+        val fromInbox = use.bankSettings().single { it.name == "بلوبانک" }.latest!!
+        assertNull(fromInbox.sender)
+        assertEquals(ts, fromInbox.timestamp)
+        assertEquals("۱۴۰۴/۱۰/۰۹ · ۱۶:۳۶", SmsCaptureRules.latestLabel(ts, null, ZoneId.of("Asia/Tehran")))
+    }
 }

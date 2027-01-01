@@ -7,6 +7,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
@@ -30,8 +31,8 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * نماهای نوشتنی «پیامبانک هوشمند» (فاز C، C-4b) روی JVM (Robolectric، ۳۹۳×۸۷۳dp)، هم‌نام با مرجع‌های WebView
- * `docs/references/phaseC/payambank-*` (`tools/reference-capture/screens/payambank-actions.cjs`): پنجرهٔ تأیید «پاک‌سازی»، زبانهٔ
- * «پردازش و تست پیامک» (خالی، حساب منطبق، بی‌حساب، ناشناخته)، زبانهٔ «الگوهای پیامک»، فرم الگو (عادی و نامعتبر) و برگهٔ «انتخاب
+ * `docs/references/phaseC/payambank-*` (`tools/reference-capture/screens/payambank-actions.cjs`): پنجرهٔ تأیید «پاک‌سازی»، برگهٔ
+ * «افزودن پیامک دستی» N31 (خالی، خوانده‌شده، ناشناخته ⇒ فرم تازهٔ الگو)، زبانهٔ «الگوهای پیامک»، فرم الگو (عادی و نامعتبر) و برگهٔ «انتخاب
  * بانک». تصویرها در `app/build/home-screenshots` (artifact `native-screenshots`).
  */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -69,7 +70,9 @@ class PayambankActionsScreenshotTest {
                     onAnalyzerText = vm::setAnalyzerText, onClearAnalyzer = vm::clearAnalyzer, onAnalysisType = vm::setAnalysisType,
                     onPatternFromAnalyzer = vm::patternFromAnalyzer, onPatternForm = vm::setPatternFormOpen, onDraft = vm::updateDraft,
                     onBankPicker = vm::setBankPicker, onBankSearch = vm::setBankSearch, onChooseBank = vm::chooseBank,
-                    onSubmitPattern = vm::submitPattern,
+                    onSubmitPattern = vm::submitPattern, onManual = vm::setManualOpen, onPatternText = vm::setPatternText,
+                    onPatternField = vm::setPatternField, onPatternType = vm::setPatternType, onPatternDescription = vm::setPatternDescription,
+                    onAddAnalysis = vm::addAnalysis,
                 ),
             )
         }
@@ -95,22 +98,24 @@ class PayambankActionsScreenshotTest {
 
     @Test fun clearConfirmLight() = clearConfirm("light", "light")
 
+    /** N31: برگهٔ «افزودن پیامک دستی» (به‌جای زبانهٔ «پردازش و تست پیامک»): خالی، خوانده‌شده و ناشناخته. */
     private fun analyzer(theme: String?, suffix: String) {
         val f = PayambankWriteTestData.viewModel(theme)
         show(f)
-        tap("پردازش و تست پیامک")
-        compose.onNodeWithText("تحلیل و استخراج هوشمند پیامک بانکی").assertExists()
-        capture("payambank-analyzer-$suffix.png")
-        tap("پوز صادرات")
-        compose.onNodeWithText("ثبت مستقیم تراکنش").assertExists()
-        capture("payambank-analyzer-match-$suffix.png")
-        tap("واریز ملی")
-        compose.onNodeWithText("بانک ملی ایران - واریز").assertExists()
-        capture("payambank-analyzer-nomatch-$suffix.png")
-        tap("بلوبانک سامان")
-        compose.onNodeWithText("این پیامک با الگوهای فعلی به طور دقیق شناسایی نشد").assertExists()
-        capture("payambank-analyzer-unknown-$suffix.png")
+        compose.onAllNodesWithText("پردازش و تست پیامک").assertCountEquals(0)
+        tap("افزودن پیامک دستی")
+        compose.onNodeWithText("متن پیامک بانکی را بچسبانید؛ بقیه خودکار خوانده می‌شود.").assertExists()
+        capture("payambank-manual-$suffix.png")
+        f.vm.setAnalyzerText("بانک صادرات ایران\nخرید پایانه فروشگاهی\nمبلغ: ۴۵۰,۰۰۰ ریال\nمانده: ۵,۲۰۰,۰۰۰ ریال")
+        compose.onNodeWithText("مانده پس از تراکنش:").assertExists()
+        capture("payambank-manual-parsed-$suffix.png")
+        f.vm.setAnalyzerText("بلوبانک\nانتقال کارت به کارت\nمبلغ: ۶,۵۰۰,۰۰۰ ریال")
+        compose.onNodeWithText("این پیامک با الگوهای فعلی شناسایی نشد").assertExists()
+        capture("payambank-manual-unknown-$suffix.png")
         assertEquals(0, f.inbox.writes)
+        tap("ساخت الگو از این پیامک")
+        compose.onNodeWithText("بخش‌های تشخیص‌داده‌شده").assertExists()
+        capture("payambank-pattern-filled-$suffix.png")
     }
 
     @Test fun analyzerDark() = analyzer(null, "dark")
@@ -124,12 +129,14 @@ class PayambankActionsScreenshotTest {
         compose.onNodeWithText("یادگیری الگوهای پیامک بانکی").assertExists()
         capture("payambank-patterns-$suffix.png")
         tap("ارسال الگوی جدید")
+        compose.onNodeWithText("متن پیامک را بچسبانید").assertExists()
         capture("payambank-pattern-form-$suffix.png")
         tap("ثبت و فعال‌سازی الگو")
         assertTrue(f.vm.state.value.patternForm.keywordError)
         f.vm.consumeToast()
         capture("payambank-pattern-invalid-$suffix.png")
-        tap("برای انتخاب بانک اینجا کلیک کنید...")
+        f.vm.setPatternText("300415873209\n1,250,000-\n1405/10/10-21:47\nمانده:6,018,440")
+        tap("بانک را انتخاب کنید")
         compose.onNodeWithText("بازگشت — انتخاب بانک").assertExists()
         capture("payambank-pattern-banks-$suffix.png")
         assertEquals(0, f.patterns.writes)

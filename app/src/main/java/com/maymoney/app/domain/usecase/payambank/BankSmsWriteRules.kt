@@ -50,6 +50,9 @@ object BankSmsWriteRules {
 
     fun registerToast(bankName: String?) = "مبلغ پیامک ${bankName.orEmpty()} در فرم ثبت سند آماده شد."
 
+    /** N31: الگو از بخش‌های فرم ساخته نشد (بانک انتخاب نشده یا مبلغ در متن پیامک نیست). */
+    const val TOAST_PATTERN_UNREADABLE = "الگو ساخته نشد؛ بانک را انتخاب کنید و مبلغ را همان‌طور که در پیامک آمده وارد کنید."
+
     fun patternSavedToast(bankName: String) = "الگوی پیامک «$bankName» با موفقیت ذخیره شد."
 
     /** شناسهٔ پیام برای تطبیق (`id || rawText`)، مثل `BankSmsPageMapper.record`. */

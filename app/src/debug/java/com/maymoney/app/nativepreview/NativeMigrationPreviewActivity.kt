@@ -1696,6 +1696,8 @@ private fun PayambankHost(
     if (state.tab == com.maymoney.app.ui.feature.payambank.PayambankTab.PATTERNS && state.patternForm.open) BackHandler { viewModel.setPatternFormOpen(false) }
     if (state.patternForm.pickerOpen) BackHandler { viewModel.setBankPicker(false) }
     if (state.clearConfirm) BackHandler { viewModel.dismissClear() }
+    // N31: برگهٔ «افزودن پیامک دستی».
+    if (state.manualOpen) BackHandler { viewModel.setManualOpen(false) }
     PayambankScreen(
         state = state,
         onBack = onBack,
@@ -1732,6 +1734,15 @@ private fun PayambankHost(
             onForgetLearned = viewModel::forgetLearned,
             onUnignoreSuffix = viewModel::unignoreSuffix,
             onBankIgnored = viewModel::setBankIgnored,
+            // N31: «افزودن پیامک دستی»، فرم تازهٔ الگو و کارت بانک («افزودن شماره»، «ساخت الگو از این نمونه»).
+            onManual = viewModel::setManualOpen,
+            onPatternText = viewModel::setPatternText,
+            onPatternPaste = { viewModel.pastePattern(runCatching { clipboard.getText()?.text }.getOrNull()) },
+            onPatternField = viewModel::setPatternField,
+            onPatternType = viewModel::setPatternType,
+            onPatternDescription = viewModel::setPatternDescription,
+            onAddSender = viewModel::addSender,
+            onPatternFromLatest = viewModel::patternFromLatest,
         ),
     )
 }

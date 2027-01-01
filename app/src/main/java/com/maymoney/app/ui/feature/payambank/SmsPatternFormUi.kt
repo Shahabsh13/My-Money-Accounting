@@ -14,10 +14,14 @@ data class SmsPatternFormUi(
     val pickerOpen: Boolean = false,
     val pickerSearch: String = "",
     val banks: List<SmsBankOptionUi> = emptyList(),
+    /**
+     * N31: بخش‌های «تشخیص خودکار» متن چسبانده (مقدارهای قابل اصلاح و جای هر کدام در متن)؛ null ⇒ هنوز متنی چسبانده نشده (گام ۱).
+     */
+    val fields: com.maymoney.app.domain.model.SmsPatternFields? = null,
 ) {
     override fun equals(other: Any?): Boolean = other is SmsPatternFormUi && open == other.open && draft == other.draft &&
         keywordError == other.keywordError && (bankLogo contentEquals other.bankLogo) && pickerOpen == other.pickerOpen &&
-        pickerSearch == other.pickerSearch && banks == other.banks
+        pickerSearch == other.pickerSearch && banks == other.banks && fields == other.fields
 
-    override fun hashCode(): Int = listOf(open, draft, keywordError, pickerOpen, pickerSearch, banks).hashCode()
+    override fun hashCode(): Int = listOf(open, draft, keywordError, pickerOpen, pickerSearch, banks, fields).hashCode()
 }

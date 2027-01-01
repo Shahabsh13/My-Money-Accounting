@@ -399,9 +399,13 @@ class PayambankViewModel(
         viewModelScope.launch { c.setBankIgnored(bankKey, ignored); reload(null) }
     }
 
+    /** N31: آخرین پیامک هر بانک (کلید ⇒ فرستنده، متن) برای «ساخت الگو از این نمونه». */
+    private var latestSamples: Map<String, Pair<String?, String>> = emptyMap()
+
     private suspend fun bankSettings(): List<SmsBankSettingsUi> {
         val c = capture ?: return emptyList()
         val list = runCatching { c.bankSettings() }.getOrNull().orEmpty()
+        latestSamples = list.mapNotNull { b -> b.latest?.let { b.bankKey to (it.sender to it.body) } }.toMap()
         return list.map { b ->
             SmsBankSettingsUi(
                 bankKey = b.bankKey,
@@ -412,19 +416,25 @@ class PayambankViewModel(
                 ignoredSuffixes = b.ignoredSuffixes.map { SmsLearnedRowUi(it, SmsAccountLearning.suffixLabel(it), null) },
                 ignored = b.ignored,
                 accountsText = Numbers.toPersianDigits(b.accountCount.toString()) + " حساب",
+                canAddSender = b.catalogId != null,
+                latestSender = b.latest?.sender,
+                latestLabel = b.latest?.let { SmsCaptureRules.latestLabel(it.timestamp, it.receivedAt, java.time.ZoneId.systemDefault()) }.orEmpty(),
+                latestBody = b.latest?.body,
             )
         }
     }
 
     // ── زبانهٔ «پردازش و تست پیامک» ─────────────────────────────────────────────────────────────────────────────────────
 
-    /** تایپ در کادر متن یا «نمونه‌های آماده» (`Ee`). */
+    /** تایپ در کادر متن (`Ee`؛ N31: برگهٔ «افزودن پیامک دستی»). */
     fun setAnalyzerText(text: String) {
         val edit = editBankSms ?: run { _state.update { it.copy(analyzer = it.analyzer.copy(text = text, status = "")) }; return }
+        _state.update { it.copy(analyzer = it.analyzer.copy(text = text)) }
         viewModelScope.launch {
             parsed = if (text.trim().isEmpty()) null else edit.analyze(text)
             parsedType = parsed?.type
             parsedId = edit.newId()
+            parsed?.bankName?.let { b -> SmsBankLogos.keyFor(b)?.let { k -> logo(k) } }
             _state.update { it.copy(analyzer = analyzerUi(text, "")) }
         }
     }
@@ -439,6 +449,7 @@ class PayambankViewModel(
                 parsed = edit.analyze(clip)
                 parsedType = parsed?.type
                 parsedId = edit.newId()
+                parsed?.bankName?.let { b -> SmsBankLogos.keyFor(b)?.let { k -> logo(k) } }
                 _state.update { it.copy(analyzer = analyzerUi(clip, PASTE_DONE)) }
             }
         }
@@ -467,7 +478,8 @@ class PayambankViewModel(
         viewModelScope.launch {
             val text = edit.add(p, parsedId)
             reload(text)
-            if (text == BankSmsWriteRules.TOAST_ADDED) _state.update { it.copy(tab = PayambankTab.INBOX) }
+            // N31: «افزودن به صندوق» برگهٔ «افزودن پیامک دستی» را می‌بندد.
+            if (text == BankSmsWriteRules.TOAST_ADDED) _state.update { it.copy(tab = PayambankTab.INBOX, manualOpen = false, analyzer = SmsAnalyzerUi()) }
         }
     }
 
@@ -484,17 +496,29 @@ class PayambankViewModel(
         open(BankSmsWriteRules.register(r, src.accounts, position = -1), onOpen)
     }
 
-    /** «ارسال پیامک و ساخت الگوی هوشمند جدید» (`A`): متن در فرم الگو، زبانهٔ الگوها. */
+    /**
+     * «ساخت الگو از این پیامک» (`A`؛ N31: از برگهٔ «افزودن پیامک دستی»): برگه بسته، زبانهٔ الگوها و فرم تازه با همان متن و «تشخیص خودکار».
+     */
     fun patternFromAnalyzer() {
         if (editBankSms == null) return
         val text = _state.value.analyzer.text
         _state.update {
             it.copy(
                 tab = PayambankTab.PATTERNS,
+                manualOpen = false,
                 patternForm = it.patternForm.copy(open = true, draft = it.patternForm.draft.copy(sampleSms = text)),
                 toast = toastOf(BankSmsWriteRules.TOAST_PATTERN_FROM_SMS),
             )
         }
+        detectPattern(text, null)
+    }
+
+    /** N31: برگهٔ «افزودن پیامک دستی» زبانهٔ صندوق (بستن ⇒ متن و نتیجه پاک). */
+    fun setManualOpen(open: Boolean) {
+        if (editBankSms == null) return
+        parsed = null
+        parsedType = null
+        _state.update { it.copy(manualOpen = open, analyzer = SmsAnalyzerUi()) }
     }
 
     private fun analyzerUi(text: String, status: String): SmsAnalyzerUi {
@@ -509,6 +533,10 @@ class PayambankViewModel(
                 description = it.description,
                 balanceText = it.balance?.let { b -> BankSmsPageRules.amountDigits(b.toString(), separator, signed = true) },
                 accountName = BankSmsPageRules.matchAccount(it.bankName, accounts)?.name,
+                descriptionFound = it.description != it.bankName + " - " + (if (it.type == "income") "واریز" else "برداشت"),
+                accountSuffix = Numbers.normalizeDigits(it.cardNumber ?: it.accountNumber).filter { c -> c in '0'..'9' }
+                    .takeIf { d -> d.length >= 4 }?.let { d -> Numbers.toPersianDigits("…" + d.takeLast(4)) },
+                logo = SmsBankLogos.keyFor(it.bankName)?.let { k -> logoCache[k] },
             )
         }
         return SmsAnalyzerUi(text = text, status = status, result = result, unknown = result == null && text.trim().length > 5)
@@ -521,6 +549,100 @@ class PayambankViewModel(
         if (editBankSms == null) return
         // `he(!1)` مثل WebView `_ps` را پاک نمی‌کند (حلقهٔ قرمز با باز کردن دوباره می‌ماند).
         _state.update { it.copy(patternForm = it.patternForm.copy(open = open)) }
+    }
+
+    // ── N31: فرم تازهٔ «ارسال الگوی جدید» ────────────────────────────────────────────────────────────────────────────────
+
+    private var detectSeq = 0
+
+    /** متن پیامک فرم (چسبانده یا تایپ‌شده) ⇒ «تشخیص خودکار» بخش‌ها؛ [sender] فرستندهٔ شناخته‌شده (آخرین پیامک بانک) یا null. */
+    private fun detectPattern(text: String, sender: String?) {
+        val seq = ++detectSeq
+        if (text.isBlank()) {
+            _state.update { it.copy(patternForm = it.patternForm.copy(fields = null, draft = it.patternForm.draft.copy(sampleSms = text))) }
+            return
+        }
+        viewModelScope.launch {
+            val c = capture
+            val banks = c?.bankProfiles() ?: SmsBankCatalog.banks
+            val inbox = if (sender.isNullOrBlank()) c?.let { runCatching { it.senderOf(text) }.getOrNull() } else null
+            val found = com.maymoney.app.domain.usecase.payambank.SmsPatternLayout.detect(text, sender, banks) { inbox }
+            // مقدارها با رقم فارسی نشان داده می‌شوند (جایشان در متن با نرمال‌سازی هم‌طول پیدا می‌شود).
+            val fields = found.copy(
+                amount = Numbers.toPersianDigits(found.amount), balance = Numbers.toPersianDigits(found.balance),
+                account = Numbers.toPersianDigits(found.account), date = Numbers.toPersianDigits(found.date),
+            )
+            if (seq != detectSeq) return@launch
+            _state.update { s ->
+                val form = s.patternForm
+                val bank = fields.bankName.ifEmpty { form.draft.bankName }
+                s.copy(
+                    patternForm = form.copy(
+                        fields = fields.copy(bankName = bank),
+                        draft = form.draft.copy(sampleSms = text, bankName = bank, bankKeyword = form.draft.bankKeyword.ifEmpty { if (bank.isEmpty()) "" else SmsCaptureRules.displayBank(bank) }),
+                    ),
+                )
+            }
+            val name = _state.value.patternForm.draft.bankName
+            if (name.isNotEmpty()) {
+                val logo = logo(ChequePageRules.bankLogoKey(name) ?: SmsCaptureRules.displayBank(name))
+                _state.update { s -> if (s.patternForm.draft.bankName == name) s.copy(patternForm = s.patternForm.copy(bankLogo = logo)) else s }
+            }
+        }
+    }
+
+    /** N31: کادر متن پیامک فرم الگو. */
+    fun setPatternText(text: String) {
+        if (editBankSms == null) return
+        _state.update { it.copy(patternForm = it.patternForm.copy(draft = it.patternForm.draft.copy(sampleSms = text))) }
+        detectPattern(text, null)
+    }
+
+    /** N31: «چسباندن از حافظه» فرم الگو ([clip] null ⇒ در دسترس نیست). */
+    fun pastePattern(clip: String?) {
+        when {
+            clip == null -> toast(PASTE_UNAVAILABLE)
+            clip.trim().isEmpty() -> toast(PASTE_EMPTY)
+            else -> setPatternText(clip)
+        }
+    }
+
+    /** N31: اصلاح یک بخش (مقدار تازه؛ جایش هنگام ذخیره در متن پیدا می‌شود). */
+    fun setPatternField(field: com.maymoney.app.domain.model.SmsField, value: String) = _state.update { s ->
+        val f = s.patternForm.fields ?: return@update s
+        val next = when (field) {
+            com.maymoney.app.domain.model.SmsField.SENDER -> f.copy(sender = value)
+            com.maymoney.app.domain.model.SmsField.AMOUNT -> f.copy(amount = value)
+            com.maymoney.app.domain.model.SmsField.BALANCE -> f.copy(balance = value)
+            com.maymoney.app.domain.model.SmsField.ACCOUNT -> f.copy(account = value)
+            com.maymoney.app.domain.model.SmsField.DATE -> f.copy(date = value)
+            com.maymoney.app.domain.model.SmsField.TYPE -> f.copy(type = value)
+        }
+        s.copy(patternForm = s.patternForm.copy(fields = next))
+    }
+
+    fun setPatternType(type: String) = setPatternField(com.maymoney.app.domain.model.SmsField.TYPE, type)
+
+    fun setPatternDescription(text: String) = _state.update { s ->
+        val f = s.patternForm.fields ?: return@update s
+        s.copy(patternForm = s.patternForm.copy(fields = f.copy(description = text)))
+    }
+
+    /** N31: «ساخت الگو از این نمونه» کارت بانک: فرم تازه با آخرین پیامک پیدا‌شده و فرستنده‌اش. */
+    fun patternFromLatest(bankKey: String) {
+        if (editBankSms == null) return
+        val (sender, body) = latestSamples[bankKey] ?: return
+        _state.update { it.copy(tab = PayambankTab.PATTERNS, patternForm = it.patternForm.copy(open = true, draft = it.patternForm.draft.copy(sampleSms = body))) }
+        detectPattern(body, sender)
+    }
+
+    /** N31: «افزودن شماره» کارت بانک. */
+    fun addSender(bankKey: String, sender: String) {
+        val c = capture ?: return
+        viewModelScope.launch {
+            val ok = runCatching { c.addSender(bankKey, sender) }.getOrDefault(false)
+            reload(if (ok) SmsCaptureRules.SENDER_SAVED else SmsCaptureRules.SENDER_PICK)
+        }
     }
 
     /** ویرایش فیلدهای فرم الگو. */
@@ -543,7 +665,7 @@ class PayambankViewModel(
     fun chooseBank(name: String, shortName: String) {
         _state.update { s ->
             val draft = s.patternForm.draft.copy(bankName = name, bankKeyword = shortName)
-            s.copy(patternForm = s.patternForm.copy(draft = draft, pickerOpen = false, pickerSearch = "", banks = emptyList(), keywordError = submitted && BankSmsWriteRules.keywordInvalid(draft)))
+            s.copy(patternForm = s.patternForm.copy(draft = draft, fields = s.patternForm.fields?.copy(bankName = name, bankFromSender = false), pickerOpen = false, pickerSearch = "", banks = emptyList(), keywordError = submitted && BankSmsWriteRules.keywordInvalid(draft)))
         }
         viewModelScope.launch {
             val logo = logo(ChequePageRules.bankLogoKey(name) ?: shortName)
@@ -551,13 +673,27 @@ class PayambankViewModel(
         }
     }
 
-    /** «ثبت و فعال‌سازی الگو» (`ge`). */
+    /**
+     * «ثبت و فعال‌سازی الگو» (`ge`). N31: با متن چسبانده و بخش‌های تشخیص‌داده‌شده ⇒ الگو از جای همان بخش‌ها (`saveLayoutPattern`) و شمارهٔ
+     * فرستنده برای همان بانک؛ بی متن ⇒ همان قاعدهٔ پیشین (نام بانک/کلمهٔ کلیدی لازم).
+     */
     fun submitPattern() {
         val edit = editBankSms ?: return
         submitted = true
         val draft = _state.value.patternForm.draft
+        val fields = _state.value.patternForm.fields?.takeIf { it.text.isNotBlank() }
         viewModelScope.launch {
-            val r = edit.savePattern(draft)
+            val r = if (fields != null) {
+                val f = fields.copy(bankName = draft.bankName.ifEmpty { fields.bankName })
+                val c = capture
+                val saved = edit.saveLayoutPattern(f, c?.bankProfiles() ?: SmsBankCatalog.banks)
+                if (saved.patterns != null && f.sender.isNotBlank() && c != null) {
+                    SmsCaptureRules.bankKey(f.bankName)?.let { key -> runCatching { c.addSender(key, f.sender) } }
+                }
+                saved
+            } else {
+                edit.savePattern(draft)
+            }
             if (r.patterns == null) {
                 _state.update { it.copy(patternForm = it.patternForm.copy(keywordError = BankSmsWriteRules.keywordInvalid(draft)), toast = toastOf(r.toast)) }
                 return@launch

@@ -146,15 +146,13 @@ fun PayambankScreen(
                     Spacer(Modifier.height(15.dp))
                     Tabs(state, p, actions)
                     Spacer(Modifier.height(15.dp))
-                    when (state.tab) {
-                        PayambankTab.ANALYZER -> AnalyzerTab(state, actions)
-                        PayambankTab.PATTERNS -> PatternsTab(state, actions)
-                        PayambankTab.INBOX -> Unit
-                    }
+                    if (state.tab == PayambankTab.PATTERNS) PatternsTab(state, actions)
                 }
             }
             if (state.tab == PayambankTab.PATTERNS && state.patternForm.pickerOpen) BankPickerPage(state, actions)
             if (state.clearConfirm) ClearConfirm(state, actions)
+            // N31: برگهٔ «افزودن پیامک دستی» (همان پردازشگر زبانهٔ پیشین «پردازش و تست پیامک»).
+            if (state.tab == PayambankTab.INBOX && state.manualOpen) ManualSmsSheet(state, actions)
         }
     }
 }
@@ -241,13 +239,11 @@ private fun Tabs(state: PayambankUiState, p: PayambankPalette, actions: Payamban
         // عرض متن‌ها هم همان عرض WebView است (۵۴٫۴/۶۸٫۲، ۷۱٫۱، ۶۶٫۸px). هر سه برچسب در Chromium دوخطی می‌شوند؛
         // «الگوهای پیامک» (۶۷٫۱px) فقط ۰٫۳px از جا بیشتر است و با متریک Robolectric/دستگاه یک‌خطی می‌ماند، پس شکستن خط
         // صریح و همان نقطهٔ شکست WebView است (۵l-2). متن معنایی همان برچسب یک‌خطی می‌ماند.
-        Tab(Lucide.FileText, if (pending) 10.9.dp else 13.6.dp, if (pending) 54.4.dp else 68.2.dp, "صندوق پیامک‌ها", "صندوق\nپیامک‌ها", state.tab == PayambankTab.INBOX, p, if (pending) state.pendingText else null) {
+        // N31: دو زبانه («پردازش و تست پیامک» برداشته شد)؛ برچسب‌ها یک‌سطری (نمونهٔ تأییدشده `n31-inbox-*`).
+        Tab(Lucide.FileText, 15.dp, 200.dp, "صندوق پیامک‌ها", "صندوق پیامک‌ها", state.tab == PayambankTab.INBOX, p, if (pending) state.pendingText else null) {
             actions.onTab(PayambankTab.INBOX)
         }
-        Tab(Lucide.Sparkles, 10.7.dp, 71.1.dp, "پردازش و تست پیامک", "پردازش و تست\nپیامک", state.tab == PayambankTab.ANALYZER, p, null) {
-            actions.onTab(PayambankTab.ANALYZER)
-        }
-        Tab(Lucide.CircleQuestionMark, 15.dp, 66.8.dp, "الگوهای پیامک", "الگوهای\nپیامک", state.tab == PayambankTab.PATTERNS, p, null) {
+        Tab(Lucide.CircleQuestionMark, 15.dp, 200.dp, "الگوهای پیامک", "الگوهای پیامک", state.tab == PayambankTab.PATTERNS, p, null) {
             actions.onTab(PayambankTab.PATTERNS)
         }
     }
@@ -336,6 +332,19 @@ private fun Tools(
                 LucideIcon(Lucide.RefreshCw, 14.dp, p.FetchIcon)
                 Spacer(Modifier.width(6.dp))
                 WebText("دریافت از گوشی", 12f, p.FetchText, FontWeight.Bold, lineHeight = 18f)
+            }
+            // N31: «افزودن پیامک دستی» ⇒ برگهٔ پایین (چسباندن، نتیجهٔ پردازش، «افزودن به صندوق»).
+            val manualSource = rememberPressSource()
+            Row(
+                modifier = Modifier.weight(1f).fillMaxHeight().pressScale(manualSource).box(p.ReActionBg, p.Border, 13.dp)
+                    .semantics { role = Role.Button }
+                    .clickable(interactionSource = manualSource, indication = null) { actions.onManual(true) },
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                LucideIcon(Lucide.MessageSquarePlus, 14.dp, p.ReActionText)
+                Spacer(Modifier.width(6.dp))
+                WebText("افزودن پیامک دستی", 12f, p.ReActionText, FontWeight.Bold, lineHeight = 18f)
             }
             if ((state.view?.totalCount ?: 0) > 0) {
                 val clearSource = rememberPressSource()
@@ -608,7 +617,8 @@ private fun EmptyBox(p: PayambankPalette, actions: PayambankActions) {
         }
         WebText("هیچ پیامکی در این دسته‌بندی یافت نشد", 13.125f, p.EmptyTitle, FontWeight.Bold, lineHeight = 18.75f)
         Text(
-            text = "می‌توانید پیامک بانکی خود را در تب «پردازش و تست پیامک» وارد کنید یا از دکمه زیر برای درج پیامک‌های تستی استفاده نمایید.",
+            // N31: زبانهٔ «پردازش و تست پیامک» برداشته شد؛ ورود دستی با «افزودن پیامک دستی» همین صفحه.
+            text = "می‌توانید پیامک بانکی خود را با «افزودن پیامک دستی» وارد کنید یا از دکمه زیر برای درج پیامک‌های تستی استفاده نمایید.",
             style = TextStyle(
                 fontFamily = Vazirmatn, fontSize = 11.25.sp, lineHeight = 18.28.sp, color = p.EmptyBody, textAlign = TextAlign.Center,
                 textDirection = TextDirection.Rtl, textMotion = WebMetrics.Motion,
