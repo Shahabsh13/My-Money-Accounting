@@ -3608,4 +3608,7 @@ Robolectric `PayambankScreenScreenshotTest`، `PayambankActionsScreenshotTest` (
   `FitTextRulesTest`؛ Robolectric `AmountFitScreenshotTest` (مبلغ ۲۱ رقمی کامل در صفحه‌کلید و فرم، «×» سمت راست، مبلغ کوتاه در لبهٔ چپ فیلد؛ هر دو تم).
 آزمون‌ها: Node `tests/native-v203-phone-fixes.test.cjs`؛ به‌روزرسانی `native-v202-phone-fixes` و `release-audit-native` (نسخه). نسخه **2.0.3/18**.
 شمارهٔ بعدی B: **B239**؛ N بعدی: **N34**.
-
+- **انتشار v2.0.3** (۲۰۲۷-۰۱-۰۲) — CI روی head کد `102e99f` (run 53203241904) هر سه job سبز. run نخست 53202476666 روی `6bd2b41` فقط در
+  `HomeShortcutsGearScreenshotTest` شکست خورد: اندازهٔ چرخ‌دنده و «…» 29.333334 در برابر 29.333332 (گرد شدن px برای ۲۹٫۲۵dp)؛ `102e99f` اندازه و ردیف دو دکمه را
+  با رواداری نیم‌dp می‌سنجد (کد برنامه بی‌تغییر). بازبینی تصاویر `native-screenshots` در هر دو تم بی بریدگی یا هم‌پوشانی. برچسب `v2.0.3` «مای مانی ۲.۰.۳»،
+  فایل `MyMoney-2.0.3-18.apk` (com.maymoney.app، 2.0.3/18، امضای release SHA-1 `DE:60:EB:A1:7F:FA:19:99:B6:90:9D:E8:5F:64:CB:0B:0E:C7:97:58`).
